@@ -3186,7 +3186,7 @@ MoveCharacter(415f, 1528f, 15f, 101);
 	public void HandleWarehouseShop(byte[] packetData, int length)
 	{
 		
-		if (base.HP_NhanVat <= 0 || base.PlayerDeath || DangThoat || GiaoDich.DangGiaoDich || 打开仓库中 || DangVaoCuaHang || 个人商店 != null)
+		if (base.HP_NhanVat <= 0 || base.PlayerDeath || DangThoat || GiaoDich.DangGiaoDich || IsWarehouseOpen || DangVaoCuaHang || 个人商店 != null)
 		{
 			return;
 		}
@@ -3386,7 +3386,7 @@ MoveCharacter(415f, 1528f, 15f, 101);
 			{
 				string hex2 = "AA551E0000009100100001000000010000000100000000000000000000000000000055AA";
 				byte[] array3 = Converter.hexStringToByte(hex2);
-				打开仓库中 = false;
+				IsWarehouseOpen = false;
 				Buffer.BlockCopy(BitConverter.GetBytes(1010), 0, array3, 18, 2);
 				Buffer.BlockCopy(BitConverter.GetBytes(2), 0, array3, 10, 2);
 				Buffer.BlockCopy(BitConverter.GetBytes(2), 0, array3, 14, 2);
@@ -7664,7 +7664,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				break;
 			}
 			元宝个人商店功能包(1, 1, text, null);
-			打开仓库中 = true;
+			IsWarehouseOpen = true;
 			个人商店 = new 个人商店类();
 			个人商店.商店名 = array3;
 			个人商店.商店类型 = 2;
@@ -7760,7 +7760,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	{
 		if (个人商店 != null)
 		{
-			打开仓库中 = false;
+			IsWarehouseOpen = false;
 			元宝个人商店功能包(4, 4, null, null);
 			个人商店显示包(4, base.ID_ToanServerCuaNhanVat, null);
 			if (个人商店.进入人 != null)
@@ -7806,7 +7806,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		case 1:
 			try
 			{
-				if (打开仓库中)
+				if (IsWarehouseOpen)
 				{
 					进元宝个人商店功能包(1, 14, num, 0, null, null);
 					break;
@@ -7846,7 +7846,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				long num3 = BitConverter.ToInt64(data, 23);
 				int num4 = BitConverter.ToInt16(data, 31);
 				Players players = 得到人物数据(num);
-				if (players == null || !players.打开仓库中 || !players.个人商店.商店物品列表.TryGetValue(num3, out var value))
+				if (players == null || !players.IsWarehouseOpen || !players.个人商店.商店物品列表.TryGetValue(num3, out var value))
 				{
 					break;
 				}
@@ -8744,7 +8744,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				Players players8 = World.FindPlayerByName(text);
 				if (players8 != null)
 				{
-					if (players8.个人商店 != null || players8.DangVaoCuaHang || players8.打开仓库中)
+						if (players8.个人商店 != null || players8.DangVaoCuaHang || players8.IsWarehouseOpen)
 					{
 						break;
 					}
@@ -14070,7 +14070,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		
 		try
 		{
-			if (base.PlayerDeath || 打开仓库中)
+				if (base.PlayerDeath || IsWarehouseOpen)
 			{
 				return;
 			}
@@ -16497,7 +16497,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 		else
 		{
-			if (!打开仓库中 && num < 10)
+				if (!IsWarehouseOpen && num < 10)
 			{
 				return;
 			}
@@ -22890,7 +22890,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 								hcItimesClass173.物品 = TuiOTrangBi[num2].物品_byte;
 								TuiOTrangBi[num2].锁定 = true;
 								合成物品表.TryAdd(2, hcItimesClass173);
-								打开仓库中 = true;
+								IsWarehouseOpen = true;
 								SendCraftingPrompt(num, 1, 0, TuiOTrangBi[num2]);
 							}
 							goto end_IL_13f21;
@@ -32153,7 +32153,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 		if (array.Length >= 2 && text2 == "!move")
 		{
-			if (打开仓库中 || base.NhanVatToaDo_BanDo == 2301 || base.NhanVatToaDo_BanDo == 2341 || base.NhanVatToaDo_BanDo == 9001 || base.NhanVatToaDo_BanDo == 9101 || base.NhanVatToaDo_BanDo == 9201 || base.HP_NhanVat == 0)
+				if (IsWarehouseOpen || base.NhanVatToaDo_BanDo == 2301 || base.NhanVatToaDo_BanDo == 2341 || base.NhanVatToaDo_BanDo == 9001 || base.NhanVatToaDo_BanDo == 9101 || base.NhanVatToaDo_BanDo == 9201 || base.HP_NhanVat == 0)
 			{
 				return true;
 			}
@@ -32162,7 +32162,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				SendSystemMessage("请到银币广场传送员处移动回泫勃派。");
 				return true;
 			}
-			if (array[1] == "银币广场" || 打开仓库中 || base.NhanVatToaDo_BanDo == 2501)
+				if (array[1] == "银币广场" || IsWarehouseOpen || base.NhanVatToaDo_BanDo == 2501)
 			{
 				return true;
 			}
@@ -32810,7 +32810,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		{
 			商店名 = FilterSpecial(商店名);
 			byte[] bytes = Encoding.Default.GetBytes(商店名);
-			打开仓库中 = true;
+			IsWarehouseOpen = true;
 			个人商店 = new 个人商店类();
 			个人商店.商店类型 = 1;
 			string hex = "000000000000000055AA";
@@ -33146,7 +33146,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			DangVaoCuaHang = true;
 			进店中ID = Playe.ID_ToanServerCuaNhanVat;
-			打开仓库中 = true;
+			IsWarehouseOpen = true;
 			using (发包类 发包类 = new 发包类())
 			{
 				发包类.Write(1);
@@ -33551,7 +33551,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					LeaveStore(进店中ID);
 					break;
 				}
-				if (!players.打开仓库中)
+					if (!players.IsWarehouseOpen)
 				{
 					LeaveStore(进店中ID);
 					break;
@@ -33884,7 +33884,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				num = 6;
 			}
-			打开仓库中 = false;
+			IsWarehouseOpen = false;
 			if (个人商店 != null)
 			{
 				个人商店.个人商店是否开启 = false;
@@ -34388,7 +34388,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			string text = "";
 			string empty = string.Empty;
 			empty = ((元宝金币商店开关 != 0) ? "≮金币≯ " : "『元宝』 ");
-			打开仓库中 = true;
+			IsWarehouseOpen = true;
 			个人商店 = new 个人商店类();
 			个人商店.商店类型 = 1;
 			for (int i = 0; i < num; i++)
@@ -35749,7 +35749,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			break;
 		}
 		case 2:
-			if (!打开仓库中)
+			if (!IsWarehouseOpen)
 			{
 				AcceptTradeRequest(5663, num);
 			}
@@ -70970,7 +70970,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			RefreshNearbyGroundItems();
 			num = 7;
 			SendServerTime();
-			打开仓库中 = false;
+			IsWarehouseOpen = false;
 			previousCoordinateX = x;
 			previousCoordinateY = y;
 			num = 8;
@@ -71199,7 +71199,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			RefreshNearbyGroundItems();
 			num = 12;
 			SendServerTime();
-			打开仓库中 = false;
+			IsWarehouseOpen = false;
 			previousCoordinateX = x;
 			previousCoordinateY = y;
 			num = 13;
@@ -71475,7 +71475,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				num = 7;
 				SendServerTime();
 				BroadcastPlayerData();
-				打开仓库中 = false;
+			IsWarehouseOpen = false;
 				if (map == 801)
 				{
 					if (World.势力战进程 == 3)
@@ -78089,7 +78089,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		Buffer.BlockCopy(BitConverter.GetBytes(商店ID_), 0, array, 0, 2);
 		Buffer.BlockCopy(BitConverter.GetBytes(2), 0, array2, 0, 2);
 		byte[] array3 = Converter.hexStringToByte("AA551E0000009100100001000000010000000100000000000000000000000000000055AA");
-		打开仓库中 = false;
+			IsWarehouseOpen = false;
 		UnlockCraftingSystem();
 		Buffer.BlockCopy(array, 0, array3, 18, 2);
 		Buffer.BlockCopy(array2, 0, array3, 10, 2);

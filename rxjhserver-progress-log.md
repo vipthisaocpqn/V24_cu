@@ -2797,3 +2797,4 @@ GS packet item/shop handler canonicalization I: added English canonical handlers
 GS automatic medicine caller canonicalization I: migrated 37 callers to `UseAutomaticMedicine`, retained the Chinese compatibility wrapper, and preserved all item IDs and behavior; paired builds passed.
 GS combat attack overload canonicalization I: added English canonical implementations for both player attack overloads and migrated internal combat callers; Chinese wrappers preserved and paired builds passed.
 GS monster attack implementation canonicalization I: renamed physical and skill monster attack implementations to English and retained Chinese compatibility wrappers; paired builds passed.
+GS warehouse state property caller canonicalization I: migrated 22 warehouse state callers to `IsWarehouseOpen`; preserved Chinese backing state and personal-shop references, with paired builds passed.

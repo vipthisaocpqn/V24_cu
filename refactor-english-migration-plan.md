@@ -6141,3 +6141,8 @@ Exit criteria:
 - Scope: renamed the monster physical and skill attack implementations to `ProcessMonsterPhysicalAttack` and `ProcessMonsterSkillAttack`, with English bridges used by all current callers.
 - Compatibility: retained Chinese attack methods as one-way `wrapper tương thích`; preserved targets, skill IDs, combat calculations, packet/protocol, SQL/schema and Lua surfaces.
 - Verification: audited overloads, wrapper recursion, collision and caller residue; paired GS/LS Debug|x86 builds passed.
+### GS warehouse state property caller canonicalization I
+
+- Scope: migrated 22 GS warehouse-state reads/writes from `打开仓库中` to the existing `IsWarehouseOpen` property.
+- Compatibility: preserved the Chinese backing field and unrelated personal-shop state, with no change to warehouse transitions, packet/protocol, SQL/schema or Lua surfaces.
+- Verification: audited property collision and receiver qualification, caller residue and state read/write symmetry; paired GS/LS Debug|x86 builds passed.
