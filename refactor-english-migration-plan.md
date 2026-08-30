@@ -5078,3 +5078,9 @@ Exit criteria:
 - Scope: migrated 10 GS callers for eight honor creation/query APIs to English entrypoints.
 - Compatibility: Chinese wrappers remain available; SQL/schema, protocol commands, packet payloads/opcodes/lengths and Lua exports are unchanged.
 - Verification: no active Chinese caller residue in the group; diff check and paired Debug|x86 builds passed.
+
+### GS DB daily-task caller migration I
+
+- Scope: migrated seven daily-task caller sites to `GetPlayerDailyTask`, `AddPlayerDailyTaskCompletion` and `UpdatePlayerDailyTaskCompletion`; remaining caller sites are queued for the next micro-step.
+- Compatibility: Chinese methods remain one-way `wrapper tương thích`; SQL/schema, protocol and packet contracts are unchanged.
+- Verification: paired GS/LoginServer Debug|x86 builds passed and diff check is clean.

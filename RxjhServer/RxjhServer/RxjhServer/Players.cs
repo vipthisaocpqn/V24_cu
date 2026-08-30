@@ -4924,7 +4924,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							}
 							if (value2.QuestType == 2)
 							{
-							DataTable dataTable = xxjhClass.得到玩家每日任务(base.Userid, base.UserName, num, value2.IsAccountDaily);
+							DataTable dataTable = xxjhClass.GetPlayerDailyTask(base.Userid, base.UserName, num, value2.IsAccountDaily);
 								if (dataTable != null && ((DateTime)dataTable.Rows[0]["FLD_LastTime"]).Day == DateTime.Now.Day)
 								{
 									SendSystemMessage("今天已领取过相关任务,明天再来领取!");
@@ -5022,15 +5022,15 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							{
 								if (rW.QuestType == 2)
 								{
-									DataTable dataTable2 = xxjhClass.得到玩家每日任务(base.Userid, base.UserName, num, rW.IsAccountDaily);
+									DataTable dataTable2 = xxjhClass.GetPlayerDailyTask(base.Userid, base.UserName, num, rW.IsAccountDaily);
 									if (dataTable2 == null)
 									{
-										xxjhClass.添加玩家每日任务完成(base.Userid, base.UserName, num, World.MaPhanKhu);
+										xxjhClass.AddPlayerDailyTaskCompletion(base.Userid, base.UserName, num, World.MaPhanKhu);
 									}
 									else
 									{
 										int id = (int)dataTable2.Rows[0]["ID"];
-										xxjhClass.更新玩家每日任务完成(id, base.UserName);
+										xxjhClass.UpdatePlayerDailyTaskCompletion(id, base.UserName);
 									}
 								}
 								SendSystemMessage("恭喜你获得任务奖励。快快打开看吧。", 9, "任务奖励");
@@ -6478,7 +6478,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	// Nghiệp vụ: xử lý task hồ thiên đường hằng ngày.
 	public void HandleDailyHeavenPoolTask(int num, int num2, int num3)
 	{
-		DataTable dataTable = xxjhClass.得到玩家每日任务(base.Userid, base.UserName, num, isAccountDaily: true);
+		DataTable dataTable = xxjhClass.GetPlayerDailyTask(base.Userid, base.UserName, num, isAccountDaily: true);
 		if (dataTable != null && ((DateTime)dataTable.Rows[0]["FLD_LastTime"]).Day == DateTime.Now.Day)
 		{
 			SendSystemMessage("今天已领取过每日任务,明天再来领取!");
@@ -6501,12 +6501,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		{
 			if (dataTable == null)
 			{
-				xxjhClass.添加玩家每日任务完成(base.Userid, base.UserName, num, World.MaPhanKhu);
+				xxjhClass.AddPlayerDailyTaskCompletion(base.Userid, base.UserName, num, World.MaPhanKhu);
 			}
 			else
 			{
 				int id = (int)dataTable.Rows[0]["ID"];
-				xxjhClass.更新玩家每日任务完成(id, base.UserName);
+				xxjhClass.UpdatePlayerDailyTaskCompletion(id, base.UserName);
 			}
 			int num4 = GetInventoryEmptySlot(this);
 			if (num4 != -1)
