@@ -3011,3 +3011,4 @@ Purpose: line-level audit trail for every meaningful planning, environment, and 
 \n+- GS client disconnect callback migration I: renamed private callback `自动断开事件` to `HandleAutomaticDisconnect` and updated only the timer delegate; logs, timing, packet/protocol/SQL/schema/Lua surfaces unchanged.
 \n+- GS packet sender canonicalization I: introduced private English cores for `Send多包`/`Send单包`, redirected English APIs to them, and retained Chinese wrappers; packet bytes, framing, offsets, lengths and encryption unchanged.
 \n+- LoginServer framed sender parameter migration I: renamed only `SendFramedPacket` parameters to English names; retained Chinese wrapper `发送` and unchanged CC99 header/payload/length/socket behavior.
+\n+- GS/LoginServer receive-dispatch transport audit I: renamed GS `SendText` and Chinese wrapper parameter `msg` to `message`; audited 20 receive/dispatch APIs and changed no command string, frame, packet, SQL/schema or Lua surface.

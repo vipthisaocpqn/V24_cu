@@ -4798,3 +4798,9 @@ Exit criteria:
 - Scope: normalized `SendFramedPacket` parameters from `toSendBuff/len` to `packetData/packetLength` for parity with GS sender APIs.
 - Compatibility: `发送` remains an explicit `wrapper tương thích`; CC99 header bytes, payload offsets, length encoding, socket call, commands, SQL/schema and Lua exports are unchanged.
 - Verification: audited caller direction, wrapper recursion, parameter collisions and frame-byte invariance; paired Debug|x86 builds passed.
+
+### GS/LoginServer receive-dispatch transport audit I
+
+- Scope: audited 20 receive/dispatch/login/logout/hand-off methods across `SockClient` and `Connect`; normalized GS `SendText`/`发送` transport parameters to `message`.
+- Compatibility: Chinese wrapper remains explicit `wrapper tương thích`; command strings, frame headers, packet payloads/opcodes/lengths, SQL/schema and Lua exports are unchanged.
+- Verification: checked comments, caller direction, recursion, overloads, substring collisions and cross-server method parity; paired Debug|x86 builds passed.

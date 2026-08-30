@@ -13,7 +13,7 @@ namespace xxjhServer;
 public class Connect
 {
 	// wrapper tương thích cho gửi command text legacy.
-	public void 发送(string msg) => SendText(msg);
+	public void 发送(string message) => SendText(message);
 	// wrapper tương thích cho cập nhật cấu hình hand-off legacy.
 	public void 更新配置(string userId, string date) => ApplyServerSwitchConfiguration(userId, date);
 	private System.Timers.Timer autoConnectTimer;
@@ -232,19 +232,19 @@ public class Connect
 
 	// Gửi command dạng text tới LoginServer qua socket liên server.
 	// Nghiệp vụ: gửi command text điều khiển từ GS tới LoginServer.
-	public void SendText(string msg)
+	public void SendText(string message)
 	{
 		try
 		{
 			if (listenSocket != null && listenSocket.Connected)
 			{
-				byte[] bytes = Encoding.Default.GetBytes(msg);
+				byte[] bytes = Encoding.Default.GetBytes(message);
 				Send(bytes, bytes.Length);
 			}
 		}
 		catch (Exception ex)
 		{
-			Form1.WriteLine(1, "验证服务器发送出错：" + msg + ex.Message);
+			Form1.WriteLine(1, "验证服务器发送出错：" + message + ex.Message);
 		}
 	}
 
