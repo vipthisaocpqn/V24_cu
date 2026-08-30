@@ -3617,8 +3617,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					break;
 				}
 				RefreshNearbyPlayers();
-				获取复查范围Npc();
-				获取复查范围地面物品();
+				RefreshNearbyNpcs();
+				RefreshNearbyGroundItems();
 				break;
 			}
 			case 3:
@@ -14163,7 +14163,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				移动(坐标Class2.xxjh_X, 坐标Class2.xxjh_Y, 坐标Class2.xxjh_Z, 坐标Class2.xxjh_Map);
 			}
 			RefreshNearbyPlayers();
-			获取复查范围Npc();
+			RefreshNearbyNpcs();
 			获取复查范围地面物品();
 		}
 		catch (Exception ex)
@@ -29607,8 +29607,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		SendSystemMessage("移动完成，收取手续费10000金币。");
 		UpdateMoneyAndWeight();
 		RefreshNearbyPlayers();
-		获取复查范围Npc();
-		获取复查范围地面物品();
+		RefreshNearbyNpcs();
+		RefreshNearbyGroundItems();
 		return "移动完成，收取手续费10000金币";
 	}
 
@@ -34190,11 +34190,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				num = 32;
 				更新制作系统();
 				num = 33;
-				获取复查范围Npc();
+				RefreshNearbyNpcs();
 				num = 34;
 				RefreshNearbyPlayers();
 				num = 35;
-				获取复查范围地面物品();
+				RefreshNearbyGroundItems();
 				num = 36;
 				if (base.Id_BangHoi != 0)
 				{
@@ -35415,13 +35415,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				更新制作系统();
 				num = 30;
 				Thread.Sleep(200);
-				获取复查范围Npc();
+				RefreshNearbyNpcs();
 				num = 31;
 				Thread.Sleep(200);
 				RefreshNearbyPlayers();
 				num = 32;
 				Thread.Sleep(200);
-				获取复查范围地面物品();
+				RefreshNearbyGroundItems();
 				num = 33;
 				if (base.Id_BangHoi != 0)
 				{
@@ -39338,11 +39338,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				num = 32;
 				更新制作系统();
 				num = 33;
-				获取复查范围Npc();
+				RefreshNearbyNpcs();
 				num = 34;
 				RefreshNearbyPlayers();
 				num = 35;
-				获取复查范围地面物品();
+				RefreshNearbyGroundItems();
 				num = 36;
 				if (base.Id_BangHoi != 0)
 				{
@@ -40704,8 +40704,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.HP_NhanVat = base.NhanVatToiDa_HP;
 				UpdateHealthManaSp();
 				RefreshNearbyPlayers();
-				获取复查范围Npc();
-				获取复查范围地面物品();
+				RefreshNearbyNpcs();
+				RefreshNearbyGroundItems();
 				break;
 			}
 			case 1:
@@ -41669,9 +41669,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				num = 16;
 				RefreshNearbyPlayers();
 				num = 17;
-				获取复查范围Npc();
+				RefreshNearbyNpcs();
 				num = 18;
-				获取复查范围地面物品();
+				RefreshNearbyGroundItems();
 				num = 19;
 				触发自动攻击();
 				num = 20;
@@ -70947,7 +70947,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			num = 4;
 			RefreshNearbyPlayers();
 			num = 5;
-			获取复查范围Npc();
+				RefreshNearbyNpcs();
 			num = 6;
 			获取复查范围地面物品();
 			num = 7;
@@ -71176,7 +71176,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			num = 9;
 			RefreshNearbyPlayers();
 			num = 10;
-			获取复查范围Npc();
+			RefreshNearbyNpcs();
 			num = 11;
 			获取复查范围地面物品();
 			num = 12;
@@ -71450,10 +71450,10 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				else
 				{
-					获取复查范围Npc();
+			RefreshNearbyNpcs();
 				}
 				num = 6;
-				获取复查范围地面物品();
+				RefreshNearbyGroundItems();
 				num = 7;
 				SendServerTime();
 				BroadcastPlayerData();
@@ -83002,7 +83002,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			player.ToaDoKhiTreoMayTuDong_Y = (int)npcClass.xxjh_Y;
 			player.BanDoTreoMayTuDong = npcClass.xxjh_Map;
 			player.MoveCharacter(npcClass.xxjh_X, npcClass.xxjh_Y, 15f, npcClass.xxjh_Map);
-			player.获取复查范围Npc();
+			player.RefreshNearbyNpcs();
 			Form1.WriteLine(1, "切换地图:[" + player.UserName + "]坐标X:" + npcClass.xxjh_X + "  坐标Y:" + npcClass.xxjh_Y + "  地图:" + npcClass.xxjh_Map);
 		}
 	}
@@ -84635,6 +84635,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
     // Nghiệp vụ: xử lý chấp nhận yêu cầu sư đồ theo loại và tên đối phương; wrapper tương thích giữ implementation Chinese.
     public void AcceptMentorRequest(int requestId, string otherName) => 师徒请求接受(requestId, otherName);
+
+    // Nghiệp vụ: cập nhật danh sách NPC trong phạm vi hiển thị của nhân vật.
+    public void RefreshNearbyNpcs() => 获取复查范围Npc();
+
+    // Nghiệp vụ: cập nhật các vật phẩm đang nằm trên mặt đất trong phạm vi hiển thị.
+    public void RefreshNearbyGroundItems() => 获取复查范围地面物品();
 
     public void MoveCharacter(float x, float y, float z, int map) => 移动(x, y, z, map);
     // Nghiệp vụ: nạp dữ liệu chiến tranh môn phái vào trạng thái nhân vật.

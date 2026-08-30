@@ -5829,3 +5829,9 @@ Exit criteria:
 - Scope: migrated 20 internal `Players.cs` callers to the documented `RefreshNearbyPlayers` English API.
 - Compatibility: preserved the Chinese implementation and wrapper tương thích, nearby-player/NPC/item refresh ordering, and all SQL/schema, protocol command, packet and Lua surfaces.
 - Verification: confirmed 22 English bridge calls in total, with only the implementation and wrapper retaining the Chinese symbol; paired GS/LS Debug|x86 builds passed.
+
+### GS NPC and ground-item refresh caller canonicalization I
+
+- Scope: added Vietnamese-documented `RefreshNearbyNpcs` and `RefreshNearbyGroundItems` bridges and migrated 20 internal callers.
+- Compatibility: preserved refresh ordering, Chinese implementations, legacy wrapper direction and all SQL/schema, protocol command, packet and Lua surfaces.
+- Verification: audited exact caller counts (12 NPC, 8 ground-item), implementation recursion, overload/collision risks and paired Debug|x86 builds.
