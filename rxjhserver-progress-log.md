@@ -2662,3 +2662,4 @@ GS player combat/session state English aliases I: added 20 English state propert
 GS robot target caller migration I: migrated robot target initialization/distance/movement callers to `RobotTargetX` and `RobotTargetY`; preserved coordinates and packet behavior; paired builds passed.
 GS player time/trade caller migration I: migrated cooldown, PK skill, box, shop and trade time callers to English properties; preserved state behavior and paired builds passed.
 GS wedding state caller migration I: migrated wedding map/ticket/mode callers to English properties; preserved ceremony state and paired builds passed.
+GS shop cooldown caller migration I: migrated nine shop/treasure cooldown callers to English properties; preserved thresholds and paired builds passed.

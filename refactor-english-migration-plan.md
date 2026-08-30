@@ -5404,3 +5404,8 @@ Exit criteria:
 - Scope: migrated wedding map, ticket and mode callers to `WeddingMapId`, `WeddingEntryTicket` and `WeddingMode` across ceremony entry, application and preparation timeout flows.
 - Compatibility: Chinese fields remain unchanged storage; map IDs, ticket IDs, mode values, movement and packet behavior are preserved.
 - Verification: caller residue, type/overload, alias recursion/collision and paired Debug|x86 builds passed.
+### GS shop cooldown caller migration I
+
+- Scope: migrated nine internal shop and treasure-store cooldown callers to `LastShopUseTime` and `LastTreasureItemUseTime`.
+- Compatibility: retained Chinese timestamps as unchanged storage; cooldown thresholds, item behavior, config keys, packet state, SQL/schema and Lua exports are unchanged.
+- Verification: caller/type audit and paired Debug|x86 builds passed.

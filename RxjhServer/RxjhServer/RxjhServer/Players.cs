@@ -16051,12 +16051,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	public void HandleDeathRevivePacket(byte[] packetData, int packetLength)
 	{
 		
-		if (DateTime.Now.Subtract(使用百宝time).TotalSeconds < (double)World.ThoiGianMuaDoTaiBachBaoCac)
+		if (DateTime.Now.Subtract(LastTreasureItemUseTime).TotalSeconds < (double)World.ThoiGianMuaDoTaiBachBaoCac)
 		{
 			SendSystemMessage("每" + World.ThoiGianMuaDoTaiBachBaoCac + "秒可使用1次");
 			return;
 		}
-		使用百宝time = DateTime.Now;
+		LastTreasureItemUseTime = DateTime.Now;
 		byte[] array = new byte[4];
 		Buffer.BlockCopy(packetData, 10, array, 0, 4);
 		byte[] array2 = Converter.hexStringToByte("AA551E002A0123171000010000009400000000000000190000000000000000005C9355AA");
@@ -17239,12 +17239,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					case 241:
 						try
 						{
-							if (DateTime.Now.Subtract(使用商店time).TotalSeconds < (double)World.ThoiGianMuaDoTaiCuaHang)
+							if (DateTime.Now.Subtract(LastShopUseTime).TotalSeconds < (double)World.ThoiGianMuaDoTaiCuaHang)
 							{
 								SendSystemMessage("放强化时间过快，超过" + World.ThoiGianMuaDoTaiCuaHang + "秒");
 								return;
 							}
-							使用商店time = DateTime.Now;
+							LastShopUseTime = DateTime.Now;
 							if (base.KieuHanhDongHienTai == 8 || base.KieuHanhDongHienTai == 209)
 							{
 								if (合成物品表.ContainsKey(1))
@@ -17384,12 +17384,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					case 243:
 						try
 						{
-							if (DateTime.Now.Subtract(使用商店time).TotalSeconds < (double)World.ThoiGianMuaDoTaiCuaHang)
+							if (DateTime.Now.Subtract(LastShopUseTime).TotalSeconds < (double)World.ThoiGianMuaDoTaiCuaHang)
 							{
 								SendSystemMessage("放强化时间过快，超过" + World.ThoiGianMuaDoTaiCuaHang + "秒");
 								return;
 							}
-							使用商店time = DateTime.Now;
+							LastShopUseTime = DateTime.Now;
 							if (base.KieuHanhDongHienTai == 8 || base.KieuHanhDongHienTai != 209)
 							{
 								if (合成物品表.Count == 0)
@@ -33442,13 +33442,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					break;
 				}
-				if (DateTime.Now.Subtract(使用百宝time).TotalSeconds < (double)World.ThoiGianMuaDoTaiBachBaoCac)
+				if (DateTime.Now.Subtract(LastTreasureItemUseTime).TotalSeconds < (double)World.ThoiGianMuaDoTaiBachBaoCac)
 				{
 					LeaveStore(进店中ID);
 					SendSystemMessage("每" + World.ThoiGianMuaDoTaiBachBaoCac + "秒可使用一次");
 					break;
 				}
-				使用百宝time = DateTime.Now;
+				LastTreasureItemUseTime = DateTime.Now;
 				if (num2 == 0)
 				{
 					LeaveStore(进店中ID);
@@ -55015,12 +55015,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							return;
 						}
-						if (DateTime.Now.Subtract(使用商店time).TotalSeconds < (double)World.ThoiGianMuaDoTaiCuaHang && !value.ItmeDES.Contains("不延迟"))
+						if (DateTime.Now.Subtract(LastShopUseTime).TotalSeconds < (double)World.ThoiGianMuaDoTaiCuaHang && !value.ItmeDES.Contains("不延迟"))
 						{
 							SendSystemMessage("商店买卖速度过快，超过" + World.ThoiGianMuaDoTaiCuaHang + "秒");
 							return;
 						}
-						使用商店time = DateTime.Now;
+						LastShopUseTime = DateTime.Now;
 						ShopClass shopClass = ShopClass.Getwp(base.NPC_DangThaoTac, num4);
 						if (shopClass == null)
 						{
@@ -55753,7 +55753,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				return "元宝锁定中无法购买";
 			}
-			if (DateTime.Now.Subtract(使用百宝time).TotalSeconds < (double)World.ThoiGianMuaDoTaiBachBaoCac)
+			if (DateTime.Now.Subtract(LastTreasureItemUseTime).TotalSeconds < (double)World.ThoiGianMuaDoTaiBachBaoCac)
 			{
 				return "每" + World.ThoiGianMuaDoTaiBachBaoCac + "秒可使用一次";
 			}
@@ -55770,7 +55770,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				return "没有空位了";
 			}
-			使用百宝time = DateTime.Now;
+			LastTreasureItemUseTime = DateTime.Now;
 			int num2 = 1;
 			int num3 = 0;
 			ItmeClass itmeID = ItmeClass.GetItmeID(id);
