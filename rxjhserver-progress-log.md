@@ -2761,3 +2761,4 @@ GS gathered-item and mentor-prompt caller canonicalization I: migrated 20 caller
 GS character movement-state caller canonicalization I: migrated 20 callers to UpdateCharacterMovementState; preserved state IDs and paired GS/LS Debug|x86 builds passed.
 GS movement caller canonicalization V: migrated 20 additional callers to MoveCharacter; preserved coordinates/map IDs and paired GS/LS Debug|x86 builds passed.
 GS movement caller canonicalization VI: migrated 20 additional callers to MoveCharacter; preserved coordinates/map IDs and paired GS/LS Debug|x86 builds passed.
+GS movement caller canonicalization VII: migrated 20 additional callers to MoveCharacter; preserved coordinate expressions/map IDs and paired GS/LS Debug|x86 builds passed.

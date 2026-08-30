@@ -3594,7 +3594,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						y = -1609f;
 						break;
 					}
-					移动(x, y, 15f, num2);
+				MoveCharacter(x, y, 15f, num2);
 					break;
 				case 32101:
 				case 32102:
@@ -3610,10 +3610,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						SendSystemMessage("必须携带[通行手环]buff才可进入世外武林。");
 						return;
 					}
-					移动(0f, 0f, 15f, num2);
+				MoveCharacter(0f, 0f, 15f, num2);
 					break;
 				case 65535:
-					移动(301f, 1755f, 15f, 101);
+				MoveCharacter(301f, 1755f, 15f, 101);
 					break;
 				}
 				RefreshNearbyPlayers();
@@ -9286,7 +9286,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						WeddingEntryTicket = 1000000333;
 						WeddingMapId = 地图3;
 						WeddingMode = num9;
-						移动(0f, 280f, 15f, WeddingMapId);
+				MoveCharacter(0f, 280f, 15f, WeddingMapId);
 						players6.MoveCharacter(0f, 280f, 15f, WeddingMapId);
 						eventPreparationDeadline = DateTime.Now.AddMinutes(1.0);
 						预备申请仪式计时器 = new System.Timers.Timer(30000.0);
@@ -9339,7 +9339,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						WeddingEntryTicket = 1000000334;
 						WeddingMapId = 地图;
 						WeddingMode = num5;
-						移动(73f, -50f, 15f, WeddingMapId);
+				MoveCharacter(73f, -50f, 15f, WeddingMapId);
 						players3.MoveCharacter(73f, -50f, 15f, WeddingMapId);
 						eventPreparationDeadline = DateTime.Now.AddMinutes(3.0);
 						预备申请仪式计时器 = new System.Timers.Timer(30000.0);
@@ -9392,7 +9392,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						WeddingEntryTicket = 1000000335;
 						WeddingMapId = 地图2;
 						WeddingMode = num7;
-						移动(-59f, 53f, 15f, WeddingMapId);
+				MoveCharacter(-59f, 53f, 15f, WeddingMapId);
 						players4.MoveCharacter(-48f, -104f, 15f, WeddingMapId);
 						eventPreparationDeadline = DateTime.Now.AddMinutes(3.0);
 						预备申请仪式计时器 = new System.Timers.Timer(30000.0);
@@ -11687,7 +11687,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					base.Client.Send(array3, array3.Length);
 				}
 				BroadcastDataToNearbyPlayers(array3, array3.Length);
-				移动(base.NhanVatToaDo_X, base.NhanVatToaDo_Y, 15f, base.NhanVatToaDo_BanDo);
+				MoveCharacter(base.NhanVatToaDo_X, base.NhanVatToaDo_Y, 15f, base.NhanVatToaDo_BanDo);
 				UpdatePlayerData(this);
 							BroadcastPlayerData();
 			}
@@ -11730,7 +11730,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					base.Client.Send(array, array.Length);
 				}
 				BroadcastDataToNearbyPlayers(array, array.Length);
-				移动(base.NhanVatToaDo_X, base.NhanVatToaDo_Y, 15f, base.NhanVatToaDo_BanDo);
+				MoveCharacter(base.NhanVatToaDo_X, base.NhanVatToaDo_Y, 15f, base.NhanVatToaDo_BanDo);
 							UpdatePlayerData(this);
 							BroadcastPlayerData();
 			}
@@ -14160,7 +14160,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			if (坐标Class2 != null)
 			{
-				移动(坐标Class2.xxjh_X, 坐标Class2.xxjh_Y, 坐标Class2.xxjh_Z, 坐标Class2.xxjh_Map);
+				MoveCharacter(坐标Class2.xxjh_X, 坐标Class2.xxjh_Y, 坐标Class2.xxjh_Z, 坐标Class2.xxjh_Map);
 			}
 			RefreshNearbyPlayers();
 			RefreshNearbyNpcs();
@@ -28140,7 +28140,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				帮派传送符提示(1, num, 1008000122);
 				xeduceItemAttributeQuantity(num, 1);
-				移动(players.NhanVatToaDo_X, players.NhanVatToaDo_Y, players.NhanVatToaDo_Z, players.NhanVatToaDo_BanDo);
+				MoveCharacter(players.NhanVatToaDo_X, players.NhanVatToaDo_Y, players.NhanVatToaDo_Z, players.NhanVatToaDo_BanDo);
 			}
 			else
 			{
@@ -28202,7 +28202,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					组队传送符提示(6, num2, 1008000120);
 					return;
 				}
-				移动(players.NhanVatToaDo_X, players.NhanVatToaDo_Y, players.NhanVatToaDo_Z, players.NhanVatToaDo_BanDo);
+				MoveCharacter(players.NhanVatToaDo_X, players.NhanVatToaDo_Y, players.NhanVatToaDo_Z, players.NhanVatToaDo_BanDo);
 				if (num == base.NhanVatToaDo_BanDo)
 				{
 					组队传送符提示(7, num2, 1008000120);
@@ -29594,7 +29594,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				return "0";
 			}
 			清除怒气();
-			移动(x, y, item.xxjh_Z, mapid);
+				MoveCharacter(x, y, item.xxjh_Z, mapid);
 			flag = true;
 			break;
 		}
@@ -30664,7 +30664,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			if (players != null)
 			{
 				AuditGoldData(World.SoLuongCashCanDeTruySat, 0, "追杀");
-				移动(players.NhanVatToaDo_X, players.NhanVatToaDo_Y, 15f, players.NhanVatToaDo_BanDo);
+				MoveCharacter(players.NhanVatToaDo_X, players.NhanVatToaDo_Y, 15f, players.NhanVatToaDo_BanDo);
 			}
 			else
 			{
@@ -32213,7 +32213,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						{
 							if (value3.婚礼进程 == 0)
 							{
-								移动(item.xxjh_X, item.xxjh_Y, item.xxjh_Z, item.xxjh_Map);
+				MoveCharacter(item.xxjh_X, item.xxjh_Y, item.xxjh_Z, item.xxjh_Map);
 								flag7 = true;
 								break;
 							}
@@ -32234,7 +32234,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						{
 							if (value4.婚礼进程 == 0)
 							{
-								移动(item.xxjh_X, item.xxjh_Y, item.xxjh_Z, item.xxjh_Map);
+				MoveCharacter(item.xxjh_X, item.xxjh_Y, item.xxjh_Z, item.xxjh_Map);
 								flag7 = true;
 								break;
 							}
@@ -32255,7 +32255,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						{
 							if (value5.婚礼进程 == 0)
 							{
-								移动(item.xxjh_X, item.xxjh_Y, item.xxjh_Z, item.xxjh_Map);
+				MoveCharacter(item.xxjh_X, item.xxjh_Y, item.xxjh_Z, item.xxjh_Map);
 								flag7 = true;
 								break;
 							}
@@ -32298,7 +32298,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					SendSystemMessage("剑皇圣地地图[" + int.Parse(World.GioiHanCapDoBanDo[4]) + "]级才能移动");
 					return true;
 				}
-				移动(item.xxjh_X, item.xxjh_Y, item.xxjh_Z, item.xxjh_Map);
+				MoveCharacter(item.xxjh_X, item.xxjh_Y, item.xxjh_Z, item.xxjh_Map);
 				flag7 = true;
 				break;
 			}
@@ -34484,15 +34484,15 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		int num13 = GetRandomNumber(1, 6);
 		if (num13 == 1)
 		{
-			移动((float)num + (float)xNG.Next(-10, 10), (float)num2 + (float)xNG.Next(-10, 10), 15f, 101);
+				MoveCharacter((float)num + (float)xNG.Next(-10, 10), (float)num2 + (float)xNG.Next(-10, 10), 15f, 101);
 		}
 		if (num13 == 2)
 		{
-			移动((float)num3 + (float)xNG.Next(-10, 10), (float)num4 + (float)xNG.Next(-10, 10), 15f, 101);
+				MoveCharacter((float)num3 + (float)xNG.Next(-10, 10), (float)num4 + (float)xNG.Next(-10, 10), 15f, 101);
 		}
 		if (num13 == 3)
 		{
-			移动((float)num5 + (float)xNG.Next(-10, 10), (float)num6 + (float)xNG.Next(-10, 10), 15f, 101);
+				MoveCharacter((float)num5 + (float)xNG.Next(-10, 10), (float)num6 + (float)xNG.Next(-10, 10), 15f, 101);
 		}
 		if (num13 == 4)
 		{
