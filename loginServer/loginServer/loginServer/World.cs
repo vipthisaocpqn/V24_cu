@@ -158,48 +158,48 @@ namespace loginServer
 		private static string _serverName;
 
 		// wrapper tương thích cho cổng gateway legacy.
-		public static int 转发器网关服务端口 { get => _gatewayPort; set => _gatewayPort = value; }
+		public static int 转发器网关服务端口 { get => GatewayPort; set => GatewayPort = value; }
 		// wrapper tương thích cho cổng xác thực tài khoản legacy.
-		public static int 帐号验证服务器端口 { get => _accountValidationPort; set => _accountValidationPort = value; }
+		public static int 帐号验证服务器端口 { get => AccountValidationPort; set => AccountValidationPort = value; }
 		// wrapper tương thích cho giới hạn kết nối đăng nhập legacy.
-		public static int 游戏登陆端口最大连接数 { get => _gameLoginMaxConnections; set => _gameLoginMaxConnections = value; }
+		public static int 游戏登陆端口最大连接数 { get => GameLoginMaxConnections; set => GameLoginMaxConnections = value; }
 		// wrapper tương thích cho timeout kết nối đăng nhập legacy.
-		public static int 游戏登陆端口最大连接时间数 { get => _gameLoginMaxConnectionTime; set => _gameLoginMaxConnectionTime = value; }
+		public static int 游戏登陆端口最大连接时间数 { get => GameLoginMaxConnectionTime; set => GameLoginMaxConnectionTime = value; }
 		// wrapper tương thích cho website đăng ký legacy.
-		public static string 注册网站地址 { get => _registrationWebsite; set => _registrationWebsite = value; }
+		public static string 注册网站地址 { get => RegistrationWebsite; set => RegistrationWebsite = value; }
 		// wrapper tương thích cho hệ số bộ đệm legacy.
-		public static int 缓冲区倍数 { get => _bufferMultiplier; set => _bufferMultiplier = value; }
+		public static int 缓冲区倍数 { get => ReceiveBufferMultiplier; set => ReceiveBufferMultiplier = value; }
 		// wrapper tương thích cho cờ mã hóa legacy.
-		public static int 是否加密 { get => _encryptionEnabled; set => _encryptionEnabled = value; }
+		public static int 是否加密 { get => EncryptionEnabled; set => EncryptionEnabled = value; }
 
 		// wrapper tương thích cho mã khu vực legacy.
-		public static string 分区号 { get => _regionId; set => _regionId = value; }
+		public static string 分区号 { get => RegionId; set => RegionId = value; }
 		// wrapper tương thích cho trạng thái chuyển line thực tế legacy.
-		public static int 真实线路切换 { get => _realLineSwitchEnabled; set => _realLineSwitchEnabled = value; }
+		public static int 真实线路切换 { get => RealLineSwitchEnabled; set => RealLineSwitchEnabled = value; }
 		// wrapper tương thích cho trạng thái line theo khu vực legacy.
-		public static int[] 分区线路状态 { get => _regionLineStates; set => _regionLineStates = value; }
+		public static int[] 分区线路状态 { get => RegionLineStates; set => RegionLineStates = value; }
 		// wrapper tương thích cho trạng thái node server legacy.
-		public static int 开启节点 { get => _nodeEnabled; set => _nodeEnabled = value; }
+		public static int 开启节点 { get => NodeEnabled; set => NodeEnabled = value; }
 		// wrapper tương thích cho địa chỉ GS legacy.
-		public static string 游戏服务器IP { get => _gameServerIp; set => _gameServerIp = value; }
+		public static string 游戏服务器IP { get => GameServerIp; set => GameServerIp = value; }
 		// wrapper tương thích cho tên server legacy.
-		public static string 服务器名 { get => _serverName; set => _serverName = value; }
+		public static string 服务器名 { get => ServerName; set => ServerName = value; }
 
 		// wrapper tương thích cho bật kiểm tra multi-login legacy.
-		public static int 自动查询多开 { get => _autoMultiLoginCheck; set => _autoMultiLoginCheck = value; }
+		public static int 自动查询多开 { get => MultiLoginCheckEnabled; set => MultiLoginCheckEnabled = value; }
 		// wrapper tương thích cho hành động xử lý multi-login legacy.
-		public static int 多开查询操作 { get => _multiLoginAction; set => _multiLoginAction = value; }
+		public static int 多开查询操作 { get => MultiLoginOperation; set => MultiLoginOperation = value; }
 		// wrapper tương thích cho giới hạn multi-login legacy.
-		public static int 允许多开数量 { get => _multiLoginLimit; set => _multiLoginLimit = value; }
+		public static int 允许多开数量 { get => MultiLoginLimit; set => MultiLoginLimit = value; }
 		// wrapper tương thích cho bật recheck multi-login legacy.
-		public static int 复查查询多开 { get => _recheckMultiLoginEnabled; set => _recheckMultiLoginEnabled = value; }
+		public static int 复查查询多开 { get => RecheckMultiLoginEnabled; set => RecheckMultiLoginEnabled = value; }
 		// wrapper tương thích cho hành động recheck legacy.
-		public static int 复查查询操作 { get => _recheckMultiLoginAction; set => _recheckMultiLoginAction = value; }
+		public static int 复查查询操作 { get => RecheckMultiLoginAction; set => RecheckMultiLoginAction = value; }
 		// wrapper tương thích cho giới hạn recheck legacy.
-		public static int 复查多开数量 { get => _recheckMultiLoginLimit; set => _recheckMultiLoginLimit = value; }
+		public static int 复查多开数量 { get => RecheckMultiLoginCount; set => RecheckMultiLoginCount = value; }
 
 		// wrapper tương thích cho trạng thái chặn IP legacy.
-		public static int 封IP { get => _ipBlockMode; set => _ipBlockMode = value; }
+		public static int 封IP { get => IpBlockMode; set => IpBlockMode = value; }
 		// wrapper tương thích cho danh sách vùng bị cấm legacy.
 		public static string 封地区 { get => _bannedRegion; set => _bannedRegion = value; }
 		// wrapper tương thích cho dải IP bị cấm legacy.

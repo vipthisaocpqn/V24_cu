@@ -6441,6 +6441,11 @@ Exit criteria:
 - Scope: migrated 20+ Chinese local identifiers across drop lookup, event filtering and CD-key region helpers.
 - Compatibility: preserved drop/event values, packet/protocol, SQL/schema and Lua surfaces.
 - Verification: audited local scope, value flow, caller residue and collision safety.
+
+## Batch BV: LoginServer configuration property wrapper alignment
+- Scope: aligned 20 Chinese LoginServer configuration properties to existing English canonical properties.
+- Compatibility: Chinese properties remain compatibility wrappers; backing fields, config keys, protocol and packet contracts are unchanged.
+- Verification: audited wrapper direction, duplicate property names, and cross-project build compatibility.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.

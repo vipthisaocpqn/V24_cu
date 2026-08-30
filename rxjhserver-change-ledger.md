@@ -3451,3 +3451,4 @@ GS combat and status local identifier migration: migrated 20+ Chinese local iden
 GS status overload local identifier migration: migrated 20+ Chinese local identifiers across regular and Goddess status-effect overloads; preserved packet offsets, status values and packet/protocol/SQL/schema/Lua surfaces.
 
 GS utility local identifier migration: migrated 20+ Chinese local identifiers across drop lookup, event filtering and CD-key region helpers; preserved values and packet/protocol/SQL/schema/Lua surfaces.
+LoginServer configuration wrapper alignment: redirected 20 Chinese properties to existing English canonical properties; preserved backing fields, config keys, protocol, packet and Lua surfaces.
