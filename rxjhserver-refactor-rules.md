@@ -153,6 +153,22 @@ After each major phase:
 
 Every newly introduced or renamed English method must have a concise Vietnamese comment immediately above its declaration. The comment must describe the business purpose; for a Chinese compatibility wrapper, it must explicitly identify the method as a compatibility wrapper. This rule applies to all future batches and to any previously migrated method touched again.
 
+### R12. Git backup before risky changes (mandatory)
+
+Before every batch that changes runtime symbols, network callers, packet adapters, or shared state, verify that the current source is committed and pushed to the configured remote. If relevant changes are uncommitted, create a checkpoint commit before starting the risky batch.
+
+### R13. Git checkpoint after every batch (mandatory)
+
+After audit and both `Debug|x86` builds pass, commit the batch with a clear message and push it to `origin/main`. Verify that the remote branch points to the pushed commit before starting the next batch. A build pass without a remote checkpoint is not a completed batch.
+
+### R14. Git history protection (mandatory)
+
+Never use force-push, `git reset --hard`, history rewriting, or destructive checkout commands during refactoring. Restore work only from an identified commit or tag, and preserve later commits unless the user explicitly requests another recovery strategy.
+
+### R15. Git scope and secret protection (mandatory)
+
+Keep runtime configuration, credentials, private endpoints, generated output, archives and unrelated workspace data out of the source repository unless explicitly approved. Review staged paths and diff statistics before every commit; do not commit secrets merely because a file is present locally.
+
 ## Naming Standard
 
 - Classes: PascalCase nouns
