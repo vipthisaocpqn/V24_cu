@@ -5419,6 +5419,11 @@ Exit criteria:
 - Scope: canonicalized private venue, preparation deadline, preparation stage value and ceremony start-time references to English state properties.
 - Compatibility: preserved original private storage and all event timing, log text, map state, packet behavior, SQL/schema and Lua surfaces.
 - Verification: readonly initialization boundaries and property recursion/type checks passed with paired Debug|x86 builds.
+### GS Wedding participant state canonicalization I
+
+- Scope: renamed private wedding participant fields and constructor parameters to `_groom`, `_bride`, `groom`, `bride`, `mapId` and `mode`; migrated participant/map references.
+- Compatibility: constructor behavior, participant objects, map IDs, event messages, timers, packet state, SQL/schema and Lua exports are unchanged.
+- Verification: constructor/type/caller audit and paired Debug|x86 builds passed.
 ### GS shop cooldown caller migration I
 
 - Scope: migrated nine internal shop and treasure-store cooldown callers to `LastShopUseTime` and `LastTreasureItemUseTime`.

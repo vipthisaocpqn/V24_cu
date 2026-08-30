@@ -8,9 +8,9 @@ public class Wedding : IDisposable
 {
 	private readonly string 婚宴厅名 = string.Empty;
 
-	private readonly Players 新郎;
+	private readonly Players _groom;
 
-	private readonly Players 新娘;
+	private readonly Players _bride;
 
 	private readonly DateTime kssj;
 
@@ -46,13 +46,13 @@ public class Wedding : IDisposable
 
 	private System.Timers.Timer 开始计时器;
 
-	private System.Timers.Timer 新娘入场计时器;
+	private System.Timers.Timer _bride入场计时器;
 
 	private System.Timers.Timer 致辞计时器;
 
-	private System.Timers.Timer 提问新娘计时器;
+	private System.Timers.Timer 提问_bride计时器;
 
-	private System.Timers.Timer 提问新郎计时器;
+	private System.Timers.Timer 提问_groom计时器;
 
 	private System.Timers.Timer 回答结果计时器;
 
@@ -73,13 +73,13 @@ public class Wedding : IDisposable
 	// Nghiệp vụ: timer bắt đầu nghi lễ cưới.
 	public System.Timers.Timer StartCeremonyTimer { get => 开始计时器; set => 开始计时器 = value; }
 	// Nghiệp vụ: timer điều phối cô dâu tiến vào lễ đường.
-	public System.Timers.Timer BrideEntranceTimer { get => 新娘入场计时器; set => 新娘入场计时器 = value; }
+	public System.Timers.Timer BrideEntranceTimer { get => _bride入场计时器; set => _bride入场计时器 = value; }
 	// Nghiệp vụ: timer điều phối phần phát biểu trong nghi lễ.
 	public System.Timers.Timer SpeechTimer { get => 致辞计时器; set => 致辞计时器 = value; }
 	// Nghiệp vụ: timer đặt câu hỏi cho cô dâu.
-	public System.Timers.Timer BrideQuestionTimer { get => 提问新娘计时器; set => 提问新娘计时器 = value; }
+	public System.Timers.Timer BrideQuestionTimer { get => 提问_bride计时器; set => 提问_bride计时器 = value; }
 	// Nghiệp vụ: timer đặt câu hỏi cho chú rể.
-	public System.Timers.Timer GroomQuestionTimer { get => 提问新郎计时器; set => 提问新郎计时器 = value; }
+	public System.Timers.Timer GroomQuestionTimer { get => 提问_groom计时器; set => 提问_groom计时器 = value; }
 	// Nghiệp vụ: timer xử lý kết quả trả lời trong nghi lễ.
 	public System.Timers.Timer AnswerResultTimer { get => 回答结果计时器; set => 回答结果计时器 = value; }
 	// Nghiệp vụ: timer điều phối nghi thức trao nhẫn.
@@ -95,14 +95,14 @@ public class Wedding : IDisposable
 	// Nghiệp vụ: timer theo dõi toàn bộ thời lượng phiên cưới.
 	public System.Timers.Timer FullCeremonyTimer => 结束计时器4;
 
-	public Wedding(Players 新郎, Players 新娘, int 地图, int 模式)
+	public Wedding(Players groom, Players bride, int mapId, int mode)
 	{
-		this.新郎 = 新郎;
-		this.新娘 = 新娘;
-		FLD_MAP = 地图;
-		CeremonyMode = 模式;
+		_groom = groom;
+		_bride = bride;
+		FLD_MAP = mapId;
+		CeremonyMode = mode;
 		CeremonyStage = 0;
-		switch (地图)
+		switch (mapId)
 		{
 		case 9001:
 			婚宴厅名 = "华婚殿";
@@ -125,11 +125,11 @@ public class Wedding : IDisposable
 		FullCeremonyTimer.Elapsed += EndWedding;
 		FullCeremonyTimer.Enabled = true;
 		FullCeremonyTimer.AutoReset = true;
-		if (this.新郎.预备申请仪式计时器 != null)
+		if (this._groom.预备申请仪式计时器 != null)
 		{
-			this.新郎.预备申请仪式计时器.Enabled = false;
-			this.新郎.预备申请仪式计时器.Close();
-			this.新郎.预备申请仪式计时器.Dispose();
+			this._groom.预备申请仪式计时器.Enabled = false;
+			this._groom.预备申请仪式计时器.Close();
+			this._groom.预备申请仪式计时器.Dispose();
 		}
 	}
 
@@ -137,7 +137,7 @@ public class Wedding : IDisposable
 	// Nghiệp vụ: kiểm tra chú rể và cô dâu còn trực tuyến trong phiên lễ cưới.
 	public bool IsOnline()
 	{
-		return 新郎.Client != null && 新郎.Client.xunning && 新娘.Client != null && 新娘.Client.xunning;
+		return _groom.Client != null && _groom.Client.xunning && _bride.Client != null && _bride.Client.xunning;
 	}
 
 	// Kết thúc toàn bộ phiên lễ cưới và dọn trạng thái liên quan.
@@ -174,7 +174,7 @@ public class Wedding : IDisposable
 			{
 				World.婚礼list.TryRemove(FLD_MAP, out value2);
 			}
-			Form1.WriteLine(1, "[" + VenueName + "]婚礼全部结束[" + 新郎.UserName + "][ " + 新娘.UserName + "]");
+			Form1.WriteLine(1, "[" + VenueName + "]婚礼全部结束[" + _groom.UserName + "][ " + _bride.UserName + "]");
 			Dispose();
 		}
 		catch
@@ -286,7 +286,7 @@ public class Wedding : IDisposable
 				CeremonyStage = 1;
 			}
 			PreparationStageValue = num;
-			World.BroadcastSystemNotice((num + 59) / 60 + "分钟后," + 新郎.UserName + "和" + 新娘.UserName + "将举行隆重婚礼仪式。参加可用命令 !移动 " + VenueName, 6, "公告");
+			World.BroadcastSystemNotice((num + 59) / 60 + "分钟后," + _groom.UserName + "和" + _bride.UserName + "将举行隆重婚礼仪式。参加可用命令 !移动 " + VenueName, 6, "公告");
 			if (PreparationStageValue > 0)
 			{
 				return;
@@ -308,31 +308,31 @@ public class Wedding : IDisposable
 				if (value.NhanVatToaDo_BanDo == FLD_MAP)
 				{
 					清空行走状态(value);
-					value.SendCouplePrompt(74, 新郎.UserName, 新娘.UserName);
+					value.SendCouplePrompt(74, _groom.UserName, _bride.UserName);
 				}
 			}
 			if (FLD_MAP == 9201)
 			{
-				新郎.移动(-59f, 53f, 15f, 9201);
-				新娘.移动(-48f, -104f, 15f, 9201);
+				_groom.移动(-59f, 53f, 15f, 9201);
+				_bride.移动(-48f, -104f, 15f, 9201);
 			}
 			else if (FLD_MAP == 9101)
 			{
-				新郎.移动(5f, -170f, 15f, 9101);
-				新娘.移动(-5f, 137f, 15f, 9101);
+				_groom.移动(5f, -170f, 15f, 9101);
+				_bride.移动(-5f, 137f, 15f, 9101);
 			}
 			else if (FLD_MAP == 9001)
 			{
-				新郎.移动(-10f, 33f, 15f, 9001);
-				新娘.移动(10f, -101f, 15f, 9001);
+				_groom.移动(-10f, 33f, 15f, 9001);
+				_bride.移动(10f, -101f, 15f, 9001);
 			}
 			int num2 = 100;
 			if (FLD_MAP == 9001 || FLD_MAP == 9101)
 			{
 				num2 = 80;
 			}
-			新郎.SendSystemMessage("仪式正式开始 婚礼进行期间请停止外挂，切勿操作鼠标和键盘。", 6, "月下老人");
-			新娘.SendSystemMessage("仪式正式开始 婚礼进行期间请停止外挂，切勿操作鼠标和键盘。", 6, "月下老人");
+			_groom.SendSystemMessage("仪式正式开始 婚礼进行期间请停止外挂，切勿操作鼠标和键盘。", 6, "月下老人");
+			_bride.SendSystemMessage("仪式正式开始 婚礼进行期间请停止外挂，切勿操作鼠标和键盘。", 6, "月下老人");
 			CeremonyStage = 1;
 			准备计时器.Enabled = false;
 			准备计时器.Close();
@@ -376,7 +376,7 @@ public class Wedding : IDisposable
 				if (value.NhanVatToaDo_BanDo == FLD_MAP)
 				{
 					清空行走状态(value);
-					value.SendCouplePrompt(75, 新郎.UserName, 新娘.UserName);
+					value.SendCouplePrompt(75, _groom.UserName, _bride.UserName);
 				}
 			}
 			int num = 30;
@@ -430,7 +430,7 @@ public class Wedding : IDisposable
 				if (value.NhanVatToaDo_BanDo == FLD_MAP)
 				{
 					清空行走状态(value);
-					value.SendCouplePrompt(76, 新郎.UserName, 新娘.UserName);
+					value.SendCouplePrompt(76, _groom.UserName, _bride.UserName);
 				}
 			}
 			BrideEntranceTimer.Enabled = false;
@@ -475,7 +475,7 @@ public class Wedding : IDisposable
 				if (value.NhanVatToaDo_BanDo == FLD_MAP)
 				{
 					清空行走状态(value);
-					value.SendCouplePrompt(77, 新郎.UserName, 新娘.UserName, 1);
+					value.SendCouplePrompt(77, _groom.UserName, _bride.UserName, 1);
 				}
 			}
 			SpeechTimer.Enabled = false;
@@ -509,7 +509,7 @@ public class Wedding : IDisposable
 				CeremonyEndTimer1.Enabled = true;
 				CeremonyEndTimer1.AutoReset = true;
 			}
-			else if (新郎.CauTraLoiChoCauHoiCuaNguoiChungHon == 1)
+			else if (_groom.CauTraLoiChoCauHoiCuaNguoiChungHon == 1)
 			{
 				CeremonyStage = 5;
 				foreach (Players value in World.allConnectedChars.Values)
@@ -517,7 +517,7 @@ public class Wedding : IDisposable
 					if (value.NhanVatToaDo_BanDo == FLD_MAP)
 					{
 						清空行走状态(value);
-						value.SendCouplePrompt(77, 新郎.UserName, 新娘.UserName, 2);
+						value.SendCouplePrompt(77, _groom.UserName, _bride.UserName, 2);
 					}
 				}
 				GroomQuestionTimer.Enabled = false;
@@ -529,7 +529,7 @@ public class Wedding : IDisposable
 				BrideQuestionTimer.Enabled = true;
 				BrideQuestionTimer.AutoReset = true;
 			}
-			else if (新郎.CauTraLoiChoCauHoiCuaNguoiChungHon == 0)
+			else if (_groom.CauTraLoiChoCauHoiCuaNguoiChungHon == 0)
 			{
 				CeremonyStage = 11;
 				foreach (Players value2 in World.allConnectedChars.Values)
@@ -537,7 +537,7 @@ public class Wedding : IDisposable
 					if (value2.NhanVatToaDo_BanDo == FLD_MAP)
 					{
 						清空行走状态(value2);
-						value2.SendCouplePrompt(83, 新郎.UserName, 新娘.UserName);
+						value2.SendCouplePrompt(83, _groom.UserName, _bride.UserName);
 					}
 				}
 				GroomQuestionTimer.Enabled = false;
@@ -555,14 +555,14 @@ public class Wedding : IDisposable
 				{
 					return;
 				}
-				if (新郎.CauTraLoiChoCauHoiCuaNguoiChungHon == 2)
+				if (_groom.CauTraLoiChoCauHoiCuaNguoiChungHon == 2)
 				{
 					foreach (Players value3 in World.allConnectedChars.Values)
 					{
 						if (value3.NhanVatToaDo_BanDo == FLD_MAP)
 						{
 							清空行走状态(value3);
-							value3.SendCouplePrompt(77, 新郎.UserName, 新娘.UserName, 2);
+							value3.SendCouplePrompt(77, _groom.UserName, _bride.UserName, 2);
 						}
 					}
 					GroomQuestionTimer.Enabled = false;
@@ -581,7 +581,7 @@ public class Wedding : IDisposable
 					if (value4.NhanVatToaDo_BanDo == FLD_MAP)
 					{
 						清空行走状态(value4);
-						value4.SendCouplePrompt(83, 新郎.UserName, 新娘.UserName);
+						value4.SendCouplePrompt(83, _groom.UserName, _bride.UserName);
 					}
 				}
 				BrideQuestionTimer.Enabled = false;
@@ -616,7 +616,7 @@ public class Wedding : IDisposable
 				CeremonyEndTimer1.Enabled = true;
 				CeremonyEndTimer1.AutoReset = true;
 			}
-			else if (新娘.CauTraLoiChoCauHoiCuaNguoiChungHon == 1)
+			else if (_bride.CauTraLoiChoCauHoiCuaNguoiChungHon == 1)
 			{
 				CeremonyStage = 6;
 				foreach (Players value2 in World.allConnectedChars.Values)
@@ -624,7 +624,7 @@ public class Wedding : IDisposable
 					if (value2.NhanVatToaDo_BanDo == FLD_MAP)
 					{
 						清空行走状态(value2);
-						value2.SendCouplePrompt(78, 新郎.UserName, 新娘.UserName);
+						value2.SendCouplePrompt(78, _groom.UserName, _bride.UserName);
 						if (value2.TrangThaiBatThuongCuaThanNu.ContainsKey(242))
 						{
 				value2.TrangThaiBatThuongCuaThanNu[242].ClearGoddessStatus();
@@ -642,10 +642,10 @@ public class Wedding : IDisposable
 					}
 				}
 				颁发婚礼奖励();
-				新郎.UpdatePlayerData(新郎);
-				新娘.UpdatePlayerData(新娘);
-				新娘.BroadcastPlayerData();
-				新郎.BroadcastPlayerData();
+				_groom.UpdatePlayerData(_groom);
+				_bride.UpdatePlayerData(_bride);
+				_bride.BroadcastPlayerData();
+				_groom.BroadcastPlayerData();
 				BrideQuestionTimer.Enabled = false;
 				BrideQuestionTimer.Close();
 				BrideQuestionTimer.Dispose();
@@ -655,7 +655,7 @@ public class Wedding : IDisposable
 				AnswerResultTimer.Enabled = true;
 				AnswerResultTimer.AutoReset = true;
 			}
-			else if (新娘.CauTraLoiChoCauHoiCuaNguoiChungHon == 0)
+			else if (_bride.CauTraLoiChoCauHoiCuaNguoiChungHon == 0)
 			{
 				CeremonyStage = 11;
 				foreach (Players value3 in World.allConnectedChars.Values)
@@ -663,7 +663,7 @@ public class Wedding : IDisposable
 					if (value3.NhanVatToaDo_BanDo == FLD_MAP)
 					{
 						清空行走状态(value3);
-						value3.SendCouplePrompt(83, 新郎.UserName, 新娘.UserName);
+						value3.SendCouplePrompt(83, _groom.UserName, _bride.UserName);
 					}
 				}
 				BrideQuestionTimer.Enabled = false;
@@ -681,14 +681,14 @@ public class Wedding : IDisposable
 				{
 					return;
 				}
-				if (新娘.CauTraLoiChoCauHoiCuaNguoiChungHon == 2)
+				if (_bride.CauTraLoiChoCauHoiCuaNguoiChungHon == 2)
 				{
 					foreach (Players value4 in World.allConnectedChars.Values)
 					{
 						if (value4.NhanVatToaDo_BanDo == FLD_MAP)
 						{
 							清空行走状态(value4);
-							value4.SendCouplePrompt(78, 新郎.UserName, 新娘.UserName);
+							value4.SendCouplePrompt(78, _groom.UserName, _bride.UserName);
 						}
 					}
 					颁发婚礼奖励();
@@ -708,7 +708,7 @@ public class Wedding : IDisposable
 					if (value5.NhanVatToaDo_BanDo == FLD_MAP)
 					{
 						清空行走状态(value5);
-						value5.SendCouplePrompt(83, 新郎.UserName, 新娘.UserName);
+						value5.SendCouplePrompt(83, _groom.UserName, _bride.UserName);
 					}
 				}
 				BrideQuestionTimer.Enabled = false;
@@ -754,7 +754,7 @@ public class Wedding : IDisposable
 				if (value.NhanVatToaDo_BanDo == FLD_MAP)
 				{
 					清空行走状态(value);
-					value.SendCouplePrompt(79, 新郎.UserName, 新娘.UserName);
+					value.SendCouplePrompt(79, _groom.UserName, _bride.UserName);
 				}
 			}
 			AnswerResultTimer.Enabled = false;
@@ -799,7 +799,7 @@ public class Wedding : IDisposable
 				if (value.NhanVatToaDo_BanDo == FLD_MAP)
 				{
 					清空行走状态(value);
-					value.SendCouplePrompt(80, 新郎.UserName, 新娘.UserName);
+					value.SendCouplePrompt(80, _groom.UserName, _bride.UserName);
 				}
 			}
 			RingExchangeTimer.Enabled = false;
@@ -844,7 +844,7 @@ public class Wedding : IDisposable
 				if (value.NhanVatToaDo_BanDo == FLD_MAP)
 				{
 					清空行走状态(value);
-					value.SendCouplePrompt(81, 新郎.UserName, 新娘.UserName);
+					value.SendCouplePrompt(81, _groom.UserName, _bride.UserName);
 				}
 			}
 			int num = 30;
@@ -883,7 +883,7 @@ public class Wedding : IDisposable
 				if (value.NhanVatToaDo_BanDo == FLD_MAP)
 				{
 					清空行走状态(value);
-					value.SendCouplePrompt(82, 新郎.UserName, 新娘.UserName);
+					value.SendCouplePrompt(82, _groom.UserName, _bride.UserName);
 				}
 			}
 			CeremonyEndTimer1.Enabled = false;
@@ -944,53 +944,53 @@ public class Wedding : IDisposable
 	{
 		try
 		{
-			LoaiVatPham 物品类2 = 新郎.GetInventoryItem(1000000416);
+			LoaiVatPham 物品类2 = _groom.GetInventoryItem(1000000416);
 			if (物品类2 != null)
 			{
-				新郎.xemoveItem(物品类2.物品位置, 1);
+				_groom.xemoveItem(物品类2.物品位置, 1);
 			}
-			LoaiVatPham 物品类3 = 新娘.GetInventoryItem(1000000416);
+			LoaiVatPham 物品类3 = _bride.GetInventoryItem(1000000416);
 			if (物品类3 != null)
 			{
-				新娘.xemoveItem(物品类3.物品位置, 1);
+				_bride.xemoveItem(物品类3.物品位置, 1);
 			}
-			int num = 新郎.GetInventoryEmptySlot(新郎);
+			int num = _groom.GetInventoryEmptySlot(_groom);
 			if (num != -1)
 			{
-				新郎.AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000415), num, BitConverter.GetBytes(1), new byte[60]);
+				_groom.AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000415), num, BitConverter.GetBytes(1), new byte[60]);
 			}
-			int num2 = 新郎.GetInventoryEmptySlot(新郎);
+			int num2 = _groom.GetInventoryEmptySlot(_groom);
 			if (num2 != -1)
 			{
-				新郎.AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000200), num2, BitConverter.GetBytes(1), new byte[60]);
+				_groom.AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000200), num2, BitConverter.GetBytes(1), new byte[60]);
 			}
-			int num3 = 新郎.GetInventoryEmptySlot(新郎);
+			int num3 = _groom.GetInventoryEmptySlot(_groom);
 			if (num3 != -1)
 			{
-				新郎.AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000213), num3, BitConverter.GetBytes(1), new byte[60]);
+				_groom.AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000213), num3, BitConverter.GetBytes(1), new byte[60]);
 			}
-			int num4 = 新娘.GetInventoryEmptySlot(新娘);
+			int num4 = _bride.GetInventoryEmptySlot(_bride);
 			if (num4 != -1)
 			{
-				新娘.AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000415), num4, BitConverter.GetBytes(1), new byte[60]);
+				_bride.AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000415), num4, BitConverter.GetBytes(1), new byte[60]);
 			}
-			int num5 = 新娘.GetInventoryEmptySlot(新娘);
+			int num5 = _bride.GetInventoryEmptySlot(_bride);
 			if (num5 != -1)
 			{
-				新娘.AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000200), num5, BitConverter.GetBytes(1), new byte[60]);
+				_bride.AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000200), num5, BitConverter.GetBytes(1), new byte[60]);
 			}
-			int num6 = 新娘.GetInventoryEmptySlot(新娘);
+			int num6 = _bride.GetInventoryEmptySlot(_bride);
 			if (num6 != -1)
 			{
-				新娘.AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000213), num6, BitConverter.GetBytes(1), new byte[60]);
+				_bride.AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000213), num6, BitConverter.GetBytes(1), new byte[60]);
 			}
 			DateTime now = DateTime.Now;
-			新郎.FLD_NgayKyNiemKetHon = now;
-			新娘.FLD_NgayKyNiemKetHon = now;
-			新郎.DaKetHonHayChua = 1;
-			新娘.DaKetHonHayChua = 1;
-			新郎.KhacChuTrenNhan = 新娘.UserName + ",我爱你一生一世!!!";
-			新娘.KhacChuTrenNhan = 新郎.UserName + ",我爱你一生一世!!!";
+			_groom.FLD_NgayKyNiemKetHon = now;
+			_bride.FLD_NgayKyNiemKetHon = now;
+			_groom.DaKetHonHayChua = 1;
+			_bride.DaKetHonHayChua = 1;
+			_groom.KhacChuTrenNhan = _bride.UserName + ",我爱你一生一世!!!";
+			_bride.KhacChuTrenNhan = _groom.UserName + ",我爱你一生一世!!!";
 		}
 		catch
 		{
@@ -1006,13 +1006,13 @@ public class Wedding : IDisposable
 	// Chinese wrapper tương thích cho timer bắt đầu lễ cưới.
 	public void 开始时间结束事件(object source, ElapsedEventArgs e) => HandleStartTimeout(source, e);
 	// Chinese wrapper tương thích cho timer cô dâu tiến vào.
-	public void 新娘入场时间结束事件(object source, ElapsedEventArgs e) => HandleBrideEntranceTimeout(source, e);
+	public void _bride入场时间结束事件(object source, ElapsedEventArgs e) => HandleBrideEntranceTimeout(source, e);
 	// Chinese wrapper tương thích cho timer phát biểu.
 	public void 致辞时间结束事件(object source, ElapsedEventArgs e) => HandleSpeechTimeout(source, e);
 	// Chinese wrapper tương thích cho timer hỏi chú rể.
-	public void 提问新郎时间结束事件(object source, ElapsedEventArgs e) => HandleGroomQuestionTimeout(source, e);
+	public void 提问_groom时间结束事件(object source, ElapsedEventArgs e) => HandleGroomQuestionTimeout(source, e);
 	// Chinese wrapper tương thích cho timer hỏi cô dâu.
-	public void 提问新娘时间结束事件(object source, ElapsedEventArgs e) => HandleBrideQuestionTimeout(source, e);
+	public void 提问_bride时间结束事件(object source, ElapsedEventArgs e) => HandleBrideQuestionTimeout(source, e);
 	// Chinese wrapper tương thích cho timer trả lời.
 	public void 回答时间结束事件(object source, ElapsedEventArgs e) => HandleAnswerTimeout(source, e);
 	// Chinese wrapper tương thích cho nghi thức trao nhẫn.
@@ -1034,12 +1034,12 @@ public class Wedding : IDisposable
 		try
 		{
 			CeremonyStage = 0;
-			新郎.婚礼地图 = 0;
-			新郎.婚礼入场券 = 0;
-			新郎.WeddingMode = 0;
-			新娘.婚礼地图 = 0;
-			新娘.婚礼入场券 = 0;
-			新娘.WeddingMode = 0;
+			_groom.WeddingMapId = 0;
+			_groom.婚礼入场券 = 0;
+			_groom.WeddingMode = 0;
+			_bride.WeddingMapId = 0;
+			_bride.婚礼入场券 = 0;
+			_bride.WeddingMode = 0;
 			if (准备计时器 != null)
 			{
 				准备计时器.Enabled = false;
