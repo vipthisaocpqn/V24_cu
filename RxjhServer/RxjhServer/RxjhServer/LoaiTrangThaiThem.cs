@@ -379,21 +379,21 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateSkillsAndStatus();
 						break;
 					case 601101:
-						Play.行走状态(BitConverter.GetBytes(FLD_PID), 1);
+						Play.UpdateCharacterMovementState(BitConverter.GetBytes(FLD_PID), 1);
 						Play.MovementStateId = 1;
 						Play.DanhSachTrangThaiThem.TryRemove(FLD_PID, out value);
 						Play.ApplyStatusEffect(BitConverter.GetBytes(FLD_PID), 0, 0);
 						Play.更新移动速度();
 						break;
 					case 601102:
-						Play.行走状态(BitConverter.GetBytes(FLD_PID), 1);
+						Play.UpdateCharacterMovementState(BitConverter.GetBytes(FLD_PID), 1);
 						Play.MovementStateId = 1;
 						Play.DanhSachTrangThaiThem.TryRemove(FLD_PID, out value);
 						Play.ApplyStatusEffect(BitConverter.GetBytes(FLD_PID), 0, 0);
 						Play.更新移动速度();
 						break;
 					case 601103:
-						Play.行走状态(BitConverter.GetBytes(FLD_PID), 1);
+						Play.UpdateCharacterMovementState(BitConverter.GetBytes(FLD_PID), 1);
 						Play.MovementStateId = 1;
 						Play.DanhSachTrangThaiThem.TryRemove(FLD_PID, out value);
 						Play.ApplyStatusEffect(BitConverter.GetBytes(FLD_PID), 0, 0);
@@ -445,15 +445,15 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.ConThinhNoCuaThanNu = false;
 						break;
 					case 700401:
-						Play.行走状态人物灵兽(BitConverter.GetBytes(FLD_PID), 1);
+						Play.UpdatePetMovementState(BitConverter.GetBytes(FLD_PID), 1);
 						Play.状态效果人物灵兽(BitConverter.GetBytes(FLD_PID), 0, 300000);
 						break;
 					case 700402:
-						Play.行走状态人物灵兽(BitConverter.GetBytes(FLD_PID), 1);
+						Play.UpdatePetMovementState(BitConverter.GetBytes(FLD_PID), 1);
 						Play.状态效果人物灵兽(BitConverter.GetBytes(FLD_PID), 0, 300000);
 						break;
 					case 700403:
-						Play.行走状态人物灵兽(BitConverter.GetBytes(FLD_PID), 1);
+						Play.UpdatePetMovementState(BitConverter.GetBytes(FLD_PID), 1);
 						Play.状态效果人物灵兽(BitConverter.GetBytes(FLD_PID), 0, 300000);
 						break;
 					case 700350:
@@ -490,7 +490,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.更新攻击速度();
 						break;
 					case 1001101:
-						Play.行走状态(BitConverter.GetBytes(FLD_PID), 1);
+						Play.UpdateCharacterMovementState(BitConverter.GetBytes(FLD_PID), 1);
 						Play.MovementStateId = 1;
 						Play.DanhSachTrangThaiThem.TryRemove(FLD_PID, out value);
 						Play.ApplyStatusEffect(BitConverter.GetBytes(FLD_PID), 0, 0);
@@ -522,19 +522,19 @@ public class LoaiTrangThaiThem : IDisposable
 						if (Play.GetAddState(1001101))
 						{
 							Play.MovementStateId = 6;
-							Play.行走状态(BitConverter.GetBytes(1001101), 6);
+							Play.UpdateCharacterMovementState(BitConverter.GetBytes(1001101), 6);
 							Play.最大移动速度 = 78f;
 						}
 						else if (Play.GetAddState(1001102))
 						{
 							Play.MovementStateId = 7;
-							Play.行走状态(BitConverter.GetBytes(1001102), 7);
+							Play.UpdateCharacterMovementState(BitConverter.GetBytes(1001102), 7);
 							Play.最大移动速度 = 90f;
 						}
 						else
 						{
 							Play.MovementStateId = 1;
-							Play.行走状态(BitConverter.GetBytes(1001101), 1);
+							Play.UpdateCharacterMovementState(BitConverter.GetBytes(1001101), 1);
 							Play.最大移动速度 = 50f;
 						}
 						Play.ApplyStatusEffect(BitConverter.GetBytes(FLD_PID), 0, 0);
@@ -543,26 +543,26 @@ public class LoaiTrangThaiThem : IDisposable
 						if (Play.GetAddState(1001101))
 						{
 							Play.MovementStateId = 6;
-							Play.行走状态(BitConverter.GetBytes(1001101), 6);
+							Play.UpdateCharacterMovementState(BitConverter.GetBytes(1001101), 6);
 							Play.最大移动速度 = 78f;
 						}
 						else if (Play.GetAddState(1001102))
 						{
 							Play.MovementStateId = 7;
-							Play.行走状态(BitConverter.GetBytes(1001102), 7);
+							Play.UpdateCharacterMovementState(BitConverter.GetBytes(1001102), 7);
 							Play.最大移动速度 = 90f;
 						}
 						else
 						{
 							Play.MovementStateId = 1;
-							Play.行走状态(BitConverter.GetBytes(1001101), 1);
+							Play.UpdateCharacterMovementState(BitConverter.GetBytes(1001101), 1);
 							Play.最大移动速度 = 50f;
 							Play.更新移动速度();
 						}
 						Play.ApplyStatusEffect(BitConverter.GetBytes(FLD_PID), 0, 0);
 						break;
 					case 1001102:
-						Play.行走状态(BitConverter.GetBytes(FLD_PID), 1);
+						Play.UpdateCharacterMovementState(BitConverter.GetBytes(FLD_PID), 1);
 						Play.MovementStateId = 1;
 						Play.DanhSachTrangThaiThem.TryRemove(FLD_PID, out value);
 						Play.ApplyStatusEffect(BitConverter.GetBytes(FLD_PID), 0, 0);

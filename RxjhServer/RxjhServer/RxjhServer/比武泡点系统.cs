@@ -53,7 +53,7 @@ public class 比武泡点系统 : IDisposable
 			int num = (_countdownSeconds = (int)_startDeadline.Subtract(DateTime.Now).TotalSeconds);
 			foreach (Players value in World.allConnectedChars.Values)
 			{
-				if (value.NhanVatToaDo_BanDo != 101 || !value.检查玩家是否在挂机双倍区域(value))
+				if (value.NhanVatToaDo_BanDo != 101 || !value.IsInOfflineDoubleExperienceArea(value))
 				{
 					value.SendOtherActivityCountdown(num);
 					value.SendSystemMessage("要参加比武泡点的请速去泫勃派南门擂台", 10, "系统提示");
@@ -92,7 +92,7 @@ public class 比武泡点系统 : IDisposable
 			int num = (_roundCountdownSeconds = (int)_roundDeadline.Subtract(DateTime.Now).TotalSeconds);
 			foreach (Players value in World.allConnectedChars.Values)
 			{
-				if (value.NhanVatToaDo_BanDo == 101 && value.检查玩家是否在挂机双倍区域(value))
+				if (value.NhanVatToaDo_BanDo == 101 && value.IsInOfflineDoubleExperienceArea(value))
 				{
 					value.SendOtherActivityCountdown(num);
 				}
@@ -158,7 +158,7 @@ public class 比武泡点系统 : IDisposable
 		}
 		foreach (Players value in World.allConnectedChars.Values)
 		{
-			if (value.检查玩家是否在挂机双倍区域(value))
+			if (value.IsInOfflineDoubleExperienceArea(value))
 			{
 				value.MoveCharacter(401f, 1366f, 15f, 101);
 				value.SetPvpMode(0);

@@ -5788,6 +5788,12 @@ Exit criteria:
 - Scope: added documented English bridges `IsInOfflineDoubleExperienceArea`, `ApplyCharacterPotionEffect` and `SendAutoPlayMovementPacket`, then migrated 21 callers.
 - Compatibility: preserved offline double-experience rules, potion item IDs, movement coordinates/distance and legacy implementations; no SQL/schema, protocol command, packet or Lua export changes.
 - Verification: audited 21 English callers, 3 remaining area-check callers reserved for the adjacent arena workflow, bridge direction and paired Debug|x86 builds.
+
+### GS movement-state and arena-area caller canonicalization I
+
+- Scope: added documented `UpdateCharacterMovementState` and `UpdatePetMovementState` bridges and migrated 23 callers, including the remaining arena area checks.
+- Compatibility: preserved movement-state payload bytes, state IDs, area rules, Chinese implementations and all packet/protocol/data surfaces.
+- Verification: confirmed zero direct callers for `行走状态` and `行走状态人物灵兽`, checked bridge direction and passed paired Debug|x86 builds.
 ### LoginServer ticket red-text state canonicalization I
 
 - Scope: introduced English canonical storage/property `TicketRedTextEnabled` and migrated all four LoginServer runtime callers.

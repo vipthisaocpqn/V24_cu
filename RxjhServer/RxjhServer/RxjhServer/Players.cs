@@ -84579,6 +84579,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
     // Nghiệp vụ: kiểm tra nhân vật có đang ở vùng được hưởng nhân đôi khi offline hay không.
     public bool IsInOfflineDoubleExperienceArea(Players player) => 检查玩家是否在挂机双倍区域(player);
 
+    // Nghiệp vụ: cập nhật trạng thái di chuyển của nhân vật bằng packet trạng thái hiện hữu.
+    public void UpdateCharacterMovementState(byte[] packetData, int stateId) => 行走状态(packetData, stateId);
+
+    // Nghiệp vụ: cập nhật trạng thái di chuyển của linh thú theo mã trạng thái hiện hữu.
+    public void UpdatePetMovementState(byte[] petId, int stateId) => 行走状态人物灵兽(petId, stateId);
+
     // Nghiệp vụ: áp dụng hiệu ứng sử dụng thuốc hồi phục cho nhân vật.
     public void ApplyCharacterPotionEffect(int itemId) => 吃药效果(itemId);
 
