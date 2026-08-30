@@ -93,13 +93,13 @@ public class EvePVPClass : IDisposable
 			}
 			if (kssjint <= 0)
 			{
-				if (PlayerA.检查玩家是否在对练区内(PlayerA))
+				if (PlayerA.IsInPvpTrainingArea(PlayerA))
 				{
-					PlayerA.移动(120f, 0f, 15f, 2301);
+					PlayerA.MoveCharacter(120f, 0f, 15f, 2301);
 				}
-				if (PlayerB.检查玩家是否在对练区内(PlayerB))
+				if (PlayerB.IsInPvpTrainingArea(PlayerB))
 				{
-					PlayerB.移动(120f, 0f, 15f, 2301);
+					PlayerB.MoveCharacter(120f, 0f, 15f, 2301);
 				}
 				PlayerA.SendSystemMessage("开始计分...", 6, "公告");
 				PlayerB.SendSystemMessage("开始计分...", 6, "公告");
@@ -286,7 +286,7 @@ public class EvePVPClass : IDisposable
 				DBA.ExeSqlCommand(string.Format("INSExT INTO 血战记录 (场地代号,A玩家,B玩家,A杀人数,B杀人数,A逃跑次数,B逃跑次数,A获得元宝,B获得元宝,比赛结果,分区)values({0},'{1}','{2}',{3},{4},{5},{6},{7},{8},'{9}','{10}')", 90, PlayerA.UserName, PlayerB.UserName, PlayerA.PVPScore, PlayerB.PVPScore, PlayerA.SoLanChayTronTrongPVP, PlayerB.SoLanChayTronTrongPVP, 0, num, PlayerB.UserName + " 获胜", World.MaPhanKhu), "GameLog");
 				xxjhClass.Set个人荣誉数据(4, PlayerB.UserName, PlayerB.Player_Job, PlayerB.Player_Level, PlayerB.Player_Zx, PlayerB.TenBangHoi, string.Empty, PlayerB.PVPScore, PlayerB.ID_KhuVucNhanVat);
 			}
-			int num2 = World.计算玩家下注结果(PlayerA.PVPScore, PlayerB.PVPScore, 90);
+			int num2 = World.CalculatePlayerBetResult(PlayerA.PVPScore, PlayerB.PVPScore, 90);
 			foreach (Players value9 in World.allConnectedChars.Values)
 			{
 				if (!value9.Client.IsOfflineTraining)
@@ -365,11 +365,11 @@ public class EvePVPClass : IDisposable
 			{
 				return;
 			}
-			if (PlayerA.检查玩家是否在对练区内(PlayerA))
+			if (PlayerA.IsInPvpTrainingArea(PlayerA))
 			{
 				if (PlayerA.CheDoPKCuaNhanVat != 2)
 				{
-					PlayerA.切换PK模式(2);
+					PlayerA.SetPvpMode(2);
 				}
 			}
 			else
@@ -402,13 +402,13 @@ public class EvePVPClass : IDisposable
 					PlayerA.SendSystemMessage("你已累计逃跑" + PlayerA.SoLanChayTronTrongPVP + "次,超过" + World.允许逃跑次数 + "次后每次逃跑将扣除一分。分数为零将扣除元宝或金钱！", 13, "系统警告");
 				}
 				PlayerA.SoLanChayTronTrongPVP++;
-				PlayerA.移动(120f, 0f, 15f, 2301);
+				PlayerA.MoveCharacter(120f, 0f, 15f, 2301);
 			}
-			if (PlayerB.检查玩家是否在对练区内(PlayerB))
+			if (PlayerB.IsInPvpTrainingArea(PlayerB))
 			{
 				if (PlayerB.CheDoPKCuaNhanVat != 2)
 				{
-					PlayerB.切换PK模式(2);
+					PlayerB.SetPvpMode(2);
 				}
 			}
 			else
@@ -441,13 +441,13 @@ public class EvePVPClass : IDisposable
 					PlayerB.SendSystemMessage("你已累计逃跑" + PlayerB.SoLanChayTronTrongPVP + "次,超过" + World.允许逃跑次数 + "次后每次逃跑将扣除一分。分数为零将扣除元宝或金钱！", 13, "警告");
 				}
 				PlayerB.SoLanChayTronTrongPVP++;
-				PlayerB.移动(120f, 0f, 15f, 2301);
+				PlayerB.MoveCharacter(120f, 0f, 15f, 2301);
 			}
 			foreach (Players value in World.allConnectedChars.Values)
 			{
 				if (value.NhanVatToaDo_BanDo == 2301 && value.ID_ToanServerCuaNhanVat != PlayerA.ID_ToanServerCuaNhanVat && value.ID_ToanServerCuaNhanVat != PlayerB.ID_ToanServerCuaNhanVat)
 				{
-					value.移动(-75f, 15f, 15f, 1201);
+					value.MoveCharacter(-75f, 15f, 15f, 1201);
 				}
 			}
 		}
@@ -496,8 +496,8 @@ public class EvePVPClass : IDisposable
 		{
 			if (value.NhanVatToaDo_BanDo == 2301)
 			{
-				value.移动(-75f, 15f, 15f, 1201);
-				value.切换PK模式(0);
+				value.MoveCharacter(-75f, 15f, 15f, 1201);
+				value.SetPvpMode(0);
 			}
 		}
 		PlayerA = null;

@@ -5662,6 +5662,12 @@ Exit criteria:
 - Scope: added English canonical methods for profession coefficients, enhancement probabilities, recharge/honor rankings and guild battle data; migrated 20 startup/admin callers in `Form1`.
 - Compatibility: retained Chinese loader implementations and wrappers; preserved initialization order, ranking semantics, SQL/schema, protocol command strings and Lua exports.
 - Verification: audited Chinese caller residue, wrapper direction, recursion, overloads and substring collisions; paired Debug|x86 builds passed.
+
+### GS event/PVP caller canonicalization I
+
+- Scope: migrated 23 event/PVP callers for training-area checks, movement, PK mode, bet calculation, faction-war rewards/removal, event respawn and monster cleanup to English methods.
+- Compatibility: retained Chinese implementations and compatibility wrappers; preserved event parameters, command strings, packet payloads, SQL/schema and Lua exports.
+- Verification: audited comments, wrapper direction, recursion, overloads, substring collisions and Chinese caller residue; paired Debug|x86 builds passed.
 ### LoginServer ticket red-text state canonicalization I
 
 - Scope: introduced English canonical storage/property `TicketRedTextEnabled` and migrated all four LoginServer runtime callers.

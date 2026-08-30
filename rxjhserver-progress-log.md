@@ -2715,3 +2715,4 @@ GS PlayersBes movement/effect state caller canonicalization I: migrated 19 movem
 GS PlayersBes inventory/QiGong/PVP method caller canonicalization I: migrated 15 related callers to English canonical methods; paired GS/LS builds passed.
 GS PlayersBes effect/inventory caller canonicalization II: migrated 20 internal callers to English canonical methods; Chinese wrappers and protocol/data surfaces preserved; verification/build in progress.
 GS startup/ranking loader caller canonicalization I: added English canonical loader/ranking methods and migrated 20 `Form1` startup/admin callers; paired GS/LS Debug|x86 builds passed.
+GS event/PVP caller canonicalization I: migrated 23 event/PVP callers to English canonical methods; preserved Chinese wrappers and protocol/data surfaces; paired builds passed.

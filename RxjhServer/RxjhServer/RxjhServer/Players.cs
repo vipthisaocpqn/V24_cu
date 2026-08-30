@@ -84571,6 +84571,17 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
     // wrapper tương thích cho API PK legacy.
     // wrapper tương thích cho API chuyển chế độ PVP legacy.
+    // Nghiệp vụ: kiểm tra nhân vật có đang ở khu vực đối luyện PVP hay không.
+    public bool IsInPvpTrainingArea(Players player) => 检查玩家是否在对练区内(player);
+    // Nghiệp vụ: di chuyển nhân vật tới tọa độ đích trong bản đồ event.
+    public void MoveCharacter(float x, float y, float z, int map) => 移动(x, y, z, map);
+    // Nghiệp vụ: đưa nhân vật ra khỏi trạng thái tham gia faction war.
+    public void RemoveFromFactionWar() => 移出势力战();
+    // Nghiệp vụ: di chuyển nhân vật sau khi chết tới vị trí hồi sinh của event.
+    public void MoveAfterDeath(float x, float y, float z, int map) => 死亡移动(x, y, z, map);
+    // Nghiệp vụ: cấp phần thưởng event theo nhóm phần thưởng được chỉ định.
+    public void GrantEventReward(int category) => 活动奖励系统(category);
+    // wrapper tương thích cho API Chinese chuyển chế độ PK.
     public void 切换PK模式(int PK) => SetPvpModeCore(PK);
     // wrapper tương thích cho API phần thưởng lên cấp legacy.
     // Nghiệp vụ: Trao thưởng lên cấp cho nhân vật theo trạng thái gameplay.

@@ -205,7 +205,7 @@ public class EventClass : IDisposable
 						World.势力战邪派参战人数++;
 					}
 					势力战系统.SendFactionWarStartData(value2);
-					势力战系统.发送势力战自动开PK模式数据(value2);
+					势力战系统.SendFactionWarAutoPkData(value2);
 					value2.UpdatePlayerData(value2);
 				}
 			}
@@ -264,7 +264,7 @@ public class EventClass : IDisposable
 				势力战系统.SendFactionWarPlayersAndScore(value);
 				势力战系统.SendFactionWarRecord(value);
 				势力战系统.SendFactionWarRemainingTime(value, num / 60);
-					势力战系统.发送势力战自动开PK模式数据(value);
+					势力战系统.SendFactionWarAutoPkData(value);
 				}
 			}
 			if (num <= 0)
@@ -282,7 +282,7 @@ public class EventClass : IDisposable
 				{
 					foreach (NpcClass item in _eventNpcs)
 					{
-						World.删除指定地图指定类型怪物(801, item.FLD_PID);
+						World.xemoveEventMonstersByMapAndType(801, item.FLD_PID);
 					}
 					_eventNpcs.Clear();
 				}
@@ -379,7 +379,7 @@ public class EventClass : IDisposable
 						xxjhClass.CreateFactionPowerHonor(value2.UserName, value2.TenBangHoi, value2.Player_Zx, value2.Player_Level, value2.Player_Job, value2.Player_Job_leve, value.玩家杀怪分数 + value.玩家杀人分数, value2.ID_KhuVucNhanVat);
 					}
 					value2.SendSystemMessage("恭喜你获得100点势力荣誉点请再接再厉！", 50, "");
-					value2.活动奖励系统(7);
+						value2.GrantEventReward(7);
 				}
 				else
 				{
@@ -393,7 +393,7 @@ public class EventClass : IDisposable
 					{
 						xxjhClass.CreateFactionPowerHonor(value2.UserName, value2.TenBangHoi, value2.Player_Zx, value2.Player_Level, value2.Player_Job, value2.Player_Job_leve, value.玩家杀怪分数 + value.玩家杀人分数, value2.ID_KhuVucNhanVat);
 					}
-					value2.活动奖励系统(8);
+						value2.GrantEventReward(8);
 					value2.SendSystemMessage("恭喜你获得50点势力荣誉点请再接再厉！");
 				}
 			}
@@ -429,7 +429,7 @@ public class EventClass : IDisposable
 			{
 				if (value.NhanVatToaDo_BanDo == 801)
 				{
-					value.移出势力战();
+						value.RemoveFromFactionWar();
 					value.HP_NhanVat = value.NhanVatToiDa_HP;
 					value.UpdateHealthManaSp();
 					value.PlayerDeath = false;
@@ -494,7 +494,7 @@ public class EventClass : IDisposable
 			{
 				if (value.NhanVatToaDo_BanDo == 801)
 				{
-					value.移出势力战();
+						value.RemoveFromFactionWar();
 				}
 			}
 			World.申请势力人物列表.Clear();
@@ -502,7 +502,7 @@ public class EventClass : IDisposable
 			{
 				foreach (NpcClass item in _eventNpcs)
 				{
-					World.删除指定地图指定类型怪物(801, item.FLD_PID);
+						World.xemoveEventMonstersByMapAndType(801, item.FLD_PID);
 				}
 				_eventNpcs.Clear();
 				_eventNpcs = null;
@@ -533,9 +533,9 @@ public class EventClass : IDisposable
 						value2.HP_NhanVat = value2.NhanVatToiDa_HP;
 						value2.UpdateHealthManaSp();
 						value2.PlayerDeath = false;
-						value2.死亡移动(value2.NhanVatToaDo_X, value2.NhanVatToaDo_Y, value2.NhanVatToaDo_Z, value2.NhanVatToaDo_BanDo);
+						value2.MoveAfterDeath(value2.NhanVatToaDo_X, value2.NhanVatToaDo_Y, value2.NhanVatToaDo_Z, value2.NhanVatToaDo_BanDo);
 					}
-					value2.移出势力战();
+						value2.RemoveFromFactionWar();
 				势力战系统.SendFactionWarLowParticipationKick(value2);
 				势力战系统.CloseFactionWarNotice(value2);
 				}
