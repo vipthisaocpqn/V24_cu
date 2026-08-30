@@ -466,13 +466,16 @@ public class Sdk
 	public static extern uint HP_UdpServer_GetDetectInterval(IntPtr pServer);
 
 	[DllImport("HPSocket4C_U.dll", CharSet = CharSet.Unicode)]
-	public static extern bool HP_Client_Start(IntPtr pClient, string pszRemoteAddress, ushort usPort, bool bAsyncConnect);
+	// Nghiệp vụ: khởi động client native và kết nối tới server đích.
+	public static extern bool HP_Client_Start(IntPtr clientHandle, string remoteAddress, ushort port, bool asyncConnect);
 
 	[DllImport("HPSocket4C_U.dll", CharSet = CharSet.Unicode)]
-	public static extern bool HP_Client_StartWithBindAddress(IntPtr pClient, string lpszRemoteAddress, ushort usPort, bool bAsyncConnect, string lpszBindAddress);
+	// Nghiệp vụ: khởi động client native với địa chỉ bind cục bộ.
+	public static extern bool HP_Client_StartWithBindAddress(IntPtr clientHandle, string remoteAddress, ushort port, bool asyncConnect, string bindAddress);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Client_Stop(IntPtr pClient);
+	// Nghiệp vụ: dừng client native và kết thúc kết nối hiện tại.
+	public static extern bool HP_Client_Stop(IntPtr clientHandle);
 
 	[DllImport("HPSocket4C_U.dll", CharSet = CharSet.Ansi, SetLastError = true)]
 	// Nghiệp vụ: gửi buffer byte từ client native tới GS/LoginServer.
@@ -495,52 +498,68 @@ public class Sdk
 	public static extern bool HP_Client_SendPackets(IntPtr clientHandle, WSABUF[] buffers, int bufferCount);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Client_SetExtra(IntPtr pClient, IntPtr pExtra);
+	// Nghiệp vụ: gắn dữ liệu phụ vào client native.
+	public static extern void HP_Client_SetExtra(IntPtr clientHandle, IntPtr extraData);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern IntPtr HP_Client_GetExtra(IntPtr pClient);
+	// Nghiệp vụ: đọc dữ liệu phụ của client native.
+	public static extern IntPtr HP_Client_GetExtra(IntPtr clientHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Client_IsSecure(IntPtr pClient);
+	// Nghiệp vụ: kiểm tra client native có kết nối bảo mật hay không.
+	public static extern bool HP_Client_IsSecure(IntPtr clientHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Client_HasStarted(IntPtr pClient);
+	// Nghiệp vụ: kiểm tra client native đã khởi động hay chưa.
+	public static extern bool HP_Client_HasStarted(IntPtr clientHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern ServiceState HP_Client_GetState(IntPtr pClient);
+	// Nghiệp vụ: đọc trạng thái vòng đời của client native.
+	public static extern ServiceState HP_Client_GetState(IntPtr clientHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern SocketError HP_Client_GetLastError(IntPtr pClient);
+	// Nghiệp vụ: lấy mã lỗi cuối của client native.
+	public static extern SocketError HP_Client_GetLastError(IntPtr clientHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern IntPtr HP_Client_GetLastErrorDesc(IntPtr pClient);
+	// Nghiệp vụ: lấy mô tả lỗi cuối của client native.
+	public static extern IntPtr HP_Client_GetLastErrorDesc(IntPtr clientHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern IntPtr HP_Client_GetConnectionID(IntPtr pClient);
+	// Nghiệp vụ: lấy định danh connection của client native.
+	public static extern IntPtr HP_Client_GetConnectionID(IntPtr clientHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Client_GetLocalAddress(IntPtr pClient, [MarshalAs(UnmanagedType.LPWStr)] StringBuilder lpszAddress, ref int piAddressLen, ref ushort pusPort);
+	// Nghiệp vụ: đọc địa chỉ local và cổng của client native.
+	public static extern bool HP_Client_GetLocalAddress(IntPtr clientHandle, [MarshalAs(UnmanagedType.LPWStr)] StringBuilder address, ref int addressLength, ref ushort port);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Client_GetRemoteHost(IntPtr pClient, [MarshalAs(UnmanagedType.LPWStr)] StringBuilder lpszHost, ref int piHostLen, ref ushort pusPort);
+	// Nghiệp vụ: đọc host remote và cổng đích của client native.
+	public static extern bool HP_Client_GetRemoteHost(IntPtr clientHandle, [MarshalAs(UnmanagedType.LPWStr)] StringBuilder host, ref int hostLength, ref ushort port);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Client_GetPendingDataLength(IntPtr pClient, ref int piPending);
+	// Nghiệp vụ: lấy độ dài dữ liệu đang chờ trên client native.
+	public static extern bool HP_Client_GetPendingDataLength(IntPtr clientHandle, ref int pendingLength);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Client_SetFreeBufferPoolSize(IntPtr pClient, uint dwFreeBufferPoolSize);
+	// Nghiệp vụ: cấu hình dung lượng pool buffer rảnh của client.
+	public static extern void HP_Client_SetFreeBufferPoolSize(IntPtr clientHandle, uint freeBufferPoolSize);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Client_SetFreeBufferPoolHold(IntPtr pClient, uint dwFreeBufferPoolHold);
+	// Nghiệp vụ: cấu hình số buffer rảnh được giữ lại của client.
+	public static extern void HP_Client_SetFreeBufferPoolHold(IntPtr clientHandle, uint freeBufferPoolHold);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern uint HP_Client_GetFreeBufferPoolSize(IntPtr pClient);
+	// Nghiệp vụ: đọc dung lượng pool buffer rảnh của client.
+	public static extern uint HP_Client_GetFreeBufferPoolSize(IntPtr clientHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern uint HP_Client_GetFreeBufferPoolHold(IntPtr pClient);
+	// Nghiệp vụ: đọc số buffer rảnh được giữ lại của client.
+	public static extern uint HP_Client_GetFreeBufferPoolHold(IntPtr clientHandle);
 
 	[DllImport("HPSocket4C_U.dll", CharSet = CharSet.Unicode, SetLastError = true)]
-	public static extern bool HP_TcpClient_SendSmallFile(IntPtr pClient, string lpszFileName, ref WSABUF pHead, ref WSABUF pTail);
+	// Nghiệp vụ: gửi file nhỏ qua TCP client native.
+	public static extern bool HP_TcpClient_SendSmallFile(IntPtr clientHandle, string fileName, ref WSABUF headerBuffer, ref WSABUF tailBuffer);
 
 	[DllImport("HPSocket4C_U.dll")]
 	public static extern void HP_TcpClient_SetSocketBufferSize(IntPtr pClient, uint dwSocketBufferSize);
