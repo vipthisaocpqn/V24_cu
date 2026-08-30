@@ -3535,3 +3535,8 @@ Batch GU: renamed 8 private GS NPC/item implementations to English and updated i
 Batch GV: added two English canonical coordinate helpers and redirected GS callers; retained Chinese one-way compatibility wrappers and protected all map/protocol/data surfaces. Paired builds passed.
 Protocol mapping checkpoint: recorded exact `用户登陆`/`用户换线登陆` field order and GS dispatch mapping; confirmed English LoginServer session/query canonical methods and preserved all protected command/state surfaces. No runtime code changed.
 Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback `用户换线登陆` senders to GS fixed indexes and preserved fallback literals; no runtime code changed.
+# 2026-08-31 - Contract audit checkpoint
+
+- Scope: GS/LoginServer DB API parity review.
+- Result: no protocol, SQL, schema, packet, Lua, or reflection surface changed.
+- Decision: retain existing English canonical and Chinese compatibility wrappers; do not manufacture LoginServer counterparts for GS-only persistence methods.

@@ -3360,3 +3360,9 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Renamed 22+ GS `World` parameters to English across enhancement probability, abnormal-status packet handling and global/faction broadcast wrappers.
 - Preserved Chinese wrapper names, overloads, callers, packet constants/offsets/lengths, SQL/schema, protocol strings and Lua/reflection surfaces; retained isolated `强化概率` aliases for staged safety.
 - Verification: `git diff --check`, old-parameter residue audit and paired GS/LoginServer `Debug|x86` builds passed.
+# 2026-08-31 - DB contract parity audit
+
+- Đã đối chiếu lớp DB của GS và LoginServer trước batch mới.
+- Đã xác nhận `Player.cs` của LoginServer gọi `UpdateLoginIp` English canonical.
+- Các API DB chỉ tồn tại ở GS được phân loại là GS-only, không đồng bộ giả sang LS.
+- Chưa đổi mã trong checkpoint này; mục tiêu là khóa contract và tránh refactor sai phạm vi.

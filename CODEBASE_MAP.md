@@ -159,3 +159,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - LoginServer session methods `NotifyPlayerServerSwitch`, `CompletePlayerServerSwitch`, `RegisterLoggedInPlayer`, `LogoutPlayer`, `DisconnectServer`, `QueryServer`, `QueryPlayer` are English canonical; Chinese methods are compatibility wrappers.
 - Protected: command strings, separators, field order, parsing indexes, packet bytes/offsets/lengths, session property names used by both sides, SQL/schema, Lua exports and reflection/native surfaces.
 - Additional sender branches: LoginServer `SockClient.cs` emits `用户换线登陆` from normal hand-off, local/fallback routing and reconnect branches; all branches retain the same 14 post-command fields, with fallback literals such as `NULL`, `13000`, `127.0.0.1`, `0` and the existing packet-switch flag. GS `Connect.cs` maps these through `array[1]..array[14]` and must not reorder them.
+# Audit 2026-08-31: DB API parity checkpoint
+
+- GS `RxjhServer.DbClss.RxjhClass` contains the larger shared persistence API and already exposes English canonical methods with Chinese compatibility wrappers for the migrated surface.
+- LoginServer `loginServer.DbClss.RxjhClass` currently shares the `UpdateLoginIp` contract; its caller in `Player.cs` uses the English canonical method. Other GS-only DB methods must not be invented in LoginServer without a matching business contract.
+- This checkpoint preserves SQL text, stored procedure names, table/column names, and database targets. The next batch must select a real shared GS/LS contract or a clearly bounded GS-only business cluster.

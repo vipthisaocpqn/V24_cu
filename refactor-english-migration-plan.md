@@ -6859,3 +6859,6 @@ Exit criteria:
 - Scope: rename 30+ parameters in player summon/inventory, `LoaiVatPham` attribute and `NpcClass` dungeon-tier helper workflows.
 - Compatibility: preserve public Chinese names, overloads, callers, SQL/schema, packet payload/opcode/length/offsets, protocol strings, Lua exports, reflection and native surfaces.
 - Verification gate: audit residue, comments, recursion, overload/collision, callers and protected surfaces; build both projects and checkpoint GitHub.
+# Batch checkpoint: DB parity before next refactor
+
+Ngày 2026-08-31: đối chiếu `RxjhServer.DbClss.RxjhClass` với `loginServer.DbClss.RxjhClass`. GS có nhiều API lưu trữ dùng riêng cho game; LoginServer chỉ có contract chung tương ứng rõ ràng như `UpdateLoginIp`. Không tạo API giả ở LS để đạt số lượng batch. Tiếp tục chọn batch từ contract thật, giữ nguyên SQL/schema/procedure và wrapper Chinese một chiều.
