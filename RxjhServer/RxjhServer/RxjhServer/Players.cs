@@ -8925,7 +8925,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					if (World.CoBatThongBaoHoanThanhKetHonKhong != 10 && DaKetHonHayChua == 0 && players2.DaKetHonHayChua == 0)
 					{
 						DaKetHonHayChua = 1;
-						增加物品带属性(World.MaVatPhamTangKhiKetHon, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+						AddItemWithAttributes(World.MaVatPhamTangKhiKetHon, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 						players2.DaKetHonHayChua = 1;
 						players2.AddItemWithAttributes(World.MaVatPhamTangKhiKetHon, players2.GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 					}
@@ -29994,7 +29994,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				if (item.FLD_累充金额 == 累充金额)
 				{
-					增加物品带属性(item.FLD_PID, GetInventoryEmptySlotPosition(), item.FLD_NUMBEx, item.FLD_MAGIC0, item.FLD_MAGIC1, item.FLD_MAGIC2, item.FLD_MAGIC3, item.FLD_MAGIC4, 0, 0, 0, item.是否绑定, item.使用天数);
+					AddItemWithAttributes(item.FLD_PID, GetInventoryEmptySlotPosition(), item.FLD_NUMBEx, item.FLD_MAGIC0, item.FLD_MAGIC1, item.FLD_MAGIC2, item.FLD_MAGIC3, item.FLD_MAGIC4, 0, 0, 0, item.是否绑定, item.使用天数);
 					Form1.WriteLine(33, "累计充值获得[" + ItmeClass.GetItemName(item.FLD_PID) + "]数量[" + item.FLD_NUMBEx + "]角色[" + base.Userid + "][" + base.UserName + "]");
 				}
 			}
@@ -30255,7 +30255,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				World.LoadRedemptionCodes();
 				if (list2[index2].物品编号 != 0)
 				{
-					增加物品带属性(list2[index2].物品编号, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+					AddItemWithAttributes(list2[index2].物品编号, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 					SendSystemMessage("你已经成功领取" + ItmeClass.GetItemName(list2[index2].物品编号) + "！", 10, "系统提示");
 				}
 				break;
@@ -30619,7 +30619,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					SendSystemMessage($"CDK[{result}]已被其他用户领取！", 20, "系统提示");
 					return true;
 				}
-				增加物品带属性(World.cdkVatPhamID, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+				AddItemWithAttributes(World.cdkVatPhamID, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 				SendSystemMessage($"恭喜你领取CDK[{result}]的奖励！", 10, "系统提示");
 			}
 			catch (Exception)
@@ -48323,7 +48323,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					else if (xNG.Next(1, 100) <= World.BOSS掉落物品几率)
 					{
 						string[] array = World.世界BOSS奖励物品.Split(';');
-						增加物品带属性(int.Parse(array[0]), GetInventoryEmptySlotPosition(), int.Parse(array[1]), int.Parse(array[2]), int.Parse(array[3]), int.Parse(array[4]), int.Parse(array[5]), int.Parse(array[6]), int.Parse(array[7]), int.Parse(array[8]), int.Parse(array[9]), int.Parse(array[10]), int.Parse(array[11]));
+						AddItemWithAttributes(int.Parse(array[0]), GetInventoryEmptySlotPosition(), int.Parse(array[1]), int.Parse(array[2]), int.Parse(array[3]), int.Parse(array[4]), int.Parse(array[5]), int.Parse(array[6]), int.Parse(array[7]), int.Parse(array[8]), int.Parse(array[9]), int.Parse(array[10]), int.Parse(array[11]));
 						SendSystemMessage("恭喜你获取得:" + ItmeClass.GetItemName(int.Parse(array[0])) + " 数量:" + int.Parse(array[1]), 10, "世界BOSS");
 					}
 					else if (xNG.Next(1, 100) <= World.BOSS掉落金币几率)
@@ -60773,7 +60773,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				if (开箱保底 == World.SoLanMoxuongDamBao)
 				{
 					开箱保底 = 0;
-					增加物品带属性(int.Parse(array2[0]), GetInventoryEmptySlotPosition(), int.Parse(array2[1]), int.Parse(array2[2]), int.Parse(array2[3]), int.Parse(array2[4]), int.Parse(array2[5]), int.Parse(array2[6]), int.Parse(array2[7]), int.Parse(array2[8]), int.Parse(array2[9]), int.Parse(array2[10]), int.Parse(array2[11]));
+					AddItemWithAttributes(int.Parse(array2[0]), GetInventoryEmptySlotPosition(), int.Parse(array2[1]), int.Parse(array2[2]), int.Parse(array2[3]), int.Parse(array2[4]), int.Parse(array2[5]), int.Parse(array2[6]), int.Parse(array2[7]), int.Parse(array2[8]), int.Parse(array2[9]), int.Parse(array2[10]), int.Parse(array2[11]));
 					SendSystemMessage("恭喜你获取得:" + ItmeClass.GetItemName(int.Parse(array2[0])) + " 数量:" + int.Parse(array2[1]), 10, "开箱保底");
 					return;
 				}
@@ -63622,10 +63622,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				switch (num5)
 				{
 				case 1000000201:
-					增加物品带属性(1000000203, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+					AddItemWithAttributes(1000000203, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 					break;
 				case 1000000202:
-					增加物品带属性(1000000204, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+					AddItemWithAttributes(1000000204, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 					break;
 				}
 				return;
@@ -65456,7 +65456,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 								}
 								}
 							}
-							增加物品带属性(openClass2.FLD_PIDX, GetInventoryEmptySlotPosition(), openClass2.FLD_NUMBEx, openClass2.FLD_MAGIC1, openClass2.FLD_MAGIC2, openClass2.FLD_MAGIC3, openClass2.FLD_MAGIC4, openClass2.FLD_MAGIC5, openClass2.FLD_觉醒, openClass2.FLD_中级附魂, openClass2.FLD_进化, openClass2.FLD_BD, openClass2.FLD_DAYS);
+							AddItemWithAttributes(openClass2.FLD_PIDX, GetInventoryEmptySlotPosition(), openClass2.FLD_NUMBEx, openClass2.FLD_MAGIC1, openClass2.FLD_MAGIC2, openClass2.FLD_MAGIC3, openClass2.FLD_MAGIC4, openClass2.FLD_MAGIC5, openClass2.FLD_觉醒, openClass2.FLD_中级附魂, openClass2.FLD_进化, openClass2.FLD_BD, openClass2.FLD_DAYS);
 							if (openClass2.是否开启公告 == 1)
 							{
 								if (World.是否开启公告掉落提示 == 1)
@@ -66586,7 +66586,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 								}
 								}
 							}
-							增加物品带属性(openClass.FLD_PIDX, GetInventoryEmptySlotPosition(), openClass.FLD_NUMBEx, openClass.FLD_MAGIC1, openClass.FLD_MAGIC2, openClass.FLD_MAGIC3, openClass.FLD_MAGIC4, openClass.FLD_MAGIC5, openClass.FLD_觉醒, openClass.FLD_中级附魂, openClass.FLD_进化, openClass.FLD_BD, openClass.FLD_DAYS);
+							AddItemWithAttributes(openClass.FLD_PIDX, GetInventoryEmptySlotPosition(), openClass.FLD_NUMBEx, openClass.FLD_MAGIC1, openClass.FLD_MAGIC2, openClass.FLD_MAGIC3, openClass.FLD_MAGIC4, openClass.FLD_MAGIC5, openClass.FLD_觉醒, openClass.FLD_中级附魂, openClass.FLD_进化, openClass.FLD_BD, openClass.FLD_DAYS);
 							if (openClass.是否开启公告 == 1)
 							{
 								if (World.是否开启公告掉落提示 == 1)
@@ -69969,31 +69969,31 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			case 10:
 				if (base.CoHayKhongNguoiGia == 1)
 				{
-					增加物品带属性(1008000058, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+					AddItemWithAttributes(1008000058, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 				}
 				else
 				{
 					switch (World.CoBatTangKimTonPhuKhiDangNhapHayKhong)
 					{
 					case 0:
-						增加物品带属性(1008000029, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+						AddItemWithAttributes(1008000029, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 						break;
 					case 1:
-						增加物品带属性(1008000028, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+						AddItemWithAttributes(1008000028, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 						break;
 					case 2:
-						增加物品带属性(1008000027, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+						AddItemWithAttributes(1008000027, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 						break;
 					case 3:
-						增加物品带属性(1008000312, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+						AddItemWithAttributes(1008000312, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 						break;
 					}
 				}
-				增加物品带属性(1008000522, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-				增加物品带属性(1000000065, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-				增加物品带属性(900000281, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-				增加物品带属性(1008000131, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-				增加物品带属性(1008001508, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+				AddItemWithAttributes(1008000522, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+				AddItemWithAttributes(1000000065, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+				AddItemWithAttributes(900000281, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+				AddItemWithAttributes(1008000131, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+						AddItemWithAttributes(1008001508, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 				AddItemWithAttributes(1008000543, GetBagEmptySlotCount(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 				AddItemWithAttributes(1008000687, GetBagEmptySlotCount(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 				AddItemWithAttributes(1008000688, GetBagEmptySlotCount(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);

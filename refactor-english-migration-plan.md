@@ -6061,3 +6061,8 @@ Exit criteria:
 - Scope: migrated 20 direct auto-play medicine callers to `UseAutoPlayMedicine`/`RunAutoPlayMedicine` while preserving the legacy implementation and overload behavior.
 - Compatibility: retained item IDs, status checks, inventory semantics, packet payloads/opcodes, SQL/schema, inter-server commands and Lua exports.
 - Verification: audited exact call-site diff, wrapper direction, recursion and overload boundaries; GS and LoginServer Debug|x86 builds passed. Remaining auto-play callers are queued for subsequent controlled batches.
+### GS item-attribute caller canonicalization I
+
+- Scope: migrated 20 direct callers using the 13-parameter item-attribute signature to `AddItemWithAttributes`.
+- Compatibility: preserved item IDs, quantities, five attribute values, soul/evolution/binding/day values, packet behavior, SQL/schema, inter-server commands and Lua exports; the 14-parameter overload remains separate.
+- Verification: audited exact 13-parameter mapping, overload boundaries, wrapper direction and collision risk; paired GS/LS Debug|x86 builds passed.

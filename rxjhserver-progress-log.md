@@ -2781,3 +2781,4 @@ GS auto-play, reward and support caller canonicalization II: migrated 21 callers
 GS pet-state, attack-speed and siege-time caller canonicalization I: added three documented bridges and migrated 20 callers; preserved values and paired GS/LS Debug|x86 builds passed.
 GS auto-play and combat bridge expansion I: added 8 documented English bridges with one-way Chinese compatibility forwarding; GS/LS Debug|x86 builds passed, caller migration remains queued for controlled overload-aware batches.
 GS auto-play medicine caller canonicalization I: migrated 20 direct callers to English bridges; 211 legacy calls remain for later overload-aware batches; paired GS/LS Debug|x86 builds passed.
+GS item-attribute caller canonicalization I: migrated 20 callers to the 13-parameter `AddItemWithAttributes` overload; preserved all item values and paired builds passed.
