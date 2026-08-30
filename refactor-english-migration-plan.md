@@ -6525,6 +6525,11 @@ Exit criteria:
 - Scope: normalized packet parameter names across 20 expedition and mercenary-hall Chinese compatibility wrappers.
 - Compatibility: wrapper method names, English canonical targets, packet bytes/opcodes/lengths, protocol commands, SQL/schema and Lua/API surfaces are unchanged.
 - Verification: audited one-way forwarding, recursion, overload/collision safety, caller residue and paired GS/LS Debug|x86 builds.
+
+## Batch CL: GS mission wrapper parameter normalization
+- Scope: normalized English quest parameter names across 20 Chinese promotion and pet-promotion wrappers in `MissionClass.cs`.
+- Compatibility: Chinese method names, English canonical targets, argument order, packet values, protocol commands, SQL/schema and Lua/API surfaces are unchanged.
+- Verification: audited one-way forwarding, overload/collision safety, caller residue and paired GS/LS Debug|x86 builds.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.

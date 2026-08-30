@@ -3468,3 +3468,4 @@ Batch CH: normalized English parameter names across 20 LoginServer authenticatio
 Batch CI: normalized packet parameter names across 5 LoginServer auth/list handlers and 15 GS session, party, guild, pet and crafting handlers; preserved Chinese entry points and all packet/protocol/data surfaces.
 Batch CJ: normalized packet parameter names across 20 GS guild, party, trade, crafting, emote, PvP and broadcast handlers; preserved Chinese entry points and all packet/protocol/data surfaces.
 Batch CK: normalized packet parameter names across 20 GS expedition and mercenary-hall Chinese compatibility wrappers; preserved English canonical targets and all packet/protocol/data surfaces.
+Batch CL: normalized English quest parameter names across 20 GS promotion and pet-promotion compatibility wrappers; preserved Chinese method names, canonical targets, argument order and packet/protocol/data surfaces.

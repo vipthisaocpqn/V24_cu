@@ -7,13 +7,13 @@ namespace xxjhServer;
 public class MissionClass : IDisposable
 {
 	// wrapper tương thích cho nhiệm vụ chuyển cấp mười một.
-	public void 十一转任务(int id, int op, int stage) => HandlePromotionEleven(id, op, stage);
+	public void 十一转任务(int questId, int operationId, int missionStageId) => HandlePromotionEleven(questId, operationId, missionStageId);
 	// wrapper tương thích cho nhiệm vụ chuyển cấp mười hai.
-	public void 十二转任务(int id, int op, int stage) => HandlePromotionTwelve(id, op, stage);
+	public void 十二转任务(int questId, int operationId, int missionStageId) => HandlePromotionTwelve(questId, operationId, missionStageId);
 	// wrapper tương thích cho cập nhật phase nhiệm vụ.
-	public void 设置任务(int id, int stage) => SetMissionStage(id, stage);
+	public void 设置任务(int questId, int missionStageId) => SetMissionStage(questId, missionStageId);
 	// wrapper tương thích cho nhiệm vụ bí mật Ngưng Thần Châu.
-	public void 凝神珠秘密(int id, int op, int stage) => HandleConcentrationOrbSecret(id, op, stage);
+	public void 凝神珠秘密(int questId, int operationId, int missionStageId) => HandleConcentrationOrbSecret(questId, operationId, missionStageId);
 	private Players Play;
 
 	public MissionClass(Players Playr)
@@ -1442,35 +1442,35 @@ public class MissionClass : IDisposable
 	// wrapper tương thích cho packet nhiệm vụ.
 	public void 任务(byte[] data, int length) => HandleMissionPacket(data, length);
 	// wrapper tương thích cho nhiệm vụ chuyển cấp ba chính phái.
-	public void 三转任务正(int missionId, int operationId, int missionStageId) => HandlePromotionThreeGood(missionId, operationId, missionStageId);
+	public void 三转任务正(int questId, int operationId, int missionStageId) => HandlePromotionThreeGood(questId, operationId, missionStageId);
 	// wrapper tương thích cho nhiệm vụ chuyển cấp ba tà phái.
-	public void 三转任务邪(int missionId, int operationId, int missionStageId) => HandlePromotionThreeEvil(missionId, operationId, missionStageId);
+	public void 三转任务邪(int questId, int operationId, int missionStageId) => HandlePromotionThreeEvil(questId, operationId, missionStageId);
 	// wrapper tương thích cho nhiệm vụ chuyển cấp bốn chính phái.
-	public void 四转任务正(int missionId, int operationId, int missionStageId) => HandlePromotionFourGood(missionId, operationId, missionStageId);
+	public void 四转任务正(int questId, int operationId, int missionStageId) => HandlePromotionFourGood(questId, operationId, missionStageId);
 	// wrapper tương thích cho nhiệm vụ chuyển cấp bốn tà phái.
-	public void 四转任务邪(int missionId, int operationId, int missionStageId) => HandlePromotionFourEvil(missionId, operationId, missionStageId);
+	public void 四转任务邪(int questId, int operationId, int missionStageId) => HandlePromotionFourEvil(questId, operationId, missionStageId);
 	// wrapper tương thích cho nhiệm vụ chuyển cấp năm.
-	public void 五转任务(int missionId, int operationId, int missionStageId) => HandlePromotionFive(missionId, operationId, missionStageId);
+	public void 五转任务(int questId, int operationId, int missionStageId) => HandlePromotionFive(questId, operationId, missionStageId);
 	// wrapper tương thích cho nhiệm vụ chuyển cấp sáu.
-	public void 六转任务(int missionId, int operationId, int missionStageId) => HandlePromotionSix(missionId, operationId, missionStageId);
+	public void 六转任务(int questId, int operationId, int missionStageId) => HandlePromotionSix(questId, operationId, missionStageId);
 	// wrapper tương thích cho nhiệm vụ chuyển cấp bảy.
-	public void 七转任务(int missionId, int operationId, int missionStageId) => HandlePromotionSeven(missionId, operationId, missionStageId);
+	public void 七转任务(int questId, int operationId, int missionStageId) => HandlePromotionSeven(questId, operationId, missionStageId);
 	// wrapper tương thích cho nhiệm vụ chuyển cấp tám.
-	public void 八转任务(int missionId, int operationId, int missionStageId) => HandlePromotionEight(missionId, operationId, missionStageId);
+	public void 八转任务(int questId, int operationId, int missionStageId) => HandlePromotionEight(questId, operationId, missionStageId);
 	// wrapper tương thích cho nhiệm vụ chuyển cấp chín.
-	public void 九转任务(int missionId, int operationId, int missionStageId) => HandlePromotionNine(missionId, operationId, missionStageId);
+	public void 九转任务(int questId, int operationId, int missionStageId) => HandlePromotionNine(questId, operationId, missionStageId);
 	// wrapper tương thích cho nhiệm vụ chuyển cấp mười.
-	public void 十转任务(int missionId, int operationId, int missionStageId) => HandlePromotionTen(missionId, operationId, missionStageId);
+	public void 十转任务(int questId, int operationId, int missionStageId) => HandlePromotionTen(questId, operationId, missionStageId);
 	// wrapper tương thích cho nhiệm vụ chuyển cấp một linh thú.
-	public void 灵兽一转任务(int missionId, int operationId, int missionStageId) => HandlePetPromotionOne(missionId, operationId, missionStageId);
+	public void 灵兽一转任务(int questId, int operationId, int missionStageId) => HandlePetPromotionOne(questId, operationId, missionStageId);
 	// wrapper tương thích cho nhiệm vụ chuyển cấp hai chính phái linh thú.
-	public void 灵兽二转正(int missionId, int operationId, int missionStageId) => HandlePetPromotionTwoGood(missionId, operationId, missionStageId);
+	public void 灵兽二转正(int questId, int operationId, int missionStageId) => HandlePetPromotionTwoGood(questId, operationId, missionStageId);
 	// wrapper tương thích cho nhiệm vụ chuyển cấp hai tà phái linh thú.
-	public void 灵兽二转邪(int missionId, int operationId, int missionStageId) => HandlePetPromotionTwoEvil(missionId, operationId, missionStageId);
+	public void 灵兽二转邪(int questId, int operationId, int missionStageId) => HandlePetPromotionTwoEvil(questId, operationId, missionStageId);
 	// wrapper tương thích cho nhiệm vụ chuyển cấp ba chính phái linh thú.
-	public void 灵兽三转正(int missionId, int operationId, int missionStageId) => HandlePetPromotionThreeGood(missionId, operationId, missionStageId);
+	public void 灵兽三转正(int questId, int operationId, int missionStageId) => HandlePetPromotionThreeGood(questId, operationId, missionStageId);
 	// wrapper tương thích cho nhiệm vụ chuyển cấp ba tà phái linh thú.
-	public void 灵兽三转邪(int missionId, int operationId, int missionStageId) => HandlePetPromotionThreeEvil(missionId, operationId, missionStageId);
+	public void 灵兽三转邪(int questId, int operationId, int missionStageId) => HandlePetPromotionThreeEvil(questId, operationId, missionStageId);
 	// wrapper tương thích cho hướng dẫn nhiệm vụ.
 	public void 任务提示(int missionId, int operationId, int missionStageId) => BuildMissionHint(missionId, operationId, missionStageId);
 	// wrapper tương thích cho nhiệm vụ chuyển cấp một nhân vật.
