@@ -1062,7 +1062,7 @@ public class ScriptClass
 			DateTime fLD_VIPTIM2 = ((!(fLD_VIPTIM < DateTime.Now)) ? fLD_VIPTIM.AddMonths(membershipMonths) : DateTime.Now.AddMonths(membershipMonths));
 			value.FLD_VIP = 1;
 			value.FLD_VIPTIM = fLD_VIPTIM2;
-			value.保存会员数据();
+			value.SaveMembershipData();
 		}
 	}
 
@@ -1106,7 +1106,7 @@ public class ScriptClass
 			value.UpdateExperienceAndTraining();
 			value.UpdateMoneyAndWeight();
 			value.LuuDuLieuNhanVat();
-			value.保存帮派数据();
+			value.SaveGuildData();
 		}
 	}
 

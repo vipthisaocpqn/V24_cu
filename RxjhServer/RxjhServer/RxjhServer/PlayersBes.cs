@@ -15408,7 +15408,7 @@ public class PlayersBes : 气功属性
 					players.UpdateSkillsAndStatus();
 				}
 				num = 7;
-				保存帮派数据();
+				SaveGuildData();
 			}
 		}
 		catch (Exception ex)
@@ -19235,7 +19235,7 @@ public class PlayersBes : 气功属性
 			});
 			if (DuLieuSuPhu.TID != -1)
 			{
-				保存师徒数据存储过程();
+				SaveMentorStudentDataStoredProcedure();
 			}
 		}
 		catch (Exception ex)
@@ -19247,7 +19247,8 @@ public class PlayersBes : 气功属性
 	// wrapper tương thích cho API lưu dữ liệu nhân vật legacy.
 	public void 保存人物数据存储过程() => SaveCharacterDataStoredProcedure();
 
-	public void 保存师徒数据存储过程()
+	// Nghiệp vụ: lưu dữ liệu quan hệ sư đồ của nhân vật qua stored procedure hiện hữu.
+	public void SaveMentorStudentDataStoredProcedure()
 	{
 		if (World.jlMsg == 1)
 		{
@@ -19279,7 +19280,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 保存宠物仓库存储过程()
+	// Nghiệp vụ: lưu dữ liệu kho thú cưng của nhân vật qua stored procedure hiện hữu.
+	public void SavePetWarehouseStoredProcedure()
 	{
 		if (World.jlMsg == 1)
 		{
@@ -19308,7 +19310,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 保存灵兽仓库存储过程()
+	// Nghiệp vụ: lưu dữ liệu kho linh thú của nhân vật qua stored procedure hiện hữu.
+	public void SaveSpiritBeastWarehouseStoredProcedure()
 	{
 		if (World.jlMsg == 1)
 		{
@@ -19337,7 +19340,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 保存个人仓库存储过程()
+	// Nghiệp vụ: lưu dữ liệu kho cá nhân của nhân vật qua stored procedure hiện hữu.
+	public void SavePersonalWarehouseStoredProcedure()
 	{
 		if (UserName.Length == 0 || Client.IsOfflineTraining)
 		{
@@ -19366,7 +19370,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 保存综合仓库存储过程()
+	// Nghiệp vụ: lưu dữ liệu kho tổng hợp của nhân vật qua stored procedure hiện hữu.
+	public void SaveSharedWarehouseStoredProcedure()
 	{
 		if (UserName.Length == 0 || Client.IsOfflineTraining)
 		{
@@ -19712,7 +19717,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 保存会员数据()
+	// Nghiệp vụ: lưu trạng thái thành viên của nhân vật.
+	public void SaveMembershipData()
 	{
 		StringBuilder stringBuilder = new StringBuilder();
 		stringBuilder.AppendFormat("UPDATE TBL_ACCOUNT SET FLD_VIP={1},FLD_VIPTIM='{2}'WHExE FLD_ID='{0}'", Userid, 1, FLD_VIPTIM);
@@ -19749,7 +19755,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 更新玩家最后在线时间()
+	// Nghiệp vụ: cập nhật thời điểm hoạt động cuối của nhân vật.
+	public void UpdatePlayerLastOnlineTime()
 	{
 		if (DBA.ExeSqlCommand($"UPDATE    [TBL_XWWL_Char]  SET  最后_在线时间='{DateTime.Now}'  WHExE  FLD_NAME='{UserName}'", "GameServer") == -1)
 		{
@@ -19757,7 +19764,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 更新玩家是否在线()
+	// Nghiệp vụ: cập nhật cờ online của nhân vật trong dữ liệu server.
+	public void UpdatePlayerOnlineStatus()
 	{
 		if (DBA.ExeSqlCommand("UPDATE [TBL_XWWL_Char]  SET  角色是否在线=0  WHExE  FLD_ID='" + Userid + "'", "GameServer") == 0)
 		{
@@ -19781,12 +19789,12 @@ public class PlayersBes : 气功属性
 		{
 			if (UserName.Length != 0)
 			{
-				更新玩家最后在线时间();
+				UpdatePlayerLastOnlineTime();
 				SaveCharacterDataStoredProcedure();
-				保存个人仓库存储过程();
-				保存综合仓库存储过程();
-				保存宠物仓库存储过程();
-				保存灵兽仓库存储过程();
+				SavePersonalWarehouseStoredProcedure();
+				SaveSharedWarehouseStoredProcedure();
+				SavePetWarehouseStoredProcedure();
+				SaveSpiritBeastWarehouseStoredProcedure();
 				if (人物灵兽 != null)
 				{
 					人物灵兽.SavePetData();
@@ -19800,7 +19808,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 保存帮派数据()
+	// Nghiệp vụ: lưu dữ liệu bang hội liên quan đến nhân vật.
+	public void SaveGuildData()
 	{
 		try
 		{
@@ -25295,4 +25304,22 @@ public class PlayersBes : 气功属性
 	public void AdjustMartialMerit(int martialMerit, int amount, string source) => 武勋加减(martialMerit, amount, source);
 	// Nghiệp vụ: gửi thông báo thay đổi số lượng võ huân cho người chơi.
 	public void SendMartialMeritConsumptionPrompt(int amount, int increase, string source) => 武勋消耗提示(amount, increase, source);
+	// wrapper tương thích cho API lưu dữ liệu sư đồ legacy.
+	public void 保存师徒数据存储过程() => SaveMentorStudentDataStoredProcedure();
+	// wrapper tương thích cho API lưu kho thú cưng legacy.
+	public void 保存宠物仓库存储过程() => SavePetWarehouseStoredProcedure();
+	// wrapper tương thích cho API lưu kho linh thú legacy.
+	public void 保存灵兽仓库存储过程() => SaveSpiritBeastWarehouseStoredProcedure();
+	// wrapper tương thích cho API lưu kho cá nhân legacy.
+	public void 保存个人仓库存储过程() => SavePersonalWarehouseStoredProcedure();
+	// wrapper tương thích cho API lưu kho tổng hợp legacy.
+	public void 保存综合仓库存储过程() => SaveSharedWarehouseStoredProcedure();
+	// wrapper tương thích cho API lưu trạng thái thành viên legacy.
+	public void 保存会员数据() => SaveMembershipData();
+	// wrapper tương thích cho API cập nhật thời điểm online legacy.
+	public void 更新玩家最后在线时间() => UpdatePlayerLastOnlineTime();
+	// wrapper tương thích cho API cập nhật trạng thái online legacy.
+	public void 更新玩家是否在线() => UpdatePlayerOnlineStatus();
+	// wrapper tương thích cho API lưu dữ liệu bang hội legacy.
+	public void 保存帮派数据() => SaveGuildData();
 }

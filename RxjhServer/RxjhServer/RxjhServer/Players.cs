@@ -900,7 +900,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				if (base.NhanVatCoHayKhongOnline > 0)
 				{
 					base.NhanVatCoHayKhongOnline--;
-					更新玩家是否在线();
+					UpdatePlayerOnlineStatus();
 				}
 				if (World.申请势力人物列表.ContainsKey(base.UserName))
 				{
@@ -14262,7 +14262,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				GetTitleType(itmeid, 1);
 				SendSystemMessage("您的vip到期时间为:" + base.FLD_VIPTIM.ToString());
-				保存会员数据();
+				SaveMembershipData();
 				break;
 			}
 		}

@@ -1910,7 +1910,7 @@ public class Form1 : Form
                     if (value.NhanVatCoHayKhongOnline > 0)
                     {
                         value.NhanVatCoHayKhongOnline = 0;
-                        value.更新玩家是否在线();
+                        value.UpdatePlayerOnlineStatus();
                     }
                 }
                 Thread.Sleep(500);

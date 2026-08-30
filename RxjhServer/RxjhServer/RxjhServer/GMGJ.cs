@@ -1537,7 +1537,7 @@ public class GMGJ : Form
 				players.SendSystemMessage("你的VIP结束时间是:" + players.FLD_VIPTIM.ToString("yyyy年MM月dd日 hh时mm分"), 9, "系统提示");
 				players.SendSystemMessage("续时成功,你的VIP结束时间是:" + players.FLD_VIPTIM.ToString("yyyy年MM月dd日 hh时mm分"), 9, "系统提示");
 				players.LuuDuLieuNhanVat();
-				players.保存会员数据();
+				players.SaveMembershipData();
 			}
 			tishi.Text = "玩家后台刷会员成功";
 		}
@@ -1545,7 +1545,7 @@ public class GMGJ : Form
 		{
 			tishi.Text = "刷取属性时玩家必须在线,请检查该玩家是否在线状态";
 		}
-		players.保存会员数据();
+		players.SaveMembershipData();
 		players.LuuDuLieuNhanVat();
 	}
 

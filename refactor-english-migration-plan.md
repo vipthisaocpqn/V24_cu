@@ -4341,3 +4341,9 @@ Exit criteria:
 - Scope: renamed three implementations to `ValidateAndRemoveDuplicatedItem`, `ValidateInventoryItem` and `ValidateItemExpiration`, and migrated 22 callers across equipment, pet, bag and warehouse validation flows.
 - Compatibility: the Chinese APIs remain one-way `wrapper tương thích`; validation behavior, item payloads, anti-duplication logging, SQL/schema, protocol and Lua/reflection surfaces remain unchanged.
 - Verification: 22 English callers confirmed, wrappers are the only Chinese method occurrences, parameter/body behavior was preserved, and paired `Debug|x86` builds passed with zero errors.
+
+### Batch GS character-and-warehouse persistence migration I
+
+- Scope: renamed 9 persistence implementations for mentor/student, pet warehouse, spirit-beast warehouse, personal/shared warehouse, membership, online timestamp/status and guild data; migrated 14 direct callers.
+- Compatibility: all Chinese APIs remain one-way `wrapper tương thích`; stored procedure names/parameters, SQL strings, packet/protocol and Lua/reflection surfaces remain unchanged.
+- Verification: implementation/caller ownership and wrapper direction were audited; SQL procedure names were unchanged; paired `Debug|x86` builds passed with zero errors.
