@@ -4215,3 +4215,9 @@ Exit criteria:
 - Client packet boundary: GS `Players` continues reading the existing packet offsets and byte order through `ReadInt8`/`ReadInt16`; no opcode, packet length, payload field, SQL/schema, Lua export or reflection name was changed.
 - Scope: migrated the remaining 20 direct `Players` callers from `xeadInt8`/`xeadInt16` to the English packet-reader APIs. LoginServer `World` protocol callers were audited and use the existing English implementations; Chinese methods remain wrappers where exposed.
 - Verification: no legacy `packetxeader.xead*` callers remain in `Players.cs`; wrapper direction, overloads, substring collisions, protocol strings and adjacent Vietnamese comments audited; paired `Debug|x86` builds passed.
+
+### Batch LoginServer Player English state access
+
+- Scope: migrated 9 internal accesses of the LoginServer `Player` account identifier, login-progress state and online-count state to the documented English properties `UserIdentifier`, `LoginProcessState` and `OnlinePlayerCount`.
+- Compatibility: legacy backing fields remain public and unchanged for reflection/legacy consumers; SQL text, client packet layout, opcodes, inter-server command strings and GS behavior remain unchanged.
+- Verification: old-name audit is limited to declarations/property bridges plus the unrelated `World.在线人数` wrapper; adjacent English-property comments, collision and recursion checks passed; paired `Debug|x86` builds passed.

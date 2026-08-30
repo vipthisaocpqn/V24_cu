@@ -25,7 +25,7 @@ namespace loginServer
 
 		public Player(NetState client)
 		{
-			uidd = "";
+			UserIdentifier = "";
 			Client = client;
 		}
 
@@ -383,14 +383,14 @@ namespace loginServer
 					return;
 				}
 				Client.Send(array25, array25.Length);
-				uidd = text2;
+				UserIdentifier = text2;
 				World.KickPlayerByUserId(text2);
 				RxjhClass.UpdateLoginIp(text2, Client.ToString());
 				if (World.Players.TryGetValue(text2, out var value5))
 				{
 					value5.PlayerIp = Client.ToString();
 				}
-				loginprocess = 1;
+				LoginProcessState = 1;
 				Form1.WriteLine(2, "用户登陆[" + text2 + "]-[" + text3 + "]登陆成功  " + text + "  " + Client.ToString());
 			}
 			catch (Exception ex7)
@@ -413,9 +413,9 @@ namespace loginServer
 		{
 			try
 			{
-				if (RxjhClass.DAXIE(uidd) == -1)
+				if (RxjhClass.DAXIE(UserIdentifier) == -1)
 				{
-					if (World.KillList.TryGetValue(uidd, out var value))
+					if (World.KillList.TryGetValue(UserIdentifier, out var value))
 					{
 						if (value.MovementAttemptCount < 3)
 						{
@@ -425,16 +425,16 @@ namespace loginServer
 						}
 						else
 						{
-							DBA.ExeSqlCommand("UPDATE  TBL_ACCOUNT  SET  FLD_ZT=99999  WHERE  FLD_ID='" + uidd + "'", "rxjhaccount");
+						DBA.ExeSqlCommand("UPDATE  TBL_ACCOUNT  SET  FLD_ZT=99999  WHERE  FLD_ID='" + UserIdentifier + "'", "rxjhaccount");
 							byte[] array2 = SetMsg("检查到你使用非法复制软件\r\n连续3次使用非法注入封永久\r\n请重新登录游戏(3)");
 							Client.Send(array2, array2.Length);
 						}
 					}
 					else
 					{
-						World.KillList.Add(uidd, new KillClass
+						World.KillList.Add(UserIdentifier, new KillClass
 						{
-							UserId = uidd,
+							UserId = UserIdentifier,
 							move = 1
 						});
 						byte[] array3 = SetMsg("检查到你使用非法复制软件\r\n连续3次使用非法注入封永久\r\n请重新登录游戏(1)");
@@ -442,7 +442,7 @@ namespace loginServer
 					}
 					return;
 				}
-				playerS playerS2 = World.QueryPlayer(uidd);
+				playerS playerS2 = World.QueryPlayer(UserIdentifier);
 				if (playerS2 != null)
 				{
 					if (playerS2.LoginOut)
@@ -480,7 +480,7 @@ namespace loginServer
 					playerS2.OriginalServerId = serverClass.ServerList[num2 - 1].ServerZId;
 					playerS2.SilverSquareServerIp = serverClass.ServerList[20].SERVER_IP;
 					playerS2.SilverSquareServerPort = serverClass.ServerList[20].SERVER_PORT;
-					loginprocess = 3;
+					LoginProcessState = 3;
 				}
 				else
 				{
@@ -525,7 +525,7 @@ namespace loginServer
 			array4[5] = 0;
 			Buffer.BlockCopy(array2, 0, array4, 6, array2.Length);
 			Client.Send(array4, array4.Length);
-			loginprocess = 2;
+			LoginProcessState = 2;
 		}
 
 		// wrapper tương thích cho packet xác thực tài khoản legacy.
