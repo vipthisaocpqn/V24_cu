@@ -64612,7 +64612,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					土灵符坐标.Remove(1);
 				}
 				土灵符坐标.Add(1, value7);
-				移动(-1900f, 2000f, 15f, 25100);
+					MoveCharacter(-1900f, 2000f, 15f, 25100);
 				SuDungVatPham(num2, num3, 1);
 				return;
 			}
@@ -64646,7 +64646,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					土灵符坐标.Remove(1);
 				}
 				土灵符坐标.Add(1, value2);
-				移动(-1515f, 1402f, 15f, 26000);
+					MoveCharacter(-1515f, 1402f, 15f, 26000);
 				SuDungVatPham(num2, num3, 1);
 				return;
 			}
@@ -64680,7 +64680,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					土灵符坐标.Remove(1);
 				}
 				土灵符坐标.Add(1, value42);
-				移动(-2007f, 1672f, 15f, 26100);
+					MoveCharacter(-2007f, 1672f, 15f, 26100);
 				SuDungVatPham(num2, num3, 1);
 				return;
 			}
@@ -64714,7 +64714,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					土灵符坐标.Remove(1);
 				}
 				土灵符坐标.Add(1, value36);
-				移动(-1583f, -1878f, 15f, 26200);
+					MoveCharacter(-1583f, -1878f, 15f, 26200);
 				SuDungVatPham(num2, num3, 1);
 				return;
 			}
@@ -70545,7 +70545,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		Players players = World.FindPlayerByName(base.TenMucTieuTraThu);
 		if (players != null)
 		{
-			移动(players.NhanVatToaDo_X, players.NhanVatToaDo_Y, 15f, players.NhanVatToaDo_BanDo);
+			MoveCharacter(players.NhanVatToaDo_X, players.NhanVatToaDo_Y, 15f, players.NhanVatToaDo_BanDo);
 		}
 		else
 		{
@@ -71693,11 +71693,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		{
 			if (base.PheTrongDaiChienChinhTa == "仙族")
 			{
-				移动(-100f, 150f, 15f, 41001);
+				MoveCharacter(-100f, 150f, 15f, 41001);
 			}
 			else
 			{
-				移动(-100f, -250f, 15f, 41001);
+				MoveCharacter(-100f, -250f, 15f, 41001);
 			}
 		}
 		byte[] array2 = Converter.hexStringToByte("AA551E0071009100100002000000020000000900000000000000000000000000569A55AA");
@@ -72468,7 +72468,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						}
 						else
 						{
-							移动(-100f, 150f, 15f, 41001);
+							MoveCharacter(-100f, 150f, 15f, 41001);
 							SendSystemMessage("您属于≮仙族≯,敌对势力为≮白披风≯,如自身披风外观异常,请打开披风效果。", 3, "仙族");
 						}
 					}
@@ -72483,7 +72483,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						}
 						else
 						{
-							移动(-100f, -250f, 15f, 41001);
+							MoveCharacter(-100f, -250f, 15f, 41001);
 							SendSystemMessage("您属于≮魔族≯,敌对势力为≮白披风≯,如自身披风外观异常,请打开披风效果。", 10, "魔族");
 						}
 					}
@@ -72498,7 +72498,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						}
 						else
 						{
-							移动(-100f, 150f, 15f, 41001);
+							MoveCharacter(-100f, 150f, 15f, 41001);
 							SendSystemMessage("您属于≮仙族≯,敌对势力为≮黑披风≯,如自身披风外观异常,请打开披风效果。", 3, "仙族");
 						}
 					}
@@ -72557,7 +72557,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						}
 						else
 						{
-							移动(-100f, 150f, 15f, 41001);
+							MoveCharacter(-100f, 150f, 15f, 41001);
 							SendSystemMessage("您属于[仙族],敌对势力为[白披风],如自身披风外观异常,请打开披风效果。", 3, "仙族");
 						}
 					}
@@ -72572,7 +72572,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						}
 						else
 						{
-							移动(-100f, -250f, 15f, 41001);
+							MoveCharacter(-100f, -250f, 15f, 41001);
 							SendSystemMessage("您属于[魔族],敌对势力为[黑披风],如自身披风外观异常,请打开披风效果。", 10, "魔族");
 						}
 					}
@@ -72587,7 +72587,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						}
 						else
 						{
-							移动(-100f, 150f, 15f, 41001);
+							MoveCharacter(-100f, 150f, 15f, 41001);
 							SendSystemMessage("您属于[仙族],敌对势力为[白披风],如自身披风外观异常,请打开披风效果。", 3, "仙族");
 						}
 					}
@@ -72627,7 +72627,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			base.PlayerDeath = false;
 			break;
 		case 11:
-			移动(10f, 10f, 15f, 1201);
+				MoveCharacter(10f, 10f, 15f, 1201);
 			break;
 		default:
 			Buffer.BlockCopy(array, 0, packetData, 10, 2);
@@ -75539,7 +75539,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			case 2301:
 				num = 7;
-				移动(120 + xNG.Next(-10, 10), xNG.Next(-10, 10), 15f, 2301);
+				MoveCharacter(120 + xNG.Next(-10, 10), xNG.Next(-10, 10), 15f, 2301);
 				base.HP_NhanVat = base.NhanVatToiDa_HP;
 				UpdateHealthManaSp();
 				base.PlayerDeath = false;
@@ -75548,11 +75548,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				num = 8;
 				if (base.Player_WuXun > 0)
 				{
-					移动(120 + xNG.Next(-10, 10), xNG.Next(-10, 10), 15f, 2341);
+					MoveCharacter(120 + xNG.Next(-10, 10), xNG.Next(-10, 10), 15f, 2341);
 				}
 				else
 				{
-					移动(-152f, -1f, 15f, 2341);
+					MoveCharacter(-152f, -1f, 15f, 2341);
 				}
 				base.HP_NhanVat = base.NhanVatToiDa_HP;
 				UpdateHealthManaSp();
@@ -75562,11 +75562,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				num = 8;
 				if (base.Player_WuXun > 0)
 				{
-					移动(120 + xNG.Next(-10, 10), xNG.Next(-10, 10), 15f, 2351);
+					MoveCharacter(120 + xNG.Next(-10, 10), xNG.Next(-10, 10), 15f, 2351);
 				}
 				else
 				{
-					移动(-152f, -1f, 15f, 2351);
+					MoveCharacter(-152f, -1f, 15f, 2351);
 				}
 				base.HP_NhanVat = base.NhanVatToiDa_HP;
 				UpdateHealthManaSp();
@@ -75589,7 +75589,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					else if (World.血战.帮战客方.申请帮派ID == base.Id_BangHoi && World.血战.帮战客方.申请人物列表.ContainsKey(base.ID_ToanServerCuaNhanVat))
 					{
 						World.血战.客方分数--;
-						移动(107f, 107f, 15f, 7101);
+						MoveCharacter(107f, 107f, 15f, 7101);
 					}
 				}
 				base.HP_NhanVat = base.NhanVatToiDa_HP;

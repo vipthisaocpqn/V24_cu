@@ -3229,3 +3229,4 @@ GS movement caller canonicalization X: migrated 20 additional callers across dun
 GS movement caller canonicalization XI: migrated 20 additional chained map-transition callers to MoveCharacter; preserved coordinates, map IDs, Chinese compatibility and packet/SQL/Lua surfaces; paired builds passed.
 GS movement caller canonicalization XII: migrated 20 additional dungeon waypoint callers to MoveCharacter; preserved coordinates, map IDs, Chinese compatibility and packet/SQL/Lua surfaces; paired builds passed.
 GS movement caller canonicalization XIII: migrated 20 additional map/residence/player-transfer callers to MoveCharacter; preserved coordinates, map IDs, Chinese compatibility and packet/SQL/Lua surfaces; paired builds passed.
+GS movement caller canonicalization XIV: migrated 20 additional death-recovery/faction-transfer callers to MoveCharacter; preserved coordinates, map IDs, Chinese compatibility and packet/SQL/Lua surfaces; paired builds passed.
