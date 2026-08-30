@@ -44658,7 +44658,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				if ((double)xNG.Next(1, 110) <= base.破甲几率)
 				{
 						num3 *= GetQiGongBonus(1, 5, 2);
-					显示大字(base.ID_ToanServerCuaNhanVat, 16);
+					DisplayLargeText(base.ID_ToanServerCuaNhanVat, 16);
 				}
 			}
 			else if (base.Player_Job == 2)
@@ -44756,7 +44756,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				if ((double)xNG.Next(1, 100) <= base.暗影绝杀)
 				{
-					显示大字(base.ID_ToanServerCuaNhanVat, 18);
+					DisplayLargeText(base.ID_ToanServerCuaNhanVat, 18);
 						num10 *= GetQiGongBonus(1, 9, 2);
 				}
 				if ((double)xNG.Next(1, 120) <= base.刀_梵音破镜 + base.升天五式_龙魂附体)
@@ -44766,12 +44766,12 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					{
 						num12 += num12 * base.刀_升天三气功_火龙之火;
 					}
-					显示大字(base.ID_ToanServerCuaNhanVat, 312);
+					DisplayLargeText(base.ID_ToanServerCuaNhanVat, 312);
 					num10 = (int)(num10 * (1.0 + num12));
 				}
 				if (!DanhSachTrangThaiThem.ContainsKey(700310) && (double)xNG.Next(1, 110) <= base.刀_升天一气功_遁出逆境)
 				{
-					显示大字(base.ID_ToanServerCuaNhanVat, 310);
+					DisplayLargeText(base.ID_ToanServerCuaNhanVat, 310);
 					if (DanhSachTrangThaiThem != null && GetAddState(700310))
 					{
 						DanhSachTrangThaiThem[700310].ClearAdditionalStatus();
@@ -44789,7 +44789,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				if ((double)xNG.Next(1, 110) < base.剑_怒海狂澜)
 				{
 						num10 *= GetQiGongBonus(2, 7, 2);
-					显示大字(base.ID_ToanServerCuaNhanVat, 82);
+					DisplayLargeText(base.ID_ToanServerCuaNhanVat, 82);
 				}
 				if (base.剑_破天一剑 != 0.0)
 				{
@@ -44816,13 +44816,13 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					if (num15 <= num14)
 					{
 						num10 += (double)base.FLD_TrangBi_Them_PhongThu * num13;
-						显示大字(base.ID_ToanServerCuaNhanVat, 330);
+					DisplayLargeText(base.ID_ToanServerCuaNhanVat, 330);
 					}
 				}
 				if ((double)xNG.Next(1, 100) <= base.枪_怒意之吼)
 				{
 					double num16 = 1.2;
-					显示大字(base.ID_ToanServerCuaNhanVat, 332);
+					DisplayLargeText(base.ID_ToanServerCuaNhanVat, 332);
 					if (ConThinhNo)
 					{
 						num16 = 1.2 + base.枪_升天三气功_怒意之火;
@@ -44832,12 +44832,12 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				if (!ConThinhNo && (double)xNG.Next(1, 100) <= base.升天五式_灭世狂舞)
 				{
 					num10 *= 1.2;
-					显示大字(base.ID_ToanServerCuaNhanVat, 1016);
+					DisplayLargeText(base.ID_ToanServerCuaNhanVat, 1016);
 				}
 				if ((double)xNG.Next(1, 100) <= base.灵甲爆发)
 				{
 					KichHoatBocPhatGiapLinh = true;
-					显示大字(base.ID_ToanServerCuaNhanVat, 554);
+					DisplayLargeText(base.ID_ToanServerCuaNhanVat, 554);
 				}
 			}
 			else if (base.Player_Job == 4)
@@ -44846,12 +44846,12 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				if ((double)xNG.Next(1, 100) <= base.弓_无明暗矢)
 				{
 					num10 *= 1.05 + base.弓_无明暗矢 * 0.01;
-					显示大字(base.ID_ToanServerCuaNhanVat, 49);
+					DisplayLargeText(base.ID_ToanServerCuaNhanVat, 49);
 					KichHoatMaPhapKyNangVoMinhAmThi = true;
 				}
 				if ((double)xNG.Next(1, 100) <= base.弓_升天三气功_天外三矢)
 				{
-					显示大字(base.ID_ToanServerCuaNhanVat, 342);
+					DisplayLargeText(base.ID_ToanServerCuaNhanVat, 342);
 					if (武功.FLD_武功类型 == 3 && base.CapDoTanCongCuaVoCongVoChong >= 5)
 					{
 						num10 *= 1.25;
@@ -44859,7 +44859,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				if (武功.FLD_武功类型 == 3 && (double)xNG.Next(1, 100) <= base.弓_升天一气功_绝影射魂)
 				{
-					显示大字(base.ID_ToanServerCuaNhanVat, 340);
+					DisplayLargeText(base.ID_ToanServerCuaNhanVat, 340);
 					触发绝影射魂 = true;
 				}
 				if (武功.FLD_TYPE == 4)
@@ -44874,7 +44874,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					if ((double)num18 <= base.弓_致命绝杀)
 					{
 						num10 *= GetQiGongBonus(4, 11, 2);
-						显示大字(base.ID_ToanServerCuaNhanVat, 140);
+					DisplayLargeText(base.ID_ToanServerCuaNhanVat, 140);
 						KichHoatTuyetChieuChiMangCungThu = true;
 					}
 				}
@@ -44889,7 +44889,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				num10 *= 1.0 + base.医_长攻击力 * GetQiGongBonus(5, 5, 1);
 				if ((double)xNG.Next(1, 100) <= base.真武绝击)
 				{
-					显示大字(base.ID_ToanServerCuaNhanVat, 17);
+					DisplayLargeText(base.ID_ToanServerCuaNhanVat, 17);
 					num10 *= GetQiGongBonus(5, 7, 2);
 				}
 				double num19 = 0.0;
@@ -46044,7 +46044,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					double num57 = num56 * 0.01;
 					if ((double)xNG.Next(1, 100) <= base.医_无中生有 - num14)
 					{
-						显示大字(base.ID_ToanServerCuaNhanVat, 351);
+					DisplayLargeText(base.ID_ToanServerCuaNhanVat, 351);
 						if (value.FLD_武功类型 == 3 && base.CapDoTanCongCuaVoCongVoChong >= 5 && (double)xNG.Next(1, 100) <= base.医_升天三气功_明镜止水)
 						{
 							显示大字(base.ID_ToanServerCuaNhanVat, 352);
@@ -46228,7 +46228,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 					if ((double)xNG.Next(1, 100) <= base.升天五式_龙爪纤指手)
 					{
-						显示大字(base.ID_ToanServerCuaNhanVat, 1019);
+					DisplayLargeText(base.ID_ToanServerCuaNhanVat, 1019);
 						num48 *= 1.2;
 					}
 				}
@@ -46242,7 +46242,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 					if ((double)xNG.Next(1, 100) <= base.韩_天魔极血概率 * num69 - num20)
 					{
-						显示大字(base.ID_ToanServerCuaNhanVat, 20252);
+					DisplayLargeText(base.ID_ToanServerCuaNhanVat, 20252);
 						num68 = base.韩_升天二气功_天魔护体;
 						num48 *= 1.8;
 						if (KichHoatThienMaCucHuyet)
@@ -46272,12 +46272,12 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 					if ((double)xNG.Next(1, 110) <= base.韩_升天一气功_行风弄舞 + num68)
 					{
-						显示大字(base.ID_ToanServerCuaNhanVat, 600);
+					DisplayLargeText(base.ID_ToanServerCuaNhanVat, 600);
 						num48 *= 1.25;
 					}
 					else if ((double)xNG.Next(1, 120) <= base.韩_天魔狂血概率 * num69)
 					{
-						显示大字(base.ID_ToanServerCuaNhanVat, 252);
+					DisplayLargeText(base.ID_ToanServerCuaNhanVat, 252);
 						num48 *= 1.4;
 						HBQ_SucTanCong_ThienMaCuongHuyet = num48 * (0.4 * num69 + base.升天五式_天魔之力);
 						KichHoatThienMaCucHuyet = true;
@@ -46328,7 +46328,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					{
 						if ((double)xNG.Next(1, 100) <= base.拳师_会心一击 - num24)
 						{
-							显示大字(base.ID_ToanServerCuaNhanVat, 557);
+					DisplayLargeText(base.ID_ToanServerCuaNhanVat, 557);
 							num48 *= 1.0 + base.拳师_会心一击威力;
 						}
 						if ((double)xNG.Next(1, 100) <= base.拳_升天一气功_夺命连环)

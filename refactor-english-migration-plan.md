@@ -6296,6 +6296,11 @@ Exit criteria:
 - Scope: migrated 20 additional GS callers from `显示大字` to `DisplayLargeText`.
 - Compatibility: retained the Chinese method as a `wrapper tương thích`; preserved message IDs, receiver IDs, packet/protocol, SQL/schema and Lua surfaces.
 - Verification: audited wrapper direction, message-ID preservation and substring collisions.
+
+## Batch AT: DisplayLargeText caller continuation II
+- Scope: migrated 20 additional GS callers from `显示大字` to `DisplayLargeText`.
+- Compatibility: retained the Chinese method as a `wrapper tương thích`; preserved message IDs, packet/protocol, SQL/schema and Lua surfaces.
+- Verification: audited wrapper direction, recursion, overload resolution and substring collisions.
 ### GS inside personal shop state caller canonicalization I
 
 - Scope: migrated 20 GS reads/writes from `DangVaoCuaHang` to `IsInsidePersonalShop`.

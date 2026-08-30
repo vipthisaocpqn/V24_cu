@@ -2917,3 +2917,8 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Migrated 20 additional GS `显示大字` callers to `DisplayLargeText`.
 - Kept the Chinese method as a `wrapper tương thích`; message IDs and protocol surfaces unchanged.
 - Wrapper and collision audit completed; paired GS/LS Debug|x86 build follows.
+
+### Entry 0XO - Batch AT
+- Migrated 20 additional GS `显示大字` callers to `DisplayLargeText`.
+- Retained the Chinese method as a `wrapper tương thích`; message IDs and packet/protocol surfaces unchanged.
+- Audited wrapper direction, recursion, overload resolution and collisions; build follows.
