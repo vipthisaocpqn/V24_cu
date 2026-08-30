@@ -6455,6 +6455,11 @@ Exit criteria:
 ### Connection-state continuation
 - Corrected the remaining 5 SevConnClass/SockClient connection properties so English canonical properties own the backing-field access.
 - Chinese properties remain compatibility wrappers; no packet, protocol command or payload changed.
+
+## Batch BX: LoginServer configuration and connection-state canonical access
+- Scope: aligned 20 remaining Chinese configuration/line/shout/online and connection properties to English canonical access.
+- Compatibility: Chinese properties remain wrappers; config keys, backing state, protocol commands and packet payloads are unchanged.
+- Verification: audited wrapper direction, recursion, collisions, callers and both Debug|x86 builds.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.

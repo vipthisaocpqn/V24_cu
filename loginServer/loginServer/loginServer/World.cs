@@ -137,7 +137,7 @@ namespace loginServer
 		// Nghiệp vụ: cung cấp trạng thái hiển thị chữ đỏ cho logic runtime.
 		public static int TicketRedTextEnabled { get => _ticketRedTextEnabled; set => _ticketRedTextEnabled = value; }
 		// wrapper tương thích cho cờ chữ đỏ legacy.
-		public static int 是否开启票红字 { get => _ticketRedTextEnabled; set => _ticketRedTextEnabled = value; }
+		public static int 是否开启票红字 { get => TicketRedTextEnabled; set => TicketRedTextEnabled = value; }
 
 		public static Dictionary<int, string> NodeServer = new Dictionary<int, string>();
 
@@ -201,33 +201,33 @@ namespace loginServer
 		// wrapper tương thích cho trạng thái chặn IP legacy.
 		public static int 封IP { get => IpBlockMode; set => IpBlockMode = value; }
 		// wrapper tương thích cho danh sách vùng bị cấm legacy.
-		public static string 封地区 { get => _bannedRegion; set => _bannedRegion = value; }
+		public static string 封地区 { get => BannedRegion; set => BannedRegion = value; }
 		// wrapper tương thích cho dải IP bị cấm legacy.
-		public static string 封IP段 { get => _bannedIpRange; set => _bannedIpRange = value; }
+		public static string 封IP段 { get => BannedIpRange; set => BannedIpRange = value; }
 		// wrapper tương thích cho danh sách vùng được mở lại legacy.
-		public static string 解地区 { get => _unblockedRegion; set => _unblockedRegion = value; }
+		public static string 解地区 { get => UnbannedRegion; set => UnbannedRegion = value; }
 		// wrapper tương thích cho chính sách thêm vào filter legacy.
-		public static bool 加入过滤列表 { get => _addToFilterList; set => _addToFilterList = value; }
+		public static bool 加入过滤列表 { get => FilterListEnabled; set => FilterListEnabled = value; }
 		// wrapper tương thích cho chính sách đóng socket legacy.
-		public static bool 关闭连接 { get => _closeSocketOnError; set => _closeSocketOnError = value; }
+		public static bool 关闭连接 { get => CloseConnectionEnabled; set => CloseConnectionEnabled = value; }
 
 		// wrapper tương thích cho cổng LoginServer chính legacy.
-		public static int 游戏登陆服务器端口 { get => _gameLoginPort; set => _gameLoginPort = value; }
+		public static int 游戏登陆服务器端口 { get => GameLoginPort; set => GameLoginPort = value; }
 		// wrapper tương thích cho cổng LoginServer phụ legacy.
-		public static int 游戏登陆服务器端口1 { get => _secondaryGameLoginPort; set => _secondaryGameLoginPort = value; }
+		public static int 游戏登陆服务器端口1 { get => SecondaryGameLoginPort; set => SecondaryGameLoginPort = value; }
 		// wrapper tương thích cho chu kỳ retry kết nối legacy.
-		public static int 自动连接时间 { get => _connectionRetryMilliseconds; set => _connectionRetryMilliseconds = value; }
+		public static int 自动连接时间 { get => ConnectionInterval; set => ConnectionInterval = value; }
 		// wrapper tương thích cho trạng thái socket chính legacy.
-		public static bool 主Socket { get => _primarySocketEnabled; set => _primarySocketEnabled = value; }
+		public static bool 主Socket { get => MainSocketEnabled; set => MainSocketEnabled = value; }
 		// wrapper tương thích cho chính sách ngắt kết nối legacy.
-		public static bool 断开连接 { get => _disconnectOnInvalidSession; set => _disconnectOnInvalidSession = value; }
+		public static bool 断开连接 { get => DisconnectEnabled; set => DisconnectEnabled = value; }
 
 		// wrapper tương thích cho hàng đợi shout legacy.
-		public static Queue 狮子吼List { get => _lionRoarQueue; set => _lionRoarQueue = value; }
+		public static Queue 狮子吼List { get => LionRoarQueue; set => LionRoarQueue = value; }
 		// wrapper tương thích cho mã shout legacy.
-		public static int 狮子吼ID { get => _lionRoarId; set => _lionRoarId = value; }
+		public static int 狮子吼ID { get => LionRoarId; set => LionRoarId = value; }
 		// wrapper tương thích cho giới hạn shout legacy.
-		public static int 狮子吼最大数 { get => _lionRoarMaxCount; set => _lionRoarMaxCount = value; }
+		public static int 狮子吼最大数 { get => LionRoarMaxCount; set => LionRoarMaxCount = value; }
 
 		// Nghiệp vụ: hàng đợi và mã định danh thông báo server shout.
 		public static Queue LionRoarQueue { get => _lionRoarQueue; set => _lionRoarQueue = value; }

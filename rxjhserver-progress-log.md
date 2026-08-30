@@ -3047,4 +3047,8 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 ### Entry 0YS - Connection-state continuation
 - Corrected 5 remaining LoginServer connection properties to use English canonical backing-field access.
 - Audited recursion and hand-off callers; GS and LoginServer Debug|x86 builds passed.
+
+### Entry 0YT - Batch BX
+- Aligned 20 LoginServer configuration and connection-state properties to English canonical access.
+- Chinese wrappers, config keys, protocol commands and packet payloads preserved; build audit completed.
 - Preserved drop/event values and protocol/data surfaces; caller residue and collision audits completed.
