@@ -38750,7 +38750,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			XepHangDanhHieu = num - num6;
 		}
 		UpdatePlayerData(this);
-		更新广播人物数据();
+		BroadcastPlayerData();
 		更新HP_MP_SP();
 		UpdateSkillsAndStatus();
 	}
@@ -41645,7 +41645,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				players.DemNguocHuyQuanHe = 0;
 				players.UpdateSkillsAndStatus();
 				players.更新人物数据(players);
-				players.更新广播人物数据();
+				players.BroadcastPlayerData();
 				Buffer.BlockCopy(BitConverter.GetBytes(players.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
 				if (players.Client != null)
 				{
@@ -41666,8 +41666,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			VoCongMoi[2, 17] = null;
 			KhacChuTrenNhan = string.Empty;
 			UpdateSkillsAndStatus();
-			UpdatePlayerData(this);
-			更新广播人物数据();
+		UpdatePlayerData(this);
+		BroadcastPlayerData();
 			Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
 			if (base.Client != null)
 			{
@@ -48556,7 +48556,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.ThangHienTai_ThemPhanTram_TanCong = 0.07;
 				base.ThangHienTai_TangTheoPhanTram_PhongThu = 0.07;
 							UpdatePlayerData(this);
-				更新广播人物数据();
+				BroadcastPlayerData();
 				UpdateSkillsAndStatus();
 			}
 			num = 13;
@@ -57609,7 +57609,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				InitializeEquippedItems();
 				UpdatePlayerData(this);
-				更新广播人物数据();
+				BroadcastPlayerData();
 				更新装备效果();
 				CalculateCharacterEquipmentData();
 				UpdateSkillsAndStatus();
@@ -57629,7 +57629,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				UpdatePetSkillsAndStatus();
 				UpdatePetWeight();
 				UpdatePlayerData(this);
-				更新广播人物数据();
+				BroadcastPlayerData();
 				CalculateCharacterEquipmentData();
 			}
 			if (flag5)
@@ -58893,7 +58893,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					更换装备位置(num, num2, num3, num4, TrangBiDaMacTrongO[num4].物品_byte, BitConverter.ToInt32(TrangBiDaMacTrongO[num4].物品数量, 0));
 				}
 				UpdatePlayerData(this);
-				更新广播人物数据();
+				BroadcastPlayerData();
 				更新装备效果();
 				CalculateCharacterEquipmentData();
 				UpdateSkillsAndStatus();
@@ -58966,7 +58966,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					更换装备位置(num, num2, num3, num4, TrangBiOHoTro[num4].物品_byte, BitConverter.ToInt32(TrangBiOHoTro[num4].物品数量, 0));
 				}
 				UpdatePlayerData(this);
-				更新广播人物数据();
+				BroadcastPlayerData();
 				更新装备效果();
 				CalculateCharacterEquipmentData();
 				UpdateSkillsAndStatus();
@@ -59013,7 +59013,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					更换装备位置(num, num2, num3, num4, TrangBiONgoc[num4].物品_byte, BitConverter.ToInt32(TrangBiONgoc[num4].物品数量, 0));
 				}
 				UpdatePlayerData(this);
-				更新广播人物数据();
+				BroadcastPlayerData();
 				更新装备效果();
 				CalculateCharacterEquipmentData();
 				UpdateSkillsAndStatus();
@@ -59094,7 +59094,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				更换装备位置(num, num2, num3, num4, BaLoAoChoang[num4].物品_byte, BitConverter.ToInt32(BaLoAoChoang[num4].物品数量, 0));
 			}
 			UpdatePlayerData(this);
-			更新广播人物数据();
+			BroadcastPlayerData();
 			更新装备效果();
 			CalculateCharacterEquipmentData();
 			UpdateSkillsAndStatus();
@@ -59149,7 +59149,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 			}
 			UpdatePlayerData(this);
-			更新广播人物数据();
+			BroadcastPlayerData();
 			更新装备效果();
 			CalculateCharacterEquipmentData();
 			UpdateSkillsAndStatus();
@@ -59180,7 +59180,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 			}
 			UpdatePlayerData(this);
-			更新广播人物数据();
+			BroadcastPlayerData();
 			更新装备效果();
 			CalculateCharacterEquipmentData();
 			UpdateSkillsAndStatus();
@@ -59263,7 +59263,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			UpdateMoneyAndWeight();
 			更新灵兽初始话装备篮包裹();
 			UpdatePlayerData(this);
-			更新广播人物数据();
+			BroadcastPlayerData();
 			CalculateCharacterEquipmentData();
 			break;
 		case 1:
@@ -59350,7 +59350,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			UpdatePetWeight();
 			更新灵兽初始话装备篮包裹();
 			UpdatePlayerData(this);
-			更新广播人物数据();
+			BroadcastPlayerData();
 			CalculateCharacterEquipmentData();
 			break;
 		case 59:
@@ -59404,7 +59404,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			UpdateMoneyAndWeight();
 			更新灵兽初始话装备篮包裹();
 			UpdatePlayerData(this);
-			更新广播人物数据();
+			BroadcastPlayerData();
 			CalculateCharacterEquipmentData();
 			break;
 		}
@@ -62055,7 +62055,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		New人物模版.脸型 = BitConverter.ToInt16(BitConverter.GetBytes(value), 0);
 		InitializeEquippedItems();
 		UpdateSkillsAndStatus();
-		更新广播人物数据();
+		BroadcastPlayerData();
 		UpdatePlayerData(this);
 		更新装备效果();
 	}
@@ -83274,7 +83274,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			UpdateCoupleSystem(2, players2.UserName, KhacChuTrenNhan, DemNguocHuyQuanHe, DateTime.Now);
 			players2.UpdateCoupleSystem(2, base.UserName, players2.KhacChuTrenNhan, players2.DemNguocHuyQuanHe, DateTime.Now);
 			更新人物数据(this);
-			更新广播人物数据();
+			BroadcastPlayerData();
 			players2.更新人物数据(players2);
 			players2.更新广播人物数据();
 			保存人物数据存储过程();

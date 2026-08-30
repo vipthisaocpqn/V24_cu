@@ -250,7 +250,7 @@ public class 讨伐战系统
 					value.AddItemWithAttributes(1000001595, num, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 				}
 				value.UpdateSkillsAndStatus();
-				value.更新广播人物数据();
+				value.BroadcastPlayerData();
 			}
 		}
 	}
