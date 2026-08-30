@@ -8804,8 +8804,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					players2.SendCouplePrompt(num3, text2, text);
 					players2.显示大字(base.ID_ToanServerCuaNhanVat, 403);
 					显示大字(players2.ID_ToanServerCuaNhanVat, 403);
-					保存人物数据存储过程();
-					players2.保存人物数据存储过程();
+					SaveCharacterDataStoredProcedure();
+					players2.SaveCharacterDataStoredProcedure();
 					World.BroadcastRoseNotice("恭喜[" + text2 + "]和[" + text + "]结为夫妻.热血江湖祝天下有情人终成眷属!!!");
 				}
 				else
@@ -26645,7 +26645,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 									xemoveItem(物品类2.物品位置, World.SoLuongBangPhachThuyNgocTieuHaoKhiCuongHoaLinhThu);
 									SendSystemMessage("强化灵宠扣除:" + World.SoLuongVuHoangBaoTieuHaoKhiCuongHoaLinhThu + "冰魄水玉");
 								}
-								保存人物数据存储过程();
+								SaveCharacterDataStoredProcedure();
 							}
 							if (num26 > num27)
 							{
@@ -29968,7 +29968,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		{
 			base.NapTichLuy -= 神器兑换.需要充值点;
 			SendSystemMessage("减少充值点" + 神器兑换.需要充值点 + "点。");
-			保存人物数据存储过程();
+			SaveCharacterDataStoredProcedure();
 		}
 		if (神器兑换.系统公告.Length != 0)
 		{
@@ -30555,7 +30555,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
         }
         if (array.Length >= 1 && array[0] == "!relog")
         {
-            保存人物数据存储过程();
+            SaveCharacterDataStoredProcedure();
             CharacterRelog(null, 0);
         }
         if (array.Length >= 1 && array[0] == "!delpill")
@@ -30657,7 +30657,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		if (array.Length >= 1 && array[0] == "!清理任务")
 		{
 			NhiemVu.Clear();
-			保存人物数据存储过程();
+			SaveCharacterDataStoredProcedure();
 			SendSystemMessage("任务清理完毕可以从新转职", 10, "系统提示");
 			return true;
 		}
@@ -31640,7 +31640,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			World.离线数量++;
 				World.conn.SendText("离线挂机|" + base.Userid);
-			保存人物数据存储过程();
+			SaveCharacterDataStoredProcedure();
 			base.Client.Offline();
 			return true;
 		}
@@ -33671,9 +33671,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				else
 				{
-					players.保存人物数据存储过程();
+					players.SaveCharacterDataStoredProcedure();
 				}
-				保存人物数据存储过程();
+				SaveCharacterDataStoredProcedure();
 				break;
 			}
 			case 3:
@@ -52599,7 +52599,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						GiaoDich.交易物品1.Clear();
 						UpdateMoneyAndWeight();
 						CompleteTrade(GiaoDich.交易人);
-						保存人物数据存储过程();
+						SaveCharacterDataStoredProcedure();
 						CalculateCharacterBaseData3();
 						更新HP_MP_SP();
 						UpdateSkillsAndStatus();
@@ -52607,7 +52607,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						UpdateMoneyAndWeight();
 						LuuDuLieuNhanVat();
 						隔体传功_特效(GiaoDich.交易人, 取消: true);
-						GiaoDich.交易人.保存人物数据存储过程();
+						GiaoDich.交易人.SaveCharacterDataStoredProcedure();
 						GiaoDich.交易人.GiaoDich.交易物品1.Clear();
 						GiaoDich.交易人.UpdateMoneyAndWeight();
 						打开仓库中 = false;
@@ -52627,8 +52627,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					GiaoDich.交易物品1.Clear();
 					UpdateMoneyAndWeight();
 					CompleteTrade(GiaoDich.交易人);
-					保存人物数据存储过程();
-					GiaoDich.交易人.保存人物数据存储过程();
+					SaveCharacterDataStoredProcedure();
+					GiaoDich.交易人.SaveCharacterDataStoredProcedure();
 					GiaoDich.交易人.GiaoDich.交易物品1.Clear();
 					GiaoDich.交易人.UpdateMoneyAndWeight();
 					打开仓库中 = false;
@@ -55278,7 +55278,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							{
 								base.Player_Whtb -= shopClass.武皇币 * num5;
 								UpdateSkillsAndStatus();
-								保存人物数据存储过程();
+								SaveCharacterDataStoredProcedure();
 								xxjhClass.商店记录(base.Userid, base.UserName, num4, value.ItmeNAME, "武皇币购买", num5, shopClass.武皇币 * num5, num8, num9, shopClass.FLD_MAGIC2, shopClass.FLD_MAGIC3, shopClass.FLD_MAGIC4, BitConverter.ToInt64(bytes, 0), World.MaPhanKhu);
 							}
 							if (shopClass.冰魄水玉 != 0)
@@ -55286,14 +55286,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								xemoveItem(物品类2.物品位置, shopClass.冰魄水玉 * num5);
 								SendSystemMessage(shopClass.冰魄水玉 * num5 + " 冰魄水玉减少");
 								UpdateSkillsAndStatus();
-								保存人物数据存储过程();
+								SaveCharacterDataStoredProcedure();
 								xxjhClass.商店记录(base.Userid, base.UserName, num4, value.ItmeNAME, "冰魄水玉购买", num5, shopClass.冰魄水玉 * num5, num8, num9, shopClass.FLD_MAGIC2, shopClass.FLD_MAGIC3, shopClass.FLD_MAGIC4, BitConverter.ToInt64(bytes, 0), World.MaPhanKhu);
 							}
 							if (shopClass.FLD_累计充值 != 0)
 							{
 								base.NapTichLuy -= shopClass.FLD_累计充值 * num5;
 								SendSystemMessage(shopClass.FLD_累计充值 * num5 + " 充值点减少");
-								保存人物数据存储过程();
+								SaveCharacterDataStoredProcedure();
 								xxjhClass.商店记录(base.Userid, base.UserName, num4, value.ItmeNAME, "累充点购买", num5, shopClass.FLD_累计充值 * num5, num8, num9, shopClass.FLD_MAGIC2, shopClass.FLD_MAGIC3, shopClass.FLD_MAGIC4, BitConverter.ToInt64(bytes, 0), World.MaPhanKhu);
 							}
 							break;
@@ -83277,8 +83277,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			BroadcastPlayerData();
 			players2.更新人物数据(players2);
 			players2.BroadcastPlayerData();
-			保存人物数据存储过程();
-			players2.保存人物数据存储过程();
+			SaveCharacterDataStoredProcedure();
+			players2.SaveCharacterDataStoredProcedure();
 			int num2 = random.Next(1, 30);
 			if (num2 == 15)
 			{

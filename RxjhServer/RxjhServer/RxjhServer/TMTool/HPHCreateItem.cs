@@ -4966,7 +4966,7 @@ namespace ToolGM
                 players.Player_Qigong_point += num30;
                 //players.ThayDoiVatPhamTheoJob();
                 players.ThongBaoHeThong("Chuyển char thành công!", 7);
-                players.保存人物数据存储过程();
+                players.SaveCharacterDataStoredProcedure();
                 players.更新气功();
                 players.CharacterRelog(null, 0);
                 MessageBox.Show("Đổi char thành công!");

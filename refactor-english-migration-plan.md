@@ -4317,3 +4317,9 @@ Exit criteria:
 - Scope: migrated 28 direct item-grant callers from `得到行囊空位数` to `GetBagEmptySlotCount`; the English legacy helper now calls the English implementation directly.
 - Compatibility: the Chinese API remains a one-way `wrapper tương thích`; item IDs, inventory capacity rules, packet layout, SQL/schema and Lua/reflection surfaces remain unchanged.
 - Verification: 28 English callers confirmed and only the wrapper declaration remains; recursion, overload, collision and paired `Debug|x86` build audits passed with zero errors.
+
+### Batch GS character-save caller migration I
+
+- Scope: renamed the `PlayersBes` implementation to `SaveCharacterDataStoredProcedure` and migrated 22 direct callers across logout, periodic save, trade and item-creation flows.
+- Compatibility: `保存人物数据存储过程` remains a one-way `wrapper tương thích`; stored procedure name, SQL parameters, packet/protocol, schema and Lua/reflection surfaces remain unchanged.
+- Verification: wrapper/caller, overload, substring-collision and recursion audits passed; GS and LoginServer `Debug|x86` builds passed with zero errors.

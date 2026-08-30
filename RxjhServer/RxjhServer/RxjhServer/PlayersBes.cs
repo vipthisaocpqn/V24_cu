@@ -19114,7 +19114,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 保存人物数据存储过程()
+	// Nghiệp vụ: lưu toàn bộ trạng thái nhân vật qua stored procedure hiện hữu.
+	public void SaveCharacterDataStoredProcedure()
 	{
 		if (UserName.Length == 0)
 		{
@@ -19226,6 +19227,9 @@ public class PlayersBes : 气功属性
 			Form1.WriteLine(1, "保存人物数据出错[" + Userid + "]-[" + UserName + "]" + ex.Message);
 		}
 	}
+
+	// wrapper tương thích cho API lưu dữ liệu nhân vật legacy.
+	public void 保存人物数据存储过程() => SaveCharacterDataStoredProcedure();
 
 	public void 保存师徒数据存储过程()
 	{
@@ -19762,7 +19766,7 @@ public class PlayersBes : 气功属性
 			if (UserName.Length != 0)
 			{
 				更新玩家最后在线时间();
-				保存人物数据存储过程();
+				SaveCharacterDataStoredProcedure();
 				保存个人仓库存储过程();
 				保存综合仓库存储过程();
 				保存宠物仓库存储过程();

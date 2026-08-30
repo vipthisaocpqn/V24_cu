@@ -2756,7 +2756,7 @@ public class SendItem : Form
 				return;
 			}
 			World.conn.SendText("离线挂机|" + Player.Userid);
-			Player.保存人物数据存储过程();
+			Player.SaveCharacterDataStoredProcedure();
 			Player.Client.Offline();
 		}
 	}
@@ -2796,7 +2796,7 @@ public class SendItem : Form
 			{
 				Player.NhanVatTyLeChiMang = int.Parse(textBox36.Text);
 				Player.SendSystemMessage("当前个人增幅:" + Player.NhanVatTyLeChiMang + "点永久暴率");
-				Player.保存人物数据存储过程();
+				Player.SaveCharacterDataStoredProcedure();
 				MessageBox.Show("修改成功");
 			}
 			else
