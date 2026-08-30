@@ -6451,6 +6451,10 @@ Exit criteria:
 - Scope: aligned 20 Chinese playerS session, hand-off, identity and worker properties to English canonical properties.
 - Compatibility: Chinese properties remain compatibility wrappers; session backing fields and hand-off state flow are unchanged.
 - Verification: audited wrapper direction, recursion, overload/collision safety, callers and both project builds.
+
+### Connection-state continuation
+- Corrected the remaining 5 SevConnClass/SockClient connection properties so English canonical properties own the backing-field access.
+- Chinese properties remain compatibility wrappers; no packet, protocol command or payload changed.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.

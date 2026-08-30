@@ -3453,3 +3453,4 @@ GS status overload local identifier migration: migrated 20+ Chinese local identi
 GS utility local identifier migration: migrated 20+ Chinese local identifiers across drop lookup, event filtering and CD-key region helpers; preserved values and packet/protocol/SQL/schema/Lua surfaces.
 LoginServer configuration wrapper alignment: redirected 20 Chinese properties to existing English canonical properties; preserved backing fields, config keys, protocol, packet and Lua surfaces.
 LoginServer playerS state wrapper alignment: redirected 20 Chinese session, hand-off, identity and worker properties to English canonical properties; preserved backing fields and network state contracts.
+Connection-state continuation: corrected 5 remaining SevConnClass/SockClient properties to English canonical access; preserved all packet/protocol payload behavior.

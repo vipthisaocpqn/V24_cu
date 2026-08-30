@@ -78,15 +78,16 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích cho tài khoản liên kết legacy.
 		public string 绑定帐号
 		{
 			get
 			{
-				return boundAccount;
+				return BoundAccount;
 			}
 			set
 			{
-				boundAccount = value;
+				BoundAccount = value;
 			}
 		}
 
@@ -94,11 +95,11 @@ namespace loginServer
 		{
 			get
 			{
-				return offlineTraining;
+				return OfflineTraining;
 			}
 			set
 			{
-				offlineTraining = value;
+				OfflineTraining = value;
 			}
 		}
 
@@ -113,8 +114,8 @@ namespace loginServer
 		// Nghiệp vụ: mã world dùng để định tuyến phiên người chơi.
 		public string WorldIdentifier { get => WorldID; set => WorldID = value; }
 		// Nghiệp vụ: tài khoản liên kết khi chuyển phiên giữa các line.
-		public string BoundAccount { get => 绑定帐号; set => 绑定帐号 = value; }
+		public string BoundAccount { get => boundAccount; set => boundAccount = value; }
 		// Nghiệp vụ: trạng thái nhân vật đang offline hoặc treo máy.
-		public string OfflineTraining { get => 离线挂机; set => 离线挂机 = value; }
+		public string OfflineTraining { get => offlineTraining; set => offlineTraining = value; }
 	}
 }

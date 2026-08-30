@@ -49,15 +49,16 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích cho giới hạn người chơi online legacy.
 		public int 最大在线
 		{
 			get
 			{
-				return _maxOnlinePlayers;
+				return MaxOnlinePlayers;
 			}
 			set
 			{
-				_maxOnlinePlayers = value;
+				MaxOnlinePlayers = value;
 			}
 		}
 
@@ -70,9 +71,9 @@ namespace loginServer
 		// Nghiệp vụ: thông tin cấu hình server game đang kết nối.
 		public ServerInfo ConnectedServerInfo { get => ServerInfo; set => ServerInfo = value; }
 		// Nghiệp vụ: giới hạn số người chơi tối đa của server game.
-		public int MaxOnlinePlayers { get => 最大在线; set => 最大在线 = value; }
+		public int MaxOnlinePlayers { get => _maxOnlinePlayers; set => _maxOnlinePlayers = value; }
 		// Nghiệp vụ: số người chơi hiện đang online trên server game.
-		public int CurrentOnlinePlayers => 当前在线;
+		public int CurrentOnlinePlayers => World.CountOnlinePlayers(ServerId);
 		// Nghiệp vụ: trạng thái vòng đời kết nối LoginServer-GS.
 		public bool IsConnectionRunning => Running;
 		// Nghiệp vụ: phiên liên server gắn với server game này.
