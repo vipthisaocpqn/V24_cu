@@ -4245,3 +4245,9 @@ Exit criteria:
 - Scope: corrected the GS `Players` self-owned coordinate-timer stop/disposal accesses to `AutoCoordinateTimer` after type audit; combat targets typed as `NpcClass` intentionally remain on their original field because that class has no equivalent English property.
 - Compatibility: no `NpcClass` API, timer event, packet/protocol, SQL/schema or Lua/reflection surface changed.
 - Verification: type/caller audit caught and removed invalid cross-class aliases; wrapper direction and paired `Debug|x86` builds passed.
+
+### Batch GS automatic attack timer core callers
+
+- Scope: migrated the `Players` self-owned `StartAutoAttackCore`, `StopAutoAttackCore` and coordinate-stop timer accesses to `AutoAttackTimer`/`AutoCoordinateTimer` English properties.
+- Compatibility: Chinese timer fields and event names remain available; combat target objects are not touched unless their declared type provides the English alias.
+- Verification: owner-type caller audit, recursion/collision/overload checks and paired `Debug|x86` builds passed; timer interval, enabled state and callbacks are unchanged.

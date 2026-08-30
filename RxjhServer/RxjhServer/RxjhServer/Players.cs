@@ -634,15 +634,15 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	// Nghiệp vụ: thực thi lõi chu kỳ tự động tấn công.
 	public void StartAutoAttackCore(double time)
 	{
-		if (自动攻击 == null)
+		if (AutoAttackTimer == null)
 		{
-			自动攻击 = new System.Timers.Timer(time);
-			自动攻击.Start();
+			AutoAttackTimer = new System.Timers.Timer(time);
+			AutoAttackTimer.Start();
 		}
 		else
 		{
-			自动攻击.Interval = time;
-			自动攻击.Start();
+			AutoAttackTimer.Interval = time;
+			AutoAttackTimer.Start();
 		}
 	}
 
@@ -658,9 +658,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	// Nghiệp vụ: dừng lõi xử lý tự động tấn công.
 	public void StopAutoAttackCore()
 	{
-		if (自动攻击 != null)
+		if (AutoAttackTimer != null)
 		{
-			自动攻击.Stop();
+			AutoAttackTimer.Stop();
 		}
 	}
 
@@ -676,7 +676,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	// Nghiệp vụ: dừng lõi cập nhật tọa độ tự động.
 	public void StopAutoCoordinateCore()
 	{
-		if (自动坐标 != null)
+		if (AutoCoordinateTimer != null)
 		{
 			AutoCoordinateTimer.Stop();
 		}
