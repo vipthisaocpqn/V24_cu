@@ -18655,7 +18655,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 初始化行囊包裹()
+	// Nghiệp vụ: khởi tạo và gửi dữ liệu túi phụ 3 ô cho client.
+	public void InitializeBagInventory()
 	{
 		try
 		{
@@ -18683,7 +18684,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 初始化杂货行囊包裹()
+	// Nghiệp vụ: khởi tạo và gửi dữ liệu túi vật phẩm tạp hóa 24 ô cho client.
+	public void InitializeGoodsBag()
 	{
 		try
 		{
@@ -18712,7 +18714,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 更新灵兽初始话装备篮包裹()
+	// Nghiệp vụ: cập nhật và gửi dữ liệu 16 ô trang bị của linh thú cho client.
+	public void UpdatePetEquipmentBag()
 	{
 		using 发包类 发包类 = new 发包类();
 		发包类.Write4(60);
@@ -18768,6 +18771,12 @@ public class PlayersBes : 气功属性
 
 	// wrapper tương thích cho API khởi tạo túi trang bị legacy.
 	public void 初始化装备篮包裹() => InitializeEquipmentBag();
+	// wrapper tương thích cho API khởi tạo túi phụ legacy.
+	public void 初始化行囊包裹() => InitializeBagInventory();
+	// wrapper tương thích cho API khởi tạo túi tạp hóa legacy.
+	public void 初始化杂货行囊包裹() => InitializeGoodsBag();
+	// wrapper tương thích cho API cập nhật túi trang bị linh thú legacy.
+	public void 更新灵兽初始话装备篮包裹() => UpdatePetEquipmentBag();
 
 	/// <summary>
 	/// 【InitializeEquippedItems】— Khởi tạo/gửi lại toàn bộ trang bị đang mặc cho client.

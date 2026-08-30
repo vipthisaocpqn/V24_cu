@@ -11356,7 +11356,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				UpdatePetExperienceAndTraining();
 				UpdatePetSkillsAndStatus();
 				UpdatePetWeight();
-				更新灵兽初始话装备篮包裹();
+				UpdatePetEquipmentBag();
 				UpdatePlayerData(this);
 							BroadcastPlayerData();
 				SendPetData(num3, 人物灵兽);
@@ -33991,9 +33991,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				初始化披风行囊();
 			}
 			num = 64;
-			初始化行囊包裹();
+			InitializeBagInventory();
 			num = 65;
-			初始化杂货行囊包裹();
+			InitializeGoodsBag();
 			num = 16;
 			发送任务物品列表();
 			num = 17;
@@ -35219,9 +35219,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				初始化披风行囊();
 			}
 			num = 63;
-			初始化行囊包裹();
+			InitializeBagInventory();
 			num = 64;
-			初始化杂货行囊包裹();
+			InitializeGoodsBag();
 			num = 15;
 			发送任务物品列表();
 			num = 16;
@@ -39136,9 +39136,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				初始化披风行囊();
 			}
 			num = 64;
-			初始化行囊包裹();
+			InitializeBagInventory();
 			num = 65;
-			初始化杂货行囊包裹();
+			InitializeGoodsBag();
 			num = 16;
 			发送任务物品列表();
 			num = 17;
@@ -57618,7 +57618,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			if (flag3)
 			{
-				更新灵兽初始话装备篮包裹();
+				UpdatePetEquipmentBag();
 			}
 			if (flag4)
 			{
@@ -58812,7 +58812,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					TuiOTrangBi[num2].物品_byte = 物品_byte3;
 					更换装备位置(num, num2, num3, num4, 人物灵兽.宠物装备栏[num4].物品_byte, BitConverter.ToInt32(人物灵兽.宠物装备栏[num4].物品数量, 0));
 				}
-				更新灵兽初始话装备篮包裹();
+				UpdatePetEquipmentBag();
 				UpdatePetWeight();
 				UpdateMoneyAndWeight();
 			}
@@ -59228,7 +59228,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				人物灵兽.宠物装备栏[num2].物品_byte = 物品_byte4;
 				更换装备位置(num, num2, num3, num4, 人物灵兽.宠物装备栏[num4].物品_byte, BitConverter.ToInt32(人物灵兽.宠物装备栏[num4].物品数量, 0));
 			}
-			更新灵兽初始话装备篮包裹();
+			UpdatePetEquipmentBag();
 			break;
 		case 59:
 			if (BitConverter.ToInt32(人物灵兽.宠物以装备[num4].物品ID, 0) == 0)
@@ -59261,7 +59261,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			UpdatePetSkillsAndStatus();
 			UpdatePetWeight();
 			UpdateMoneyAndWeight();
-			更新灵兽初始话装备篮包裹();
+			UpdatePetEquipmentBag();
 			UpdatePlayerData(this);
 			BroadcastPlayerData();
 			CalculateCharacterEquipmentData();
@@ -59287,7 +59287,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			UpdatePetWeight();
 			UpdateMoneyAndWeight();
-			更新灵兽初始话装备篮包裹();
+			UpdatePetEquipmentBag();
 			break;
 		}
 	}
@@ -59348,7 +59348,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			UpdatePetExperienceAndTraining();
 			UpdatePetSkillsAndStatus();
 			UpdatePetWeight();
-			更新灵兽初始话装备篮包裹();
+			UpdatePetEquipmentBag();
 			UpdatePlayerData(this);
 			BroadcastPlayerData();
 			CalculateCharacterEquipmentData();
@@ -59402,7 +59402,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			UpdatePetSkillsAndStatus();
 			UpdatePetWeight();
 			UpdateMoneyAndWeight();
-			更新灵兽初始话装备篮包裹();
+			UpdatePetEquipmentBag();
 			UpdatePlayerData(this);
 			BroadcastPlayerData();
 			CalculateCharacterEquipmentData();
@@ -67683,7 +67683,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				SuDungVatPham(num2, num3, 1);
 				增加行囊物品带属性(1008002684, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-				初始化行囊包裹();
+				InitializeBagInventory();
 				InitializeEquipmentBag();
 				break;
 			}
@@ -67697,7 +67697,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				SuDungVatPham(num2, num3, 1);
 				增加行囊物品带属性(1600001, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 30);
-				初始化行囊包裹();
+				InitializeBagInventory();
 				InitializeEquipmentBag();
 				break;
 			}
@@ -67711,7 +67711,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				SuDungVatPham(num2, num3, 1);
 				增加行囊物品带属性(1008001507, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-				初始化行囊包裹();
+				InitializeBagInventory();
 				InitializeEquipmentBag();
 				break;
 			}
@@ -67744,7 +67744,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					SuDungVatPham(num2, num3, 1);
 					TuiBaLo[物品类2.物品位置].物品_byte = new byte[World.数据库单个物品大小];
 					增加行囊物品带属性(1600001, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, num9);
-					初始化行囊包裹();
+					InitializeBagInventory();
 					InitializeEquipmentBag();
 				}
 				else
@@ -82990,7 +82990,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						UpdatePetExperienceAndTraining();
 						UpdatePetSkillsAndStatus();
 						UpdatePetWeight();
-						更新灵兽初始话装备篮包裹();
+						UpdatePetEquipmentBag();
 						UpdatePlayerData(this);
 						BroadcastPlayerData();
 						SendPetData(num2, 人物灵兽);

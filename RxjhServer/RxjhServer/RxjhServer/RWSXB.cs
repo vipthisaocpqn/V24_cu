@@ -4678,7 +4678,7 @@ public class xWSXB : Form
 				break;
 			case 4:
 				players.人物灵兽.宠物装备栏[num].物品_byte = new byte[World.数据库单个物品大小];
-				players.更新灵兽初始话装备篮包裹();
+				players.UpdatePetEquipmentBag();
 				break;
 			case 5:
 				players.灵宠仓库[num].物品_byte = new byte[World.数据库单个物品大小];

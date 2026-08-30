@@ -4329,3 +4329,9 @@ Exit criteria:
 - Scope: renamed the `PlayersBes` implementation to `InitializeEquipmentBag` and migrated 50 callers across login, item, trade and inventory refresh flows.
 - Compatibility: `初始化装备篮包裹` remains a one-way `wrapper tương thích`; packet opcode 28928, 96-slot layout, item data, SQL/schema, protocol and Lua/reflection surfaces remain unchanged.
 - Verification: 50 English callers confirmed, only the wrapper declaration remains; receiver, overload, collision and recursion audits passed, and paired `Debug|x86` builds passed with zero errors.
+
+### Batch GS pet-and-secondary-bag initialization caller migration I
+
+- Scope: renamed three implementations to `InitializeBagInventory`, `InitializeGoodsBag` and `UpdatePetEquipmentBag`, and migrated 20 direct callers across login, item, trade and inventory refresh flows.
+- Compatibility: the three Chinese APIs remain one-way `wrapper tương thích`; packet opcodes 28928, 15621 and 40448, layouts, item data, SQL/schema and Lua/reflection surfaces remain unchanged.
+- Verification: Chinese occurrences are wrapper-only, caller/receiver, overload, collision and recursion audits passed, and paired `Debug|x86` builds passed with zero errors.
