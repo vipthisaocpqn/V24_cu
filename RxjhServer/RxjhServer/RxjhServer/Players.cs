@@ -2348,7 +2348,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				case 8724:
 					if (World.eve != null)
 					{
-						势力战系统.势力战风云大战血战分析(this, data, length);
+						势力战系统.AnalyzeFactionWarBattlePacket(this, data, length);
 					}
 					else if (World.仙魔大战 != null)
 					{
@@ -70938,7 +70938,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			if (base.NhanVatToaDo_BanDo == 801)
 			{
-				势力战系统.发送势力战关闭消息旧(this);
+				势力战系统.SendFactionWarCloseMessage(this);
 			}
 			num = 3;
 			StopAutoCoordinate();
@@ -71201,8 +71201,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if (base.NhanVatToaDo_BanDo == 801)
 				{
-					势力战系统.发送势力战系统封包(this, 14, 2, 0);
-					势力战系统.发送势力战关闭消息旧(this);
+					势力战系统.SendFactionWarSystemPacket(this, 14, 2, 0);
+					势力战系统.SendFactionWarCloseMessage(this);
 				}
 				StopAutoAttack();
 				StopAutoCoordinate();
@@ -75305,11 +75305,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.PlayerDeath = true;
 				if (base.Player_Zx == 1)
 				{
-					势力战系统.发送势力战系统封包(this, 4, 1, 0);
+					势力战系统.SendFactionWarSystemPacket(this, 4, 1, 0);
 				}
 				else
 				{
-					势力战系统.发送势力战系统封包(this, 4, 1, 0);
+					势力战系统.SendFactionWarSystemPacket(this, 4, 1, 0);
 				}
 				return;
 			}

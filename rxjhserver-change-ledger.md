@@ -2979,3 +2979,4 @@ Purpose: line-level audit trail for every meaningful planning, environment, and 
 - GitHub authentication hardening I: documented canonical account `vipthisaocpqn`, credential cleanup, secret protection, and mandatory push verification; runtime source behavior unchanged.
 - GS guild-alliance caller migration I: changed 10 `天魔神宫.cs` DB API callers to English canonical methods; retained Chinese wrappers and preserved SQL/schema, protocol strings, packet data and Lua/reflection surfaces.
 - GS faction-war caller migration I: changed 12 faction-war event/score/notification callers to English canonical APIs; retained Chinese wrappers and preserved packet bytes, opcodes, lengths, protocol strings, SQL/schema and Lua/reflection surfaces.
+- GS faction-war caller migration II: changed 6 remaining `Players.cs` faction-war packet/close callers to English canonical APIs; retained Chinese wrappers and preserved packet arguments, lengths, opcodes and protocol strings.

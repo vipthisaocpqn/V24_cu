@@ -4605,3 +4605,9 @@ Exit criteria:
 - Scope: migrated 12 traced faction-war event and score/notification callers to existing English APIs, bringing the combined current caller batch above 20 related hand-off/game-event methods.
 - Compatibility: Chinese faction-war methods remain one-way `wrapper tương thích`; packet bytes, opcodes, lengths, protocol strings, SQL/schema and Lua/reflection surfaces are unchanged.
 - Verification: wrapper direction, recursion, overloads, symbol collisions and caller inventory must remain clean through the paired builds.
+
+### GS faction-war caller migration II
+
+- Scope: migrated 6 remaining `Players.cs` faction-war packet/close callers to English APIs.
+- Compatibility: Chinese methods remain one-way `wrapper tương thích`; packet arguments, lengths, opcodes and protocol behavior are unchanged.
+- Verification: wrapper-only legacy inventory and paired builds are required before the next batch.
