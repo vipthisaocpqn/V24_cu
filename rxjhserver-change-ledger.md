@@ -3180,3 +3180,4 @@ GS event/PVP caller canonicalization I: migrated 23 training, movement, PK, bett
 GS immortal-war/guild-war/boss caller canonicalization I: migrated 30 event callers for countdown, movement, PK, rewards, QiGong, guild data and boss cleanup; preserved Chinese compatibility and packet/SQL/Lua surfaces.
 GS connection/event/status caller canonicalization I: migrated 25+ connection, event and status-effect callers; preserved protocol commands, overload semantics and packet/SQL/Lua surfaces.
 GS combat respawn caller canonicalization I: migrated 20+ combat/event PK-mode and death-respawn callers; preserved Chinese compatibility, values, coordinates and packet/SQL/Lua surfaces.
+GS runtime reward/loader/skill caller canonicalization I: migrated runtime reward, loader and promotion-skill callers to English methods; preserved Chinese compatibility and protocol/data surfaces.

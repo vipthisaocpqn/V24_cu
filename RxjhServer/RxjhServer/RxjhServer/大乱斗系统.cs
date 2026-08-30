@@ -135,7 +135,7 @@ public class 大乱斗系统 : IDisposable
 			{
 				if (value4.NhanVatToaDo_BanDo == 2351)
 				{
-					value4.活动奖励系统(9);
+					value4.GrantEventReward(9);
 				}
 			}
 			Dispose();

@@ -5686,6 +5686,12 @@ Exit criteria:
 - Scope: migrated more than 20 remaining combat/event callers from Chinese PK-mode and death-movement methods to English canonical methods across faction war, arena, battle royale, martial-blood and player respawn flows.
 - Compatibility: retained Chinese implementations/wrappers and all PK values, map coordinates, status IDs, packet payloads, SQL/schema and Lua exports.
 - Verification: audited method definition residue, wrapper direction, overloads, collisions and paired Debug|x86 builds.
+
+### GS runtime reward/loader/skill caller canonicalization I
+
+- Scope: migrated remaining runtime callers for PK/event reward, startup loaders and promotion skill-book delivery to English canonical methods across event, UI and script flows.
+- Compatibility: preserved Chinese implementations/wrappers, reward IDs, skill-book arguments, protocol commands, packet payloads, SQL/schema and Lua exports.
+- Verification: audited caller residue, wrapper direction, overloads, collisions and paired Debug|x86 builds.
 ### LoginServer ticket red-text state canonicalization I
 
 - Scope: introduced English canonical storage/property `TicketRedTextEnabled` and migrated all four LoginServer runtime callers.

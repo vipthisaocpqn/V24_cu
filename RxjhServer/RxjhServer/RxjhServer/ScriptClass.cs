@@ -233,10 +233,10 @@ public class ScriptClass
 	/// </summary>
 	public void 初始化函数名()
 	{
-		发送六转技能书(1, 1);
-		发送七转技能书(1, 1);
-		发送八转技能书(1, 1);
-		发送九转技能书(1, 1);
+		SendSixthPromotionSkillBook(1, 1);
+		SendSeventhPromotionSkillBook(1, 1);
+		SendEighthPromotionSkillBook(1, 1);
+		SendNinthPromotionSkillBook(1, 1);
 		UpdateHealthManaSp(1);
 		xemoveQuestItem(1, 1, 1);
 		HasExactQuestItemQuantity(1, 1, 1);

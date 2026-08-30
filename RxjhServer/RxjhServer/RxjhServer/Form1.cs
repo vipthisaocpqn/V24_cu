@@ -2092,7 +2092,7 @@ public class Form1 : Form
         world.SetItme();
         world.SetShop();
         world.SetMover();
-        world.Set公告();
+        world.LoadAnnouncementConfiguration();
         world.LoadLevelRewards();
         world.LoadRobotLevelRewards();
         world.LoadTournamentPointRewards();
@@ -2104,8 +2104,8 @@ public class Form1 : Form
         world.LoadSafeZoneConfiguration();
         world.SetKill();
         world.SetJianc();
-        world.Set反制气功();
-        world.Set升天气功();
+        world.LoadCounterQigongConfiguration();
+        world.LoadAscensionQigongConfiguration();
         world.LoadItemCombinationConfiguration();
         world.假人商店出售物品();
         world.LoadCraftingItemConfiguration();
@@ -2182,7 +2182,7 @@ public class Form1 : Form
 
     private void menuItem14_Click(object sender, EventArgs e)
     {
-        world.Set公告();
+        world.LoadAnnouncementConfiguration();
     }
 
     private void menuItem15_Click(object sender, EventArgs e)
