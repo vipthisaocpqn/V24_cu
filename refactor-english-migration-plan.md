@@ -6426,6 +6426,11 @@ Exit criteria:
 - Scope: migrated 20 Chinese local alias usages in `HandlePromotionTwelve` to English parameters.
 - Compatibility: preserved mission values, packet offsets, protocol, SQL/schema and Lua surfaces.
 - Verification: audited local scope, value flow and collision safety.
+
+## Batch BS: GS combat and status local identifier migration
+- Scope: migrated 20+ Chinese local identifiers across attack confirmation, kung-fu lookup and status-effect packet serialization.
+- Compatibility: preserved packet offsets, status values, protocol, SQL/schema and Lua surfaces.
+- Verification: audited local scope, overloads, value flow and collision safety.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.

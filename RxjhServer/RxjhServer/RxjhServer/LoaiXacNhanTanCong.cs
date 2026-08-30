@@ -116,12 +116,11 @@ public class LoaiXacNhanTanCong
 	// Khởi tạo dữ liệu xác nhận một lượt tấn công của nhân vật.
 	public void InitializeAttackConfirmation(int attackerCharacterId, int characterId, int skillId, int attackType, int attackInterval)
 	{
-		int 攻击者人物ID_ = attackerCharacterId; int 人物ID_ = characterId; int 武功ID_ = skillId; int 攻击类型_ = attackType; int 攻击间隔_ = attackInterval;
-		攻击者人物ID = 攻击者人物ID_;
-		人物ID = 人物ID_;
-		武功ID = 武功ID_;
-		攻击类型 = 攻击类型_;
-		攻击间隔 = 攻击间隔_;
+		攻击者人物ID = attackerCharacterId;
+		人物ID = characterId;
+		武功ID = skillId;
+		攻击类型 = attackType;
+		攻击间隔 = attackInterval;
 		攻击时间 = DateTime.Now;
 		攻击状态 = true;
 	}

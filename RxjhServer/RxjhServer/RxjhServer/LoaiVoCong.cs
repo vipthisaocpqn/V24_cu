@@ -429,17 +429,17 @@ public class LoaiVoCong : IDisposable
 
 	public static LoaiVoCong GetWg(int characterAlignment, int characterJob, int skillType, int skillIndex)
 	{
-		int 人物正邪 = characterAlignment; int 人物职业 = characterJob; int FLD_武功类型 = skillType; int FLD_INDEX = skillIndex;
+		int alignment = characterAlignment; int job = characterJob; int skillTypeValue = skillType; int skillIndexValue = skillIndex;
 		foreach (LoaiVoCong value in World.TBL_KONGFU.Values)
 		{
 			if (value.FLD_ZX == 0)
 			{
-				if (value.FLD_JOB == 人物职业 && value.FLD_INDEX == FLD_INDEX && value.FLD_武功类型 == FLD_武功类型)
+				if (value.FLD_JOB == job && value.FLD_INDEX == skillIndexValue && value.FLD_武功类型 == skillTypeValue)
 				{
 					return value;
 				}
 			}
-			else if (value.FLD_ZX == 人物正邪 && value.FLD_JOB == 人物职业 && value.FLD_INDEX == FLD_INDEX && value.FLD_武功类型 == FLD_武功类型)
+			else if (value.FLD_ZX == alignment && value.FLD_JOB == job && value.FLD_INDEX == skillIndexValue && value.FLD_武功类型 == skillTypeValue)
 			{
 				return value;
 			}
@@ -449,10 +449,10 @@ public class LoaiVoCong : IDisposable
 
 	public static LoaiVoCong GetWg(int skillId)
 	{
-		int 武功ID = skillId;
+		int skillIdentifier = skillId;
 		foreach (LoaiVoCong value in World.TBL_KONGFU.Values)
 		{
-			if (value.FLD_PID == 武功ID)
+			if (value.FLD_PID == skillIdentifier)
 			{
 				return value;
 			}
