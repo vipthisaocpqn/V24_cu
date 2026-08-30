@@ -5049,3 +5049,8 @@ Exit criteria:
 - Scope: canonicalized five DB APIs for guild creation validation, creation, joining, leaving and member removal; migrated all 15 GS caller sites to English names.
 - Compatibility: retained Chinese APIs as explicit `wrapper tương thích`; SQL/stored-procedure text, schema, protocol commands, packet payloads/opcodes/lengths and Lua exports are unchanged.
 - Verification: audited 15/15 caller migrations, wrapper direction/recursion, overload/collision risk and Chinese-name residue; paired Debug|x86 builds passed.
+### GS DB guild query and daily-task API canonicalization I
+
+- Scope: renamed guild member/data and daily-task query/update APIs to English canonical names with Vietnamese business comments.
+- Compatibility: retained Chinese methods as one-way `wrapper tương thích`; SQL/schema, protocol commands, packet payloads/opcodes/lengths and Lua exports are unchanged.
+- Verification: paired GS/LoginServer Debug|x86 builds passed; caller migration remains the next sub-step for this API group.

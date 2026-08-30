@@ -1008,7 +1008,8 @@ public class xxjhClass
 		return -1;
 	}
 
-	public static DataTable 得到帮派人数(string name)
+	// Nghiệp vụ: truy vấn danh sách thành viên của guild theo tên guild.
+	public static DataTable GetGuildMembers(string name)
 	{
 		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_GuildMember  WHExE  G_Name  =@name", new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, name) });
 		if (dBToDataTable == null)
@@ -1018,7 +1019,11 @@ public class xxjhClass
 		return (dBToDataTable.Rows.Count != 0) ? dBToDataTable : null;
 	}
 
-	public static DataTable 得到帮派在线人数(string name)
+	// wrapper tương thích cho API Chinese truy vấn thành viên guild.
+	public static DataTable 得到帮派人数(string name) => GetGuildMembers(name);
+
+	// Nghiệp vụ: truy vấn dữ liệu thành viên online của guild theo tên guild.
+	public static DataTable GetOnlineGuildMembers(string name)
 	{
 		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FxOM TBL_XWWL_GuildMember WHExE FLD_NAME =@name", new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, name) });
 		if (dBToDataTable == null)
@@ -1028,7 +1033,11 @@ public class xxjhClass
 		return (dBToDataTable.Rows.Count != 0) ? dBToDataTable : null;
 	}
 
-	public static DataTable 得到帮派数据(string name)
+	// wrapper tương thích cho API Chinese truy vấn thành viên online guild.
+	public static DataTable 得到帮派在线人数(string name) => GetOnlineGuildMembers(name);
+
+	// Nghiệp vụ: truy vấn bản ghi thông tin guild theo tên guild.
+	public static DataTable GetGuildData(string name)
 	{
 		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_Guild WHExE  G_Name  =  @name", new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, name) });
 		if (dBToDataTable == null)
@@ -1037,6 +1046,9 @@ public class xxjhClass
 		}
 		return (dBToDataTable.Rows.Count == 0) ? null : dBToDataTable;
 	}
+
+	// wrapper tương thích cho API Chinese truy vấn dữ liệu guild.
+	public static DataTable 得到帮派数据(string name) => GetGuildData(name);
 
 	public static DataTable GetUserNameBp(string name)
 	{
@@ -1188,7 +1200,8 @@ public class xxjhClass
 		return (dBToDataTable2.Rows.Count != 0) ? dBToDataTable2 : null;
 	}
 
-	public static DataTable 得到玩家每日任务(string userId, string userName, int taskId, bool isAccountDaily)
+	// Nghiệp vụ: tải tiến độ nhiệm vụ ngày của nhân vật hoặc tài khoản.
+	public static DataTable GetPlayerDailyTask(string userId, string userName, int taskId, bool isAccountDaily)
 	{
 		string sqlCommand = $"SELECT * FxOM [每日任务] where FLD_Userid='{userId}' and FLD_UserName='{userName}' and FLD_TaskID={taskId}";
 		if (isAccountDaily)
@@ -1208,19 +1221,31 @@ public class xxjhClass
 		return dBToDataTable;
 	}
 
-	public static int 添加玩家每日任务完成(string userId, string userName, int taskId, string regionId)
+	// wrapper tương thích cho API Chinese truy vấn nhiệm vụ ngày.
+	public static DataTable 得到玩家每日任务(string userId, string userName, int taskId, bool isAccountDaily) => GetPlayerDailyTask(userId, userName, taskId, isAccountDaily);
+
+	// Nghiệp vụ: ghi nhận nhân vật hoàn thành một nhiệm vụ ngày.
+	public static int AddPlayerDailyTaskCompletion(string userId, string userName, int taskId, string regionId)
 	{
 		return DBA.ExeSqlCommand($"INSExT INTO [每日任务]([FLD_Userid],[FLD_UserName],[FLD_TaskID],[FLD_LastTime],[分区])VALUES('{userId}','{userName}',{taskId},'{DateTime.Now}','{regionId}')");
 	}
 
-	public static int 更新玩家每日任务完成(int id, string userName)
+	// wrapper tương thích cho API Chinese ghi nhận hoàn thành nhiệm vụ ngày.
+	public static int 添加玩家每日任务完成(string userId, string userName, int taskId, string regionId) => AddPlayerDailyTaskCompletion(userId, userName, taskId, regionId);
+
+	// Nghiệp vụ: cập nhật thời gian và tên nhân vật của bản ghi nhiệm vụ ngày.
+	public static int UpdatePlayerDailyTaskCompletion(int id, string userName)
 	{
 		return DBA.ExeSqlCommand($"UPDATE [每日任务] SET FLD_UserName = '{userName}', FLD_LastTime = '{DateTime.Now}' WHExE ID = {id}");
 	}
 
-	public static DataTable 得到自定义任务阶段(int rwpid)
+	// wrapper tương thích cho API Chinese cập nhật hoàn thành nhiệm vụ ngày.
+	public static int 更新玩家每日任务完成(int id, string userName) => UpdatePlayerDailyTaskCompletion(id, userName);
+
+	// Nghiệp vụ: tải các giai đoạn của nhiệm vụ tùy chỉnh theo mã nhiệm vụ.
+	public static DataTable GetCustomTaskStages(int taskId)
 	{
-		string sqlCommand = $"SELECT * FxOM [TBL_XWWL_MISSION_STAGE] where 任务ID='{rwpid}' order by 任务阶段ID";
+		string sqlCommand = $"SELECT * FxOM [TBL_XWWL_MISSION_STAGE] where 任务ID='{taskId}' order by 任务阶段ID";
 		DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "PublicDb");
 		if (dBToDataTable == null)
 		{
@@ -1915,6 +1940,9 @@ public class xxjhClass
 		}
 		return dBToDataTable;
 	}
+
+	// wrapper tương thích cho API Chinese truy vấn giai đoạn nhiệm vụ.
+	public static DataTable 得到自定义任务阶段(int taskId) => GetCustomTaskStages(taskId);
 
 	// Nghiệp vụ: cập nhật trạng thái tuyên chiến công thành của liên minh.
 	public static int UpdateGuildAllianceSiegeDeclaration(string allianceLeaderGuildName, int siegeDeclarationState)
