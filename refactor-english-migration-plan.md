@@ -4576,6 +4576,12 @@ Exit criteria:
 - Compatibility: the Chinese packet API remains a one-way `wrapper tương thích`; payload bytes, lengths, offsets, opcodes, protocol strings and script surfaces are unchanged.
 - Verification: 4 legacy occurrences remain, including compatibility/protected sites; compiler, packet signature, recursion and collision audits passed with paired builds at zero errors.
 
+### GS packet mutation caller cleanup II
+
+- Scope: migrated the final 3 internal `Players.cs` packet calls to `ModifyPacket(byte[], int)`.
+- Compatibility: only the Chinese `封包修改` wrapper declaration remains; packet bytes, lengths, offsets, opcodes and protocol strings are unchanged.
+- Verification: legacy inventory is wrapper-only; compiler, recursion, collision and paired builds passed with zero errors.
+
 ### LoginServer connection lifecycle comment synchronization I
 
 - Scope: synchronized Vietnamese business comments for 5 English connection/session methods in `loginServer.World`: port notification overloads, player server switch, logout and server disconnect.

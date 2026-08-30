@@ -2514,4 +2514,5 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 - GS skill-training caller migration XVII: migrated the final 12 non-script qualified call-sites (382 English call-sites in `Players.cs`); only the protected `ScriptClass` call remains and paired builds pass with zero errors.
 - GS packet mutation caller migration I: migrated 20 internal `Players.cs` calls to `ModifyPacket`; retained `封包修改` as `wrapper tương thích`, preserved packet bytes/lengths and paired builds pass with zero errors.
 - GS packet mutation caller migration II: migrated 20 additional internal calls to `ModifyPacket`; legacy inventory is 4 and paired GS/LoginServer builds pass with zero errors.
+- GS packet mutation caller cleanup II: migrated the final 3 internal packet calls; only the Chinese wrapper remains and paired builds pass with zero errors.
 - LoginServer connection lifecycle comment synchronization I: added Vietnamese business-purpose comments to 5 English port/session/disconnect methods and explicit `wrapper tương thích` comments to their Chinese wrappers; no socket payload, command string, SQL/schema or Lua/reflection change.

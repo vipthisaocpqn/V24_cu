@@ -72208,7 +72208,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
 	public void 仙魔大战系统(byte[] packetData, int length)
 	{
-		封包修改(packetData, length);
+		ModifyPacket(packetData, length);
 		Buffer.BlockCopy(BitConverter.GetBytes(0), 0, packetData, 3, 1);
 		Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, packetData, 4, 2);
 		byte[] array = new byte[2];
@@ -73067,7 +73067,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
 	public void 加气功点1(byte[] packetData, int packetLength)
 	{
-		封包修改(packetData, packetLength);
+		ModifyPacket(packetData, packetLength);
 		try
 		{
 			byte[] array = new byte[2];
@@ -77675,7 +77675,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
 	public void 命令移动(byte[] packetData, int packetLength)
 	{
-		封包修改(packetData, packetLength);
+		ModifyPacket(packetData, packetLength);
 		int mapid = BitConverter.ToInt32(packetData, 10);
 		if (打开仓库中 || base.NhanVatToaDo_BanDo == 2301 || base.NhanVatToaDo_BanDo == 2341 || base.NhanVatToaDo_BanDo == 9001 || base.NhanVatToaDo_BanDo == 9101 || base.NhanVatToaDo_BanDo == 9201 || base.HP_NhanVat == 0 || object.Equals(mapid.ToString(), "1201") || 打开仓库中 || base.NhanVatToaDo_BanDo == 2501)
 		{
