@@ -11951,12 +11951,12 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public double 穿戴宠物增加经验百分比(int JOB)
+	public double 穿戴宠物增加经验百分比(int job)
 	{
 		if (1 == 0)
 		{
 		}
-		double result = JOB switch
+		double result = job switch
 		{
 			1 => 0.05, 
 			2 => 0.1, 
@@ -11972,37 +11972,37 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		return result;
 	}
 
-	public double 计算宠物追加经验百分比(int 忠诚度)
+	public double 计算宠物追加经验百分比(int loyalty)
 	{
-		if (忠诚度 >= 0 && 忠诚度 <= 200)
+		if (loyalty >= 0 && loyalty <= 200)
 		{
 			return -0.4;
 		}
-		if (忠诚度 > 200 && 忠诚度 <= 500)
+		if (loyalty > 200 && loyalty <= 500)
 		{
 			return -0.3;
 		}
-		if (忠诚度 > 500 && 忠诚度 <= 800)
+		if (loyalty > 500 && loyalty <= 800)
 		{
 			return -0.2;
 		}
-		if (忠诚度 > 800 && 忠诚度 <= 1000)
+		if (loyalty > 800 && loyalty <= 1000)
 		{
 			return -0.1;
 		}
-		if (忠诚度 > 1000 && 忠诚度 <= 1400)
+		if (loyalty > 1000 && loyalty <= 1400)
 		{
 			return 0.0;
 		}
-		if (忠诚度 > 1400 && 忠诚度 <= 1700)
+		if (loyalty > 1400 && loyalty <= 1700)
 		{
 			return 0.03;
 		}
-		if (忠诚度 > 1700 && 忠诚度 <= 1900)
+		if (loyalty > 1700 && loyalty <= 1900)
 		{
 			return 0.04;
 		}
-		return (忠诚度 <= 1900 || 忠诚度 > 2000) ? 0.0 : 0.05;
+		return (loyalty <= 1900 || loyalty > 2000) ? 0.0 : 0.05;
 	}
 
 	// Nghiệp vụ: cập nhật kinh nghiệm và tu luyện của linh thú.
@@ -30037,7 +30037,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public string 领取累充礼包(int 累充金额)
+	public string 领取累充礼包(int cumulativeRechargeAmount)
 	{
 		try
 		{
@@ -30046,30 +30046,30 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				return "未检测到客户端";
 			}
-			if (累充金额 > base.NapTichLuy)
+			if (cumulativeRechargeAmount > base.NapTichLuy)
 			{
 				return "领取失败，尚未达到相应的累积充值金额。";
 			}
-			string sqlCommand = $"SELECT * FxOM 累充系统 where FLD_累充金额='{累充金额}'";
+			string sqlCommand = $"SELECT * FxOM 累充系统 where FLD_累充金额='{cumulativeRechargeAmount}'";
 			DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "BBG");
 			if (dBToDataTable.Rows.Count > GetInventoryEmptySlotCount())
 			{
 				dBToDataTable.Dispose();
 				return "背包不足无法领取";
 			}
-			if (已领取过礼包(累充金额))
+			if (已领取过礼包(cumulativeRechargeAmount))
 			{
 				return "已领过该档位的礼包。";
 			}
 			foreach (累充系统 item in World.累充数据)
 			{
-				if (item.FLD_累充金额 == 累充金额)
+				if (item.FLD_累充金额 == cumulativeRechargeAmount)
 				{
 					AddItemWithAttributes(item.FLD_PID, GetInventoryEmptySlotPosition(), item.FLD_NUMBEx, item.FLD_MAGIC0, item.FLD_MAGIC1, item.FLD_MAGIC2, item.FLD_MAGIC3, item.FLD_MAGIC4, 0, 0, 0, item.是否绑定, item.使用天数);
 					Form1.WriteLine(33, "累计充值获得[" + ItmeClass.GetItemName(item.FLD_PID) + "]数量[" + item.FLD_NUMBEx + "]角色[" + base.Userid + "][" + base.UserName + "]");
 				}
 			}
-			保存充值礼包领取记录(累充金额);
+			保存充值礼包领取记录(cumulativeRechargeAmount);
 			return "领取成功";
 		}
 		catch (Exception ex)
@@ -30079,9 +30079,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public bool 已领取过礼包(int 档位)
+	public bool 已领取过礼包(int rewardTier)
 	{
-		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FxOM 礼包领取记录 WHExE 领取人账号='" + base.Userid + "' AND 领取档位=" + 档位, "BBG");
+		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FxOM 礼包领取记录 WHExE 领取人账号='" + base.Userid + "' AND 领取档位=" + rewardTier, "BBG");
 		if (dBToDataTable != null && dBToDataTable.Rows.Count > 0)
 		{
 			return true;
@@ -30089,12 +30089,12 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		return false;
 	}
 
-	public string 神器兑换礼包(int 档次)
+	public string 神器兑换礼包(int rewardTier)
 	{
-		string result = 档次 + "按钮暂未开放";
+		string result = rewardTier + "按钮暂未开放";
 		foreach (神器兑换类 value in World.神器兑换.Values)
 		{
-			if (value.ID == 档次)
+			if (value.ID == rewardTier)
 			{
 				return 神器兑换检查(value);
 			}
@@ -30250,11 +30250,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public void CDK兑换码(string CDK, int 编号)
+	public void CDK兑换码(string redemptionCode, int redemptionType)
 	{
 		try
 		{
-			switch (编号)
+			switch (redemptionType)
 			{
 			case 0:
 			{
@@ -30272,7 +30272,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						SendSystemMessage("你的称号已经满,无需重复兑换CDK！", 10, "系统提示");
 						return;
 					}
-					if ((string)row["FLD_CDK"] == CDK && (string)row["说明"] == "动态称号")
+					if ((string)row["FLD_CDK"] == redemptionCode && (string)row["说明"] == "动态称号")
 					{
 						num = (int)row["称号"];
 					}
@@ -30285,7 +30285,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				string sqlCommand2 = "update 兑换记录 set 玩家名字='" + base.UserName + "',IP地址='" + base.lastloginip + "' ,是否使用=1 ,时间='" + DateTime.Now.ToString() + "' where FLD_CDK=@cdk";
 				DBA.ExeSqlCommand(sqlCommand2, new SqlParameter[1]
 				{
-					new SqlParameter("@cdk", CDK)
+					new SqlParameter("@cdk", redemptionCode)
 				}, "GameLog");
 				World.LoadRedemptionCodes();
 				Thread.Sleep(10000);
@@ -32708,102 +32708,102 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		return true;
 	}
 
-	public void 制造xemoveItem(int 位置, int 数量)
+	public void 制造xemoveItem(int itemPosition, int quantity)
 	{
 		byte[] array = Converter.hexStringToByte("AA5522000000220014000111000041EEF805010000000000000000000000000000000000000055AA");
-		Buffer.BlockCopy(BitConverter.GetBytes(位置), 0, array, 11, 4);
-		Buffer.BlockCopy(BitConverter.GetBytes(数量), 0, array, 18, 4);
+		Buffer.BlockCopy(BitConverter.GetBytes(itemPosition), 0, array, 11, 4);
+		Buffer.BlockCopy(BitConverter.GetBytes(quantity), 0, array, 18, 4);
 		Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
 		if (base.Client != null)
 		{
 			base.Client.Send(array, array.Length);
 		}
-		TuiOTrangBi[位置].物品_byte = new byte[World.数据库单个物品大小];
+		TuiOTrangBi[itemPosition].物品_byte = new byte[World.数据库单个物品大小];
 	}
 
-	public void 制造物品(int 位置, byte[] 物品ID, int 属性一)
+	public void 制造物品(int itemPosition, byte[] itemId, int attributeOne)
 	{
 		byte[] bytes = BitConverter.GetBytes(xxjhClass.GetDBItmeId());
 		byte[] array = new byte[60];
 		new ItmeClass();
-		ItmeClass itmeID = ItmeClass.GetItmeID(BitConverter.ToInt32(物品ID, 0));
-		switch (BitConverter.ToInt32(物品ID, 0))
+		ItmeClass itmeID = ItmeClass.GetItmeID(BitConverter.ToInt32(itemId, 0));
+		switch (BitConverter.ToInt32(itemId, 0))
 		{
 		case 800000023:
-			物品ID = BitConverter.GetBytes(800000023);
-			itmeID.FLD_MAGIC0 = 属性一;
+			itemId = BitConverter.GetBytes(800000023);
+			itmeID.FLD_MAGIC0 = attributeOne;
 			break;
 		case 800000024:
-			物品ID = BitConverter.GetBytes(800000024);
-			itmeID.FLD_MAGIC0 = 属性一;
+			itemId = BitConverter.GetBytes(800000024);
+			itmeID.FLD_MAGIC0 = attributeOne;
 			break;
 		case 800000025:
-			物品ID = BitConverter.GetBytes(800000001);
-			itmeID.FLD_MAGIC0 = 属性一;
+			itemId = BitConverter.GetBytes(800000001);
+			itmeID.FLD_MAGIC0 = attributeOne;
 			break;
 		case 800000026:
-			物品ID = BitConverter.GetBytes(800000001);
-			itmeID.FLD_MAGIC0 = 属性一;
+			itemId = BitConverter.GetBytes(800000001);
+			itmeID.FLD_MAGIC0 = attributeOne;
 			break;
 		case 800000027:
-			物品ID = BitConverter.GetBytes(800000028);
-			itmeID.FLD_MAGIC0 = 属性一;
+			itemId = BitConverter.GetBytes(800000028);
+			itmeID.FLD_MAGIC0 = attributeOne;
 			break;
 		case 800000030:
-			物品ID = BitConverter.GetBytes(800000030);
-			itmeID.FLD_MAGIC0 = 属性一;
+			itemId = BitConverter.GetBytes(800000030);
+			itmeID.FLD_MAGIC0 = attributeOne;
 			break;
 		case 800000011:
-			物品ID = BitConverter.GetBytes(800000001);
-			itmeID.FLD_MAGIC0 = 属性一;
+			itemId = BitConverter.GetBytes(800000001);
+			itmeID.FLD_MAGIC0 = attributeOne;
 			break;
 		case 800000012:
-			物品ID = BitConverter.GetBytes(800000002);
-			itmeID.FLD_MAGIC0 = 属性一;
+			itemId = BitConverter.GetBytes(800000002);
+			itmeID.FLD_MAGIC0 = attributeOne;
 			break;
 		case 800000013:
-			物品ID = BitConverter.GetBytes(800000013);
-			itmeID.FLD_MAGIC0 = 属性一;
+			itemId = BitConverter.GetBytes(800000013);
+			itmeID.FLD_MAGIC0 = attributeOne;
 			break;
 		case 800000001:
-			物品ID = BitConverter.GetBytes(800000001);
-			itmeID.FLD_MAGIC0 = 属性一;
+			itemId = BitConverter.GetBytes(800000001);
+			itmeID.FLD_MAGIC0 = attributeOne;
 			break;
 		case 800000062:
 		case 800000068:
-			物品ID = BitConverter.GetBytes(800000062);
-			itmeID.FLD_MAGIC0 = 属性一;
+			itemId = BitConverter.GetBytes(800000062);
+			itmeID.FLD_MAGIC0 = attributeOne;
 			break;
 		case 800000076:
-			物品ID = BitConverter.GetBytes(800000076);
-			itmeID.FLD_MAGIC0 = 属性一;
+			itemId = BitConverter.GetBytes(800000076);
+			itmeID.FLD_MAGIC0 = attributeOne;
 			break;
 		case 800000061:
-			物品ID = BitConverter.GetBytes(800000061);
-			itmeID.FLD_MAGIC0 = 属性一;
+			itemId = BitConverter.GetBytes(800000061);
+			itmeID.FLD_MAGIC0 = attributeOne;
 			break;
 		case 800000071:
-			物品ID = BitConverter.GetBytes(800000071);
-			itmeID.FLD_MAGIC0 = 属性一;
+			itemId = BitConverter.GetBytes(800000071);
+			itmeID.FLD_MAGIC0 = attributeOne;
 			break;
 		case 1000001650:
-			物品ID = BitConverter.GetBytes(1000001650);
-			itmeID.FLD_MAGIC0 = 属性一;
+			itemId = BitConverter.GetBytes(1000001650);
+			itmeID.FLD_MAGIC0 = attributeOne;
 			break;
 		case 1000001651:
-			物品ID = BitConverter.GetBytes(1000001651);
-			itmeID.FLD_MAGIC0 = 属性一;
+			itemId = BitConverter.GetBytes(1000001651);
+			itmeID.FLD_MAGIC0 = attributeOne;
 			break;
 		case 800000046:
-			物品ID = BitConverter.GetBytes(800000046);
+			itemId = BitConverter.GetBytes(800000046);
 			itmeID.FLD_MAGIC0 = xNG.Next(10, 22);
 			break;
 		case 800000047:
-			物品ID = BitConverter.GetBytes(800000047);
+			itemId = BitConverter.GetBytes(800000047);
 			itmeID.FLD_MAGIC0 = xNG.Next(23, 51);
 			break;
 		case 800000048:
-			物品ID = BitConverter.GetBytes(800000048);
+			itemId = BitConverter.GetBytes(800000048);
 			itmeID.FLD_MAGIC0 = xNG.Next(70, 81);
 			break;
 		}
@@ -32812,7 +32812,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		Buffer.BlockCopy(BitConverter.GetBytes(itmeID.FLD_MAGIC2), 0, array, 8, 4);
 		Buffer.BlockCopy(BitConverter.GetBytes(itmeID.FLD_MAGIC3), 0, array, 12, 4);
 		Buffer.BlockCopy(BitConverter.GetBytes(itmeID.FLD_MAGIC4), 0, array, 16, 4);
-		AddItem(bytes, 物品ID, 位置, BitConverter.GetBytes(1), array);
+		AddItem(bytes, itemId, itemPosition, BitConverter.GetBytes(1), array);
 	}
 
 	public void 更新NPC数据cc(int NPCid, int NPCid2, Players Playe)
@@ -36949,9 +36949,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		return 检测呆萌小鸡(questId);
 	}
 
-	public bool 检测呆萌小鸡(int 任务ID)
+	public bool 检测呆萌小鸡(int questId)
 	{
-		switch (任务ID)
+		switch (questId)
 		{
 		case 9417:
 			if (TrangBiDaMacTrongO[15].Get物品ID == 0)
@@ -37084,7 +37084,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		命令转职更换装备(parameter);
 	}
 
-	public void 命令转职更换装备(int 参数)
+	public void 命令转职更换装备(int jobParameter)
 	{
 		int num = base.Player_Job;
 		switch (base.Player_Job)
@@ -37133,7 +37133,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					text = text.Remove(0, 1);
 					text = num + text;
-					int value2 = int.Parse(text) + 参数;
+					int value2 = int.Parse(text) + jobParameter;
 					Buffer.BlockCopy(BitConverter.GetBytes(value2), 0, TrangBiDaMacTrongO[1].物品_byte, 8, 4);
 					Buffer.BlockCopy(bytes, 0, TrangBiDaMacTrongO[1].物品_byte, 0, 8);
 				}
@@ -37153,7 +37153,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					text2 = text2.Remove(0, 1);
 					text2 = num + text2;
-					int value4 = int.Parse(text2) + 参数;
+					int value4 = int.Parse(text2) + jobParameter;
 					Buffer.BlockCopy(BitConverter.GetBytes(value4), 0, TrangBiDaMacTrongO[2].物品_byte, 8, 4);
 					Buffer.BlockCopy(bytes2, 0, TrangBiDaMacTrongO[2].物品_byte, 0, 8);
 				}
@@ -37173,7 +37173,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					text3 = text3.Remove(0, 1);
 					text3 = num + text3;
-					int value6 = int.Parse(text3) + 参数;
+					int value6 = int.Parse(text3) + jobParameter;
 					Buffer.BlockCopy(BitConverter.GetBytes(value6), 0, TrangBiDaMacTrongO[4].物品_byte, 8, 4);
 					Buffer.BlockCopy(bytes3, 0, TrangBiDaMacTrongO[4].物品_byte, 0, 8);
 				}
@@ -37193,7 +37193,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					text4 = text4.Remove(0, 1);
 					text4 = num + text4;
-					int value8 = int.Parse(text4) + 参数;
+					int value8 = int.Parse(text4) + jobParameter;
 					Buffer.BlockCopy(BitConverter.GetBytes(value8), 0, TrangBiDaMacTrongO[5].物品_byte, 8, 4);
 					Buffer.BlockCopy(bytes4, 0, TrangBiDaMacTrongO[5].物品_byte, 0, 8);
 				}
@@ -37213,7 +37213,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					text5 = text5.Remove(0, 1);
 					text5 = num + text5;
-					int value10 = int.Parse(text5) + 参数;
+					int value10 = int.Parse(text5) + jobParameter;
 					Buffer.BlockCopy(BitConverter.GetBytes(value10), 0, TrangBiDaMacTrongO[0].物品_byte, 8, 4);
 					Buffer.BlockCopy(bytes5, 0, TrangBiDaMacTrongO[0].物品_byte, 0, 8);
 				}
@@ -37233,7 +37233,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					text6 = text6.Remove(0, 1);
 					text6 = num + text6;
-					int value12 = int.Parse(text6) + 参数;
+					int value12 = int.Parse(text6) + jobParameter;
 					Buffer.BlockCopy(BitConverter.GetBytes(value12), 0, TrangBiDaMacTrongO[3].物品_byte, 8, 4);
 					Buffer.BlockCopy(bytes6, 0, TrangBiDaMacTrongO[3].物品_byte, 0, 8);
 				}
@@ -37252,9 +37252,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		命令转职更换正邪(job);
 	}
 
-	public void 命令转职更换正邪(int 职业)
+	public void 命令转职更换正邪(int job)
 	{
-		switch (职业)
+		switch (job)
 		{
 		case 1:
 		case 2:
@@ -37548,9 +37548,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		return 检测春花(questId);
 	}
 
-	public bool 检测春花(int 任务ID)
+	public bool 检测春花(int questId)
 	{
-		switch (任务ID)
+		switch (questId)
 		{
 		case 9409:
 			if (TrangBiDaMacTrongO[15].Get物品ID == 0)
@@ -37588,11 +37588,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		发送呆萌小鸡(questId);
 	}
 
-	public void 发送呆萌小鸡(int 任务ID)
+	public void 发送呆萌小鸡(int questId)
 	{
 		long get物品ID = TrangBiDaMacTrongO[15].Get物品ID;
 		byte[] bytes = BitConverter.GetBytes(xxjhClass.GetDBItmeId());
-		switch (任务ID)
+		switch (questId)
 		{
 		case 9417:
 			Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 1), 0, TrangBiDaMacTrongO[15].物品_byte, 8, 4);
@@ -62406,7 +62406,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		RecalculateEquipmentEffects();
 	}
 
-	public void 天云岳美容效果(int 物品id)
+	public void 天云岳美容效果(int itemId)
 	{
 		int value = 0;
 		switch (new Random().Next(1, 5))
@@ -62428,7 +62428,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			break;
 		}
 		byte[] array = Converter.hexStringToByte("AA5516007104300210000100000033E1143C000000000100D30755AA");
-		Buffer.BlockCopy(BitConverter.GetBytes(物品id), 0, array, 14, 4);
+		Buffer.BlockCopy(BitConverter.GetBytes(itemId), 0, array, 14, 4);
 		Buffer.BlockCopy(BitConverter.GetBytes(value), 0, array, 24, 2);
 		Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
 		if (base.Client != null)
@@ -62443,13 +62443,13 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		RecalculateEquipmentEffects();
 	}
 
-	public void 远程商店(int 商店ID)
+	public void 远程商店(int shopId)
 	{
 		try
 		{
 			string hex = "AA551F000000009100100001000000010000000100000000000000000000000000000055AA";
 			byte[] array = Converter.hexStringToByte(hex);
-			Buffer.BlockCopy(BitConverter.GetBytes(商店ID), 0, array, 19, 2);
+			Buffer.BlockCopy(BitConverter.GetBytes(shopId), 0, array, 19, 2);
 			Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array, 5, 2);
 			if (base.Client != null)
 			{

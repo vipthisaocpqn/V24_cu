@@ -6799,3 +6799,8 @@ Exit criteria:
 - Scope: renamed 20 Chinese GS locals in `CompleteConnectionLogin` and `HandleServerSwitchAccountLogin` to English names aligned with LoginServer hand-off properties.
 - Compatibility: preserved CLR method signatures, GS/LS field order, status strings, SQL parameter names, packet constants, offsets, lengths, protocol commands and wrappers.
 - Verification: audited old-local residue and protected diff; paired GS/LoginServer Debug|x86 builds passed.
+
+## Batch GL: GS event, reward and crafting parameter normalization
+- Scope: rename 20+ Chinese parameter identifiers to English across quest/event, job equipment/faction, cosmetic, shop, pet experience, recharge reward, crafting and CDK workflows in `Players.cs`.
+- Compatibility: preserve method signatures, callers, SQL/schema, packet payload/opcode/length/offset values, protocol strings, Lua exports and legacy Chinese APIs.
+- Verification gate: audit residue, comments, recursion, overload/collision, callers and protected surfaces; build GS and LoginServer `Debug|x86`; checkpoint GitHub before continuing.

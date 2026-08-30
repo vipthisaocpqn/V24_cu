@@ -3309,3 +3309,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Renamed 20 Chinese GS hand-off locals to English in `CompleteConnectionLogin` and `HandleServerSwitchAccountLogin`, aligned with LoginServer session properties.
 - Preserved method signatures, field ordering, status/protocol strings, SQL parameter names and packet constants/offsets/lengths.
 - Verification: old-local residue audit, protected diff audit and paired GS/LoginServer Debug|x86 builds passed.
+### Entry 134 - Batch GL
+- Renamed 20+ GS `Players` event, reward, job, shop, pet, crafting and CDK parameter identifiers to English, including fixing all internal references in `制造物品` and job equipment conversion.
+- Preserved method signatures, caller contracts, SQL/schema literals, packet constants/offsets/lengths, protocol strings, Lua/reflection surfaces and Chinese compatibility APIs.
+- Verification: `git diff --check`, residue/compiler audit and paired GS/LoginServer `Debug|x86` builds passed; no build errors.

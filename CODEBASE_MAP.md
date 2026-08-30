@@ -87,3 +87,9 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - `refactor-english-migration-plan.md`: batch plan and decisions.
 - `rxjhserver-progress-log.md`: chronological verification log.
 - `rxjhserver-change-ledger.md`: change-by-change compatibility ledger.
+
+## Batch GL: GS event, reward and crafting parameter normalization
+
+- Scope: normalized 20+ Chinese parameter identifiers to English across quest/event detection, job equipment/faction changes, cosmetic effects, shop, pet experience, recharge rewards, crafting and CDK redemption methods in `Players.cs`.
+- Compatibility: preserved CLR method signatures, callers, SQL literals/columns, packet payload/opcode/length/offset values, protocol strings, Lua exports, reflection surfaces and Chinese API surfaces.
+- Verification: checked changed-method residue and protected wire/database literals; paired GS/LoginServer `Debug|x86` builds passed.
