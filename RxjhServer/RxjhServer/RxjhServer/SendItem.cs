@@ -694,7 +694,7 @@ public class SendItem : Form
 			if (Player.个人商店 != null && !Player.个人商店.个人商店是否开启)
 			{
 				listBox1.Items.Clear();
-				foreach (个人商店物品类 value in Player.个人商店.商店物品列表.Values)
+				foreach (个人商店物品类 value in Player.个人商店.ShopItems.Values)
 				{
 					listBox1.Items.Add(value.物品.Get物品全局ID);
 				}
@@ -702,7 +702,7 @@ public class SendItem : Form
 				return;
 			}
 			listBox1.Items.Clear();
-			foreach (个人商店物品类 value2 in Player.个人商店.商店物品列表.Values)
+			foreach (个人商店物品类 value2 in Player.个人商店.ShopItems.Values)
 			{
 				listBox1.Items.Add(value2.物品.Get物品全局ID);
 			}
@@ -726,7 +726,7 @@ public class SendItem : Form
 			return;
 		}
 		int num = int.Parse(listBox1.SelectedItem.ToString());
-		foreach (个人商店物品类 value in Player.个人商店.商店物品列表.Values)
+		foreach (个人商店物品类 value in Player.个人商店.ShopItems.Values)
 		{
 			if (value.物品.Get物品全局ID == num)
 			{
@@ -769,7 +769,7 @@ public class SendItem : Form
 				label29.Text = "请设置单价";
 				return;
 			}
-			if (Player.个人商店.商店物品列表.Count >= 8)
+			if (Player.个人商店.ShopItems.Count >= 8)
 			{
 				label29.Text = "商品已满物品已满";
 				return;
@@ -780,7 +780,7 @@ public class SendItem : Form
 			个人商店物品类2.价格 = long.Parse(textBox19.Text);
 			个人商店物品类2.位置 = int.Parse(textBox17.Text);
 			个人商店物品类2.物品 = Player.TuiOTrangBi[int.Parse(textBox17.Text)];
-			Player.个人商店.商店物品列表.TryAdd(BitConverter.ToInt64(Player.TuiOTrangBi[int.Parse(textBox17.Text)].物品全局ID, 0), 个人商店物品类2);
+			Player.个人商店.ShopItems.TryAdd(BitConverter.ToInt64(Player.TuiOTrangBi[int.Parse(textBox17.Text)].物品全局ID, 0), 个人商店物品类2);
 			using (发包类 发包类 = new 发包类())
 			{
 				发包类.Write(2);
@@ -824,7 +824,7 @@ public class SendItem : Form
 				Player.SendPetData((int)个人商店物品类2.物品.Get物品全局ID);
 			}
 			listBox1.Items.Clear();
-			foreach (个人商店物品类 value in Player.个人商店.商店物品列表.Values)
+		foreach (个人商店物品类 value in Player.个人商店.ShopItems.Values)
 			{
 				listBox1.Items.Add(value.物品.Get物品全局ID);
 			}
@@ -848,7 +848,7 @@ public class SendItem : Form
 
 	/// <summary>
 	/// 【button11_Click】— Gỡ hàng khỏi shop cá nhân (theo globalID đang chọn) + gửi packet cập nhật.
-	/// Liên quan: button10_Click, Players.个人商店.商店物品列表.
+	/// Liên quan: button10_Click, Players.个人商店.ShopItems.
 	/// </summary>
 	private void button11_Click(object sender, EventArgs e)
 	{

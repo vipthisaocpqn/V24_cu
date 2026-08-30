@@ -33939,7 +33939,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		Players players = 得到人物数据(人物ID);
 		if (players != null)
 		{
-			players.个人商店.个人商店是否使用中 = false;
+			players.个人商店.IsPersonalShopInUse = false;
 			players.个人商店.进入人 = null;
 			byte[] array2 = Converter.hexStringToByte("AA5518000000CF000A0003030000000001000000000000000000000055AA");
 			Buffer.BlockCopy(BitConverter.GetBytes(players.ID_ToanServerCuaNhanVat), 0, array2, 12, 2);
@@ -34419,7 +34419,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				else
 				{
-					个人商店.商店物品列表.TryAdd(BitConverter.ToInt64(TuiOTrangBi[i].物品全局ID, 0), 个人商店物品类2);
+					个人商店.ShopItems.TryAdd(BitConverter.ToInt64(TuiOTrangBi[i].物品全局ID, 0), 个人商店物品类2);
 				}
 				if (text.Length < 11)
 				{
