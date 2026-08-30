@@ -6,13 +6,13 @@ public class ThreadWithState
 {
 	private readonly Players play;
 
-	private readonly LoaiVoCong 武功;
+	private readonly LoaiVoCong skill;
 
 	private readonly NpcClass npcTemp;
 
-	private readonly int 人物ID;
+	private readonly int characterId;
 
-	private readonly int 临时武功;
+	private readonly int temporarySkillId;
 
 	private readonly string UserName;
 
@@ -22,13 +22,13 @@ public class ThreadWithState
 
 	private readonly string Y;
 
-	public ThreadWithState(Players play, LoaiVoCong 武功, NpcClass npcTemp, int 人物ID, int 临时武功)
+	public ThreadWithState(Players play, LoaiVoCong skill, NpcClass npcTemp, int characterId, int temporarySkillId)
 	{
 		this.play = play;
-		this.武功 = 武功;
+		this.skill = skill;
 		this.npcTemp = npcTemp;
-		this.人物ID = 人物ID;
-		this.临时武功 = 临时武功;
+		this.characterId = characterId;
+		this.temporarySkillId = temporarySkillId;
 	}
 
 	public ThreadWithState(Players playe, string name, string x, string y, int map)
@@ -43,7 +43,7 @@ public class ThreadWithState
 	public void ThreadProc()
 	{
 		Thread.Sleep(1100);
-		play.攻击计算(武功, npcTemp, 武功.FLD_PID, 人物ID, 临时武功);
+		play.攻击计算(skill, npcTemp, skill.FLD_PID, characterId, temporarySkillId);
 		play.武功连击记数器++;
 	}
 

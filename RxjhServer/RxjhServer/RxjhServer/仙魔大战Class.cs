@@ -9,23 +9,23 @@ public class 仙魔大战Class : IDisposable
 {
 	private string jlsqlzj = string.Empty;
 
-	private System.Timers.Timer 时间1;
+	private System.Timers.Timer _immortalDemonTimer1;
 
-	private System.Timers.Timer 时间2;
+	private System.Timers.Timer _immortalDemonTimer2;
 
-	private System.Timers.Timer 时间3;
+	private System.Timers.Timer _immortalDemonTimer3;
 
-	private System.Timers.Timer 时间4;
+	private System.Timers.Timer _immortalDemonTimer4;
 
-	private System.Timers.Timer 时间5;
+	private System.Timers.Timer _immortalDemonTimer5;
 
 	private readonly DateTime kssj;
 
-	private DateTime kssjgj;
+	private DateTime _battleStartTime;
 
-	private int kssjint;
+	private int _countdownSeconds;
 
-	private int 仙魔大战sj;
+	private int _eventTime;
 
 	public 仙魔大战Class()
 	{
@@ -49,10 +49,10 @@ public class 仙魔大战Class : IDisposable
 			World.仙魔大战进程 = 1;
 			World.仙魔大战正分数 = 0;
 			World.仙魔大战邪分数 = 0;
-			时间1 = new System.Timers.Timer(20000.0);
-			时间1.Elapsed += HandleImmortalDemonTimer1;
-			时间1.Enabled = true;
-			时间1.AutoReset = true;
+			_immortalDemonTimer1 = new System.Timers.Timer(20000.0);
+			_immortalDemonTimer1.Elapsed += HandleImmortalDemonTimer1;
+			_immortalDemonTimer1.Enabled = true;
+			_immortalDemonTimer1.AutoReset = true;
 			HandleImmortalDemonTimer1(null, null);
 			World.conn.SendText("仙魔大战进程|" + World.仙魔大战进程);
 		}
@@ -76,7 +76,7 @@ public class 仙魔大战Class : IDisposable
 				World.conn.SendText("仙魔大战进程|" + World.仙魔大战进程);
 				num = 0;
 			}
-			kssjint = num;
+			_countdownSeconds = num;
 			foreach (Players value in World.allConnectedChars.Values)
 			{
 				if (World.PhatThongBaoTheLucChienSangMayChuKhac == 1)
@@ -94,33 +94,33 @@ public class 仙魔大战Class : IDisposable
 				}
 				if (value.NhanVatToaDo_BanDo == 41001)
 				{
-					value.发送仙魔大战开始倒计时(kssjint);
+					value.发送仙魔大战开始倒计时(_countdownSeconds);
 				}
 				if (!World.申请仙魔大战人物列表.ContainsKey(value.UserName))
 				{
 					if (value.Player_Job_leve >= 2 && value.NhanVatToaDo_BanDo != 41001 && value.CoTuThamGiaDaiChienTienMaHayKhong != 1)
 					{
 						value.发送仙魔大战邀请新();
-						if (kssjint / 60 != 0)
+						if (_countdownSeconds / 60 != 0)
 						{
-							value.SendSystemMessage("离仙魔大战开始及参加申请还剩下" + kssjint + "秒。请点此报名", 50, "系统提示");
+							value.SendSystemMessage("离仙魔大战开始及参加申请还剩下" + _countdownSeconds + "秒。请点此报名", 50, "系统提示");
 						}
 						else
 						{
-							value.SendSystemMessage("仙魔大战离开始不足" + kssjint + "秒。请尽快报名", 50, "系统提示");
+							value.SendSystemMessage("仙魔大战离开始不足" + _countdownSeconds + "秒。请尽快报名", 50, "系统提示");
 						}
 					}
 				}
-				else if (kssjint / 60 != 0)
+				else if (_countdownSeconds / 60 != 0)
 				{
-					value.SendSystemMessage("离仙魔大战开始及参加还剩下" + kssjint + "秒。你已经报名不要下线", 50, "系统提示");
+					value.SendSystemMessage("离仙魔大战开始及参加还剩下" + _countdownSeconds + "秒。你已经报名不要下线", 50, "系统提示");
 				}
 				else
 				{
-					value.SendSystemMessage("仙魔大战离开始不足" + kssjint + "秒。你已经报名不要下线", 50, "系统提示");
+					value.SendSystemMessage("仙魔大战离开始不足" + _countdownSeconds + "秒。你已经报名不要下线", 50, "系统提示");
 				}
 			}
-			if (kssjint > 0)
+			if (_countdownSeconds > 0)
 			{
 				return;
 			}
@@ -166,16 +166,16 @@ public class 仙魔大战Class : IDisposable
 				Dispose();
 				return;
 			}
-			时间1.Enabled = false;
-			时间1.Close();
-			时间1.Dispose();
+			_immortalDemonTimer1.Enabled = false;
+			_immortalDemonTimer1.Close();
+			_immortalDemonTimer1.Dispose();
 			World.仙魔大战进程 = 3;
 			World.conn.SendText("仙魔大战进程|" + World.仙魔大战进程);
-			kssjgj = DateTime.Now.AddMinutes(World.ThoiLuongTranChienTienMa);
-			时间2 = new System.Timers.Timer(10000.0);
-			时间2.Elapsed += HandleImmortalDemonTimer2;
-			时间2.Enabled = true;
-			时间2.AutoReset = true;
+			_battleStartTime = DateTime.Now.AddMinutes(World.ThoiLuongTranChienTienMa);
+			_immortalDemonTimer2 = new System.Timers.Timer(10000.0);
+			_immortalDemonTimer2.Elapsed += HandleImmortalDemonTimer2;
+			_immortalDemonTimer2.Enabled = true;
+			_immortalDemonTimer2.AutoReset = true;
 		}
 		catch (Exception ex)
 		{
@@ -188,7 +188,7 @@ public class 仙魔大战Class : IDisposable
 	{
 		try
 		{
-			int num = (World.仙魔大战时间 = (int)kssjgj.Subtract(DateTime.Now).TotalSeconds);
+			int num = (World.仙魔大战时间 = (int)_battleStartTime.Subtract(DateTime.Now).TotalSeconds);
 			foreach (Players value in World.allConnectedChars.Values)
 			{
 				if (value.NhanVatToaDo_BanDo == 41001)
@@ -199,15 +199,15 @@ public class 仙魔大战Class : IDisposable
 			}
 			if (num <= 0)
 			{
-				时间2.Enabled = false;
-				时间2.Close();
-				时间2.Dispose();
+				_immortalDemonTimer2.Enabled = false;
+				_immortalDemonTimer2.Close();
+				_immortalDemonTimer2.Dispose();
 				World.仙魔大战进程 = 4;
 				World.conn.SendText("仙魔大战进程|" + World.仙魔大战进程);
-				时间3 = new System.Timers.Timer(30000.0);
-				时间3.Elapsed += HandleImmortalDemonTimer3;
-				时间3.Enabled = true;
-				时间3.AutoReset = false;
+				_immortalDemonTimer3 = new System.Timers.Timer(30000.0);
+				_immortalDemonTimer3.Elapsed += HandleImmortalDemonTimer3;
+				_immortalDemonTimer3.Enabled = true;
+				_immortalDemonTimer3.AutoReset = false;
 			}
 		}
 		catch (Exception ex)
@@ -235,19 +235,19 @@ public class 仙魔大战Class : IDisposable
 			World.仙魔Top.Clear();
 			if (World.仙魔大战正分数 > World.仙魔大战邪分数)
 			{
-				仙魔大战sj = 1;
+				_eventTime = 1;
 				jlsqlzj = "仙族";
 				World.BroadcastSystemNotice("仙魔大战结束仙族胜利", 6, "公告");
 			}
 			else if (World.仙魔大战正分数 == World.仙魔大战邪分数)
 			{
-				仙魔大战sj = 3;
+				_eventTime = 3;
 				jlsqlzj = string.Empty;
 				World.BroadcastSystemNotice("仙魔大战结束双方平局", 6, "公告");
 			}
 			else
 			{
-				仙魔大战sj = 2;
+				_eventTime = 2;
 				jlsqlzj = "魔族";
 				World.BroadcastSystemNotice("仙魔大战结束魔族胜利", 6, "公告");
 			}
@@ -259,7 +259,7 @@ public class 仙魔大战Class : IDisposable
 					{
 						continue;
 					}
-					value2.发送仙魔大战结束消息(仙魔大战sj);
+					value2.发送仙魔大战结束消息(_eventTime);
 					if (jlsqlzj != string.Empty)
 					{
 						if (value2.PheTrongDaiChienChinhTa == jlsqlzj)
@@ -318,18 +318,18 @@ public class 仙魔大战Class : IDisposable
 				}
 			}
 			World.conn.SendText("仙魔大战进程|" + World.仙魔大战进程);
-			kssjgj = DateTime.Now.AddSeconds(330.0);
-			时间3.Enabled = false;
-			时间3.Close();
-			时间3.Dispose();
-			时间4 = new System.Timers.Timer(15000.0);
-			时间4.Elapsed += HandleImmortalDemonTimer4;
-			时间4.Enabled = true;
-			时间4.AutoReset = true;
-			时间5 = new System.Timers.Timer(15000.0);
-			时间5.Elapsed += HandleImmortalDemonTimer5;
-			时间5.Enabled = true;
-			时间5.AutoReset = true;
+			_battleStartTime = DateTime.Now.AddSeconds(330.0);
+			_immortalDemonTimer3.Enabled = false;
+			_immortalDemonTimer3.Close();
+			_immortalDemonTimer3.Dispose();
+			_immortalDemonTimer4 = new System.Timers.Timer(15000.0);
+			_immortalDemonTimer4.Elapsed += HandleImmortalDemonTimer4;
+			_immortalDemonTimer4.Enabled = true;
+			_immortalDemonTimer4.AutoReset = true;
+			_immortalDemonTimer5 = new System.Timers.Timer(15000.0);
+			_immortalDemonTimer5.Elapsed += HandleImmortalDemonTimer5;
+			_immortalDemonTimer5.Enabled = true;
+			_immortalDemonTimer5.AutoReset = true;
 		}
 		catch (Exception ex4)
 		{
@@ -372,7 +372,7 @@ public class 仙魔大战Class : IDisposable
 	{
 		try
 		{
-			int num = (World.仙魔大战时间 = (int)kssjgj.Subtract(DateTime.Now).TotalSeconds);
+			int num = (World.仙魔大战时间 = (int)_battleStartTime.Subtract(DateTime.Now).TotalSeconds);
 			foreach (Players value in World.allConnectedChars.Values)
 			{
 				if (value.NhanVatToaDo_BanDo == 41001 && value.PheTrongDaiChienChinhTa != jlsqlzj)
@@ -395,9 +395,9 @@ public class 仙魔大战Class : IDisposable
 				}
 				return;
 			}
-			时间4.Enabled = false;
-			时间4.Close();
-			时间4.Dispose();
+			_immortalDemonTimer4.Enabled = false;
+			_immortalDemonTimer4.Close();
+			_immortalDemonTimer4.Dispose();
 			World.仙魔大战进程 = 6;
 			World.conn.SendText("仙魔大战进程|" + World.仙魔大战进程);
 			foreach (Players value3 in World.allConnectedChars.Values)
@@ -424,9 +424,9 @@ public class 仙魔大战Class : IDisposable
 	{
 		try
 		{
-			时间5.Enabled = false;
-			时间5.Close();
-			时间5.Dispose();
+			_immortalDemonTimer5.Enabled = false;
+			_immortalDemonTimer5.Close();
+			_immortalDemonTimer5.Dispose();
 			World.AddNpc(16763, -100f, -50f, 41001);
 		}
 		catch (Exception ex)
@@ -469,40 +469,40 @@ public class 仙魔大战Class : IDisposable
 			{
 				World.仙魔大战掉线玩家.Clear();
 			}
-			if (时间1 != null)
+			if (_immortalDemonTimer1 != null)
 			{
-				时间1.Enabled = false;
-				时间1.Close();
-				时间1.Dispose();
-				时间1 = null;
+				_immortalDemonTimer1.Enabled = false;
+				_immortalDemonTimer1.Close();
+				_immortalDemonTimer1.Dispose();
+				_immortalDemonTimer1 = null;
 			}
-			if (时间2 != null)
+			if (_immortalDemonTimer2 != null)
 			{
-				时间2.Enabled = false;
-				时间2.Close();
-				时间2.Dispose();
-				时间2 = null;
+				_immortalDemonTimer2.Enabled = false;
+				_immortalDemonTimer2.Close();
+				_immortalDemonTimer2.Dispose();
+				_immortalDemonTimer2 = null;
 			}
-			if (时间3 != null)
+			if (_immortalDemonTimer3 != null)
 			{
-				时间3.Enabled = false;
-				时间3.Close();
-				时间3.Dispose();
-				时间3 = null;
+				_immortalDemonTimer3.Enabled = false;
+				_immortalDemonTimer3.Close();
+				_immortalDemonTimer3.Dispose();
+				_immortalDemonTimer3 = null;
 			}
-			if (时间4 != null)
+			if (_immortalDemonTimer4 != null)
 			{
-				时间4.Enabled = false;
-				时间4.Close();
-				时间4.Dispose();
-				时间4 = null;
+				_immortalDemonTimer4.Enabled = false;
+				_immortalDemonTimer4.Close();
+				_immortalDemonTimer4.Dispose();
+				_immortalDemonTimer4 = null;
 			}
-			if (时间5 != null)
+			if (_immortalDemonTimer5 != null)
 			{
-				时间5.Enabled = false;
-				时间5.Close();
-				时间5.Dispose();
-				时间5 = null;
+				_immortalDemonTimer5.Enabled = false;
+				_immortalDemonTimer5.Close();
+				_immortalDemonTimer5.Dispose();
+				_immortalDemonTimer5 = null;
 			}
 			World.申请仙魔大战人物列表.Clear();
 			if (World.仙魔大战 != null)

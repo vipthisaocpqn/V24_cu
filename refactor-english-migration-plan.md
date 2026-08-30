@@ -5500,3 +5500,8 @@ Exit criteria:
 - Scope: renamed three Nanlin Zhongli event timer backing fields and the countdown deadline to English; migrated all lifecycle callers.
 - Compatibility: retained Chinese callback wrappers, timer intervals/order, event messages, packet/protocol, SQL/schema and Lua exports.
 - Verification: audited old-name residue, timer disposal lifecycle, callback overloads and paired Debug|x86 builds.
+### GS Immortal-Demon event state canonicalization I
+
+- Scope: renamed five event timer backing fields plus battle deadline/countdown/event-time state in `仙魔大战Class`; renamed combat thread state in `ThreadWithState` and migrated callers.
+- Compatibility: preserved Chinese public class/callback APIs, event command strings, timer intervals/order, packet/protocol, SQL/schema and Lua exports.
+- Verification: audited old-name residue, timer disposal lifecycle, overloads, thread argument mapping and paired Debug|x86 builds.
