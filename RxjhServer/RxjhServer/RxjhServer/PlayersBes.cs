@@ -17401,7 +17401,7 @@ public class PlayersBes : 气功属性
 			players.RecalculateQiGongStats();
 			players.UpdateHealthManaSp();
 			players.UpdateSkillsAndStatus();
-			players.更新人物数据(players);
+			players.UpdatePlayerData(players);
 			players.BroadcastPlayerData();
 			players.RecalculateEquipmentEffects();
 		}

@@ -1331,7 +1331,7 @@ public class xWSXB : Form
 				players.ClearNewAdditionalStatusList();
 			}
 			players.LuuDuLieuNhanVat();
-			players.更新人物数据(players);
+			players.UpdatePlayerData(players);
 			players.BroadcastPlayerData();
 			players.RecalculateQiGongStats();
 			players.RecalculateEquipmentEffects();
@@ -1797,7 +1797,7 @@ public class xWSXB : Form
 			players.UpdateMoneyAndWeight();
 			players.UpdateExperienceAndTraining();
 			players.UpdateSkillsAndStatus();
-			players.更新人物数据(players);
+			players.UpdatePlayerData(players);
 			players.UpdateHealthManaSp();
 			MessageBox.Show("增加人物数据成功");
 		}
@@ -1900,7 +1900,7 @@ public class xWSXB : Form
 			players.UpdateMoneyAndWeight();
 			players.UpdateExperienceAndTraining();
 			players.UpdateSkillsAndStatus();
-			players.更新人物数据(players);
+			players.UpdatePlayerData(players);
 			players.UpdateHealthManaSp();
 			MessageBox.Show("减少人物数据成功");
 		}

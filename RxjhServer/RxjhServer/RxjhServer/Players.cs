@@ -38601,7 +38601,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						players3.LoaiDanhHieuMonPhai = 6101;
 						players3.GetTitleType(1008001322, 1);
-						players3.更新人物数据(players3);
+						players3.UpdatePlayerData(players3);
 						players3.BroadcastPlayerData();
 					}
 				}
@@ -38616,7 +38616,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						players2.LoaiDanhHieuMonPhai = 6001;
 						players2.GetTitleType(1008001323, 1);
-						players2.更新人物数据(players2);
+						players2.UpdatePlayerData(players2);
 						players2.BroadcastPlayerData();
 					}
 				}
@@ -38631,7 +38631,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						players.LoaiDanhHieuMonPhai = 5901;
 						players.GetTitleType(1008001324, 1);
-						players.更新人物数据(players);
+						players.UpdatePlayerData(players);
 						players.BroadcastPlayerData();
 					}
 				}
@@ -38645,7 +38645,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (players4 != null)
 					{
 						players4.LoaiDanhHieuMonPhai = 0;
-						players4.更新人物数据(players4);
+						players4.UpdatePlayerData(players4);
 						players4.BroadcastPlayerData();
 					}
 				}
@@ -41644,7 +41644,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				players.KhacChuTrenNhan = string.Empty;
 				players.DemNguocHuyQuanHe = 0;
 				players.UpdateSkillsAndStatus();
-				players.更新人物数据(players);
+				players.UpdatePlayerData(players);
 				players.BroadcastPlayerData();
 				Buffer.BlockCopy(BitConverter.GetBytes(players.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
 				if (players.Client != null)
@@ -44303,7 +44303,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							LoaiTrangThaiThem value10 = new LoaiTrangThaiThem(value, 1500, 1008002012, 0);
 							value.DanhSachTrangThaiThem.TryAdd(1008002012, value10);
 							value.状态效果(BitConverter.GetBytes(1008002012), 1, 1500);
-							value.更新人物数据(value);
+							value.UpdatePlayerData(value);
 							value.BroadcastPlayerData();
 							value.吃药时间 = DateTime.Now.AddSeconds(1.5);
 						}
@@ -46291,7 +46291,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						LoaiTrangThaiThem value14 = new LoaiTrangThaiThem(value2, 1500, 1008002012, 0);
 						value2.DanhSachTrangThaiThem.TryAdd(1008002012, value14);
 						value2.状态效果(BitConverter.GetBytes(1008002012), 1, 1500);
-						value2.更新人物数据(value2);
+						value2.UpdatePlayerData(value2);
 							value2.BroadcastPlayerData();
 						value2.吃药时间 = DateTime.Now.AddSeconds(1.5);
 					}
@@ -48347,7 +48347,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					Playe.DanhSachTrangThaiThem.TryAdd(1008001169, value5);
 					Playe.状态效果(BitConverter.GetBytes(1008001169), 1, 5000);
 					Playe.UpdateSkillsAndStatus();
-					Playe.更新人物数据(Playe);
+					Playe.UpdatePlayerData(Playe);
 					Playe.BroadcastPlayerData();
 				}
 				num = 6;
@@ -48411,7 +48411,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					LoaiTrangThaiThem value7 = new LoaiTrangThaiThem(Playe, 3000, 1008001170, 0);
 					Playe.DanhSachTrangThaiThem.TryAdd(1008001170, value7);
 					Playe.状态效果(BitConverter.GetBytes(1008001170), 1, 3000);
-					Playe.更新人物数据(Playe);
+					Playe.UpdatePlayerData(Playe);
 					Playe.BroadcastPlayerData();
 				}
 				num = 9;
@@ -48432,7 +48432,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							value16.状态效果(BitConverter.GetBytes(700014), 1, 5000);
 							value16.TrangTron_ThemPhanTram_TanCong = 0.25;
 							value16.TrangTron_TangTheoPhanTram_PhongThu = 0.25;
-							value16.更新人物数据(value16);
+							value16.UpdatePlayerData(value16);
 							value16.BroadcastPlayerData();
 							value16.UpdateSkillsAndStatus();
 							num = 10;
@@ -48483,7 +48483,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							LoaiTrangThaiThem value10 = new LoaiTrangThaiThem(value17, 10000, 1008001176, 0);
 							value17.DanhSachTrangThaiThem.TryAdd(1008001176, value10);
 							value17.状态效果(BitConverter.GetBytes(1008001176), 1, 10000);
-							value17.更新人物数据(value17);
+							value17.UpdatePlayerData(value17);
 							value17.BroadcastPlayerData();
 							value17.UpdateHealthManaSp();
 						}
@@ -48752,7 +48752,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 									value17.状态效果(BitConverter.GetBytes(700014), 1, 5000);
 									value17.TrangTron_ThemPhanTram_TanCong = 0.25;
 									value17.TrangTron_TangTheoPhanTram_PhongThu = 0.25;
-									value17.更新人物数据(value17);
+									value17.UpdatePlayerData(value17);
 							value17.BroadcastPlayerData();
 									value17.UpdateSkillsAndStatus();
 								}
@@ -48856,7 +48856,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						Playe.状态效果(BitConverter.GetBytes(1008001694), 1, 3000);
 						Playe.ThangHienTai_ThemPhanTram_TanCong = 0.07;
 						Playe.ThangHienTai_TangTheoPhanTram_PhongThu = 0.07;
-						Playe.更新人物数据(Playe);
+						Playe.UpdatePlayerData(Playe);
 						Playe.BroadcastPlayerData();
 						Playe.UpdateSkillsAndStatus();
 					}
@@ -76067,7 +76067,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (!PlayList.TryGetValue(players.ID_ToanServerCuaNhanVat, out value))
 					{
 						PlayList.TryAdd(players.ID_ToanServerCuaNhanVat, players);
-						更新人物数据(players);
+						UpdatePlayerData(players);
 					}
 					if (!players.PlayList.TryGetValue(base.ID_ToanServerCuaNhanVat, out value))
 					{
@@ -78402,7 +78402,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			player.ChangeCharacterClass(0, 1);
 			player.假人LearnSkill(player);
 			Form1.WriteLine(2, "小助手/云挂机/自动1转");
-			player.更新人物数据(player);
+			player.UpdatePlayerData(player);
 			player.UpdateExperienceAndTraining();
 			player.InitializeEquippedItems();
 			player.UpdateMoneyAndWeight();
@@ -78429,7 +78429,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				player.LearnSkill(1, 11);
 				player.LearnSkill(1, 13);
 			}
-			player.更新人物数据(player);
+			player.UpdatePlayerData(player);
 			player.UpdateExperienceAndTraining();
 			player.InitializeEquippedItems();
 			player.UpdateMoneyAndWeight();
@@ -78453,7 +78453,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				player.LearnSkill(1, 11);
 			}
 			Form1.WriteLine(2, "小助手/云挂机/自动3转");
-			player.更新人物数据(player);
+			player.UpdatePlayerData(player);
 			player.UpdateExperienceAndTraining();
 			player.InitializeEquippedItems();
 			player.UpdateMoneyAndWeight();
@@ -78464,7 +78464,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			player.ChangeCharacterClass(player.Player_Zx, 4);
 			player.假人LearnSkill(player);
 			Form1.WriteLine(2, "小助手/云挂机/自动4转");
-			player.更新人物数据(player);
+			player.UpdatePlayerData(player);
 			player.UpdateExperienceAndTraining();
 			player.InitializeEquippedItems();
 			player.UpdateMoneyAndWeight();
@@ -78475,7 +78475,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			player.ChangeCharacterClass(player.Player_Zx, 5);
 			player.假人LearnSkill(player);
 			Form1.WriteLine(2, "小助手/云挂机/自动5转");
-			player.更新人物数据(player);
+			player.UpdatePlayerData(player);
 			player.UpdateExperienceAndTraining();
 			player.InitializeEquippedItems();
 			player.UpdateMoneyAndWeight();
@@ -78495,7 +78495,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			player.内挂学习升天武功(player);
 			player.内挂学习升天气功(player);
 			Form1.WriteLine(2, "小助手/云挂机/自动6转");
-			player.更新人物数据(player);
+			player.UpdatePlayerData(player);
 			player.UpdateExperienceAndTraining();
 			player.InitializeEquippedItems();
 			player.UpdateMoneyAndWeight();
@@ -78507,7 +78507,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			player.内挂学习升天武功(player);
 			player.内挂学习升天气功(player);
 			Form1.WriteLine(2, "小助手/云挂机/自动7转");
-			player.更新人物数据(player);
+			player.UpdatePlayerData(player);
 			player.UpdateExperienceAndTraining();
 			player.InitializeEquippedItems();
 			player.UpdateMoneyAndWeight();
@@ -78519,7 +78519,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			player.内挂学习升天武功(player);
 			player.内挂学习升天气功(player);
 			Form1.WriteLine(2, "小助手/云挂机/自动8转");
-			player.更新人物数据(player);
+			player.UpdatePlayerData(player);
 			player.UpdateExperienceAndTraining();
 			player.InitializeEquippedItems();
 			player.UpdateMoneyAndWeight();
@@ -78531,7 +78531,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			player.内挂学习升天武功(player);
 			player.内挂学习升天气功(player);
 			Form1.WriteLine(2, "小助手/云挂机/自动9转");
-			player.更新人物数据(player);
+			player.UpdatePlayerData(player);
 			player.UpdateExperienceAndTraining();
 			player.InitializeEquippedItems();
 			player.UpdateMoneyAndWeight();
@@ -78543,7 +78543,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			player.内挂学习升天武功(player);
 			player.内挂学习升天气功(player);
 			Form1.WriteLine(2, "小助手/云挂机/自动10转");
-			player.更新人物数据(player);
+			player.UpdatePlayerData(player);
 			player.UpdateExperienceAndTraining();
 			player.InitializeEquippedItems();
 			player.UpdateMoneyAndWeight();
@@ -78555,7 +78555,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			player.内挂学习升天武功(player);
 			player.内挂学习升天气功(player);
 			Form1.WriteLine(2, "小助手/云挂机/自动11转");
-			player.更新人物数据(player);
+			player.UpdatePlayerData(player);
 			player.UpdateExperienceAndTraining();
 			player.InitializeEquippedItems();
 			player.UpdateMoneyAndWeight();
@@ -78567,7 +78567,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			player.内挂学习升天武功(player);
 			player.内挂学习升天气功(player);
 			Form1.WriteLine(2, "小助手/云挂机/自动12转");
-			player.更新人物数据(player);
+			player.UpdatePlayerData(player);
 			player.UpdateExperienceAndTraining();
 			player.InitializeEquippedItems();
 			player.UpdateMoneyAndWeight();
@@ -83277,9 +83277,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			FLD_CapDoTinhYeu = World.CoBatThongBaoHoanThanhKetHonKhong;
 			UpdateCoupleSystem(2, players2.UserName, KhacChuTrenNhan, DemNguocHuyQuanHe, DateTime.Now);
 			players2.UpdateCoupleSystem(2, base.UserName, players2.KhacChuTrenNhan, players2.DemNguocHuyQuanHe, DateTime.Now);
-			更新人物数据(this);
+			UpdatePlayerData(this);
 			BroadcastPlayerData();
-			players2.更新人物数据(players2);
+			players2.UpdatePlayerData(players2);
 			players2.BroadcastPlayerData();
 			SaveCharacterDataStoredProcedure();
 			players2.SaveCharacterDataStoredProcedure();
@@ -83809,7 +83809,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				this.Auto_Learn_Skill();
 				base.UpdateExperienceAndTraining();
                 base.UpdateSkillsAndStatus();
-                base.更新人物数据(this);
+                base.UpdatePlayerData(this);
                 base.升级后的提示(1);
                 base.InitializeQiGong();
                 this.Player_Money += 4000000;
@@ -83824,7 +83824,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				this.Auto_Learn_Skill();
 				base.UpdateExperienceAndTraining();
                 base.UpdateSkillsAndStatus();
-                base.更新人物数据(this);
+                base.UpdatePlayerData(this);
                 base.升级后的提示(1);
                 base.InitializeQiGong();
                 this.Player_Money += 5000000;
@@ -83839,7 +83839,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
                 this.Auto_Learn_Skill();
                 base.UpdateExperienceAndTraining();
                 base.UpdateSkillsAndStatus();
-                base.更新人物数据(this);
+                base.UpdatePlayerData(this);
                 base.升级后的提示(1);
                 base.InitializeQiGong();
                 this.Player_Money += 6000000;
@@ -83854,7 +83854,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
                 this.Auto_Learn_Skill();
                 base.UpdateExperienceAndTraining();
                 base.UpdateSkillsAndStatus();
-                base.更新人物数据(this);
+                base.UpdatePlayerData(this);
                 base.升级后的提示(1);
                 base.InitializeQiGong();
                 this.Player_Money += 7000000;
@@ -83869,7 +83869,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
                 this.Auto_Learn_Skill();
                 base.UpdateExperienceAndTraining();
                 base.UpdateSkillsAndStatus();
-                base.更新人物数据(this);
+                base.UpdatePlayerData(this);
                 base.升级后的提示(1);
                 base.InitializeQiGong();
                 this.Player_Money += 8000000;
@@ -83884,7 +83884,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
                 this.Auto_Learn_Skill();
                 base.UpdateExperienceAndTraining();
                 base.UpdateSkillsAndStatus();
-                base.更新人物数据(this);
+                base.UpdatePlayerData(this);
                 base.升级后的提示(1);
                 base.InitializeQiGong();
                 this.Player_Money += 9000000;

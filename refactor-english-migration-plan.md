@@ -4354,6 +4354,12 @@ Exit criteria:
 - Compatibility: `更新装备效果` remains a one-way `wrapper tương thích`; opcode 30208, equipment calculations, broadcast layout, SQL/schema, protocol and Lua/reflection surfaces remain unchanged.
 - Verification: all runtime callers are English and the Chinese occurrence is wrapper-only; the similarly named `更新装备效果to` overload was left unchanged after collision audit, and paired `Debug|x86` builds passed with zero errors.
 
+### Batch GS player-data update caller migration I
+
+- Scope: migrated 56 direct callers from `更新人物数据(Players)` to the existing `UpdatePlayerData(Players)` implementation across status, mission, trade, wedding, item and character-state flows.
+- Compatibility: `更新人物数据` remains a one-way `wrapper tương thích`; packet builder `得到更新人物数据(Players, 发包类)`, payload layout, protocol, SQL/schema and Lua/reflection surfaces remain unchanged.
+- Verification: old caller audit is wrapper/packet-only; substring collision with `得到更新人物数据` was explicitly checked and corrected, and paired `Debug|x86` builds passed with zero errors.
+
 ### Batch GS character-and-warehouse persistence migration I
 
 - Scope: renamed 9 persistence implementations for mentor/student, pet warehouse, spirit-beast warehouse, personal/shared warehouse, membership, online timestamp/status and guild data; migrated 14 direct callers.
