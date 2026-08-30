@@ -17,6 +17,7 @@ public class 个人商店类 : IDisposable
 
 	private ConcurrentDictionary<long, 个人商店物品类> _shopItems;
 
+	// wrapper tương thích cho trạng thái mở shop cá nhân legacy.
 	public bool 个人商店是否开启
 	{
 		get
@@ -29,6 +30,9 @@ public class 个人商店类 : IDisposable
 		}
 	}
 
+	// Nghiệp vụ: xác định shop cá nhân đang mở để cho phép truy cập và broadcast dữ liệu.
+	public bool IsPersonalShopEnabled { get => _personalShopEnabled; set => _personalShopEnabled = value; }
+
 	public bool 个人商店是否使用中
 	{
 		get
@@ -40,6 +44,9 @@ public class 个人商店类 : IDisposable
 			_personalShopInUse = value;
 		}
 	}
+
+	// Nghiệp vụ: xác định shop cá nhân đang được nhân vật khác sử dụng trong giao dịch.
+	public bool IsPersonalShopInUse { get => _personalShopInUse; set => _personalShopInUse = value; }
 
 	public byte[] 商店名
 	{

@@ -6161,3 +6161,8 @@ Exit criteria:
 - Scope: added `AutoMedicineEnabled` and migrated 10 GS state reads/writes from `自动吃药开关`.
 - Compatibility: retained the Chinese field as a `wrapper tương thích`; preserved toggle values, chat commands, item behavior, packet/protocol, SQL/schema and Lua surfaces.
 - Verification: audited read/write symmetry, property collision and caller residue; paired GS/LS Debug|x86 builds passed.
+### GS personal shop state property canonicalization I
+
+- Scope: added `IsPersonalShopEnabled` and migrated 20 GS personal-shop state callers from `个人商店是否开启`.
+- Compatibility: retained the Chinese property as a `wrapper tương thích`; preserved open/close state, shop behavior, packet/protocol, SQL/schema and Lua surfaces.
+- Verification: audited nested shop receivers, read/write symmetry, property collision and caller residue; paired GS/LS Debug|x86 builds passed.

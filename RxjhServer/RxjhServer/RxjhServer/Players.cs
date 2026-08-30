@@ -1160,7 +1160,7 @@ MoveCharacter(415f, 1528f, 15f, 101);
 					value2.RemovePartyMember(this, 1);
 				}
 				num = 4;
-				if (个人商店 != null && 个人商店.个人商店是否开启)
+				if (个人商店 != null && 个人商店.IsPersonalShopEnabled)
 				{
 					if (个人商店.商店类型 == 1)
 					{
@@ -3665,7 +3665,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			else
 			{
-				if (打开仓库中 || (个人商店 != null && 个人商店.个人商店是否开启))
+				if (打开仓库中 || (个人商店 != null && 个人商店.IsPersonalShopEnabled))
 				{
 					return;
 				}
@@ -5724,7 +5724,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			SendSystemMessage(30 + "秒后才允许换线");
 			return;
 		}
-		if (base.PlayerDeath || DangThoat || (个人商店 != null && 个人商店.个人商店是否开启) || (GiaoDich != null && GiaoDich.交易人 != null))
+		if (base.PlayerDeath || DangThoat || (个人商店 != null && 个人商店.IsPersonalShopEnabled) || (GiaoDich != null && GiaoDich.交易人 != null))
 		{
 			SendSystemMessage("当前状态不能移动！");
 			return;
@@ -7742,7 +7742,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		case 3:
 			元宝个人商店功能包(3, 3, null, null);
 			个人商店显示包(3, base.ID_ToanServerCuaNhanVat, 个人商店.商店名);
-			个人商店.个人商店是否开启 = true;
+			个人商店.IsPersonalShopEnabled = true;
 			break;
 		case 4:
 			元宝个人商店关店();
@@ -7774,7 +7774,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				个人商店.进入人.进店中ID = 0;
 				个人商店.进入人.进元宝个人商店功能包(3, 3, base.ID_ToanServerCuaNhanVat, 个人商店.进入人.ID_ToanServerCuaNhanVat, null, null);
 			}
-			个人商店.个人商店是否开启 = false;
+			个人商店.IsPersonalShopEnabled = false;
 			个人商店.商店物品列表.Clear();
 			个人商店.Dispose();
 			个人商店.进入人 = null;
@@ -7816,7 +7816,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					break;
 				}
 				Players players2 = 得到人物数据(num);
-				if (players2 != null && players2.个人商店 != null && players2.个人商店.个人商店是否开启)
+				if (players2 != null && players2.个人商店 != null && players2.个人商店.IsPersonalShopEnabled)
 				{
 					if (!IsPlayerWithinRange(40, players2))
 					{
@@ -28695,7 +28695,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						SendPartyData(base.UserName, 2, 13, 0, 1);
 						return;
 					}
-					if (players.个人商店 != null && players.个人商店.个人商店是否开启)
+					if (players.个人商店 != null && players.个人商店.IsPersonalShopEnabled)
 					{
 						num = 16;
 						SendPartyData(base.UserName, 2, 13, 0, 1);
@@ -32395,7 +32395,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				SendSystemMessage(30 + "秒后才允许换线");
 				return true;
 			}
-			if (base.PlayerDeath || DangThoat || (个人商店 != null && 个人商店.个人商店是否开启) || (GiaoDich != null && GiaoDich.交易人 != null))
+			if (base.PlayerDeath || DangThoat || (个人商店 != null && 个人商店.IsPersonalShopEnabled) || (GiaoDich != null && GiaoDich.交易人 != null))
 			{
 				SendSystemMessage("当前状态不能移动！", 10, "换线提示");
 				return true;
@@ -33082,7 +33082,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			case 3:
 			{
-				个人商店.个人商店是否开启 = true;
+				个人商店.IsPersonalShopEnabled = true;
 				num = 18;
 				byte[] array4 = Converter.hexStringToByte("AA5510000000CD0002000303000000000000000055AA");
 				Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array4, 4, 2);
@@ -33108,7 +33108,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array7, 14, 4);
 				Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array7, 18, 4);
 				Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array7, 4, 2);
-				个人商店.个人商店是否开启 = true;
+				个人商店.IsPersonalShopEnabled = true;
 				if (base.Client != null)
 				{
 					base.Client.Send(array7, array7.Length);
@@ -33482,7 +33482,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					break;
 				}
-				if (!players2.个人商店.个人商店是否开启 || players2.个人商店.商店类型 == 2)
+				if (!players2.个人商店.IsPersonalShopEnabled || players2.个人商店.商店类型 == 2)
 				{
 					商店提示(14);
 					SendStoreClosedPrompt(num2);
@@ -33802,7 +33802,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				if (players.个人商店.商店物品列表.Count == 0)
 				{
-					players.个人商店.个人商店是否开启 = false;
+					players.个人商店.IsPersonalShopEnabled = false;
 					players.个人商店.商店物品列表.Clear();
 					players.个人商店.进入人 = null;
 					players.个人商店.Dispose();
@@ -33891,7 +33891,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			IsWarehouseOpen = false;
 			if (个人商店 != null)
 			{
-				个人商店.个人商店是否开启 = false;
+				个人商店.IsPersonalShopEnabled = false;
 				num = 7;
 				个人商店.商店物品列表.Clear();
 				num = 8;
@@ -34431,7 +34431,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				text = text.Substring(0, 11);
 			}
 			个人商店.商店名 = Encoding.Default.GetBytes(empty + text);
-			个人商店.个人商店是否开启 = true;
+				个人商店.IsPersonalShopEnabled = true;
 			byte[] array = Converter.hexStringToByte("AA551100000000CD0002000303000000000000000055AA");
 			Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
 			if (base.Client != null)
@@ -53091,14 +53091,14 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	{
 		try
 		{
-			if (DangThoat || DangVaoCuaHang || 打开仓库中 || targetPlayerId == base.ID_ToanServerCuaNhanVat || base.PlayerDeath || base.HP_NhanVat <= 0 || (个人商店 != null && 个人商店.个人商店是否开启) || (GiaoDich != null && GiaoDich.交易人 != null))
+			if (DangThoat || DangVaoCuaHang || 打开仓库中 || targetPlayerId == base.ID_ToanServerCuaNhanVat || base.PlayerDeath || base.HP_NhanVat <= 0 || (个人商店 != null && 个人商店.IsPersonalShopEnabled) || (GiaoDich != null && GiaoDich.交易人 != null))
 			{
 				return;
 			}
 			byte[] array = Converter.hexStringToByte("AA55420000009800340001000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000055AA");
 			Buffer.BlockCopy(BitConverter.GetBytes(packetId), 0, array, 6, 2);
 			Players players = 得到人物数据(targetPlayerId);
-			if (players == null || players.DangThoat || players.打开仓库中 || players.DangVaoCuaHang || players.PlayerDeath || players.HP_NhanVat <= 0 || (players.个人商店 != null && players.个人商店.个人商店是否开启) || (players.GiaoDich != null && players.GiaoDich.交易人 != null))
+			if (players == null || players.DangThoat || players.打开仓库中 || players.DangVaoCuaHang || players.PlayerDeath || players.HP_NhanVat <= 0 || (players.个人商店 != null && players.个人商店.IsPersonalShopEnabled) || (players.GiaoDich != null && players.GiaoDich.交易人 != null))
 			{
 				return;
 			}
@@ -58870,7 +58870,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				Form1.WriteLine(6, "退出复制BUG  [" + base.Userid + "][" + base.UserName + "][" + base.Client.ToString() + "]  ");
 			}
-			else if (个人商店 == null || !个人商店.个人商店是否开启)
+			else if (个人商店 == null || !个人商店.IsPersonalShopEnabled)
 			{
 				int num = packetData[10];
 				int num2 = packetData[12];
@@ -60383,7 +60383,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			return;
 		}
 		ModifyPacket(packetData, packetLength);
-		if (打开仓库中 || (个人商店 != null && 个人商店.个人商店是否开启))
+		if (打开仓库中 || (个人商店 != null && 个人商店.IsPersonalShopEnabled))
 		{
 			return;
 		}
@@ -79409,7 +79409,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					SendPartyData(base.UserName, 2, 13, 0, 1);
 					return;
 				}
-				if (players.个人商店 != null && players.个人商店.个人商店是否开启)
+				if (players.个人商店 != null && players.个人商店.IsPersonalShopEnabled)
 				{
 					num = 16;
 					SendPartyData(base.UserName, 2, 13, 0, 1);

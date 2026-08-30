@@ -3262,3 +3262,4 @@ GS warehouse state property caller canonicalization I: migrated 22 warehouse sta
 GS large text notification caller canonicalization I: migrated 20 `显示大字` callers to `DisplayLargeText`; retained Chinese compatibility wrapper and preserved client/protocol/SQL/schema/Lua surfaces; paired builds passed.
 GS party member property caller canonicalization I: migrated 20 `组队列表` callers to `PartyMembers`; retained Chinese compatibility field and preserved party/protocol/SQL/schema/Lua behavior; paired builds passed.
 GS automatic medicine state property canonicalization I: migrated 10 `自动吃药开关` state callers to `AutoMedicineEnabled`; retained Chinese compatibility field and preserved toggle/protocol/SQL/schema/Lua behavior; paired builds passed.
+GS personal shop state property canonicalization I: migrated 20 `个人商店是否开启` callers to `IsPersonalShopEnabled`; retained Chinese compatibility property and preserved shop/protocol/SQL/schema/Lua behavior; paired builds passed.
