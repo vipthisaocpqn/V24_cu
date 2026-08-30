@@ -4724,59 +4724,59 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		case 318:
 		case 319:
 		case 320:
-			兑换封印宝箱(num, num2, num3);
+			ExchangeSealedChest(num, num2, num3);
 			return;
 		case 360:
-			兑换地下密路结界符咒(num, num2, num3);
+			ExchangeUndergroundSeal(num, num2, num3);
 			return;
 		case 368:
 		case 369:
-			兑换势力战声望(num, num2, num3);
+			ExchangeFactionWarHonor(num, num2, num3);
 			return;
 		case 8141:
-			每日天池神丹任务(num, num2, num3);
+			HandleDailyHeavenPoolTask(num, num2, num3);
 			return;
 		case 386:
-			武皇币兑换任务(num, num2, num3);
+			ExchangeWuhuangCoinsTask(num, num2, num3);
 			return;
 		case 1101:
-			师徒任务5(num, num2, num3);
+			HandleMentorTask5(num, num2, num3);
 			return;
 		case 1102:
-			师徒任务4(num, num2, num3);
+			HandleMentorTask4(num, num2, num3);
 			return;
 		case 1103:
-			师徒任务3(num, num2, num3);
+			HandleMentorTask3(num, num2, num3);
 			return;
 		case 1104:
-			师徒任务2(num, num2, num3);
+			HandleMentorTask2(num, num2, num3);
 			return;
 		case 9937:
-			英雄职业武器任务(num, num2, num3);
+			HandleHeroWeaponTask(num, num2, num3);
 			return;
 		case 9998:
-			领取江湖小助手(num, num2, num3);
+			ClaimJianghuAssistant(num, num2, num3);
 			return;
 		case 9416:
-			领取呆萌小鸡1(num, num2, num3);
+			ClaimCuteChick1(num, num2, num3);
 			return;
 		case 9417:
-			领取呆萌小鸡2(num, num2, num3);
+			ClaimCuteChick2(num, num2, num3);
 			return;
 		case 9418:
-			领取呆萌小鸡3(num, num2, num3);
+			ClaimCuteChick3(num, num2, num3);
 			return;
 		case 9419:
-			领取呆萌小鸡4(num, num2, num3);
+			ClaimCuteChick4(num, num2, num3);
 			return;
 		case 9408:
-			领取春花1(num, num2, num3);
+			ClaimSpringFlower1(num, num2, num3);
 			return;
 		case 9409:
-			领取春花2(num, num2, num3);
+			ClaimSpringFlower2(num, num2, num3);
 			return;
 		case 9410:
-			领取春花3(num, num2, num3);
+			ClaimSpringFlower3(num, num2, num3);
 			return;
 		case 9960:
 			HandleQuestServerSwitch(num, num2, num3, 1);

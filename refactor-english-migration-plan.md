@@ -4431,3 +4431,9 @@ Exit criteria:
 - Scope: moved the qi-gong counter-storage and new-qi-gong bodies behind `StoreCounterQigongCore` and `LearnNewQigongCore`; English entrypoints now call Core directly.
 - Compatibility: `储存反制气功()` and `新学气功(...)` remain one-way `wrapper tương thích`; skill state, packet behavior, SQL/schema and Lua/reflection surfaces remain unchanged.
 - Verification: caller, overload, recursion and collision audits passed; paired `Debug|x86` builds passed with zero errors.
+
+### GS task dispatcher English caller migration I
+
+- Scope: migrated 18 task-dispatch branches in `HandleTaskSystem` from Chinese wrapper calls to existing English handlers for sealed chests, faction honor, mentor tasks, seasonal rewards, hero weapons and server switching.
+- Compatibility: Chinese task APIs remain one-way `wrapper tương thích`; task IDs, packet parsing, protocol strings, payload behavior, SQL/schema and Lua/reflection surfaces remain unchanged.
+- Verification: branch mapping and caller audit passed; wrapper/overload/recursion/collision checks passed, and paired `Debug|x86` builds passed with zero errors.
