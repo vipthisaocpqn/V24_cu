@@ -3580,7 +3580,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				RecalculateEquipmentEffects();
 				CalculateCharacterEquipmentData();
 				UpdateSkillsAndStatus();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 			}
 			Thread.Sleep(10);
 		}
@@ -8188,7 +8188,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							DanhSachTrangThaiThem.TryAdd(追加状态类4.FLD_PID, 追加状态类4);
 							状态效果(BitConverter.GetBytes(追加状态类4.FLD_PID), 1, 900000);
 							base.NhanVatThemToiDa_HP += 500;
-							更新HP_MP_SP();
+							UpdateHealthManaSp();
 							UpdateSkillsAndStatus();
 							BroadcastPlayerData();
 								UpdatePlayerData(this);
@@ -8205,7 +8205,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							DanhSachTrangThaiThem.TryAdd(追加状态类6.FLD_PID, 追加状态类6);
 							状态效果(BitConverter.GetBytes(追加状态类6.FLD_PID), 1, 900000);
 							base.NhanVatThemToiDa_MP += 500;
-							更新HP_MP_SP();
+							UpdateHealthManaSp();
 							UpdateSkillsAndStatus();
 							BroadcastPlayerData();
 								UpdatePlayerData(this);
@@ -8466,7 +8466,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					DanhSachTrangThaiThem.TryAdd(追加状态类4.FLD_PID, 追加状态类4);
 					状态效果(BitConverter.GetBytes(追加状态类4.FLD_PID), 1, 900000);
 					base.NhanVatThemToiDa_HP += 500;
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 					UpdateSkillsAndStatus();
 							BroadcastPlayerData();
 					UpdatePlayerData(this);
@@ -8483,7 +8483,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					DanhSachTrangThaiThem.TryAdd(追加状态类6.FLD_PID, 追加状态类6);
 					状态效果(BitConverter.GetBytes(追加状态类6.FLD_PID), 1, 900000);
 					base.NhanVatThemToiDa_MP += 500;
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 					UpdateSkillsAndStatus();
 							BroadcastPlayerData();
 					UpdatePlayerData(this);
@@ -9111,7 +9111,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						break;
 					}
 					UpdateSkillsAndStatus();
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 					break;
 				}
 				}
@@ -9834,7 +9834,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				RecalculateQiGongStats();
 				UpdateSkillsAndStatus();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 			}
 			else
 			{
@@ -11144,7 +11144,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				num = 2;
 				if (!DangThoat && base.Client.xunning)
 				{
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 					UpdateSkillsAndStatus();
 				}
 				num = 3;
@@ -11539,7 +11539,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				UpdatePlayerData(this);
 							BroadcastPlayerData();
 			}
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			UpdateSkillsAndStatus();
 			ClearPetStatusList();
 			if (人物灵兽.攻击列表 != null)
@@ -12405,7 +12405,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				LoaiTrangThaiThem 追加状态类2 = new LoaiTrangThaiThem(this, 864000000, 900000201, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类2.FLD_PID, 追加状态类2);
 				状态效果(BitConverter.GetBytes(900000201), 1, 864000000);
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateSkillsAndStatus();
 				CalculateCharacterEquipmentData();
 			}
@@ -12430,7 +12430,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				LoaiTrangThaiThem 追加状态类3 = new LoaiTrangThaiThem(this, 864000000, 900000202, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类3.FLD_PID, 追加状态类3);
 				状态效果(BitConverter.GetBytes(900000202), 1, 864000000);
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateSkillsAndStatus();
 				CalculateCharacterEquipmentData();
 			}
@@ -12455,7 +12455,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				LoaiTrangThaiThem 追加状态类4 = new LoaiTrangThaiThem(this, 864000000, 900000203, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类4.FLD_PID, 追加状态类4);
 				状态效果(BitConverter.GetBytes(900000203), 1, 864000000);
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateSkillsAndStatus();
 				CalculateCharacterEquipmentData();
 							BroadcastPlayerData();
@@ -12483,7 +12483,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				LoaiTrangThaiThem 追加状态类5 = new LoaiTrangThaiThem(this, 864000000, 900000204, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类5.FLD_PID, 追加状态类5);
 				状态效果(BitConverter.GetBytes(900000204), 1, 864000000);
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateSkillsAndStatus();
 				CalculateCharacterEquipmentData();
 							BroadcastPlayerData();
@@ -12663,7 +12663,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					DanhSachTrangThaiThem[1000000675].ClearAdditionalStatus();
 				}
 			}
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			UpdateSkillsAndStatus();
 		}
 		catch (Exception ex)
@@ -31080,7 +31080,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				检察元宝数据(World.CoLuongCashCanDeChuyenNghe, 0, "在线转职");
 				ChangeJobEquipment(num2);
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				LuuDuLieuNhanVat();
 				UpdateExperienceAndTraining();
 				UpdateSkillsAndStatus();
@@ -31134,7 +31134,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				检察元宝数据(World.SoLuongCashCanDeDoiGioiTinh, 0, "在线变性");
 				SendSystemMessage("您已经成功修改性别为：" + text4, 6, "系统提示");
 				ChangeJobOutfit();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				LuuDuLieuNhanVat();
 				UpdateExperienceAndTraining();
 				UpdateSkillsAndStatus();
@@ -31204,7 +31204,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				检察元宝数据(World.SoLuongCashCanDeChuyenChinhHoacTa, 0, "在线正邪");
 				SendSystemMessage("您已经成功修改正邪为：" + text5, 6, "系统提示");
 				ChangeJobAlignment(base.Player_Job);
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				LuuDuLieuNhanVat();
 				UpdateExperienceAndTraining();
 				UpdateSkillsAndStatus();
@@ -34078,7 +34078,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				num = 47;
 				UpdateSkillsAndStatus();
 				num = 48;
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				num = 49;
 				新手上线();
 				num = 50;
@@ -34103,7 +34103,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					DanhSachTrangThaiThem.TryAdd(追加状态类2.FLD_PID, 追加状态类2);
 					状态效果(BitConverter.GetBytes(1008000387), 1, 864000000);
 					base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.5;
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 					UpdateSkillsAndStatus();
 					RecalculateQiGongStats();
 				}
@@ -34125,7 +34125,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							base.FLD_NhanVat_Them_PhongThu += 100;
 							base.NhanVatThemToiDa_HP += 500;
 							base.FLD_NhanVat_Them_KhiCong++;
-							更新HP_MP_SP();
+							UpdateHealthManaSp();
 							UpdateSkillsAndStatus();
 							RecalculateQiGongStats();
 						}
@@ -34144,7 +34144,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							base.FLD_NhanVat_Them_TanCong += 60;
 							base.FLD_NhanVat_Them_PhongThu += 60;
 							base.NhanVatThemToiDa_HP += 300;
-							更新HP_MP_SP();
+							UpdateHealthManaSp();
 							UpdateSkillsAndStatus();
 							RecalculateQiGongStats();
 						}
@@ -35302,7 +35302,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					DanhSachTrangThaiThem.TryAdd(追加状态类2.FLD_PID, 追加状态类2);
 					状态效果(BitConverter.GetBytes(1008000387), 1, 864000000);
 					base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.5;
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 					UpdateSkillsAndStatus();
 					RecalculateQiGongStats();
 				}
@@ -35324,7 +35324,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							base.FLD_NhanVat_Them_PhongThu += 100;
 							base.NhanVatThemToiDa_HP += 500;
 							base.FLD_NhanVat_Them_KhiCong++;
-							更新HP_MP_SP();
+							UpdateHealthManaSp();
 							UpdateSkillsAndStatus();
 							RecalculateQiGongStats();
 						}
@@ -35343,7 +35343,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							base.FLD_NhanVat_Them_TanCong += 60;
 							base.FLD_NhanVat_Them_PhongThu += 60;
 							base.NhanVatThemToiDa_HP += 300;
-							更新HP_MP_SP();
+							UpdateHealthManaSp();
 							UpdateSkillsAndStatus();
 							RecalculateQiGongStats();
 						}
@@ -35363,7 +35363,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				num = 43;
 				UpdateSkillsAndStatus();
 				num = 44;
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				num = 45;
 				新手上线();
 				num = 46;
@@ -35385,7 +35385,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					移动(base.NhanVatToaDo_X, base.NhanVatToaDo_Y, base.NhanVatToaDo_Z, base.NhanVatToaDo_BanDo);
 					base.HP_NhanVat = base.NhanVatToiDa_HP;
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 					base.PlayerDeath = false;
 				}
 				num = 51;
@@ -36437,7 +36437,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 17), 0, TrangBiDaMacTrongO[3].物品_byte, 8, 4);
 				Buffer.BlockCopy(bytes, 0, TrangBiDaMacTrongO[3].物品_byte, 0, 8);
 				CalculateCharacterEquipmentData();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
 				RecalculateEquipmentEffects();
@@ -36447,7 +36447,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 7), 0, TrangBiDaMacTrongO[3].物品_byte, 8, 4);
 				Buffer.BlockCopy(bytes, 0, TrangBiDaMacTrongO[3].物品_byte, 0, 8);
 				CalculateCharacterEquipmentData();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
 				RecalculateEquipmentEffects();
@@ -36457,7 +36457,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 4), 0, TrangBiDaMacTrongO[3].物品_byte, 8, 4);
 				Buffer.BlockCopy(bytes, 0, TrangBiDaMacTrongO[3].物品_byte, 0, 8);
 				CalculateCharacterEquipmentData();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
 				RecalculateEquipmentEffects();
@@ -36467,7 +36467,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 4), 0, TrangBiDaMacTrongO[3].物品_byte, 8, 4);
 				Buffer.BlockCopy(bytes, 0, TrangBiDaMacTrongO[3].物品_byte, 0, 8);
 				CalculateCharacterEquipmentData();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
 				RecalculateEquipmentEffects();
@@ -36477,7 +36477,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 1), 0, TrangBiDaMacTrongO[3].物品_byte, 8, 4);
 				Buffer.BlockCopy(bytes, 0, TrangBiDaMacTrongO[3].物品_byte, 0, 8);
 				CalculateCharacterEquipmentData();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
 				RecalculateEquipmentEffects();
@@ -36490,7 +36490,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 17), 0, TrangBiDaMacTrongO[3].物品_byte, 8, 4);
 				Buffer.BlockCopy(bytes, 0, TrangBiDaMacTrongO[3].物品_byte, 0, 8);
 				CalculateCharacterEquipmentData();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
 				RecalculateEquipmentEffects();
@@ -36500,7 +36500,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 7), 0, TrangBiDaMacTrongO[3].物品_byte, 8, 4);
 				Buffer.BlockCopy(bytes, 0, TrangBiDaMacTrongO[3].物品_byte, 0, 8);
 				CalculateCharacterEquipmentData();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
 				RecalculateEquipmentEffects();
@@ -36510,7 +36510,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 4), 0, TrangBiDaMacTrongO[3].物品_byte, 8, 4);
 				Buffer.BlockCopy(bytes, 0, TrangBiDaMacTrongO[3].物品_byte, 0, 8);
 				CalculateCharacterEquipmentData();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
 				RecalculateEquipmentEffects();
@@ -36520,7 +36520,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 4), 0, TrangBiDaMacTrongO[3].物品_byte, 8, 4);
 				Buffer.BlockCopy(bytes, 0, TrangBiDaMacTrongO[3].物品_byte, 0, 8);
 				CalculateCharacterEquipmentData();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
 				RecalculateEquipmentEffects();
@@ -36530,7 +36530,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 1), 0, TrangBiDaMacTrongO[3].物品_byte, 8, 4);
 				Buffer.BlockCopy(bytes, 0, TrangBiDaMacTrongO[3].物品_byte, 0, 8);
 				CalculateCharacterEquipmentData();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
 				RecalculateEquipmentEffects();
@@ -36543,7 +36543,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 17), 0, TrangBiDaMacTrongO[3].物品_byte, 8, 4);
 				Buffer.BlockCopy(bytes, 0, TrangBiDaMacTrongO[3].物品_byte, 0, 8);
 				CalculateCharacterEquipmentData();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
 				RecalculateEquipmentEffects();
@@ -36553,7 +36553,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 7), 0, TrangBiDaMacTrongO[3].物品_byte, 8, 4);
 				Buffer.BlockCopy(bytes, 0, TrangBiDaMacTrongO[3].物品_byte, 0, 8);
 				CalculateCharacterEquipmentData();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
 				RecalculateEquipmentEffects();
@@ -36563,7 +36563,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 4), 0, TrangBiDaMacTrongO[3].物品_byte, 8, 4);
 				Buffer.BlockCopy(bytes, 0, TrangBiDaMacTrongO[3].物品_byte, 0, 8);
 				CalculateCharacterEquipmentData();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
 				RecalculateEquipmentEffects();
@@ -36573,7 +36573,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 4), 0, TrangBiDaMacTrongO[3].物品_byte, 8, 4);
 				Buffer.BlockCopy(bytes, 0, TrangBiDaMacTrongO[3].物品_byte, 0, 8);
 				CalculateCharacterEquipmentData();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
 				RecalculateEquipmentEffects();
@@ -36583,7 +36583,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 1), 0, TrangBiDaMacTrongO[3].物品_byte, 8, 4);
 				Buffer.BlockCopy(bytes, 0, TrangBiDaMacTrongO[3].物品_byte, 0, 8);
 				CalculateCharacterEquipmentData();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
 				RecalculateEquipmentEffects();
@@ -36596,7 +36596,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 17), 0, TrangBiDaMacTrongO[3].物品_byte, 8, 4);
 				Buffer.BlockCopy(bytes, 0, TrangBiDaMacTrongO[3].物品_byte, 0, 8);
 				CalculateCharacterEquipmentData();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
 				RecalculateEquipmentEffects();
@@ -36606,7 +36606,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 7), 0, TrangBiDaMacTrongO[3].物品_byte, 8, 4);
 				Buffer.BlockCopy(bytes, 0, TrangBiDaMacTrongO[3].物品_byte, 0, 8);
 				CalculateCharacterEquipmentData();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
 				RecalculateEquipmentEffects();
@@ -36616,7 +36616,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 4), 0, TrangBiDaMacTrongO[3].物品_byte, 8, 4);
 				Buffer.BlockCopy(bytes, 0, TrangBiDaMacTrongO[3].物品_byte, 0, 8);
 				CalculateCharacterEquipmentData();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
 				RecalculateEquipmentEffects();
@@ -36626,7 +36626,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 4), 0, TrangBiDaMacTrongO[3].物品_byte, 8, 4);
 				Buffer.BlockCopy(bytes, 0, TrangBiDaMacTrongO[3].物品_byte, 0, 8);
 				CalculateCharacterEquipmentData();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
 				RecalculateEquipmentEffects();
@@ -36636,7 +36636,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 1), 0, TrangBiDaMacTrongO[3].物品_byte, 8, 4);
 				Buffer.BlockCopy(bytes, 0, TrangBiDaMacTrongO[3].物品_byte, 0, 8);
 				CalculateCharacterEquipmentData();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
 				RecalculateEquipmentEffects();
@@ -36649,7 +36649,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 17), 0, TrangBiDaMacTrongO[3].物品_byte, 8, 4);
 				Buffer.BlockCopy(bytes, 0, TrangBiDaMacTrongO[3].物品_byte, 0, 8);
 				CalculateCharacterEquipmentData();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
 				RecalculateEquipmentEffects();
@@ -36659,7 +36659,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 7), 0, TrangBiDaMacTrongO[3].物品_byte, 8, 4);
 				Buffer.BlockCopy(bytes, 0, TrangBiDaMacTrongO[3].物品_byte, 0, 8);
 				CalculateCharacterEquipmentData();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
 				RecalculateEquipmentEffects();
@@ -36669,7 +36669,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 4), 0, TrangBiDaMacTrongO[3].物品_byte, 8, 4);
 				Buffer.BlockCopy(bytes, 0, TrangBiDaMacTrongO[3].物品_byte, 0, 8);
 				CalculateCharacterEquipmentData();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
 				RecalculateEquipmentEffects();
@@ -36679,7 +36679,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 4), 0, TrangBiDaMacTrongO[3].物品_byte, 8, 4);
 				Buffer.BlockCopy(bytes, 0, TrangBiDaMacTrongO[3].物品_byte, 0, 8);
 				CalculateCharacterEquipmentData();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
 				RecalculateEquipmentEffects();
@@ -36689,7 +36689,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 1), 0, TrangBiDaMacTrongO[3].物品_byte, 8, 4);
 				Buffer.BlockCopy(bytes, 0, TrangBiDaMacTrongO[3].物品_byte, 0, 8);
 				CalculateCharacterEquipmentData();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
 				RecalculateEquipmentEffects();
@@ -36776,7 +36776,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 1), 0, TrangBiDaMacTrongO[15].物品_byte, 8, 4);
 			Buffer.BlockCopy(bytes, 0, TrangBiDaMacTrongO[15].物品_byte, 0, 8);
 			CalculateCharacterEquipmentData();
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			UpdateMoneyAndWeight();
 			UpdateSkillsAndStatus();
 			RecalculateEquipmentEffects();
@@ -36785,7 +36785,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 1), 0, TrangBiDaMacTrongO[15].物品_byte, 8, 4);
 			Buffer.BlockCopy(bytes, 0, TrangBiDaMacTrongO[15].物品_byte, 0, 8);
 			CalculateCharacterEquipmentData();
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			UpdateMoneyAndWeight();
 			UpdateSkillsAndStatus();
 			RecalculateEquipmentEffects();
@@ -37363,7 +37363,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 1), 0, TrangBiDaMacTrongO[15].物品_byte, 8, 4);
 			Buffer.BlockCopy(bytes, 0, TrangBiDaMacTrongO[15].物品_byte, 0, 8);
 			CalculateCharacterEquipmentData();
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			UpdateMoneyAndWeight();
 			UpdateSkillsAndStatus();
 			RecalculateEquipmentEffects();
@@ -37372,7 +37372,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 1), 0, TrangBiDaMacTrongO[15].物品_byte, 8, 4);
 			Buffer.BlockCopy(bytes, 0, TrangBiDaMacTrongO[15].物品_byte, 0, 8);
 			CalculateCharacterEquipmentData();
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			UpdateMoneyAndWeight();
 			UpdateSkillsAndStatus();
 			RecalculateEquipmentEffects();
@@ -37381,7 +37381,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 1), 0, TrangBiDaMacTrongO[15].物品_byte, 8, 4);
 			Buffer.BlockCopy(bytes, 0, TrangBiDaMacTrongO[15].物品_byte, 0, 8);
 			CalculateCharacterEquipmentData();
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			UpdateMoneyAndWeight();
 			UpdateSkillsAndStatus();
 			RecalculateEquipmentEffects();
@@ -38086,7 +38086,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				RecalculateQiGongStats();
 				UpdateSkillsAndStatus();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdatePlayerData(this);
 				BroadcastPlayerData();
 			}
@@ -38751,7 +38751,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 		UpdatePlayerData(this);
 		BroadcastPlayerData();
-		更新HP_MP_SP();
+		UpdateHealthManaSp();
 		UpdateSkillsAndStatus();
 	}
 
@@ -39223,7 +39223,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				num = 47;
 				UpdateSkillsAndStatus();
 				num = 48;
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				num = 49;
 				新手上线();
 				num = 50;
@@ -39250,7 +39250,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					DanhSachTrangThaiThem.TryAdd(追加状态类2.FLD_PID, 追加状态类2);
 					状态效果(BitConverter.GetBytes(1008000387), 1, 864000000);
 					base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.5;
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 					UpdateSkillsAndStatus();
 					RecalculateQiGongStats();
 				}
@@ -39272,7 +39272,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							base.FLD_NhanVat_Them_PhongThu += 100;
 							base.NhanVatThemToiDa_HP += 500;
 							base.FLD_NhanVat_Them_KhiCong++;
-							更新HP_MP_SP();
+							UpdateHealthManaSp();
 							UpdateSkillsAndStatus();
 							RecalculateQiGongStats();
 						}
@@ -39291,7 +39291,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							base.FLD_NhanVat_Them_TanCong += 60;
 							base.FLD_NhanVat_Them_PhongThu += 60;
 							base.NhanVatThemToiDa_HP += 300;
-							更新HP_MP_SP();
+							UpdateHealthManaSp();
 							UpdateSkillsAndStatus();
 							RecalculateQiGongStats();
 						}
@@ -40516,7 +40516,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						死亡移动(133f, 468f, 15f, 42001);
 					}
 					base.HP_NhanVat = base.NhanVatToiDa_HP;
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 					获取复查范围玩家();
 					获取复查范围Npc();
 					获取复查范围地面物品();
@@ -40539,7 +40539,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					死亡移动(529f, 1528f, 15f, 101);
 				}
 				base.HP_NhanVat = base.NhanVatToiDa_HP;
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				获取复查范围玩家();
 				获取复查范围Npc();
 				获取复查范围地面物品();
@@ -40559,7 +40559,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							xemoveItem(i, 100);
 							死亡移动(base.NhanVatToaDo_X, base.NhanVatToaDo_Y, base.NhanVatToaDo_Z, base.NhanVatToaDo_BanDo);
 							base.HP_NhanVat = base.NhanVatToiDa_HP;
-							更新HP_MP_SP();
+							UpdateHealthManaSp();
 							base.PlayerDeath = false;
 							num = 1;
 						}
@@ -40573,7 +40573,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					死亡移动(base.NhanVatToaDo_X, base.NhanVatToaDo_Y, base.NhanVatToaDo_Z, base.NhanVatToaDo_BanDo);
 					base.HP_NhanVat = base.NhanVatToiDa_HP;
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 					base.PlayerDeath = false;
 				}
 				break;
@@ -44545,7 +44545,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						num9 = (int)((double)num9 * (1.0 + base.梅_愤怒爆发));
 						显示大字(base.ID_ToanServerCuaNhanVat, 802);
 					}
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 				}
 			}
 			double num10 = (num8 - num3 + (double)base.FLD_NhanVatCoBan_ChinhXac) * 1.5 + (double)num9 * (1.0 + base.FLD_TrangBi_PhanTramSucTanCongCuaVoCong + base.FLD_TrangBi_PhanTramSucTanCongCuaVoCong_Ngoc + base.FLD_NhanVat_PhanTramSucTanCongVoCong + base.FLD_NhanVat_KhiCong_PhanTramSucTanCongVoCong + PhanTramTanCongVoCongCuaVuKhi + base.FLD_Pet_Them_CongLucVoCong) + (double)base.FLD_NhanVatCoBan_ChinhXac * 0.25;
@@ -45448,7 +45448,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				魔法使用(value.FLD_MP);
 			}
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			double num6 = value2.反剑攻_无坚不摧;
 			double num7 = value2.反剑攻_护身罡气;
 			double num8 = value2.反刀攻_四两千金;
@@ -45586,7 +45586,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							num39 = (int)((double)num39 * (1.0 + base.梅_愤怒爆发));
 							显示大字(base.ID_ToanServerCuaNhanVat, 802);
 						}
-						更新HP_MP_SP();
+						UpdateHealthManaSp();
 					}
 				}
 				int num40 = 0;
@@ -46658,7 +46658,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			value4.加血((int)num2);
 			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			value4.UpdateHealthManaSp();
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			break;
 		}
 		case 501202:
@@ -46673,7 +46673,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			value4.加血((int)num25);
 			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			value4.UpdateHealthManaSp();
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			break;
 		}
 		case 501203:
@@ -46755,7 +46755,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					value4.UpdateHealthManaSp();
 				}
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			}
 			break;
@@ -46782,7 +46782,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						value63.DanhSachTrangThaiThem.TryAdd(武功ID, value59);
 						value63.状态效果(BitConverter.GetBytes(武功ID), 1, 180000 + (int)base.弓_回流真气);
 						value63.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.1;
-						更新HP_MP_SP();
+						UpdateHealthManaSp();
 					}
 				}
 				发送医生群体辅助数据(人物ID, value58, 0, 401301, value3);
@@ -46799,7 +46799,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				value4.状态效果(BitConverter.GetBytes(武功ID), 1, 180000 + (int)base.弓_回流真气);
 				value4.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.1;
 				发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 			}
 			break;
 		}
@@ -46825,7 +46825,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						value64.DanhSachTrangThaiThem.TryAdd(武功ID, value35);
 						value64.状态效果(BitConverter.GetBytes(武功ID), 1, 180000 + (int)base.弓_回流真气);
 						value64.FLD_NhanVat_PhanTramPhongThuVoCong += 0.1;
-						更新HP_MP_SP();
+						UpdateHealthManaSp();
 					}
 				}
 				发送医生群体辅助数据(人物ID, value34, 0, 401302, value3);
@@ -46842,7 +46842,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				value4.状态效果(BitConverter.GetBytes(武功ID), 1, 180000 + (int)base.弓_回流真气);
 				value4.FLD_NhanVat_PhanTramPhongThuVoCong += 0.1;
 				发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 			}
 			break;
 		}
@@ -46868,13 +46868,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				value4.弓_致命绝杀 += 10.0;
 			}
 			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			break;
 		}
 		case 401201:
 			魔法使用(value3.FLD_MP);
 			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			break;
 		case 401202:
 		{
@@ -46900,7 +46900,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						value65.FLD_NhanVat_Them_ChinhXac += 40;
 						value65.FLD_NhanVat_Them_NeTranh -= 20;
 						value65.UpdateSkillsAndStatus();
-						更新HP_MP_SP();
+						UpdateHealthManaSp();
 					}
 				}
 				发送医生群体辅助数据(人物ID, value49, 0, 401202, value3);
@@ -46919,7 +46919,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				value4.FLD_NhanVat_Them_NeTranh -= 20;
 				value4.UpdateSkillsAndStatus();
 				发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 			}
 			break;
 		}
@@ -46947,7 +46947,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						value66.FLD_NhanVat_Them_ChinhXac -= 20;
 						value66.FLD_NhanVat_Them_NeTranh += 40;
 						value66.UpdateSkillsAndStatus();
-						更新HP_MP_SP();
+						UpdateHealthManaSp();
 					}
 				}
 				发送医生群体辅助数据(人物ID, value13, 0, 401203, value3);
@@ -46966,7 +46966,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				value4.FLD_NhanVat_Them_NeTranh += 40;
 				value4.UpdateSkillsAndStatus();
 				发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 			}
 			break;
 		}
@@ -47004,7 +47004,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			value4.状态效果(BitConverter.GetBytes(武功ID), 1, (int)num21);
 			value4.addFLD_追加百分比_防御(num22);
 			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			value4.UpdateSkillsAndStatus();
 			break;
 		}
@@ -47074,7 +47074,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			}
 			魔法使用(value3.FLD_MP);
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			break;
 		}
 		case 501301:
@@ -47135,7 +47135,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			}
 			魔法使用(value3.FLD_MP);
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			break;
 		}
 		case 601201:
@@ -47152,7 +47152,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			value4.CalculateCharacterEquipmentData();
 			value4.UpdateSkillsAndStatus();
 			魔法使用(value3.FLD_MP);
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			break;
 		}
 		case 501403:
@@ -47213,7 +47213,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			}
 			魔法使用(value3.FLD_MP);
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			break;
 		}
 		case 501401:
@@ -47274,7 +47274,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			}
 			魔法使用(value3.FLD_MP);
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			break;
 		}
 		case 501402:
@@ -47339,7 +47339,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			}
 			魔法使用(value3.FLD_MP);
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			break;
 		}
 		case 601202:
@@ -47356,7 +47356,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			value4.CalculateCharacterEquipmentData();
 			value4.UpdateSkillsAndStatus();
 			魔法使用(value3.FLD_MP);
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			break;
 		}
 		case 3000401:
@@ -47371,7 +47371,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					魔法使用(value3.FLD_MP);
 					发送攻击人物数据(this, 人物ID, 武功ID, 1, 126, base.HP_NhanVat, 0, 0);
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 				}
 			}
 			break;
@@ -47396,7 +47396,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					base.NhanVat_AP += value3.FLD_AT;
 				}
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 			}
 			break;
 		case 6002101:
@@ -47475,7 +47475,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						base.FLD_ThanNu_Them_TanCong = (int)num6;
 						base.FLD_ThanNu_Them_PhongThu = (int)num6;
 					}
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 					UpdateSkillsAndStatus();
 				}
 			}
@@ -47500,7 +47500,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					value4.TrangThaiBatThuongCuaThanNu.TryAdd(36, value28);
 					value4.UpdateHealthManaSp();
 					value4.UpdateSkillsAndStatus();
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 					UpdateSkillsAndStatus();
 				}
 			}
@@ -47528,7 +47528,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				value4.UpdateSkillsAndStatus();
 				发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			}
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			break;
 		case 6002105:
 		{
@@ -47555,7 +47555,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 			}
 			魔法使用(value3.FLD_MP);
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			break;
 		}
 		case 6002106:
@@ -47574,7 +47574,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					value4.UpdateHealthManaSp();
 					value4.UpdateSkillsAndStatus();
 					value4.超负荷等级 = VoCongMoi[1, value3.FLD_INDEX].武功_等级;
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 					UpdateSkillsAndStatus();
 				}
 			}
@@ -47583,7 +47583,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				SendSystemMessage("对[" + value4.UserName + "]使用异常状态失败");
 			}
 			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			break;
 		case 6002301:
 			魔法使用(value3.FLD_MP);
@@ -47593,7 +47593,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				value4.TrangThaiBatThuongCuaThanNu.TryAdd(46, value39);
 				value4.UpdateHealthManaSp();
 				value4.UpdateSkillsAndStatus();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateSkillsAndStatus();
 			}
 			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
@@ -47615,7 +47615,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						value73.TrangThaiBatThuongCuaThanNu.TryAdd(46, value24);
 						value73.UpdateHealthManaSp();
 						value73.UpdateSkillsAndStatus();
-						更新HP_MP_SP();
+						UpdateHealthManaSp();
 						UpdateSkillsAndStatus();
 					}
 				}
@@ -47653,7 +47653,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					value4.TrangThaiBatThuongCuaThanNu.TryAdd(48, value55);
 					value4.UpdateHealthManaSp();
 					value4.UpdateSkillsAndStatus();
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 					UpdateSkillsAndStatus();
 				}
 			}
@@ -47694,7 +47694,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					value4.TrangThaiBatThuongCuaThanNu.TryAdd(49, value7);
 					value4.UpdateHealthManaSp();
 					value4.UpdateSkillsAndStatus();
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 					UpdateSkillsAndStatus();
 				}
 			}
@@ -47717,7 +47717,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				value4.TrangThaiBatThuongCuaThanNu.TryAdd(50, value42);
 				value4.UpdateHealthManaSp();
 				value4.UpdateSkillsAndStatus();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateSkillsAndStatus();
 			}
 			魔法使用(value3.FLD_MP);
@@ -47746,7 +47746,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							value74.TrangThaiBatThuongCuaThanNu.TryAdd(51, value38);
 							value74.UpdateHealthManaSp();
 							value74.UpdateSkillsAndStatus();
-							更新HP_MP_SP();
+							UpdateHealthManaSp();
 							UpdateSkillsAndStatus();
 						}
 					}
@@ -47787,7 +47787,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					value4.神女虚弱ID = base.ID_ToanServerCuaNhanVat;
 					value4.UpdateHealthManaSp();
 					value4.UpdateSkillsAndStatus();
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 					UpdateSkillsAndStatus();
 				}
 			}
@@ -47825,7 +47825,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					value4.神女虚弱ID = base.ID_ToanServerCuaNhanVat;
 					value4.UpdateHealthManaSp();
 					value4.UpdateSkillsAndStatus();
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 					UpdateSkillsAndStatus();
 				}
 			}
@@ -47875,9 +47875,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					num3 -= (int)((double)num3 * value4.谭花灵电光朝露);
 					LoaiTrangThaiBatThuongCuaThanNu value6 = new LoaiTrangThaiBatThuongCuaThanNu(value4, num3, 42, 0.0, 0.0);
 					TrangThaiBatThuongCuaThanNu.TryAdd(42, value6);
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 					UpdateSkillsAndStatus();
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 					UpdateSkillsAndStatus();
 				}
 			}
@@ -47920,7 +47920,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				num31 = random.Next((int)num31 - 5, (int)num31 + 5);
 				num32 = random.Next((int)num32 - 5, (int)num32 + 5);
 				value4.混乱状态移动(num31, num32);
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateSkillsAndStatus();
 			}
 			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
@@ -47962,7 +47962,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				SendSystemMessage("对[" + value4.UserName + "]使用异常状态失败");
 			}
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			break;
 		}
 		case 501701:
@@ -48005,7 +48005,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			value4.状态效果(BitConverter.GetBytes(901501), 1, num8);
 			value4.addFLD_追加百分比_防御(0.1);
 			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			break;
 		}
 		case 6001201:
@@ -48272,7 +48272,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						状态效果(BitConverter.GetBytes(1008001175), 1, 5000);
 						addFLD_追加百分比_防御(0.1);
 						UpdateSkillsAndStatus();
-						更新HP_MP_SP();
+						UpdateHealthManaSp();
 						num = 3;
 					}
 				}
@@ -48326,7 +48326,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					DanhSachTrangThaiThem.TryAdd(1008001174, new LoaiTrangThaiThem(this, 5000, 1008001174, 0));
 					状态效果(BitConverter.GetBytes(1008001174), 1, 5000);
 					base.NhanVatThemToiDa_HP += 1000;
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 					num = 5;
 				}
 			}
@@ -48548,7 +48548,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				if (base.NhanVat_SP > 0)
 				{
 					base.NhanVat_SP = 0;
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 				}
 				LoaiTrangThaiThem value12 = new LoaiTrangThaiThem(this, 3000, 1008001694, 0);
 				DanhSachTrangThaiThem.TryAdd(1008001694, value12);
@@ -50334,7 +50334,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						base.HP_NhanVat = 1;
 					}
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 				}
 				else if (TrangThaiBatThuongCuaThanNu.ContainsKey(41) && value.ID_ToanServerCuaNhanVat == 神女虚弱ID)
 				{
@@ -50343,7 +50343,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						base.HP_NhanVat = 1;
 					}
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 				}
 				if (base.NhanVatToaDo_BanDo != 7001 && base.NhanVatToaDo_BanDo != 7101)
 				{
@@ -50675,7 +50675,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				StopAutoAttack();
 				StartAutoAttack(800.0);
 			}
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			value.UpdateHealthManaSp();
 		}
 		catch (Exception ex)
@@ -50822,7 +50822,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					num = 11;
 					DanhSachTanCong.Clear();
 				}
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				return;
 			}
 			num = 12;
@@ -51026,7 +51026,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				DanhSachTanCong.Clear();
 			}
 			KichHoatHieuUngLayNhiemCuaThanNu = false;
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 		}
 		catch (Exception ex)
 		{
@@ -51859,7 +51859,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				}
 				base.NhanVat_MP -= value.FLD_MP;
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				return;
 			}
 			if (BitConverter.ToInt32(array, 0) == 1)
@@ -51913,7 +51913,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		if (base.NhanVat_SP > 0)
 		{
 			base.NhanVat_SP = 0;
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 		}
 	}
 
@@ -51952,7 +51952,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				base.NhanVat_MP = base.NhanVatToiDa_MP;
 			}
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 		}
 	}
 
@@ -51979,7 +51979,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				base.NhanVat_AP = base.NhanVatToiDa_AP;
 			}
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 		}
 	}
 
@@ -52601,7 +52601,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						CompleteTrade(GiaoDich.交易人);
 						SaveCharacterDataStoredProcedure();
 						CalculateCharacterBaseData3();
-						更新HP_MP_SP();
+						UpdateHealthManaSp();
 						UpdateSkillsAndStatus();
 						UpdateExperienceAndTraining();
 						UpdateMoneyAndWeight();
@@ -54713,7 +54713,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			base.NhanVat_TangTrongChienDau_MP = base.NhanVatToiDa_MP * 10;
 		}
 		base.NhanVat_MP = base.NhanVatToiDa_MP;
-		更新HP_MP_SP();
+		UpdateHealthManaSp();
 		移动(0f, 0f, 15f, 8001);
 	}
 
@@ -57614,7 +57614,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				CalculateCharacterEquipmentData();
 				UpdateSkillsAndStatus();
 				UpdateMoneyAndWeight();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 			}
 			if (flag3)
 			{
@@ -58898,7 +58898,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				CalculateCharacterEquipmentData();
 				UpdateSkillsAndStatus();
 				UpdateMoneyAndWeight();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 			}
 			break;
 		}
@@ -58971,7 +58971,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				CalculateCharacterEquipmentData();
 				UpdateSkillsAndStatus();
 				UpdateMoneyAndWeight();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 			}
 			break;
 		}
@@ -59018,7 +59018,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				CalculateCharacterEquipmentData();
 				UpdateSkillsAndStatus();
 				UpdateMoneyAndWeight();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 			}
 			break;
 		}
@@ -59099,7 +59099,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			CalculateCharacterEquipmentData();
 			UpdateSkillsAndStatus();
 			UpdateMoneyAndWeight();
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			break;
 		}
 		case 1:
@@ -59154,7 +59154,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			CalculateCharacterEquipmentData();
 			UpdateSkillsAndStatus();
 			UpdateMoneyAndWeight();
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			break;
 		}
 		case 0:
@@ -59185,7 +59185,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			CalculateCharacterEquipmentData();
 			UpdateSkillsAndStatus();
 			UpdateMoneyAndWeight();
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			break;
 		}
 		}
@@ -59456,7 +59456,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			CalculateCharacterEquipmentData();
 			UpdateSkillsAndStatus();
 			UpdateMoneyAndWeight();
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			break;
 		case 0:
 		{
@@ -59494,7 +59494,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			CalculateCharacterEquipmentData();
 			UpdateSkillsAndStatus();
 			UpdateMoneyAndWeight();
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			break;
 		}
 		}
@@ -59540,7 +59540,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			CalculateCharacterEquipmentData();
 			UpdateSkillsAndStatus();
 			UpdateMoneyAndWeight();
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			break;
 		}
 	}
@@ -59626,7 +59626,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			CalculateCharacterEquipmentData();
 			UpdateSkillsAndStatus();
 			UpdateMoneyAndWeight();
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			break;
 		}
 		}
@@ -59670,7 +59670,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			CalculateCharacterEquipmentData();
 			UpdateSkillsAndStatus();
 			UpdateMoneyAndWeight();
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			break;
 		}
 		case 1:
@@ -59719,7 +59719,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			CalculateCharacterEquipmentData();
 			UpdateSkillsAndStatus();
 			UpdateMoneyAndWeight();
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			break;
 		}
 		}
@@ -60180,7 +60180,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						CalculateCharacterEquipmentData();
 						UpdateSkillsAndStatus();
 						UpdateMoneyAndWeight();
-						更新HP_MP_SP();
+						UpdateHealthManaSp();
 						break;
 					}
 				}
@@ -60235,7 +60235,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							RecalculateEquipmentEffects();
 							UpdateSkillsAndStatus();
 							UpdateMoneyAndWeight();
-							更新HP_MP_SP();
+							UpdateHealthManaSp();
 						}
 					}
 					break;
@@ -64055,7 +64055,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.KinhNghiemNhanVat = 0L;
 				SuDungVatPham(num2, num3, 1);
 				升级后的提示(1);
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateSkillsAndStatus();
 				UpdateExperienceAndTraining();
 				UpdateMoneyAndWeight();
@@ -65138,7 +65138,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				CalculateCharacterEquipmentData();
 				UpdateSkillsAndStatus();
 				UpdateMoneyAndWeight();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 		BroadcastPlayerData();
 				UpdatePlayerData(this);
 				RecalculateEquipmentEffects();
@@ -65156,7 +65156,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				LoaiTrangThaiThem 追加状态类57 = new LoaiTrangThaiThem(this, num44, 1000000861, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类57.FLD_PID, 追加状态类57);
 				base.FLD_ThemPhanTram_HP_Max += 0.05;
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateSkillsAndStatus();
 				SuDungVatPham(num2, num3, 1);
 				break;
@@ -65476,7 +65476,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				DanhSachTrangThaiThem.TryAdd(追加状态类30.FLD_PID, 追加状态类30);
 				base.FLD_ThemPhanTram_HP_Max += 0.08;
 				UpdateSkillsAndStatus();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				break;
 			}
@@ -66186,7 +66186,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					UpdatePlayerData(this);
 					UpdateSkillsAndStatus();
 		BroadcastPlayerData();
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 				}
 				break;
 			case 1008000197:
@@ -66208,7 +66208,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				SuDungVatPham(num2, num3, 1);
 				CalculateCharacterEquipmentData();
 				UpdateSkillsAndStatus();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				break;
 			}
@@ -66413,7 +66413,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				SuDungVatPham(num2, num3, 1);
 				CalculateCharacterEquipmentData();
 				UpdateSkillsAndStatus();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				break;
 			}
@@ -67514,7 +67514,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					DanhSachTrangThaiThem.TryAdd(追加状态类19.FLD_PID, 追加状态类19);
 					状态效果(BitConverter.GetBytes(追加状态类19.FLD_PID), 1, 900000);
 					base.NhanVatThemToiDa_HP += 500;
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 					UpdateSkillsAndStatus();
 							BroadcastPlayerData();
 					UpdatePlayerData(this);
@@ -67531,7 +67531,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					DanhSachTrangThaiThem.TryAdd(追加状态类21.FLD_PID, 追加状态类21);
 					状态效果(BitConverter.GetBytes(追加状态类21.FLD_PID), 1, 900000);
 					base.NhanVatThemToiDa_MP += 500;
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 					UpdateSkillsAndStatus();
 							BroadcastPlayerData();
 					UpdatePlayerData(this);
@@ -67625,7 +67625,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.1;
 					状态效果(array, 1, 21600000);
 					xeduceItemAttributeQuantity(num3, 1);
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 					UpdateSkillsAndStatus();
 							BroadcastPlayerData();
 					UpdatePlayerData(this);
@@ -67650,7 +67650,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.1;
 					状态效果(array, 1, 21600000);
 					xeduceItemAttributeQuantity(num3, 1);
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 					UpdateSkillsAndStatus();
 							BroadcastPlayerData();
 					UpdatePlayerData(this);
@@ -67971,7 +67971,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					状态效果(array, 1, 43200000);
 					SuDungVatPham(num2, num3, 1);
 					UpdateSkillsAndStatus();
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 				}
 				break;
 			case 1008001187:
@@ -67993,7 +67993,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 2.0;
 				UpdateSkillsAndStatus();
 				SuDungVatPham(num2, num3, 1);
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				break;
 			}
 			case 1008001190:
@@ -69252,7 +69252,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				ThongBaoSuDungThuocMoi();
 				return;
 			}
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 		}
 		catch (Exception ex2)
 		{
@@ -71404,7 +71404,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				更新装备效果to(this, this);
 				if (map == 101 || map == 1201)
 				{
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 				}
 			}
 			catch (Exception ex)
@@ -71524,7 +71524,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.Player_Whtb += int.Parse(array11[8]);
 					UpdateSkillsAndStatus();
 				}
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateExperienceAndTraining();
 				UpdateSkillsAndStatus();
 				UpdatePlayerData(this);
@@ -71579,7 +71579,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.Player_Whtb += int.Parse(array9[8]);
 					UpdateSkillsAndStatus();
 				}
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateExperienceAndTraining();
 				UpdateSkillsAndStatus();
 				UpdatePlayerData(this);
@@ -71634,7 +71634,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.Player_Whtb += int.Parse(array8[8]);
 					UpdateSkillsAndStatus();
 				}
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateExperienceAndTraining();
 				UpdateSkillsAndStatus();
 				UpdatePlayerData(this);
@@ -71689,7 +71689,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.Player_Whtb += int.Parse(array2[8]);
 					UpdateSkillsAndStatus();
 				}
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateExperienceAndTraining();
 				UpdateSkillsAndStatus();
 				UpdatePlayerData(this);
@@ -71744,7 +71744,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.Player_Whtb += int.Parse(array4[8]);
 					UpdateSkillsAndStatus();
 				}
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateExperienceAndTraining();
 				UpdateSkillsAndStatus();
 				UpdatePlayerData(this);
@@ -71799,7 +71799,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.Player_Whtb += int.Parse(array10[8]);
 					UpdateSkillsAndStatus();
 				}
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateExperienceAndTraining();
 				UpdateSkillsAndStatus();
 				UpdatePlayerData(this);
@@ -71854,7 +71854,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.Player_Whtb += int.Parse(array5[8]);
 					UpdateSkillsAndStatus();
 				}
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateExperienceAndTraining();
 				UpdateSkillsAndStatus();
 				UpdatePlayerData(this);
@@ -71909,7 +71909,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.Player_Whtb += int.Parse(array7[8]);
 					UpdateSkillsAndStatus();
 				}
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateExperienceAndTraining();
 				UpdateSkillsAndStatus();
 				UpdatePlayerData(this);
@@ -71964,7 +71964,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.Player_Whtb += int.Parse(array6[8]);
 					UpdateSkillsAndStatus();
 				}
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateExperienceAndTraining();
 				UpdateSkillsAndStatus();
 				UpdatePlayerData(this);
@@ -72019,7 +72019,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.Player_Whtb += int.Parse(array3[8]);
 					UpdateSkillsAndStatus();
 				}
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateExperienceAndTraining();
 				UpdateSkillsAndStatus();
 				UpdatePlayerData(this);
@@ -72074,7 +72074,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.Player_Whtb += int.Parse(array[8]);
 					UpdateSkillsAndStatus();
 				}
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				UpdateExperienceAndTraining();
 				UpdateSkillsAndStatus();
 				UpdatePlayerData(this);
@@ -72385,7 +72385,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				break;
 			}
 			base.HP_NhanVat = base.NhanVatToiDa_HP;
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			base.PlayerDeath = false;
 			break;
 		case 11:
@@ -73029,7 +73029,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			CalculateCharacterEquipmentData();
 					RecalculateQiGongStats();
 			UpdateSkillsAndStatus();
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 		}
 		catch (Exception)
 		{
@@ -73166,7 +73166,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			CalculateCharacterEquipmentData();
 					RecalculateQiGongStats();
 			UpdateSkillsAndStatus();
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 		}
 		catch (Exception)
 		{
@@ -74168,7 +74168,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		{
 			base.Client.Send(array, array.Length);
 		}
-		更新HP_MP_SP();
+		UpdateHealthManaSp();
 	}
 
 	// Xử lý packet biểu cảm nhân vật gửi từ client.
@@ -75204,7 +75204,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		检察元宝数据(积分, 1, "血战");
 		CalculateCharacterBaseData();
 		UpdateSkillsAndStatus();
-		更新HP_MP_SP();
+		UpdateHealthManaSp();
 	}
 
 	// Xử lý nhân vật tử vong và cập nhật người hạ gục.
@@ -75289,7 +75289,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				num = 7;
 				移动(120 + xNG.Next(-10, 10), xNG.Next(-10, 10), 15f, 2301);
 				base.HP_NhanVat = base.NhanVatToiDa_HP;
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				base.PlayerDeath = false;
 				return;
 			case 2341:
@@ -75303,7 +75303,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					移动(-152f, -1f, 15f, 2341);
 				}
 				base.HP_NhanVat = base.NhanVatToiDa_HP;
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				base.PlayerDeath = false;
 				return;
 			case 2351:
@@ -75317,7 +75317,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					移动(-152f, -1f, 15f, 2351);
 				}
 				base.HP_NhanVat = base.NhanVatToiDa_HP;
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				base.PlayerDeath = false;
 				return;
 			case 7001:
@@ -75341,7 +75341,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 				}
 				base.HP_NhanVat = base.NhanVatToiDa_HP;
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				base.PlayerDeath = false;
 				return;
 			case 7301:
@@ -75371,7 +75371,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				移动(num3, num4, 15f, 7301);
 				base.HP_NhanVat = base.NhanVatToiDa_HP;
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				base.PlayerDeath = false;
 				return;
 			}
@@ -75387,7 +75387,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.NhanVat_TangTrongChienDau_MP = 0;
 				}
 				base.NhanVat_MP = base.NhanVatToiDa_MP;
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				SendSystemCountdown(0, 0);
 				移动(-117f, -103f, 15f, 1201);
 				base.PlayerDeath = false;
@@ -75447,7 +75447,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.HP_NhanVat = base.NhanVatToiDa_HP;
 				base.PlayerDeath = false;
 				发送副本复活剩余次数();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				return;
 			}
 			if (CheDoOfflineAutoDanhQuai == 1 || CheDoOfflinePvP == 1 || CheDoDanhQuaiTuDong == 1)
@@ -75455,7 +75455,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				移动(base.NhanVatToaDo_X, base.NhanVatToaDo_Y, base.NhanVatToaDo_Z, base.NhanVatToaDo_BanDo);
 				base.HP_NhanVat = base.NhanVatToiDa_HP;
 				base.PlayerDeath = false;
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 				return;
 			}
 			num = 15;
@@ -77236,7 +77236,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					addFLD_追加百分比_防御(0.05);
 					base.NhanVatThemToiDa_HP += 20;
 					UpdateSkillsAndStatus();
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 				}
 			}
 			if (DuLieuSuPhu.STLEVEL <= 2)
@@ -77251,7 +77251,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					addFLD_追加百分比_攻击(0.05);
 					base.NhanVatThemToiDa_HP += 20;
 					UpdateSkillsAndStatus();
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 				}
 			}
 			if (DuLieuSuPhu.STLEVEL == 1)
@@ -77266,7 +77266,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.FLD_NhanVat_PhanTramPhongThuVoCong += 0.05;
 					base.NhanVatThemToiDa_HP += 20;
 					UpdateSkillsAndStatus();
-					更新HP_MP_SP();
+					UpdateHealthManaSp();
 				}
 			}
 		}
@@ -78133,7 +78133,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				最终致命一击 = num;
 				HandleCharacterDeath(players.ID_ToanServerCuaNhanVat);
 			}
-			更新HP_MP_SP();
+			UpdateHealthManaSp();
 			UpdateSkillsAndStatus();
 		}
 	}
@@ -78210,7 +78210,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				状态效果(BitConverter.GetBytes(201), 1, 900);
 				CalculateCharacterEquipmentData();
 				UpdateSkillsAndStatus();
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 			}
 			else
 			{
@@ -78378,7 +78378,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.KinhNghiemNhanVat = 0L;
 				UpdatePlayerData(this);
 				升级后的提示(1);
-				更新HP_MP_SP();
+				UpdateHealthManaSp();
 					RecalculateQiGongStats();
 				UpdateExperienceAndTraining();
 				UpdateSkillsAndStatus();
@@ -83413,7 +83413,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	{
 		死亡移动(base.NhanVatToaDo_X, base.NhanVatToaDo_Y, base.NhanVatToaDo_Z, base.NhanVatToaDo_BanDo);
 		base.HP_NhanVat = base.NhanVatToiDa_HP;
-		更新HP_MP_SP();
+		UpdateHealthManaSp();
 		base.PlayerDeath = false;
 	}
 
@@ -83421,7 +83421,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	{
 		死亡移动(120f, 0f, 15f, 45001);
 		base.HP_NhanVat = base.NhanVatToiDa_HP;
-		更新HP_MP_SP();
+		UpdateHealthManaSp();
 		base.PlayerDeath = false;
 	}
 

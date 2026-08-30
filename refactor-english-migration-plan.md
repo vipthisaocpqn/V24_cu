@@ -4371,3 +4371,9 @@ Exit criteria:
 - Scope: separated the `Players` HP/MP/SP implementation into `UpdateHealthManaSpCore`; the English entrypoint now calls the core directly.
 - Compatibility: `更新HP_MP_SP()` remains a one-way `wrapper tương thích`; packet payload, opcode, length, read/write order, SQL/schema and Lua/reflection surfaces remain unchanged.
 - Verification: wrapper placement, overload distinction and recursion audit passed; paired GS/LoginServer `Debug|x86` builds passed with zero errors.
+
+### Batch GS health-mana-sp caller migration I
+
+- Scope: migrated 187 direct `Players` callers from `更新HP_MP_SP()` to `UpdateHealthManaSp()` across equipment, combat, status, trade and character-state flows.
+- Compatibility: the Chinese API remains a one-way `wrapper tương thích`; the parameterized `ScriptClass` overload, packet payload, opcode, length, read/write order, SQL/schema and Lua/reflection surfaces remain unchanged.
+- Verification: call-only audit found zero remaining legacy callers in `Players.cs`; overload and substring collision checks passed, and paired `Debug|x86` builds passed with zero errors.
