@@ -6121,3 +6121,8 @@ Exit criteria:
 - Scope: migrated 12 NPC range callers to `IsPlayerWithinRange` and 8 world calendar callers to `GetDayOfWeekValue`.
 - Compatibility: preserved distance thresholds, calendar values, Chinese wrappers, packet behavior, SQL/schema, inter-server commands and Lua exports.
 - Verification: audited caller/declaration residue, wrapper direction, recursion and collision risk; paired GS/LS Debug|x86 builds passed.
+### GS packet item/shop handler canonicalization I
+
+- Scope: canonicalized Jianghu assistant, drop-item, pickup-item, and both shop packet/operation overloads to English implementations; migrated direct packet and hand-off callers without changing packet bytes or opcodes.
+- Compatibility: retained Chinese wrappers as one-way `wrapper tương thích`; preserved overload routing, protocol strings, SQL/schema, and Lua/export surfaces.
+- Verification: audit wrapper direction, recursion, overloads, collision and caller residue; paired GS/LS Debug|x86 builds required before commit.

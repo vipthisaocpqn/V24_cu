@@ -1979,14 +1979,14 @@ MoveCharacter(415f, 1528f, 15f, 101);
 				switch (num)
 				{
 				case 6424:
-						江湖小助手(data, length); // Auto tự động treo máy
+						HandleJianghuAssistantPacket(data, length); // Auto tự động treo máy
 						break;
 					case 14:
 					packetData = data;
 					packetLength = length;
 					if (MaAnToanCoVuotQuaXacThucHayKhong)
 					{
-						扔物品(data, length);
+						DropItem(data, length);
 					}
 					else
 					{
@@ -2008,11 +2008,11 @@ MoveCharacter(415f, 1528f, 15f, 101);
 				case 9:
 					if (CheDoAuToDanhQuaiTroThu == 0)
 					{
-						攻击(data, length);
+						HandlePlayerAttack(data, length);
 					}
 					break;
 				case 11:
-					捡物品(data, length);
+						PickupItem(data, length);
 					break;
 				case 26:
 					packetData = data;
@@ -2112,7 +2112,7 @@ MoveCharacter(415f, 1528f, 15f, 101);
 					SendCharacterListExitNoticeCore();
 					break;
 				case 144:
-					打开商店(data, length);
+					OpenShop(data, length);
 					break;
 				case 146:
 					HandleBuySellPacket(data, length);
@@ -3194,14 +3194,14 @@ MoveCharacter(415f, 1528f, 15f, 101);
 		switch (packetData[11])
 		{
 		case 0:
-			打开商店(3, 1, 0);
+			OpenShop(3, 1, 0);
 			break;
 		case 1:
 			if (base.Player_Money >= 1000000)
 			{
 				base.Player_Money -= 1000000L;
 				UpdateMoneyAndWeight();
-				打开商店(1, 1, 0);
+				OpenShop(1, 1, 0);
 				break;
 			}
 			SendSystemMessage("游戏币不够了,每次使用随身仓库需支付100万手续费。");
@@ -9293,7 +9293,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						预备申请仪式计时器.Elapsed += HandleWeddingPreparationTimerExpired;
 						预备申请仪式计时器.Enabled = true;
 						预备申请仪式计时器.AutoReset = true;
-						打开商店(168, 2, 0);
+					OpenShop(168, 2, 0);
 						SendSystemMessage("欢迎来到中式婚宴厅,您有三分钟的时间来我这申请开始婚礼仪式。", 6, "月下老人");
 						players6.SendSystemMessage("欢迎来到中式婚宴厅,新娘请等待男方申请开始婚礼仪式。", 6, "月下老人");
 					}
@@ -9346,7 +9346,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						预备申请仪式计时器.Elapsed += HandleWeddingPreparationTimerExpired;
 						预备申请仪式计时器.Enabled = true;
 						预备申请仪式计时器.AutoReset = true;
-						打开商店(168, 2, 0);
+					OpenShop(168, 2, 0);
 						SendSystemMessage("欢迎来到中式婚宴厅,您有三分钟的时间来我这申请开始婚礼仪式。", 6, "月下老人");
 						players3.SendSystemMessage("欢迎来到中式婚宴厅,新娘请等待男方申请开始婚礼仪式。", 6, "月下老人");
 					}
@@ -9399,7 +9399,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						预备申请仪式计时器.Elapsed += HandleWeddingPreparationTimerExpired;
 						预备申请仪式计时器.Enabled = true;
 						预备申请仪式计时器.AutoReset = true;
-						打开商店(168, 2, 0);
+					OpenShop(168, 2, 0);
 						SendSystemMessage("欢迎来到中式婚宴厅,您有三分钟的时间来我这申请开始婚礼仪式。", 6, "月下老人");
 						players4.SendSystemMessage("欢迎来到中式婚宴厅,新娘请等待男方申请开始婚礼仪式。", 6, "月下老人");
 					}
@@ -33301,11 +33301,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				else if (IDThaoTacMaAnToan == 9)
 				{
-					打开商店(base.IDThaoTac, base.KieuThaoTac, base.TrangDieuKhien);
+					OpenShop(base.IDThaoTac, base.KieuThaoTac, base.TrangDieuKhien);
 				}
 				else if (IDThaoTacMaAnToan == 10)
 				{
-					扔物品(packetData, packetLength);
+					DropItem(packetData, packetLength);
 				}
 				else if (IDThaoTacMaAnToan == 11)
 				{
@@ -42051,7 +42051,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public void 江湖小助手(byte[] data, int length) // Auto - treo máy
+	// Nghiệp vụ: xử lý packet bật và cập nhật hệ thống tự động hỗ trợ nhân vật.
+	public void HandleJianghuAssistantPacket(byte[] data, int length) // Auto - treo máy
 	{
 		try
 		{
@@ -53232,7 +53233,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	private void 打开商店(int 商店ID_, int operationId_, int 页标_)
+	// Nghiệp vụ: mở danh sách vật phẩm của cửa hàng theo mã shop, thao tác và trang.
+	private void OpenShop(int 商店ID_, int operationId_, int 页标_)
 	{
 		try
 		{
@@ -55011,7 +55013,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public void 打开商店(byte[] packetData, int packetLength)
+	// Nghiệp vụ: đọc packet yêu cầu cửa hàng từ client và mở cửa hàng tương ứng.
+	public void OpenShop(byte[] packetData, int packetLength)
 	{
 		try
 		{
@@ -55033,7 +55036,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				else if (MaAnToanCoVuotQuaXacThucHayKhong)
 				{
-					打开商店(base.IDThaoTac, base.KieuThaoTac, base.TrangDieuKhien);
+						OpenShop(base.IDThaoTac, base.KieuThaoTac, base.TrangDieuKhien);
 				}
 				else
 				{
@@ -57457,7 +57460,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		return play;
 	}
 
-	public void 捡物品(byte[] data, int length)
+	// Nghiệp vụ: đọc packet nhặt vật phẩm và cập nhật vật phẩm vào hành trang nhân vật.
+	public void PickupItem(byte[] data, int length)
 	{
 		ModifyPacket(data, length);
 		long num = BitConverter.ToInt64(data, 10);
@@ -57917,7 +57921,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		dBToDataTable.Dispose();
 	}
 
-	public void 扔物品(byte[] packetData, int packetLength)
+	// Nghiệp vụ: đọc packet bỏ vật phẩm và cập nhật trạng thái vật phẩm trên mặt đất.
+	public void DropItem(byte[] packetData, int packetLength)
 	{
 		try
 		{
@@ -60489,7 +60494,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						break;
 					}
 					SendSystemMessage("打开随身商店");
-					打开商店(3, 3, 0);
+			OpenShop(3, 3, 0);
 					break;
 				case 1794:
 					if (打开仓库中)
@@ -60499,7 +60504,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 					SendSystemMessage("打开随身仓库");
 					随身仓库中 = true;
-					打开商店(1, 5, 0);
+			OpenShop(1, 5, 0);
 					break;
 				default:
 					TakeMedicine(packetData);
@@ -83130,7 +83135,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		byte[] array = Converter.hexStringToByte(hex);
 		Buffer.BlockCopy(BitConverter.GetBytes(dmwpid), 0, array, 10, 8);
 		Buffer.BlockCopy(BitConverter.GetBytes(player.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
-		player.捡物品(array, array.Length);
+		player.PickupItem(array, array.Length);
 	}
 
 	public void 内挂移动包(Players player, float x, float y, float jl)
@@ -84637,6 +84642,21 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
     // Nghiệp vụ: phát sinh đòn đánh kỹ năng lên quái vật theo mã kỹ năng và mục tiêu.
     public void HandleMonsterSkillAttack(int skillId, int targetId) => 魔法攻击(skillId, targetId);
+
+    // wrapper tương thích cho API xử lý trợ thủ giang hồ legacy.
+    public void 江湖小助手(byte[] data, int length) => HandleJianghuAssistantPacket(data, length);
+
+    // wrapper tương thích cho API bỏ vật phẩm legacy.
+    public void 扔物品(byte[] packetData, int packetLength) => DropItem(packetData, packetLength);
+
+    // wrapper tương thích cho API nhặt vật phẩm legacy.
+    public void 捡物品(byte[] data, int length) => PickupItem(data, length);
+
+    // wrapper tương thích cho API mở shop theo packet legacy.
+    public void 打开商店(byte[] packetData, int packetLength) => OpenShop(packetData, packetLength);
+
+    // wrapper tương thích cho API mở shop theo mã thao tác legacy.
+    private void 打开商店(int shopId, int operationId, int page) => OpenShop(shopId, operationId, page);
 
     // Nghiệp vụ: tạo và gửi packet nhặt vật phẩm trong chế độ nội quải.
     public void SendAutoPickupPacket(Players player, long groundItemId) => 内挂拾取物品包(player, groundItemId);
