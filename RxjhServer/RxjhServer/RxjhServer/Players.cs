@@ -76075,7 +76075,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (!World.攻城.火龙之力释放)
 					{
 						flag = true;
-						World.攻城.守城雕像.发送怪物头上图标(1);
+						World.攻城.守城雕像.BroadcastNpcStatusIcon(1);
 					}
 					World.攻城.火龙之力释放 = true;
 				}
@@ -76084,7 +76084,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (World.攻城.火龙之力释放)
 					{
 						flag = true;
-						World.攻城.守城雕像.发送怪物头上图标(0);
+						World.攻城.守城雕像.BroadcastNpcStatusIcon(0);
 					}
 					World.攻城.火龙之力释放 = false;
 				}

@@ -1004,8 +1004,8 @@ public class NpcClass : IDisposable
 				if (value2.Client != null)
 				{
 					num = 2;
-					更新NPC死亡数据(value2);
-					更新NPC删除数据(value2);
+					UpdateNpcDeathData(value2);
+					UpdateNpcRemovalData(value2);
 					if (value2.NpcList.ContainsKey(FLD_INDEX))
 					{
 						value2.NpcList.TryRemove(FLD_INDEX, out var _);
@@ -1464,7 +1464,7 @@ public class NpcClass : IDisposable
 									else
 									{
 										num = 19;
-										发送琴反伤攻击数据(num10, value.ID_ToanServerCuaNhanVat);
+									BroadcastQinReflectDamage(num10, value.ID_ToanServerCuaNhanVat);
 									}
 									if (num10 <= 0)
 									{
@@ -2420,7 +2420,7 @@ public class NpcClass : IDisposable
 	{
 		try
 		{
-			异常状态列表();
+			UpdateAbnormalStatusList();
 			if (IsNpc != 1 && !NPC死亡)
 			{
 				if (PlayCw != null)
@@ -2742,7 +2742,7 @@ public class NpcClass : IDisposable
 					DropQuestItemOnDeath(value);
 				}
 				num = 2;
-				异常状态列表();
+				UpdateAbnormalStatusList();
 				num = 3;
 				DistributeDeathRewards();
 				num = 4;

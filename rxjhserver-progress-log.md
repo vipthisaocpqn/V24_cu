@@ -2653,3 +2653,4 @@ GS party job restriction API canonicalization I: canonicalized `CalculatePartyJo
 GS NPC combat broadcast caller migration I: migrated four typed NPC callers to English APIs; retained Chinese wrappers and preserved combat/death/packet behavior; paired builds passed.
 GS NPC area broadcast caller migration I: migrated eight internal raw broadcast callers to `BroadcastNpcData`; retained legacy path and preserved packet bytes/lengths; paired builds passed.
 GS NPC death/drop workflow caller migration I: migrated internal death/drop/reward callers to English implementations; retained Chinese wrappers, preserved drop/reward/packet behavior, and paired GS/LoginServer Debug|x86 builds passed.
+GS NPC state/combat caller migration II: migrated NPC death/removal, abnormal-status, Qin reflect and war-statue callers to English implementations; retained compatibility surfaces and paired builds passed.

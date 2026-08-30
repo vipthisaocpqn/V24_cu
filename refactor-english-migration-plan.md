@@ -5359,3 +5359,8 @@ Exit criteria:
 - Scope: migrated internal NPC death/drop/reward callers to `DropQuestItemOnDeath`, `DistributeDeathDrop`, `DistributeDeathRewards`, `SpawnDroppedItems`, `ProcessNormalMonsterDrop`, `ProcessEliteMonsterDrop`, `ProcessElitePlayerDrop`, `GrantCombatRewards` and `SendDeathData`.
 - Compatibility: retained Chinese wrappers only for legacy callers; reward formulas, drop selection, packet state, SQL/schema and Lua surfaces remain unchanged.
 - Verification: Chinese residue is wrapper-only for this group and GS/LoginServer Debug|x86 builds passed.
+### GS NPC state/combat caller migration II
+
+- Scope: migrated internal callers for NPC death/removal, abnormal-status refresh, Qin reflect damage and war-statue status icon to English implementations.
+- Compatibility: retained Chinese wrapper and virtual overload surfaces; no packet layout, opcode, protocol command, SQL/schema or Lua export changes.
+- Verification: wrapper/overload/collision audit passed and paired Debug|x86 builds passed.
