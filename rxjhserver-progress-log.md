@@ -3321,6 +3321,9 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Mapped LoginServer-to-GS field order and dispatch for `用户登陆` and `用户换线登陆`; confirmed `HandleUserLogin` and `HandleUserServerSwitchLogin` receive the existing positional contract.
 - Confirmed LoginServer switch/session/query methods use English canonical implementations with Chinese compatibility wrappers.
 - Protected command strings, separators, indexes, packet/state surfaces and database/script contracts; no runtime code changed in this mapping checkpoint.
+### Entry 146 - Hand-off sender branch audit
+- Confirmed LoginServer `SockClient.cs` is the actual sender for `用户换线登陆` and has normal plus fallback branches with the same 14 post-command fields.
+- Recorded fallback literals and GS `array[1]..array[14]` mapping; no command, field order, packet or state contract changed.
 ### Entry 134 - Batch GL
 - Renamed 20+ GS `Players` event, reward, job, shop, pet, crafting and CDK parameter identifiers to English, including fixing all internal references in `制造物品` and job equipment conversion.
 - Preserved method signatures, caller contracts, SQL/schema literals, packet constants/offsets/lengths, protocol strings, Lua/reflection surfaces and Chinese compatibility APIs.

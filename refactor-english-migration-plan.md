@@ -6823,6 +6823,7 @@ Exit criteria:
 ## Protocol mapping checkpoint: LoginServer <-> GS hand-off
 - Mapped the exact field order and dispatch mapping for `用户登陆` and `用户换线登陆` between LoginServer and GS.
 - Confirmed English canonical session methods already back the Chinese wrappers on both sides; the next high-risk batch must preserve command strings, indexes, separators and state-field contracts.
+- Added `SockClient.cs` as the authoritative LoginServer sender to the hand-off map, including normal and fallback branches; next code batch must refactor names only around this contract and leave literal fallback values untouched.
 
 ## Batch GN: GS item, mail and broadcast parameter normalization
 - Scope: rename 25+ Chinese parameters in guild emblem, party/guild teleport, countdown, mail and item-description workflows in `PlayersBes.cs`.
