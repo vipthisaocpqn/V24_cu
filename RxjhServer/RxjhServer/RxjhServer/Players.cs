@@ -44602,7 +44602,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				double num2 = 3000.0;
 				LoaiTrangThaiBatThuong value = new LoaiTrangThaiBatThuong(npcTemp, base.ID_ToanServerCuaNhanVat, (int)num2, 4, 0.0);
 				npcTemp.异常状态.TryAdd(4, value);
-				发送攻击人物数据(this, 人物ID, 武功ID, 1, 126, npcTemp.xxjh_HP, 0, 0);
+				SendPlayerAttackData(this, 人物ID, 武功ID, 1, 126, npcTemp.xxjh_HP, 0, 0);
 				return;
 			}
 			if (武功ID == 6002205 && !npcTemp.ContainsKeyInAbnormalState(44) && base.Player_Level > 武功.FLD_LEVEL)
@@ -44610,7 +44610,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				npcTemp.怪物阎王爆 = true;
 				LoaiTrangThaiBatThuong value2 = new LoaiTrangThaiBatThuong(this, npcTemp, base.ID_ToanServerCuaNhanVat, 8000, 44, 0.0);
 				npcTemp.异常状态.TryAdd(44, value2);
-				发送攻击人物数据(this, 人物ID, 武功ID, 0, 126, npcTemp.xxjh_HP, 0, 0);
+				SendPlayerAttackData(this, 人物ID, 武功ID, 0, 126, npcTemp.xxjh_HP, 0, 0);
 				return;
 			}
 			double num3 = npcTemp.FLD_DF * (World.TyLePhongThuCuaQuai - npcTemp.FLD_JSDF);
@@ -46824,7 +46824,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				显示大字(base.ID_ToanServerCuaNhanVat, 150);
 			}
 			value4.RestoreCharacterHealth((int)num2);
-			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
+			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			value4.UpdateHealthManaSp();
 			UpdateHealthManaSp();
 			break;
@@ -46839,7 +46839,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				显示大字(base.ID_ToanServerCuaNhanVat, 150);
 			}
 			value4.RestoreCharacterHealth((int)num25);
-			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
+			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			value4.UpdateHealthManaSp();
 			UpdateHealthManaSp();
 			break;
@@ -47035,13 +47035,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				value4.弓_致命绝杀 += 10.0;
 			}
-			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
+			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			UpdateHealthManaSp();
 			break;
 		}
 		case 401201:
 			魔法使用(value3.FLD_MP);
-			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
+			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			UpdateHealthManaSp();
 			break;
 		case 401202:
@@ -47171,7 +47171,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			value4.DanhSachTrangThaiThem.TryAdd(武功ID, value31);
 			value4.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, (int)num21);
 			value4.addFLD_追加百分比_防御(num22);
-			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
+			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			UpdateHealthManaSp();
 			value4.UpdateSkillsAndStatus();
 			break;
@@ -47316,7 +47316,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			value4.DanhSachTrangThaiThem.TryAdd(武功ID, value56);
 			value4.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, 1800000);
 			base.FLD_HoTroVoChong_Them_Giap_ThuocTinh = 1;
-			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
+			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			value4.CalculateCharacterEquipmentData();
 			value4.UpdateSkillsAndStatus();
 			魔法使用(value3.FLD_MP);
@@ -47520,7 +47520,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			value4.DanhSachTrangThaiThem.TryAdd(武功ID, value9);
 			value4.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, 1800000);
 			base.FLD_HoTroVoChong_Them_VuKhi_ThuocTinh = 1;
-			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
+			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			value4.CalculateCharacterEquipmentData();
 			value4.UpdateSkillsAndStatus();
 			魔法使用(value3.FLD_MP);
@@ -47603,7 +47603,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				SendSystemMessage("对[" + value4.UserName + "]使用异常状态失败");
 			}
-			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
+			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			break;
 		case 6002102:
 			魔法使用(value3.FLD_MP);
@@ -47651,7 +47651,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				SendSystemMessage("对[" + value4.UserName + "]使用异常状态失败");
 			}
-			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
+			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			break;
 		case 6002103:
 			魔法使用(value3.FLD_MP);
@@ -47676,7 +47676,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				SendSystemMessage("对[" + value4.UserName + "]使用异常状态失败");
 			}
-			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
+			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			break;
 		case 6002104:
 			魔法使用(value3.FLD_MP);
@@ -47750,7 +47750,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				SendSystemMessage("对[" + value4.UserName + "]使用异常状态失败");
 			}
-			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
+			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			UpdateHealthManaSp();
 			break;
 		case 6002301:
@@ -47764,7 +47764,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				UpdateHealthManaSp();
 				UpdateSkillsAndStatus();
 			}
-			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
+			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			break;
 		case 6002302:
 		{
@@ -47788,7 +47788,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 				}
 			}
-			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
+			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			break;
 		}
 		case 6002303:
@@ -47830,7 +47830,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				SendSystemMessage("对[" + value4.UserName + "]使用异常状态失败");
 			}
 			魔法使用(value3.FLD_MP);
-			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
+			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			break;
 		case 6002304:
 			if (人物ID == base.ID_ToanServerCuaNhanVat)
@@ -47871,7 +47871,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				SendSystemMessage("对[" + value4.UserName + "]使用异常状态失败");
 			}
 			魔法使用(value3.FLD_MP);
-			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
+			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			break;
 		case 6002305:
 			if (value4.TrangThaiBatThuongCuaThanNu != null && value4.TrangThaiBatThuongCuaThanNu.ContainsKey(51))
@@ -47889,7 +47889,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				UpdateSkillsAndStatus();
 			}
 			魔法使用(value3.FLD_MP);
-			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
+			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			break;
 		case 6002306:
 		{
@@ -47920,7 +47920,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 				}
 			}
-			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
+			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			break;
 		}
 		case 6002201:
@@ -47963,7 +47963,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				SendSystemMessage("对[" + value4.UserName + "]使用异常状态失败");
 			}
-			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
+			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			break;
 		case 6002202:
 			魔法使用(value3.FLD_MP);
@@ -84644,6 +84644,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
     // Nghiệp vụ: đưa nhân vật rời bản đồ hiện tại và cập nhật trạng thái chuyển bản đồ.
     public void LeaveCurrentMap(int targetMap) => 移动离开当前地图(targetMap);
+
+    // Nghiệp vụ: gửi packet kết quả tấn công nhân vật, giữ nguyên dữ liệu sát thương và opcode.
+    public void SendPlayerAttackData(Players player, int targetPlayerId, int skillId, int damage, int attackType, int remainingHealth, int barrierAbsorb, int petDamage) => 发送攻击人物数据(player, targetPlayerId, skillId, damage, attackType, remainingHealth, barrierAbsorb, petDamage);
 
     public void MoveCharacter(float x, float y, float z, int map) => 移动(x, y, z, map);
     // Nghiệp vụ: nạp dữ liệu chiến tranh môn phái vào trạng thái nhân vật.

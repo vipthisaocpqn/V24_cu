@@ -5841,3 +5841,9 @@ Exit criteria:
 - Scope: added the Vietnamese-documented `LeaveCurrentMap` bridge and migrated 23 callers across map leave, mentor-request acceptance and assist-state cleanup workflows.
 - Compatibility: preserved Chinese implementations and `wrapper tương thích`, map IDs, mentor request IDs/names, state cleanup order and all SQL/schema, protocol command, packet and Lua surfaces.
 - Verification: audited caller counts, overload/signature matching, wrapper direction, recursion, substring collisions and paired Debug|x86 builds.
+
+### GS player-attack packet caller canonicalization I
+
+- Scope: added the Vietnamese-documented `SendPlayerAttackData` bridge and migrated 20 callers of the single player-attack packet signature.
+- Compatibility: preserved all eight packet arguments, attack values, target IDs, payload ordering, opcode behavior, Chinese implementation and wrapper compatibility; no SQL/schema, protocol command or Lua changes.
+- Verification: audited signature/overload matching, wrapper direction, recursion, substring collisions and paired Debug|x86 builds.
