@@ -13,13 +13,16 @@ namespace loginServer
 
 		private ServerInfo ServerInfo;
 
-		private bool disposed;
+		// Nghiệp vụ: đánh dấu socket LoginServer-GS đã được giải phóng.
+		private bool _isDisposed;
 
-		private string _ServerId;
+		// Nghiệp vụ: lưu mã game server của kết nối liên server.
+		private string _serverId;
 
 		private int _maxOnlinePlayers;
 
-		private bool m_Running;
+		// Nghiệp vụ: theo dõi kết nối đã bắt đầu xử lý dữ liệu hay chưa.
+		private bool _isRunning;
 
 		public ServerInfo _ServerInfo
 		{
@@ -38,11 +41,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _ServerId;
+				return _serverId;
 			}
 			set
 			{
-				_ServerId = value;
+				_serverId = value;
 			}
 		}
 
@@ -61,7 +64,7 @@ namespace loginServer
 		public int 当前在线 => World.CountOnlinePlayers(ServerId);
 
 		// Nghiệp vụ: cho biết kết nối LoginServer-GS còn đang hoạt động.
-		public bool Running => m_Running;
+		public bool Running => _isRunning;
 
 		// Nghiệp vụ: thông tin cấu hình server game đang kết nối.
 		public ServerInfo ConnectedServerInfo { get => ServerInfo; set => ServerInfo = value; }
@@ -74,12 +77,12 @@ namespace loginServer
 		// Nghiệp vụ: phiên liên server gắn với server game này.
 		public SevConnClass ConnectionSession { get => SevConn; set => SevConn = value; }
 		// Nghiệp vụ: trạng thái kết nối đã được giải phóng hay chưa.
-		public bool IsDisposed => disposed;
+		public bool IsDisposed => _isDisposed;
 
 		public SockClient(ServerInfo SI)
 		{
-			disposed = false;
-			m_Running = false;
+			_isDisposed = false;
+			_isRunning = false;
 			SI.ConnectionClient = this;
 			ServerInfo = SI;
 			using (new Lock(World.ServerLst, "ServerlistLock"))
@@ -120,9 +123,9 @@ namespace loginServer
 		// Nghiệp vụ: đóng socket và dọn tài nguyên của kết nối LoginServer.
 		public void Dispose()
 		{
-			if (!disposed)
+			if (!_isDisposed)
 			{
-				disposed = true;
+				_isDisposed = true;
 				try
 				{
 					ServerInfo.ListenerServer.Disconnect(ServerInfo.NativeConnectionId);
@@ -916,7 +919,7 @@ namespace loginServer
 		// Nghiệp vụ: bật trạng thái xử lý hoạt động của kết nối LoginServer-GS.
 		public void StartConnectionProcessing()
 		{
-			m_Running = true;
+			_isRunning = true;
 		}
 
 		// wrapper tương thích cho caller legacy khởi động SockClient.

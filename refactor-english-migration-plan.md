@@ -5540,6 +5540,11 @@ Exit criteria:
 - Scope: moved five connection state values (login start time, online, authenticated, server switching and version verified) to private English storage and migrated English canonical properties to use it.
 - Compatibility: retained Chinese public property names as explicit `wrapper tương thích`; preserved LoginServer commands, packet/protocol layout, SQL/schema and Lua exports.
 - Verification: audited wrapper direction, recursion, property callers, reflection-sensitive protocol surfaces and paired Debug|x86 builds.
+### LoginServer SockClient connection backing state canonicalization I
+
+- Scope: renamed three internal `SockClient` backing fields for server ID, running state and disposal state to English; preserved the existing English connection properties and packet methods.
+- Compatibility: preserved Chinese legacy methods/properties, inter-server command strings, frame/payload layout, SQL/schema and Lua exports.
+- Verification: audited property-to-field mapping, lifecycle callers, wrapper direction, overloads and paired Debug|x86 builds.
 ### GS blood guild-war and martial blood-war timer state canonicalization I
 
 - Scope: renamed preparation/battle timers and deadlines in `帮派战_血战`; renamed preparation, round, break and end timers/deadlines in `武林血战`, with Vietnamese comments beside every new English field.
