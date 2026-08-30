@@ -1193,7 +1193,7 @@ MoveCharacter(415f, 1528f, 15f, 101);
 					ClearPetStatus();
 				}
 				num = 7;
-				if (GiaoDich != null && GiaoDich.DangGiaoDich)
+				if (GiaoDich != null && GiaoDich.IsTrading)
 				{
 					DongGiaoDich(152, 6);
 				}
@@ -3190,7 +3190,7 @@ MoveCharacter(415f, 1528f, 15f, 101);
 	public void HandleWarehouseShop(byte[] packetData, int length)
 	{
 		
-		if (base.HP_NhanVat <= 0 || base.PlayerDeath || DangThoat || GiaoDich.DangGiaoDich || IsWarehouseOpen || IsInsidePersonalShop || 个人商店 != null)
+		if (base.HP_NhanVat <= 0 || base.PlayerDeath || DangThoat || GiaoDich.IsTrading || IsWarehouseOpen || IsInsidePersonalShop || 个人商店 != null)
 		{
 			return;
 		}
@@ -29196,7 +29196,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			switch (msgType)
 			{
 			case 0:
-				if (GiaoDich != null && GiaoDich.DangGiaoDich)
+				if (GiaoDich != null && GiaoDich.IsTrading)
 				{
 					array[10] = 11;
 					if (base.Client != null)
@@ -31710,7 +31710,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				ThongBaoHeThong("Không thể sử dụng chế độ treo máy ngoại tuyến khi cửa hàng đang mở", 50, "Hệ thống");
 				return true;
 			}
-			if (GiaoDich != null && GiaoDich.DangGiaoDich)
+			if (GiaoDich != null && GiaoDich.IsTrading)
 			{
                 ThongBaoHeThong("Không thể sử dụng chế độ treo máy ngoại tuyến khi đang giao dịch", 50, "Hệ Thống");
 				return true;
@@ -31822,7 +31822,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				AutoChuyenNghe(this);
 				StartRobotAfk();
 				base.Client.IsBot = true;
-				if (GiaoDich != null && GiaoDich.DangGiaoDich)
+				if (GiaoDich != null && GiaoDich.IsTrading)
 				{
 					DongGiaoDich(152, 6);
 				}
@@ -31848,7 +31848,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					BanDoTreoMayTuDong = base.NhanVatToaDo_BanDo;
 					IDVoCongKhiTreoMayTrenCloud = DatDuocVoCongCaoNhat();
 					//AutoChuyenNghe(this);
-					if (GiaoDich != null && GiaoDich.DangGiaoDich)
+					if (GiaoDich != null && GiaoDich.IsTrading)
 					{
 						DongGiaoDich(152, 6);
 					}
@@ -34535,7 +34535,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				IDVoCongKhiTreoMayOffline = DatDuocVoCongCaoNhat();
 				AutoChuyenNghe(this);
 				离线挂机系统.离线挂机(this);
-				if (GiaoDich != null && GiaoDich.DangGiaoDich)
+				if (GiaoDich != null && GiaoDich.IsTrading)
 				{
 					DongGiaoDich(152, 6);
 				}
@@ -34568,7 +34568,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				ToaDoKhiTreoMayTuDong_Y = (int)base.NhanVatToaDo_Y;
 				BanDoTreoMayTuDong = base.NhanVatToaDo_BanDo;
 				IDVoCongKhiDanhNhauOffline = DatDuocVoCongCaoNhat();
-				if (GiaoDich != null && GiaoDich.DangGiaoDich)
+				if (GiaoDich != null && GiaoDich.IsTrading)
 				{
 					DongGiaoDich(152, 6);
 				}
@@ -40983,7 +40983,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				Buffer.BlockCopy(packetData, 26, array3, 0, 4);
 				Buffer.BlockCopy(packetData, 30, dst2, 0, 4);
 				Buffer.BlockCopy(packetData, 34, array4, 0, 4);
-				if (个人商店 != null || base.PlayerDeath || base.HP_NhanVat <= 0 || DangThoat || GiaoDich.DangGiaoDich || IsInsidePersonalShop || TrangThaiBatThuong.ContainsKey(4) || TrangThaiBatThuong.ContainsKey(27))
+			if (个人商店 != null || base.PlayerDeath || base.HP_NhanVat <= 0 || DangThoat || GiaoDich.IsTrading || IsInsidePersonalShop || TrangThaiBatThuong.ContainsKey(4) || TrangThaiBatThuong.ContainsKey(27))
 				{
 					return;
 				}
@@ -41084,7 +41084,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			Buffer.BlockCopy(packetData, 42, array5, 0, 4);
 			Buffer.BlockCopy(packetData, 46, dst4, 0, 4);
 			int num = BitConverter.ToInt32(array6, 0);
-			if ((double)BitConverter.ToSingle(array5, 0) == 0.0 || num != base.ID_ToanServerCuaNhanVat || 个人商店 != null || base.PlayerDeath || base.HP_NhanVat <= 0 || DangThoat || GiaoDich.DangGiaoDich || DangVaoCuaHang || TrangThaiBatThuong.ContainsKey(4) || TrangThaiBatThuong.ContainsKey(27))
+			if ((double)BitConverter.ToSingle(array5, 0) == 0.0 || num != base.ID_ToanServerCuaNhanVat || 个人商店 != null || base.PlayerDeath || base.HP_NhanVat <= 0 || DangThoat || GiaoDich.IsTrading || DangVaoCuaHang || TrangThaiBatThuong.ContainsKey(4) || TrangThaiBatThuong.ContainsKey(27))
 			{
 				return;
 			}
@@ -42136,7 +42136,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			ModifyPacket(data, length);
 			num = 1;
-			if (base.HP_NhanVat <= 0 || base.PlayerDeath || DangThoat || GiaoDich.DangGiaoDich || 打开仓库中 || base.Client.IsOfflineTraining || DangVaoCuaHang || KhoaNhanVat || 个人商店 != null)
+			if (base.HP_NhanVat <= 0 || base.PlayerDeath || DangThoat || GiaoDich.IsTrading || 打开仓库中 || base.Client.IsOfflineTraining || DangVaoCuaHang || KhoaNhanVat || 个人商店 != null)
 			{
 				return;
 			}
@@ -52185,7 +52185,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				return;
 			}
-			if (Playe.GiaoDich.交易人.DangThoat)
+			if (Playe.GiaoDich.TradePartner.DangThoat)
 			{
 				Form1.WriteLine(6, "退出复制BUG12[" + Playe.GiaoDich.交易人.Userid + "][" + Playe.GiaoDich.交易人.UserName + "][" + Playe.GiaoDich.交易人.Client.ToString() + "]");
 				return;
@@ -52195,7 +52195,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				Form1.WriteLine(6, "非法复制_交易[" + Playe.Userid + "]-[" + Playe.UserName + "]开店交易");
 				return;
 			}
-			if (Playe.GiaoDich.交易人.个人商店 != null)
+			if (Playe.GiaoDich.TradePartner.个人商店 != null)
 			{
 				Form1.WriteLine(6, "非法复制_交易[" + Playe.GiaoDich.交易人.Userid + "]-[" + Playe.GiaoDich.交易人.UserName + "]开店交易");
 				return;
@@ -52210,31 +52210,31 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				Form1.WriteLine(6, "交易成功BUG![" + Playe.GiaoDich.交易人.Userid + "]-[" + Playe.GiaoDich.交易人.UserName + "]");
 				return;
 			}
-			if (Playe.GiaoDich.交易物品1.Count > Playe.GiaoDich.交易人.GetInventoryEmptySlotCount())
+			if (Playe.GiaoDich.OfferedItems.Count > Playe.GiaoDich.TradePartner.GetInventoryEmptySlotCount())
 			{
 				Form1.WriteLine(6, "交易成功 BUG15[" + Playe.GiaoDich.交易人.Userid + "]-[" + Playe.GiaoDich.交易人.UserName + "]");
 				return;
 			}
-			if (Playe.GiaoDich.交易钱 > 0)
+			if (Playe.GiaoDich.TradeMoney > 0)
 			{
-				if (Playe.Player_Money < Playe.GiaoDich.交易钱)
+				if (Playe.Player_Money < Playe.GiaoDich.TradeMoney)
 				{
 					return;
 				}
-				if (Playe.GiaoDich.交易人.Player_Money + Playe.GiaoDich.交易钱 > base.FLD_MoxongNganLuong)
+				if (Playe.GiaoDich.TradePartner.Player_Money + Playe.GiaoDich.TradeMoney > base.FLD_MoxongNganLuong)
 				{
-					Playe.GiaoDich.交易钱 = base.FLD_MoxongNganLuong - Playe.GiaoDich.交易人.Player_Money;
+					Playe.GiaoDich.TradeMoney = base.FLD_MoxongNganLuong - Playe.GiaoDich.TradePartner.Player_Money;
 				}
-				Playe.GiaoDich.交易人.Player_Money += Playe.GiaoDich.交易钱;
-				Playe.GiaoDich.交易人.UpdateMoneyAndWeight();
-				Playe.Player_Money -= Playe.GiaoDich.交易钱;
+				Playe.GiaoDich.TradePartner.Player_Money += Playe.GiaoDich.TradeMoney;
+				Playe.GiaoDich.TradePartner.UpdateMoneyAndWeight();
+				Playe.Player_Money -= Playe.GiaoDich.TradeMoney;
 				Form1.WriteLine(5, "交易金钱[" + Playe.Userid + "][" + Playe.UserName + "]和[" + Playe.GiaoDich.交易人.Userid + "][" + Playe.GiaoDich.交易人.UserName + "](" + Playe.GiaoDich.交易钱 + ")");
 				xxjhClass.RecordItemTransaction(Playe.Userid, Playe.UserName, Playe.GiaoDich.交易人.Userid, Playe.GiaoDich.交易人.UserName, 0.0, 0, string.Empty, 0, string.Empty, Playe.GiaoDich.交易钱, "交易金钱", World.MaPhanKhu);
 			}
-			foreach (交易物品类 value2 in Playe.GiaoDich.交易物品1.Values)
+			foreach (交易物品类 value2 in Playe.GiaoDich.OfferedItems.Values)
 			{
 				LoaiVatPham 物品 = value2.物品;
-				int num = GetInventoryEmptySlot(Playe.GiaoDich.交易人);
+				int num = GetInventoryEmptySlot(Playe.GiaoDich.TradePartner);
 				if (num == -1)
 				{
 					break;
@@ -52753,7 +52753,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				return;
 			}
 			TradeCompletionTime = DateTime.Now;
-			if (DangThoat || GiaoDich.交易接受)
+			if (DangThoat || GiaoDich.IsTradeAccepted)
 			{
 				return;
 			}
@@ -52773,9 +52773,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				GiaoDich.TradePartner.Client.SendMultiPacket(array, array.Length);
 			}
-			GiaoDich.交易接受 = true;
+			GiaoDich.IsTradeAccepted = true;
 			Players 交易人 = GiaoDich.交易人;
-			if (GiaoDich.交易人.GiaoDich.交易接受)
+			if (GiaoDich.TradePartner.GiaoDich.IsTradeAccepted)
 			{
 				if (!GiaoDich.交易人.Client.xunning)
 				{
@@ -52960,8 +52960,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				base.Client.Send(array, array.Length);
 			}
-			GiaoDich.DangGiaoDich = true;
-			GiaoDich.交易人.GiaoDich.DangGiaoDich = true;
+			GiaoDich.IsTrading = true;
+			GiaoDich.TradePartner.GiaoDich.IsTrading = true;
 			打开仓库中 = true;
 			GiaoDich.交易人.打开仓库中 = true;
 			byte[] bytes3 = Encoding.Default.GetBytes(base.UserName);
@@ -56369,7 +56369,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		{
 			warehouseAccessTime = DateTime.Now;
 			ModifyPacket(packetData, packetLength);
-			if (GiaoDich != null && GiaoDich.DangGiaoDich)
+			if (GiaoDich != null && GiaoDich.IsTrading)
 			{
 				return;
 			}
@@ -57473,7 +57473,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	{
 		ModifyPacket(data, length);
 		long num = BitConverter.ToInt64(data, 10);
-		if (base.HP_NhanVat <= 0 || base.PlayerDeath || DangThoat || GiaoDich.DangGiaoDich || 打开仓库中 || DangVaoCuaHang)
+		if (base.HP_NhanVat <= 0 || base.PlayerDeath || DangThoat || GiaoDich.IsTrading || 打开仓库中 || DangVaoCuaHang)
 		{
 			SendPickupItemPrompt(5, num);
 			return;
@@ -57935,7 +57935,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		try
 		{
 			ModifyPacket(packetData, packetLength);
-			if (base.HP_NhanVat <= 0 || base.PlayerDeath || DangThoat || GiaoDich.DangGiaoDich || 打开仓库中 || DangVaoCuaHang)
+		if (base.HP_NhanVat <= 0 || base.PlayerDeath || DangThoat || GiaoDich.IsTrading || 打开仓库中 || DangVaoCuaHang)
 			{
 				return;
 			}

@@ -15,6 +15,14 @@ Refactor the `loginServer` and `RxjhServer` source code to use English identifie
 
 ## Re-audit Baseline: 2026-08-28 18:41 +07:00
 
+## Batch AE: trade-state English aliases and callers
+
+- Added English trade-state surfaces in `LoaiGiaoDich.cs`: `OfferedItems`, `IsTrading`, `TradeMoney`, `IsTradeAccepted`, and `TradePartner`.
+- Migrated more than 20 GS trade-state callers in `Players.cs` to the English surfaces, including trade guards, money transfer, inventory transfer, and acceptance flow.
+- Chinese members remain as one-way compatibility wrappers/legacy storage and all new English members have Vietnamese business comments.
+- Protocol strings, packet offsets, SQL/schema identifiers, and log text were intentionally unchanged.
+- Remaining Chinese references are logged for later targeted batches; residue audit must distinguish executable callers from log text.
+
 - The workspace contains later source changes outside the earlier rename batches; because neither source tree is a Git repository, those changes are treated as authoritative working state and are not reverted.
 - All six runtime databases are online in the local SQL Server instance.
 - Login Server `Debug|x86` builds with 2 existing warnings and 0 errors.

@@ -4,6 +4,14 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 
 ## 2026-08-28
 
+### Entry 0XX - Batch AE
+
+- Status: implementation complete; verification in progress
+- Topic: synchronized GS trade-state migration
+- Summary: added English aliases for trade items, trading state, trade money, acceptance state, and trade partner, then migrated more than 20 executable GS callers in `Players.cs`.
+- Safety: Chinese compatibility wrappers retained with `wrapper tương thích` comments; packet/protocol, SQL/schema, and log strings were not renamed.
+- Next: build GS and LoginServer together, audit wrapper direction/recursion and continue the next connected-session batch automatically.
+
 ### Entry 001
 
 - Status: completed

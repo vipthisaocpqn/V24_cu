@@ -14,6 +14,18 @@ Purpose: line-level audit trail for every meaningful planning, environment, and 
 
 ## Entries
 
+### Batch AE
+
+- Date: 2026-08-30
+- File: `RxjhServer/RxjhServer/RxjhServer/LoaiGiaoDich.cs`
+- Change type: additive API plus internal caller migration
+- Description: added English trade-state aliases with Vietnamese business comments and retained Chinese compatibility members.
+- Verification: wrapper direction is English -> existing Chinese storage; build pending.
+- File: `RxjhServer/RxjhServer/RxjhServer/Players.cs`
+- Change type: targeted caller migration
+- Description: migrated more than 20 executable trade-state callers for guards, partner access, item transfer, money transfer, and acceptance.
+- Verification: protocol/log/SQL strings intentionally preserved; build pending.
+
 ### Batch DOC-001
 
 - Date: 2026-08-28
