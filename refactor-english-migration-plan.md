@@ -6146,3 +6146,8 @@ Exit criteria:
 - Scope: migrated 22 GS warehouse-state reads/writes from `打开仓库中` to the existing `IsWarehouseOpen` property.
 - Compatibility: preserved the Chinese backing field and unrelated personal-shop state, with no change to warehouse transitions, packet/protocol, SQL/schema or Lua surfaces.
 - Verification: audited property collision and receiver qualification, caller residue and state read/write symmetry; paired GS/LS Debug|x86 builds passed.
+### GS large text notification caller canonicalization I
+
+- Scope: migrated 20 GS callers from `显示大字` to the existing `DisplayLargeText` method while preserving every receiver and message ID.
+- Compatibility: retained the Chinese API as a `wrapper tương thích`; preserved client notification payloads, protocol/opcodes, SQL/schema and Lua exports.
+- Verification: audited caller residue, wrapper direction, collision and receiver/message-ID integrity; paired GS/LS Debug|x86 builds passed.

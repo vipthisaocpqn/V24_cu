@@ -2798,3 +2798,4 @@ GS automatic medicine caller canonicalization I: migrated 37 callers to `UseAuto
 GS combat attack overload canonicalization I: added English canonical implementations for both player attack overloads and migrated internal combat callers; Chinese wrappers preserved and paired builds passed.
 GS monster attack implementation canonicalization I: renamed physical and skill monster attack implementations to English and retained Chinese compatibility wrappers; paired builds passed.
 GS warehouse state property caller canonicalization I: migrated 22 warehouse state callers to `IsWarehouseOpen`; preserved Chinese backing state and personal-shop references, with paired builds passed.
+GS large text notification caller canonicalization I: migrated 20 message-display callers to `DisplayLargeText`; preserved receivers/message IDs and paired builds passed.
