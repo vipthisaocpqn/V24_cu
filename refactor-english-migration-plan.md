@@ -5146,3 +5146,8 @@ Exit criteria:
 - Scope: normalized 12 local variables in the English `RecordDrop` implementation.
 - Compatibility: preserved drop log text, SQL table/columns/placeholders, schema, protocol, packet and Lua exports.
 - Verification: variable audit, diff check and paired Debug|x86 builds passed.
+### GS first-drop/box-opening local-variable canonicalization I
+
+- Scope: normalized 24 local variables across `RecordFirstDrop` and `RecordBoxOpening` to English names.
+- Compatibility: preserved drop/box log strings, SQL tables/columns/placeholders, schema, protocol, packet and Lua exports.
+- Verification: diff check and paired Debug|x86 builds passed.

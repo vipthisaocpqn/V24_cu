@@ -2608,3 +2608,4 @@ GS faction honor local-variable canonicalization I: normalized seven local varia
 GS honor ranking API canonicalization I: two APIs now use English implementations with Chinese wrappers and English local variables; paired builds passed.
 GS DB warehouse local-variable canonicalization I: normalized four local region variables to English; contracts preserved and paired builds passed.
 GS drop-history local-variable canonicalization I: normalized 12 RecordDrop locals to English; drop log contract preserved and paired builds passed.
+GS first-drop/box-opening local-variable canonicalization I: normalized 24 local variables to English; contracts preserved and paired builds passed.
