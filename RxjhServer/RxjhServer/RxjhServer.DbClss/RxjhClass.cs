@@ -1638,7 +1638,8 @@ public class xxjhClass
 		return (DBA.ExeSqlCommand("UPDATE  荣誉系统排行  SET  FLD_分数  =FLD_分数+1  WHExE  FLD_帮派='" + 帮派 + "'  and  FLD_类型=      3", "GameServer") != -1) ? 1 : (-1);
 	}
 
-	public static DataTable 得到传书列表(string name)
+	// Nghiệp vụ: tải danh sách thư trong hộp thư nhân vật.
+	public static DataTable GetMailList(string name)
 	{
 		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  传书记录  WHExE  接收人物名  =@name", new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, name) }, "GameLog");
 		if (dBToDataTable == null)
@@ -1653,7 +1654,8 @@ public class xxjhClass
 		return null;
 	}
 
-	public static void 设置传书已读(int id, int isRead)
+	// Nghiệp vụ: đánh dấu một thư đã được đọc trong hệ thống thư.
+	public static void MarkMailAsRead(int id, int isRead)
 	{
 		DBA.ExeSqlCommand("UPDATE  传书记录  SET  阅读标识=@rd  WHExE  ID=@id", new SqlParameter[2]
 		{
@@ -1662,17 +1664,20 @@ public class xxjhClass
 		}, "GameLog");
 	}
 
-	public static void 变更婚姻状态(string playerName, int maritalStatus)
+	// Nghiệp vụ: cập nhật trạng thái hôn nhân của nhân vật.
+	public static void UpdateMaritalStatus(string playerName, int maritalStatus)
 	{
 		DBA.ExeSqlCommand(string.Format("UPDATE  TBL_XWWL_Char  SET  FLD_MAxITAL_STATUS={1}  WHExE  FLD_NAME='{0}'", playerName, maritalStatus));
 	}
 
-	public static void 解除情侣关系(string playerName)
+	// Nghiệp vụ: hủy liên kết quan hệ đôi lứa của nhân vật.
+	public static void RemoveCoupleRelation(string playerName)
 	{
 		DBA.ExeSqlCommand(string.Format("UPDATE  TBL_XWWL_Char  SET  FLD_QlNAME='{1}',FLD_QlDu={2},FLD_LOVE_WOxD='{3}',FLD_MAxITAL_STATUS={4},FLD_MAxxIED={5}  WHExE  FLD_NAME='{0}'", playerName, string.Empty, 0, string.Empty, 0, 0));
 	}
 
-	public static void 创建传书(string fromName, string toName, int npcId, string message, int messageType, string regionId)
+	// Nghiệp vụ: tạo thư mới gửi từ một nhân vật đến nhân vật khác.
+	public static void CreateMail(string fromName, string toName, int npcId, string message, int messageType, string regionId)
 	{
 		DBA.ExeSqlCommand("EXEC  INT_CS_DATA_New  @fname,  @sname,  @msg,  @npcid, @type, @fq", new SqlParameter[6]
 		{
@@ -1685,7 +1690,8 @@ public class xxjhClass
 		}, "GameLog");
 	}
 
-	public static DataTable 得到人物名字(string playerName)
+	// Nghiệp vụ: truy vấn dữ liệu tên nhân vật theo mã định danh.
+	public static DataTable GetCharacterNames(string playerName)
 	{
 		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FxOM  TBL_XWWL_Char  WHExE  FLD_NAME  =  @name", new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, playerName) });
 		if (dBToDataTable == null)
@@ -2111,17 +2117,23 @@ public class xxjhClass
 	// Nghiệp vụ: cập nhật danh dự truy nã của nhân vật.
 	public static void UpdateSubjugationHonor(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId) => 更新讨伐荣誉(characterName, guildName, faction, level, job, jobLevel, honor, regionId);
 	// Nghiệp vụ: tải danh sách thư trong hộp thư nhân vật.
-	public static DataTable GetMailList(string playerName) => 得到传书列表(playerName);
+	// wrapper tương thích cho API Chinese đọc danh sách thư.
+	public static DataTable 得到传书列表(string playerName) => GetMailList(playerName);
 	// Nghiệp vụ: đánh dấu một thư đã được đọc.
-	public static void MarkMailAsRead(int id, int isRead) => 设置传书已读(id, isRead);
+	// wrapper tương thích cho API Chinese đánh dấu thư đã đọc.
+	public static void 设置传书已读(int id, int isRead) => MarkMailAsRead(id, isRead);
 	// Nghiệp vụ: cập nhật trạng thái hôn nhân của nhân vật.
-	public static void UpdateMaritalStatus(string playerName, int maritalStatus) => 变更婚姻状态(playerName, maritalStatus);
+	// wrapper tương thích cho API Chinese cập nhật hôn nhân.
+	public static void 变更婚姻状态(string playerName, int maritalStatus) => UpdateMaritalStatus(playerName, maritalStatus);
 	// Nghiệp vụ: hủy liên kết quan hệ đôi lứa của nhân vật.
-	public static void RemoveCoupleRelation(string playerName) => 解除情侣关系(playerName);
+	// wrapper tương thích cho API Chinese hủy quan hệ đôi lứa.
+	public static void 解除情侣关系(string playerName) => RemoveCoupleRelation(playerName);
 	// Nghiệp vụ: tạo thư mới gửi từ một nhân vật đến nhân vật khác.
-	public static void CreateMail(string fromName, string toName, int npcId, string message, int messageType, string regionId) => 创建传书(fromName, toName, npcId, message, messageType, regionId);
+	// wrapper tương thích cho API Chinese tạo thư.
+	public static void 创建传书(string fromName, string toName, int npcId, string message, int messageType, string regionId) => CreateMail(fromName, toName, npcId, message, messageType, regionId);
 	// Nghiệp vụ: truy vấn tên nhân vật theo tên định danh.
-	public static DataTable GetCharacterNames(string playerName) => 得到人物名字(playerName);
+	// wrapper tương thích cho API Chinese truy vấn tên nhân vật.
+	public static DataTable 得到人物名字(string playerName) => GetCharacterNames(playerName);
 	// Nghiệp vụ: tạo bản ghi danh dự môn phái cho nhân vật.
 	public static void CreateFactionHonor(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId) => 创建门派荣誉(characterName, guildName, faction, level, job, jobLevel, honor, regionId);
 	// Nghiệp vụ: tạo bản ghi danh dự võ lâm cho nhân vật.

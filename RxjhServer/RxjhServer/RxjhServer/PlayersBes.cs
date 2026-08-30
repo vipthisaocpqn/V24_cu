@@ -10065,7 +10065,7 @@ public class PlayersBes : 气功属性
 			}
 			num = 32;
 			DanhSachGuiThu.Clear();
-			DataTable dataTable4 = xxjhClass.得到传书列表(UserName);
+			DataTable dataTable4 = xxjhClass.GetMailList(UserName);
 			if (dataTable4 != null)
 			{
 				for (int num36 = 0; num36 < dataTable4.Rows.Count; num36 = num3)

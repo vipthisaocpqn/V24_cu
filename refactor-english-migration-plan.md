@@ -5060,3 +5060,9 @@ Exit criteria:
 - Scope: added 17 English-named entrypoints for honor, mail, marital and character-name operations with Vietnamese business comments.
 - Compatibility: existing Chinese implementations and all SQL/stored-procedure, schema, protocol, packet and Lua surfaces remain unchanged; next step is to invert implementation direction and migrate callers.
 - Verification: audited English names for Chinese-character residue and collisions; paired GS/LoginServer Debug|x86 builds passed.
+
+### GS DB mail/relationship canonicalization II
+
+- Scope: inverted six mail/relationship/character-name APIs so English contains the implementation and GS callers use English names.
+- Compatibility: Chinese entrypoints are explicit one-way `wrapper tương thích`; SQL, schema, protocol commands, packet payloads/opcodes/lengths and Lua exports are unchanged.
+- Verification: audited caller residue, wrapper direction/recursion, overload/collision risk and Vietnamese comments; paired Debug|x86 builds passed.

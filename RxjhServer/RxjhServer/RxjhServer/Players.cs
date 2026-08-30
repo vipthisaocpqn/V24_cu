@@ -8781,7 +8781,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				DemNguocHuyQuanHe = 4320;
 				SendCouplePrompt(11, base.UserName, text);
 				UpdateCoupleSystem(1, text, KhacChuTrenNhan, DemNguocHuyQuanHe, DateTime.Now);
-				xxjhClass.变更婚姻状态(text, DemNguocHuyQuanHe);
+				xxjhClass.UpdateMaritalStatus(text, DemNguocHuyQuanHe);
 				break;
 			case 7:
 			{
@@ -31441,7 +31441,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					DataTable dataTable2 = xxjhClass.得到帮派数据(base.TenBangHoi);
 					if (dataTable2 != null)
 					{
-						DataTable dataTable3 = xxjhClass.得到人物名字(dataTable2.Rows[0]["G_Master"].ToString());
+				DataTable dataTable3 = xxjhClass.GetCharacterNames(dataTable2.Rows[0]["G_Master"].ToString());
 						if (dataTable3 != null)
 						{
 							xxjhClass.更新门派荣誉(dataTable2.Rows[0]["G_Master"].ToString(), dataTable2.Rows[0]["G_Name"].ToString(), (int)dataTable3.Rows[0]["FLD_ZX"], (int)dataTable3.Rows[0]["FLD_LEVEL"], (int)dataTable3.Rows[0]["FLD_JOB"], (int)dataTable3.Rows[0]["FLD_JOB_LEVEL"], num9 + num8, base.ID_KhuVucNhanVat);
@@ -31459,7 +31459,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						if (dataTable4.Rows.Count > 0)
 						{
-							DataTable dataTable5 = xxjhClass.得到人物名字(dataTable4.Rows[0]["G_Master"].ToString());
+						DataTable dataTable5 = xxjhClass.GetCharacterNames(dataTable4.Rows[0]["G_Master"].ToString());
 							if (dataTable5 != null)
 							{
 								xxjhClass.创建门派荣誉(dataTable4.Rows[0]["G_Master"].ToString(), dataTable4.Rows[0]["G_Name"].ToString(), (int)dataTable5.Rows[0]["FLD_ZX"], (int)dataTable5.Rows[0]["FLD_LEVEL"], (int)dataTable5.Rows[0]["FLD_JOB"], (int)dataTable5.Rows[0]["FLD_JOB_LEVEL"], World.DiemDanhDuTuDongGopCash, base.ID_KhuVucNhanVat);
@@ -31540,7 +31540,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 		if (array.Length >= 1 && array[0] == "!离婚")
 		{
-			xxjhClass.解除情侣关系(base.FLD_DoiTuongTinhNhan);
+			xxjhClass.RemoveCoupleRelation(base.FLD_DoiTuongTinhNhan);
 			base.FLD_DoiTuongTinhNhan = string.Empty;
 			base.FLD_TinhNhan_MucDoTinhYeu = 0;
 			DaKetHonHayChua = 0;
@@ -41690,7 +41690,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			else
 			{
-				xxjhClass.解除情侣关系(base.FLD_DoiTuongTinhNhan);
+				xxjhClass.RemoveCoupleRelation(base.FLD_DoiTuongTinhNhan);
 			}
 			DaKetHonHayChua = 0;
 			FLD_CoTheTangHoaHayKhong = false;
@@ -49586,7 +49586,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			被杀者.有新传书提示(2, 0);
 			byte[] array = Converter.hexStringToByte("AA5507000000B40001000055AA");
 			被杀者.Client.Send(array, array.Length);
-			xxjhClass.创建传书(杀人者.UserName, 被杀者.UserName, 0, text, 2, World.MaPhanKhu);
+				xxjhClass.CreateMail(杀人者.UserName, 被杀者.UserName, 0, text, 2, World.MaPhanKhu);
 		}
 		catch (Exception ex)
 		{
@@ -54810,7 +54810,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					UpdateCoupleSystem(2, base.FLD_DoiTuongTinhNhan, string.Empty, DemNguocHuyQuanHe, DateTime.Now);
 					xemoveItem(位置, 1);
 					players.xemoveItem(位置2, 1);
-					xxjhClass.变更婚姻状态(base.FLD_DoiTuongTinhNhan, 0);
+					xxjhClass.UpdateMaritalStatus(base.FLD_DoiTuongTinhNhan, 0);
 					CharacterRelog(null, 0);
 					players.CharacterRelog(null, 0);
 				}
@@ -76585,7 +76585,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				byte[] array = Converter.hexStringToByte("AA5507000000B40001000055AA");
 				base.Client.Send(array, array.Length);
-				xxjhClass.创建传书(base.UserName, 对方名字, 0, 消息内容, 消息类型, World.MaPhanKhu);
+					xxjhClass.CreateMail(base.UserName, 对方名字, 0, 消息内容, 消息类型, World.MaPhanKhu);
 			}
 			else
 			{
@@ -76615,7 +76615,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (value.是否已读 == 0)
 					{
 						value.是否已读 = 1;
-						xxjhClass.设置传书已读(num, 1);
+						xxjhClass.MarkMailAsRead(num, 1);
 						查看传书();
 					}
 					byte[] bytes = Encoding.Default.GetBytes(value.传书内容);
