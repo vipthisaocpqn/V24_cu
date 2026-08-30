@@ -6076,3 +6076,8 @@ Exit criteria:
 - Scope: added the documented `ShowInsufficientManaPrompt` bridge and migrated 10 mana-prompt callers plus 11 range-check callers to English APIs.
 - Compatibility: preserved range thresholds, mana values, packet behavior, Chinese wrappers, SQL/schema, inter-server commands and Lua exports.
 - Verification: audited exact caller signatures, wrapper direction, overload/collision residue and packet surface; paired GS/LS Debug|x86 builds passed.
+### GS item equipment and Four Gods prompt canonicalization I
+
+- Scope: added three documented English bridges and migrated 20 callers for job compatibility, equipment position validation and Four Gods change prompts.
+- Compatibility: preserved item IDs, equipment positions, prompt IDs, packet payload/opcodes, Chinese wrappers, SQL/schema, inter-server commands and Lua exports.
+- Verification: audited signatures, overload/collision risk, wrapper direction, residue and recursion; paired GS/LS Debug|x86 builds passed.

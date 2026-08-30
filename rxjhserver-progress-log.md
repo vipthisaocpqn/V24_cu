@@ -2784,3 +2784,4 @@ GS auto-play medicine caller canonicalization I: migrated 20 direct callers to E
 GS item-attribute caller canonicalization I: migrated 20 callers to the 13-parameter `AddItemWithAttributes` overload; preserved all item values and paired builds passed.
 GS auto-equip and emote caller canonicalization I: migrated 26 callers to English APIs, preserving equipment/emote values and packet behavior; paired builds passed.
 GS range and mana prompt caller canonicalization I: migrated 21 callers to English APIs while preserving thresholds, mana values and paired build success.
+GS item equipment and Four Gods prompt canonicalization I: migrated 20 callers through three English bridges; preserved item/equipment/prompt values and paired builds passed.

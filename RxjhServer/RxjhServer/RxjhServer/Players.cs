@@ -59095,7 +59095,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				break;
 			}
-			if (!物品职业是否相符(base.Player_Job, value2.FLD_xESIDE1, value2.FLD_xESIDE2, value2.FLD_PID))
+			if (!IsItemJobCompatible(base.Player_Job, value2.FLD_xESIDE1, value2.FLD_xESIDE2, value2.FLD_PID))
 			{
 				SendSystemMessage("所使用的装备与职业不符1");
 			}
@@ -59108,7 +59108,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				ItmeClass value3;
 				if (BitConverter.ToInt32(TrangBiDaMacTrongO[num4].物品ID, 0) == 0)
 				{
-					if (装备位置是否正确(value2.FLD_xESIDE2, num4))
+					if (IsEquipmentPositionValid(value2.FLD_xESIDE2, num4))
 					{
 						TrangBiDaMacTrongO[num4].物品_byte = TuiOTrangBi[num2].物品_byte;
 						TuiOTrangBi[num2].物品_byte = 物品_byte;
@@ -59168,7 +59168,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				break;
 			}
-			if (!物品职业是否相符(base.Player_Job, value6.FLD_xESIDE1, value6.FLD_xESIDE2, value6.FLD_PID))
+			if (!IsItemJobCompatible(base.Player_Job, value6.FLD_xESIDE1, value6.FLD_xESIDE2, value6.FLD_PID))
 			{
 				SendSystemMessage("所使用的装备与职业不符2");
 			}
@@ -59181,7 +59181,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				ItmeClass value7;
 				if (BitConverter.ToInt32(TrangBiOHoTro[num4].物品ID, 0) == 0)
 				{
-					if (装备位置是否正确(value6.FLD_xESIDE2, num4))
+					if (IsEquipmentPositionValid(value6.FLD_xESIDE2, num4))
 					{
 						TrangBiOHoTro[num4].物品_byte = TuiOTrangBi[num2].物品_byte;
 						TuiOTrangBi[num2].物品_byte = 物品_byte;
@@ -59215,7 +59215,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				break;
 			}
-			if (!物品职业是否相符(base.Player_Job, value10.FLD_xESIDE1, value10.FLD_xESIDE2, value10.FLD_PID))
+			if (!IsItemJobCompatible(base.Player_Job, value10.FLD_xESIDE1, value10.FLD_xESIDE2, value10.FLD_PID))
 			{
 				SendSystemMessage("所使用的装备与职业不符3");
 			}
@@ -59228,7 +59228,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				ItmeClass value11;
 				if (BitConverter.ToInt32(TrangBiONgoc[num4].物品ID, 0) == 0)
 				{
-					if (装备位置是否正确(value10.FLD_xESIDE2, num4))
+					if (IsEquipmentPositionValid(value10.FLD_xESIDE2, num4))
 					{
 						TrangBiONgoc[num4].物品_byte = TuiOTrangBi[num2].物品_byte;
 						TuiOTrangBi[num2].物品_byte = 物品_byte;
@@ -59398,7 +59398,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				ItmeClass value2;
 				if (BitConverter.ToInt32(TrangBiDaMacTrongO[num4].物品ID, 0) == 0)
 				{
-					if (装备位置是否正确(value.FLD_xESIDE2, num4))
+					if (IsEquipmentPositionValid(value.FLD_xESIDE2, num4))
 					{
 						TrangBiDaMacTrongO[num4].物品_byte = TrangBiDaMacTrongO[num2].物品_byte;
 						TrangBiDaMacTrongO[num2].物品_byte = 物品_byte;
@@ -60100,6 +60100,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
+	// Nghiệp vụ: kiểm tra vị trí trang bị mục tiêu có phù hợp với loại vật phẩm.
+	public static bool IsEquipmentPositionValid(int equipmentSide, int targetPosition) => 装备位置是否正确(equipmentSide, targetPosition);
+
 	public static bool 装备位置是否正确(int FLD_xESIDE2, int 目标位置)
 	{
 		switch (FLD_xESIDE2)
@@ -60247,6 +60250,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 		return true;
 	}
+
+	// Nghiệp vụ: kiểm tra vật phẩm có thể được trang bị bởi nghề và cấp nghề hiện tại.
+	public bool IsItemJobCompatible(int playerJob, int equipmentSide1, int equipmentSide2, int itemId) => 物品职业是否相符(playerJob, equipmentSide1, equipmentSide2, itemId);
 
 	public bool 物品职业是否相符(int PlayerJob, int xESIDE1, int xESIDE2, int pid)
 	{
@@ -61040,6 +61046,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			Form1.WriteLine(2, "打开物品触发器2出错--" + ex2.Message);
 		}
 	}
+
+	// Nghiệp vụ: gửi thông báo thay đổi thuộc tính Tứ Thần của vật phẩm.
+	public void SendFourGodsChangePrompt(int itemPosition, int itemId, int promptId) => 四神变更提示(itemPosition, itemId, promptId);
 
 	public void 四神变更提示(int 物品位置, int 道具ID, int 提示ID)
 	{
@@ -69062,46 +69071,46 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				if (TrangBiDaMacTrongO[3].Get物品ID == 0)
 				{
-					四神变更提示(num3, num5, 2);
+					SendFourGodsChangePrompt(num3, num5, 2);
 					return;
 				}
 				LoaiVatPham 物品类7 = GetInventoryItem(物品ID3);
 				if (物品类7 == null)
 				{
-					四神变更提示(num3, num5, 3);
+					SendFourGodsChangePrompt(num3, num5, 3);
 					return;
 				}
 				if (TrangBiDaMacTrongO[3].FLD_FJ_四神之力 == 0)
 				{
-					四神变更提示(num3, num5, 4);
+					SendFourGodsChangePrompt(num3, num5, 4);
 					return;
 				}
 				if (TrangBiDaMacTrongO[3].FLD_FJ_四神之力 == num12)
 				{
-					四神变更提示(num3, num5, 5);
+					SendFourGodsChangePrompt(num3, num5, 5);
 					return;
 				}
 				if (base.Player_Money < 5000000)
 				{
-					四神变更提示(num3, num5, 6);
+					SendFourGodsChangePrompt(num3, num5, 6);
 					return;
 				}
 				if (base.NhanVatToaDo_BanDo == 1201)
 				{
-					四神变更提示(num3, num5, 7);
+					SendFourGodsChangePrompt(num3, num5, 7);
 					return;
 				}
 				if ((double)xNG.Next(1, 100) > World.TyLeThanhCongCuonTuThan)
 				{
 					base.Player_Money -= 5000000L;
 					TrangBiDaMacTrongO[3].FLD_FJ_四神之力 = num12;
-					四神变更提示(num3, num5, 1);
+					SendFourGodsChangePrompt(num3, num5, 1);
 					InitializeEquippedItems();
 					UpdateMoneyAndWeight();
 				}
 				else
 				{
-					四神变更提示(num3, num5, 8);
+					SendFourGodsChangePrompt(num3, num5, 8);
 				}
 				xemoveItem(num3, 1);
 				xemoveItem(物品类7.物品位置, 1);
@@ -69136,28 +69145,28 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				if (TrangBiDaMacTrongO[0].Get物品ID == 0)
 				{
-					四神变更提示(num3, num5, 2);
+					SendFourGodsChangePrompt(num3, num5, 2);
 					return;
 				}
 				LoaiVatPham 物品类5 = GetInventoryItem(物品ID2);
 				if (物品类5 == null)
 				{
-					四神变更提示(num3, num5, 3);
+					SendFourGodsChangePrompt(num3, num5, 3);
 					return;
 				}
 				if (TrangBiDaMacTrongO[0].FLD_FJ_四神之力 == 0)
 				{
-					四神变更提示(num3, num5, 4);
+					SendFourGodsChangePrompt(num3, num5, 4);
 					return;
 				}
 				if (TrangBiDaMacTrongO[0].FLD_FJ_四神之力 == num11)
 				{
-					四神变更提示(num3, num5, 5);
+					SendFourGodsChangePrompt(num3, num5, 5);
 					return;
 				}
 				if (base.Player_Money < 5000000)
 				{
-					四神变更提示(num3, num5, 6);
+					SendFourGodsChangePrompt(num3, num5, 6);
 					return;
 				}
 				if (base.NhanVatToaDo_BanDo == 1201)
