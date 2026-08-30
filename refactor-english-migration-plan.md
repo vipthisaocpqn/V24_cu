@@ -6693,6 +6693,11 @@ Exit criteria:
 - Compatibility: legacy field names, configuration keys, values, protocol, SQL/schema and Lua/API surfaces remain unchanged.
 - Verification: audited alias collision and direct field mapping; paired GS/LS Debug|x86 builds required.
 
+## Batch DU: GS World canonical alias comments
+- Scope: completed Vietnamese business comments for 20 existing English canonical aliases covering expedition, bot/offline and BOSS event configuration.
+- Compatibility: implementations, Chinese fields, configuration keys, protocol, SQL/schema and Lua/API surfaces are unchanged.
+- Verification: audited comment placement and alias mapping; paired GS/LS Debug|x86 builds required.
+
 ## Batch DN: GS world/NPC business comment cleanup
 - Scope: removed 29 generic workflow comments from GS NpcClass and World methods/wrappers where precise Vietnamese business comments already existed.
 - Compatibility: no method bodies, Chinese compatibility names, English targets, arguments, packet/protocol, SQL/schema or Lua/API surfaces changed.

@@ -11143,33 +11143,49 @@ public class World
 
 	// Nghiệp vụ: cấu hình quy mô và thời lượng phụ bản thảo phạt.
 	public static int ExpeditionMinimumPlayers { get => 讨伐副本最少人数; set => 讨伐副本最少人数 = value; }
+	// Nghiệp vụ: giới hạn số người tối đa trong phụ bản.
 	public static int ExpeditionMaximumPlayers { get => 讨伐副本最多人数; set => 讨伐副本最多人数 = value; }
+	// Nghiệp vụ: thời lượng tối đa của phụ bản.
 	public static int ExpeditionDuration { get => 讨伐副本时长; set => 讨伐副本时长 = value; }
+	// Nghiệp vụ: tên đội phụ bản dùng cho định danh và thông báo.
 	public static string ExpeditionTeamName { get => 讨伐队伍名; set => 讨伐队伍名 = value; }
 	// Nghiệp vụ: cấu hình thời gian tự động lưu và thông báo khi đánh quái.
 	public static int AutoSaveInterval { get => 自动存取时间; set => 自动存取时间 = value; }
+	// Nghiệp vụ: chu kỳ thông báo của bot khi đánh quái.
 	public static int AutoHuntSpeechInterval { get => 内挂打怪说话时间; set => 内挂打怪说话时间 = value; }
+	// Nghiệp vụ: nội dung bot phát khi đánh quái.
 	public static string AutoHuntSpeechText { get => 内挂打怪说话内容; set => 内挂打怪说话内容 = value; }
+	// Nghiệp vụ: phạm vi hoạt động của nhân vật offline.
 	public static int OfflineHuntRange { get => 离线挂机打怪范围; set => 离线挂机打怪范围 = value; }
+	// Nghiệp vụ: bảng tốc độ di chuyển dùng trong runtime.
 	public static string[] MovementSpeedTable { get => 移动速度; set => 移动速度 = value; }
+	// Nghiệp vụ: timeout xác nhận kỹ năng liên hoàn phi vũ.
 	public static int ChainDanceConfirmTimeout { get => 限制连环飞舞确认时间; set => 限制连环飞舞确认时间 = value; }
 	// Nghiệp vụ: trạng thái offline và robot tự động của server.
 	public static int OfflinePlayerCount { get => 离线数量; set => 离线数量 = value; }
+	// Nghiệp vụ: số bot hiện đang được quản lý trong server.
 	public static int RobotPlayerCount { get => 假人数量; set => 假人数量 = value; }
+	// Nghiệp vụ: bật chức năng bot mở cửa hàng.
 	public static int RobotShopEnabled { get => 假人开商店; set => 假人开商店 = value; }
+	// Nghiệp vụ: bật chức năng bot đóng cửa hàng.
 	public static int RobotShopClosed { get => 假人关商店; set => 假人关商店 = value; }
 	// Nghiệp vụ: dữ liệu chiếm lĩnh các khu vực chiến tranh và công thành.
 	public static int InitialOccupationDate { get => 初始占领日期; set => 初始占领日期 = value; }
 	public static string DemonPalaceOccupier { get => 天魔神宫占领者; set => 天魔神宫占领者 = value; }
 	public static string GateWarOccupier { get => 门战占领者; set => 门战占领者 = value; }
 	public static int OutdoorBossEnabled { get => 野外BOSS开关; set => 野外BOSS开关 = value; }
+	// Nghiệp vụ: thời gian đếm ngược tới khi BOSS ngoài trời xuất hiện.
 	public static int OutdoorBossCountdown { get => 野外BOSS倒计时; set => 野外BOSS倒计时 = value; }
+	// Nghiệp vụ: thời lượng hoạt động của BOSS ngoài trời.
 	public static int OutdoorBossDuration { get => 野外BOSS总时间; set => 野外BOSS总时间 = value; }
     // Nghiệp vụ: cấu hình lịch và bản đồ xuất hiện của BOSS công thành.
     public static string OutdoorBossSchedule { get => 野外BOSS时间; set => 野外BOSS时间 = value; }
     public static string OutdoorBossConfiguration { get => 野外BOSS配置; set => 野外BOSS配置 = value; }
+	// Nghiệp vụ: thời gian đếm ngược của BOSS công thành.
     public static int SiegeBossCountdown { get => BOSS攻城倒计时; set => BOSS攻城倒计时 = value; }
+	// Nghiệp vụ: thời lượng event BOSS công thành.
     public static int SiegeBossDuration { get => BOSS攻城时间; set => BOSS攻城时间 = value; }
+	// Nghiệp vụ: bật hoặc tắt event BOSS công thành.
     public static int SiegeBossEnabled { get => BOSS攻城是否开启; set => BOSS攻城是否开启 = value; }
     public static int SiegeBossStartHour { get => BOSS攻城开启小时; set => BOSS攻城开启小时 = value; }
     public static int SiegeBossStartMinute { get => BOSS攻城开启分; set => BOSS攻城开启分 = value; }

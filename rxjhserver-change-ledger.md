@@ -3502,3 +3502,4 @@ Batch DQ: added 21 non-conflicting English GS World event/gameplay/channel confi
 Batch DR: added 20 English GS World runtime-data aliases while retaining Chinese fields and collection types; preserved protocol, SQL/schema and Lua/API surfaces.
 Batch DS: added 20 English GS World promotion/event/speed/command aliases; retained Chinese fields and preserved protocol, SQL/schema and Lua/API surfaces.
 Batch DT: added 21 English GS World rebirth/gameplay configuration aliases; retained legacy fields and preserved configuration keys, protocol, SQL/schema and Lua/API surfaces.
+Batch DU: documented 20 existing GS World English canonical aliases for expedition, bot/offline and BOSS configuration; no implementation or compatibility surface changed.
