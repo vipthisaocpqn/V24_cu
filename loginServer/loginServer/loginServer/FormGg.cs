@@ -34,7 +34,7 @@ namespace loginServer
 			}
 		}
 
-		// Gửi thông báo quản trị tới toàn bộ game server đang kết nối.
+		// Nghiệp vụ: gửi thông báo quản trị tới toàn bộ game server đang kết nối.
 		public void SendAnnouncement(int id, string txt)
 		{
 			foreach (SockClient value in World.ServerLst.Values)

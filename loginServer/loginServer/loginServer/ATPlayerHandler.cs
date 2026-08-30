@@ -21,6 +21,7 @@ namespace loginServer
 	// Nghiệp vụ: xử lý packet tấn công vật lý của người chơi tại LoginServer.
 	// Nghiệp vụ: xử lý packet đòn đánh vật lý nhằm vào người chơi.
 	// Nghiệp vụ: xử lý packet đòn đánh vật lý lên người chơi qua kênh AT.
+	// Nghiệp vụ: xử lý packet tấn công vật lý của người chơi lên người chơi.
 	public void ProcessPhysicalPlayerAttack(object parameter)
 		{
 			try
@@ -39,6 +40,7 @@ namespace loginServer
 	// Nghiệp vụ: xử lý packet tấn công vật lý lên quái vật.
 	// Nghiệp vụ: xử lý packet đòn đánh vật lý nhằm vào quái vật.
 	// Nghiệp vụ: xử lý packet đòn đánh vật lý lên quái vật qua kênh AT.
+	// Nghiệp vụ: xử lý packet tấn công vật lý của người chơi lên quái vật.
 	public void ProcessPhysicalMonsterAttack(object parameter)
 		{
 			try
@@ -57,6 +59,7 @@ namespace loginServer
 	// Nghiệp vụ: xử lý biến thể thứ nhất của packet tấn công vật lý lên quái vật.
 	// Nghiệp vụ: xử lý biến thể thứ nhất của packet đòn đánh vật lý lên quái vật.
 	// Nghiệp vụ: xử lý biến thể thứ nhất của đòn đánh vật lý lên quái vật.
+	// Nghiệp vụ: xử lý biến thể thứ nhất của packet tấn công vật lý lên quái vật.
 	public void ProcessPhysicalMonsterAttackVariant1(object parameter)
 		{
 			try
@@ -75,6 +78,7 @@ namespace loginServer
 	// Nghiệp vụ: xử lý packet tấn công khí công lên quái vật.
 	// Nghiệp vụ: xử lý packet đòn đánh phép nhằm vào quái vật.
 	// Nghiệp vụ: xử lý packet đòn đánh phép lên quái vật qua kênh AT.
+	// Nghiệp vụ: xử lý packet tấn công phép lên quái vật.
 	public void ProcessMagicMonsterAttack(object parameter)
 		{
 			try
@@ -93,6 +97,7 @@ namespace loginServer
 	// Nghiệp vụ: xử lý biến thể thứ nhất của packet tấn công khí công lên quái vật.
 	// Nghiệp vụ: xử lý biến thể phép thứ nhất nhằm vào quái vật.
 	// Nghiệp vụ: xử lý biến thể phép thứ nhất lên quái vật.
+	// Nghiệp vụ: xử lý biến thể thứ nhất của packet tấn công phép lên quái vật.
 	public void ProcessMagicMonsterAttackVariant1(object parameter)
 		{
 			try
@@ -111,6 +116,7 @@ namespace loginServer
 		// Nghiệp vụ: xử lý biến thể thứ hai của packet tấn công khí công lên quái vật.
 		// Nghiệp vụ: xử lý biến thể phép thứ hai nhằm vào quái vật.
 		// Nghiệp vụ: xử lý biến thể phép thứ hai lên quái vật.
+		// Nghiệp vụ: xử lý biến thể thứ hai của packet tấn công phép lên quái vật.
 		public void ProcessMagicMonsterAttackVariant2(object parameter)
 		{
 			try
@@ -129,6 +135,7 @@ namespace loginServer
 		// Nghiệp vụ: xử lý biến thể thứ ba của packet tấn công khí công lên quái vật.
 		// Nghiệp vụ: xử lý biến thể phép thứ ba nhằm vào quái vật.
 		// Nghiệp vụ: xử lý biến thể phép thứ ba lên quái vật.
+		// Nghiệp vụ: xử lý biến thể thứ ba của packet tấn công phép lên quái vật.
 		public void ProcessMagicMonsterAttackVariant3(object parameter)
 		{
 			try
@@ -147,6 +154,7 @@ namespace loginServer
 		// Nghiệp vụ: xử lý biến thể thứ tư của packet tấn công khí công lên quái vật.
 		// Nghiệp vụ: xử lý biến thể phép thứ tư nhằm vào quái vật.
 		// Nghiệp vụ: xử lý biến thể phép thứ tư lên quái vật.
+		// Nghiệp vụ: xử lý biến thể thứ tư của packet tấn công phép lên quái vật.
 		public void ProcessMagicMonsterAttackVariant4(object parameter)
 		{
 			try
@@ -165,6 +173,7 @@ namespace loginServer
 		// Nghiệp vụ: xử lý biến thể thứ năm của packet tấn công khí công lên quái vật.
 		// Nghiệp vụ: xử lý biến thể phép thứ năm nhằm vào quái vật.
 		// Nghiệp vụ: xử lý biến thể phép thứ năm lên quái vật.
+		// Nghiệp vụ: xử lý biến thể thứ năm của packet tấn công phép lên quái vật.
 		public void ProcessMagicMonsterAttackVariant5(object parameter)
 		{
 			try
@@ -183,6 +192,7 @@ namespace loginServer
 		// Nghiệp vụ: xử lý packet tấn công khí công của người chơi.
 		// Nghiệp vụ: xử lý packet đòn đánh phép nhằm vào người chơi.
 	// Nghiệp vụ: xử lý packet đòn đánh phép lên người chơi qua kênh AT.
+	// Nghiệp vụ: xử lý packet tấn công phép của người chơi lên người chơi.
 	public void ProcessMagicPlayerAttack(object parameter)
 		{
 			try

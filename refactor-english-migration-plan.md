@@ -5997,3 +5997,9 @@ Exit criteria:
 - Scope: migrated 22 movement callers across death recovery, faction war, command movement and map configuration to documented English APIs.
 - Compatibility: preserved coordinate expressions, map IDs, command packet payloads, movement ordering, Chinese compatibility and all SQL/schema, protocol, packet and Lua surfaces.
 - Verification: audited caller count, bridge direction, comments, recursion, overload/collision risks and paired Debug|x86 builds.
+
+### LoginServer English API documentation canonicalization I
+
+- Scope: documented 20 English implementation methods across attack processing, authentication, server selection, session hand-off and announcements.
+- Compatibility: retained all Chinese entrypoints as `wrapper tương thích`; changed no logic, SQL/schema, inter-server command, packet payload/opcode or Lua export.
+- Verification: audited English-to-Chinese wrapper direction, method comments, overload/collision risks and paired Debug|x86 builds.
