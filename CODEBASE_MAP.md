@@ -164,3 +164,9 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - GS `RxjhServer.DbClss.RxjhClass` contains the larger shared persistence API and already exposes English canonical methods with Chinese compatibility wrappers for the migrated surface.
 - LoginServer `loginServer.DbClss.RxjhClass` currently shares the `UpdateLoginIp` contract; its caller in `Player.cs` uses the English canonical method. Other GS-only DB methods must not be invented in LoginServer without a matching business contract.
 - This checkpoint preserves SQL text, stored procedure names, table/column names, and database targets. The next batch must select a real shared GS/LS contract or a clearly bounded GS-only business cluster.
+
+# Audit 2026-08-31: LoginServer session surface
+
+- `World.cs` Chinese-named session, server-query, kick, login, logout, and server-switch methods are compatibility wrappers over English canonical methods.
+- `Process狮子吼Queue` is retained as a compatibility entry point because it is mixed Chinese/English and may be reached by legacy dispatch; it delegates one-way to `ProcessServerShoutQueue`.
+- Timer, packet, and protocol-facing names remain protected; no payload, opcode, or dispatch string was changed.

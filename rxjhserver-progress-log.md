@@ -3366,3 +3366,9 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Đã xác nhận `Player.cs` của LoginServer gọi `UpdateLoginIp` English canonical.
 - Các API DB chỉ tồn tại ở GS được phân loại là GS-only, không đồng bộ giả sang LS.
 - Chưa đổi mã trong checkpoint này; mục tiêu là khóa contract và tránh refactor sai phạm vi.
+
+# 2026-08-31 - LoginServer World session audit
+
+- Đã audit các wrapper session/handoff/query/kick trong `World.cs` của LoginServer.
+- Đã xác nhận hướng gọi là Chinese wrapper -> English canonical, không có recursion ngược.
+- Các entry point timer/packet/protocol được giữ nguyên để bảo toàn dispatch runtime.

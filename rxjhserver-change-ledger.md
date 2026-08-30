@@ -3540,3 +3540,8 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 - Scope: GS/LoginServer DB API parity review.
 - Result: no protocol, SQL, schema, packet, Lua, or reflection surface changed.
 - Decision: retain existing English canonical and Chinese compatibility wrappers; do not manufacture LoginServer counterparts for GS-only persistence methods.
+
+# 2026-08-31 - LoginServer session audit
+
+- Audited `World.cs` session and hand-off compatibility surface.
+- No code or protocol payload changed; retained legacy entry points and verified one-way wrapper intent.
