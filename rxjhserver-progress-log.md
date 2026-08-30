@@ -2692,3 +2692,4 @@ GS NetState connection-mode backing state canonicalization I: renamed four GS co
 GS NetState authentication and hand-off state canonicalization I: moved five GS connection state values to private English storage; retained Chinese compatibility properties and paired GS/LS Debug|x86 builds passed.
 LoginServer SockClient connection backing state canonicalization I: renamed server-ID, running and disposal backing fields to English; preserved packet methods and paired GS/LS Debug|x86 builds passed.
 LoginServer World shout queue state canonicalization I: moved shout queue/ID/limit storage to English with Chinese compatibility properties; paired GS/LS Debug|x86 builds passed.
+LoginServer connection configuration backing state canonicalization I: moved five port/retry/socket policy values to English storage; preserved Chinese INI keys and paired GS/LS Debug|x86 builds passed.

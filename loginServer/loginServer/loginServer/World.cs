@@ -56,9 +56,11 @@ namespace loginServer
 
 		public static int AtPort = 55980;
 
-		public static int 游戏登陆服务器端口 = 1300;
+		// Nghiệp vụ: lưu cổng LoginServer chính nhận kết nối game client.
+		private static int _gameLoginPort = 1300;
 
-		public static int 游戏登陆服务器端口1 = 1300;
+		// Nghiệp vụ: lưu cổng LoginServer phụ dùng khi chuyển tuyến kết nối.
+		private static int _secondaryGameLoginPort = 1300;
 
 		public static int 游戏登陆端口最大连接数 = 100;
 
@@ -82,11 +84,14 @@ namespace loginServer
 
 		public static string 解地区 = "";
 
-		public static int 自动连接时间 = 10000;
+		// Nghiệp vụ: khoảng thời gian tự động thử lại kết nối tới GS.
+		private static int _connectionRetryMilliseconds = 10000;
 
-		public static bool 主Socket = false;
+		// Nghiệp vụ: trạng thái listener socket chính của LoginServer.
+		private static bool _primarySocketEnabled = false;
 
-		public static bool 断开连接 = true;
+		// Nghiệp vụ: chính sách ngắt phiên khi kết nối không hợp lệ.
+		private static bool _disconnectOnInvalidSession = true;
 
 		public static bool 加入过滤列表 = true;
 
@@ -122,6 +127,17 @@ namespace loginServer
 
 		public static string 服务器名;
 
+		// wrapper tương thích cho cổng LoginServer chính legacy.
+		public static int 游戏登陆服务器端口 { get => _gameLoginPort; set => _gameLoginPort = value; }
+		// wrapper tương thích cho cổng LoginServer phụ legacy.
+		public static int 游戏登陆服务器端口1 { get => _secondaryGameLoginPort; set => _secondaryGameLoginPort = value; }
+		// wrapper tương thích cho chu kỳ retry kết nối legacy.
+		public static int 自动连接时间 { get => _connectionRetryMilliseconds; set => _connectionRetryMilliseconds = value; }
+		// wrapper tương thích cho trạng thái socket chính legacy.
+		public static bool 主Socket { get => _primarySocketEnabled; set => _primarySocketEnabled = value; }
+		// wrapper tương thích cho chính sách ngắt kết nối legacy.
+		public static bool 断开连接 { get => _disconnectOnInvalidSession; set => _disconnectOnInvalidSession = value; }
+
 		// wrapper tương thích cho hàng đợi shout legacy.
 		public static Queue 狮子吼List { get => _lionRoarQueue; set => _lionRoarQueue = value; }
 		// wrapper tương thích cho mã shout legacy.
@@ -141,10 +157,10 @@ namespace loginServer
 		public static string IpBlockRange { get => 封IP段; set => 封IP段 = value; }
 		public static string UnblockedRegionList { get => 解地区; set => 解地区 = value; }
 		public static int[] RegionLineStates { get => 分区线路状态; set => 分区线路状态 = value; }
-		public static int ConnectionRetryMilliseconds { get => 自动连接时间; set => 自动连接时间 = value; }
+		public static int ConnectionRetryMilliseconds { get => _connectionRetryMilliseconds; set => _connectionRetryMilliseconds = value; }
 		// Nghiệp vụ: bật tắt các kênh socket và chính sách ngắt kết nối.
-		public static bool PrimarySocketEnabled { get => 主Socket; set => 主Socket = value; }
-		public static bool DisconnectOnInvalidSession { get => 断开连接; set => 断开连接 = value; }
+		public static bool PrimarySocketEnabled { get => _primarySocketEnabled; set => _primarySocketEnabled = value; }
+		public static bool DisconnectOnInvalidSession { get => _disconnectOnInvalidSession; set => _disconnectOnInvalidSession = value; }
 		public static bool AddToFilterList { get => 加入过滤列表; set => 加入过滤列表 = value; }
 		public static bool CloseSocketOnError { get => 关闭连接; set => 关闭连接 = value; }
 		// Nghiệp vụ: cấu hình kiểm tra và xử lý multi-login.
@@ -161,9 +177,9 @@ namespace loginServer
 		// Nghiệp vụ: cổng kết nối máy chủ AT.
 		public static int AtServerPort { get => AtPort; set => AtPort = value; }
 		// Nghiệp vụ: cổng đăng nhập game server chính.
-		public static int GameLoginPort { get => 游戏登陆服务器端口; set => 游戏登陆服务器端口 = value; }
+		public static int GameLoginPort { get => _gameLoginPort; set => _gameLoginPort = value; }
 		// Nghiệp vụ: cổng đăng nhập game server phụ.
-		public static int SecondaryGameLoginPort { get => 游戏登陆服务器端口1; set => 游戏登陆服务器端口1 = value; }
+		public static int SecondaryGameLoginPort { get => _secondaryGameLoginPort; set => _secondaryGameLoginPort = value; }
 		// Nghiệp vụ: giới hạn số thông báo kiểu hét được phát trong hệ thống.
 		public static int LionRoarLimit { get => _lionRoarMaxCount; set => _lionRoarMaxCount = value; }
 		// Nghiệp vụ: phiên bản cấu hình/protocol của LoginServer.
@@ -191,11 +207,11 @@ namespace loginServer
 		// Nghiệp vụ: địa chỉ IP mặc định của game server.
 		public static string GameServerIp { get => 游戏服务器IP; set => 游戏服务器IP = value; }
 		// Nghiệp vụ: khoảng thời gian tự động kết nối lại server.
-		public static int ConnectionInterval { get => 自动连接时间; set => 自动连接时间 = value; }
+		public static int ConnectionInterval { get => _connectionRetryMilliseconds; set => _connectionRetryMilliseconds = value; }
 		// Nghiệp vụ: trạng thái socket chính của LoginServer.
-		public static bool MainSocketEnabled { get => 主Socket; set => 主Socket = value; }
+		public static bool MainSocketEnabled { get => _primarySocketEnabled; set => _primarySocketEnabled = value; }
 		// Nghiệp vụ: cho phép đóng kết nối khi phiên không hợp lệ.
-		public static bool DisconnectEnabled { get => 断开连接; set => 断开连接 = value; }
+		public static bool DisconnectEnabled { get => _disconnectOnInvalidSession; set => _disconnectOnInvalidSession = value; }
 		// Nghiệp vụ: cho phép thêm người chơi vào danh sách lọc.
 		public static bool FilterListEnabled { get => 加入过滤列表; set => 加入过滤列表 = value; }
 		// Nghiệp vụ: cho phép đóng socket khi xử lý lỗi kết nối.
