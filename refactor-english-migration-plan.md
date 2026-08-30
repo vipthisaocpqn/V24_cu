@@ -5545,6 +5545,11 @@ Exit criteria:
 - Scope: renamed three internal `SockClient` backing fields for server ID, running state and disposal state to English; preserved the existing English connection properties and packet methods.
 - Compatibility: preserved Chinese legacy methods/properties, inter-server command strings, frame/payload layout, SQL/schema and Lua exports.
 - Verification: audited property-to-field mapping, lifecycle callers, wrapper direction, overloads and paired Debug|x86 builds.
+### LoginServer player hand-off packet state canonicalization I
+
+- Scope: renamed the LoginServer `playerS` hand-off packet backing field to English and kept both legacy Chinese access paths over the same storage.
+- Compatibility: preserved `封包换线` as explicit `wrapper tương thích`, hand-off command text, packet payload order, SQL/schema and Lua exports.
+- Verification: audited zero old backing-field residue, property mapping, caller usage, wrapper direction and paired Debug|x86 builds.
 ### LoginServer World shout queue state canonicalization I
 
 - Scope: moved shout queue, shout sequence ID and shout queue limit storage to private English fields; retained English canonical properties for runtime callers.

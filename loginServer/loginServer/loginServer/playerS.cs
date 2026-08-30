@@ -97,7 +97,8 @@ namespace loginServer
 
 		private ParameterizedThreadStart _startPhysicalMonsterAttack1;
 
-		public int _封包换线;
+		// Nghiệp vụ: lưu cờ packet dùng trong quy trình hand-off chuyển server.
+		private int _packetServerSwitchFlag;
 
 		public string UserId
 		{
@@ -135,15 +136,16 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích cho cờ packet hand-off legacy.
 		public int 封包换线
 		{
 			get
 			{
-				return _封包换线;
+				return _packetServerSwitchFlag;
 			}
 			set
 			{
-				_封包换线 = value;
+				_packetServerSwitchFlag = value;
 			}
 		}
 
@@ -221,7 +223,7 @@ namespace loginServer
 
 		// Nghiệp vụ: English aliases cho state phiên, giữ field legacy làm backing state.
 		// Nghiệp vụ: trạng thái packet yêu cầu chuyển server của phiên người chơi.
-		public int PacketServerSwitch { get => _封包换线; set => _封包换线 = value; }
+		public int PacketServerSwitch { get => _packetServerSwitchFlag; set => _packetServerSwitchFlag = value; }
 		// Nghiệp vụ: tên nhân vật/tài khoản dùng trong các bước hand-off.
 		public string UserName { get => userName; set => userName = value; }
 		// Nghiệp vụ: định danh tài khoản dùng xuyên suốt phiên LoginServer.
@@ -749,7 +751,7 @@ namespace loginServer
 		// Nghiệp vụ: lưu trạng thái đang chuyển server của phiên hand-off.
 		public int ServerSwitchState { get => _isServerSwitching; set => _isServerSwitching = value; }
 		// Nghiệp vụ: lưu cờ packet chuyển server theo hợp đồng giao tiếp hiện hữu.
-		public int PacketServerSwitchFlag { get => _封包换线; set => _封包换线 = value; }
+		public int PacketServerSwitchFlag { get => _packetServerSwitchFlag; set => _packetServerSwitchFlag = value; }
 
 		// wrapper tương thích cho caller legacy bắt đầu chuyển line.
 		// wrapper tương thích cho API bắt đầu chuyển line legacy.
