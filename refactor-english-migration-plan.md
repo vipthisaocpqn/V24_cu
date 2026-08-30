@@ -5172,3 +5172,8 @@ Exit criteria:
 - Compatibility: Chinese methods remain one-way `wrapper tương thích`; SQL/table identifiers and packet/Lua surfaces remain unchanged.
 - Verification: wrapper direction/recursion, substring collision and paired Debug|x86 builds passed; seven legacy trade-time callers still intentionally use the wrapper pending the next caller-migration slice.
 - Follow-up: all seven GS item-lock callers now use `GetItemLastTradeTime`; only the Chinese compatibility wrapper remains.
+### GS equipment attribute workflow canonicalization I
+
+- Scope: canonicalized ten `PlayersBes` equipment/stat methods, including guild level, orb, pet, flower-orb, blood-stone QiGong, collection, PVP and display workflows; migrated internal callers to English.
+- Compatibility: Chinese entrypoints remain one-way `wrapper tương thích`; SQL identifiers, packet hex/payload and runtime protocol strings remain unchanged.
+- Verification: English method comments, wrapper direction/recursion, overload/collision and caller residue audited; paired Debug|x86 builds passed.

@@ -10518,11 +10518,12 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 更新门派等级(string 帮主)
+	// Cập nhật cấp bang hội dựa trên bang chủ trong dữ liệu máy chủ.
+	public void UpdateGuildLevel(string guildMaster)
 	{
 		try
 		{
-			DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_Guild  WHExE  G_Master  ='" + 帮主 + "'");
+			DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_Guild  WHExE  G_Master  ='" + guildMaster + "'");
 			if (dBToDataTable == null)
 			{
 				return;
@@ -10559,7 +10560,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 计算宝珠物品追加属性(int FLD_xESIDE2, int 位置, int 强化等级)
+	// Tính các thuộc tính cộng thêm của trang bị ngọc theo ô và cấp cường hóa.
+	public void CalculateOrbAdditionalAttributes(int FLD_xESIDE2, int 位置, int 强化等级)
 	{
 		switch (FLD_xESIDE2)
 		{
@@ -10680,7 +10682,8 @@ public class PlayersBes : 气功属性
 		return World.PVP装备.TryGetValue(pid, out value) && value.物品等级 == level;
 	}
 
-	public void 计算杂货行囊收录加成()
+	// Tính bonus sưu tầm từ các vật phẩm tạp hóa trong hành trang.
+	public void CalculateMiscCollectionBonus()
 	{
 		foreach (ItmeClass value in World.Itme.Values)
 		{
@@ -10698,7 +10701,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 披风收录加成()
+	// Tính bonus sưu tầm từ bộ sưu tập áo choàng của nhân vật.
+	public void CalculateCloakCollectionBonus()
 	{
 		foreach (ItmeClass value in World.Itme.Values)
 		{
@@ -10722,7 +10726,8 @@ public class PlayersBes : 气功属性
 		return World.Itme.TryGetValue(pid, out value) && value.FLD_XW == wx;
 	}
 
-	public void PVP首饰加成()
+	// Tính thuộc tính cộng thêm của trang sức PVP đang trang bị.
+	public void CalculatePvpAccessoryBonus()
 	{
 		int num = 0;
 		int num2 = 0;
@@ -11276,7 +11281,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 更新宝珠属性显示()
+	// Tạo và gửi packet hiển thị thuộc tính ngọc, giữ nguyên payload hiện hữu.
+	public void UpdateOrbAttributeDisplay()
 	{
 		string hex = "AA55DE0042011205D80001002100000009000D0000000000000000000000000000001F000000000000000000000000002300000009000D00000000000000000000000000000016000000000000000000000000002300000009000D00000000000000000000000000000016000000000000000000000000002000000009000D00000000000000000000002300000000000000000000000000000000002400000009000D00000000000000000000000000000016000000000000000000000000002200000009000D00000000000000000000000000000016000000000000000000000055AA";
 		byte[] array = Converter.hexStringToByte(hex);
@@ -11440,7 +11446,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void PVP装备加成()
+	// Tính thuộc tính cộng thêm của bộ trang bị PVP hiện tại.
+	public void CalculatePvpEquipmentBonus()
 	{
 		int num = 0;
 		int num2 = 0;
@@ -12846,7 +12853,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 计算灵宠增加属性(LoaiVatPham 物品)
+	// Tính thuộc tính cộng thêm của vật phẩm trang bị linh thú.
+	public void CalculatePetAdditionalAttributes(LoaiVatPham 物品)
 	{
 		long get物品ID = 物品.Get物品ID;
 		long num = get物品ID;
@@ -13555,7 +13563,8 @@ public class PlayersBes : 气功属性
 		FLD_TrangBi_Them_PhongThu += 物品.ItemDefense;
 	}
 
-	public void 计算花珠增加属性(LoaiVatPham 物品)
+	// Tính thuộc tính cộng thêm của vật phẩm hoa châu.
+	public void CalculateFlowerOrbAttributes(LoaiVatPham 物品)
 	{
 		long get物品ID = 物品.Get物品ID;
 		long num = get物品ID - 1900001;
@@ -13667,7 +13676,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 计算装备热血追加气功(LoaiVatPham 物品)
+	// Tính khí công cộng thêm từ các thuộc tính huyết thạch trên trang bị.
+	public void CalculateBloodEquipmentQiGong(LoaiVatPham 物品)
 	{
 		foreach (热血石加成 value in 物品.物品属性_热血石加成.Values)
 		{
@@ -14744,7 +14754,7 @@ public class PlayersBes : 气功属性
 					continue;
 				}
 				FLD_TrangBi_Them_ThucTinh = 0;
-				计算宝珠物品追加属性(TrangBiDaMacTrongO[i].FLD_xESIDE2, i, TrangBiDaMacTrongO[i].FLD_强化数量);
+				CalculateOrbAdditionalAttributes(TrangBiDaMacTrongO[i].FLD_xESIDE2, i, TrangBiDaMacTrongO[i].FLD_强化数量);
 				switch (i)
 				{
 				case 0:
@@ -14811,7 +14821,7 @@ public class PlayersBes : 气功属性
 				FLD_TrangBi_ThemPhanTram_ChienLuc += TrangBiDaMacTrongO[i].PlayerCombatPowerPercent;
 				if (value.FLD_xESIDE2 == 16)
 				{
-					计算灵宠增加属性(TrangBiDaMacTrongO[i]);
+					CalculatePetAdditionalAttributes(TrangBiDaMacTrongO[i]);
 				}
 				if (TrangBiDaMacTrongO[i].FLD_xESIDE2 == 1)
 				{
@@ -15193,7 +15203,7 @@ public class PlayersBes : 气功属性
 					FLD_TrangBi_Them_GoldTheoPhanTram += (double)TrangBiDaMacTrongO[i].MoneyGainBonus * 0.01;
 					FLD_TrangBi_Them_KinhNghiemTheoPhanTram += (double)TrangBiDaMacTrongO[i].ExperienceGainBonus * 0.01;
 					FLD_TrangBi_Them_Giam_KinhNghiemMatKhiChet += (double)TrangBiDaMacTrongO[i].DeathExperienceLossxeduction * 0.01;
-					计算装备热血追加气功(TrangBiDaMacTrongO[i]);
+					CalculateBloodEquipmentQiGong(TrangBiDaMacTrongO[i]);
 					if (TrangBiDaMacTrongO[i].ItemId != 26900772 && TrangBiDaMacTrongO[i].ItemId != 16900772 && TrangBiDaMacTrongO[i].ItemId != 26920772)
 					{
 						if (TrangBiDaMacTrongO[i].ItemId != 16920772)
@@ -15209,7 +15219,7 @@ public class PlayersBes : 气功属性
 					break;
 				case 26:
 					{
-						计算花珠增加属性(TrangBiDaMacTrongO[i]);
+						CalculateFlowerOrbAttributes(TrangBiDaMacTrongO[i]);
 						break;
 					}
 					IL_26f4:
@@ -15334,13 +15344,13 @@ public class PlayersBes : 气功属性
 				计算星套装追加属性(num2);
 			}
 			检查武器属性符();
-			PVP首饰加成();
-			PVP装备加成();
-			披风收录加成();
-			计算杂货行囊收录加成();
+			CalculatePvpAccessoryBonus();
+			CalculatePvpEquipmentBonus();
+			CalculateCloakCollectionBonus();
+			CalculateMiscCollectionBonus();
 		}
 		RecalculateQiGongStats();
-		更新宝珠属性显示();
+			UpdateOrbAttributeDisplay();
 	}
 
 	public void 计算人物制作等级()
@@ -25324,16 +25334,26 @@ public class PlayersBes : 气功属性
 	public bool 检查物品系统2(LoaiVatPham item, 装备检测类 inspection) => ValidateItemSystem(item, inspection);
 	// Nghiệp vụ: lưu bản ghi nhận gói nạp tiền theo cấp.
 	public void SaveRechargeGiftClaimRecord(int tier) => 保存充值礼包领取记录(tier);
-	// Nghiệp vụ: cập nhật cấp môn phái theo tên bang chủ.
-	public void UpdateGuildLevel(string guildMaster) => 更新门派等级(guildMaster);
-	// Nghiệp vụ: tính thuộc tính cộng thêm của bảo châu.
-	public void CalculateOrbAdditionalAttributes(int sideAttribute, int slot, int enhancementLevel) => 计算宝珠物品追加属性(sideAttribute, slot, enhancementLevel);
-	// Nghiệp vụ: tính thuộc tính cộng thêm của linh sủng.
-	public void CalculatePetAdditionalAttributes(LoaiVatPham item) => 计算灵宠增加属性(item);
-	// Nghiệp vụ: tính thuộc tính cộng thêm của hoa châu.
-	public void CalculateFlowerOrbAttributes(LoaiVatPham item) => 计算花珠增加属性(item);
-	// Nghiệp vụ: tính khí công cộng thêm cho trang bị nhiệt huyết.
-	public void CalculateBloodEquipmentQiGong(LoaiVatPham item) => 计算装备热血追加气功(item);
+	// wrapper tương thích cho caller legacy cập nhật cấp môn phái.
+	public void 更新门派等级(string guildMaster) => UpdateGuildLevel(guildMaster);
+	// wrapper tương thích cho caller legacy tính thuộc tính bảo châu.
+	public void 计算宝珠物品追加属性(int sideAttribute, int slot, int enhancementLevel) => CalculateOrbAdditionalAttributes(sideAttribute, slot, enhancementLevel);
+	// wrapper tương thích cho caller legacy tính thuộc tính linh sủng.
+	public void 计算灵宠增加属性(LoaiVatPham item) => CalculatePetAdditionalAttributes(item);
+	// wrapper tương thích cho caller legacy tính thuộc tính hoa châu.
+	public void 计算花珠增加属性(LoaiVatPham item) => CalculateFlowerOrbAttributes(item);
+	// wrapper tương thích cho caller legacy tính khí công trang bị nhiệt huyết.
+	public void 计算装备热血追加气功(LoaiVatPham item) => CalculateBloodEquipmentQiGong(item);
+	// wrapper tương thích cho caller legacy tính bonus tạp hóa trong hành trang.
+	public void 计算杂货行囊收录加成() => CalculateMiscCollectionBonus();
+	// wrapper tương thích cho caller legacy tính bonus áo choàng.
+	public void 披风收录加成() => CalculateCloakCollectionBonus();
+	// wrapper tương thích cho caller legacy tính bonus trang sức PVP.
+	public void PVP首饰加成() => CalculatePvpAccessoryBonus();
+	// wrapper tương thích cho caller legacy cập nhật hiển thị bảo châu.
+	public void 更新宝珠属性显示() => UpdateOrbAttributeDisplay();
+	// wrapper tương thích cho caller legacy tính bonus trang bị PVP.
+	public void PVP装备加成() => CalculatePvpEquipmentBonus();
 	// Nghiệp vụ: tính thuộc tính theo số lượng mảnh của bộ sao.
 	public void CalculateStarSetAttributes(int pieceCount) => 计算星套装追加属性(pieceCount);
 	// Nghiệp vụ: gửi icon thay đổi lực chiến PVP.

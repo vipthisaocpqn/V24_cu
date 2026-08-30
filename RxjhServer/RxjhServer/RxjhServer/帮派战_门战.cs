@@ -363,7 +363,7 @@ public class 帮派战_门战
 									{
 										int player_Job = players.Player_Job;
 										int player_Zx = players.Player_Zx;
-										players.更新门派等级(players.UserName);
+										players.UpdateGuildLevel(players.UserName);
 										xxjhClass.Set帮派荣誉数据(value6.申请帮派名称, value6.帮派门主, value6.等级, player_Job, player_Zx, value6.当前分数, World.MaPhanKhu);
 										World.胜利帮派ID = value6.申请帮派ID;
 										text = value6.申请帮派名称;

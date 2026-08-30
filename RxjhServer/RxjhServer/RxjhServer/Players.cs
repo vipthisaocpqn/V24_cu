@@ -62835,7 +62835,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					SuDungVatPham(num2, num3, 1);
 					DBA.ExeSqlCommand($"UPDATE TBL_XWWL_Guild SET 门派武勋=门派武勋+5000,名声=名声+3,胜=胜+1 WHExE ID='{base.Id_BangHoi}'");
-					更新门派等级(base.UserName);
+					UpdateGuildLevel(base.UserName);
 					SendSystemMessage("帮派胜利点数+1,帮派武勋+5000,帮派声望+3", 50, "");
 				}
 				else
