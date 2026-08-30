@@ -2631,3 +2631,4 @@ GS warehouse transfer caller migration II: migrated 14 internal callers to Engli
 LoginServer hand-off state caller migration I: migrated five internal `SockClient` callers to `PacketServerSwitchFlag`; retained the legacy property and preserved the `用户换线登陆` payload contract; paired GS/LS Debug|x86 builds passed.
 GS item attribute state canonicalization I: canonicalized four `Itimesx` state properties and updated the constructor to call `ParseAttributeStage`; Chinese compatibility members and byte parsing contract preserved; paired builds passed.
 GS configuration API canonicalization I: canonicalized 11 feature flags through English backing-field properties and added `PetExperienceRate`; Chinese fields and legacy typo alias preserved; paired builds passed.
+GS lottery reward state canonicalization I: canonicalized four reward-state properties and retained Chinese wrappers; lottery selection and reward behavior unchanged; paired builds passed.

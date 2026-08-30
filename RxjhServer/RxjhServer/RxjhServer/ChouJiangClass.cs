@@ -141,53 +141,23 @@ public class ChouJiangClass
 		}
 	}
 
-	public int 是否提示
-	{
-		get
-		{
-			return _noticeEnabled;
-		}
-		set
-		{
-			_noticeEnabled = value;
-		}
-	}
+	// Nghiệp vụ: xác định kết quả xổ số có được phát thông báo hay không.
+	public int NoticeEnabled { get => _noticeEnabled; set => _noticeEnabled = value; }
+	// Nghiệp vụ: xác định vật phẩm trúng thưởng có bị ràng buộc hay không.
+	public int BindingEnabled { get => _bindingEnabled; set => _bindingEnabled = value; }
+	// Nghiệp vụ: xác định phần thưởng có được hiển thị cho người chơi hay không.
+	public int DisplayEnabled { get => _displayEnabled; set => _displayEnabled = value; }
+	// Nghiệp vụ: lưu số ngày sử dụng của phần thưởng xổ số.
+	public int UsageDays { get => _usageDays; set => _usageDays = value; }
 
-	public int 是否绑定
-	{
-		get
-		{
-			return _bindingEnabled;
-		}
-		set
-		{
-			_bindingEnabled = value;
-		}
-	}
-
-	public int 是否展示
-	{
-		get
-		{
-			return _displayEnabled;
-		}
-		set
-		{
-			_displayEnabled = value;
-		}
-	}
-
-	public int 使用天数
-	{
-		get
-		{
-			return _usageDays;
-		}
-		set
-		{
-			_usageDays = value;
-		}
-	}
+	// wrapper tương thích cho cờ thông báo lottery legacy.
+	public int 是否提示 { get => NoticeEnabled; set => NoticeEnabled = value; }
+	// wrapper tương thích cho cờ ràng buộc phần thưởng legacy.
+	public int 是否绑定 { get => BindingEnabled; set => BindingEnabled = value; }
+	// wrapper tương thích cho cờ hiển thị phần thưởng legacy.
+	public int 是否展示 { get => DisplayEnabled; set => DisplayEnabled = value; }
+	// wrapper tương thích cho số ngày sử dụng legacy.
+	public int 使用天数 { get => UsageDays; set => UsageDays = value; }
 
 	public int FLD_NUMBEx
 	{

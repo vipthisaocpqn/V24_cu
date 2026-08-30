@@ -5249,3 +5249,8 @@ Exit criteria:
 - Scope: made 11 feature-configuration properties use English canonical backing-field access and added the corrected `PetExperienceRate` name.
 - Compatibility: retained all Chinese configuration properties and the misspelled `PetExperiencexate` alias; configuration values and bitmask behavior remain unchanged.
 - Verification: comment, alias direction, collision and paired Debug|x86 builds passed.
+### GS lottery reward state canonicalization I
+
+- Scope: canonicalized four reward-state properties as `NoticeEnabled`, `BindingEnabled`, `DisplayEnabled` and `UsageDays`.
+- Compatibility: retained Chinese properties as one-way `wrapper tương thích`; lottery selection and reward values are unchanged.
+- Verification: comment, wrapper direction, collision and paired Debug|x86 builds passed.
