@@ -5002,3 +5002,9 @@ Exit criteria:
 - Scope: canonicalized three DB history methods for currency changes, honor changes and login records.
 - Compatibility: retained Chinese APIs as explicit `wrapper tương thích`; SQL/table/column names, parameters, commands, packet data, schema and Lua exports are unchanged.
 - Verification: audited signatures, wrapper direction/recursion, overload/collision risk and SQL-literal invariance; paired Debug|x86 builds passed.
+
+### GS DB account/history caller migration I
+
+- Scope: migrated internal GS callers for currency, honor, login, security-code, online/offline-account and character-data APIs to their English canonical methods.
+- Compatibility: Chinese wrappers remain available for legacy/external callers; comments retain historical names where useful, with no SQL/schema, command, packet or Lua changes.
+- Verification: audited remaining code callers versus comments, wrapper recursion and signature resolution; paired Debug|x86 builds passed.

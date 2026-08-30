@@ -19471,14 +19471,14 @@ public class PlayersBes : 气功属性
 					BanAccount(720, Userid, "元宝为负数");
 				}
 				SendSystemMessage("ÐaÞ duÌng " + gold + " @Cash [" + DateTime.Now.ToString() + "].", 22, source ?? "");
-				xxjhClass.元宝记录(Userid, UserName, "减少", source, "元宝", gold, World.MaPhanKhu);
+				xxjhClass.RecordCurrencyChange(Userid, UserName, "减少", source, "元宝", gold, World.MaPhanKhu);
 				SaveGoldConsumption(gold, 1);
 			}
 			else
 			{
 				FLD_xXPIONT += gold;
 				SendSystemMessage("Nhâòn ðýõòc " + gold + " @Cash [" + DateTime.Now.ToString() + "].", 22, source ?? "");
-				xxjhClass.元宝记录(Userid, UserName, "增加", source, "元宝", gold, World.MaPhanKhu);
+				xxjhClass.RecordCurrencyChange(Userid, UserName, "增加", source, "元宝", gold, World.MaPhanKhu);
 			}
 		}
 		LuuDuLieuCash();
@@ -19491,7 +19491,7 @@ public class PlayersBes : 气功属性
 		{
 			FLD_xXPIONT += 元宝;
 			SendSystemMessage("推广返利,您获得" + 元宝 + "个元宝 [" + DateTime.Now.ToString() + "]。", 22, 来源 ?? "");
-			xxjhClass.元宝记录(Userid, UserName, "增加", 来源, "元宝", 元宝, World.MaPhanKhu);
+				xxjhClass.RecordCurrencyChange(Userid, UserName, "增加", 来源, "元宝", 元宝, World.MaPhanKhu);
 		}
 	}
 
@@ -19501,7 +19501,7 @@ public class PlayersBes : 气功属性
 		{
 			return;
 		}
-		DataTable dataTable = xxjhClass.得到上线账号(FLD_SPxEADExID.ToString());
+		DataTable dataTable = xxjhClass.GetOnlineAccounts(FLD_SPxEADExID.ToString());
 		if (dataTable == null || dataTable.Rows.Count <= 0)
 		{
 			return;
@@ -19592,7 +19592,7 @@ public class PlayersBes : 气功属性
 				num7 += num;
 			}
 			int rxpiontx = (int)dataTable.Rows[0]["FLD_xXPIONTX"];
-			xxjhClass.保存元宝数据(userid, num7, rxpiontx, num4, num5, players.UserName);
+			xxjhClass.SaveAccountCurrencyData(userid, num7, rxpiontx, num4, num5, players.UserName);
 		}
 		dataTable.Dispose();
 	}
@@ -19614,13 +19614,13 @@ public class PlayersBes : 气功属性
 			}
 			钻石消费存档(diamond, 1);
 			SendSystemMessage("消费" + diamond + "个钻石[" + DateTime.Now.ToString() + "]。", 22, source ?? "");
-			xxjhClass.元宝记录(Userid, UserName, "减少", source, "钻石", diamond, World.MaPhanKhu);
+				xxjhClass.RecordCurrencyChange(Userid, UserName, "减少", source, "钻石", diamond, World.MaPhanKhu);
 		}
 		else
 		{
 			FLD_xXPIONTX += diamond;
 			SendSystemMessage("获得" + diamond + "个钻石 [" + DateTime.Now.ToString() + "]。", 22, source ?? "");
-			xxjhClass.元宝记录(Userid, UserName, "增加", source, "钻石", diamond, World.MaPhanKhu);
+				xxjhClass.RecordCurrencyChange(Userid, UserName, "增加", source, "钻石", diamond, World.MaPhanKhu);
 		}
 		LuuDuLieuCash();
 	}
@@ -19660,7 +19660,7 @@ public class PlayersBes : 气功属性
 	public void 武勋消耗提示(int 数量, int 增加, string 来源)
 	{
 		string 类型 = ((增加 != 0) ? "增加" : "减少");
-		xxjhClass.武勋记录(Userid, UserName, 类型, 来源, "武勋", 数量, World.MaPhanKhu);
+		xxjhClass.RecordHonorChange(Userid, UserName, 类型, 来源, "武勋", 数量, World.MaPhanKhu);
 		byte[] array = Converter.hexStringToByte("AA5516008A02D218080013000000F0D8FFFF000000000000DA1F55AA");
 		if (增加 == 0)
 		{

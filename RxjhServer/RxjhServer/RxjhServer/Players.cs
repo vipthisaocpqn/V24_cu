@@ -781,7 +781,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			攻击器.Enabled = true;
 			if (base.CoHayKhongNguoiGia == 0)
 			{
-				xxjhClass.登陆记录(base.Userid, base.UserName, base.Client.ToString(), World.IDMayChu + "线登陆:元宝[" + base.FLD_xXPIONT + "]", World.MaPhanKhu);
+				xxjhClass.RecordLoginHistory(base.Userid, base.UserName, base.Client.ToString(), World.IDMayChu + "线登陆:元宝[" + base.FLD_xXPIONT + "]", World.MaPhanKhu);
 			}
 			result = true;
 			characterLoggedIn = true;
@@ -912,7 +912,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if (base.CoHayKhongNguoiGia == 0)
 				{
-					xxjhClass.登陆记录(base.Userid, base.UserName, base.Client.ToString(), logoutType, World.MaPhanKhu);
+					xxjhClass.RecordLoginHistory(base.Userid, base.UserName, base.Client.ToString(), logoutType, World.MaPhanKhu);
 				}
 				if (base.NhanVatToaDo_BanDo == 801 && World.HienTaiCoPhaiKenhTienTeKhong == 1)
 				{
@@ -30672,7 +30672,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					SendSystemMessage("游戏安全码码必须是由大于6位且小于9位的字母和数字组成，请重新输入!修改安全码 命令！~", 6, "系统提示");
 					return true;
 				}
-				xxjhClass.保存安全码数据(base.Userid, array[1].Trim());
+					xxjhClass.SaveAccountSecurityCode(base.Userid, array[1].Trim());
 				SendSystemMessage("修改安全码成功！！！当前新安全码[" + array[1].Trim() + "]请用记事本保存。", 6, "系统提示");
 				查登陆IP();
 			}
@@ -39380,14 +39380,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	public void 统计代理级别()
 	{
 		int num = 0;
-		DataTable dataTable = xxjhClass.得到下线账号(base.FLD_ID_QuangBa.ToString());
+					DataTable dataTable = xxjhClass.GetOfflineAccounts(base.FLD_ID_QuangBa.ToString());
 		if (dataTable != null)
 		{
 			if (dataTable.Rows.Count > 0)
 			{
 				for (int i = 0; i < dataTable.Rows.Count; i++)
 				{
-					DataTable dataTable2 = xxjhClass.得到人物数据ID(dataTable.Rows[i]["FLD_ID"].ToString());
+					DataTable dataTable2 = xxjhClass.GetCharacterDataByAccountId(dataTable.Rows[i]["FLD_ID"].ToString());
 					if (dataTable2 == null)
 					{
 						continue;

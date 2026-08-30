@@ -1686,7 +1686,7 @@ public class xWSXB : Form
 				players.NapTichLuy = int.Parse(textBox21.Text);
 				if (players.游戏安全码 != textBox22.Text)
 				{
-					xxjhClass.保存安全码数据(players.Userid, textBox22.Text.Trim());
+					xxjhClass.SaveAccountSecurityCode(players.Userid, textBox22.Text.Trim());
 				}
 				players.游戏安全码 = textBox22.Text;
 				players.LuuDuLieuNhanVat();
