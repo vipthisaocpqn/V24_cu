@@ -6724,6 +6724,11 @@ Exit criteria:
 - Compatibility: retained `交易人` as a `wrapper tương thích`; preserved partner references, trade state, packet/protocol, SQL/schema and Lua surfaces.
 - Verification: audited nested trade receiver resolution, null/lifecycle behavior and wrapper direction; paired GS/LS Debug|x86 builds passed.
 
+## Batch EA: GS faction-war business comments
+- Scope: normalized Vietnamese business comments for 20+ faction-war canonical methods and Chinese compatibility wrappers covering packet analysis, notices, scores, rankings and lifecycle state.
+- Compatibility: preserved all implementations, packet payload/opcodes/lengths, Chinese protocol strings, SQL/schema and Lua/API surfaces; wrappers remain one-way to English methods.
+- Verification: audited comment placement, wrapper direction, recursion, overload/collision residue and packet literals; paired GS/LS Debug|x86 builds passed.
+
 ## Batch DZ: GS World business comment normalization
 - Scope: replaced 24 generic comments around English canonical world/event/reward/configuration methods and their Chinese compatibility wrappers with Vietnamese business descriptions.
 - Compatibility: no method body, parameter, configuration key, packet/protocol, SQL/schema or Lua/API surface changed; wrapper direction remains one-way to English canonical methods.

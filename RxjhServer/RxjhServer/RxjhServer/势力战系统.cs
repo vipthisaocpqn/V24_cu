@@ -7,12 +7,12 @@ namespace xxjhServer;
 public class 势力战系统
 {
 	// wrapper tương thích cho API thời gian còn lại.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+	// Nghiệp vụ: chuyển lời gọi legacy sang method gửi thời gian còn lại chiến tranh thế lực.
 	public static void 发送势力战剩余时间(Players player, int 剩余时间) => SendFactionWarRemainingTime(player, 剩余时间);
 	// wrapper tương thích cho API loại người chơi ít tham gia.
 	public static void 发送势力战参与度低被踢出消息(Players player) => SendFactionWarLowParticipationKick(player);
 	// wrapper tương thích cho API packet thứ hạng đăng ký.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+	// Nghiệp vụ: chuyển lời gọi legacy sang method gửi thứ hạng đăng ký chiến tranh thế lực.
 	public static void 发送势力战第几名申请数据包(Players player) => SendFactionWarApplicationRankPacket(player);
 	// wrapper tương thích cho API số lượng đăng ký.
 	public static void 发送势力战申请人数(Players player) => SendFactionWarApplicationCounts(player);
@@ -35,7 +35,7 @@ public class 势力战系统
 	// wrapper tương thích cho số người và điểm chiến tranh.
 	public static void 发送势力战人数及分数(Players player) => SendFactionWarPlayersAndScore(player);
 	// wrapper tương thích cho thành tích chiến tranh.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+	// Nghiệp vụ: chuyển lời gọi legacy sang method gửi thành tích chiến tranh thế lực.
 	public static void 发送势力战战绩(Players player) => SendFactionWarRecord(player);
 	// wrapper tương thích cho dữ liệu PK tự động.
 	public static void 发送势力战自动开PK模式数据(Players player) => SendFactionWarAutoPkData(player);
@@ -48,6 +48,7 @@ public class 势力战系统
 	// Phân tích packet chiến tranh thế lực kiểu Phong Vân Đại Chiến.
 	// Nghiệp vụ: phân tích packet chiến đấu Phong Vân và điều phối xử lý tương ứng.
 	// Nghiệp vụ: phân tích packet chiến đấu chiến tranh thế lực.
+	// Nghiệp vụ: phân tích packet trận chiến thế lực và cập nhật trạng thái người chơi.
 	public static void AnalyzeFactionWarBattlePacket(Players player, byte[] data, int len)
 	{
 		try
@@ -71,6 +72,7 @@ public class 势力战系统
 	// Phân tích packet trạng thái và thao tác chiến tranh thế lực.
 	// Nghiệp vụ: phân tích packet thao tác và trạng thái chiến tranh thế lực.
 	// Nghiệp vụ: phân tích packet điều khiển chiến tranh thế lực.
+	// Nghiệp vụ: phân tích packet điều khiển chung của hệ thống chiến tranh thế lực.
 	public static void AnalyzeFactionWarPacket(Players player, byte[] packetData)
 	{
 		player.ModifyPacket(packetData, packetData.Length);
@@ -398,6 +400,7 @@ public class 势力战系统
 	// Gửi packet điều khiển giao diện hệ thống chiến tranh thế lực.
 	// Nghiệp vụ: gửi packet hệ thống chiến tranh thế lực theo loại thao tác.
 	// Nghiệp vụ: gửi packet hệ thống chiến tranh thế lực.
+	// Nghiệp vụ: gửi packet hệ thống chiến tranh thế lực theo loại lời mời và thông báo.
 	public static void SendFactionWarSystemPacket(Players player, int invitationType, int factionWarType, int messageType)
 	{
 		using 发包类 发包类 = new 发包类();
@@ -469,6 +472,7 @@ public class 势力战系统
 
 	// Nghiệp vụ: gửi thông báo đếm ngược trước khi chiến tranh thế lực bắt đầu.
 	// Nghiệp vụ: thông báo chiến tranh thế lực sắp bắt đầu.
+	// Nghiệp vụ: thông báo thời gian còn lại trước khi chiến tranh thế lực bắt đầu.
 	public static void SendFactionWarStartingSoon(Players player, int remainingSeconds)
 	{
 		try
@@ -488,6 +492,7 @@ public class 势力战系统
 	// Gửi số người và điểm hiện tại của chiến tranh thế lực.
 	// Nghiệp vụ: gửi số người tham gia và điểm hai phe chiến tranh thế lực.
 	// Nghiệp vụ: gửi danh sách người chơi và tỷ số chiến tranh thế lực.
+	// Nghiệp vụ: gửi số người tham gia và điểm hiện tại của chiến tranh thế lực.
 	public static void SendFactionWarPlayersAndScore(Players player)
 	{
 		byte[] array = Converter.hexStringToByte("AA552E000F2713222000010001000B00000001000000030000000500000005000000620F000000000000000000000000BD8455AA");
@@ -503,8 +508,9 @@ public class 势力战系统
 	}
 
 	// Gửi thành tích chiến tranh thế lực của người chơi.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+	// Nghiệp vụ: chuẩn hóa dữ liệu chiến tranh thế lực trước khi gửi tới client.
 	// Nghiệp vụ: gửi hồ sơ tham gia chiến tranh thế lực.
+	// Nghiệp vụ: gửi thành tích chiến tranh thế lực của người chơi.
 	public static void SendFactionWarRecord(Players player)
 	{
 		try
@@ -547,6 +553,7 @@ public class 势力战系统
 	// Gửi dữ liệu bật chế độ PK tự động cho chiến tranh thế lực.
 	// Nghiệp vụ: gửi trạng thái tự động bật PK trong chiến tranh thế lực.
 	// Nghiệp vụ: đồng bộ dữ liệu PK tự động trong chiến tranh thế lực.
+	// Nghiệp vụ: gửi cấu hình tự động bật chế độ PK trong chiến tranh thế lực.
 	public static void SendFactionWarAutoPkData(Players player)
 	{
 		player.CheDoPKCuaNhanVat = 1;
@@ -561,6 +568,7 @@ public class 势力战系统
 	// Gửi dữ liệu bắt đầu chiến tranh thế lực tới người chơi.
 	// Nghiệp vụ: gửi dữ liệu khởi động chiến tranh thế lực cho người chơi.
 	// Nghiệp vụ: gửi dữ liệu bắt đầu chiến tranh thế lực.
+	// Nghiệp vụ: gửi dữ liệu khởi động chiến tranh thế lực cho người chơi.
 	public static void SendFactionWarStartData(Players player)
 	{
 		string hex = "AA5536000F27132230000A000100160000000100000008000000010000000000000000000000000000000000000000000000000000000000000055AA";
@@ -574,6 +582,7 @@ public class 势力战系统
 	// Đóng thông báo chiến tranh thế lực trên client.
 	// Nghiệp vụ: đóng thông báo giao diện chiến tranh thế lực.
 	// Nghiệp vụ: đóng thông báo chiến tranh thế lực cho nhân vật.
+	// Nghiệp vụ: đóng thông báo chiến tranh thế lực trên client người chơi.
 	public static void CloseFactionWarNotice(Players player)
 	{
 		string hex = "AA5536000F2713223000040001000A000000010000000E000000010000000100000000000000000000000000000000000000000000000000000055AA";
@@ -587,6 +596,7 @@ public class 势力战系统
 	// Gửi packet báo chiến tranh thế lực sẽ bắt đầu sau năm phút.
 	// Nghiệp vụ: gửi thông báo chiến tranh thế lực sẽ bắt đầu sau năm phút.
 	// Nghiệp vụ: gửi thông báo còn năm phút trong chiến tranh thế lực.
+	// Nghiệp vụ: gửi thông báo chiến tranh thế lực sắp bắt đầu sau năm phút.
 	public static void SendFactionWarFiveMinuteNotice(Players player)
 	{
 		string hex = "AA5536000F2713223000010001001D0000000100000002000000030000000A000000340E0000F00000000000000000000000000000000000000055AA";
@@ -598,8 +608,9 @@ public class 势力战系统
 	}
 
 	// Gửi thời gian còn lại của chiến tranh thế lực cho client.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+	// Nghiệp vụ: chuẩn hóa thời gian chiến tranh thế lực trước khi đóng gói gửi tới client.
 	// Nghiệp vụ: cập nhật thời gian còn lại của chiến tranh thế lực.
+	// Nghiệp vụ: gửi thời gian còn lại của chiến tranh thế lực đang diễn ra.
 	public static void SendFactionWarRemainingTime(Players player, int remainingSeconds)
 	{
 		string hex = "AA5536000F2713223000080001001600000001000000430E000001000000010000000D000000000000000000000000000000000000000000000055AA";
@@ -614,6 +625,7 @@ public class 势力战系统
 	// Gửi thông báo loại người chơi có mức tham gia chiến tranh thế lực quá thấp.
 	// Nghiệp vụ: thông báo và xử lý người chơi có mức tham gia chiến tranh thấp.
 	// Nghiệp vụ: thông báo và xử lý loại người chơi ít tham gia.
+	// Nghiệp vụ: thông báo và xử lý người chơi bị loại do tham gia chiến tranh thế lực thấp.
 	public static void SendFactionWarLowParticipationKick(Players player)
 	{
 		string hex = "AA5536000F2713223000020001000A000000010000000E000000010000000100000000000000000000000000000000000000000000000000000055AA";
@@ -625,8 +637,9 @@ public class 势力战系统
 	}
 
 	// Gửi số lượng người đã đăng ký chiến tranh thế lực hiện tại.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+	// Nghiệp vụ: chuẩn hóa số lượng đăng ký chiến tranh thế lực trước khi gửi packet.
 	// Nghiệp vụ: gửi bảng xếp hạng đăng ký chiến tranh thế lực.
+	// Nghiệp vụ: gửi thứ hạng đăng ký tham gia chiến tranh thế lực.
 	public static void SendFactionWarApplicationRankPacket(Players player)
 	{
 		string hex = "AA5536000F2713223000080001000100000001000000320E0000000000000100000009000000000000000000000000000000000000000000000055AA";
@@ -641,6 +654,7 @@ public class 势力战系统
 	// Gửi số người đăng ký của hai phe cho client.
 	// Nghiệp vụ: gửi số lượng đăng ký tham gia chiến tranh thế lực.
 	// Nghiệp vụ: gửi số lượng đăng ký chiến tranh thế lực.
+	// Nghiệp vụ: gửi số lượng đăng ký của các phe trong chiến tranh thế lực.
 	public static void SendFactionWarApplicationCounts(Players player)
 	{
 		string hex = "AA5536000F2713223000080001000100000001000000440E0000000000000200000010000000150000000000000000000000000000000000000055AA";
@@ -657,6 +671,7 @@ public class 势力战系统
 	// Gửi thông báo trạng thái chiến tranh thế lực dạng thứ nhất.
 	// Nghiệp vụ: gửi thông báo trạng thái chiến tranh thế lực loại một.
 	// Nghiệp vụ: gửi thông điệp trạng thái chiến tranh thế lực loại một.
+	// Nghiệp vụ: gửi thông báo trạng thái thứ nhất của chiến tranh thế lực.
 	public static void SendFactionWarMessage1(Players player)
 	{
 		try
@@ -676,6 +691,7 @@ public class 势力战系统
 	// Gửi thông báo thời gian và điểm số chiến tranh thế lực dạng thứ hai.
 	// Nghiệp vụ: gửi thông báo trạng thái chiến tranh thế lực loại hai.
 	// Nghiệp vụ: gửi thông điệp trạng thái chiến tranh thế lực loại hai.
+	// Nghiệp vụ: gửi thông báo trạng thái thứ hai của chiến tranh thế lực.
 	public static void SendFactionWarMessage2(Players player)
 	{
 		try
@@ -699,6 +715,7 @@ public class 势力战系统
 	// Gửi kết quả kết thúc chiến tranh thế lực và điểm số cuối trận.
 	// Nghiệp vụ: gửi kết quả kết thúc chiến tranh thế lực theo trạng thái thắng.
 	// Nghiệp vụ: gửi kết quả kết thúc chiến tranh thế lực.
+	// Nghiệp vụ: gửi kết quả kết thúc chiến tranh thế lực theo trạng thái thắng thua.
 	public static void SendFactionWarEndMessage(Players player, int victoryState)
 	{
 		try
@@ -748,6 +765,7 @@ public class 势力战系统
 	// Gửi packet đóng giao diện chiến tranh thế lực cũ cho client.
 	// Nghiệp vụ: gửi packet đóng chiến tranh thế lực cho người chơi.
 	// Nghiệp vụ: gửi thông báo đóng giao diện chiến tranh thế lực.
+	// Nghiệp vụ: gửi thông báo đóng chiến tranh thế lực cho người chơi.
 	public static void SendFactionWarCloseMessage(Players player)
 	{
 		try
