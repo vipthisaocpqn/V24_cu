@@ -5555,6 +5555,11 @@ Exit criteria:
 - Scope: moved five connection configuration values (main/secondary login ports, retry interval, primary socket state and invalid-session disconnect policy) to private English storage.
 - Compatibility: retained Chinese configuration properties as explicit `wrapper tương thích`; preserved Chinese INI keys, inter-server commands, packet/protocol, SQL/schema and Lua exports.
 - Verification: audited literal preservation, property mapping, substring collisions, callers and paired Debug|x86 builds.
+### LoginServer connection policy backing state canonicalization I
+
+- Scope: moved six IP/region filtering and socket policy values to private English storage; English canonical properties now access the new storage.
+- Compatibility: retained Chinese configuration properties as explicit `wrapper tương thích`; preserved INI keys, log text, inter-server commands, packet/protocol, SQL/schema and Lua exports.
+- Verification: audited literal preservation, overlap collisions, property mapping, wrapper direction and paired Debug|x86 builds.
 ### GS blood guild-war and martial blood-war timer state canonicalization I
 
 - Scope: renamed preparation/battle timers and deadlines in `帮派战_血战`; renamed preparation, round, break and end timers/deadlines in `武林血战`, with Vietnamese comments beside every new English field.
