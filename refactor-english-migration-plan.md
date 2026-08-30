@@ -6051,3 +6051,8 @@ Exit criteria:
 - Scope: added documented English bridges and migrated 20 callers: 12 pet-status, 3 attack-speed and 5 siege-time callers.
 - Compatibility: preserved pet state IDs/durations, attack-speed semantics, siege-time values, packet layouts, Chinese compatibility and all SQL/schema, protocol and Lua surfaces.
 - Verification: audited bridge comments, wrapper direction, overload/collision risks, recursion, exact caller mapping and paired Debug|x86 builds.
+### GS auto-play and combat bridge expansion I
+
+- Scope: added 8 documented English bridges for auto-play medicine/equipment, player and monster combat, movement-range lookup, and related client combat entry points.
+- Compatibility: preserved Chinese implementations, overload signatures, packet handling, combat values, SQL/schema, inter-server protocol strings, and Lua exports.
+- Verification: bridge direction and recursion audit passed; GS and LoginServer Debug|x86 builds passed. Legacy caller migration remains the next controlled sub-batch because the auto-play group contains dense overloads and more than 200 call sites.

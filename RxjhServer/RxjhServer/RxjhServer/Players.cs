@@ -83805,6 +83805,15 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
+	// Nghiệp vụ: dùng một vật phẩm hồi phục hoặc hỗ trợ trong chế độ tự động.
+	public void UseAutoPlayMedicine(Players player, int itemId) => 自动吃药(player, itemId);
+
+	// Nghiệp vụ: tự động trang bị các vật phẩm phù hợp cho nhân vật.
+	public void EquipAutoPlayEquipment(Players player) => 内挂穿戴装备(player);
+
+	// Nghiệp vụ: chạy chu kỳ tự động dùng thuốc và vật phẩm hỗ trợ.
+	public void RunAutoPlayMedicine(Players player) => 内挂自动吃药(player);
+
 	// wrapper tương thích cho caller legacy thêm vật phẩm với sức mạnh tứ thần.
 	public void 增加物品带属性(int itemId, int position, int quantity, int attribute0, int attribute1, int attribute2, int attribute3, int attribute4, int primarySoul, int secondarySoul, int evolution, int divinePower, int isBound, int usageDays)
 	{
@@ -84598,6 +84607,21 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
     // Nghiệp vụ: tìm vật phẩm mặt đất phù hợp để hệ thống tự động nhặt.
     public long FindAutoPickupItem(Players player) => 内挂获取自动拾取物品(player);
+
+    // Nghiệp vụ: xử lý packet tấn công từ client và cập nhật kết quả chiến đấu.
+    public void HandlePlayerAttack(byte[] packetData, int packetLength) => 攻击(packetData, packetLength);
+
+    // Nghiệp vụ: xử lý đòn đánh kỹ năng lên một nhân vật mục tiêu.
+    public void HandlePlayerSkillAttack(int skillId, int targetPlayerId, byte[] x, byte[] y, byte[] z) => 攻击(skillId, targetPlayerId, x, y, z);
+
+    // Nghiệp vụ: tìm nhân vật trong phạm vi để phục vụ chọn mục tiêu và broadcast.
+    public bool IsPlayerInRange(int distance, Players player) => 查找范围玩家(distance, player);
+
+    // Nghiệp vụ: phát sinh đòn đánh vật lý lên quái vật theo mục tiêu hiện tại.
+    public void HandleMonsterAttack(int targetId) => 物理攻击(targetId);
+
+    // Nghiệp vụ: phát sinh đòn đánh kỹ năng lên quái vật theo mã kỹ năng và mục tiêu.
+    public void HandleMonsterSkillAttack(int skillId, int targetId) => 魔法攻击(skillId, targetId);
 
     // Nghiệp vụ: tạo và gửi packet nhặt vật phẩm trong chế độ nội quải.
     public void SendAutoPickupPacket(Players player, long groundItemId) => 内挂拾取物品包(player, groundItemId);
