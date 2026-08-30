@@ -4498,6 +4498,12 @@ Exit criteria:
 - Compatibility: Chinese methods remain one-way `wrapper tương thích`; skill state, packet/protocol, SQL/schema and Lua/reflection surfaces are unchanged.
 - Verification: legacy qualified inventory reduced to 221; compiler, overload, recursion and collision audits passed with paired builds at zero errors.
 
+### GS skill-training caller migration VII
+
+- Scope: migrated 20 additional qualified skill-training call-sites to English APIs, reaching 100 migrated call-sites in this workflow.
+- Compatibility: Chinese methods remain one-way `wrapper tương thích`; skill state, packet/protocol, SQL/schema and Lua/reflection surfaces are unchanged.
+- Verification: legacy qualified inventory reduced to 199; compiler, overload, recursion and collision audits passed with paired builds at zero errors.
+
 ### LoginServer connection lifecycle comment synchronization I
 
 - Scope: synchronized Vietnamese business comments for 5 English connection/session methods in `loginServer.World`: port notification overloads, player server switch, logout and server disconnect.

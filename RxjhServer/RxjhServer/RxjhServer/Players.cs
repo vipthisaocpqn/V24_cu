@@ -61268,67 +61268,67 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				LoaiVoCong.LearnSkillFromBook(this, 0, 27);
 				break;
 			case 1000000238:
-				if (!LoaiVoCong.检查修炼条件(this, 0, 25))
+				if (!LoaiVoCong.CheckSkillTrainingRequirements(this, 0, 25))
 				{
 					return;
 				}
-				LoaiVoCong.学习武功书(this, 0, 25);
+				LoaiVoCong.LearnSkillFromBook(this, 0, 25);
 				break;
 			case 1000000239:
-				if (!LoaiVoCong.检查修炼条件(this, 0, 26))
+				if (!LoaiVoCong.CheckSkillTrainingRequirements(this, 0, 26))
 				{
 					return;
 				}
-				LoaiVoCong.学习武功书(this, 0, 26);
+				LoaiVoCong.LearnSkillFromBook(this, 0, 26);
 				break;
 			case 1000000240:
-				if (!LoaiVoCong.检查修炼条件(this, 0, 27))
+				if (!LoaiVoCong.CheckSkillTrainingRequirements(this, 0, 27))
 				{
 					return;
 				}
-				LoaiVoCong.学习武功书(this, 0, 27);
+				LoaiVoCong.LearnSkillFromBook(this, 0, 27);
 				break;
 			case 1000000241:
-				if (!LoaiVoCong.检查修炼条件(this, 0, 25))
+				if (!LoaiVoCong.CheckSkillTrainingRequirements(this, 0, 25))
 				{
 					return;
 				}
-				LoaiVoCong.学习武功书(this, 0, 25);
+				LoaiVoCong.LearnSkillFromBook(this, 0, 25);
 				break;
 			case 1000000242:
-				if (!LoaiVoCong.检查修炼条件(this, 0, 26))
+				if (!LoaiVoCong.CheckSkillTrainingRequirements(this, 0, 26))
 				{
 					return;
 				}
-				LoaiVoCong.学习武功书(this, 0, 26);
+				LoaiVoCong.LearnSkillFromBook(this, 0, 26);
 				break;
 			case 1000000243:
-				if (!LoaiVoCong.检查修炼条件(this, 0, 27))
+				if (!LoaiVoCong.CheckSkillTrainingRequirements(this, 0, 27))
 				{
 					return;
 				}
-				LoaiVoCong.学习武功书(this, 0, 27);
+				LoaiVoCong.LearnSkillFromBook(this, 0, 27);
 				break;
 			case 1000000244:
-				if (!LoaiVoCong.检查修炼条件(this, 0, 25))
+				if (!LoaiVoCong.CheckSkillTrainingRequirements(this, 0, 25))
 				{
 					return;
 				}
-				LoaiVoCong.学习武功书(this, 0, 25);
+				LoaiVoCong.LearnSkillFromBook(this, 0, 25);
 				break;
 			case 1000000245:
-				if (!LoaiVoCong.检查修炼条件(this, 0, 26))
+				if (!LoaiVoCong.CheckSkillTrainingRequirements(this, 0, 26))
 				{
 					return;
 				}
-				LoaiVoCong.学习武功书(this, 0, 26);
+				LoaiVoCong.LearnSkillFromBook(this, 0, 26);
 				break;
 			case 1000000246:
-				if (!LoaiVoCong.检查修炼条件(this, 0, 27))
+				if (!LoaiVoCong.CheckSkillTrainingRequirements(this, 0, 27))
 				{
 					return;
 				}
-				LoaiVoCong.学习武功书(this, 0, 27);
+				LoaiVoCong.LearnSkillFromBook(this, 0, 27);
 				break;
 			case 1000000247:
 				if (!LoaiVoCong.CheckSkillTrainingRequirements(this, 1, 5))
@@ -61352,15 +61352,15 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				LoaiVoCong.LearnSkillFromBook(this, 1, 13);
 				break;
 			case 1000001003:
-				if (!LoaiVoCong.检查修炼条件(this, 0, 23))
+				if (!LoaiVoCong.CheckSkillTrainingRequirements(this, 0, 23))
 				{
 					return;
 				}
-				LoaiVoCong.学习武功书(this, 0, 23);
-				LoaiVoCong.学习武功书(this, 0, 24);
+				LoaiVoCong.LearnSkillFromBook(this, 0, 23);
+				LoaiVoCong.LearnSkillFromBook(this, 0, 24);
 				break;
 			case 1000001004:
-				if (!LoaiVoCong.检查修炼条件(this, 0, 19))
+				if (!LoaiVoCong.CheckSkillTrainingRequirements(this, 0, 19))
 				{
 					return;
 				}
