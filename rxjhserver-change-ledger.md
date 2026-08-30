@@ -3467,3 +3467,4 @@ Batch CG: documented 20 LoginServer Chinese session, hand-off, authentication an
 Batch CH: normalized English parameter names across 20 LoginServer authentication, session, hand-off, kick, server lookup and message-routing methods; preserved Chinese wrappers, SQL/protocol strings, packet payloads/opcodes and Lua/API surfaces.
 Batch CI: normalized packet parameter names across 5 LoginServer auth/list handlers and 15 GS session, party, guild, pet and crafting handlers; preserved Chinese entry points and all packet/protocol/data surfaces.
 Batch CJ: normalized packet parameter names across 20 GS guild, party, trade, crafting, emote, PvP and broadcast handlers; preserved Chinese entry points and all packet/protocol/data surfaces.
+Batch CK: normalized packet parameter names across 20 GS expedition and mercenary-hall Chinese compatibility wrappers; preserved English canonical targets and all packet/protocol/data surfaces.

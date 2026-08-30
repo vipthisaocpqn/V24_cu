@@ -6520,6 +6520,11 @@ Exit criteria:
 - Scope: normalized packet parameter names across 20 GS guild, party, trade, crafting, emote, PvP and broadcast handlers.
 - Compatibility: Chinese entry points remain one-way wrappers; packet bytes, opcodes, length fields, offsets, protocol commands, SQL/schema and Lua/API surfaces are unchanged.
 - Verification: audited caller mapping, wrapper direction, recursion, overload/collision residue and paired GS/LS Debug|x86 builds.
+
+## Batch CK: GS expedition wrapper packet parameter normalization
+- Scope: normalized packet parameter names across 20 expedition and mercenary-hall Chinese compatibility wrappers.
+- Compatibility: wrapper method names, English canonical targets, packet bytes/opcodes/lengths, protocol commands, SQL/schema and Lua/API surfaces are unchanged.
+- Verification: audited one-way forwarding, recursion, overload/collision safety, caller residue and paired GS/LS Debug|x86 builds.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.

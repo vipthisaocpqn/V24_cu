@@ -9,45 +9,45 @@ namespace xxjhServer;
 public class 讨伐战队伍类
 {
 	// wrapper tương thích cho tạo đội từ packet.
-	public static void 创建讨伐队(Players player, byte[] data, int length) => CreateExpeditionTeamFromPacket(player, data, length);
+	public static void 创建讨伐队(Players player, byte[] packetData, int packetLength) => CreateExpeditionTeamFromPacket(player, packetData, packetLength);
 	// wrapper tương thích cho tạo đội thảo phạt.
 	public static int 创建讨伐队(讨伐战队伍类 team) => CreateExpeditionTeam(team);
 	// wrapper tương thích cho quản lý đội thảo phạt.
-	public static void 讨伐队管理(Players player, byte[] data, int length) => HandleExpeditionTeamManagement(player, data, length);
+	public static void 讨伐队管理(Players player, byte[] packetData, int packetLength) => HandleExpeditionTeamManagement(player, packetData, packetLength);
 	// wrapper tương thích cho vào lại đội thảo phạt.
-	public static void 再次进入讨伐队(Players player, byte[] data, int length) => RejoinExpeditionTeam(player, data, length);
+	public static void 再次进入讨伐队(Players player, byte[] packetData, int packetLength) => RejoinExpeditionTeam(player, packetData, packetLength);
 	// wrapper tương thích cho vào khu vực thảo phạt.
-	public static void 进入讨伐(Players player, byte[] data, int length) => EnterExpedition(player, data, length);
+	public static void 进入讨伐(Players player, byte[] packetData, int packetLength) => EnterExpedition(player, packetData, packetLength);
 	// wrapper tương thích cho tập kết quảng trường ngân phiếu.
-	public static void 银币广场集合(Players player, byte[] data, int length) => HandleSilverSquareRally(player, data, length);
+	public static void 银币广场集合(Players player, byte[] packetData, int packetLength) => HandleSilverSquareRally(player, packetData, packetLength);
 	// wrapper tương thích cho ủy nhiệm đội trưởng.
-	public static void 委任讨伐队队长(Players player, byte[] data, int length) => AssignExpeditionLeader(player, data, length);
+	public static void 委任讨伐队队长(Players player, byte[] packetData, int packetLength) => AssignExpeditionLeader(player, packetData, packetLength);
 	// wrapper tương thích cho cưỡng chế đuổi thành viên.
-	public static void 强制逐出讨伐队(Players player, byte[] data, int length) => ForceRemoveExpeditionMember(player, data, length);
+	public static void 强制逐出讨伐队(Players player, byte[] packetData, int packetLength) => ForceRemoveExpeditionMember(player, packetData, packetLength);
 	// wrapper tương thích cho di chuyển về làng.
-	public static void 移动村庄(Players player, byte[] data, int length) => MoveToVillageFromExpedition(player, data, length);
+	public static void 移动村庄(Players player, byte[] packetData, int packetLength) => MoveToVillageFromExpedition(player, packetData, packetLength);
 	// wrapper tương thích cho đóng panel đội.
-	public static void 关闭讨伐队面板(Players player, byte[] data, int length) => CloseExpeditionTeamPanel(player, data, length);
+	public static void 关闭讨伐队面板(Players player, byte[] packetData, int packetLength) => CloseExpeditionTeamPanel(player, packetData, packetLength);
 	// wrapper tương thích cho mở panel đội.
-	public static void 打开讨伐队面板(Players player, byte[] data, int length) => OpenExpeditionTeamPanel(player, data, length);
+	public static void 打开讨伐队面板(Players player, byte[] packetData, int packetLength) => OpenExpeditionTeamPanel(player, packetData, packetLength);
 	// wrapper tương thích cho rời đội thảo phạt.
-	public static void 退出讨伐队(Players player, byte[] data, int length) => LeaveExpeditionTeam(player, data, length);
+	public static void 退出讨伐队(Players player, byte[] packetData, int packetLength) => LeaveExpeditionTeam(player, packetData, packetLength);
 	// wrapper tương thích cho xem danh mục đội.
-	public static void 查看讨伐队目录(Players player, byte[] data, int length) => ListExpeditionTeams(player, data, length);
+	public static void 查看讨伐队目录(Players player, byte[] packetData, int packetLength) => ListExpeditionTeams(player, packetData, packetLength);
 	// wrapper tương thích cho xem thông tin đội.
-	public static void 查看讨伐队信息(Players player, byte[] data, int length) => ShowExpeditionTeamInfo(player, data, length);
+	public static void 查看讨伐队信息(Players player, byte[] packetData, int packetLength) => ShowExpeditionTeamInfo(player, packetData, packetLength);
 	// wrapper tương thích cho tham gia đội.
-	public static void 加入讨伐队(Players player, byte[] data, int length) => JoinExpeditionTeam(player, data, length);
+	public static void 加入讨伐队(Players player, byte[] packetData, int packetLength) => JoinExpeditionTeam(player, packetData, packetLength);
 	// wrapper tương thích cho hủy tham gia.
-	public static void 取消参加讨伐(Players player, byte[] data, int length) => CancelExpeditionParticipation(player, data, length);
+	public static void 取消参加讨伐(Players player, byte[] packetData, int packetLength) => CancelExpeditionParticipation(player, packetData, packetLength);
 	// wrapper tương thích cho quản lý đội của tôi.
-	public static void 我的讨伐队管理(Players player, byte[] data, int length) => ManageMyExpeditionTeam(player, data, length);
+	public static void 我的讨伐队管理(Players player, byte[] packetData, int packetLength) => ManageMyExpeditionTeam(player, packetData, packetLength);
 	// wrapper tương thích cho xem sảnh lính đánh thuê.
-	public static void 查看佣兵大厅(Players player, byte[] data, int length) => ShowMercenaryHall(player, data, length);
+	public static void 查看佣兵大厅(Players player, byte[] packetData, int packetLength) => ShowMercenaryHall(player, packetData, packetLength);
 	// wrapper tương thích cho đăng ký sảnh lính đánh thuê.
-	public static void 大厅登记(Players player, byte[] data, int length) => RegenerateRobotisterAtMercenaryHall(player, data, length);
+	public static void 大厅登记(Players player, byte[] packetData, int packetLength) => RegenerateRobotisterAtMercenaryHall(player, packetData, packetLength);
 	// wrapper tương thích cho hủy đăng ký sảnh.
-	public static void 取消登记(Players player, byte[] data, int length) => CancelMercenaryRegistration(player, data, length);
+	public static void 取消登记(Players player, byte[] packetData, int packetLength) => CancelMercenaryRegistration(player, packetData, packetLength);
 	// wrapper tương thích cho cập nhật thành viên đội.
 	public static void 更新讨伐队队员信息(int teamId) => UpdateExpeditionMemberInfo(teamId);
 	public static int 全局讨伐队编号 = 1;
