@@ -4593,3 +4593,9 @@ Exit criteria:
 - Maintain an automatic, restorable checkpoint for every refactor batch using the single GitHub account `vipthisaocpqn`.
 - Hard rule: keep `origin` canonical and token-free, remove stale competing credentials, and verify the pushed commit before the next batch.
 - A repeated `Select an account` prompt is an authentication failure to fix; a build pass without a verified remote checkpoint is not completion.
+
+### GS guild-alliance caller migration I
+
+- Scope: migrated 10 traced `天魔神宫.cs` callers to the existing English guild-alliance DB APIs.
+- Compatibility: Chinese DB wrappers remain one-way `wrapper tương thích`; SQL strings, schema, protocol text, packet data and Lua/reflection surfaces are unchanged.
+- Verification: legacy caller inventory is wrapper-only in the touched workflow; audit and paired builds are required before the next batch.

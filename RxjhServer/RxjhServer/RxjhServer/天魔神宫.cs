@@ -115,7 +115,7 @@ public class 天魔神宫
 		}
 		else
 		{
-			xxjhClass.更新门派联盟盟主(players.TenBangHoi, "", 0);
+			xxjhClass.UpdateGuildAllianceLeader(players.TenBangHoi, "", 0);
 			foreach (Players value2 in World.allConnectedChars.Values)
 			{
 				if (value2.TenBangHoi == players.TenBangHoi)
@@ -138,7 +138,7 @@ public class 天魔神宫
 	{
 		string hex = "AA550E011000CA04080107000000330000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000100000001000000010000000000000055AA";
 		byte[] array = Converter.hexStringToByte(hex);
-		DataTable dataTable = xxjhClass.取得门派联盟列表(World.天魔神宫占领者);
+			DataTable dataTable = xxjhClass.GetGuildAllianceList(World.天魔神宫占领者);
 		if (dataTable != null)
 		{
 			int num = 0;
@@ -196,7 +196,7 @@ public class 天魔神宫
 	{
 		string hex = "AA550E010400C604080107000000330000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000008904000001000000010000000100000055AA";
 		byte[] array = Converter.hexStringToByte(hex);
-		DataTable dataTable = xxjhClass.取得门派联盟列表(players.TenBangHoi);
+			DataTable dataTable = xxjhClass.GetGuildAllianceList(players.TenBangHoi);
 		int num = 0;
 		if (dataTable != null)
 		{
@@ -242,7 +242,7 @@ public class 天魔神宫
 		{
 			if (players.TenBangHoi == players.BangChuLienMinhMonPhai)
 			{
-				xxjhClass.更新门派联盟盟主(players.TenBangHoi, "", 0);
+				xxjhClass.UpdateGuildAllianceLeader(players.TenBangHoi, "", 0);
 				foreach (Players value in World.allConnectedChars.Values)
 				{
 					if (value.TenBangHoi == text)
@@ -256,7 +256,7 @@ public class 天魔神宫
 			}
 			if (players.BangChuLienMinhMonPhai != "")
 			{
-				xxjhClass.更新门派联盟盟主(players.TenBangHoi, "", 0);
+				xxjhClass.UpdateGuildAllianceLeader(players.TenBangHoi, "", 0);
 				foreach (Players value2 in World.allConnectedChars.Values)
 				{
 					if (value2.TenBangHoi == players.TenBangHoi)
@@ -289,7 +289,7 @@ public class 天魔神宫
 					continue;
 				}
 				World.门派联盟申请状态.RemoveAt(j);
-				xxjhClass.更新门派联盟盟主(门派联盟申请状态2.申请门派名字, 门派联盟申请状态2.盟主门派名字, players.CongBoTanCongThanh);
+				xxjhClass.UpdateGuildAllianceLeader(门派联盟申请状态2.申请门派名字, 门派联盟申请状态2.盟主门派名字, players.CongBoTanCongThanh);
 				foreach (Players value3 in World.allConnectedChars.Values)
 				{
 					if (value3.TenBangHoi == text)
@@ -384,8 +384,8 @@ public class 天魔神宫
 		int num = 封包数据[22];
 		string hex = "AA550E01C405BE04080107000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000055AA";
 		byte[] array = Converter.hexStringToByte(hex);
-		DataTable dataTable = xxjhClass.得到已申请攻城的门派列表();
-		players.BangChuLienMinhMonPhai = xxjhClass.取得门派联盟盟主(players.TenBangHoi);
+			DataTable dataTable = xxjhClass.GetGuildsAppliedForSiege();
+			players.BangChuLienMinhMonPhai = xxjhClass.GetGuildAllianceLeader(players.TenBangHoi);
 		if (dataTable != null && dataTable.Rows.Count > num * 10 - 10)
 		{
 			int num2 = 0;
@@ -459,7 +459,7 @@ public class 天魔神宫
 					players.SendSystemMessage("只有门派联盟的盟主可以宣告攻城");
 					return;
 				}
-				xxjhClass.更新联盟宣告攻城状态(players.TenBangHoi, 1);
+				xxjhClass.UpdateGuildAllianceSiegeDeclaration(players.TenBangHoi, 1);
 				{
 					foreach (Players value in World.allConnectedChars.Values)
 					{
@@ -473,7 +473,7 @@ public class 天魔神宫
 					return;
 				}
 			}
-			xxjhClass.更新门派联盟盟主(players.TenBangHoi, players.TenBangHoi, 1);
+			xxjhClass.UpdateGuildAllianceLeader(players.TenBangHoi, players.TenBangHoi, 1);
 			foreach (Players value2 in World.allConnectedChars.Values)
 			{
 				if (value2.TenBangHoi == players.TenBangHoi)
