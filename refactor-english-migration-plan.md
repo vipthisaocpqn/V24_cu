@@ -6015,3 +6015,9 @@ Exit criteria:
 - Scope: migrated 20 additional `取套装物品ID2` callers to the documented `GetSetItemIdForProfile` English API.
 - Compatibility: preserved all five selection arguments, overload boundaries, Chinese implementation/wrapper and all SQL/schema, protocol, packet and Lua surfaces.
 - Verification: audited exact 20-call diff, argument order, recursion, overload/collision risks and paired Debug|x86 builds.
+
+### GS equipment-reward and skill-resource caller canonicalization I
+
+- Scope: migrated 20 callers: 10 remaining set-item selections to `GetSetItemIdForProfile`, 4 spirit-orb packets to `SendSpiritOrbPacket`, and 6 skill-MP calls to `ConsumeManaForSkill`.
+- Compatibility: preserved all argument values/order, item and orb semantics, MP expressions, Chinese implementation/wrappers and all SQL/schema, protocol, packet and Lua surfaces.
+- Verification: audited exact 20-call diff, overload boundaries, recursion, collision risks and paired Debug|x86 builds.

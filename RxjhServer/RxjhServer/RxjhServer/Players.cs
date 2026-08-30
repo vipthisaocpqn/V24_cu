@@ -47654,7 +47654,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			break;
 		case 6002103:
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			if (人物ID == base.ID_ToanServerCuaNhanVat)
 			{
 				SendSystemMessage("只能对别人施放");
@@ -47679,7 +47679,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			break;
 		case 6002104:
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			if (!value4.TrangThaiBatThuongCuaThanNu.ContainsKey(37))
 			{
 				if (value4.TrangThaiBatThuongCuaThanNu != null && value4.TrangThaiBatThuongCuaThanNu.ContainsKey(34))
@@ -47727,7 +47727,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			break;
 		}
 		case 6002106:
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			if (人物ID == base.ID_ToanServerCuaNhanVat)
 			{
 				SendSystemMessage("只能对别人施放");
@@ -47754,7 +47754,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			UpdateHealthManaSp();
 			break;
 		case 6002301:
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			if (!value4.TrangThaiBatThuongCuaThanNu.ContainsKey(46))
 			{
 				LoaiTrangThaiBatThuongCuaThanNu value39 = new LoaiTrangThaiBatThuongCuaThanNu(value4, 60000, 46, 0.0, 0.0);
@@ -47768,7 +47768,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			break;
 		case 6002302:
 		{
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			if (组队id == 0)
 			{
 				break;
@@ -47829,7 +47829,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				SendSystemMessage("对[" + value4.UserName + "]使用异常状态失败");
 			}
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			break;
 		case 6002304:
@@ -68303,13 +68303,13 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					if (ViTriNgocTamTrung != -1)
 					{
-						精神宝珠包(2, 0.0);
+						SendSpiritOrbPacket(2, 0.0);
 						ViTriNgocTamTrung = -1;
 					}
 					else
 					{
 						ViTriNgocTamTrung = num3;
-						精神宝珠包(1, 0.0);
+						SendSpiritOrbPacket(1, 0.0);
 					}
 				}
 				else
@@ -68326,13 +68326,13 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					if (ViTriNgocTamTrung != -1)
 					{
-						精神宝珠包(2, 0.0);
+						SendSpiritOrbPacket(2, 0.0);
 						ViTriNgocTamTrung = -1;
 					}
 					else
 					{
 						ViTriNgocTamTrung = num3;
-						精神宝珠包(1, 0.0);
+						SendSpiritOrbPacket(1, 0.0);
 					}
 				}
 				else
@@ -70201,16 +70201,16 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						itemId2 = ((base.Player_Zx == 1) ? ((job != 11) ? 801020 : 800120) : ((job != 11) ? 802020 : 802120));
 						break;
 					case 1501:
-						itemId2 = 取套装物品ID2(job, 169, 5, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 169, 5, sex, zx);
 						break;
 					case 1601:
 						itemId2 = ((base.Player_Zx == 1) ? ((job != 11) ? 801022 : 800122) : ((job != 11) ? 802022 : 802122));
 						break;
 					case 1602:
-						itemId2 = 取套装物品ID2(job, 219, 5, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 219, 5, sex, zx);
 						break;
 					case 1603:
-						itemId2 = 取套装物品ID2(job, 219, 5, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 219, 5, sex, zx);
 						break;
 					}
 					break;
@@ -70239,16 +70239,16 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						itemId2 = ((job != 11) ? 400017 : 400117);
 						break;
 					case 1501:
-						itemId2 = 取套装物品ID2(job, 169, 6, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 169, 6, sex, zx);
 						break;
 					case 1601:
 						itemId2 = ((job != 11) ? 400019 : 400119);
 						break;
 					case 1602:
-						itemId2 = 取套装物品ID2(job, 219, 6, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 219, 6, sex, zx);
 						break;
 					case 1603:
-						itemId2 = 取套装物品ID2(job, 219, 6, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 219, 6, sex, zx);
 						break;
 					}
 					break;
@@ -70642,7 +70642,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					{
 						职业 = itmeClass.FLD_xESIDE1;
 					}
-					num3 = 取套装物品ID2(职业, 179, itmeClass.FLD_xESIDE2, itmeClass.FLD_SEX, itmeClass.FLD_SEX);
+						num3 = GetSetItemIdForProfile(职业, 179, itmeClass.FLD_xESIDE2, itmeClass.FLD_SEX, itmeClass.FLD_SEX);
 				}
 				else if (itmeClass.FLD_LEVEL == 170)
 				{
@@ -70650,7 +70650,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					{
 						职业 = itmeClass.FLD_xESIDE1;
 					}
-					num3 = 取套装物品ID2(职业, 189, itmeClass.FLD_xESIDE2, itmeClass.FLD_SEX, itmeClass.FLD_SEX);
+						num3 = GetSetItemIdForProfile(职业, 189, itmeClass.FLD_xESIDE2, itmeClass.FLD_SEX, itmeClass.FLD_SEX);
 				}
 				else if (itmeClass.FLD_LEVEL == 180)
 				{
@@ -70658,7 +70658,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					{
 						职业 = itmeClass.FLD_xESIDE1;
 					}
-					num3 = 取套装物品ID2(职业, 199, itmeClass.FLD_xESIDE2, itmeClass.FLD_SEX, itmeClass.FLD_SEX);
+						num3 = GetSetItemIdForProfile(职业, 199, itmeClass.FLD_xESIDE2, itmeClass.FLD_SEX, itmeClass.FLD_SEX);
 				}
 				else if (itmeClass.FLD_LEVEL == 190)
 				{
@@ -70666,7 +70666,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					{
 						职业 = itmeClass.FLD_xESIDE1;
 					}
-					num3 = 取套装物品ID2(职业, 209, itmeClass.FLD_xESIDE2, itmeClass.FLD_SEX, itmeClass.FLD_SEX);
+						num3 = GetSetItemIdForProfile(职业, 209, itmeClass.FLD_xESIDE2, itmeClass.FLD_SEX, itmeClass.FLD_SEX);
 				}
 				if (BitConverter.ToInt32(TuiOTrangBi[0].物品ID, 0) != itmeClass.FLD_PID)
 				{
