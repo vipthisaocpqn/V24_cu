@@ -2810,3 +2810,4 @@ GS personal shop type and entering-player aliases I: added English shop aliases 
 GS personal shop entering-player caller canonicalization I: migrated 21 lifecycle callers to `EnteringPlayer`; preserved reference/reset behavior and paired builds passed.
 GS entered shop ID caller canonicalization I: migrated 20 lifecycle callers to `EnteredShopId`; preserved IDs and paired builds passed.
 GS entered shop ID caller cleanup II: migrated 13 remaining LeaveStore ID callers to `EnteredShopId`; paired builds passed.
+GS entered-shop and inside-shop state cleanup III: migrated 8 remaining ID callers and added the documented `IsInsidePersonalShop` alias; paired builds passed.

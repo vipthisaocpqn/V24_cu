@@ -33643,14 +33643,14 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					if (base.Player_Money < value.价格 * num5)
 					{
 						购买物品提示(13);
-						LeaveStore(进店中ID);
+						LeaveStore(EnteredShopId);
 						break;
 					}
 				}
 				else if (base.FLD_xXPIONT < value.价格 * num5)
 				{
 					购买物品提示(13);
-					LeaveStore(进店中ID);
+					LeaveStore(EnteredShopId);
 					break;
 				}
 				LoaiVatPham 物品类2 = 得到人物物品物品全局ID(players, num4);
@@ -33658,20 +33658,20 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					if (BitConverter.ToInt32(物品类2.物品数量, 0) < value.数量)
 					{
-						LeaveStore(进店中ID);
+						LeaveStore(EnteredShopId);
 						Form1.WriteLine(6, "非法复制_个人商店_进店1[" + base.Userid + "]-[" + base.UserName + "]物品名称[" + 物品类2.GetItemName() + "]物品数量[" + BitConverter.ToInt32(物品类2.物品数量, 0) + "]  数量[" + value.数量 + "]");
 						break;
 					}
 					if (World.Itme[BitConverter.ToInt32(物品类2.物品ID, 0)].FLD_SIDE == 0 && BitConverter.ToInt32(物品类2.物品数量, 0) > 1)
 					{
-						LeaveStore(进店中ID);
+						LeaveStore(EnteredShopId);
 						Form1.WriteLine(6, "非法复制_个人商店_进店2[" + base.Userid + "]-[" + base.UserName + "]物品名称[" + 物品类2.GetItemName() + "]物品数量[" + BitConverter.ToInt32(物品类2.物品数量, 0) + "]  数量[" + value.数量 + "]");
 						break;
 					}
 					if (num5 < 1 || value.价格 < 0)
 					{
 						SendSystemMessage("购买数量小于1或价格低于0,无法购买", 9, "系统提示");
-						LeaveStore(进店中ID);
+						LeaveStore(EnteredShopId);
 						break;
 					}
 					string[] array3 = new string[25]
@@ -33830,7 +33830,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 					players.BroadcastDataToNearbyPlayers(array6, array6.Length);
 					DangVaoCuaHang = false;
-					进店中ID = 0;
+					EnteredShopId = 0;
 					打开仓库中 = false;
 				}
 				else
@@ -33847,7 +33847,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 		catch (Exception ex)
 		{
-			LeaveStore(进店中ID);
+				LeaveStore(EnteredShopId);
 			Form1.WriteLine(1, "个人商店进店出错![" + base.Userid + "]-[" + base.UserName + "]" + ex.Message);
 		}
 	}
@@ -33880,7 +33880,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				num = 3;
 				个人商店.EnteringPlayer.打开仓库中 = false;
 				num = 4;
-				个人商店.EnteringPlayer.进店中ID = 0;
+				个人商店.EnteringPlayer.EnteredShopId = 0;
 				num = 5;
 				if (个人商店.EnteringPlayer.Client != null)
 				{
@@ -33935,7 +33935,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 		DangVaoCuaHang = false;
 		打开仓库中 = false;
-		进店中ID = 0;
+		EnteredShopId = 0;
 		Players players = 得到人物数据(人物ID);
 		if (players != null)
 		{

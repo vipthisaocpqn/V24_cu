@@ -197,6 +197,7 @@ public class PlayersBes : 气功属性
 
 	public bool DangThoat;
 
+	// wrapper tương thích cho trạng thái đang ở trong shop của nhân vật legacy.
 	public bool DangVaoCuaHang;
 
 	public bool YeuHoaVaCoXanh;
@@ -25209,6 +25210,8 @@ public class PlayersBes : 气功属性
 	public bool IsShopOpen { get => 打开商店中; set => 打开商店中 = value; }
 	public bool IsTrading { get => 打开交易; set => 打开交易 = value; }
 	public bool IsPersonalShopOpen { get => 打开个人商店; set => 打开个人商店 = value; }
+	// Nghiệp vụ: xác định nhân vật đang ở trong shop người khác để chặn thao tác xung đột.
+	public bool IsInsidePersonalShop { get => DangVaoCuaHang; set => DangVaoCuaHang = value; }
 	// Nghiệp vụ: lưu ID nhân vật/shop đang được phiên hiện tại truy cập.
 	public int EnteredShopId { get => 进店中ID; set => 进店中ID = value; }
 	public bool IsWarehouseOpen { get => 打开仓库中; set => 打开仓库中 = value; }

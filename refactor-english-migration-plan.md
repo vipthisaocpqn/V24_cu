@@ -6206,3 +6206,8 @@ Exit criteria:
 - Scope: migrated 13 remaining `LeaveStore` callers from `进店中ID` to `EnteredShopId`.
 - Compatibility: preserved the Chinese backing field as a `wrapper tương thích`; kept shop IDs, exit flow, packet/protocol, SQL/schema and Lua surfaces unchanged.
 - Verification: audited lifecycle receiver and ID argument integrity; paired GS/LS Debug|x86 builds passed.
+### GS entered-shop and inside-shop state cleanup III
+
+- Scope: migrated the remaining 8 entered-shop ID callers to `EnteredShopId` and added `IsInsidePersonalShop` for future state caller canonicalization.
+- Compatibility: retained Chinese backing fields as `wrapper tương thích`; preserved shop IDs, state transitions, packet/protocol, SQL/schema and Lua surfaces.
+- Verification: audited ID residue, alias comments, receiver qualification and paired GS/LS Debug|x86 builds.
