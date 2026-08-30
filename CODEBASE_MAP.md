@@ -175,3 +175,10 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Candidate scope is the 20+ English/Chinese pairs near the `World.cs` initialization surface: profession/enhancement configuration, rankings, guild battle data, item configuration, safe/challenge rewards, and event loaders.
 - Current risk: several English entry points still delegate to Chinese implementations. The safe transformation is to rename each implementation to an English core, make English the canonical public path, then retain a clearly marked Chinese compatibility wrapper. Do not rename the underlying SQL-facing identifiers or event dispatch names.
+
+# Batch 2026-08-31: World configuration/ranking canonicalization
+
+- Refactored 12 GS implementations to English `Core` names and retained 12 Chinese compatibility entry points.
+- English public methods now call the English core directly; Chinese wrappers call the English public method one way.
+- Scope: profession/enhancement parameters, guild battle data/records, recharge and honor rankings, equipment-set and qigong configuration.
+- Build and search audit found no self-recursion in the new delegation paths; protocol strings and SQL identifiers were untouched.

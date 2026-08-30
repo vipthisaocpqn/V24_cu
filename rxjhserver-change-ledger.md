@@ -3550,3 +3550,9 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 
 - Reserved scope: GS `World.cs` configuration/ranking/event loader pairs, 20+ methods.
 - No code changed in scope discovery; protected SQL identifiers and event dispatch surfaces remain unchanged.
+
+# 2026-08-31 - World configuration batch
+
+- Changed: 12 GS implementation names to English `Core` methods and added 12 explicitly marked compatibility wrappers.
+- Preserved: SQL/schema/table names, protocol strings, packet surfaces, Lua exports, and runtime behavior.
+- Verification: paired GS/LS Debug|x86 builds passed; delegation and collision search completed.

@@ -3377,3 +3377,10 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 
 - Đã xác định cụm GS `World.cs` hơn 20 method cấu hình, ranking và event có English entry point nhưng một số implementation còn tên Chinese.
 - Chưa đổi mã trong lượt khoanh vùng này; cần tạo core English và wrapper Chinese tương thích theo từng cặp để tránh hỏng khởi tạo server.
+
+# 2026-08-31 - World configuration batch
+
+- Đã đổi 12 implementation cấu hình/ranking GS sang English `Core`.
+- Đã thêm 12 Chinese compatibility wrapper, tổng 24 method surface.
+- Audit hướng gọi: English public -> English core; Chinese wrapper -> English public; không recursion.
+- GS và LoginServer `Debug|x86` build thành công.

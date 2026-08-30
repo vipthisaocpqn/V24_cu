@@ -7120,7 +7120,8 @@ public class World
         dBToDataTable.Dispose();
     }
 
-    public void 加载职业系数()
+    // Nghiệp vụ: nạp hệ số nghề nghiệp dùng cho tính sát thương nhân vật.
+    public void LoadProfessionCoefficientsCore()
     {
         DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FxOM TBL_XWWL_职业参数", "PublicDb");
         if (dBToDataTable == null)
@@ -7190,7 +7191,8 @@ public class World
         }
     }
 
-    public void 强化概率参数()
+    // Nghiệp vụ: nạp các tham số xác suất cường hóa trang bị.
+    public void LoadEnhancementProbabilityParametersCore()
     {
         DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_强化参数", "PublicDb");
         if (dBToDataTable == null)
@@ -8188,7 +8190,8 @@ public class World
         dBToDataTable.Dispose();
     }
 
-    public void 加载门战数据()
+    // Nghiệp vụ: nạp dữ liệu chiến tranh môn phái từ cơ sở dữ liệu.
+    public void LoadGuildBattleDataCore()
     {
         DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  门战胜利门派 where 分区信息= '" + MaPhanKhu + "'", "GameServer");
         if (dBToDataTable == null)
@@ -8214,7 +8217,8 @@ public class World
         dBToDataTable.Dispose();
     }
 
-    public void 加载门派战绩()
+    // Nghiệp vụ: nạp lịch sử thành tích chiến tranh môn phái.
+    public void LoadGuildBattleRecordsCore()
     {
         DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FxOM 门战记录 where 分区= '" + MaPhanKhu + "'", "GameLog");
         if (dBToDataTable == null)
@@ -8604,7 +8608,8 @@ public class World
         dBToDataTable.Dispose();
     }
 
-    public void 充值排行()
+    // Nghiệp vụ: nạp bảng xếp hạng nạp tiền của người chơi.
+    public void RefreshRechargeRankingsCore()
     {
         DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT TOP 10  * FxOM TBL_XWWL_Char where FLD_FQID='" + MaPhanKhu + "' and FLD_CZPH !=0  Order By FLD_CZPH Desc"), "GameServer");
         if (dBToDataTable == null)
@@ -8657,7 +8662,8 @@ public class World
         dBToDataTable.Dispose();
     }
 
-    public void 荣誉门派排行()
+    // Nghiệp vụ: nạp bảng xếp hạng danh dự môn phái.
+    public void RefreshHonorGuildRankingsCore()
     {
         DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT TOP 10  * FxOM 荣誉门派排行 where FLD_FQ='" + MaPhanKhu + "' Order By FLD_xY Desc"), "GameServer");
         if (dBToDataTable == null)
@@ -8691,7 +8697,8 @@ public class World
         dBToDataTable.Dispose();
     }
 
-    public void 荣誉势力排行()
+    // Nghiệp vụ: nạp bảng xếp hạng danh dự thế lực.
+    public void RefreshHonorFactionRankingsCore()
     {
         DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT TOP 10  * FxOM 荣誉势力排行 where FLD_FQ='" + MaPhanKhu + "' Order By FLD_xY Desc"), "GameServer");
         if (dBToDataTable == null)
@@ -8725,7 +8732,8 @@ public class World
         dBToDataTable.Dispose();
     }
 
-    public void 荣誉武林排行()
+    // Nghiệp vụ: nạp bảng xếp hạng danh dự võ lâm.
+    public void RefreshHonorMartialRankingsCore()
     {
         DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT TOP 10  * FxOM 荣誉武林排行 where FLD_FQ='" + MaPhanKhu + "'  Order By FLD_xY Desc"), "GameServer");
         if (dBToDataTable == null)
@@ -8759,7 +8767,8 @@ public class World
         dBToDataTable.Dispose();
     }
 
-    public void 荣誉讨伐排行()
+    // Nghiệp vụ: nạp bảng xếp hạng danh dự truy nã và討伐.
+    public void RefreshHonorHuntRankingsCore()
     {
         DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT TOP 10  * FxOM 荣誉讨伐排行 where FLD_FQ='" + MaPhanKhu + "'  Order By FLD_xY Desc"), "GameServer");
         if (dBToDataTable == null)
@@ -9053,7 +9062,8 @@ public class World
         dBToDataTable.Dispose();
     }
 
-    public void Set套装()
+    // Nghiệp vụ: nạp cấu hình bộ trang bị.
+    public void LoadEquipmentSetConfigurationCore()
     {
         DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  ITMECLSS", "WebDb");
         if (dBToDataTable == null)
@@ -9095,7 +9105,8 @@ public class World
         dBToDataTable.Dispose();
     }
 
-    public void Set反制气功()
+    // Nghiệp vụ: nạp cấu hình khí công phản chế.
+    public void LoadCounterQigongConfigurationCore()
     {
         DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_FZQG  OxDEx  BY  FLD_PID", "PublicDb");
         if (dBToDataTable == null)
@@ -9125,7 +9136,8 @@ public class World
         dBToDataTable.Dispose();
     }
 
-    public void Set升天气功()
+    // Nghiệp vụ: nạp cấu hình khí công thăng thiên.
+    public void LoadAscensionQigongConfigurationCore()
     {
         DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  升天气功  OxDEx  BY  气功ID", "PublicDb");
         if (dBToDataTable == null)
@@ -10996,23 +11008,23 @@ public class World
     public void 加载英雄职业武器() => LoadHeroClassWeaponData();
     // Nghiệp vụ: nạp cấu hình máy chủ tổng quát.
     // Nghiệp vụ: nạp hệ số nghề nghiệp dùng cho tính toán nhân vật.
-    public void LoadProfessionCoefficients() => 加载职业系数();
+    public void LoadProfessionCoefficients() => LoadProfessionCoefficientsCore();
     // Nghiệp vụ: nạp các tham số xác suất cường hóa trang bị.
-    public void LoadEnhancementProbabilityParameters() => 强化概率参数();
+    public void LoadEnhancementProbabilityParameters() => LoadEnhancementProbabilityParametersCore();
     // Nghiệp vụ: nạp bảng xếp hạng nạp tiền của người chơi.
-    public void RefreshRechargeRankings() => 充值排行();
+    public void RefreshRechargeRankings() => RefreshRechargeRankingsCore();
     // Nghiệp vụ: nạp bảng xếp hạng danh dự môn phái.
-    public void RefreshHonorGuildRankings() => 荣誉门派排行();
+    public void RefreshHonorGuildRankings() => RefreshHonorGuildRankingsCore();
     // Nghiệp vụ: nạp bảng xếp hạng danh dự thế lực.
-    public void RefreshHonorFactionRankings() => 荣誉势力排行();
+    public void RefreshHonorFactionRankings() => RefreshHonorFactionRankingsCore();
     // Nghiệp vụ: nạp bảng xếp hạng danh dự võ lâm.
-    public void RefreshHonorMartialRankings() => 荣誉武林排行();
+    public void RefreshHonorMartialRankings() => RefreshHonorMartialRankingsCore();
     // Nghiệp vụ: nạp bảng xếp hạng danh dự truy nã/đ討伐.
-    public void RefreshHonorHuntRankings() => 荣誉讨伐排行();
+    public void RefreshHonorHuntRankings() => RefreshHonorHuntRankingsCore();
     // Nghiệp vụ: nạp dữ liệu chiến tranh môn phái.
-    public void LoadGuildBattleData() => 加载门战数据();
+    public void LoadGuildBattleData() => LoadGuildBattleDataCore();
     // Nghiệp vụ: nạp lịch sử thành tích chiến tranh môn phái.
-    public void LoadGuildBattleRecords() => 加载门派战绩();
+    public void LoadGuildBattleRecords() => LoadGuildBattleRecordsCore();
     // Nghiệp vụ: nạp cấu hình khởi động chung của game server.
     public void LoadGeneralConfiguration() => SetConfig();
     // Nghiệp vụ: nạp cấu hình máy chủ nâng cao.
@@ -11034,11 +11046,11 @@ public class World
     // Nghiệp vụ: nạp dữ liệu cửa hàng.
     public void LoadShopData() => SetShop();
     // Nghiệp vụ: nạp cấu hình trang bị bộ.
-    public void LoadEquipmentSetConfiguration() => Set套装();
+    public void LoadEquipmentSetConfiguration() => LoadEquipmentSetConfigurationCore();
     // Nghiệp vụ: nạp cấu hình khí công phản chế.
-    public void LoadCounterQigongConfiguration() => Set反制气功();
+    public void LoadCounterQigongConfiguration() => LoadCounterQigongConfigurationCore();
     // Nghiệp vụ: nạp cấu hình khí công thăng thiên.
-    public void LoadAscensionQigongConfiguration() => Set升天气功();
+    public void LoadAscensionQigongConfiguration() => LoadAscensionQigongConfigurationCore();
     // Nghiệp vụ: nạp danh sách quái vật.
     public void LoadMonsterData() => SetMonSter();
     // Nghiệp vụ: nạp danh sách NPC.
@@ -11373,4 +11385,29 @@ public class World
     public static 异口同声 SynchronizedVoiceState { get => 开启异口同声; set => 开启异口同声 = value; }
     public static 幸运玩家 LuckyPlayerState { get => 开启幸运玩家; set => 开启幸运玩家 = value; }
     public static 双倍扣武勋 DoubleMeritDeductionState { get => 开启双倍扣武勋; set => 开启双倍扣武勋 = value; }
+
+    // wrapper tương thích cho caller legacy nạp hệ số nghề nghiệp.
+    public void 加载职业系数() => LoadProfessionCoefficients();
+    // wrapper tương thích cho caller legacy nạp tham số xác suất cường hóa.
+    public void 强化概率参数() => LoadEnhancementProbabilityParameters();
+    // wrapper tương thích cho caller legacy nạp bảng xếp hạng nạp tiền.
+    public void 充值排行() => RefreshRechargeRankings();
+    // wrapper tương thích cho caller legacy nạp bảng xếp hạng danh dự môn phái.
+    public void 荣誉门派排行() => RefreshHonorGuildRankings();
+    // wrapper tương thích cho caller legacy nạp bảng xếp hạng danh dự thế lực.
+    public void 荣誉势力排行() => RefreshHonorFactionRankings();
+    // wrapper tương thích cho caller legacy nạp bảng xếp hạng danh dự võ lâm.
+    public void 荣誉武林排行() => RefreshHonorMartialRankings();
+    // wrapper tương thích cho caller legacy nạp bảng xếp hạng danh dự truy nã.
+    public void 荣誉讨伐排行() => RefreshHonorHuntRankings();
+    // wrapper tương thích cho caller legacy nạp dữ liệu chiến tranh môn phái.
+    public void 加载门战数据() => LoadGuildBattleData();
+    // wrapper tương thích cho caller legacy nạp thành tích chiến tranh môn phái.
+    public void 加载门派战绩() => LoadGuildBattleRecords();
+    // wrapper tương thích cho caller legacy nạp cấu hình bộ trang bị.
+    public void Set套装() => LoadEquipmentSetConfiguration();
+    // wrapper tương thích cho caller legacy nạp khí công phản chế.
+    public void Set反制气功() => LoadCounterQigongConfiguration();
+    // wrapper tương thích cho caller legacy nạp khí công thăng thiên.
+    public void Set升天气功() => LoadAscensionQigongConfiguration();
 }
