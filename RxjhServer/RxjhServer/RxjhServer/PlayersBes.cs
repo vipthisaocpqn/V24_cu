@@ -22140,11 +22140,11 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 发送门徽(byte[] _门徽, int id)
+	public void 发送门徽(byte[] guildEmblem, int guildId)
 	{
 		byte[] array = Converter.hexStringToByte("AA5518030A00EB000A036A42020001000100FF00FFFF00FF0000FF0000FFFF00FFFF00FFFF00FFFF00FFFF00FFFF00FFFFFF80FF00FFFFFF80FFFF80FFFF80FFFF80FF00FFFF00FF0000FF0000FF0000FFFF00FFFF00FFFF00FFFF00FFFF00FFFFFF80FF00FFFFFF80FFFF80FFFF80FFFF80FF00FFFF00FF0000FFFF00FF0000FFFF00FF0000FFFF00FFFF00FFFFFF80FF00FFFFFF80FFFF80FFFF80FF00FFFFFF80FF00FFFF00FF0000FFFF00FF0000FFFF00FF0000FFFF00FFFF00FFFFFF80FFFF80FFFF80FFFF80FF00FFFFFF80FFFF80FF00FFFF00FF0000FFFF00FF0000FF0000FF0000FFFF00FFFF00FFFFFF80FFFF80FFFF80FFFF80FF00FFFFFF80FFFF80FF00FFFF00FF0000FFFF00FFFF00FF0000FF0000FF0000FFFFFF80FFFF80FFFF80FFFF80FFFF80FFFF80FFFF80FF00FFFF00FFFF00FF0000FFFF00FFFF00FF0000FFFF00FF0000FFFFFF80FFFF80FF0000FFFF80FFFF80FFFF80FFFF80FF0000FF00FFFF0000FF0000FF0000FF0000FF0000FF0000FFFF80FFFF80FF0000FF0000FFFF80FFFF80FFFF80FF00FFFF00FFFF00FFFF00FFFF0000FF0000FF0000FF0000FFFF80FF0000FFFF80FF0000FF0000FFFF80FFFF80FFFF80FF0000FF0000FF0000FF0000FF0000FF0000FF0000FFFF80FF0000FF0000FFFF80FF0000FF0000FFFF80FFFF80FF0000FF0000FF0000FF00FFFF00FF0000FFFF00FFFFFF80FF00FFFF00FF0000FFFFFF80FF00FFFFFF80FFFF80FF0000FF0000FF00FFFF00FFFF0000FF0000FFFF80FFFF80FF0000FF0000FF0000FF0000FFFF80FFFF80FF0000FF0000FF0000FF0000FF0000FF0000FF00FFFF00FF0000FFFF00FFFF00FFFF00FFFF00FFFF00FFFFFF80FF00FFFF0000FF0000FF0000FF0000FF0000FF00FFFF0000FF0000FF0000FF0000FF0000FF0000FF0000FF0000FFFF80FF0000FF0000FF0000FF0000FF0000FF0000FF0000FF0000FF0000FF0000FF0000FF0000FF0000FF0000FF0000FF0000FF0000FF0000FF00FFFF00FFFF00FFFF00FFFF00FFFF0000FF0000FF0000FF0000FF0000FF0000FF0000FF0000FF0000FF0000FF0000FF0000FF0000FF0000FF0000FF00000000000000000000BC6F55AA");
-		Buffer.BlockCopy(_门徽, 0, array, 18, _门徽.Length);
-		Buffer.BlockCopy(BitConverter.GetBytes(id), 0, array, 10, 4);
+		Buffer.BlockCopy(guildEmblem, 0, array, 18, guildEmblem.Length);
+		Buffer.BlockCopy(BitConverter.GetBytes(guildId), 0, array, 10, 4);
 		Buffer.BlockCopy(BitConverter.GetBytes(World.IDNhomMayChu), 0, array, 16, 2);
 		Buffer.BlockCopy(BitConverter.GetBytes(ID_ToanServerCuaNhanVat), 0, array, 4, 2);
 		if (Client != null)
@@ -23230,12 +23230,12 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 组队传送符提示(int id, int 位置, int pid)
+	public void 组队传送符提示(int itemId, int itemPosition, int playerId)
 	{
 		byte[] array = Converter.hexStringToByte("AA552200D001121614000106000078DC143C010000000100000009943577000000000000A65455AA");
-		Buffer.BlockCopy(BitConverter.GetBytes(位置), 0, array, 11, 1);
-		Buffer.BlockCopy(BitConverter.GetBytes(pid), 0, array, 14, 4);
-		Buffer.BlockCopy(BitConverter.GetBytes(id), 0, array, 18, 2);
+		Buffer.BlockCopy(BitConverter.GetBytes(itemPosition), 0, array, 11, 1);
+		Buffer.BlockCopy(BitConverter.GetBytes(playerId), 0, array, 14, 4);
+		Buffer.BlockCopy(BitConverter.GetBytes(itemId), 0, array, 18, 2);
 		Buffer.BlockCopy(BitConverter.GetBytes(ID_ToanServerCuaNhanVat), 0, array, 4, 2);
 		if (Client != null)
 		{
@@ -23243,10 +23243,10 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 倒计时提示(int 秒)
+	public void 倒计时提示(int seconds)
 	{
 		using 发包类 发包类 = new 发包类();
-		发包类.Write4(秒);
+		发包类.Write4(seconds);
 		发包类.Write4(0);
 		发包类.Write4(0);
 		if (Client != null)
@@ -23255,12 +23255,12 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 帮派传送符提示(int id, int 位置, int pid)
+	public void 帮派传送符提示(int itemId, int itemPosition, int playerId)
 	{
 		byte[] array = Converter.hexStringToByte("AA552000D001311614000106000078DC143C010000000100000009943577000000000000A65455AA");
-		Buffer.BlockCopy(BitConverter.GetBytes(位置), 0, array, 11, 1);
-		Buffer.BlockCopy(BitConverter.GetBytes(pid), 0, array, 14, 4);
-		Buffer.BlockCopy(BitConverter.GetBytes(id), 0, array, 18, 2);
+		Buffer.BlockCopy(BitConverter.GetBytes(itemPosition), 0, array, 11, 1);
+		Buffer.BlockCopy(BitConverter.GetBytes(playerId), 0, array, 14, 4);
+		Buffer.BlockCopy(BitConverter.GetBytes(itemId), 0, array, 18, 2);
 		Buffer.BlockCopy(BitConverter.GetBytes(ID_ToanServerCuaNhanVat), 0, array, 4, 2);
 		if (Client != null)
 		{
@@ -23584,17 +23584,17 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 有新传书提示(int 传书类型, int 数量)
+	public void 有新传书提示(int messageType, int quantity)
 	{
 		foreach (LoaiThuCaNhan value in DanhSachGuiThu.Values)
 		{
 			if (value.是否已读 == 0)
 			{
 				byte[] array = Converter.hexStringToByte("AA5507000000B20001000255AA");
-				Buffer.BlockCopy(BitConverter.GetBytes(传书类型), 0, array, 10, 1);
-				if (传书类型 == 3)
+				Buffer.BlockCopy(BitConverter.GetBytes(messageType), 0, array, 10, 1);
+				if (messageType == 3)
 				{
-					Buffer.BlockCopy(BitConverter.GetBytes(数量), 0, array, 11, 4);
+					Buffer.BlockCopy(BitConverter.GetBytes(quantity), 0, array, 11, 4);
 				}
 				Client.Send(array, array.Length);
 			}
@@ -24365,14 +24365,14 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 进入游戏发送传书(string 内容, string 接受名字, string name)
+	public void 进入游戏发送传书(string messageContent, string recipientName, string senderName)
 	{
-		if (xxjhClass.GetUserName(接受名字) != 1 && 得到人物数据(接受名字) != null)
+		if (xxjhClass.GetUserName(recipientName) != 1 && 得到人物数据(recipientName) != null)
 		{
 			LoaiThuCaNhan 个人传书类2 = new LoaiThuCaNhan();
 			个人传书类2.传书ID = (int)xxjhClass.GetDBItmeId();
-			个人传书类2.传书发送人 = name;
-			个人传书类2.传书内容 = 内容;
+			个人传书类2.传书发送人 = senderName;
+			个人传书类2.传书内容 = messageContent;
 			个人传书类2.传书时间 = DateTime.Now;
 			个人传书类2.是否NPC = 1;
 			个人传书类2.是否已读 = 0;
@@ -25224,26 +25224,26 @@ public class PlayersBes : 气功属性
 		return result;
 	}
 
-	public string 得到物品说明(int FLD_MAGIC0, int FLD_MAGIC1, int FLD_MAGIC2, int FLD_MAGIC3, int FLD_MAGIC4, int 初级附魂, int 中级附魂, int 进化, int 绑定, string username, string 分区)
+	public string 得到物品说明(int magic0, int magic1, int magic2, int magic3, int magic4, int basicSoul, int advancedSoul, int evolution, int bindState, string username, string region)
 	{
-		switch (分区)
+		switch (region)
 		{
 		case "d1":
-			分区 = "一区";
+			region = "一区";
 			break;
 		case "d2":
-			分区 = "二区";
+			region = "二区";
 			break;
 		case "d3":
-			分区 = "三区";
+			region = "三区";
 			break;
 		}
-		string text = "[" + 得到强化字符(FLD_MAGIC0.ToString()) + 得到属性字符(FLD_MAGIC1.ToString()) + 得到属性字符(FLD_MAGIC2.ToString()) + 得到属性字符(FLD_MAGIC3.ToString()) + 得到属性字符(FLD_MAGIC4.ToString()) + "][" + 得到初级附魂字符(初级附魂.ToString()) + "][" + 得到中级附魂字符(中级附魂.ToString()) + "][" + 得到进化字符(进化.ToString()) + "]";
-		if (绑定 > 0)
+		string text = "[" + 得到强化字符(magic0.ToString()) + 得到属性字符(magic1.ToString()) + 得到属性字符(magic2.ToString()) + 得到属性字符(magic3.ToString()) + 得到属性字符(magic4.ToString()) + "][" + 得到初级附魂字符(basicSoul.ToString()) + "][" + 得到中级附魂字符(advancedSoul.ToString()) + "][" + 得到进化字符(evolution.ToString()) + "]";
+		if (bindState > 0)
 		{
 			text += "-物品绑定，购买后无法交易";
 		}
-		return text + "卖家<FONT color=#EE00EE><B>[" + username + "]-[" + 分区 + "]</B></FONT>";
+		return text + "卖家<FONT color=#EE00EE><B>[" + username + "]-[" + region + "]</B></FONT>";
 	}
 
     /// <summary>

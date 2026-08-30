@@ -99,3 +99,9 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Scope: normalized 20+ parameters in `PlayersBes.cs` across couple-state, currency, martial-merit, team broadcast, voice-message and security-code workflows.
 - Compatibility: preserved method overloads, callers, SQL/schema, packet payload/opcode/length/read-write offsets, protocol strings, Lua exports, reflection surfaces and Chinese API names.
 - Verification: residue/protected-surface audit passed; paired GS/LoginServer `Debug|x86` builds passed.
+
+## Batch GN: GS item, mail and broadcast parameter normalization
+
+- Scope: normalized 25+ parameters in `PlayersBes.cs` across guild emblem, party/guild teleport prompts, countdown, mail notification/creation and item-description formatting.
+- Compatibility: preserved public method names, overloads, callers, packet payload/opcode/length/read-write offsets, SQL/schema, protocol strings, Lua exports, reflection surfaces and legacy APIs.
+- Verification: changed-method residue audit and paired GS/LoginServer `Debug|x86` builds passed.
