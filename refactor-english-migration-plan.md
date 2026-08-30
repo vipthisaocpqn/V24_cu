@@ -4443,3 +4443,9 @@ Exit criteria:
 - Scope: migrated 20 promotion, pet-promotion and concentration-orb branches in `MissionClass.HandleMissionPacket` from Chinese wrapper calls to existing English handlers.
 - Compatibility: Chinese mission entrypoints remain `wrapper tương thích`; mission IDs, packet parsing, payload/opcodes, SQL/schema and Lua/reflection surfaces remain unchanged.
 - Verification: branch/caller and overload audits passed; Chinese declarations remain intact, and paired `Debug|x86` builds passed with zero errors.
+
+### GS mission-hint caller migration I
+
+- Scope: migrated 147 promotion and pet-mission callers in `MissionClass` from `任务提示(...)` to the existing `BuildMissionHint(...)` implementation.
+- Compatibility: `任务提示(...)` remains a one-way `wrapper tương thích`; mission IDs, prompt payload, packet behavior, SQL/schema and Lua/reflection surfaces remain unchanged.
+- Verification: Chinese occurrence is wrapper-only, overload/recursion/substring collision audits passed, and paired `Debug|x86` builds passed with zero errors.

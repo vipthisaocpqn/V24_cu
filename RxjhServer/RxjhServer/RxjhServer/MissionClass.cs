@@ -117,15 +117,15 @@ public class MissionClass : IDisposable
 		}
 		if (num2 == 1)
 		{
-			任务提示(num, 11, 任务阶段ID);
+			BuildMissionHint(num, 11, 任务阶段ID);
 		}
 		if (num2 == 3)
 		{
-			任务提示(num, 31, 任务阶段ID);
+			BuildMissionHint(num, 31, 任务阶段ID);
 		}
 		if (num2 == 5)
 		{
-			任务提示(num, 51, 任务阶段ID);
+			BuildMissionHint(num, 51, 任务阶段ID);
 		}
 	}
 
@@ -141,20 +141,20 @@ public class MissionClass : IDisposable
 		case 1:
 			if (Play.人物灵兽 == null)
 			{
-				任务提示(任务ID, 12, 任务阶段ID);
+				BuildMissionHint(任务ID, 12, 任务阶段ID);
 			}
 			else if (Play.人物灵兽.FLD_LEVEL < 15 || Play.人物灵兽.FLD_JOB_LEVEL != 0)
 			{
-				任务提示(任务ID, 12, 任务阶段ID);
+				BuildMissionHint(任务ID, 12, 任务阶段ID);
 			}
 			else
 			{
-				任务提示(任务ID, 11, 任务阶段ID);
+				BuildMissionHint(任务ID, 11, 任务阶段ID);
 			}
 			break;
 		case 2:
 			Play.灵兽转职业(0, 1);
-			任务提示(任务ID, 21, 1);
+			BuildMissionHint(任务ID, 21, 1);
 			Play.人物灵兽.CalculateBaseStats();
 			Play.UpdatePetHealthManaSp();
 			Play.UpdatePetSkillsAndStatus();
@@ -164,17 +164,17 @@ public class MissionClass : IDisposable
 			Play.SendSystemMessage("灵兽1转成功", 10, "系统提示");
 			break;
 		case 3:
-			任务提示(任务ID, 31, 任务阶段ID);
+			BuildMissionHint(任务ID, 31, 任务阶段ID);
 			break;
 		case 4:
 			if (Play.NhiemVu.ContainsKey(任务ID))
 			{
 				Play.NhiemVu.TryRemove(任务ID, out var _);
 			}
-			任务提示(任务ID, 41, 任务阶段ID);
+			BuildMissionHint(任务ID, 41, 任务阶段ID);
 			break;
 		case 5:
-			任务提示(任务ID, 51, 任务阶段ID);
+			BuildMissionHint(任务ID, 51, 任务阶段ID);
 			break;
 		}
 	}
@@ -191,20 +191,20 @@ public class MissionClass : IDisposable
 		case 1:
 			if (Play.人物灵兽 == null)
 			{
-				任务提示(任务ID, 12, 任务阶段ID);
+				BuildMissionHint(任务ID, 12, 任务阶段ID);
 			}
 			else if (Play.人物灵兽.FLD_LEVEL < 50 || Play.人物灵兽.FLD_JOB_LEVEL != 1)
 			{
-				任务提示(任务ID, 12, 任务阶段ID);
+				BuildMissionHint(任务ID, 12, 任务阶段ID);
 			}
 			else
 			{
-				任务提示(任务ID, 11, 任务阶段ID);
+				BuildMissionHint(任务ID, 11, 任务阶段ID);
 			}
 			break;
 		case 2:
 			Play.灵兽转职业(1, 2);
-			任务提示(任务ID, 21, 1);
+			BuildMissionHint(任务ID, 21, 1);
 			Play.人物灵兽.CalculateBaseStats();
 			Play.UpdatePetHealthManaSp();
 			Play.UpdatePetSkillsAndStatus();
@@ -214,17 +214,17 @@ public class MissionClass : IDisposable
 			Play.SendSystemMessage("灵兽2转成功", 10, "系统提示");
 			break;
 		case 3:
-			任务提示(任务ID, 31, 任务阶段ID);
+			BuildMissionHint(任务ID, 31, 任务阶段ID);
 			break;
 		case 4:
 			if (Play.NhiemVu.ContainsKey(任务ID))
 			{
 				Play.NhiemVu.TryRemove(任务ID, out var _);
 			}
-			任务提示(任务ID, 41, 任务阶段ID);
+			BuildMissionHint(任务ID, 41, 任务阶段ID);
 			break;
 		case 5:
-			任务提示(任务ID, 51, 任务阶段ID);
+			BuildMissionHint(任务ID, 51, 任务阶段ID);
 			break;
 		}
 	}
@@ -241,20 +241,20 @@ public class MissionClass : IDisposable
 		case 1:
 			if (Play.人物灵兽 == null)
 			{
-				任务提示(任务ID, 12, 任务阶段ID);
+				BuildMissionHint(任务ID, 12, 任务阶段ID);
 			}
 			else if (Play.人物灵兽.FLD_LEVEL < 50 || Play.人物灵兽.FLD_JOB_LEVEL != 1)
 			{
-				任务提示(任务ID, 12, 任务阶段ID);
+				BuildMissionHint(任务ID, 12, 任务阶段ID);
 			}
 			else
 			{
-				任务提示(任务ID, 11, 任务阶段ID);
+				BuildMissionHint(任务ID, 11, 任务阶段ID);
 			}
 			break;
 		case 2:
 			Play.灵兽转职业(2, 2);
-			任务提示(任务ID, 21, 1);
+			BuildMissionHint(任务ID, 21, 1);
 			Play.人物灵兽.CalculateBaseStats();
 			Play.UpdatePetHealthManaSp();
 			Play.UpdatePetSkillsAndStatus();
@@ -264,17 +264,17 @@ public class MissionClass : IDisposable
 			Play.SendSystemMessage("灵兽2转成功", 10, "系统提示");
 			break;
 		case 3:
-			任务提示(任务ID, 31, 任务阶段ID);
+			BuildMissionHint(任务ID, 31, 任务阶段ID);
 			break;
 		case 4:
 			if (Play.NhiemVu.ContainsKey(任务ID))
 			{
 				Play.NhiemVu.TryRemove(任务ID, out var _);
 			}
-			任务提示(任务ID, 41, 任务阶段ID);
+			BuildMissionHint(任务ID, 41, 任务阶段ID);
 			break;
 		case 5:
-			任务提示(任务ID, 51, 任务阶段ID);
+			BuildMissionHint(任务ID, 51, 任务阶段ID);
 			break;
 		}
 	}
@@ -291,20 +291,20 @@ public class MissionClass : IDisposable
 		case 1:
 			if (Play.人物灵兽 == null)
 			{
-				任务提示(任务ID, 12, 任务阶段ID);
+				BuildMissionHint(任务ID, 12, 任务阶段ID);
 			}
 			else if (Play.人物灵兽.FLD_LEVEL < 75 || Play.人物灵兽.FLD_JOB_LEVEL != 2)
 			{
-				任务提示(任务ID, 12, 任务阶段ID);
+				BuildMissionHint(任务ID, 12, 任务阶段ID);
 			}
 			else
 			{
-				任务提示(任务ID, 11, 任务阶段ID);
+				BuildMissionHint(任务ID, 11, 任务阶段ID);
 			}
 			break;
 		case 2:
 			Play.灵兽转职业(1, 3);
-			任务提示(任务ID, 21, 1);
+			BuildMissionHint(任务ID, 21, 1);
 			Play.人物灵兽.CalculateBaseStats();
 			Play.UpdatePetHealthManaSp();
 			Play.UpdatePetSkillsAndStatus();
@@ -314,17 +314,17 @@ public class MissionClass : IDisposable
 			Play.SendSystemMessage("灵兽3转成功", 10, "系统提示");
 			break;
 		case 3:
-			任务提示(任务ID, 31, 任务阶段ID);
+			BuildMissionHint(任务ID, 31, 任务阶段ID);
 			break;
 		case 4:
 			if (Play.NhiemVu.ContainsKey(任务ID))
 			{
 				Play.NhiemVu.TryRemove(任务ID, out var _);
 			}
-			任务提示(任务ID, 41, 任务阶段ID);
+			BuildMissionHint(任务ID, 41, 任务阶段ID);
 			break;
 		case 5:
-			任务提示(任务ID, 51, 任务阶段ID);
+			BuildMissionHint(任务ID, 51, 任务阶段ID);
 			break;
 		}
 	}
@@ -341,20 +341,20 @@ public class MissionClass : IDisposable
 		case 1:
 			if (Play.人物灵兽 == null)
 			{
-				任务提示(任务ID, 12, 任务阶段ID);
+				BuildMissionHint(任务ID, 12, 任务阶段ID);
 			}
 			else if (Play.人物灵兽.FLD_LEVEL < 75 || Play.人物灵兽.FLD_JOB_LEVEL != 2)
 			{
-				任务提示(任务ID, 12, 任务阶段ID);
+				BuildMissionHint(任务ID, 12, 任务阶段ID);
 			}
 			else
 			{
-				任务提示(任务ID, 11, 任务阶段ID);
+				BuildMissionHint(任务ID, 11, 任务阶段ID);
 			}
 			break;
 		case 2:
 			Play.灵兽转职业(2, 3);
-			任务提示(任务ID, 21, 1);
+			BuildMissionHint(任务ID, 21, 1);
 			Play.人物灵兽.CalculateBaseStats();
 			Play.UpdatePetHealthManaSp();
 			Play.UpdatePetSkillsAndStatus();
@@ -364,17 +364,17 @@ public class MissionClass : IDisposable
 			Play.SendSystemMessage("灵兽3转成功", 10, "系统提示");
 			break;
 		case 3:
-			任务提示(任务ID, 31, 任务阶段ID);
+			BuildMissionHint(任务ID, 31, 任务阶段ID);
 			break;
 		case 4:
 			if (Play.NhiemVu.ContainsKey(任务ID))
 			{
 				Play.NhiemVu.TryRemove(任务ID, out var _);
 			}
-			任务提示(任务ID, 41, 任务阶段ID);
+			BuildMissionHint(任务ID, 41, 任务阶段ID);
 			break;
 		case 5:
-			任务提示(任务ID, 51, 任务阶段ID);
+			BuildMissionHint(任务ID, 51, 任务阶段ID);
 			break;
 		}
 	}
@@ -407,11 +407,11 @@ public class MissionClass : IDisposable
 			if (Play.Player_Level < 10 || Play.Player_Job_leve >= 1)
 			{
 				Play.SendSystemMessage("申请[一]转职必须是10级。");
-				任务提示(任务ID, 12, 任务阶段ID);
+				BuildMissionHint(任务ID, 12, 任务阶段ID);
 			}
 			else
 			{
-				任务提示(任务ID, 11, 任务阶段ID);
+				BuildMissionHint(任务ID, 11, 任务阶段ID);
 			}
 			break;
 		case 2:
@@ -419,7 +419,7 @@ public class MissionClass : IDisposable
 			{
 				Play.ChangeCharacterClass(0, 1);
 				Play.SendJobChangeWeapon();
-				任务提示(任务ID, 21, 1);
+				BuildMissionHint(任务ID, 21, 1);
 				设置任务(任务ID, 1);
 				Play.LearnNewQigong(5, 0);
 				Play.UpdatePlayerData(Play);
@@ -428,17 +428,17 @@ public class MissionClass : IDisposable
 			}
 			break;
 		case 3:
-			任务提示(任务ID, 31, 任务阶段ID);
+			BuildMissionHint(任务ID, 31, 任务阶段ID);
 			break;
 		case 4:
 			if (Play.NhiemVu.ContainsKey(任务ID))
 			{
 				Play.NhiemVu.TryRemove(任务ID, out var _);
 			}
-			任务提示(任务ID, 41, 任务阶段ID);
+			BuildMissionHint(任务ID, 41, 任务阶段ID);
 			break;
 		case 5:
-			任务提示(任务ID, 51, 任务阶段ID);
+			BuildMissionHint(任务ID, 51, 任务阶段ID);
 			break;
 		}
 	}
@@ -456,11 +456,11 @@ public class MissionClass : IDisposable
 			if (Play.Player_Level < 35 || Play.Player_Job_leve != 1 || Play.Player_Zx != 0)
 			{
 				Play.SendSystemMessage("申请[二]转职必须是35级一转。");
-				任务提示(任务ID, 12, 任务阶段ID);
+				BuildMissionHint(任务ID, 12, 任务阶段ID);
 			}
 			else
 			{
-				任务提示(任务ID, 11, 任务阶段ID);
+				BuildMissionHint(任务ID, 11, 任务阶段ID);
 			}
 			break;
 		case 2:
@@ -474,7 +474,7 @@ public class MissionClass : IDisposable
 			{
 				Play.ChangeCharacterClass(1, 2);
 				Play.SendJobChangeWeapon();
-				任务提示(任务ID, 21, 1);
+				BuildMissionHint(任务ID, 21, 1);
 				设置任务(任务ID, 1);
 				Play.LearnNewQigong(6, 0);
 				Play.神女武功点数 += 5;
@@ -489,22 +489,22 @@ public class MissionClass : IDisposable
 			else
 			{
 				Play.SendSystemMessage("背包空位不足。");
-				任务提示(任务ID, 31, 任务阶段ID);
+				BuildMissionHint(任务ID, 31, 任务阶段ID);
 			}
 			break;
 		}
 		case 3:
-			任务提示(任务ID, 31, 任务阶段ID);
+			BuildMissionHint(任务ID, 31, 任务阶段ID);
 			break;
 		case 4:
 			if (Play.NhiemVu.ContainsKey(任务ID))
 			{
 				Play.NhiemVu.TryRemove(任务ID, out var _);
 			}
-			任务提示(任务ID, 41, 任务阶段ID);
+			BuildMissionHint(任务ID, 41, 任务阶段ID);
 			break;
 		case 5:
-			任务提示(任务ID, 51, 任务阶段ID);
+			BuildMissionHint(任务ID, 51, 任务阶段ID);
 			break;
 		}
 	}
@@ -522,11 +522,11 @@ public class MissionClass : IDisposable
 			if (Play.Player_Level < 35 || Play.Player_Job_leve != 1 || Play.Player_Zx != 0)
 			{
 				Play.SendSystemMessage("申请[二]转职必须是35级一转。");
-				任务提示(任务ID, 12, 任务阶段ID);
+				BuildMissionHint(任务ID, 12, 任务阶段ID);
 			}
 			else
 			{
-				任务提示(任务ID, 11, 任务阶段ID);
+				BuildMissionHint(任务ID, 11, 任务阶段ID);
 			}
 			break;
 		case 2:
@@ -540,7 +540,7 @@ public class MissionClass : IDisposable
 			{
 				Play.ChangeCharacterClass(2, 2);
 				Play.SendJobChangeWeapon();
-				任务提示(任务ID, 21, 1);
+				BuildMissionHint(任务ID, 21, 1);
 				设置任务(任务ID, 1);
 				Play.LearnNewQigong(6, 0);
 				Play.神女武功点数 += 5;
@@ -555,22 +555,22 @@ public class MissionClass : IDisposable
 			else
 			{
 				Play.SendSystemMessage("背包空位不足。");
-				任务提示(任务ID, 31, 任务阶段ID);
+				BuildMissionHint(任务ID, 31, 任务阶段ID);
 			}
 			break;
 		}
 		case 3:
-			任务提示(任务ID, 31, 任务阶段ID);
+			BuildMissionHint(任务ID, 31, 任务阶段ID);
 			break;
 		case 4:
 			if (Play.NhiemVu.ContainsKey(任务ID))
 			{
 				Play.NhiemVu.TryRemove(任务ID, out var _);
 			}
-			任务提示(任务ID, 41, 任务阶段ID);
+			BuildMissionHint(任务ID, 41, 任务阶段ID);
 			break;
 		case 5:
-			任务提示(任务ID, 51, 任务阶段ID);
+			BuildMissionHint(任务ID, 51, 任务阶段ID);
 			break;
 		}
 	}
@@ -588,11 +588,11 @@ public class MissionClass : IDisposable
 			if (Play.Player_Level < 60 || Play.Player_Job_leve != 2 || Play.Player_Zx == 0)
 			{
 				Play.SendSystemMessage("申请[三]转职必须是60级二转。");
-				任务提示(任务ID, 12, 任务阶段ID);
+				BuildMissionHint(任务ID, 12, 任务阶段ID);
 			}
 			else
 			{
-				任务提示(任务ID, 11, 任务阶段ID);
+				BuildMissionHint(任务ID, 11, 任务阶段ID);
 			}
 			break;
 		case 2:
@@ -606,7 +606,7 @@ public class MissionClass : IDisposable
 			{
 				Play.ChangeCharacterClass(Play.Player_Zx, 3);
 				Play.SendJobChangeWeapon();
-				任务提示(任务ID, 21, 1);
+				BuildMissionHint(任务ID, 21, 1);
 				设置任务(任务ID, 1);
 				Play.LearnNewQigong(7, 0);
 				Play.神女武功点数 += 5;
@@ -626,22 +626,22 @@ public class MissionClass : IDisposable
 			else
 			{
 				Play.SendSystemMessage("背包空位不足。");
-				任务提示(任务ID, 31, 任务阶段ID);
+				BuildMissionHint(任务ID, 31, 任务阶段ID);
 			}
 			break;
 		}
 		case 3:
-			任务提示(任务ID, 31, 任务阶段ID);
+			BuildMissionHint(任务ID, 31, 任务阶段ID);
 			break;
 		case 4:
 			if (Play.NhiemVu.ContainsKey(任务ID))
 			{
 				Play.NhiemVu.TryRemove(任务ID, out var _);
 			}
-			任务提示(任务ID, 41, 任务阶段ID);
+			BuildMissionHint(任务ID, 41, 任务阶段ID);
 			break;
 		case 5:
-			任务提示(任务ID, 51, 任务阶段ID);
+			BuildMissionHint(任务ID, 51, 任务阶段ID);
 			break;
 		}
 	}
@@ -659,11 +659,11 @@ public class MissionClass : IDisposable
 			if (Play.Player_Level < 60 || Play.Player_Job_leve != 2 || Play.Player_Zx == 0)
 			{
 				Play.SendSystemMessage("申请[三]转职必须是60级二转。");
-				任务提示(任务ID, 12, 任务阶段ID);
+				BuildMissionHint(任务ID, 12, 任务阶段ID);
 			}
 			else
 			{
-				任务提示(任务ID, 11, 任务阶段ID);
+				BuildMissionHint(任务ID, 11, 任务阶段ID);
 			}
 			break;
 		case 2:
@@ -677,7 +677,7 @@ public class MissionClass : IDisposable
 			{
 				Play.ChangeCharacterClass(Play.Player_Zx, 3);
 				Play.SendJobChangeWeapon();
-				任务提示(任务ID, 21, 1);
+				BuildMissionHint(任务ID, 21, 1);
 				设置任务(任务ID, 1);
 				Play.LearnNewQigong(7, 0);
 				Play.神女武功点数 += 5;
@@ -696,22 +696,22 @@ public class MissionClass : IDisposable
 			else
 			{
 				Play.SendSystemMessage("背包空位不足。");
-				任务提示(任务ID, 31, 任务阶段ID);
+				BuildMissionHint(任务ID, 31, 任务阶段ID);
 			}
 			break;
 		}
 		case 3:
-			任务提示(任务ID, 31, 任务阶段ID);
+			BuildMissionHint(任务ID, 31, 任务阶段ID);
 			break;
 		case 4:
 			if (Play.NhiemVu.ContainsKey(任务ID))
 			{
 				Play.NhiemVu.TryRemove(任务ID, out var _);
 			}
-			任务提示(任务ID, 41, 任务阶段ID);
+			BuildMissionHint(任务ID, 41, 任务阶段ID);
 			break;
 		case 5:
-			任务提示(任务ID, 51, 任务阶段ID);
+			BuildMissionHint(任务ID, 51, 任务阶段ID);
 			break;
 		}
 	}
@@ -726,11 +726,11 @@ public class MissionClass : IDisposable
 			if (Play.Player_Level < 80 || Play.Player_Job_leve != 3 || Play.Player_Zx == 0)
 			{
 				Play.SendSystemMessage("申请[四]转职必须是80级三转。");
-				任务提示(任务ID, 12, 任务阶段ID);
+				BuildMissionHint(任务ID, 12, 任务阶段ID);
 			}
 			else
 			{
-				任务提示(任务ID, 11, 任务阶段ID);
+				BuildMissionHint(任务ID, 11, 任务阶段ID);
 			}
 		}
 		switch (操作ID)
@@ -746,7 +746,7 @@ public class MissionClass : IDisposable
 			{
 				Play.ChangeCharacterClass(Play.Player_Zx, 4);
 				Play.SendJobChangeWeapon();
-				任务提示(任务ID, 21, 1);
+				BuildMissionHint(任务ID, 21, 1);
 				设置任务(任务ID, 1);
 				Play.LearnNewQigong(8, 0);
 				Play.LearnNewQigong(9, 0);
@@ -763,22 +763,22 @@ public class MissionClass : IDisposable
 			else
 			{
 				Play.SendSystemMessage("背包空位不足。");
-				任务提示(任务ID, 31, 任务阶段ID);
+				BuildMissionHint(任务ID, 31, 任务阶段ID);
 			}
 			break;
 		}
 		case 3:
-			任务提示(任务ID, 31, 任务阶段ID);
+			BuildMissionHint(任务ID, 31, 任务阶段ID);
 			break;
 		case 4:
 			if (Play.NhiemVu.ContainsKey(任务ID))
 			{
 				Play.NhiemVu.TryRemove(任务ID, out var _);
 			}
-			任务提示(任务ID, 41, 任务阶段ID);
+			BuildMissionHint(任务ID, 41, 任务阶段ID);
 			break;
 		case 5:
-			任务提示(任务ID, 51, 任务阶段ID);
+			BuildMissionHint(任务ID, 51, 任务阶段ID);
 			break;
 		}
 	}
@@ -794,11 +794,11 @@ public class MissionClass : IDisposable
 			if (Play.Player_Level < 80 || Play.Player_Job_leve != 3 || Play.Player_Zx == 0)
 			{
 				Play.SendSystemMessage("申请[四]转职必须是80级三转。");
-				任务提示(任务ID, 12, 任务阶段ID);
+				BuildMissionHint(任务ID, 12, 任务阶段ID);
 			}
 			else
 			{
-				任务提示(任务ID, 11, 任务阶段ID);
+				BuildMissionHint(任务ID, 11, 任务阶段ID);
 			}
 			break;
 		case 2:
@@ -812,7 +812,7 @@ public class MissionClass : IDisposable
 			{
 				Play.ChangeCharacterClass(Play.Player_Zx, 4);
 				Play.SendJobChangeWeapon();
-				任务提示(任务ID, 21, 1);
+				BuildMissionHint(任务ID, 21, 1);
 				设置任务(任务ID, 1);
 				Play.LearnNewQigong(8, 0);
 				Play.LearnNewQigong(9, 0);
@@ -829,22 +829,22 @@ public class MissionClass : IDisposable
 			else
 			{
 				Play.SendSystemMessage("背包空位不足。");
-				任务提示(任务ID, 31, 任务阶段ID);
+				BuildMissionHint(任务ID, 31, 任务阶段ID);
 			}
 			break;
 		}
 		case 3:
-			任务提示(任务ID, 31, 任务阶段ID);
+			BuildMissionHint(任务ID, 31, 任务阶段ID);
 			break;
 		case 4:
 			if (Play.NhiemVu.ContainsKey(任务ID))
 			{
 				Play.NhiemVu.TryRemove(任务ID, out var _);
 			}
-			任务提示(任务ID, 41, 任务阶段ID);
+			BuildMissionHint(任务ID, 41, 任务阶段ID);
 			break;
 		case 5:
-			任务提示(任务ID, 51, 任务阶段ID);
+			BuildMissionHint(任务ID, 51, 任务阶段ID);
 			break;
 		}
 	}
@@ -860,11 +860,11 @@ public class MissionClass : IDisposable
 			if (Play.Player_Level < 100 || Play.Player_Job_leve != 4 || Play.Player_Zx == 0)
 			{
 				Play.SendSystemMessage("申请[五]转职必须是100级四转。");
-				任务提示(任务ID, 12, 任务阶段ID);
+				BuildMissionHint(任务ID, 12, 任务阶段ID);
 			}
 			else
 			{
-				任务提示(任务ID, 11, 任务阶段ID);
+				BuildMissionHint(任务ID, 11, 任务阶段ID);
 			}
 			break;
 		case 2:
@@ -878,7 +878,7 @@ public class MissionClass : IDisposable
 			{
 				Play.ChangeCharacterClass(Play.Player_Zx, 5);
 				Play.SendJobChangeWeapon();
-				任务提示(任务ID, 21, 1);
+				BuildMissionHint(任务ID, 21, 1);
 				设置任务(任务ID, 1);
 				Play.LearnNewQigong(10, 0);
 				Play.LearnSkill(0, 25);
@@ -896,22 +896,22 @@ public class MissionClass : IDisposable
 			else
 			{
 				Play.SendSystemMessage("背包空位不足。");
-				任务提示(任务ID, 31, 任务阶段ID);
+				BuildMissionHint(任务ID, 31, 任务阶段ID);
 			}
 			break;
 		}
 		case 3:
-			任务提示(任务ID, 31, 任务阶段ID);
+			BuildMissionHint(任务ID, 31, 任务阶段ID);
 			break;
 		case 4:
 			if (Play.NhiemVu.ContainsKey(任务ID))
 			{
 				Play.NhiemVu.TryRemove(任务ID, out var _);
 			}
-			任务提示(任务ID, 41, 任务阶段ID);
+			BuildMissionHint(任务ID, 41, 任务阶段ID);
 			break;
 		case 5:
-			任务提示(任务ID, 51, 任务阶段ID);
+			BuildMissionHint(任务ID, 51, 任务阶段ID);
 			break;
 		}
 	}
@@ -927,11 +927,11 @@ public class MissionClass : IDisposable
 			if (Play.Player_Level < 115 || Play.Player_Job_leve != 5 || Play.Player_Zx == 0)
 			{
 				Play.SendSystemMessage("申请[升天一]转职必须是110级五转。");
-				任务提示(任务ID, 12, 任务阶段ID);
+				BuildMissionHint(任务ID, 12, 任务阶段ID);
 			}
 			else
 			{
-				任务提示(任务ID, 11, 任务阶段ID);
+				BuildMissionHint(任务ID, 11, 任务阶段ID);
 			}
 			break;
 		case 2:
@@ -945,7 +945,7 @@ public class MissionClass : IDisposable
 			{
 				Play.ChangeCharacterClass(Play.Player_Zx, 6);
 				Play.SendJobChangeWeapon();
-				任务提示(任务ID, 21, 1);
+				BuildMissionHint(任务ID, 21, 1);
 				设置任务(任务ID, 1);
 				Play.SendSixthJobSkillBook(num);
 				Play.UpdatePlayerData(Play);
@@ -962,22 +962,22 @@ public class MissionClass : IDisposable
 			else
 			{
 				Play.SendSystemMessage("背包空位不足。");
-				任务提示(任务ID, 31, 任务阶段ID);
+				BuildMissionHint(任务ID, 31, 任务阶段ID);
 			}
 			break;
 		}
 		case 3:
-			任务提示(任务ID, 31, 任务阶段ID);
+			BuildMissionHint(任务ID, 31, 任务阶段ID);
 			break;
 		case 4:
 			if (Play.NhiemVu.ContainsKey(任务ID))
 			{
 				Play.NhiemVu.TryRemove(任务ID, out var _);
 			}
-			任务提示(任务ID, 41, 任务阶段ID);
+			BuildMissionHint(任务ID, 41, 任务阶段ID);
 			break;
 		case 5:
-			任务提示(任务ID, 51, 任务阶段ID);
+			BuildMissionHint(任务ID, 51, 任务阶段ID);
 			break;
 		}
 	}
@@ -993,11 +993,11 @@ public class MissionClass : IDisposable
 			if (Play.Player_Level < 120 || Play.Player_Job_leve != 6 || Play.Player_Zx == 0)
 			{
 				Play.SendSystemMessage("申请[升天二]转职必须是120级升天一。");
-				任务提示(任务ID, 12, 任务阶段ID);
+				BuildMissionHint(任务ID, 12, 任务阶段ID);
 			}
 			else
 			{
-				任务提示(任务ID, 11, 任务阶段ID);
+				BuildMissionHint(任务ID, 11, 任务阶段ID);
 			}
 			break;
 		case 2:
@@ -1011,7 +1011,7 @@ public class MissionClass : IDisposable
 			{
 				Play.ChangeCharacterClass(Play.Player_Zx, 7);
 				Play.SendJobChangeWeapon();
-				任务提示(任务ID, 21, 1);
+				BuildMissionHint(任务ID, 21, 1);
 				设置任务(任务ID, 1);
 				Play.SendSeventhJobSkillBook(num);
 				Play.UpdatePlayerData(Play);
@@ -1028,22 +1028,22 @@ public class MissionClass : IDisposable
 			else
 			{
 				Play.SendSystemMessage("背包空位不足。");
-				任务提示(任务ID, 31, 任务阶段ID);
+				BuildMissionHint(任务ID, 31, 任务阶段ID);
 			}
 			break;
 		}
 		case 3:
-			任务提示(任务ID, 31, 任务阶段ID);
+			BuildMissionHint(任务ID, 31, 任务阶段ID);
 			break;
 		case 4:
 			if (Play.NhiemVu.ContainsKey(任务ID))
 			{
 				Play.NhiemVu.TryRemove(任务ID, out var _);
 			}
-			任务提示(任务ID, 41, 任务阶段ID);
+			BuildMissionHint(任务ID, 41, 任务阶段ID);
 			break;
 		case 5:
-			任务提示(任务ID, 51, 任务阶段ID);
+			BuildMissionHint(任务ID, 51, 任务阶段ID);
 			break;
 		}
 	}
@@ -1059,11 +1059,11 @@ public class MissionClass : IDisposable
 			if (Play.Player_Level < 130 || Play.Player_Job_leve != 7 || Play.Player_Zx == 0)
 			{
 				Play.SendSystemMessage("申请[升天三]转职必须是130级升天二。");
-				任务提示(任务ID, 12, 任务阶段ID);
+				BuildMissionHint(任务ID, 12, 任务阶段ID);
 			}
 			else
 			{
-				任务提示(任务ID, 11, 任务阶段ID);
+				BuildMissionHint(任务ID, 11, 任务阶段ID);
 			}
 			break;
 		case 2:
@@ -1077,7 +1077,7 @@ public class MissionClass : IDisposable
 			{
 				Play.ChangeCharacterClass(Play.Player_Zx, 8);
 				Play.SendJobChangeWeapon();
-				任务提示(任务ID, 21, 1);
+				BuildMissionHint(任务ID, 21, 1);
 				设置任务(任务ID, 1);
 				Play.SendEighthJobSkillBook(num);
 				Play.UpdatePlayerData(Play);
@@ -1094,22 +1094,22 @@ public class MissionClass : IDisposable
 			else
 			{
 				Play.SendSystemMessage("背包空位不足。");
-				任务提示(任务ID, 31, 任务阶段ID);
+				BuildMissionHint(任务ID, 31, 任务阶段ID);
 			}
 			break;
 		}
 		case 3:
-			任务提示(任务ID, 31, 任务阶段ID);
+			BuildMissionHint(任务ID, 31, 任务阶段ID);
 			break;
 		case 4:
 			if (Play.NhiemVu.ContainsKey(任务ID))
 			{
 				Play.NhiemVu.TryRemove(任务ID, out var _);
 			}
-			任务提示(任务ID, 41, 任务阶段ID);
+			BuildMissionHint(任务ID, 41, 任务阶段ID);
 			break;
 		case 5:
-			任务提示(任务ID, 51, 任务阶段ID);
+			BuildMissionHint(任务ID, 51, 任务阶段ID);
 			break;
 		}
 	}
@@ -1125,11 +1125,11 @@ public class MissionClass : IDisposable
 			if (Play.Player_Level < 140 || Play.Player_Job_leve != 8 || Play.Player_Zx == 0)
 			{
 				Play.SendSystemMessage("申请[升天四]转职必须是140级升天三。");
-				任务提示(任务ID, 10, 任务阶段ID);
+				BuildMissionHint(任务ID, 10, 任务阶段ID);
 			}
 			else
 			{
-				任务提示(任务ID, 11, 任务阶段ID);
+				BuildMissionHint(任务ID, 11, 任务阶段ID);
 			}
 			break;
 		case 2:
@@ -1143,7 +1143,7 @@ public class MissionClass : IDisposable
 			{
 				Play.ChangeCharacterClass(Play.Player_Zx, 9);
 				Play.SendJobChangeWeapon();
-				任务提示(任务ID, 21, 1);
+				BuildMissionHint(任务ID, 21, 1);
 				设置任务(任务ID, 1);
 				Play.神女武功点数 += 10;
 				Play.SendNinthJobSkillBook(num);
@@ -1160,22 +1160,22 @@ public class MissionClass : IDisposable
 			else
 			{
 				Play.SendSystemMessage("背包空位不足。");
-				任务提示(任务ID, 31, 任务阶段ID);
+				BuildMissionHint(任务ID, 31, 任务阶段ID);
 			}
 			break;
 		}
 		case 3:
-			任务提示(任务ID, 31, 任务阶段ID);
+			BuildMissionHint(任务ID, 31, 任务阶段ID);
 			break;
 		case 4:
 			if (Play.NhiemVu.ContainsKey(任务ID))
 			{
 				Play.NhiemVu.TryRemove(任务ID, out var _);
 			}
-			任务提示(任务ID, 41, 任务阶段ID);
+			BuildMissionHint(任务ID, 41, 任务阶段ID);
 			break;
 		case 5:
-			任务提示(任务ID, 51, 任务阶段ID);
+			BuildMissionHint(任务ID, 51, 任务阶段ID);
 			break;
 		}
 	}
@@ -1191,11 +1191,11 @@ public class MissionClass : IDisposable
 			if (Play.Player_Level < 150 || Play.Player_Job_leve != 9 || Play.Player_Zx == 0)
 			{
 				Play.SendSystemMessage("申请[升天五]转职必须是150级升天四。");
-				任务提示(任务ID, 10, 任务阶段ID);
+				BuildMissionHint(任务ID, 10, 任务阶段ID);
 			}
 			else
 			{
-				任务提示(任务ID, 11, 任务阶段ID);
+				BuildMissionHint(任务ID, 11, 任务阶段ID);
 			}
 			break;
 		case 2:
@@ -1209,7 +1209,7 @@ public class MissionClass : IDisposable
 			{
 				Play.ChangeCharacterClass(Play.Player_Zx, 10);
 				Play.SendJobChangeWeapon();
-				任务提示(任务ID, 21, 1);
+				BuildMissionHint(任务ID, 21, 1);
 				设置任务(任务ID, 1);
 				Play.神女武功点数 += 10;
 				Play.SendTenthJobSkillBook(num);
@@ -1226,22 +1226,22 @@ public class MissionClass : IDisposable
 			else
 			{
 				Play.SendSystemMessage("背包空位不足。");
-				任务提示(任务ID, 31, 任务阶段ID);
+				BuildMissionHint(任务ID, 31, 任务阶段ID);
 			}
 			break;
 		}
 		case 3:
-			任务提示(任务ID, 31, 任务阶段ID);
+			BuildMissionHint(任务ID, 31, 任务阶段ID);
 			break;
 		case 4:
 			if (Play.NhiemVu.ContainsKey(任务ID))
 			{
 				Play.NhiemVu.TryRemove(任务ID, out var _);
 			}
-			任务提示(任务ID, 41, 任务阶段ID);
+			BuildMissionHint(任务ID, 41, 任务阶段ID);
 			break;
 		case 5:
-			任务提示(任务ID, 51, 任务阶段ID);
+			BuildMissionHint(任务ID, 51, 任务阶段ID);
 			break;
 		}
 	}
@@ -1257,11 +1257,11 @@ public class MissionClass : IDisposable
 			if (Play.Player_Level < 160 || Play.Player_Job_leve != 10 || Play.Player_Zx == 0)
 			{
 				Play.SendSystemMessage("申请[升天六]转职必须是160级升天五。");
-				任务提示(任务ID, 10, 任务阶段ID);
+				BuildMissionHint(任务ID, 10, 任务阶段ID);
 			}
 			else
 			{
-				任务提示(任务ID, 11, 任务阶段ID);
+				BuildMissionHint(任务ID, 11, 任务阶段ID);
 			}
 			break;
 		case 2:
@@ -1275,7 +1275,7 @@ public class MissionClass : IDisposable
 			{
 				Play.ChangeCharacterClass(Play.Player_Zx, 11);
 				Play.SendJobChangeWeapon();
-				任务提示(任务ID, 21, 1);
+				BuildMissionHint(任务ID, 21, 1);
 				设置任务(任务ID, 1);
 				Play.神女武功点数 += 10;
 				Play.SendEleventhJobSkillBook(num);
@@ -1292,22 +1292,22 @@ public class MissionClass : IDisposable
 			else
 			{
 				Play.SendSystemMessage("背包空位不足。");
-				任务提示(任务ID, 31, 任务阶段ID);
+				BuildMissionHint(任务ID, 31, 任务阶段ID);
 			}
 			break;
 		}
 		case 3:
-			任务提示(任务ID, 31, 任务阶段ID);
+			BuildMissionHint(任务ID, 31, 任务阶段ID);
 			break;
 		case 4:
 			if (Play.NhiemVu.ContainsKey(任务ID))
 			{
 				Play.NhiemVu.TryRemove(任务ID, out var _);
 			}
-			任务提示(任务ID, 41, 任务阶段ID);
+			BuildMissionHint(任务ID, 41, 任务阶段ID);
 			break;
 		case 5:
-			任务提示(任务ID, 51, 任务阶段ID);
+			BuildMissionHint(任务ID, 51, 任务阶段ID);
 			break;
 		}
 	}
@@ -1323,11 +1323,11 @@ public class MissionClass : IDisposable
 			if (Play.Player_Level < 170 || Play.Player_Job_leve != 11 || Play.Player_Zx == 0)
 			{
 				Play.SendSystemMessage("申请[升天七]转职必须是170级升天六。");
-				任务提示(任务ID, 10, 任务阶段ID);
+				BuildMissionHint(任务ID, 10, 任务阶段ID);
 			}
 			else
 			{
-				任务提示(任务ID, 11, 任务阶段ID);
+				BuildMissionHint(任务ID, 11, 任务阶段ID);
 			}
 			break;
 		case 2:
@@ -1341,7 +1341,7 @@ public class MissionClass : IDisposable
 			{
 				Play.ChangeCharacterClass(Play.Player_Zx, 12);
 				Play.SendJobChangeWeapon();
-				任务提示(任务ID, 21, 1);
+				BuildMissionHint(任务ID, 21, 1);
 				设置任务(任务ID, 1);
 				Play.神女武功点数 += 28;
 				Play.SendTwelfthJobSkillBook(num);
@@ -1359,22 +1359,22 @@ public class MissionClass : IDisposable
 			else
 			{
 				Play.SendSystemMessage("背包空位不足。");
-				任务提示(任务ID, 31, 任务阶段ID);
+				BuildMissionHint(任务ID, 31, 任务阶段ID);
 			}
 			break;
 		}
 		case 3:
-			任务提示(任务ID, 31, 任务阶段ID);
+			BuildMissionHint(任务ID, 31, 任务阶段ID);
 			break;
 		case 4:
 			if (Play.NhiemVu.ContainsKey(任务ID))
 			{
 				Play.NhiemVu.TryRemove(任务ID, out var _);
 			}
-			任务提示(任务ID, 41, 任务阶段ID);
+			BuildMissionHint(任务ID, 41, 任务阶段ID);
 			break;
 		case 5:
-			任务提示(任务ID, 51, 任务阶段ID);
+			BuildMissionHint(任务ID, 51, 任务阶段ID);
 			break;
 		}
 	}
@@ -1408,14 +1408,14 @@ public class MissionClass : IDisposable
 			switch (操作ID)
 			{
 			case 1:
-				任务提示(任务ID, 11, 任务阶段ID);
+				BuildMissionHint(任务ID, 11, 任务阶段ID);
 				break;
 			case 2:
-				任务提示(任务ID, 21, 任务阶段ID);
+				BuildMissionHint(任务ID, 21, 任务阶段ID);
 				设置任务(任务ID, 1);
 				break;
 			case 3:
-				任务提示(任务ID, 31, 任务阶段ID);
+				BuildMissionHint(任务ID, 31, 任务阶段ID);
 				break;
 			}
 			return;
@@ -1450,7 +1450,7 @@ public class MissionClass : IDisposable
 		}
 		if (num == 0 || num2 == 0 || num3 == 0 || num4 == 0 || num5 == 0)
 		{
-			任务提示(任务ID, 12, 任务阶段ID);
+			BuildMissionHint(任务ID, 12, 任务阶段ID);
 			return;
 		}
 		for (int j = 0; j < 36; j++)
@@ -1477,7 +1477,7 @@ public class MissionClass : IDisposable
 			}
 		}
 		Play.AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000365), Play.GetInventoryEmptySlot(Play), BitConverter.GetBytes(1), new byte[60]);
-		任务提示(任务ID, 11, 2);
+		BuildMissionHint(任务ID, 11, 2);
 		设置任务(任务ID, 3);
 	}
 
