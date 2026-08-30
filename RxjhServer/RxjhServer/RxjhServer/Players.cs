@@ -6981,7 +6981,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			questDefinition.Stages.Add(item);
 			NhiemVu.TryAdd(questId, questDefinition);
 		}
-		更新人物任务();
+		SendCharacterMissionData();
 	}
 
 	// wrapper tương thích cho API cập nhật trạng thái nhiệm vụ legacy.
@@ -7116,7 +7116,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					UpdatePetWeight();
 					召唤更新显示已装备物品(this);
 					SendQuestPrompt(questId, 21, 1);
-					更新人物任务();
+					SendCharacterMissionData();
 					break;
 				case 1003:
 					灵兽转职业(1, 2);
@@ -7126,7 +7126,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					UpdatePetWeight();
 					召唤更新显示已装备物品(this);
 					SendQuestPrompt(questId, 21, 1);
-					更新人物任务();
+					SendCharacterMissionData();
 					break;
 				case 1004:
 					灵兽转职业(2, 2);
@@ -7136,7 +7136,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					UpdatePetWeight();
 					召唤更新显示已装备物品(this);
 					SendQuestPrompt(questId, 21, 1);
-					更新人物任务();
+					SendCharacterMissionData();
 					break;
 				case 1005:
 					灵兽转职业(1, 3);
@@ -7146,7 +7146,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					UpdatePetWeight();
 					召唤更新显示已装备物品(this);
 					SendQuestPrompt(questId, 21, 1);
-					更新人物任务();
+					SendCharacterMissionData();
 					break;
 				case 1006:
 					灵兽转职业(2, 3);
@@ -7156,7 +7156,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					UpdatePetWeight();
 					召唤更新显示已装备物品(this);
 					SendQuestPrompt(questId, 21, 1);
-					更新人物任务();
+					SendCharacterMissionData();
 					break;
 				case 178:
 					ChangeCharacterClass(base.Player_Zx, 5);
@@ -7200,7 +7200,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			questDefinition.Stages.Add(item);
 			NhiemVu.TryAdd(questId, questDefinition);
 		}
-		更新人物任务();
+		SendCharacterMissionData();
 	}
 
 	// Nghiệp vụ: xác định chuỗi đầu vào có thể dùng như số nguyên nhiệm vụ.
@@ -7327,7 +7327,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		SetQuestDataData(questId, questStageId);
 	}
 
-	public void 更新人物任务()
+	// Nghiệp vụ: gửi danh sách nhiệm vụ và stage hiện tại của nhân vật tới client.
+	public void SendCharacterMissionData()
 	{
 		using 发包类 发包类 = new 发包类();
 		发包类.Write4(NhiemVu.Count);
@@ -7342,6 +7343,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			base.Client.SendPacket(发包类, 34048, base.ID_ToanServerCuaNhanVat);
 		}
 	}
+
+	// wrapper tương thích cho API cập nhật nhiệm vụ nhân vật legacy.
+	public void 更新人物任务() => SendCharacterMissionData();
 
 	private void 道具组合(byte[] packetData, int packetLength)
 	{

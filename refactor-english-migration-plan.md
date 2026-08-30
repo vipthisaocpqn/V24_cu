@@ -4395,3 +4395,9 @@ Exit criteria:
 - Scope: migrated 10 qualified runtime accesses in `SockClient`, `Form1` and `Player` from Chinese state properties to `LionRoarQueue`, `LionRoarId`, `LionRoarMaxCount`, `CurrentOnlinePlayers` and `MaxOnlinePlayers`.
 - Compatibility: Chinese properties, the `狮子吼` protocol command, `狮子吼Class`, packet fields and configuration contracts remain unchanged.
 - Verification: old qualified-access audit is clear; substring collision, wrapper, overload and protocol audits passed; paired builds passed with zero errors.
+
+### GS character-mission notification migration I
+
+- Scope: renamed the `Players` mission-list notification implementation to `SendCharacterMissionData` and migrated 14 callers across `MissionClass`, `RWSXB` and character mission flows.
+- Compatibility: `更新人物任务()` remains a one-way `wrapper tương thích`; opcode 34048, payload layout, SQL/schema, protocol strings and Lua/reflection surfaces remain unchanged.
+- Verification: Chinese method audit is wrapper-only, English method has a Vietnamese business comment, recursion/overload/collision checks passed, and paired `Debug|x86` builds passed with zero errors.

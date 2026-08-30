@@ -160,7 +160,7 @@ public class MissionClass : IDisposable
 			Play.UpdatePetSkillsAndStatus();
 			Play.UpdatePetWeight();
 			Play.召唤更新显示已装备物品(Play);
-			Play.更新人物任务();
+			Play.SendCharacterMissionData();
 			Play.SendSystemMessage("灵兽1转成功", 10, "系统提示");
 			break;
 		case 3:
@@ -210,7 +210,7 @@ public class MissionClass : IDisposable
 			Play.UpdatePetSkillsAndStatus();
 			Play.UpdatePetWeight();
 			Play.召唤更新显示已装备物品(Play);
-			Play.更新人物任务();
+			Play.SendCharacterMissionData();
 			Play.SendSystemMessage("灵兽2转成功", 10, "系统提示");
 			break;
 		case 3:
@@ -260,7 +260,7 @@ public class MissionClass : IDisposable
 			Play.UpdatePetSkillsAndStatus();
 			Play.UpdatePetWeight();
 			Play.召唤更新显示已装备物品(Play);
-			Play.更新人物任务();
+			Play.SendCharacterMissionData();
 			Play.SendSystemMessage("灵兽2转成功", 10, "系统提示");
 			break;
 		case 3:
@@ -310,7 +310,7 @@ public class MissionClass : IDisposable
 			Play.UpdatePetSkillsAndStatus();
 			Play.UpdatePetWeight();
 			Play.召唤更新显示已装备物品(Play);
-			Play.更新人物任务();
+			Play.SendCharacterMissionData();
 			Play.SendSystemMessage("灵兽3转成功", 10, "系统提示");
 			break;
 		case 3:
@@ -360,7 +360,7 @@ public class MissionClass : IDisposable
 			Play.UpdatePetSkillsAndStatus();
 			Play.UpdatePetWeight();
 			Play.召唤更新显示已装备物品(Play);
-			Play.更新人物任务();
+			Play.SendCharacterMissionData();
 			Play.SendSystemMessage("灵兽3转成功", 10, "系统提示");
 			break;
 		case 3:

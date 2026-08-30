@@ -1292,7 +1292,7 @@ public class xWSXB : Form
 				players.NhiemVu.Clear();
 				players.UpdatePlayerData(players);
 				players.LuuDuLieuNhanVat();
-				players.更新人物任务();
+				players.SendCharacterMissionData();
 				MessageBox.Show("清理任务完成");
 			}
 		}
