@@ -400,13 +400,14 @@ public class OpenClass
 		return (OpenClass)arrayList[xNG.Next(0, arrayList.Count - 1)];
 	}
 
-	public static OpenClass 钥匙GetOpen(int Pid)
+	// Nghiệp vụ: chọn ngẫu nhiên phần thưởng mở hộp bằng chìa khóa theo ID vật phẩm.
+	public static OpenClass GetKeyOpen(int itemId)
 	{
 		ArrayList arrayList = new ArrayList();
 		int num = xNG.Next(1, 500);
 		foreach (OpenClass item in World.Open)
 		{
-			if (item.FLD_PID == Pid && item.FLD_PP >= num)
+			if (item.FLD_PID == itemId && item.FLD_PP >= num)
 			{
 				arrayList.Add(item);
 			}
@@ -418,13 +419,14 @@ public class OpenClass
 		return (OpenClass)arrayList[xNG.Next(0, arrayList.Count - 1)];
 	}
 
-	public static OpenClass 锤子GetOpen(int Pid)
+	// Nghiệp vụ: chọn ngẫu nhiên phần thưởng mở hộp bằng búa theo ngưỡng xác suất.
+	public static OpenClass GetHammerOpen(int itemId)
 	{
 		ArrayList arrayList = new ArrayList();
 		int num = xNG.Next(150, 500);
 		foreach (OpenClass item in World.Open)
 		{
-			if (item.FLD_PID == Pid && item.FLD_PP >= num)
+			if (item.FLD_PID == itemId && item.FLD_PP >= num)
 			{
 				arrayList.Add(item);
 			}
@@ -436,13 +438,14 @@ public class OpenClass
 		return (OpenClass)arrayList[xNG.Next(0, arrayList.Count - 1)];
 	}
 
-	public static OpenClass 灵宠蛋GetOpen(int Pid)
+	// Nghiệp vụ: chọn ngẫu nhiên phần thưởng mở trứng linh sủng theo ID vật phẩm.
+	public static OpenClass GetPetEggOpen(int itemId)
 	{
 		ArrayList arrayList = new ArrayList();
 		int num = xNG.Next(1, 500);
 		foreach (OpenClass item in World.Open)
 		{
-			if (item.FLD_PID == Pid && item.FLD_PP >= num)
+			if (item.FLD_PID == itemId && item.FLD_PP >= num)
 			{
 				arrayList.Add(item);
 			}
@@ -453,4 +456,11 @@ public class OpenClass
 		}
 		return (OpenClass)arrayList[xNG.Next(0, arrayList.Count - 1)];
 	}
+
+	// wrapper tương thích cho API chìa khóa legacy.
+	public static OpenClass 钥匙GetOpen(int itemId) => GetKeyOpen(itemId);
+	// wrapper tương thích cho API búa legacy.
+	public static OpenClass 锤子GetOpen(int itemId) => GetHammerOpen(itemId);
+	// wrapper tương thích cho API trứng linh sủng legacy.
+	public static OpenClass 灵宠蛋GetOpen(int itemId) => GetPetEggOpen(itemId);
 }

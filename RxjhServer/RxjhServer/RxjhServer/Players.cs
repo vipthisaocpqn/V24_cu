@@ -65494,7 +65494,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					xemoveItem(物品类10.物品位置, 1);
 					SuDungVatPham(num2, num3, 1);
-					OpenClass openClass2 = OpenClass.锤子GetOpen(1000000899);
+					OpenClass openClass2 = OpenClass.GetHammerOpen(1000000899);
 					if (openClass2 != null)
 					{
 						if (World.Itme.TryGetValue(openClass2.FLD_PIDX, out var value18))
@@ -66624,7 +66624,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					xemoveItem(物品类8.物品位置, 1);
 					SuDungVatPham(num2, num3, 1);
-					OpenClass openClass = OpenClass.钥匙GetOpen(1008000216);
+					OpenClass openClass = OpenClass.GetKeyOpen(1008000216);
 					if (openClass != null)
 					{
 						if (World.Itme.TryGetValue(openClass.FLD_PIDX, out var value8))
@@ -68429,7 +68429,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					return;
 				}
-				OpenClass openClass4 = OpenClass.灵宠蛋GetOpen(1000001150);
+				OpenClass openClass4 = OpenClass.GetPetEggOpen(1000001150);
 				if (openClass4 == null || !World.Itme.TryGetValue(openClass4.FLD_PIDX, out value24))
 				{
 					return;
@@ -68464,7 +68464,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					DateTime dateTime10 = new DateTime(1970, 1, 1, 8, 0, 0);
 					if (DateTime.Now.Subtract(dateTime10.AddSeconds(num64)).TotalSeconds >= 0.0)
 					{
-						OpenClass openClass3 = OpenClass.灵宠蛋GetOpen(1000001150);
+						OpenClass openClass3 = OpenClass.GetPetEggOpen(1000001150);
 						if (openClass3 != null && World.Itme.TryGetValue(openClass3.FLD_PIDX, out value24))
 						{
 							int num65 = GetInventoryEmptySlot(this);

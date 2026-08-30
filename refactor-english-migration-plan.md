@@ -6749,6 +6749,13 @@ Exit criteria:
 - Compatibility: preserved constructor signatures, initialization logic, packet/data layouts, SQL/schema and Lua/API surfaces.
 - Verification: audited comment adjacency and signatures, ran `git diff --check`, and passed paired GS/LS Debug|x86 builds.
 
+## Batch EG: OpenClass small safe mapping
+- Scope: renamed 3 mixed `OpenClass` methods to `GetKeyOpen`, `GetHammerOpen` and `GetPetEggOpen`; migrated 4 confirmed GS callers.
+- Compatibility: retained the 3 original names as `wrapper tương thích`; preserved random thresholds, item IDs, return behavior and all packet/data surfaces.
+- New rule: allow a smaller batch when caller mapping is complete and collision-free; keep the 20-method target for broad batches.
+- New rule: isolate higher-risk legacy batches behind an explicit mapping, call-site inventory and expanded protocol/reflection audit before edits.
+- Verification: checked old-name residue, wrapper direction, substring collision and recursion; paired GS/LS Debug|x86 builds passed.
+
 ## Batch DZ: GS World business comment normalization
 - Scope: replaced 24 generic comments around English canonical world/event/reward/configuration methods and their Chinese compatibility wrappers with Vietnamese business descriptions.
 - Compatibility: no method body, parameter, configuration key, packet/protocol, SQL/schema or Lua/API surface changed; wrapper direction remains one-way to English canonical methods.

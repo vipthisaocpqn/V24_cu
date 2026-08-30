@@ -3273,3 +3273,8 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Added Vietnamese business comments for 22 GS gameplay model constructors covering trade, skills, attacks, status effects and items.
 - Preserved signatures, initialization behavior, packet/data layouts, SQL/schema and Lua/reflection surfaces.
 - Verification: signature/comment audit and `git diff --check` passed; GS and LoginServer Debug|x86 builds passed with exit code 0.
+### Entry 125 - Batch EG
+- Renamed 3 mixed GS `OpenClass` methods to English canonical names and migrated 4 internal callers.
+- Kept all 3 Chinese compatibility wrappers; preserved random selection behavior, thresholds, item IDs and packet/data surfaces.
+- Verification: old-name/caller, wrapper direction, collision and recursion audit passed; GS and LoginServer Debug|x86 builds passed with exit code 0.
+- Process rule added: small batches are allowed only for complete, collision-free mappings; risky legacy batches require expanded mapping and audit.
