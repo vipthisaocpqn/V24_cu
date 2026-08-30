@@ -5489,3 +5489,9 @@ Exit criteria:
 - Scope: renamed six private PVP timer backing fields to `_pvpTimer1.._pvpTimer6` and English participant constructor parameters; migrated all internal timer lifecycle references.
 - Compatibility: retained Chinese timer callback wrappers, callback registration order, packet/log output, SQL schema and gameplay behavior.
 - Verification: audited timer residue, alias direction, disposal lifecycle, overloads and paired Debug|x86 builds.
+
+### GS faction-war event state canonicalization I
+
+- Scope: renamed EventClass preparation/battle deadlines, five timer backing fields and event NPC list to English; migrated all lifecycle callers.
+- Compatibility: retained Chinese event callback wrappers and public state fields, preserving intervals, callback order, event messages, SQL/log strings, packet/protocol and Lua exports.
+- Verification: audited English backing state, Chinese residue, disposal lifecycle, callback overloads and paired Debug|x86 builds.

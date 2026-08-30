@@ -10,9 +10,9 @@ public class EventClass : IDisposable
 {
 	// wrapper tương thích cho loại người chơi điểm thấp trong chiến tranh thế lực.
 	public void 势力战踢人(int score) => RemoveLowScoreFactionWarPlayers(score);
-	private readonly DateTime dateTime_0;
+	private readonly DateTime _preparationDeadline;
 
-	private DateTime dateTime_1;
+	private DateTime _battleStartDeadline;
 
 	public DateTime 势力战进行中结束时间;
 
@@ -23,21 +23,21 @@ public class EventClass : IDisposable
 	// Nghiệp vụ: trạng thái thắng của phe trong sự kiện chiến tranh thế lực.
 	public int FactionWarVictoryState { get => 势力战胜利状态; set => 势力战胜利状态 = value; }
 
-	private System.Timers.Timer timer_0;
+	private System.Timers.Timer _factionTimer0;
 
-	private System.Timers.Timer timer_1;
+	private System.Timers.Timer _factionTimer1;
 
-	private System.Timers.Timer timer_2;
+	private System.Timers.Timer _factionTimer2;
 
-	private System.Timers.Timer timer_3;
+	private System.Timers.Timer _factionTimer3;
 
-	private System.Timers.Timer timer_4;
+	private System.Timers.Timer _factionTimer4;
 
-	private List<NpcClass> list_0;
+	private List<NpcClass> _eventNpcs;
 
 	public EventClass()
 	{
-		list_0 = new List<NpcClass>();
+		_eventNpcs = new List<NpcClass>();
 		try
 		{
 			if (World.jlMsg == 1)
@@ -66,11 +66,11 @@ public class EventClass : IDisposable
 					World.conn.SendText("全线公告|" + 3 + "|" + text2 + "|势力战");
 				}
 			}
-			dateTime_0 = DateTime.Now.AddMinutes(World.ThoiGianChuanBiTheLucChien);
-			timer_0 = new System.Timers.Timer(10000.0);
-			timer_0.Elapsed += EndFactionWarTimer0;
-			timer_0.Enabled = true;
-			timer_0.AutoReset = true;
+			_preparationDeadline = DateTime.Now.AddMinutes(World.ThoiGianChuanBiTheLucChien);
+			_factionTimer0 = new System.Timers.Timer(10000.0);
+			_factionTimer0.Elapsed += EndFactionWarTimer0;
+			_factionTimer0.Enabled = true;
+			_factionTimer0.AutoReset = true;
 			势力战胜利状态 = 0;
 			EndFactionWarTimer0(null, null);
 		}
@@ -89,7 +89,7 @@ public class EventClass : IDisposable
 		}
 		try
 		{
-			int num = (int)dateTime_0.Subtract(DateTime.Now).TotalSeconds;
+			int num = (int)_preparationDeadline.Subtract(DateTime.Now).TotalSeconds;
 			if (num > 0)
 			{
 				if (World.PhatThongBaoTheLucChienSangMayChuKhac == 1)
@@ -138,14 +138,14 @@ public class EventClass : IDisposable
 			World.势力战进程 = 2;
 			World.势力战正分数 = 0;
 			World.势力战邪分数 = 0;
-			timer_0.Enabled = false;
-			timer_0.Close();
-			timer_0.Dispose();
-			dateTime_1 = DateTime.Now.AddMinutes(World.ThoiGianChuanBiTheLucChien);
-			timer_1 = new System.Timers.Timer(10000.0);
-			timer_1.Elapsed += EndFactionWarTimer1;
-			timer_1.Enabled = true;
-			timer_1.AutoReset = true;
+			_factionTimer0.Enabled = false;
+			_factionTimer0.Close();
+			_factionTimer0.Dispose();
+			_battleStartDeadline = DateTime.Now.AddMinutes(World.ThoiGianChuanBiTheLucChien);
+			_factionTimer1 = new System.Timers.Timer(10000.0);
+			_factionTimer1.Elapsed += EndFactionWarTimer1;
+			_factionTimer1.Enabled = true;
+			_factionTimer1.AutoReset = true;
 		}
 		catch (Exception ex)
 		{
@@ -162,7 +162,7 @@ public class EventClass : IDisposable
 		}
 		try
 		{
-			int num = (int)dateTime_1.Subtract(DateTime.Now).TotalSeconds;
+			int num = (int)_battleStartDeadline.Subtract(DateTime.Now).TotalSeconds;
 			if (num > 0)
 			{
 				foreach (Players value in World.allConnectedChars.Values)
@@ -202,37 +202,37 @@ public class EventClass : IDisposable
 					value2.UpdatePlayerData(value2);
 				}
 			}
-			timer_1.Enabled = false;
-			timer_1.Close();
-			timer_1.Dispose();
+			_factionTimer1.Enabled = false;
+			_factionTimer1.Close();
+			_factionTimer1.Dispose();
 			World.势力战进程 = 3;
 			if (World.势力战类型 == 1)
 			{
 				NpcClass item = World.AddNpc(15450, 190f, 40f, 801, 0, 0, isOneTimeMonster: false, 10);
-				list_0.Add(item);
+				_eventNpcs.Add(item);
 				item = World.AddNpc(15451, 190f, 10f, 801, 0, 0, isOneTimeMonster: false, 10);
-				list_0.Add(item);
+				_eventNpcs.Add(item);
 				item = World.AddNpc(15452, -190f, 40f, 801, 0, 0, isOneTimeMonster: false, 10);
-				list_0.Add(item);
+				_eventNpcs.Add(item);
 				item = World.AddNpc(15453, -190f, 10f, 801, 0, 0, isOneTimeMonster: false, 10);
-				list_0.Add(item);
+				_eventNpcs.Add(item);
 			}
 			else
 			{
 				NpcClass item2 = World.AddNpc(15491, 190f, 40f, 801, 0, 0, isOneTimeMonster: false, 10);
-				list_0.Add(item2);
+				_eventNpcs.Add(item2);
 				item2 = World.AddNpc(15492, 190f, 10f, 801, 0, 0, isOneTimeMonster: false, 10);
-				list_0.Add(item2);
+				_eventNpcs.Add(item2);
 				item2 = World.AddNpc(15493, -190f, 40f, 801, 0, 0, isOneTimeMonster: false, 10);
-				list_0.Add(item2);
+				_eventNpcs.Add(item2);
 				item2 = World.AddNpc(15494, -190f, 10f, 801, 0, 0, isOneTimeMonster: false, 10);
-				list_0.Add(item2);
+				_eventNpcs.Add(item2);
 			}
 			FactionWarEndTime = DateTime.Now.AddMinutes(World.ThoiGianChienDauTheLucChien);
-			timer_2 = new System.Timers.Timer(10000.0);
-			timer_2.Elapsed += EndFactionWarTimer2;
-			timer_2.Enabled = true;
-			timer_2.AutoReset = true;
+			_factionTimer2 = new System.Timers.Timer(10000.0);
+			_factionTimer2.Elapsed += EndFactionWarTimer2;
+			_factionTimer2.Enabled = true;
+			_factionTimer2.AutoReset = true;
 		}
 		catch (Exception ex)
 		{
@@ -262,29 +262,29 @@ public class EventClass : IDisposable
 			}
 			if (num <= 0)
 			{
-				timer_2.Enabled = false;
-				timer_2.Close();
-				timer_2.Dispose();
-				timer_2 = null;
+				_factionTimer2.Enabled = false;
+				_factionTimer2.Close();
+				_factionTimer2.Dispose();
+				_factionTimer2 = null;
 				World.势力战进程 = 4;
-				timer_3 = new System.Timers.Timer(30000.0);
-				timer_3.Elapsed += EndFactionWarTimer3;
-				timer_3.Enabled = true;
-				timer_3.AutoReset = false;
-				if (list_0 != null)
+				_factionTimer3 = new System.Timers.Timer(30000.0);
+				_factionTimer3.Elapsed += EndFactionWarTimer3;
+				_factionTimer3.Enabled = true;
+				_factionTimer3.AutoReset = false;
+				if (_eventNpcs != null)
 				{
-					foreach (NpcClass item in list_0)
+					foreach (NpcClass item in _eventNpcs)
 					{
 						World.删除指定地图指定类型怪物(801, item.FLD_PID);
 					}
-					list_0.Clear();
+					_eventNpcs.Clear();
 				}
 			}
 			if (World.TuDongDaNguoiKhiMoTLC != 1)
 			{
 				return;
 			}
-			int num2 = (int)DateTime.Now.Subtract(dateTime_1).TotalSeconds;
+			int num2 = (int)DateTime.Now.Subtract(_battleStartDeadline).TotalSeconds;
 			int num3 = World.势力战踢人方案.Count;
 			KeyValuePair<int, int> keyValuePair;
 			while (true)
@@ -391,13 +391,13 @@ public class EventClass : IDisposable
 				}
 			}
 			World.势力战进程 = 5;
-			timer_3.Enabled = false;
-			timer_3.Close();
-			timer_3.Dispose();
-			timer_4 = new System.Timers.Timer(30000.0);
-		timer_4.Elapsed += EndFactionWarTimer4;
-			timer_4.Enabled = true;
-			timer_4.AutoReset = true;
+			_factionTimer3.Enabled = false;
+			_factionTimer3.Close();
+			_factionTimer3.Dispose();
+			_factionTimer4 = new System.Timers.Timer(30000.0);
+		_factionTimer4.Elapsed += EndFactionWarTimer4;
+			_factionTimer4.Enabled = true;
+			_factionTimer4.AutoReset = true;
 		}
 		catch (Exception ex)
 		{
@@ -414,9 +414,9 @@ public class EventClass : IDisposable
 		}
 		try
 		{
-			timer_4.Enabled = false;
-			timer_4.Close();
-			timer_4.Dispose();
+			_factionTimer4.Enabled = false;
+			_factionTimer4.Close();
+			_factionTimer4.Dispose();
 			World.势力战进程 = 6;
 			foreach (Players value in World.allConnectedChars.Values)
 			{
@@ -455,33 +455,33 @@ public class EventClass : IDisposable
 			World.势力战正派申请人数 = 0;
 			World.势力战邪派参战人数 = 0;
 			World.势力战邪派申请人数 = 0;
-			if (timer_0 != null)
+			if (_factionTimer0 != null)
 			{
-				timer_0.Enabled = false;
-				timer_0.Close();
-				timer_0.Dispose();
-				timer_0 = null;
+				_factionTimer0.Enabled = false;
+				_factionTimer0.Close();
+				_factionTimer0.Dispose();
+				_factionTimer0 = null;
 			}
-			if (timer_1 != null)
+			if (_factionTimer1 != null)
 			{
-				timer_1.Enabled = false;
-				timer_1.Close();
-				timer_1.Dispose();
-				timer_1 = null;
+				_factionTimer1.Enabled = false;
+				_factionTimer1.Close();
+				_factionTimer1.Dispose();
+				_factionTimer1 = null;
 			}
-			if (timer_2 != null)
+			if (_factionTimer2 != null)
 			{
-				timer_2.Enabled = false;
-				timer_2.Close();
-				timer_2.Dispose();
-				timer_2 = null;
+				_factionTimer2.Enabled = false;
+				_factionTimer2.Close();
+				_factionTimer2.Dispose();
+				_factionTimer2 = null;
 			}
-			if (timer_3 != null)
+			if (_factionTimer3 != null)
 			{
-				timer_3.Enabled = false;
-				timer_3.Close();
-				timer_3.Dispose();
-				timer_3 = null;
+				_factionTimer3.Enabled = false;
+				_factionTimer3.Close();
+				_factionTimer3.Dispose();
+				_factionTimer3 = null;
 			}
 			foreach (Players value in World.allConnectedChars.Values)
 			{
@@ -491,14 +491,14 @@ public class EventClass : IDisposable
 				}
 			}
 			World.申请势力人物列表.Clear();
-			if (list_0 != null)
+			if (_eventNpcs != null)
 			{
-				foreach (NpcClass item in list_0)
+				foreach (NpcClass item in _eventNpcs)
 				{
 					World.删除指定地图指定类型怪物(801, item.FLD_PID);
 				}
-				list_0.Clear();
-				list_0 = null;
+				_eventNpcs.Clear();
+				_eventNpcs = null;
 			}
 			World.eve = null;
 			string text = "势力战活动已经结束";

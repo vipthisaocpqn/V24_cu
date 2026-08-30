@@ -2679,3 +2679,4 @@ GS drop and event state English aliases I: added 22 Vietnamese-documented Englis
 GS drop and faction-war caller migration I: moved runtime drop and faction-war state callers to English properties; preserved SQL column names and paired builds passed.
 GS PVP and event callback wrapper documentation I: documented 20 PVP/event/drop compatibility callbacks; preserved timer behavior and paired builds passed.
 GS PVP timer state canonicalization I: renamed six private timer backing fields and participant constructor parameters to English; retained Chinese callbacks and paired builds passed.
+GS faction-war event state canonicalization I: renamed EventClass deadlines, timers and NPC list to English backing state; preserved callback behavior and paired builds passed.
