@@ -3281,3 +3281,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 ### Entry 126 - CODEBASE_MAP foundation
 - Created `CODEBASE_MAP.md` documenting GS/LS boundaries, project/build paths, CC99 transport ownership, session/hand-off mappings, canonical English members and protected protocol/data surfaces.
 - Added the map as a hard pre-batch authority and documented the small-batch and legacy-risk audit rules.
+### Entry 127 - Continuous objective audit
+- Reviewed the handoff, rules, mapping, plan and tracking logs against the current GS/LS refactor objective.
+- Corrected the stale handoff batch rule from 5-12 methods/50 callers to the current 20+ broad-batch target, while retaining the fully mapped smaller-batch exception.
+- Confirmed mandatory Vietnamese comments, compatibility-wrapper direction, paired builds, four-document evidence, GitHub checkpoint verification and automatic next-batch continuation.

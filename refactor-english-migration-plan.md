@@ -6764,3 +6764,8 @@ Exit criteria:
 - Scope: replaced 24 generic comments around English canonical world/event/reward/configuration methods and their Chinese compatibility wrappers with Vietnamese business descriptions.
 - Compatibility: no method body, parameter, configuration key, packet/protocol, SQL/schema or Lua/API surface changed; wrapper direction remains one-way to English canonical methods.
 - Verification: checked comment placement, wrapper markers, recursion/collision residue and `git diff --check`; paired GS/LS Debug|x86 builds passed.
+
+## Continuous objective audit: 2026-08-31
+- Confirmed `CODEBASE_MAP.md` is the living GS/LS mapping authority for connection, authentication, character selection, hand-off, disconnect and protected packet/data surfaces.
+- Corrected the handoff document's stale 5-12-method/50-caller wording to the current broad-batch target of 20+ related methods/identifiers, with a fully mapped smaller-batch exception.
+- Made the hard gates explicit: Vietnamese comments, one-way Chinese compatibility wrappers, full audit, paired GS/LS Debug|x86 builds, updates to all four tracking artifacts, Git checkpoint/push verification, and automatic continuation.

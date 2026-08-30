@@ -148,9 +148,10 @@ Refactor order should follow project risk:
 
 After each batch:
 
-1. build the affected project
+1. build both GS and LoginServer with `Debug|x86`; a cross-server batch is not verified by only one project
 2. grep for old symbol names
 3. record failures
+4. update `CODEBASE_MAP.md`, the migration plan, progress log and change ledger with verified facts
 
 After each major phase:
 
@@ -199,6 +200,11 @@ Keep runtime configuration, credentials, private endpoints, generated output, ar
 - Git Credential Manager must use one persisted credential for this host. Remove stale credentials for other GitHub usernames; never embed a PAT in a remote URL, source file, command log, or commit.
 - If Git asks `Select an account`, do not retry blindly: clean stale credentials, authenticate the canonical account once, then verify with a non-interactive remote check.
 - A batch is incomplete until its local commit is pushed to `origin/main` and the remote commit is verified.
+
+### R17. Continuous execution (mandatory)
+
+- A passing build is a checkpoint, not the end of the work session. After recording the batch and verifying its remote commit, immediately select the next mapped GS/LS workflow.
+- Do not ask for confirmation between safe batches. Pause only for a concrete compiler, protocol, reflection, credential or protected-surface risk that cannot be resolved without changing scope.
 
 ## Mandatory Files
 

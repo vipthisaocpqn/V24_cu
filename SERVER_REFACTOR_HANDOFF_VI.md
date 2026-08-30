@@ -1,6 +1,6 @@
 # Bàn giao refactor Server Game
 
-Ngày cập nhật: 2026-08-29
+Ngày cập nhật: 2026-08-31
 
 ## Mục tiêu
 
@@ -16,6 +16,7 @@ Chuyển dần tên hàm C# tiếng Trung sang English trong game server, ưu ti
 - Nhật ký: `D:\V24 cu\rxjhserver-progress-log.md`
 - Change ledger: `D:\V24 cu\rxjhserver-change-ledger.md`
 - Quy tắc chi tiết: `D:\V24 cu\rxjhserver-refactor-rules.md`
+- Bản đồ code và giao thức sống: `D:\V24 cu\CODEBASE_MAP.md`
 
 ## Trạng thái xác nhận
 
@@ -42,15 +43,17 @@ Kết quả đúng hiện tại là `0 Error(s)` và khoảng `134 Warning(s)`. 
 3. Không thay thế chuỗi bằng `Replace` mù quáng: tên ngắn có thể nằm trong tên API dài, static API hoặc log string.
 4. Với overload, tạo bridge theo đúng signature rồi đổi từng caller đúng kiểu tham số.
 5. Sau mọi batch phải audit recursion. Lỗi thường gặp: bulk replacement biến wrapper thành `EnglishMethod() { EnglishMethod(); }`.
-6. Sau mọi batch: build GS `Debug|x86`; cập nhật plan, progress log và change ledger.
-7. Batch nhỏ chỉ là sửa collision/build trong batch lớn; không chốt như một đợt độc lập.
+6. Sau mọi batch: audit đầy đủ, build cả GS và LoginServer `Debug|x86`; cập nhật plan, progress log và change ledger.
+7. Batch nhỏ chỉ là sửa collision/build trong batch lớn; không chốt như một đợt độc lập nếu chưa có mapping đầy đủ và lý do an toàn.
+8. Trước và sau batch runtime phải kiểm tra checkpoint Git; chỉ stage file thuộc batch, giữ nguyên thay đổi ngoài phạm vi, commit và push `origin/main` rồi xác minh remote.
 
 ## Quy tắc batch lớn hiện hành
 
-- Mỗi batch nghiệp vụ mục tiêu: 5-12 public methods liên quan và ít nhất 50 direct callers tổng cộng.
+- Mỗi batch nghiệp vụ rộng mục tiêu: ít nhất 20 methods/identifiers liên quan, ưu tiên một workflow GS/LS hoàn chỉnh.
+- Batch nhỏ hơn chỉ được phép khi đã map đủ declaration, mọi caller, overload, collision, wrapper, protocol/reflection và protected surface; không dùng ngưỡng 50 callers như lý do duy nhất để đổi tên.
 - Nếu một nhóm chưa đủ, gộp domain lân cận trong cùng workflow.
 - Ưu tiên workflow hoàn chỉnh thay vì chỉ đổi vài handler packet.
-- Khi build pass phải tiếp tục sang batch lớn kế tiếp trong cùng phiên nếu thời gian cho phép.
+- Khi build pass phải tiếp tục tự động sang batch lớn kế tiếp trong cùng phiên, không dừng chỉ vì một batch đã pass.
 - Chỉ dừng khi compiler/audit phát hiện collision, reflection, static API, overload hoặc protocol risk cụ thể.
 
 ## Công việc đã làm đáng chú ý
@@ -91,7 +94,7 @@ Kết quả đúng hiện tại là `0 Error(s)` và khoảng `134 Warning(s)`. 
 
 ### 3. Cụm lớn C# kế tiếp
 
-- Chọn workflow sau đăng nhập/cập nhật nhân vật hoặc LoginServer protocol layer với ít nhất 5 methods và 50 callers.
+- Chọn workflow sau đăng nhập/cập nhật nhân vật hoặc LoginServer protocol layer với ít nhất 20 methods/identifiers nếu mapping an toàn cho phép; luôn đối chiếu đồng thời GS và LoginServer.
 - Tránh làm một wrapper đơn lẻ nếu không phải sửa lỗi của batch lớn.
 
 ## Quy trình batch
@@ -101,8 +104,10 @@ Kết quả đúng hiện tại là `0 Error(s)` và khoảng `134 Warning(s)`. 
 3. Thêm English bridges bằng `apply_patch`.
 4. Đổi direct callers có kiểm soát; không sửa declarations, wrapper bodies, string literals, SQL hoặc packet construction.
 5. Audit: English wrapper phải gọi Chinese implementation, không tự gọi chính nó.
-6. Build GS; nếu lỗi, sửa collision nhỏ và build lại.
-7. Ghi đúng facts vào 3 file theo dõi.
+6. Audit caller/residue, substring collision, overload, recursion, wrapper direction và protected protocol/data surfaces.
+7. Build cả GS và LoginServer `Debug|x86`; build pass không thay thế runtime protocol smoke test.
+8. Ghi đúng facts vào `refactor-english-migration-plan.md`, `rxjhserver-progress-log.md` và `rxjhserver-change-ledger.md`.
+9. Commit/push checkpoint lên `origin/main`, xác minh commit remote, rồi chọn batch kế tiếp tự động.
 
 ## Lưu ý về lịch sử hội thoại
 
