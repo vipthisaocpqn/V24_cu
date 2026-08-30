@@ -27,6 +27,7 @@ public class LoaiGiaoDich : IDisposable
 		}
 	}
 
+	// wrapper tương thích cho nhân vật đối tác giao dịch legacy.
 	public Players 交易人
 	{
 		get
@@ -48,13 +49,13 @@ public class LoaiGiaoDich : IDisposable
 		try
 		{
 			DangGiaoDich = false;
-			if (交易人 != null)
+			if (TradePartner != null)
 			{
-				交易人.IsWarehouseOpen = false;
-				交易人.GiaoDich.交易人.IsWarehouseOpen = false;
-				交易人.GiaoDich.DangGiaoDich = false;
-				交易人.GiaoDich.交易人 = null;
-				交易人 = null;
+				TradePartner.IsWarehouseOpen = false;
+				TradePartner.GiaoDich.TradePartner.IsWarehouseOpen = false;
+				TradePartner.GiaoDich.DangGiaoDich = false;
+				TradePartner.GiaoDich.TradePartner = null;
+				TradePartner = null;
 			}
 		}
 		catch (Exception)
@@ -64,7 +65,7 @@ public class LoaiGiaoDich : IDisposable
 
 	public LoaiGiaoDich(Players trader)
 	{
-		交易人 = trader;
+		TradePartner = trader;
 		交易接受 = false;
 		交易钱 = 0L;
 		交易物品1 = new ConcurrentDictionary<long, 交易物品类>();
@@ -75,6 +76,9 @@ public class LoaiGiaoDich : IDisposable
 	{
 		Dispose();
 	}
+
+	// Nghiệp vụ: truy cập nhân vật đối tác để kiểm tra và hoàn tất giao dịch hai chiều.
+	public Players TradePartner { get => 交易人; set => 交易人 = value; }
 
 	// wrapper tương thích cho caller legacy đóng giao dịch.
 	public void 关闭交易() => CloseTrade();

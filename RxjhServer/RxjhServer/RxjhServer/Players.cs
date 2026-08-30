@@ -5724,7 +5724,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			SendSystemMessage(30 + "秒后才允许换线");
 			return;
 		}
-		if (base.PlayerDeath || DangThoat || (个人商店 != null && 个人商店.IsPersonalShopEnabled) || (GiaoDich != null && GiaoDich.交易人 != null))
+		if (base.PlayerDeath || DangThoat || (个人商店 != null && 个人商店.IsPersonalShopEnabled) || (GiaoDich != null && GiaoDich.TradePartner != null))
 		{
 			SendSystemMessage("当前状态不能移动！");
 			return;
@@ -29203,9 +29203,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					{
 						base.Client.Send(array, array.Length);
 					}
-					if (GiaoDich.交易人.Client != null)
+					if (GiaoDich.TradePartner.Client != null)
 					{
-						GiaoDich.交易人.Client.Send(array, array.Length);
+						GiaoDich.TradePartner.Client.Send(array, array.Length);
 					}
 				}
 				else
@@ -32395,7 +32395,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				SendSystemMessage(30 + "秒后才允许换线");
 				return true;
 			}
-			if (base.PlayerDeath || DangThoat || (个人商店 != null && 个人商店.IsPersonalShopEnabled) || (GiaoDich != null && GiaoDich.交易人 != null))
+			if (base.PlayerDeath || DangThoat || (个人商店 != null && 个人商店.IsPersonalShopEnabled) || (GiaoDich != null && GiaoDich.TradePartner != null))
 			{
 				SendSystemMessage("当前状态不能移动！", 10, "换线提示");
 				return true;
@@ -52205,7 +52205,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				Form1.WriteLine(6, "交易成功BUG![" + Playe.Userid + "]-[" + Playe.UserName + "]");
 				return;
 			}
-			if (!Playe.GiaoDich.交易人.打开仓库中)
+			if (!Playe.GiaoDich.TradePartner.打开仓库中)
 			{
 				Form1.WriteLine(6, "交易成功BUG![" + Playe.GiaoDich.交易人.Userid + "]-[" + Playe.GiaoDich.交易人.UserName + "]");
 				return;
@@ -52769,9 +52769,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				base.Client.SendMultiPacket(array, array.Length);
 			}
-			if (GiaoDich.交易人.Client != null)
+			if (GiaoDich.TradePartner.Client != null)
 			{
-				GiaoDich.交易人.Client.SendMultiPacket(array, array.Length);
+				GiaoDich.TradePartner.Client.SendMultiPacket(array, array.Length);
 			}
 			GiaoDich.交易接受 = true;
 			Players 交易人 = GiaoDich.交易人;
