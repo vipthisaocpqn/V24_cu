@@ -254,6 +254,7 @@ namespace loginServer
 
 		public event TcpServerEvent.OnHandShakeEventHandler OnHandShake;
 
+		// Nghiệp vụ: khởi tạo wrapper quản lý listener TCP của LoginServer.
 		public TcpServer()
 		{
 			CreateListener();
@@ -265,6 +266,7 @@ namespace loginServer
 		}
 
 	// Nghiệp vụ: tạo listener socket để nhận các kết nối server/client.
+	// Nghiệp vụ: tạo listener native để tiếp nhận kết nối LoginServer.
 	protected virtual bool CreateListener()
 		{
 			if (IsCreate || pListener != IntPtr.Zero || pServer != IntPtr.Zero)
@@ -507,6 +509,7 @@ namespace loginServer
 		}
 
 	// Nghiệp vụ: lấy địa chỉ và cổng local của connection native theo ID.
+	// Nghiệp vụ: lấy địa chỉ IP và port cục bộ của kết nối socket.
 	public bool GetLocalAddress(IntPtr connId, ref string ip, ref ushort port)
 		{
 			int piAddressLen = 40;
@@ -529,6 +532,7 @@ namespace loginServer
 
 	// Lấy địa chỉ và cổng remote của connection native theo ID.
 	// Nghiệp vụ: lấy địa chỉ và cổng remote của connection native theo ID.
+	// Nghiệp vụ: lấy địa chỉ IP và port phía đối tác của kết nối socket.
 	public bool GetRemoteAddress(IntPtr connId, ref string ip, ref ushort port)
 		{
 			int piAddressLen = 40;
@@ -550,12 +554,14 @@ namespace loginServer
 		}
 
 	// Nghiệp vụ: đọc số byte đang chờ xử lý trong bộ đệm nhận của connection.
+	// Nghiệp vụ: truy vấn số byte đang chờ đọc trên kết nối socket.
 	public bool GetPendingDataLength(IntPtr connId, ref int length)
 		{
 			return Sdk.HP_Server_GetPendingDataLength(pServer, connId, ref length);
 		}
 
 	// Nghiệp vụ: lấy địa chỉ và cổng listener đang lắng nghe.
+	// Nghiệp vụ: lấy địa chỉ mà listener LoginServer đang bind.
 	public bool GetListenAddress(ref string ip, ref ushort port)
 		{
 			int piAddressLen = 40;
@@ -569,30 +575,35 @@ namespace loginServer
 		}
 
 	// Nghiệp vụ: lấy thời gian tồn tại của connection theo ID.
+	// Nghiệp vụ: lấy thời lượng kết nối đã tồn tại của client.
 	public bool GetConnectPeriod(IntPtr connId, ref uint period)
 		{
 			return Sdk.HP_Server_GetConnectPeriod(pServer, connId, ref period);
 		}
 
 	// Nghiệp vụ: lấy thời gian im lặng của connection theo ID.
+	// Nghiệp vụ: lấy thời lượng client không phát sinh dữ liệu.
 	public bool GetSilencePeriod(IntPtr connId, ref uint period)
 		{
 			return Sdk.HP_Server_GetSilencePeriod(pServer, connId, ref period);
 		}
 
 	// Nghiệp vụ: đọc mã lỗi native cuối cùng của thư viện socket.
+	// Nghiệp vụ: lấy mã lỗi native gần nhất từ lớp TCP.
 	public int SYSGetLastError()
 		{
 			return Sdk.SYS_GetLastError();
 		}
 
 	// Nghiệp vụ: đọc mã lỗi WSA cuối cùng của thao tác socket.
+	// Nghiệp vụ: lấy mã lỗi Winsock gần nhất từ lớp TCP.
 	public int SYSWSAGetLastError()
 		{
 			return Sdk.SYS_WSAGetLastError();
 		}
 
 	// Nghiệp vụ: đăng ký các callback native cho vòng đời TCP server.
+	// Nghiệp vụ: đăng ký callback native cho vòng đời kết nối TCP.
 	protected virtual void SetCallback()
 		{
 			_OnPrepareListen = SDK_OnPrepareListen;
@@ -612,6 +623,7 @@ namespace loginServer
 		}
 
 	// Nghiệp vụ: xử lý callback handshake từ thư viện socket native.
+	// Nghiệp vụ: xử lý callback bắt tay của kết nối native.
 	protected HandleResult SDK_OnHandShake(IntPtr pSender, IntPtr connId)
 		{
 			if (this.OnHandShake == null)
@@ -622,6 +634,7 @@ namespace loginServer
 		}
 
 	// Nghiệp vụ: xử lý callback chuẩn bị listener trước khi nhận kết nối.
+	// Nghiệp vụ: xử lý callback listener chuẩn bị nhận kết nối.
 	protected HandleResult SDK_OnPrepareListen(IntPtr pSender, IntPtr soListen)
 		{
 			if (this.OnPrepareListen == null)
@@ -632,6 +645,7 @@ namespace loginServer
 		}
 
 	// Nghiệp vụ: xử lý callback khi listener chấp nhận connection mới.
+	// Nghiệp vụ: xử lý callback khi listener chấp nhận client mới.
 	protected HandleResult SDK_OnAccept(IntPtr pSender, IntPtr connId, IntPtr pClient)
 		{
 			if (this.OnAccept == null)
@@ -642,6 +656,7 @@ namespace loginServer
 		}
 
 	// Nghiệp vụ: xử lý callback hoàn tất gửi dữ liệu native.
+	// Nghiệp vụ: xử lý callback hoàn tất gửi dữ liệu socket.
 	protected HandleResult SDK_OnSend(IntPtr pSender, IntPtr connId, IntPtr pData, int length)
 		{
 			if (this.OnSend == null)
@@ -654,6 +669,7 @@ namespace loginServer
 		}
 
 	// Nghiệp vụ: xử lý callback nhận dữ liệu native từ connection.
+	// Nghiệp vụ: xử lý callback nhận dữ liệu từ client qua socket.
 	protected HandleResult SDK_OnReceive(IntPtr pSender, IntPtr connId, IntPtr pData, int length)
 		{
 			if (this.OnPointerDataReceive != null)
@@ -670,6 +686,7 @@ namespace loginServer
 		}
 
 	// Nghiệp vụ: xử lý callback đóng connection và mã lỗi socket.
+	// Nghiệp vụ: xử lý callback đóng kết nối và ghi nhận lỗi socket.
 	protected HandleResult SDK_OnClose(IntPtr pSender, IntPtr connId, SocketOperation enOperation, int errorCode)
 		{
 			if (this.OnClose == null)
@@ -680,6 +697,7 @@ namespace loginServer
 		}
 
 	// Nghiệp vụ: xử lý callback shutdown của TCP server native.
+	// Nghiệp vụ: xử lý callback native khi listener TCP shutdown.
 	protected HandleResult SDK_OnShutdown(IntPtr pSender)
 		{
 			if (this.OnShutdown == null)
@@ -690,6 +708,7 @@ namespace loginServer
 		}
 
 		// Nghiệp vụ: chuyển cấu trúc generic thành byte để truyền qua socket.
+		// Nghiệp vụ: chuyển cấu trúc native thành byte để truyền liên server.
 		public byte[] StructureToByte<T>(T structure)
 		{
 			int num = Marshal.SizeOf(typeof(T));
@@ -708,6 +727,7 @@ namespace loginServer
 		}
 
 	// Nghiệp vụ: tuần tự hóa object thành mảng byte để truyền qua socket.
+	// Nghiệp vụ: chuyển object thành mảng byte để truyền qua socket.
 	public byte[] ObjectToBytes(object obj)
 		{
 			using MemoryStream memoryStream = new MemoryStream();

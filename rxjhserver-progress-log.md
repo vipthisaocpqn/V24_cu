@@ -3261,3 +3261,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Added Vietnamese business comments for 20 LoginServer TCP transport methods covering startup, shutdown, send overloads, serialization, file transfer and disconnect cleanup.
 - Preserved native socket ABI, overload behavior, packet bytes, protocol strings and all data/API surfaces.
 - Verification: comment and overload audit passed; GS and LoginServer Debug|x86 builds passed with exit code 0.
+### Entry 122 - Batch EC
+- Added Vietnamese business comments for 20 LoginServer TCP query, serialization, listener and native callback methods.
+- Preserved callback signatures, native ABI, socket framing, packet/protocol, SQL/schema and Lua/reflection surfaces.
+- Verification: method adjacency/signature audit and `git diff --check` passed; GS and LoginServer Debug|x86 builds passed with exit code 0.
