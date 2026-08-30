@@ -21057,11 +21057,11 @@ public class PlayersBes : 气功属性
 			}
 			发包类.Write(0);
 			发包类.Write(0);
-			if (Play.HasBlazingSunStatus() && Play.HasViperOutStatus() && Play.HasSorrowStatus() && 检查致残状态())
+			if (Play.HasBlazingSunStatus() && Play.HasViperOutStatus() && Play.HasSorrowStatus() && HasCrippledStatus())
 			{
 				发包类.Write(71);
 			}
-			else if (Play.HasViperOutStatus() && Play.HasSorrowStatus() && 检查致残状态())
+			else if (Play.HasViperOutStatus() && Play.HasSorrowStatus() && HasCrippledStatus())
 			{
 				发包类.Write(69);
 			}
@@ -21069,15 +21069,15 @@ public class PlayersBes : 气功属性
 			{
 				发包类.Write(7);
 			}
-			else if (Play.HasViperOutStatus() && 检查致残状态())
+			else if (Play.HasViperOutStatus() && HasCrippledStatus())
 			{
 				发包类.Write(66);
 			}
-			else if (Play.HasSorrowStatus() && 检查致残状态())
+			else if (Play.HasSorrowStatus() && HasCrippledStatus())
 			{
 				发包类.Write(68);
 			}
-			else if (Play.HasBlazingSunStatus() && 检查致残状态())
+			else if (Play.HasBlazingSunStatus() && HasCrippledStatus())
 			{
 				发包类.Write(65);
 			}
@@ -21093,7 +21093,7 @@ public class PlayersBes : 气功属性
 			{
 				发包类.Write(6);
 			}
-			else if (Play.检查致残状态())
+			else if (Play.HasCrippledStatus())
 			{
 				发包类.Write(64);
 			}
@@ -21677,7 +21677,8 @@ public class PlayersBes : 气功属性
 		return Play.UserName == World.充值榜第一名 || Play.UserName == World.充值榜第二名 || Play.UserName == World.充值榜第三名 || Play.UserName == World.充值榜第四名 || Play.UserName == World.充值榜第五名 || Play.UserName == World.充值榜第六名 || Play.UserName == World.充值榜第七名 || Play.UserName == World.充值榜第八名 || Play.UserName == World.充值榜第九名 || Play.UserName == World.充值榜第十名;
 	}
 
-	public bool 检查红月狂风状态()
+	// Nghiệp vụ: kiểm tra hiệu ứng Bão Trăng Đỏ đang tác động lên nhân vật.
+	public bool HasRedMoonStormStatus()
 	{
 		return GetAddState(1008001172);
 	}
@@ -21704,7 +21705,8 @@ public class PlayersBes : 气功属性
 		return GetAddState(1008001170);
 	}
 
-	public bool 检查致残状态()
+	// Nghiệp vụ: kiểm tra hiệu ứng tàn phế đang tác động lên nhân vật.
+	public bool HasCrippledStatus()
 	{
 		return GetAddState(1008002012);
 	}
@@ -21715,7 +21717,8 @@ public class PlayersBes : 气功属性
 		return GetAddState(1008001169);
 	}
 
-	public bool 检查即月狂风状态()
+	// Nghiệp vụ: kiểm tra hiệu ứng bão nhật thực đang tác động lên nhân vật.
+	public bool HasEclipseStormStatus()
 	{
 		return GetAddState(1008001694);
 	}
@@ -25208,7 +25211,8 @@ public class PlayersBes : 气功属性
 	public double MartialMeritDefenseReductionPercent { get => 武勋降低百分比防御; set => 武勋降低百分比防御 = value; }
 	public int TitleMedicineType => 得到称号药品类型;
 	// Nghiệp vụ: kiểm tra các trạng thái hiệu ứng đang áp dụng trên nhân vật.
-	public bool HasRedMoonStormStatus() => 检查红月狂风状态();
+	// wrapper tương thích cho API Chinese kiểm tra hiệu ứng Bão Trăng Đỏ.
+	public bool 检查红月狂风状态() => HasRedMoonStormStatus();
 	// Nghiệp vụ: kiểm tra hiệu ứng Sầu Hồng đang tác động lên nhân vật.
 	// wrapper tương thích cho API Chinese kiểm tra hiệu ứng Sầu Hồng.
 	public bool 检查哀鸿遍野状态() => HasSorrowStatus();
@@ -25219,12 +25223,14 @@ public class PlayersBes : 气功属性
 	// wrapper tương thích cho API Chinese kiểm tra hiệu ứng Rắn Độc Xuất Động.
 	public bool 检查毒蛇出洞状态() => HasViperOutStatus();
 	// Nghiệp vụ: kiểm tra hiệu ứng tàn phế đang tác động lên nhân vật.
-	public bool HasCrippledStatus() => 检查致残状态();
+	// wrapper tương thích cho API Chinese kiểm tra hiệu ứng tàn phế.
+	public bool 检查致残状态() => HasCrippledStatus();
 	// Nghiệp vụ: kiểm tra hiệu ứng Mặt Trời Rực Lửa đang tác động lên nhân vật.
 	// wrapper tương thích cho API Chinese kiểm tra hiệu ứng Mặt Trời Rực Lửa.
 	public bool 检查烈日炎炎状态() => HasBlazingSunStatus();
 	// Nghiệp vụ: kiểm tra hiệu ứng bão nhật thực đang tác động lên nhân vật.
-	public bool HasEclipseStormStatus() => 检查即月狂风状态();
+	// wrapper tương thích cho API Chinese kiểm tra hiệu ứng bão nhật thực.
+	public bool 检查即月狂风状态() => HasEclipseStormStatus();
 	// Nghiệp vụ: kiểm tra hiệu ứng Xuyên Vòm Cầu Vồng đang tác động lên nhân vật.
 	// wrapper tương thích cho API Chinese kiểm tra hiệu ứng Xuyên Vòm Cầu Vồng.
 	public bool 检查长虹贯天状态() => HasRainbowPiercingSkyStatus();

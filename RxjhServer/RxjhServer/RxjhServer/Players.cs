@@ -46303,7 +46303,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 				}
 				int num73 = xNG.Next(1, 125);
-				if (base.升天五式_致残 > 0.0 && base.升天五式_致残 + num32 > (double)num73 && !value2.检查致残状态())
+				if (base.升天五式_致残 > 0.0 && base.升天五式_致残 + num32 > (double)num73 && !value2.HasCrippledStatus())
 				{
 					显示大字(人物ID, 1014);
 					if ((double)xNG.Next(1, 100) <= value2.神女抗击身法)
@@ -48409,7 +48409,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							continue;
 						}
-						if (!value15.检查红月狂风状态())
+						if (!value15.HasRedMoonStormStatus())
 						{
 							value15.状态效果(BitConverter.GetBytes(1008001172), 1, 5000);
 							LoaiTrangThaiThem value6 = new LoaiTrangThaiThem(value15, 5000, 1008001172, 0);
@@ -48570,7 +48570,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				return;
 			}
 			显示大字(base.ID_ToanServerCuaNhanVat, 333);
-			if (!检查即月狂风状态() && !ConThinhNo && !base.PlayerDeath && !base.Client.IsOfflineTraining)
+			if (!HasEclipseStormStatus() && !ConThinhNo && !base.PlayerDeath && !base.Client.IsOfflineTraining)
 			{
 				ConThinhNo = true;
 				if (base.NhanVat_SP > 0)
@@ -48871,7 +48871,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				try
 				{
 					显示大字(base.ID_ToanServerCuaNhanVat, 333);
-					if (!Playe.检查即月狂风状态() && !Playe.ConThinhNo && !Playe.PlayerDeath && !Playe.Client.IsOfflineTraining)
+					if (!Playe.HasEclipseStormStatus() && !Playe.ConThinhNo && !Playe.PlayerDeath && !Playe.Client.IsOfflineTraining)
 					{
 						Playe.ConThinhNo = true;
 						if (Playe.NhanVat_SP > 0)
@@ -73441,7 +73441,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						addFLD_追加百分比_攻击(0.25);
 						addFLD_追加百分比_防御(0.25);
 					}
-					if (检查红月狂风状态())
+					if (HasRedMoonStormStatus())
 					{
 						base.HongNguyetCuongPhong_Them_TanCong = 150;
 						base.HongNguyetCuongPhong_Them_PhongThu = 150;

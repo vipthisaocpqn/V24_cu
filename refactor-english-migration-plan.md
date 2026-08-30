@@ -4714,3 +4714,8 @@ Exit criteria:
 - Scope: canonicalized `HasSorrowStatus`, `HasFullMoonStormStatus`, and `HasRainbowPiercingSkyStatus`, then migrated 17 additional combat/status callers and completed the remaining legacy callers for the prior three status APIs.
 - Compatibility: all six Chinese status APIs remain one-way `wrapper tương thích`; effect IDs, combat predicates, packet/protocol, SQL/schema and Lua surfaces are unchanged.
 - Verification: caller inventory is wrapper-only for these APIs, comments and recursion/collision/overload audits passed, and paired Debug|x86 builds passed.
+\n+### GS effect-status caller migration IV
+
+- Scope: canonicalized `HasRedMoonStormStatus`, `HasCrippledStatus`, and `HasEclipseStormStatus`; migrated 11 additional combat/status callers.
+- Compatibility: Chinese status APIs remain one-way `wrapper tương thích`; effect IDs, combat predicates, packet/protocol, SQL/schema and Lua surfaces are unchanged.
+- Verification: caller inventory, comments, recursion, overload/collision audits passed; paired Debug|x86 builds passed.
