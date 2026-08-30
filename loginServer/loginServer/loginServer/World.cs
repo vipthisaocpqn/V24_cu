@@ -485,7 +485,7 @@ namespace loginServer
 											{
 												Players.Remove(playerS2.UserId);
 											}
-											playerS2.npcyd.Dispose();
+										playerS2.SessionActivityTimer.Dispose();
 											return;
 										case 2:
 											lock (Players)
@@ -500,7 +500,7 @@ namespace loginServer
 														{
 															Players.Remove(item.UserId);
 														}
-														item.npcyd.Dispose();
+												item.SessionActivityTimer.Dispose();
 														break;
 													}
 												}
@@ -1009,9 +1009,9 @@ namespace loginServer
 				foreach (playerS item2 in arrayList)
 				{
 					RxjhClass.SetUserIdONLINE(item2.UserId);
-					if (item2.npcyd != null)
+					if (item2.SessionActivityTimer != null)
 					{
-						item2.npcyd.Dispose();
+						item2.SessionActivityTimer.Dispose();
 					}
 					Players.Remove(item2.UserId);
 				}

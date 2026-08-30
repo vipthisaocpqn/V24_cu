@@ -856,7 +856,7 @@ namespace loginServer
 				{
 					World.LogoutPlayer(text);
 					World.KickPlayerOnServer(playerS2.ServerId, playerS2.WorldId);
-					playerS2.npcyd.Dispose();
+					playerS2.SessionActivityTimer.Dispose();
 					RxjhClass.SetUserIdONLINE(text);
 				}
 			}
@@ -878,7 +878,7 @@ namespace loginServer
 					World.Players.Remove(text);
 				}
 				World.KickPlayerOnServer(playerS2.ServerId, playerS2.WorldId);
-				playerS2.npcyd.Dispose();
+					playerS2.SessionActivityTimer.Dispose();
 			}
 			DBA.ExeSqlCommand("UPDATE TBL_ACCOUNT SET FLD_ZT=24 WHERE FLD_ID='" + text + "'", "rxjhaccount");
 		}
@@ -899,7 +899,7 @@ namespace loginServer
 					World.Players.Remove(text);
 				}
 				World.KickPlayerOnServer(playerS2.ServerId, playerS2.WorldId);
-				playerS2.npcyd.Dispose();
+					playerS2.SessionActivityTimer.Dispose();
 			}
 			DBA.ExeSqlCommand("UPDATE TBL_ACCOUNT SET FLD_ZT=72 WHERE FLD_ID='" + text + "'", "rxjhaccount");
 		}
@@ -920,7 +920,7 @@ namespace loginServer
 					World.Players.Remove(text);
 				}
 				World.KickPlayerOnServer(playerS2.ServerId, playerS2.WorldId);
-				playerS2.npcyd.Dispose();
+					playerS2.SessionActivityTimer.Dispose();
 			}
 			DBA.ExeSqlCommand("UPDATE TBL_ACCOUNT SET FLD_ZT=168 WHERE FLD_ID='" + text + "'", "rxjhaccount");
 		}
@@ -941,7 +941,7 @@ namespace loginServer
 					World.Players.Remove(text);
 				}
 				World.KickPlayerOnServer(playerS2.ServerId, playerS2.WorldId);
-				playerS2.npcyd.Dispose();
+					playerS2.SessionActivityTimer.Dispose();
 			}
 			DBA.ExeSqlCommand("UPDATE TBL_ACCOUNT SET FLD_ZT=720 WHERE FLD_ID='" + text + "'", "rxjhaccount");
 		}
@@ -962,7 +962,7 @@ namespace loginServer
 					World.Players.Remove(text);
 				}
 				World.KickPlayerOnServer(playerS2.ServerId, playerS2.WorldId);
-				playerS2.npcyd.Dispose();
+					playerS2.SessionActivityTimer.Dispose();
 			}
 			DBA.ExeSqlCommand("UPDATE TBL_ACCOUNT SET FLD_ZT=99999 WHERE FLD_ID='" + text + "'", "rxjhaccount");
 		}
@@ -1134,7 +1134,7 @@ namespace loginServer
 					World.Players.Remove(text);
 				}
 				World.KickPlayerOnServer(playerS2.ServerId, playerS2.WorldId);
-				playerS2.npcyd.Dispose();
+					playerS2.SessionActivityTimer.Dispose();
 			}
 		}
 
@@ -1158,7 +1158,7 @@ namespace loginServer
 					World.Players.Remove(text);
 				}
 				World.KickPlayerOnServer(playerS2.ServerId, playerS2.WorldId);
-				playerS2.npcyd.Dispose();
+					playerS2.SessionActivityTimer.Dispose();
 			}
 		}
 

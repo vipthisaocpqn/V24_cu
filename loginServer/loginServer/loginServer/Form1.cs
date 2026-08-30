@@ -300,7 +300,7 @@ namespace loginServer
 									num = 20;
 									World.KickPlayerOnServer(playerS5.ServerId, playerS5.WorldId);
 									num = 20;
-									playerS5.npcyd.Dispose();
+									playerS5.SessionActivityTimer.Dispose();
 									num = 21;
 								}
 								Thread.Sleep(5);
@@ -314,7 +314,7 @@ namespace loginServer
 								{
 									World.Players.Remove(playerS3.UserId);
 									World.KickPlayerOnServer(playerS4.ServerId, playerS4.WorldId);
-									playerS4.npcyd.Dispose();
+								playerS4.SessionActivityTimer.Dispose();
 								}
 								DBA.ExeSqlCommand("UPDATE  TBL_ACCOUNT  SET  FLD_ZT=24  WHERE  FLD_ID='" + playerS3.UserId + "'", "rxjhaccount");
 								Thread.Sleep(5);
@@ -557,7 +557,7 @@ namespace loginServer
 						{
 							World.Players.Remove(item.UserId);
 							World.KickPlayerOnServer(item.ServerId, item.WorldId);
-							item.npcyd.Dispose();
+							item.SessionActivityTimer.Dispose();
 							Thread.Sleep(5);
 						}
 					}

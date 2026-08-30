@@ -5379,3 +5379,8 @@ Exit criteria:
 - Scope: moved the two LoginServer session/hand-off timer storages to private English backing fields.
 - Compatibility: retained `npcyd` and `换线timer` as explicit `wrapper tương thích` properties; timer intervals, event handlers and lifecycle are unchanged.
 - Verification: timer mapping, recursion, collision and paired Debug|x86 builds passed.
+### LoginServer session timer caller migration I
+
+- Scope: migrated 15 internal timer disposal callers from `npcyd` to `SessionActivityTimer` across `Form1`, `World` and `userlist`.
+- Compatibility: retained `npcyd` as a `wrapper tương thích` property over the same English timer storage; timer lifecycle and session behavior are unchanged.
+- Verification: caller residue, property mapping, recursion/collision and paired Debug|x86 builds passed.
