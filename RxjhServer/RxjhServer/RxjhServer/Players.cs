@@ -3469,31 +3469,31 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						switch (num3)
 						{
 						case 1:
-							移动(-788f, 1086f, 15f, 30200);
+							MoveCharacter(-788f, 1086f, 15f, 30200);
 							break;
 						case 2:
-							移动(922f, 862f, 15f, 30200);
+							MoveCharacter(922f, 862f, 15f, 30200);
 							break;
 						case 3:
-							移动(-710f, 213f, 15f, 30200);
+							MoveCharacter(-710f, 213f, 15f, 30200);
 							break;
 						case 4:
-							移动(-127f, -58f, 15f, 30200);
+							MoveCharacter(-127f, -58f, 15f, 30200);
 							break;
 						case 5:
-							移动(1059f, 17f, 15f, 30200);
+							MoveCharacter(1059f, 17f, 15f, 30200);
 							break;
 						case 6:
-							移动(-740f, -18f, 15f, 30200);
+							MoveCharacter(-740f, -18f, 15f, 30200);
 							break;
 						case 7:
-							移动(-154f, -992f, 15f, 30200);
+							MoveCharacter(-154f, -992f, 15f, 30200);
 							break;
 						case 8:
-							移动(847f, -1057f, 15f, 30200);
+							MoveCharacter(847f, -1057f, 15f, 30200);
 							break;
 						case 9:
-							移动(823f, -1151f, 15f, 30200);
+							MoveCharacter(823f, -1151f, 15f, 30200);
 							break;
 						}
 					}
@@ -3502,31 +3502,31 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						switch (num3)
 						{
 						case 1:
-							移动(-687f, 826f, 15f, 30300);
+							MoveCharacter(-687f, 826f, 15f, 30300);
 							break;
 						case 2:
-							移动(-34f, 1000f, 15f, 30300);
+							MoveCharacter(-34f, 1000f, 15f, 30300);
 							break;
 						case 3:
-							移动(1093f, 772f, 15f, 30300);
+							MoveCharacter(1093f, 772f, 15f, 30300);
 							break;
 						case 4:
-							移动(-1023f, -174f, 15f, 30300);
+							MoveCharacter(-1023f, -174f, 15f, 30300);
 							break;
 						case 5:
-							移动(-15f, -58f, 15f, 30300);
+							MoveCharacter(-15f, -58f, 15f, 30300);
 							break;
 						case 6:
-							移动(843f, 205f, 15f, 30300);
+							MoveCharacter(843f, 205f, 15f, 30300);
 							break;
 						case 7:
-							移动(-1100f, -861f, 15f, 30300);
+							MoveCharacter(-1100f, -861f, 15f, 30300);
 							break;
 						case 8:
-							移动(62f, -938f, 15f, 30300);
+							MoveCharacter(62f, -938f, 15f, 30300);
 							break;
 						case 9:
-							移动(993f, -694f, 15f, 30300);
+							MoveCharacter(993f, -694f, 15f, 30300);
 							break;
 						}
 					}
@@ -3540,7 +3540,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						SendSystemMessage("必须携带[修炼之地入场券]buff才可进入修炼之地。");
 						return;
 					}
-					移动(0f, 0f, 15f, num2);
+			MoveCharacter(0f, 0f, 15f, num2);
 					break;
 				case 32001:
 					if (是否为药品皮皮岛() != 0)
@@ -3567,7 +3567,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						y = -417f;
 						break;
 					}
-					移动(x, y, 15f, num2);
+			MoveCharacter(x, y, 15f, num2);
 					break;
 				case 32002:
 					if (是否为药品遗忘() != 0)

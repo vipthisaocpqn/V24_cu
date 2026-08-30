@@ -5937,3 +5937,9 @@ Exit criteria:
 - Scope: migrated 20 additional `移动` callers to the existing `MoveCharacter` English API.
 - Compatibility: preserved all coordinates, map IDs, movement ordering, Chinese implementation/wrapper and all SQL/schema, protocol, packet and Lua surfaces.
 - Verification: audited signature mapping, exact 20-line diff, overload/collision risks, recursion and paired Debug|x86 builds.
+
+### GS movement caller canonicalization VI
+
+- Scope: migrated 20 additional `移动` callers to the existing `MoveCharacter` English API.
+- Compatibility: preserved all coordinates, map IDs, movement ordering, Chinese implementation/wrapper and all SQL/schema, protocol, packet and Lua surfaces.
+- Verification: audited exact 20-line diff, signature mapping, recursion, collision risks and paired Debug|x86 builds.
