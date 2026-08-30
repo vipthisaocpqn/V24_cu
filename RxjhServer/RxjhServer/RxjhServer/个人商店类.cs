@@ -5,9 +5,17 @@ namespace xxjhServer;
 
 public class 个人商店类 : IDisposable
 {
+	// wrapper tương thích cho nhân vật đang truy cập shop cá nhân legacy.
 	public Players 进入人;
 
+	// Nghiệp vụ: xác định nhân vật đang truy cập shop để điều phối thoát shop và đồng bộ trạng thái.
+	public Players EnteringPlayer { get => 进入人; set => 进入人 = value; }
+
+	// wrapper tương thích cho mã phân loại shop cá nhân legacy.
 	public int 商店类型;
+
+	// Nghiệp vụ: phân biệt loại shop để chọn đúng quy trình mở, đóng và gửi packet.
+	public int ShopType { get => 商店类型; set => 商店类型 = value; }
 
 	private bool _personalShopEnabled;
 

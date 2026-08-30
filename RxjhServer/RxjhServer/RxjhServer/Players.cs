@@ -1162,11 +1162,11 @@ MoveCharacter(415f, 1528f, 15f, 101);
 				num = 4;
 				if (个人商店 != null && 个人商店.IsPersonalShopEnabled)
 				{
-					if (个人商店.商店类型 == 1)
+				if (个人商店.ShopType == 1)
 					{
 						CloseStore();
 					}
-					else if (个人商店.商店类型 == 2)
+				else if (个人商店.ShopType == 2)
 					{
 						元宝个人商店关店();
 					}
@@ -1177,11 +1177,11 @@ MoveCharacter(415f, 1528f, 15f, 101);
 					Players players2 = 得到人物数据(EnteredShopId);
 					if (players2 != null && players2.个人商店 != null)
 					{
-						if (players2.个人商店.商店类型 == 1)
+						if (players2.个人商店.ShopType == 1)
 						{
 							LeaveStore(EnteredShopId);
 						}
-						else if (players2.个人商店.商店类型 == 2)
+						else if (players2.个人商店.ShopType == 2)
 						{
 							元宝个人商店出店(EnteredShopId);
 						}
@@ -7671,7 +7671,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			IsWarehouseOpen = true;
 			个人商店 = new 个人商店类();
 			个人商店.ShopNameBytes = array3;
-			个人商店.商店类型 = 2;
+			个人商店.ShopType = 2;
 			break;
 		}
 		case 2:
@@ -7789,11 +7789,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			Players players = 得到人物数据(进店中ID);
 			if (players != null && players.个人商店 != null)
 			{
-				if (players.个人商店.商店类型 == 1)
+				if (players.个人商店.ShopType == 1)
 				{
 					LeaveStore(进店中ID);
 				}
-				else if (players.个人商店.商店类型 == 2)
+				else if (players.个人商店.ShopType == 2)
 				{
 					元宝个人商店出店(进店中ID);
 				}
@@ -32816,7 +32816,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			byte[] bytes = Encoding.Default.GetBytes(商店名);
 			IsWarehouseOpen = true;
 			个人商店 = new 个人商店类();
-			个人商店.商店类型 = 1;
+			个人商店.ShopType = 1;
 			string hex = "000000000000000055AA";
 			byte[] array = Converter.hexStringToByte("AA5517000000CD00090001010500");
 			byte[] array2 = Converter.hexStringToByte(hex);
@@ -33482,7 +33482,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					break;
 				}
-				if (!players2.个人商店.IsPersonalShopEnabled || players2.个人商店.商店类型 == 2)
+				if (!players2.个人商店.IsPersonalShopEnabled || players2.个人商店.ShopType == 2)
 				{
 					商店提示(14);
 					SendStoreClosedPrompt(num2);
@@ -33618,7 +33618,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					LeaveStore(进店中ID);
 					break;
 				}
-				if (players.个人商店.商店类型 == 2)
+				if (players.个人商店.ShopType == 2)
 				{
 					LeaveStore(进店中ID);
 					break;
@@ -34394,7 +34394,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			empty = ((元宝金币商店开关 != 0) ? "≮金币≯ " : "『元宝』 ");
 			IsWarehouseOpen = true;
 			个人商店 = new 个人商店类();
-			个人商店.商店类型 = 1;
+			个人商店.ShopType = 1;
 			for (int i = 0; i < num; i++)
 			{
 				假人出售物品 假人出售物品 = World.假人出售物品列表[GetRandomNumber(0, World.假人出售物品列表.Count)];

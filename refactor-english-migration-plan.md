@@ -6186,3 +6186,8 @@ Exit criteria:
 - Scope: migrated 8 remaining runtime callers in `SendItem` and `Players` to `ShopItems`/`IsPersonalShopInUse`; updated one internal documentation reference.
 - Compatibility: retained Chinese properties as `wrapper tương thích`; preserved inventory iteration, item keys, state transitions and packet serialization.
 - Verification: runtime caller residue reduced to declarations/comments only; paired GS/LS Debug|x86 builds passed.
+### GS personal shop type and entering-player aliases I
+
+- Scope: added `ShopType` and `EnteringPlayer` aliases and migrated 11 GS shop-type callers to `ShopType`.
+- Compatibility: retained Chinese fields as `wrapper tương thích`; preserved shop type values, lifecycle routing, packet/protocol, SQL/schema and Lua surfaces.
+- Verification: audited type comparisons/assignments, receiver ambiguity and wrapper direction; paired GS/LS Debug|x86 builds passed.
