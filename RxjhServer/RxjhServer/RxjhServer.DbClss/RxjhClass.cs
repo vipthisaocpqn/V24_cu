@@ -1444,24 +1444,24 @@ public class xxjhClass
 	// Nghiệp vụ: cập nhật điểm danh dự môn phái của nhân vật.
 	public static void UpdateFactionHonor(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId)
 	{
-		string 人物名 = characterName, 帮派名 = guildName, 分区 = regionId;
-		int 势力 = faction, 等级 = level, 职业 = job, 转职 = jobLevel, 荣誉 = honor;
+		string characterDisplayName = characterName, guildDisplayName = guildName, regionCode = regionId;
+		int factionId = faction, characterLevel = level, jobId = job, promotionLevel = jobLevel, honorPoints = honor;
 		try
 		{
 			SqlParameter[] prams = new SqlParameter[8]
 			{
-				SqlDBA.MakeInParam("@rwname", SqlDbType.VarChar, 50, 人物名),
-				SqlDBA.MakeInParam("@bpname", SqlDbType.VarChar, 50, 帮派名),
-				SqlDBA.MakeInParam("@zx", SqlDbType.Int, 0, 势力),
-				SqlDBA.MakeInParam("@leve", SqlDbType.Int, 0, 等级),
-				SqlDBA.MakeInParam("@job", SqlDbType.Int, 0, 职业),
-				SqlDBA.MakeInParam("@jobleve", SqlDbType.Int, 0, 转职),
-				SqlDBA.MakeInParam("@rongyu", SqlDbType.Int, 0, 荣誉),
-				SqlDBA.MakeInParam("@fq", SqlDbType.VarChar, 50, 分区)
+				SqlDBA.MakeInParam("@rwname", SqlDbType.VarChar, 50, characterDisplayName),
+				SqlDBA.MakeInParam("@bpname", SqlDbType.VarChar, 50, guildDisplayName),
+				SqlDBA.MakeInParam("@zx", SqlDbType.Int, 0, factionId),
+				SqlDBA.MakeInParam("@leve", SqlDbType.Int, 0, characterLevel),
+				SqlDBA.MakeInParam("@job", SqlDbType.Int, 0, jobId),
+				SqlDBA.MakeInParam("@jobleve", SqlDbType.Int, 0, promotionLevel),
+				SqlDBA.MakeInParam("@rongyu", SqlDbType.Int, 0, honorPoints),
+				SqlDBA.MakeInParam("@fq", SqlDbType.VarChar, 50, regionCode)
 			};
 			DbPoolClass obj = new DbPoolClass
 			{
-				名字 = 人物名,
+				名字 = characterDisplayName,
 				Conn = DBA.getstrConnection(null),
 				Prams = prams,
 				Sql = "UPDATE_menpai_DATA_New"

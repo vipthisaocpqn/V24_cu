@@ -5126,3 +5126,8 @@ Exit criteria:
 - Scope: normalized emblem parameters and canonicalized guild-master transfer as `AssignGuildMasterRole`; migrated the active GS caller.
 - Compatibility: retained Chinese `wrapper tương thích`; SQL, schema, protocol, packet and Lua surfaces are unchanged.
 - Verification: wrapper/collision audit, diff check and paired Debug|x86 builds passed.
+### GS faction honor local-variable canonicalization I
+
+- Scope: normalized seven Chinese local variables in the English faction-honor implementation.
+- Compatibility: SQL placeholders/literals, schema, protocol, packet, Lua exports and Chinese wrappers are unchanged.
+- Verification: variable audit, diff check and paired Debug|x86 builds passed.

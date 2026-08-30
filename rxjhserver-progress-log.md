@@ -2604,3 +2604,4 @@ GS DB item transaction parameter canonicalization I: normalized 20 implementatio
 GS DB store/guild parameter canonicalization I: normalized 16 implementation parameters to English; wrappers and SQL/protocol contracts preserved, paired builds passed.
 GS DB warehouse/guild-war parameter canonicalization II: normalized implementation parameters to English; wrappers and contracts preserved, paired builds passed.
 GS guild emblem/master API canonicalization II: normalized emblem variables, migrated one guild-master caller to English, retained wrapper compatibility, and paired builds passed.
+GS faction honor local-variable canonicalization I: normalized seven local variables to English; SQL and compatibility surfaces preserved, paired builds passed.
