@@ -69717,20 +69717,20 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				switch (World.CoBatTangSamVaMauKhiDangNhapHayKhong)
 				{
 				case 1:
-					AddItemWithAttributes(1008000007, 得到行囊空位数(), 1, 0, 2010400000, 0, 0, 0, 0, 0, 0, 0, 0);
-					AddItemWithAttributes(1008000008, 得到行囊空位数(), 1, 0, 2010400000, 0, 0, 0, 0, 0, 0, 0, 0);
+					AddItemWithAttributes(1008000007, GetBagEmptySlotCount(), 1, 0, 2010400000, 0, 0, 0, 0, 0, 0, 0, 0);
+					AddItemWithAttributes(1008000008, GetBagEmptySlotCount(), 1, 0, 2010400000, 0, 0, 0, 0, 0, 0, 0, 0);
 					break;
 				case 2:
-					AddItemWithAttributes(1008000044, 得到行囊空位数(), 1, 0, 2010600000, 1020000200, 0, 0, 0, 0, 0, 0, 0);
-					AddItemWithAttributes(1008000045, 得到行囊空位数(), 1, 0, 2010600000, 1030000200, 0, 0, 0, 0, 0, 0, 0);
+					AddItemWithAttributes(1008000044, GetBagEmptySlotCount(), 1, 0, 2010600000, 1020000200, 0, 0, 0, 0, 0, 0, 0);
+					AddItemWithAttributes(1008000045, GetBagEmptySlotCount(), 1, 0, 2010600000, 1030000200, 0, 0, 0, 0, 0, 0, 0);
 					break;
 				case 3:
-					AddItemWithAttributes(1008000077, 得到行囊空位数(), 1, 0, 2010100000, 0, 0, 0, 0, 0, 0, 0, 0);
-					AddItemWithAttributes(1008000078, 得到行囊空位数(), 1, 0, 2010100000, 0, 0, 0, 0, 0, 0, 0, 0);
+					AddItemWithAttributes(1008000077, GetBagEmptySlotCount(), 1, 0, 2010100000, 0, 0, 0, 0, 0, 0, 0, 0);
+					AddItemWithAttributes(1008000078, GetBagEmptySlotCount(), 1, 0, 2010100000, 0, 0, 0, 0, 0, 0, 0, 0);
 					break;
 				}
-				AddItemWithAttributes(1008000055, 得到行囊空位数(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-				AddItemWithAttributes(1007000007, 得到行囊空位数(), 1, 0, 2000000008, 0, 0, 0, 0, 0, 0, 0, 0);
+				AddItemWithAttributes(1008000055, GetBagEmptySlotCount(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+				AddItemWithAttributes(1007000007, GetBagEmptySlotCount(), 1, 0, 2000000008, 0, 0, 0, 0, 0, 0, 0, 0);
 				break;
 			case 10:
 				if (base.CoHayKhongNguoiGia == 1)
@@ -69760,9 +69760,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				增加物品带属性(900000281, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 				增加物品带属性(1008000131, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 				增加物品带属性(1008001508, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-				AddItemWithAttributes(1008000543, 得到行囊空位数(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-				AddItemWithAttributes(1008000687, 得到行囊空位数(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-				AddItemWithAttributes(1008000688, 得到行囊空位数(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+				AddItemWithAttributes(1008000543, GetBagEmptySlotCount(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+				AddItemWithAttributes(1008000687, GetBagEmptySlotCount(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+				AddItemWithAttributes(1008000688, GetBagEmptySlotCount(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 				初始化装备篮包裹();
 				break;
 			case 1008000531:
@@ -69772,23 +69772,23 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				气功书礼包();
 				break;
 			case 1008000533:
-				AddItemWithAttributes(1008001478, 得到行囊空位数(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-				AddItemWithAttributes(1008000055, 得到行囊空位数(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-				AddItemWithAttributes(1007000007, 得到行囊空位数(), 1, 0, 2000000008, 0, 0, 0, 0, 0, 0, 0, 0);
-				AddItemWithAttributes(1008001134, 得到行囊空位数(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-				AddItemWithAttributes(1008000185, 得到行囊空位数(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-				AddItemWithAttributes(1008000197, 得到行囊空位数(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-				AddItemWithAttributes(1008001814, 得到行囊空位数(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-				AddItemWithAttributes(1008000243, 得到行囊空位数(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-				AddItemWithAttributes(1008000256, 得到行囊空位数(), 1, 2000000003, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-				AddItemWithAttributes(1008000212, 得到行囊空位数(), 1, 2000000012, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-				AddItemWithAttributes(1008000213, 得到行囊空位数(), 1, 2000000012, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-				AddItemWithAttributes(1008000188, 得到行囊空位数(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-				AddItemWithAttributes(1008000232, 得到行囊空位数(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-				AddItemWithAttributes(1008000195, 得到行囊空位数(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-				AddItemWithAttributes(1008000248, 得到行囊空位数(), 1, 2000000005, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-				AddItemWithAttributes(1008000362, 得到行囊空位数(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-				AddItemWithAttributes(1008000569, 得到行囊空位数(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+				AddItemWithAttributes(1008001478, GetBagEmptySlotCount(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+				AddItemWithAttributes(1008000055, GetBagEmptySlotCount(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+				AddItemWithAttributes(1007000007, GetBagEmptySlotCount(), 1, 0, 2000000008, 0, 0, 0, 0, 0, 0, 0, 0);
+				AddItemWithAttributes(1008001134, GetBagEmptySlotCount(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+				AddItemWithAttributes(1008000185, GetBagEmptySlotCount(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+				AddItemWithAttributes(1008000197, GetBagEmptySlotCount(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+				AddItemWithAttributes(1008001814, GetBagEmptySlotCount(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+				AddItemWithAttributes(1008000243, GetBagEmptySlotCount(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+				AddItemWithAttributes(1008000256, GetBagEmptySlotCount(), 1, 2000000003, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+				AddItemWithAttributes(1008000212, GetBagEmptySlotCount(), 1, 2000000012, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+				AddItemWithAttributes(1008000213, GetBagEmptySlotCount(), 1, 2000000012, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+				AddItemWithAttributes(1008000188, GetBagEmptySlotCount(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+				AddItemWithAttributes(1008000232, GetBagEmptySlotCount(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+				AddItemWithAttributes(1008000195, GetBagEmptySlotCount(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+				AddItemWithAttributes(1008000248, GetBagEmptySlotCount(), 1, 2000000005, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+				AddItemWithAttributes(1008000362, GetBagEmptySlotCount(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+				AddItemWithAttributes(1008000569, GetBagEmptySlotCount(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 				break;
 			}
 			xxjhClass.物品记录(base.Userid, base.UserName, base.Userid, base.UserName, globalItemId, itemId, itemName, 1, string.Empty, type, "打开套装", World.MaPhanKhu);

@@ -4311,3 +4311,9 @@ Exit criteria:
 - Scope: migrated 25 direct callers in the character skill-book item-grant flow from `得到行囊空位` to `FindBagEmptySlot`; English legacy helpers now call English implementations directly.
 - Compatibility: the Chinese inventory API remains a one-way `wrapper tương thích`; inventory ranges, item IDs, packet layout, SQL/schema and Lua/reflection surfaces are unchanged.
 - Verification: 25 English callers confirmed, only the wrapper declaration remains in the runtime audit, recursion/overload/collision checks passed, and paired `Debug|x86` builds passed with zero errors.
+
+### Batch GS inventory empty-count caller migration I
+
+- Scope: migrated 28 direct item-grant callers from `得到行囊空位数` to `GetBagEmptySlotCount`; the English legacy helper now calls the English implementation directly.
+- Compatibility: the Chinese API remains a one-way `wrapper tương thích`; item IDs, inventory capacity rules, packet layout, SQL/schema and Lua/reflection surfaces remain unchanged.
+- Verification: 28 English callers confirmed and only the wrapper declaration remains; recursion, overload, collision and paired `Debug|x86` build audits passed with zero errors.

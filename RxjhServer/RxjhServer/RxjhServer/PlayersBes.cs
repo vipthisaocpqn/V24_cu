@@ -25183,7 +25183,7 @@ public class PlayersBes : 气功属性
 	// Nghiệp vụ: đếm số ô trống trong package của nhân vật.
 	public int GetPackageEmptySlotCount() => 得到包裹空位数();
 	// Nghiệp vụ: đếm số ô trống trong túi phụ của nhân vật.
-	public int GetBagEmptySlotCountLegacy() => 得到行囊空位数();
+	public int GetBagEmptySlotCountLegacy() => GetBagEmptySlotCount();
 	// Nghiệp vụ: lấy vị trí của vật phẩm trong package.
 	public int GetPackageItemPosition(int itemId) => 得到包裹物品位置(itemId);
 	// Nghiệp vụ: lấy một vị trí trống trong package.
