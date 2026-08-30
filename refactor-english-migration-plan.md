@@ -4744,3 +4744,9 @@ Exit criteria:
 - Scope: synchronized Chinese parameters/local variables in `ValidateInventoryItem`, `ValidateItemExpiration`, and `ValidateItemSystem` to English business names (`slot`, `item`, `inspection`, `itemAttributes`).
 - Compatibility: `检查物品系统2` remains a one-way `wrapper tương thích`; item expiry, illegal-item checks, SQL strings, database fields and packet behavior are unchanged.
 - Verification: compiler audit caught and fixed a duplicate English alias after implementation rename; paired Debug|x86 builds passed.
+
+### GS connection/character flow parameter migration I
+
+- Scope: renamed remaining non-English/inconsistent locals in `HandleRobotConnectionLoginCore`, `SendCharacterDeletionResultCore`, and `DeleteCharacterByNameCore` to English business names.
+- Compatibility: Chinese packet entrypoints and wrappers remain unchanged; SQL text, database names/fields, packet bytes and inter-server command strings are unchanged.
+- Verification: audited wrapper direction, protocol-string/packet invariance and paired GS/LoginServer Debug|x86 builds.

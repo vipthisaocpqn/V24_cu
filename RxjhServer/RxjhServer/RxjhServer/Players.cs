@@ -33904,16 +33904,16 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	// Khởi tạo kết nối LoginServer cho phiên robot/giả nhân vật.
 	// Nghiệp vụ: Xử lý kết nối đăng nhập bot vào game server.
 	// Nghiệp vụ: xử lý lõi đăng nhập kết nối của nhân vật robot.
-	public void HandleRobotConnectionLoginCore(string userid)
+	public void HandleRobotConnectionLoginCore(string userId)
 	{
 		try
 		{
-			Players players = World.FindPlayerByUserId(userid);
+			Players players = World.FindPlayerByUserId(userId);
 			if (players == null)
 			{
 				base.Client.BoundAccount = "127.0.0.1";
-				base.Userid = userid;
-				World.conn.SendText("用户登陆|" + userid + "|" + base.Client.ToString() + "|" + World.IDMayChu + "|" + base.ID_ToanServerCuaNhanVat + "|" + base.Client.BoundAccount + "|0|NULL");
+				base.Userid = userId;
+				World.conn.SendText("用户登陆|" + userId + "|" + base.Client.ToString() + "|" + World.IDMayChu + "|" + base.ID_ToanServerCuaNhanVat + "|" + base.Client.BoundAccount + "|0|NULL");
 			}
 		}
 		catch (Exception ex)
@@ -35820,11 +35820,10 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	// Nghiệp vụ: Gửi kết quả xóa nhân vật theo packet contract hiện hữu.
 	public void SendCharacterDeletionResultCore(int deletedCharacterPosition)
 	{
-		int 参数删除成功的人物位置 = deletedCharacterPosition;
 		string hex = "AA550E002C011F000800010000000100000055AA";
 		byte[] array = Converter.hexStringToByte(hex);
 		Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
-		Buffer.BlockCopy(BitConverter.GetBytes(参数删除成功的人物位置), 0, array, 14, 1);
+		Buffer.BlockCopy(BitConverter.GetBytes(deletedCharacterPosition), 0, array, 14, 1);
 		if (base.Client != null)
 		{
 			base.Client.Send(array, array.Length);
@@ -35884,15 +35883,15 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	// Xóa dữ liệu nhân vật theo tên sau khi kiểm tra quyền và trạng thái.
 	// Nghiệp vụ: thực hiện lõi xóa nhân vật và dữ liệu liên quan.
 	// Nghiệp vụ: xóa nhân vật theo tên trong workflow quản lý nhân vật.
-	public bool DeleteCharacterByNameCore(string UserName)
+	public bool DeleteCharacterByNameCore(string userName)
 	{
 		try
 		{
-			if (DBA.ExeSqlCommand("DELETE TBL_XWWL_Char WHExE FLD_NAME='" + UserName + "'") == -1 || DBA.ExeSqlCommand("DELETE TBL_XWWL_Cw WHExE ZrName='" + UserName + "'") == -1 || DBA.ExeSqlCommand("DELETE TBL_XWWL_GuildMember WHExE FLD_NAME='" + UserName + "'") == -1 || DBA.ExeSqlCommand("DELETE  TBL_XWWL_Warehouse  WHExE  FLD_NAME='" + UserName + "'") == -1 || DBA.ExeSqlCommand("DELETE 岳父玫瑰排行 WHExE FLD_NAME='" + UserName + "'") == -1 || DBA.ExeSqlCommand("DELETE TBL_XWWL_GuildMember WHExE FLD_NAME='" + UserName + "'") == -1)
+			if (DBA.ExeSqlCommand("DELETE TBL_XWWL_Char WHExE FLD_NAME='" + userName + "'") == -1 || DBA.ExeSqlCommand("DELETE TBL_XWWL_Cw WHExE ZrName='" + userName + "'") == -1 || DBA.ExeSqlCommand("DELETE TBL_XWWL_GuildMember WHExE FLD_NAME='" + userName + "'") == -1 || DBA.ExeSqlCommand("DELETE  TBL_XWWL_Warehouse  WHExE  FLD_NAME='" + userName + "'") == -1 || DBA.ExeSqlCommand("DELETE 岳父玫瑰排行 WHExE FLD_NAME='" + userName + "'") == -1 || DBA.ExeSqlCommand("DELETE TBL_XWWL_GuildMember WHExE FLD_NAME='" + userName + "'") == -1)
 			{
 				return false;
 			}
-			if (DBA.ExeSqlCommand("DELETE 荣誉系统排行 WHExE FLD_人物名='" + UserName + "'") == -1 || DBA.ExeSqlCommand("DELETE 荣誉门派排行 WHExE FLD_NAME='" + UserName + "'") == -1 || DBA.ExeSqlCommand("DELETE 荣誉讨伐排行 WHExE FLD_NAME='" + UserName + "'") == -1 || DBA.ExeSqlCommand("DELETE 荣誉武林排行 WHExE FLD_NAME='" + UserName + "'") == -1 || DBA.ExeSqlCommand("DELETE 荣誉势力排行 WHExE FLD_NAME='" + UserName + "'") == -1)
+			if (DBA.ExeSqlCommand("DELETE 荣誉系统排行 WHExE FLD_人物名='" + userName + "'") == -1 || DBA.ExeSqlCommand("DELETE 荣誉门派排行 WHExE FLD_NAME='" + userName + "'") == -1 || DBA.ExeSqlCommand("DELETE 荣誉讨伐排行 WHExE FLD_NAME='" + userName + "'") == -1 || DBA.ExeSqlCommand("DELETE 荣誉武林排行 WHExE FLD_NAME='" + userName + "'") == -1 || DBA.ExeSqlCommand("DELETE 荣誉势力排行 WHExE FLD_NAME='" + userName + "'") == -1)
 			{
 				return false;
 			}

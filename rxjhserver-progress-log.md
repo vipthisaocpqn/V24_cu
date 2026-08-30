@@ -2543,4 +2543,4 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 \n+- GS qi-gong bonus caller migration II: migrated 20 additional combat callers to `GetQiGongBonus`, retained the Chinese wrapper, preserved formulas and passed paired Debug|x86 builds.
 \n+- GS qi-gong bonus caller migration III: migrated 20 additional combat callers to `GetQiGongBonus`, retained the Chinese wrapper, preserved formulas and passed paired Debug|x86 builds.
 \n+- GS qi-gong bonus caller migration IV: migrated the final 12 traced runtime bonus callers, verified packet formula parity after correcting an intermediate operand omission, retained wrappers, and passed paired Debug|x86 builds.
-\n+- GS inventory validation parameter migration I: synchronized validation parameters/local variables to English, preserved Chinese wrapper and SQL/item behavior, fixed duplicate alias found by compiler, and passed paired Debug|x86 builds.
+\n+- GS connection/character flow parameter migration I: renamed remaining non-English/inconsistent locals in three login/character APIs, preserved Chinese wrappers and protocol/SQL/packet contracts; paired builds pending verification in this batch.
