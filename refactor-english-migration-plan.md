@@ -6868,3 +6868,5 @@ Ngày 2026-08-31: audit thêm `loginServer/World.cs`. Bề mặt session, hand-o
 Batch kế tiếp đã được khoanh vùng ở `RxjhServer/World.cs`, gồm hơn 20 method cấu hình/ranking/event. Phải xử lý theo cặp implementation + English canonical + Chinese wrapper, không dùng thay thế chuỗi trực tiếp vì file có nhiều điểm khởi tạo và phụ thuộc dữ liệu.
 
 Batch đã triển khai: 12 implementation core English + 12 Chinese compatibility wrappers trong `World.cs` (24 method surface). Đã giữ nguyên body nghiệp vụ, SQL/table names và event/protocol strings; English path là canonical.
+
+Batch tiếp theo đã triển khai: 12 implementation cấu hình `Set...` được đổi sang English `Core`, thêm 12 wrapper tương thích (24 method surface). Các loader English là đường gọi chính; tên legacy vẫn được giữ để không phá caller cũ.

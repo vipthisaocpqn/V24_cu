@@ -5315,7 +5315,8 @@ public class World
     /// Liên quan: Config.Path/InixeadValue, xeadIntFromConfig (helper), SetConfig2 (nạp kết nối DB), Form1.WriteLine (log).
     /// </summary>
     // Nghiệp vụ: nạp cấu hình vận hành chính của World.
-    public void SetConfig()
+    // Nghiệp vụ: nạp cấu hình khởi động chung của game server.
+    public void LoadGeneralConfigurationCore()
     {
         string text = "获取配置文件路径";
         try
@@ -6397,7 +6398,8 @@ public class World
     /// Liên quan: World.Db, DbClass, Config.InixeadValue, SetConfig; DBA chọn connection theo tên đăng ký ở đây.
     /// </summary>
     // Nghiệp vụ: nạp nhóm cấu hình World bổ sung.
-    public void SetConfig2()
+    // Nghiệp vụ: nạp cấu hình nâng cao của game server.
+    public void LoadAdvancedConfigurationCore()
     {
         Db.TryAdd("rxjhaccount", new DbClass
         {
@@ -6445,7 +6447,8 @@ public class World
     /// Liên quan: World.Wxlever, Players.UpdateSkillsAndStatus, DBA.GetDBToDataTable; được gọi khi khởi động/reload.
     /// </summary>
     // Nghiệp vụ: nạp cấp độ vận hành WX của server.
-    public void SetWxLever()
+    // Nghiệp vụ: nạp cấu hình cấp độ võ công.
+    public void LoadQigongLevelConfigurationCore()
     {
         string sqlCommand = "SELECT * FxOM TBL_武勋加成";
         DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "PublicDb");
@@ -6930,7 +6933,8 @@ public class World
     /// rỗng thì ghi log cảnh báo "没有过滤数据".
     /// Liên quan: World.Kill, KillClass, DBA.GetDBToDataTable; được dùng ở khâu xử lý tin nhắn client gửi lên.
     /// </summary>
-    public void SetKill()
+    // Nghiệp vụ: nạp cấu hình hạ gục và phần thưởng tiêu diệt.
+    public void LoadKillConfigurationCore()
     {
         DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  XWWL_kill", "PublicDb");
         if (dBToDataTable == null)
@@ -7808,7 +7812,8 @@ public class World
     /// khởi điểm lever[0]=80. Bảng này dùng cho 计算人物基本数据/更新经验和历练.
     /// Liên quan: World.lever, Players.CalculateCharacterBaseData, CoBatCoMechLuuKinhNghiemLenDatabaseHayKhong, DBA.GetDBToDataTable.
     /// </summary>
-    public void SetLever()
+    // Nghiệp vụ: nạp cấu hình cấp độ và đòn đánh.
+    public void LoadLeverConfigurationCore()
     {
         bool flag = false;
         try
@@ -7890,7 +7895,8 @@ public class World
     /// định nghĩa điểm tới hạn chuyển map (cửa dịch chuyển).
     /// Liên quan: World.Mover, MoveClass, khâu xử lý nhân vật đi vào ô cổng để chuyển map.
     /// </summary>
-    public void SetMover()
+    // Nghiệp vụ: nạp cấu hình di chuyển NPC và nhân vật.
+    public void LoadMoverConfigurationCore()
     {
         DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_VOME", "PublicDb");
         if (dBToDataTable == null)
@@ -7929,7 +7935,8 @@ public class World
     /// nguồn dữ liệu gốc khi nhân vật học/dùng kỹ năng và khi serialize GetFLD_KONGFUCodesbyte.
     /// Liên quan: World.KONGFU/级联 kỹ năng, PlayersBes.VoCongMoi, DBA.GetDBToDataTable.
     /// </summary>
-    public void SetKONGFU()
+    // Nghiệp vụ: nạp cấu hình võ công.
+    public void LoadKungfuConfigurationCore()
     {
         DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_KONGFU", "PublicDb");
         if (dBToDataTable == null)
@@ -7986,7 +7993,8 @@ public class World
     /// phục vụ QueryCashShopCurrency/mua bán百宝阁.
     /// Liên quan: World.BbgItem/百宝阁服务, Players.QueryCashShopCurrency, DBA (database BBG/PublicDb).
     /// </summary>
-    public void SetBbgItem()
+    // Nghiệp vụ: nạp cấu hình vật phẩm Bảo Bảo.
+    public void LoadBbgItemConfigurationCore()
     {
         DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FxOM ITEMSELL", "BBG");
         if (dBToDataTable == null)
@@ -8044,7 +8052,8 @@ public class World
     /// LoaiVatPham khi add đồ (túi/kho/drop/shop) và GetItemName.
     /// Liên quan: World.Itme, LoaiVatPham, ItmeClass.GetItemName; là bảng dữ liệu nền nhất của item system.
     /// </summary>
-    public void SetItme()
+    // Nghiệp vụ: nạp dữ liệu vật phẩm trong game server.
+    public void LoadItemDataCore()
     {
         int num = 0;
         try
@@ -8153,7 +8162,8 @@ public class World
     /// phục vụ mở shop mua bán với NPC trong game.
     /// Liên quan: World.Shop/NPC商店数据, khâu mở cửa hàng NPC, DBA.GetDBToDataTable.
     /// </summary>
-    public void SetShop()
+    // Nghiệp vụ: nạp dữ liệu cửa hàng.
+    public void LoadShopDataCore()
     {
         DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_SELL  OxDEx  BY  FLD_INDEX", "PublicDb");
         if (dBToDataTable == null)
@@ -9227,7 +9237,8 @@ public class World
     /// nguồn template để AddNpc/AddNpcboss/AddBossEveNpc tạo thể hiện quái trên map.
     /// Liên quan: World.MonSter, NpcClass, AddNpc/AddNpcboss/AddBossEveNpc/delNpc/delBoss.
     /// </summary>
-    public void SetMonSter()
+    // Nghiệp vụ: nạp danh sách quái vật.
+    public void LoadMonsterDataCore()
     {
         DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_MONSTEx", "PublicDb");
         if (dBToDataTable == null)
@@ -9298,7 +9309,8 @@ public class World
     /// phân biệt với quái động qua IsNpc.
     /// Liên quan: World.NpcList/MapClass, NpcClass, SetMonSter (template), khâu khởi tạo map.
     /// </summary>
-    public void SetNpc()
+    // Nghiệp vụ: nạp danh sách NPC.
+    public void LoadNpcDataCore()
     {
         DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_NPC", "PublicDb");
         if (dBToDataTable == null)
@@ -11026,25 +11038,25 @@ public class World
     // Nghiệp vụ: nạp lịch sử thành tích chiến tranh môn phái.
     public void LoadGuildBattleRecords() => LoadGuildBattleRecordsCore();
     // Nghiệp vụ: nạp cấu hình khởi động chung của game server.
-    public void LoadGeneralConfiguration() => SetConfig();
+    public void LoadGeneralConfiguration() => LoadGeneralConfigurationCore();
     // Nghiệp vụ: nạp cấu hình máy chủ nâng cao.
-    public void LoadAdvancedConfiguration() => SetConfig2();
+    public void LoadAdvancedConfiguration() => LoadAdvancedConfigurationCore();
     // Nghiệp vụ: nạp thiết lập cấp độ võ công.
-    public void LoadQigongLevelConfiguration() => SetWxLever();
+    public void LoadQigongLevelConfiguration() => LoadQigongLevelConfigurationCore();
     // Nghiệp vụ: nạp cấu hình hạ gục và phần thưởng tiêu diệt.
-    public void LoadKillConfiguration() => SetKill();
+    public void LoadKillConfiguration() => LoadKillConfigurationCore();
     // Nghiệp vụ: nạp cấu hình cấp độ và đòn đánh.
-    public void LoadLeverConfiguration() => SetLever();
+    public void LoadLeverConfiguration() => LoadLeverConfigurationCore();
     // Nghiệp vụ: nạp cấu hình di chuyển NPC và nhân vật.
-    public void LoadMoverConfiguration() => SetMover();
+    public void LoadMoverConfiguration() => LoadMoverConfigurationCore();
     // Nghiệp vụ: nạp cấu hình võ công.
-    public void LoadKungfuConfiguration() => SetKONGFU();
+    public void LoadKungfuConfiguration() => LoadKungfuConfigurationCore();
     // Nghiệp vụ: nạp cấu hình vật phẩm Bảo Bảo.
-    public void LoadBbgItemConfiguration() => SetBbgItem();
+    public void LoadBbgItemConfiguration() => LoadBbgItemConfigurationCore();
     // Nghiệp vụ: nạp dữ liệu vật phẩm trong máy chủ.
-    public void LoadItemData() => SetItme();
+    public void LoadItemData() => LoadItemDataCore();
     // Nghiệp vụ: nạp dữ liệu cửa hàng.
-    public void LoadShopData() => SetShop();
+    public void LoadShopData() => LoadShopDataCore();
     // Nghiệp vụ: nạp cấu hình trang bị bộ.
     public void LoadEquipmentSetConfiguration() => LoadEquipmentSetConfigurationCore();
     // Nghiệp vụ: nạp cấu hình khí công phản chế.
@@ -11052,9 +11064,9 @@ public class World
     // Nghiệp vụ: nạp cấu hình khí công thăng thiên.
     public void LoadAscensionQigongConfiguration() => LoadAscensionQigongConfigurationCore();
     // Nghiệp vụ: nạp danh sách quái vật.
-    public void LoadMonsterData() => SetMonSter();
+    public void LoadMonsterData() => LoadMonsterDataCore();
     // Nghiệp vụ: nạp danh sách NPC.
-    public void LoadNpcData() => SetNpc();
+    public void LoadNpcData() => LoadNpcDataCore();
     // Nghiệp vụ: nạp cấu hình thông báo hệ thống.
     public void LoadAnnouncementConfiguration() => Set公告();
 
@@ -11410,4 +11422,28 @@ public class World
     public void Set反制气功() => LoadCounterQigongConfiguration();
     // wrapper tương thích cho caller legacy nạp khí công thăng thiên.
     public void Set升天气功() => LoadAscensionQigongConfiguration();
+    // wrapper tương thích cho caller legacy nạp cấu hình khởi động.
+    public void SetConfig() => LoadGeneralConfiguration();
+    // wrapper tương thích cho caller legacy nạp cấu hình nâng cao.
+    public void SetConfig2() => LoadAdvancedConfiguration();
+    // wrapper tương thích cho caller legacy nạp cấu hình cấp độ võ công.
+    public void SetWxLever() => LoadQigongLevelConfiguration();
+    // wrapper tương thích cho caller legacy nạp cấu hình hạ gục.
+    public void SetKill() => LoadKillConfiguration();
+    // wrapper tương thích cho caller legacy nạp cấu hình cấp độ.
+    public void SetLever() => LoadLeverConfiguration();
+    // wrapper tương thích cho caller legacy nạp cấu hình di chuyển.
+    public void SetMover() => LoadMoverConfiguration();
+    // wrapper tương thích cho caller legacy nạp cấu hình võ công.
+    public void SetKONGFU() => LoadKungfuConfiguration();
+    // wrapper tương thích cho caller legacy nạp cấu hình vật phẩm Bảo Bảo.
+    public void SetBbgItem() => LoadBbgItemConfiguration();
+    // wrapper tương thích cho caller legacy nạp dữ liệu vật phẩm.
+    public void SetItme() => LoadItemData();
+    // wrapper tương thích cho caller legacy nạp cửa hàng.
+    public void SetShop() => LoadShopData();
+    // wrapper tương thích cho caller legacy nạp quái vật.
+    public void SetMonSter() => LoadMonsterData();
+    // wrapper tương thích cho caller legacy nạp NPC.
+    public void SetNpc() => LoadNpcData();
 }

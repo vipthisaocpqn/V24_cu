@@ -182,3 +182,9 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - English public methods now call the English core directly; Chinese wrappers call the English public method one way.
 - Scope: profession/enhancement parameters, guild battle data/records, recharge and honor rankings, equipment-set and qigong configuration.
 - Build and search audit found no self-recursion in the new delegation paths; protocol strings and SQL identifiers were untouched.
+
+# Batch 2026-08-31: GS core configuration canonicalization
+
+- Refactored 12 `Set...` GS implementations to English `Core` methods and retained 12 legacy `Set...` compatibility wrappers.
+- English public loaders now call English cores; legacy Chinese/mixed names delegate one way to the English public loaders.
+- Audited 24 methods, caller compatibility, overloads, and collision paths; no SQL, schema, packet, or event payload changed.

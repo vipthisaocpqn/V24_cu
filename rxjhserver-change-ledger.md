@@ -3556,3 +3556,10 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 - Changed: 12 GS implementation names to English `Core` methods and added 12 explicitly marked compatibility wrappers.
 - Preserved: SQL/schema/table names, protocol strings, packet surfaces, Lua exports, and runtime behavior.
 - Verification: paired GS/LS Debug|x86 builds passed; delegation and collision search completed.
+
+# 2026-08-31 - GS Set configuration batch
+
+- Changed: 12 GS configuration implementations from mixed/Chinese `Set...` names to English `Core` names.
+- Added: 12 explicitly marked Chinese/mixed compatibility wrappers.
+- Preserved: SQL/schema, table/column identifiers, packet/protocol data, and event behavior.
+- Verification: GS/LS Debug|x86 builds passed and 24-method delegation audit passed.

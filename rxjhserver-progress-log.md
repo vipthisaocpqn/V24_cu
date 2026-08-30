@@ -3384,3 +3384,10 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Đã thêm 12 Chinese compatibility wrapper, tổng 24 method surface.
 - Audit hướng gọi: English public -> English core; Chinese wrapper -> English public; không recursion.
 - GS và LoginServer `Debug|x86` build thành công.
+
+# 2026-08-31 - World Set configuration batch
+
+- Đã chuẩn hóa 12 implementation `Set...` thành English `Core`.
+- Đã giữ 12 wrapper tương thích cho caller legacy.
+- Audit 24 method: không recursion, không collision overload, không đổi SQL hoặc protocol.
+- GS và LoginServer `Debug|x86` build thành công.
