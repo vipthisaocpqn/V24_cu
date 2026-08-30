@@ -5324,3 +5324,8 @@ Exit criteria:
 - Scope: canonicalized `FindTopDamageDealer` and migrated two internal callers in NPC death/combat flows.
 - Compatibility: retained `取最大攻击伤害者` as a one-way `wrapper tương thích`; damage aggregation, party calculation and combat effects remain unchanged.
 - Verification: caller, recursion, collision and paired Debug|x86 builds passed.
+### GS NPC drop API canonicalization I
+
+- Scope: canonicalized the three-argument NPC `DropItem` implementation and preserved its legacy entrypoint.
+- Compatibility: retained `掉出物品` as a one-way `wrapper tương thích`; drop data, item IDs, packet generation and persistence behavior remain unchanged.
+- Verification: signature, wrapper direction and paired Debug|x86 builds passed; internal caller migration remains queued for a line-safe patch.

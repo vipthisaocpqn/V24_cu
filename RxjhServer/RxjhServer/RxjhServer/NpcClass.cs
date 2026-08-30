@@ -3626,7 +3626,8 @@ public class NpcClass : IDisposable
 		广播数据(array, array.Length);
 	}
 
-	public byte[] 掉出物品(DropClass drop, Players yxqname, int num2)
+	// Nghiệp vụ: tạo dữ liệu vật phẩm rơi và trả về packet/item record tương ứng.
+	public byte[] DropItem(DropClass drop, Players yxqname, int num2)
 	{
 		byte[] result;
 		try
@@ -3848,6 +3849,9 @@ public class NpcClass : IDisposable
 		}
 		return result;
 	}
+
+	// wrapper tương thích cho caller legacy xử lý vật phẩm rơi.
+	public byte[] 掉出物品(DropClass drop, Players yxqname, int num2) => DropItem(drop, yxqname, num2);
 
 	// Khởi tạo vật phẩm rơi quanh NPC cho nhân vật nhận biết.
 	// Nghiệp vụ: tạo và đồng bộ vật phẩm rơi sau khi NPC tử vong.
