@@ -4377,3 +4377,9 @@ Exit criteria:
 - Scope: migrated 187 direct `Players` callers from `更新HP_MP_SP()` to `UpdateHealthManaSp()` across equipment, combat, status, trade and character-state flows.
 - Compatibility: the Chinese API remains a one-way `wrapper tương thích`; the parameterized `ScriptClass` overload, packet payload, opcode, length, read/write order, SQL/schema and Lua/reflection surfaces remain unchanged.
 - Verification: call-only audit found zero remaining legacy callers in `Players.cs`; overload and substring collision checks passed, and paired `Debug|x86` builds passed with zero errors.
+
+### LoginServer World state usage continuation I
+
+- Scope: migrated the remaining two runtime accesses to the server-shout queue from the Chinese backing identifier to the existing `LionRoarQueue` English property.
+- Compatibility: INI keys, log text, protocol commands, packet payloads/opcodes and Chinese backing fields remain unchanged.
+- Verification: diff audit caught and reverted an attempted string-literal collision; final diff contains identifiers only, and paired `Debug|x86` builds passed with zero errors.

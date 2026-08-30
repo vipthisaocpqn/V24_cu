@@ -586,11 +586,11 @@ namespace loginServer
 		// Nghiệp vụ: phát các tin nhắn truyền âm đang chờ tới máy chủ đích.
 		public static void ProcessServerShoutQueue()
 		{
-			if (狮子吼List.Count <= 0)
+			if (LionRoarQueue.Count <= 0)
 			{
 				return;
 			}
-			狮子吼Class shoutEntry = (狮子吼Class)狮子吼List.Dequeue();
+			狮子吼Class shoutEntry = (狮子吼Class)LionRoarQueue.Dequeue();
 			foreach (SockClient value in ServerLst.Values)
 			{
 				value.SendText("狮子吼|OK|" + shoutEntry.FLD_INDEX + "|" + shoutEntry.UserName + "|" + shoutEntry.TxtId + "|" + shoutEntry.Txt + "|" + shoutEntry.线Id + "|" + shoutEntry.Map + "|" + shoutEntry.样式);
