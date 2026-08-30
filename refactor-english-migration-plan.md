@@ -5913,3 +5913,9 @@ Exit criteria:
 - Scope: added the Vietnamese-documented `SendMentorPrompt(int,string)` bridge and migrated 20 callers.
 - Compatibility: preserved mentor prompt IDs, displayed names, message flow, Chinese implementation and wrapper compatibility; no SQL/schema, protocol command, packet payload/opcode or Lua changes.
 - Verification: audited signature mapping, caller count, recursion, overload/collision risks and paired Debug|x86 builds.
+
+### GS mentor-system state caller canonicalization I
+
+- Scope: added Vietnamese-documented `UpdateDiscipleMentorState` and `UpdateMasterMentorState` bridges and migrated 20 callers.
+- Compatibility: preserved mentor member indexes, update ordering, Chinese implementations and wrapper compatibility; no SQL/schema, protocol command, packet payload/opcode or Lua changes.
+- Verification: audited no-argument and integer signatures, caller count, recursion, overload/collision risks and paired Debug|x86 builds.

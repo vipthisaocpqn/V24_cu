@@ -6737,7 +6737,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			DuLieuSuPhu.STYHD = 0;
 			DuLieuSuPhu.STLEVEL = 1;
-			徒弟更新师徒系统();
+						UpdateDiscipleMentorState();
 			Players players = World.FindPlayerByName(DuLieuSuPhu.STNAME);
 			if (players != null)
 			{
@@ -6747,7 +6747,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						players.DuLieuDeTu[i].STYHD = 0;
 						players.DuLieuDeTu[i].STLEVEL = 1;
-						players.师傅更新师徒系统(i);
+						players.UpdateMasterMentorState(i);
 						break;
 					}
 				}
@@ -6795,7 +6795,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			DuLieuSuPhu.STYHD = 0;
 			DuLieuSuPhu.STLEVEL = 2;
-			徒弟更新师徒系统();
+						UpdateDiscipleMentorState();
 			Players players = World.FindPlayerByName(DuLieuSuPhu.STNAME);
 			if (players != null)
 			{
@@ -6805,7 +6805,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						players.DuLieuDeTu[i].STYHD = 0;
 						players.DuLieuDeTu[i].STLEVEL = 2;
-						players.师傅更新师徒系统(i);
+						players.UpdateMasterMentorState(i);
 						break;
 					}
 				}
@@ -6853,7 +6853,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			DuLieuSuPhu.STYHD = 0;
 			DuLieuSuPhu.STLEVEL = 3;
-			徒弟更新师徒系统();
+						UpdateDiscipleMentorState();
 			Players players = World.FindPlayerByName(DuLieuSuPhu.STNAME);
 			if (players != null)
 			{
@@ -6910,7 +6910,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			DuLieuSuPhu.STYHD = 0;
 			DuLieuSuPhu.STLEVEL = 4;
-			徒弟更新师徒系统();
+						UpdateDiscipleMentorState();
 			Players players = World.FindPlayerByName(DuLieuSuPhu.STNAME);
 			if (players != null)
 			{
@@ -7226,16 +7226,16 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					UpdateSkillsAndStatus();
 					break;
 				case 1101:
-					徒弟更新师徒系统();
+					UpdateDiscipleMentorState();
 					break;
 				case 1102:
-					徒弟更新师徒系统();
+					UpdateDiscipleMentorState();
 					break;
 				case 1103:
-					徒弟更新师徒系统();
+					UpdateDiscipleMentorState();
 					break;
 				case 1104:
-					徒弟更新师徒系统();
+					UpdateDiscipleMentorState();
 					break;
 				case 1002:
 					ChangePetProfession(0, 1);
@@ -34210,7 +34210,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				num = 39;
 				if (DuLieuSuPhu.TID != -1)
 				{
-					徒弟更新师徒系统();
+						UpdateDiscipleMentorState();
 				}
 				else
 				{
@@ -34218,7 +34218,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						if (DuLieuDeTu[i].TID != -1)
 						{
-							师傅更新师徒系统(i);
+						UpdateMasterMentorState(i);
 						}
 					}
 					计算师徒属性();
@@ -35432,7 +35432,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				num = 35;
 				if (DuLieuSuPhu.TID != -1)
 				{
-					徒弟更新师徒系统();
+						UpdateDiscipleMentorState();
 				}
 				else
 				{
@@ -35440,7 +35440,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						if (DuLieuDeTu[i].TID != -1)
 						{
-							师傅更新师徒系统(i);
+						UpdateMasterMentorState(i);
 						}
 					}
 					计算师徒属性();
@@ -39366,7 +39366,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						if (DuLieuDeTu[i].TID != -1)
 						{
-							师傅更新师徒系统(i);
+						UpdateMasterMentorState(i);
 						}
 					}
 					计算师徒属性();
@@ -41474,7 +41474,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							players2.DuLieuDeTu[i].TLEVEL = base.Player_Level;
 							players2.DuLieuDeTu[i].STYHD += num4;
-							players2.师傅更新师徒系统(i);
+						players2.UpdateMasterMentorState(i);
 							break;
 						}
 					}
@@ -77106,8 +77106,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						AcceptMentorRequest(257, string.Empty);
 						players.AcceptMentorRequest(769, players.FLD_SuDoTamThoi);
 						players.SendSystemMessage("拜师成功,您的师傅是" + players.FLD_SuDoTamThoi, 9, "恭喜");
-						players.徒弟更新师徒系统();
-						师傅更新师徒系统(num4);
+						players.UpdateDiscipleMentorState();
+						UpdateMasterMentorState(num4);
 						base.FLD_SuDoTamThoi = "";
 						players.FLD_SuDoTamThoi = "";
 					}
@@ -77155,7 +77155,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						players.DuLieuDeTu[num3].STWG3 = 0;
 						SendSystemMessage("拜师成功,您的师傅是" + base.FLD_SuDoTamThoi + "。CTxL+B打开师徒界面。");
 						players.AcceptMentorRequest(258, players.FLD_SuDoTamThoi);
-						徒弟更新师徒系统();
+						UpdateDiscipleMentorState();
 						players.师傅更新师徒系统(num3);
 						base.FLD_SuDoTamThoi = "";
 						players.FLD_SuDoTamThoi = "";
@@ -77457,7 +77457,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			传授武功(num, num2);
 			players.传授武功(num, num2);
 			师傅更新师徒系统(num3);
-			players.徒弟更新师徒系统();
+						players.UpdateDiscipleMentorState();
 		}
 		catch (Exception ex)
 		{
@@ -84668,6 +84668,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
     // Nghiệp vụ: gửi thông báo trạng thái sư đồ theo mã prompt và tên đối phương.
     public void SendMentorPrompt(int promptId, string otherName) => 师徒提示(promptId, otherName);
+
+    // Nghiệp vụ: đồng bộ trạng thái sư đồ của nhân vật học trò và các hiệu ứng liên quan.
+    public void UpdateDiscipleMentorState() => 徒弟更新师徒系统();
+
+    // Nghiệp vụ: đồng bộ trạng thái sư đồ của nhân vật sư phụ theo vị trí thành viên.
+    public void UpdateMasterMentorState(int memberIndex) => 师傅更新师徒系统(memberIndex);
 
     public void MoveCharacter(float x, float y, float z, int map) => 移动(x, y, z, map);
     // Nghiệp vụ: nạp dữ liệu chiến tranh môn phái vào trạng thái nhân vật.
