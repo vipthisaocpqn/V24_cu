@@ -66937,13 +66937,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					if (ViTriNgocTamTrung != -1)
 					{
-						精神宝珠包(2, 0.0);
+						SendSpiritOrbPacket(2, 0.0);
 						ViTriNgocTamTrung = -1;
 					}
 					else
 					{
 						ViTriNgocTamTrung = num3;
-						精神宝珠包(1, 0.0);
+						SendSpiritOrbPacket(1, 0.0);
 					}
 				}
 				else
@@ -66965,13 +66965,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					if (ViTriNgocTamTrung != -1)
 					{
-						精神宝珠包(2, 0.0);
+						SendSpiritOrbPacket(2, 0.0);
 						ViTriNgocTamTrung = -1;
 					}
 					else
 					{
 						ViTriNgocTamTrung = num3;
-						精神宝珠包(1, 0.0);
+						SendSpiritOrbPacket(1, 0.0);
 					}
 				}
 				else
@@ -66993,13 +66993,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					if (ViTriNgocTamTrung != -1)
 					{
-						精神宝珠包(2, 0.0);
+						SendSpiritOrbPacket(2, 0.0);
 						ViTriNgocTamTrung = -1;
 					}
 					else
 					{
 						ViTriNgocTamTrung = num3;
-						精神宝珠包(1, 0.0);
+						SendSpiritOrbPacket(1, 0.0);
 					}
 				}
 				else
@@ -67021,13 +67021,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					if (ViTriNgocTamTrung != -1)
 					{
-						精神宝珠包(2, 0.0);
+						SendSpiritOrbPacket(2, 0.0);
 						ViTriNgocTamTrung = -1;
 					}
 					else
 					{
 						ViTriNgocTamTrung = num3;
-						精神宝珠包(1, 0.0);
+						SendSpiritOrbPacket(1, 0.0);
 					}
 				}
 				else
@@ -67049,13 +67049,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					if (ViTriNgocTamTrung != -1)
 					{
-						精神宝珠包(2, 0.0);
+						SendSpiritOrbPacket(2, 0.0);
 						ViTriNgocTamTrung = -1;
 					}
 					else
 					{
 						ViTriNgocTamTrung = num3;
-						精神宝珠包(1, 0.0);
+						SendSpiritOrbPacket(1, 0.0);
 					}
 				}
 				else
@@ -67077,13 +67077,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					if (ViTriNgocTamTrung != -1)
 					{
-						精神宝珠包(2, 0.0);
+						SendSpiritOrbPacket(2, 0.0);
 						ViTriNgocTamTrung = -1;
 					}
 					else
 					{
 						ViTriNgocTamTrung = num3;
-						精神宝珠包(1, 0.0);
+						SendSpiritOrbPacket(1, 0.0);
 					}
 				}
 				else
@@ -67105,13 +67105,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					if (ViTriNgocTamTrung != -1)
 					{
-						精神宝珠包(2, 0.0);
+						SendSpiritOrbPacket(2, 0.0);
 						ViTriNgocTamTrung = -1;
 					}
 					else
 					{
 						ViTriNgocTamTrung = num3;
-						精神宝珠包(1, 0.0);
+						SendSpiritOrbPacket(1, 0.0);
 					}
 				}
 				else
@@ -67133,13 +67133,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					if (ViTriNgocTamTrung != -1)
 					{
-						精神宝珠包(2, 0.0);
+						SendSpiritOrbPacket(2, 0.0);
 						ViTriNgocTamTrung = -1;
 					}
 					else
 					{
 						ViTriNgocTamTrung = num3;
-						精神宝珠包(1, 0.0);
+						SendSpiritOrbPacket(1, 0.0);
 					}
 				}
 				else
@@ -67161,13 +67161,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					if (ViTriNgocTamTrung != -1)
 					{
-						精神宝珠包(2, 0.0);
+						SendSpiritOrbPacket(2, 0.0);
 						ViTriNgocTamTrung = -1;
 					}
 					else
 					{
 						ViTriNgocTamTrung = num3;
-						精神宝珠包(1, 0.0);
+						SendSpiritOrbPacket(1, 0.0);
 					}
 				}
 				else
@@ -68280,13 +68280,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					if (ViTriNgocTamTrung != -1)
 					{
-						精神宝珠包(2, 0.0);
+						SendSpiritOrbPacket(2, 0.0);
 						ViTriNgocTamTrung = -1;
 					}
 					else
 					{
 						ViTriNgocTamTrung = num3;
-						精神宝珠包(1, 0.0);
+						SendSpiritOrbPacket(1, 0.0);
 					}
 				}
 				else
@@ -84662,6 +84662,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
     // Nghiệp vụ: đồng bộ tốc độ di chuyển hiện tại của nhân vật với trạng thái trang bị và hiệu ứng.
     public void UpdateMovementSpeed() => 更新移动速度();
+
+    // Nghiệp vụ: gửi packet cập nhật tinh thần châu và kinh nghiệm tương ứng cho nhân vật.
+    public void SendSpiritOrbPacket(int orbId, double experience) => 精神宝珠包(orbId, experience);
 
     public void MoveCharacter(float x, float y, float z, int map) => 移动(x, y, z, map);
     // Nghiệp vụ: nạp dữ liệu chiến tranh môn phái vào trạng thái nhân vật.

@@ -5901,3 +5901,9 @@ Exit criteria:
 - Scope: migrated 20 residual callers: 8 party packet calls to `SendPartyData` and 12 skill-MP calls to `ConsumeManaForSkill`.
 - Compatibility: preserved party arguments, MP values, processing order, Chinese implementations/wrappers, and all SQL/schema, protocol, packet and Lua surfaces.
 - Verification: audited exact 20-line diff, signatures, overload/collision risks, wrapper direction, recursion and paired Debug|x86 builds.
+
+### GS spirit-orb packet caller canonicalization I
+
+- Scope: added the Vietnamese-documented `SendSpiritOrbPacket` bridge and migrated 20 callers of the two-argument spirit-orb packet API.
+- Compatibility: preserved orb IDs, experience values, packet construction/order, Chinese implementation and wrapper compatibility; no SQL/schema, protocol command, opcode or Lua changes.
+- Verification: audited argument mapping, caller count, recursion, overload/collision risks and paired Debug|x86 builds.
