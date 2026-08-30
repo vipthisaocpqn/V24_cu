@@ -5136,3 +5136,8 @@ Exit criteria:
 - Scope: canonicalized `Set个人荣誉数据` and `Set帮派荣誉数据` as `SetPlayerHonorData` and `SetGuildHonorData`; normalized their local variables to English.
 - Compatibility: Chinese methods are one-way `wrapper tương thích`; SQL/stored procedures, schema, protocol, packet and Lua exports remain unchanged.
 - Verification: wrapper/recursion/overload/collision audit and paired Debug|x86 builds passed.
+### GS DB warehouse local-variable canonicalization I
+
+- Scope: normalized four warehouse-loader local region variables to English `regionCode`.
+- Compatibility: SQL keys/literals, schema, protocol, packet and Lua exports remain unchanged.
+- Verification: local-variable audit, diff check and paired Debug|x86 builds passed.

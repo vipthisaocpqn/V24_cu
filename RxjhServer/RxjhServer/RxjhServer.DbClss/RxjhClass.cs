@@ -357,16 +357,16 @@ public class xxjhClass
 	public static void 保存安全码数据(string id, string nip) => SaveAccountSecurityCode(id, nip);
 
 	// Cập nhật số dư tiền tệ và cấp độ giới thiệu của tài khoản.
-	public static void SaveAccountCurrencyData(string Userid, int rxpiont, int rxpiontx, int zjf, int SPxEADEx_LEVEL, string 名字)
+	public static void SaveAccountCurrencyData(string userId, int currencyAmount, int currencyBonus, int referralScore, int spreaderLevel, string accountName)
 	{
 		SqlDBA.xunProc(new SqlConnection(DBA.getstrConnection("rxjhaccount")), "XWWL_UPDATE_xXPIONTX", new SqlParameter[5]
 		{
-			SqlDBA.MakeInParam("@id", SqlDbType.VarChar, 20, Userid),
-			SqlDBA.MakeInParam("@rxpiont", SqlDbType.Int, 4, rxpiont),
-			SqlDBA.MakeInParam("@rxpiontx", SqlDbType.Int, 4, rxpiontx),
-			SqlDBA.MakeInParam("@zjf", SqlDbType.Int, 4, zjf),
-			SqlDBA.MakeInParam("@spreaderlv", SqlDbType.Int, 4, SPxEADEx_LEVEL)
-		}, 名字);
+			SqlDBA.MakeInParam("@id", SqlDbType.VarChar, 20, userId),
+			SqlDBA.MakeInParam("@rxpiont", SqlDbType.Int, 4, currencyAmount),
+			SqlDBA.MakeInParam("@rxpiontx", SqlDbType.Int, 4, currencyBonus),
+			SqlDBA.MakeInParam("@zjf", SqlDbType.Int, 4, referralScore),
+			SqlDBA.MakeInParam("@spreaderlv", SqlDbType.Int, 4, spreaderLevel)
+		}, accountName);
 	}
 
 	// Lấy danh sách tài khoản offline thuộc mã giới thiệu được chỉ định.
@@ -1066,7 +1066,7 @@ public class xxjhClass
 
 	public static DataTable GetUserCWarehouse(string userId, string userName, string regionId)
 	{
-		string string_0 = userId, string_1 = userName, 分区 = regionId;
+		string string_0 = userId, string_1 = userName, regionCode = regionId;
 		string sqlCommand = "select * from [TBL_XWWL_CWarehouse] where FLD_NAME =@Username";
 		SqlParameter[] prams = new SqlParameter[1] { SqlDBA.MakeInParam("@Username", SqlDbType.VarChar, 50, string_1) };
 		DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, prams);
@@ -1084,7 +1084,7 @@ public class xxjhClass
 			SqlDBA.MakeInParam("@Userid", SqlDbType.VarChar, 50, string_0),
 			SqlDBA.MakeInParam("@Username", SqlDbType.VarChar, 50, string_1),
 			SqlDBA.MakeInParam("@zb", SqlDbType.VarBinary, World.数据库单个物品大小 * 20, new byte[World.数据库单个物品大小 * 20]),
-			SqlDBA.MakeInParam("@fq", SqlDbType.VarChar, 50, 分区)
+			SqlDBA.MakeInParam("@fq", SqlDbType.VarChar, 50, regionCode)
 		};
 		DBA.ExeSqlCommand(sqlCommand2, prams2);
 		string sqlCommand3 = "select * from [TBL_XWWL_CWarehouse] where  FLD_NAME =@Username";
@@ -1103,7 +1103,7 @@ public class xxjhClass
 
 	public static DataTable GetUserLSarehouse(string userId, string userName, string regionId)
 	{
-		string string_0 = userId, string_1 = userName, 分区 = regionId;
+		string string_0 = userId, string_1 = userName, regionCode = regionId;
 		string sqlCommand = "select * from [TBL_XWWL_LWarehouse] where FLD_NAME =@Username";
 		SqlParameter[] prams = new SqlParameter[1] { SqlDBA.MakeInParam("@Username", SqlDbType.VarChar, 50, string_1) };
 		DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, prams);
@@ -1121,7 +1121,7 @@ public class xxjhClass
 			SqlDBA.MakeInParam("@Userid", SqlDbType.VarChar, 50, string_0),
 			SqlDBA.MakeInParam("@Username", SqlDbType.VarChar, 50, string_1),
 			SqlDBA.MakeInParam("@zb", SqlDbType.VarBinary, World.数据库单个物品大小 * 3, new byte[World.数据库单个物品大小 * 3]),
-			SqlDBA.MakeInParam("@fq", SqlDbType.VarChar, 50, 分区)
+			SqlDBA.MakeInParam("@fq", SqlDbType.VarChar, 50, regionCode)
 		};
 		DBA.ExeSqlCommand(sqlCommand2, prams2);
 		string sqlCommand3 = "select * from [TBL_XWWL_LWarehouse] where  FLD_NAME =@Username";
@@ -1140,7 +1140,7 @@ public class xxjhClass
 
 	public static DataTable GetUserWarehouse(string userId, string userName, string regionId)
 	{
-		string Userid = userId, Username = userName, 分区 = regionId;
+		string Userid = userId, Username = userName, regionCode = regionId;
 		DataTable dBToDataTable = DBA.GetDBToDataTable("select  *  from    [TBL_XWWL_Warehouse]    where  FLD_ID=@Userid  and  FLD_NAME  =@Username", new SqlParameter[2]
 		{
 			SqlDBA.MakeInParam("@Userid", SqlDbType.VarChar, 30, Userid),
@@ -1160,7 +1160,7 @@ public class xxjhClass
 			SqlDBA.MakeInParam("@Username", SqlDbType.VarChar, 30, Username),
 			SqlDBA.MakeInParam("@aa", SqlDbType.Int, 0, 0),
 			SqlDBA.MakeInParam("@zb", SqlDbType.VarBinary, 4620, new byte[4620]),
-			SqlDBA.MakeInParam("@fq", SqlDbType.VarChar, 30, 分区)
+			SqlDBA.MakeInParam("@fq", SqlDbType.VarChar, 30, regionCode)
 		});
 		DataTable dBToDataTable2 = DBA.GetDBToDataTable("select  *  from  [TBL_XWWL_Warehouse]  where  FLD_ID=@Userid  and  FLD_NAME  =@Username", new SqlParameter[2]
 		{
@@ -1176,7 +1176,7 @@ public class xxjhClass
 
 	public static DataTable GetUserPublicWarehouse(string userId, string regionId)
 	{
-		string Userid = userId, 分区 = regionId;
+		string Userid = userId, regionCode = regionId;
 		DataTable dBToDataTable = DBA.GetDBToDataTable("select  *  from  [TBL_XWWL_PublicWarehouse]  where  FLD_ID=@Userid", new SqlParameter[1] { SqlDBA.MakeInParam("@Userid", SqlDbType.VarChar, 30, Userid) });
 		if (dBToDataTable == null)
 		{
@@ -1194,7 +1194,7 @@ public class xxjhClass
 			SqlDBA.MakeInParam("@aaa", SqlDbType.Int, 0, 0),
 			SqlDBA.MakeInParam("@ck", SqlDbType.VarBinary, 4620, new byte[4620]),
 			SqlDBA.MakeInParam("@ck1", SqlDbType.VarBinary, 50, new byte[50]),
-			SqlDBA.MakeInParam("@fq", SqlDbType.VarChar, 30, 分区)
+			SqlDBA.MakeInParam("@fq", SqlDbType.VarChar, 30, regionCode)
 		});
 		DataTable dBToDataTable2 = DBA.GetDBToDataTable("select  *  from  [TBL_XWWL_PublicWarehouse]  where  FLD_ID='" + Userid + "'", new SqlParameter[1] { SqlDBA.MakeInParam("@Userid", SqlDbType.VarChar, 30, Userid) });
 		if (dBToDataTable2 == null)
@@ -1416,7 +1416,7 @@ public class xxjhClass
 		}) != -1) ? 1 : (-1);
 	}
 
-	public static int GetCwUserName(string name, string zrname, int type, long id, string 分区)
+	public static int GetCwUserName(string name, string zrname, int type, long id, string regionId)
 	{
 		DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT  Name  FxOM  TBL_XWWL_Cw  WHExE  Name=@name", name), new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, name) });
 		if (dBToDataTable == null)
@@ -1426,7 +1426,7 @@ public class xxjhClass
 		if (dBToDataTable.Rows.Count == 0)
 		{
 			dBToDataTable.Dispose();
-			return (DBA.ExeSqlCommand(string.Format("EXEC  XWWL_INT_Cw_DATA  @zrname,@name,@id,@type,@zb1,@zb2,@fq", zrname, name, id, type, Converter.ToString(new byte[292]), Converter.ToString(new byte[1168]), 分区), new SqlParameter[7]
+			return (DBA.ExeSqlCommand(string.Format("EXEC  XWWL_INT_Cw_DATA  @zrname,@name,@id,@type,@zb1,@zb2,@fq", zrname, name, id, type, Converter.ToString(new byte[292]), Converter.ToString(new byte[1168]), regionId), new SqlParameter[7]
 			{
 				SqlDBA.MakeInParam("@zrname", SqlDbType.VarChar, 30, zrname),
 				SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, name),
@@ -1434,7 +1434,7 @@ public class xxjhClass
 				SqlDBA.MakeInParam("@type", SqlDbType.Int, 0, type),
 				SqlDBA.MakeInParam("@zb1", SqlDbType.VarBinary, 5 * World.数据库单个物品大小, new byte[5 * World.数据库单个物品大小]),
 				SqlDBA.MakeInParam("@zb2", SqlDbType.VarBinary, 16 * World.数据库单个物品大小, new byte[16 * World.数据库单个物品大小]),
-				SqlDBA.MakeInParam("@fq", SqlDbType.VarChar, 30, 分区)
+				SqlDBA.MakeInParam("@fq", SqlDbType.VarChar, 30, regionId)
 			}) != -1) ? 1 : (-1);
 		}
 		dBToDataTable.Dispose();
