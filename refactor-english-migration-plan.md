@@ -5530,6 +5530,11 @@ Exit criteria:
 - Scope: renamed siege preparation/staging/battle deadlines and event start state in `攻城战`; renamed field-boss spawn/despawn times, timers and monster collection in `野外BOSS`.
 - Compatibility: retained Chinese public APIs, callback wrappers, event/log messages, timer intervals/order, packet/protocol, SQL/schema and Lua exports.
 - Verification: audited caller residue, timer disposal lifecycle, wrapper direction, substring collisions and paired Debug|x86 builds.
+### GS NetState connection-mode backing state canonicalization I
+
+- Scope: renamed four internal `NetState` backing fields for offline training, bot, cloud training and bound account to English; migrated their property accessors without changing connection behavior.
+- Compatibility: retained Chinese properties and LoginServer command strings, packet/protocol layout, SQL/schema and Lua exports.
+- Verification: audited property-to-field mapping, wrapper direction, recursion, caller residue and paired Debug|x86 builds.
 ### GS blood guild-war and martial blood-war timer state canonicalization I
 
 - Scope: renamed preparation/battle timers and deadlines in `帮派战_血战`; renamed preparation, round, break and end timers/deadlines in `武林血战`, with Vietnamese comments beside every new English field.

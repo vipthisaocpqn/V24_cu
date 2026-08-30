@@ -44,7 +44,8 @@ public class NetState : IDisposable
 
 	private Players _Player;
 
-	private bool _挂机;
+	// Nghiệp vụ: lưu trạng thái offline training của phiên kết nối.
+	private bool _offlineTraining;
 
 	public ByteQueue m_Buffer;
 
@@ -52,11 +53,14 @@ public class NetState : IDisposable
 
 	private System.Timers.Timer automaticDisconnectTimer;
 
-	private bool _假人;
+	// Nghiệp vụ: xác định phiên do server tạo để điều khiển như bot.
+	private bool _bot;
 
-	private bool _云挂机;
+	// Nghiệp vụ: lưu trạng thái cloud training của phiên kết nối.
+	private bool _cloudTraining;
 
-	private string _绑定帐号 = string.Empty;
+	// Nghiệp vụ: liên kết tài khoản gốc với phiên nhân vật trên GS.
+	private string _boundAccount = string.Empty;
 
 	public Players Player
 	{
@@ -74,11 +78,11 @@ public class NetState : IDisposable
 	{
 		get
 		{
-			return _绑定帐号;
+			return _boundAccount;
 		}
 		set
 		{
-			_绑定帐号 = value;
+			_boundAccount = value;
 		}
 	}
 	// Nghiệp vụ: liên kết tài khoản LoginServer với kết nối GS hiện tại.
@@ -88,11 +92,11 @@ public class NetState : IDisposable
 	{
 		get
 		{
-			return _挂机;
+			return _offlineTraining;
 		}
 		set
 		{
-			_挂机 = value;
+			_offlineTraining = value;
 		}
 	}
 	// Nghiệp vụ: xác định phiên đang chạy chế độ offline training.
@@ -102,11 +106,11 @@ public class NetState : IDisposable
 	{
 		get
 		{
-			return _假人;
+			return _bot;
 		}
 		set
 		{
-			_假人 = value;
+			_bot = value;
 		}
 	}
 	// Nghiệp vụ: xác định kết nối là nhân vật bot do server điều khiển.
@@ -116,11 +120,11 @@ public class NetState : IDisposable
 	{
 		get
 		{
-			return _云挂机;
+			return _cloudTraining;
 		}
 		set
 		{
-			_云挂机 = value;
+			_cloudTraining = value;
 		}
 	}
 	// Nghiệp vụ: xác định phiên đang chạy chế độ cloud/offline mở rộng.
