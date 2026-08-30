@@ -10,6 +10,7 @@ Secondary related scope:
 - `D:\V24 cu\RxjhServer\RxjhServer\RxjhVer24`
 - `D:\V24 cu\loginServer\loginServer`
 - restored SQL Server databases from `D:\V24 cu\DB\DB`
+- codebase map: `D:\V24 cu\CODEBASE_MAP.md`
 
 ## Purpose
 
@@ -78,6 +79,14 @@ Every rename batch must be reviewed before edit:
 ### R5. DB-facing strings stay stable
 
 If a method or property touches SQL with Chinese schema names, keep the SQL string unchanged unless there is an explicit DB migration plan and a restored test DB.
+
+### R6. CODEBASE_MAP is the mapping authority
+
+Before every batch, update and review `CODEBASE_MAP.md` for the affected GS/LS owners, callers, protocol boundary and compatibility direction. A rename is not considered mapped from a declaration search alone.
+
+### R7. Small and legacy-risk batches
+
+The normal target remains 20 or more related methods. A smaller batch is allowed only with complete caller/overload/collision mapping. A legacy-risk batch must include an explicit mapping table and expanded protocol, reflection and protected-surface audit.
 
 ### R6. Add comments only where they add real value
 

@@ -1,0 +1,66 @@
+# V24 Codebase Map
+
+Date: 2026-08-31
+Status: living mapping; update before each rename batch.
+
+## Repository Boundaries
+
+| Area | Path | Responsibility |
+| --- | --- | --- |
+| GameServer (GS) | `RxjhServer/RxjhServer/RxjhServer` | gameplay, player state, NPC, events, packet creation and the GS side of LS communication |
+| LoginServer (LS) | `loginServer/loginServer/loginServer` | client authentication, session registry, server selection, hand-off coordination and LS-side socket transport |
+| Database assets | `DB`, `restore-rxjhserver-databases.sql`, `rxjhserver-db-dependency-map.md` | restored database/schema and DB dependency evidence; not a rename target |
+| Client-facing/runtime assets | Lua/script/config and generated output locations | compatibility surfaces; do not rename exports, keys or payload values |
+
+## Build Projects
+
+| Project | Project file | Required verification |
+| --- | --- | --- |
+| GS | `RxjhServer/RxjhServer/RxjhServer.csproj` | MSBuild `Debug|x86` |
+| LS | `loginServer/loginServer/loginServer.csproj` | MSBuild `Debug|x86` |
+
+## Cross-Server Transport
+
+The current LS-GS transport is framed text/binary handling around the existing `CC99` marker and length field. Command strings and their field order are protocol data, not identifier names.
+
+| Flow | GS owner | LS owner | Stable boundary |
+| --- | --- | --- | --- |
+| GS -> LS session command | `RxjhServer/Connect.cs` | `loginServer/SockClient.cs`, `World.cs` | Chinese command strings such as `用户登陆`, `用户换线登陆`, `用户踢出`, `复查用户登陆` remain unchanged |
+| Client -> LS authentication | `RxjhServer/Players.cs` receives the resulting state | `loginServer/Player.cs` | packet bytes, offsets, lengths and response text remain unchanged |
+| Character/server selection | `RxjhServer/Connect.cs`, `Players.cs` | `loginServer/Player.cs`, `World.cs` | server IDs, world IDs, line fields and hand-off field order remain unchanged |
+| Session hand-off | `RxjhServer/Connect.cs` | `loginServer/playerS.cs`, `SockClient.cs` | original/new server fields and switch flags remain compatible |
+| Disconnect/kick | `RxjhServer/Connect.cs` | `loginServer/World.cs`, `SockClient.cs` | kick/disconnect command payload and routing remain unchanged |
+
+## Canonical Ownership
+
+| Domain | English canonical code | Compatibility surface |
+| --- | --- | --- |
+| GS connection lifecycle | `Connect.Setup`, `Connect.Dispose`, `Connect.RecheckUserLogins` | Chinese socket/session wrappers in `Connect.cs` |
+| GS session login/hand-off | `Connect.HandleUserLogin`, `Connect.HandleUserServerSwitchLogin`, `Connect.HandleUserKick`, `Connect.HandleUserKickByUserId` | legacy Chinese command entry points |
+| LS session registry | `World.RegisterLoggedInPlayer`, `World.LogoutPlayer`, `World.QueryPlayer`, `World.QueryAccountPlayer` | Chinese `World` wrappers |
+| LS server routing | `World.NotifyPlayerServerSwitch`, `World.CompletePlayerServerSwitch`, `World.QueryServer`, `World.DisconnectServer` | Chinese routing wrappers |
+| LS player state | `playerS.AccountId`, `ServerId`, `WorldId`, `ServerSwitchTimer`, `SessionActivityTimer` | Chinese properties such as `绑定账号`, `换线中`, `换线timer` |
+| GS mission flow | `MissionClass.HandleMissionPacket`, `HandlePromotionOne` through `HandlePromotionTwelve`, `SetMissionStage` | Chinese mission wrappers |
+| GS open-item flow | `OpenClass.GetOpen`, `GetKeyOpen`, `GetHammerOpen`, `GetPetEggOpen` | `钥匙GetOpen`, `锤子GetOpen`, `灵宠蛋GetOpen` wrappers |
+
+## Protocol/Data Exclusions
+
+The following are protected in every batch: SQL/schema/table/column/procedure names, configuration keys, Chinese protocol command strings, packet opcodes, payload bytes, field order, length calculations, read/write offsets, Lua exports, reflection names and user-facing text.
+
+## Batch Policy
+
+1. Broad batches target 20 or more related methods/identifiers.
+2. A smaller batch is allowed only when declaration, all callers, overloads and compatibility direction are fully mapped and collision-free.
+3. A legacy-risk batch requires an explicit mapping table, direct-caller inventory, protocol/reflection review and an expanded audit before editing.
+4. Every new or renamed English method gets a Vietnamese business comment immediately above it.
+5. Every retained Chinese method/property wrapper must state `wrapper tương thích` and delegate one-way to the English canonical member.
+6. After each batch, run caller/residue, substring collision, overload, recursion, wrapper-direction and protected-surface audits, then build both projects `Debug|x86`.
+
+## Evidence Pointers
+
+- `SERVER_REFACTOR_HANDOFF_VI.md`: hand-off scope and original protocol priorities.
+- `rxjhserver-refactor-rules.md`: rename safety rules.
+- `rxjhserver-db-dependency-map.md`: DB-facing dependency map.
+- `refactor-english-migration-plan.md`: batch plan and decisions.
+- `rxjhserver-progress-log.md`: chronological verification log.
+- `rxjhserver-change-ledger.md`: change-by-change compatibility ledger.

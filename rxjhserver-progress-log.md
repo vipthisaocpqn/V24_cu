@@ -3278,3 +3278,6 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Kept all 3 Chinese compatibility wrappers; preserved random selection behavior, thresholds, item IDs and packet/data surfaces.
 - Verification: old-name/caller, wrapper direction, collision and recursion audit passed; GS and LoginServer Debug|x86 builds passed with exit code 0.
 - Process rule added: small batches are allowed only for complete, collision-free mappings; risky legacy batches require expanded mapping and audit.
+### Entry 126 - CODEBASE_MAP foundation
+- Created `CODEBASE_MAP.md` documenting GS/LS boundaries, project/build paths, CC99 transport ownership, session/hand-off mappings, canonical English members and protected protocol/data surfaces.
+- Added the map as a hard pre-batch authority and documented the small-batch and legacy-risk audit rules.

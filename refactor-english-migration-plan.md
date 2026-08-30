@@ -6756,6 +6756,10 @@ Exit criteria:
 - New rule: isolate higher-risk legacy batches behind an explicit mapping, call-site inventory and expanded protocol/reflection audit before edits.
 - Verification: checked old-name residue, wrapper direction, substring collision and recursion; paired GS/LS Debug|x86 builds passed.
 
+## Mapping foundation: CODEBASE_MAP
+- Added `D:\V24 cu\CODEBASE_MAP.md` as the living authority for GS/LS ownership, cross-server protocol boundaries, canonical English members and protected surfaces.
+- Added hard rules for smaller complete-mapping batches and separately audited legacy-risk batches; update the map before every future rename.
+
 ## Batch DZ: GS World business comment normalization
 - Scope: replaced 24 generic comments around English canonical world/event/reward/configuration methods and their Chinese compatibility wrappers with Vietnamese business descriptions.
 - Compatibility: no method body, parameter, configuration key, packet/protocol, SQL/schema or Lua/API surface changed; wrapper direction remains one-way to English canonical methods.
