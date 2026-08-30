@@ -23,6 +23,11 @@ Refactor the `loginServer` and `RxjhServer` source code to use English identifie
 - Protocol strings, packet offsets, SQL/schema identifiers, and log text were intentionally unchanged.
 - Remaining Chinese references are logged for later targeted batches; residue audit must distinguish executable callers from log text.
 
+## Batch AF: trade completion caller expansion
+
+- Continued migrating executable trade-completion callers in `Players.cs` to `TradePartner` and `OfferedItems`, including validation, cleanup, partner completion, and state synchronization.
+- Build gate passed for GS and LoginServer after this incremental batch; protocol, packet, SQL/schema, and log text remain unchanged.
+
 - The workspace contains later source changes outside the earlier rename batches; because neither source tree is a Git repository, those changes are treated as authoritative working state and are not reverted.
 - All six runtime databases are online in the local SQL Server instance.
 - Login Server `Debug|x86` builds with 2 existing warnings and 0 errors.

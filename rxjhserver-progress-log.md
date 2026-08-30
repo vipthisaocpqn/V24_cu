@@ -12,6 +12,13 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 - Safety: Chinese compatibility wrappers retained with `wrapper tương thích` comments; packet/protocol, SQL/schema, and log strings were not renamed.
 - Next: build GS and LoginServer together, audit wrapper direction/recursion and continue the next connected-session batch automatically.
 
+### Entry 0XY - Batch AF
+
+- Status: completed
+- Topic: trade completion caller expansion
+- Summary: migrated additional executable callers for partner completion, offered-item validation/cleanup, and two-sided trade state synchronization.
+- Verification: GS and LoginServer `Debug|x86` both build with exit code 0; `git diff --check` reports no whitespace errors.
+
 ### Entry 001
 
 - Status: completed

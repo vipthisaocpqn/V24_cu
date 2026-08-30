@@ -52502,13 +52502,13 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					return;
 				}
-				if (GiaoDich.交易人.GetInventoryEmptySlotCount() < GiaoDich.交易物品1.Count + 1)
+				if (GiaoDich.TradePartner.GetInventoryEmptySlotCount() < GiaoDich.OfferedItems.Count + 1)
 				{
 					SendSystemMessage("对方背包已经没有空位");
 					return;
 				}
 				LoaiVatPham 物品类3 = 得到人物物品物品全局ID(this, BitConverter.ToInt64(array, 0));
-				if (物品类3 == null || 物品类3.物品绑定 || GiaoDich.交易物品1.ContainsKey(BitConverter.ToInt64(array, 0)))
+				if (物品类3 == null || 物品类3.物品绑定 || GiaoDich.OfferedItems.ContainsKey(BitConverter.ToInt64(array, 0)))
 				{
 					return;
 				}
@@ -52517,7 +52517,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				交易物品类2.物品数量 = BitConverter.ToInt32(array3, 0);
 				if (交易物品类2.物品数量 >= 1)
 				{
-					GiaoDich.交易物品1.TryAdd(BitConverter.ToInt64(array, 0), 交易物品类2);
+					GiaoDich.OfferedItems.TryAdd(BitConverter.ToInt64(array, 0), 交易物品类2);
 					byte[] array5 = Converter.hexStringToByte("AA55760094029A0068000100000001000000000000008716E56781832006000000000208AF2F000000000100000000000000470D03000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000CD055AA");
 					Buffer.BlockCopy(物品类3.物品_byte, 0, array5, 22, 8);
 					Buffer.BlockCopy(物品类3.物品_byte, 8, array5, 34, 4);
@@ -52774,10 +52774,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				GiaoDich.TradePartner.Client.SendMultiPacket(array, array.Length);
 			}
 			GiaoDich.IsTradeAccepted = true;
-			Players 交易人 = GiaoDich.交易人;
+			Players 交易人 = GiaoDich.TradePartner;
 			if (GiaoDich.TradePartner.GiaoDich.IsTradeAccepted)
 			{
-				if (!GiaoDich.交易人.Client.xunning)
+				if (!GiaoDich.TradePartner.Client.xunning)
 				{
 					return;
 				}
@@ -52789,10 +52789,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						CompleteTrade(this);
 						隔体传功_特效(this, 取消: true);
 						SuDungVatPham(1, 物品类2.物品位置, 1);
-						传功转移人物数据(this, GiaoDich.交易人);
-						GiaoDich.交易物品1.Clear();
+						传功转移人物数据(this, GiaoDich.TradePartner);
+						GiaoDich.OfferedItems.Clear();
 						UpdateMoneyAndWeight();
-						CompleteTrade(GiaoDich.交易人);
+						CompleteTrade(GiaoDich.TradePartner);
 						SaveCharacterDataStoredProcedure();
 						CalculateCharacterBaseData3();
 						UpdateHealthManaSp();
@@ -52800,9 +52800,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						UpdateExperienceAndTraining();
 						UpdateMoneyAndWeight();
 						LuuDuLieuNhanVat();
-						隔体传功_特效(GiaoDich.交易人, 取消: true);
-						GiaoDich.交易人.SaveCharacterDataStoredProcedure();
-						GiaoDich.交易人.GiaoDich.交易物品1.Clear();
+						隔体传功_特效(GiaoDich.TradePartner, 取消: true);
+						GiaoDich.TradePartner.SaveCharacterDataStoredProcedure();
+						GiaoDich.TradePartner.GiaoDich.OfferedItems.Clear();
 						GiaoDich.交易人.UpdateMoneyAndWeight();
 						打开仓库中 = false;
 						GiaoDich.交易人.打开仓库中 = false;
@@ -52818,12 +52818,12 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				else
 				{
 					CompleteTrade(this);
-					GiaoDich.交易物品1.Clear();
+						GiaoDich.OfferedItems.Clear();
 					UpdateMoneyAndWeight();
 					CompleteTrade(GiaoDich.交易人);
 					SaveCharacterDataStoredProcedure();
 					GiaoDich.交易人.SaveCharacterDataStoredProcedure();
-					GiaoDich.交易人.GiaoDich.交易物品1.Clear();
+						GiaoDich.TradePartner.GiaoDich.OfferedItems.Clear();
 					GiaoDich.交易人.UpdateMoneyAndWeight();
 					打开仓库中 = false;
 					GiaoDich.交易人.打开仓库中 = false;
