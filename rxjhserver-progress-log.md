@@ -40,6 +40,13 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 - Summary: promoted five Chinese notification implementations to documented English cores and retained one-way Chinese compatibility wrappers.
 - Audit: more than 50 direct callers remain behavior-compatible; no packet layout/opcode/payload changes; GS and LoginServer builds passed with exit code 0.
 
+### Entry 0XC - Batch AJ
+
+- Status: completed
+- Topic: character HP/MP recovery cores
+- Summary: promoted `加血` and `加魔` to `RestoreCharacterHealth` and `RestoreCharacterMana` with Vietnamese business comments.
+- Audit: Chinese wrappers delegate one-way; more than 50 combined callers; no recovery behavior or packet/protocol/SQL surface changed; GS and LoginServer builds passed.
+
 ### Entry 001
 
 - Status: completed

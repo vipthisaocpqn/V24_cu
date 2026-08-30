@@ -45,6 +45,12 @@ Refactor the `loginServer` and `RxjhServer` source code to use English identifie
 - Kept Chinese packet names as one-way compatibility wrappers; packet bytes, opcodes, offsets, and payload behavior were preserved.
 - The group has more than 50 direct callers across the GS source and passed the dual-server build gate.
 
+## Batch AJ: character recovery cores
+
+- Promoted `加血` and `加魔` implementations to documented English cores `RestoreCharacterHealth` and `RestoreCharacterMana`.
+- Retained Chinese recovery wrappers as one-way compatibility delegates; recovery formulas, event rules, and HP/MP limits were unchanged.
+- The two methods have more than 50 direct callers combined and both server builds passed.
+
 - The workspace contains later source changes outside the earlier rename batches; because neither source tree is a Git repository, those changes are treated as authoritative working state and are not reverted.
 - All six runtime databases are online in the local SQL Server instance.
 - Login Server `Debug|x86` builds with 2 existing warnings and 0 errors.

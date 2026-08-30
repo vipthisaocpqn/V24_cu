@@ -22928,8 +22928,10 @@ public class PlayersBes : 气功属性
 	// Chinese wrapper tương thích: giữ API cũ cho các caller chưa chuyển đổi.
 	public LoaiVatPham 得到人物公共仓库类型(int itemId, int warehouseType, int magic0) => GetPublicWarehouseItemType(itemId, warehouseType, magic0);
 
-	public void 加血(int sl)
+	// Nghiệp vụ: hồi HP cho nhân vật theo sự kiện, độc, nghề nghiệp và giới hạn HP tối đa.
+	public void RestoreCharacterHealth(int amount)
 	{
+		int sl = amount;
 		if (World.CamHoiMauTrongSuKien == 1 && ((World.eve != null && NhanVatToaDo_BanDo == 801) || (World.帮战 != null && NhanVatToaDo_BanDo == 7301) || (World.仙魔大战 != null && NhanVatToaDo_BanDo == 41001)))
 		{
 			SendSystemMessage("当前活动增加生命药品，不能使用");
@@ -22961,8 +22963,10 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 加魔(int sl)
+	// Nghiệp vụ: hồi MP cho nhân vật theo độc, nghề nghiệp và giới hạn MP tối đa.
+	public void RestoreCharacterMana(int amount)
 	{
+		int sl = amount;
 		if (TrungDoc)
 		{
 			sl -= (int)((double)sl * 0.2);
@@ -23017,11 +23021,11 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	// Nghiệp vụ: hồi phục MP nhân vật theo độc, nghề nghiệp và giới hạn tối đa.
-	public void RestoreCharacterMana(int amount) => 加魔(amount);
+	// wrapper tương thích cho hồi HP nhân vật legacy.
+	public void 加血(int sl) => RestoreCharacterHealth(sl);
 
-	// Nghiệp vụ: hồi phục HP nhân vật theo quy tắc sự kiện, độc và nghề nghiệp.
-	public void RestoreCharacterHealth(int amount) => 加血(amount);
+	// wrapper tương thích cho hồi MP nhân vật legacy.
+	public void 加魔(int sl) => RestoreCharacterMana(sl);
 
 	// Chinese wrapper tương thích: giữ API cũ cho caller tra cứu nhân vật theo tên.
 	// wrapper tương thích cho tra cứu nhân vật theo tên legacy.

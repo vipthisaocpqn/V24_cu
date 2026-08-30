@@ -61,6 +61,14 @@ Purpose: line-level audit trail for every meaningful planning, environment, and 
 - Description: promoted five client notification packet methods to English implementations with Vietnamese business comments; Chinese names now delegate one-way to English cores.
 - Verification: more than 50 direct callers; wrapper recursion audit passed; packet bytes/opcodes/offsets and SQL/protocol/Lua surfaces unchanged; GS and LoginServer builds passed.
 
+### Batch AJ
+
+- Date: 2026-08-30
+- File: `RxjhServer/RxjhServer/RxjhServer/PlayersBes.cs`
+- Change type: method core promotion
+- Description: promoted character HP/MP recovery logic to `RestoreCharacterHealth` and `RestoreCharacterMana`; retained Chinese wrappers.
+- Verification: more than 50 combined callers; wrapper direction and overload audit passed; formulas/limits and all protected protocol/data surfaces unchanged; GS and LoginServer builds passed.
+
 ### Batch DOC-001
 
 - Date: 2026-08-28
