@@ -3182,7 +3182,7 @@ public class NpcClass : IDisposable
 							double num15 = value3.FLD_NhanVat_TongKinhNghiem;
 							double num16 = value3.FLD_NhanVat_TongGold;
 							double fLD_人物_总加training = value3.FLD_NhanVat_TongKyNang;
-							double num17 = 1.0 - 队伍限制职业(value);
+				double num17 = 1.0 - CalculatePartyJobRestriction(value);
 							double num18 = 1.0 - value3.LS_Giam_PhanTram_KinhNghiem;
 							double num19 = 1.0 - value3.LS_Giam_PhanTram_Gold;
 							double num20 = 1.0 - value3.LS_Giam_PhanTram_KyNang;
@@ -3599,7 +3599,8 @@ public class NpcClass : IDisposable
 		}
 	}
 
-	public static double 队伍限制职业(组队Class 组队a)
+	// Nghiệp vụ: tính tỷ lệ giảm sát thương theo giới hạn nghề trong party.
+	public static double CalculatePartyJobRestriction(组队Class 组队a)
 	{
 		double result = 0.0;
 		if (组队a.限制职业一 >= World.SoLuongGioiHanChoNgheNghiep1)
@@ -3849,6 +3850,9 @@ public class NpcClass : IDisposable
 		}
 		return result;
 	}
+
+	// wrapper tương thích cho caller legacy tính giới hạn nghề party.
+	public static double 队伍限制职业(组队Class 组队a) => CalculatePartyJobRestriction(组队a);
 
 	// wrapper tương thích cho caller legacy xử lý vật phẩm rơi.
 	public byte[] 掉出物品(DropClass drop, Players yxqname, int num2) => DropItem(drop, yxqname, num2);

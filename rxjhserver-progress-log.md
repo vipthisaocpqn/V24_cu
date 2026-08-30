@@ -2649,3 +2649,4 @@ GS NPC damage dealer API canonicalization I: canonicalized `FindTopDamageDealer`
 GS NPC drop API canonicalization I: canonicalized the three-argument `DropItem` implementation; retained `掉出物品` wrapper and preserved drop/packet/DB behavior; paired builds passed.
 GS NPC drop caller migration I: migrated six internal `NpcClass` callers to `DropItem`; Chinese residue is wrapper-only and paired builds passed.
 GS boss drop API canonicalization I: canonicalized `ProcessBossMonsterDrop` and migrated its internal caller; retained Chinese wrapper and preserved drop behavior; paired builds passed.
+GS party job restriction API canonicalization I: canonicalized `CalculatePartyJobRestriction` and migrated its caller; retained Chinese wrapper and preserved thresholds/ratios; paired builds passed.

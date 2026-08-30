@@ -5339,3 +5339,8 @@ Exit criteria:
 - Scope: canonicalized the boss-drop implementation as `ProcessBossMonsterDrop` and migrated its internal caller.
 - Compatibility: retained `BOSS怪掉落` as a one-way `wrapper tương thích`; boss drop selection, item data, packet generation and persistence behavior remain unchanged.
 - Verification: method placement, caller residue, recursion and paired Debug|x86 builds passed.
+### GS party job restriction API canonicalization I
+
+- Scope: canonicalized `CalculatePartyJobRestriction` and migrated its internal reward/damage caller.
+- Compatibility: retained `队伍限制职业` as a one-way `wrapper tương thích`; restriction thresholds and reduction ratios remain unchanged.
+- Verification: caller, mapping, recursion, collision and paired Debug|x86 builds passed.
