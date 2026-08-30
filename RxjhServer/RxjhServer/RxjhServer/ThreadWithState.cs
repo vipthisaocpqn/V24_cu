@@ -44,7 +44,7 @@ public class ThreadWithState
 	{
 		Thread.Sleep(1100);
 		play.攻击计算(skill, npcTemp, skill.FLD_PID, characterId, temporarySkillId);
-		play.武功连击记数器++;
+		play.SkillComboCounter++;
 	}
 
 	public void ThreadProc2()

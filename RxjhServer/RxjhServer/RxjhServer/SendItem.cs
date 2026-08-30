@@ -2675,8 +2675,8 @@ public class SendItem : Form
 		Player = World.FindPlayerByName(textBox2.Text);
 			if (Player != null)
 			{
-				Player.设置固定伤害 = int.Parse(textBox34.Text);
-				MessageBox.Show("发送成功，当前对怪伤害:" + Player.设置固定伤害);
+				Player.FixedDamage = int.Parse(textBox34.Text);
+				MessageBox.Show("发送成功，当前对怪伤害:" + Player.FixedDamage);
 			}
 			else
 			{
@@ -2686,9 +2686,9 @@ public class SendItem : Form
 		}
 		foreach (Players value in World.allConnectedChars.Values)
 		{
-			value.设置固定伤害 = 0;
+			value.FixedDamage = 0;
 		}
-		MessageBox.Show("发送成功，当前对怪伤害:" + Player.设置固定伤害);
+		MessageBox.Show("发送成功，当前对怪伤害:" + Player.FixedDamage);
 	}
 
 	/// <summary>
@@ -2750,7 +2750,7 @@ public class SendItem : Form
 				Player.SendSystemMessage("本线不允许离线挂机。", 50, "系统提示");
 				return;
 			}
-			if (Player.组队id != 0)
+			if (Player.PartyId != 0)
 			{
 				Player.SendSystemMessage("组队中,不允许离线挂机。", 50, "系统提示");
 				return;

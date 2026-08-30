@@ -177,7 +177,7 @@ public class LoaiTrangThaiBatThuong : IDisposable
 		{
 			Form1.WriteLine(0, "yczt_Elapsed");
 		}
-		if (Play != null && !Play.PlayerDeath && !Play.DangThoat && !Play.GiaoDich.DangGiaoDich && !Play.打开仓库中 && !Play.DangVaoCuaHang)
+		if (Play != null && !Play.PlayerDeath && !Play.DangThoat && !Play.GiaoDich.DangGiaoDich && !Play.IsWarehouseOpen && !Play.DangVaoCuaHang)
 		{
 			Play.NhanVat_MP -= (int)ycztsl;
 			if (Play.NhanVat_MP <= 0)
@@ -196,7 +196,7 @@ public class LoaiTrangThaiBatThuong : IDisposable
 		}
 		if (Play != null)
 		{
-			if (Play.PlayerDeath || Play.DangThoat || Play.GiaoDich.DangGiaoDich || Play.打开仓库中 || Play.DangVaoCuaHang)
+			if (Play.PlayerDeath || Play.DangThoat || Play.GiaoDich.DangGiaoDich || Play.IsWarehouseOpen || Play.DangVaoCuaHang)
 			{
 				return;
 			}

@@ -380,21 +380,21 @@ public class LoaiTrangThaiThem : IDisposable
 						break;
 					case 601101:
 						Play.行走状态(BitConverter.GetBytes(FLD_PID), 1);
-						Play.行走状态id = 1;
+						Play.MovementStateId = 1;
 						Play.DanhSachTrangThaiThem.TryRemove(FLD_PID, out value);
 						Play.状态效果(BitConverter.GetBytes(FLD_PID), 0, 0);
 						Play.更新移动速度();
 						break;
 					case 601102:
 						Play.行走状态(BitConverter.GetBytes(FLD_PID), 1);
-						Play.行走状态id = 1;
+						Play.MovementStateId = 1;
 						Play.DanhSachTrangThaiThem.TryRemove(FLD_PID, out value);
 						Play.状态效果(BitConverter.GetBytes(FLD_PID), 0, 0);
 						Play.更新移动速度();
 						break;
 					case 601103:
 						Play.行走状态(BitConverter.GetBytes(FLD_PID), 1);
-						Play.行走状态id = 1;
+						Play.MovementStateId = 1;
 						Play.DanhSachTrangThaiThem.TryRemove(FLD_PID, out value);
 						Play.状态效果(BitConverter.GetBytes(FLD_PID), 0, 0);
 						Play.更新移动速度();
@@ -491,7 +491,7 @@ public class LoaiTrangThaiThem : IDisposable
 						break;
 					case 1001101:
 						Play.行走状态(BitConverter.GetBytes(FLD_PID), 1);
-						Play.行走状态id = 1;
+						Play.MovementStateId = 1;
 						Play.DanhSachTrangThaiThem.TryRemove(FLD_PID, out value);
 						Play.状态效果(BitConverter.GetBytes(FLD_PID), 0, 0);
 						Play.更新移动速度();
@@ -521,19 +521,19 @@ public class LoaiTrangThaiThem : IDisposable
 					case 1001202:
 						if (Play.GetAddState(1001101))
 						{
-							Play.行走状态id = 6;
+							Play.MovementStateId = 6;
 							Play.行走状态(BitConverter.GetBytes(1001101), 6);
 							Play.最大移动速度 = 78f;
 						}
 						else if (Play.GetAddState(1001102))
 						{
-							Play.行走状态id = 7;
+							Play.MovementStateId = 7;
 							Play.行走状态(BitConverter.GetBytes(1001102), 7);
 							Play.最大移动速度 = 90f;
 						}
 						else
 						{
-							Play.行走状态id = 1;
+							Play.MovementStateId = 1;
 							Play.行走状态(BitConverter.GetBytes(1001101), 1);
 							Play.最大移动速度 = 50f;
 						}
@@ -542,19 +542,19 @@ public class LoaiTrangThaiThem : IDisposable
 					case 1001201:
 						if (Play.GetAddState(1001101))
 						{
-							Play.行走状态id = 6;
+							Play.MovementStateId = 6;
 							Play.行走状态(BitConverter.GetBytes(1001101), 6);
 							Play.最大移动速度 = 78f;
 						}
 						else if (Play.GetAddState(1001102))
 						{
-							Play.行走状态id = 7;
+							Play.MovementStateId = 7;
 							Play.行走状态(BitConverter.GetBytes(1001102), 7);
 							Play.最大移动速度 = 90f;
 						}
 						else
 						{
-							Play.行走状态id = 1;
+							Play.MovementStateId = 1;
 							Play.行走状态(BitConverter.GetBytes(1001101), 1);
 							Play.最大移动速度 = 50f;
 							Play.更新移动速度();
@@ -563,7 +563,7 @@ public class LoaiTrangThaiThem : IDisposable
 						break;
 					case 1001102:
 						Play.行走状态(BitConverter.GetBytes(FLD_PID), 1);
-						Play.行走状态id = 1;
+						Play.MovementStateId = 1;
 						Play.DanhSachTrangThaiThem.TryRemove(FLD_PID, out value);
 						Play.状态效果(BitConverter.GetBytes(FLD_PID), 0, 0);
 						Play.更新移动速度();

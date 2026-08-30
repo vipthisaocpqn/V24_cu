@@ -567,10 +567,10 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				LienHoanNgoc.Clear();
 			}
-			if (得到门徽ID != null)
+			if (GuildEmblemIds != null)
 			{
-				得到门徽ID.Clear();
-				得到门徽ID = null;
+				GuildEmblemIds.Clear();
+				GuildEmblemIds = null;
 			}
 			if (PlayList != null)
 			{
@@ -1151,7 +1151,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				num = 3;
 				DanhSachTanCongQuaiVat.Clear();
 				num = 12;
-				if (组队id != 0 && World.W组队.TryGetValue(组队id, out var value2))
+				if (PartyId != 0 && World.W组队.TryGetValue(PartyId, out var value2))
 				{
 					value2.退出(this, 1);
 				}
@@ -1168,18 +1168,18 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 				}
 				num = 5;
-				if (DangVaoCuaHang && 进店中ID != 0)
+				if (DangVaoCuaHang && EnteredShopId != 0)
 				{
-					Players players2 = 得到人物数据(进店中ID);
+					Players players2 = 得到人物数据(EnteredShopId);
 					if (players2 != null && players2.个人商店 != null)
 					{
 						if (players2.个人商店.商店类型 == 1)
 						{
-							LeaveStore(进店中ID);
+							LeaveStore(EnteredShopId);
 						}
 						else if (players2.个人商店.商店类型 == 2)
 						{
-							元宝个人商店出店(进店中ID);
+							元宝个人商店出店(EnteredShopId);
 						}
 					}
 				}
@@ -1230,9 +1230,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				AutoCoordinateTimer = null;
 			}
 			num = 10;
-			if (快捷栏 != null)
+			if (QuickbarItems != null)
 			{
-				快捷栏.Clear();
+				QuickbarItems.Clear();
 			}
 			num = 11;
 			if (AutoRecoveryTimer != null)
@@ -1609,7 +1609,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	// Nghiệp vụ: thực hiện lõi đọc và đồng bộ tiền tệ cửa hàng.
 	public void QueryCashShopCurrencyCore()
 	{
-		while (元宝数据保存中)
+		while (IsSavingGoldData)
 		{
 			Thread.Sleep(100);
 		}
@@ -1819,7 +1819,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				检查限时物品();
 			}
-			if (进店中ID != 0 && (int)PersonalShopTime.Subtract(DateTime.Now).TotalSeconds <= 0)
+			if (EnteredShopId != 0 && (int)PersonalShopTime.Subtract(DateTime.Now).TotalSeconds <= 0)
 			{
 				LeaveStore(进店中ID);
 			}

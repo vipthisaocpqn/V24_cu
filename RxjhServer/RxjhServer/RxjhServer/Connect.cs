@@ -592,11 +592,11 @@ public class Connect
 		Players players = World.FindPlayerByUserId(userId);
 		if (players != null)
 		{
-			if (players.快捷栏.Contains(1008000044))
+			if (players.QuickbarItems.Contains(1008000044))
 			{
 				players.NhanVatThemToiDa_HP += 300;
 			}
-			if (players.快捷栏.Contains(1008000045))
+			if (players.QuickbarItems.Contains(1008000045))
 			{
 				players.NhanVatThemToiDa_MP += 200;
 			}

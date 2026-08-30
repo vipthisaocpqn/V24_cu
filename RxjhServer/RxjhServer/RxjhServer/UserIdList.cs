@@ -56,7 +56,7 @@ public class UserIdList : Form
 			additmes("人物最大经验", value.KinhNghiemToiDaCuaNhanVat);
 			additmes("人物钱数", value.Player_Money);
 			additmes("人物历练", value.Player_ExpErience);
-			additmes("升天历练", value.升天历练数);
+			additmes("升天历练", value.AscensionTrainingTotal);
 			additmes("每日获得武勋", value.NhanCongTrangHangNgay);
 			additmes("丢失武勋", value.MatVoCongTrang);
 			additmes("PVP_Piont", value.FLD_PVP_Piont);

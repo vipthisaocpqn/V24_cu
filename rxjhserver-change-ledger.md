@@ -3171,3 +3171,4 @@ GS event-ranking state canonicalization I: moved 10 event-ranking fields to Engl
 GS siege and faction-war state canonicalization I: added English canonical siege/faction-war state and preserved timing, NPC, packet, command, SQL and Lua behavior through Chinese compatibility accessors.
 GS siege and faction-war state canonicalization I follow-up: migrated remaining faction-war result-state reads/writes to English canonical storage; preserved Chinese compatibility accessor and event behavior.
 GS robot connection factory canonicalization I: moved robot connection creation to English canonical method and preserved Chinese wrapper, loopback endpoint, port range and startup sequence.
+GS PlayersBes runtime-state caller canonicalization I: migrated 20 state caller groups to existing English accessors; preserved Chinese backing fields, group/inventory/timer behavior and all packet/SQL/Lua surfaces.

@@ -477,7 +477,7 @@ public class MissionClass : IDisposable
 				BuildMissionHint(任务ID, 21, 1);
 				SetMissionStage(任务ID, 1);
 				Play.LearnNewQigong(6, 0);
-				Play.神女武功点数 += 5;
+				Play.GoddessSkillPoints += 5;
 				Play.UpdatePlayerData(Play);
 				Play.更新装备效果to(Play, Play);
 				Play.UpdateSkillsAndStatus();
@@ -543,7 +543,7 @@ public class MissionClass : IDisposable
 				BuildMissionHint(任务ID, 21, 1);
 				SetMissionStage(任务ID, 1);
 				Play.LearnNewQigong(6, 0);
-				Play.神女武功点数 += 5;
+				Play.GoddessSkillPoints += 5;
 				Play.UpdatePlayerData(Play);
 				Play.更新装备效果to(Play, Play);
 				Play.UpdateSkillsAndStatus();
@@ -609,7 +609,7 @@ public class MissionClass : IDisposable
 				BuildMissionHint(任务ID, 21, 1);
 				SetMissionStage(任务ID, 1);
 				Play.LearnNewQigong(7, 0);
-				Play.神女武功点数 += 5;
+				Play.GoddessSkillPoints += 5;
 				Play.UpdateSkillsAndStatus();
 				Play.InitializeEquippedItems();
 				Play.UpdatePlayerData(Play);
@@ -680,7 +680,7 @@ public class MissionClass : IDisposable
 				BuildMissionHint(任务ID, 21, 1);
 				SetMissionStage(任务ID, 1);
 				Play.LearnNewQigong(7, 0);
-				Play.神女武功点数 += 5;
+				Play.GoddessSkillPoints += 5;
 				Play.UpdatePlayerData(Play);
 				Play.UpdateSkillsAndStatus();
 				if (Play.Player_Job == 8)
@@ -751,7 +751,7 @@ public class MissionClass : IDisposable
 				Play.LearnNewQigong(8, 0);
 				Play.LearnNewQigong(9, 0);
 				Play.SendFourthJobSkillBook(num);
-				Play.神女武功点数 += 5;
+				Play.GoddessSkillPoints += 5;
 				Play.UpdatePlayerData(Play);
 				Play.UpdateSkillsAndStatus();
 				int num2 = Play.GetInventoryEmptySlot(Play);
@@ -817,7 +817,7 @@ public class MissionClass : IDisposable
 				Play.LearnNewQigong(8, 0);
 				Play.LearnNewQigong(9, 0);
 				Play.SendFourthJobSkillBook(num);
-				Play.神女武功点数 += 5;
+				Play.GoddessSkillPoints += 5;
 				Play.UpdatePlayerData(Play);
 				Play.UpdateSkillsAndStatus();
 				int num2 = Play.GetInventoryEmptySlot(Play);
@@ -886,7 +886,7 @@ public class MissionClass : IDisposable
 				Play.LearnSkill(0, 27);
 				Play.UpdatePlayerData(Play);
 				Play.UpdateExperienceAndTraining();
-				Play.神女武功点数 += 5;
+				Play.GoddessSkillPoints += 5;
 				Play.UpdateSkillsAndStatus();
 				if (World.GoiQuaTangKhiChuyenChuc != 0)
 				{
@@ -951,7 +951,7 @@ public class MissionClass : IDisposable
 				Play.UpdatePlayerData(Play);
 				Play.UpdateExperienceAndTraining();
 				Play.InitializeEquippedItems();
-				Play.神女武功点数 += 5;
+				Play.GoddessSkillPoints += 5;
 				Play.UpdateSkillsAndStatus();
 				int num2 = Play.GetInventoryEmptySlot(Play);
 				if (num2 != -1 && World.GoiQuaTangKhiChuyenChuc != 0)
@@ -1017,7 +1017,7 @@ public class MissionClass : IDisposable
 				Play.UpdatePlayerData(Play);
 				Play.UpdateExperienceAndTraining();
 				Play.InitializeEquippedItems();
-				Play.神女武功点数 += 10;
+				Play.GoddessSkillPoints += 10;
 				Play.UpdateSkillsAndStatus();
 				int num2 = Play.GetInventoryEmptySlot(Play);
 				if (num2 != -1 && World.GoiQuaTangKhiChuyenChuc != 0)
@@ -1083,7 +1083,7 @@ public class MissionClass : IDisposable
 				Play.UpdatePlayerData(Play);
 				Play.UpdateExperienceAndTraining();
 				Play.InitializeEquippedItems();
-				Play.神女武功点数 += 10;
+				Play.GoddessSkillPoints += 10;
 				Play.UpdateSkillsAndStatus();
 				int num2 = Play.GetInventoryEmptySlot(Play);
 				if (num2 != -1 && World.GoiQuaTangKhiChuyenChuc != 0)
@@ -1145,7 +1145,7 @@ public class MissionClass : IDisposable
 				Play.SendJobChangeWeapon();
 				BuildMissionHint(任务ID, 21, 1);
 				SetMissionStage(任务ID, 1);
-				Play.神女武功点数 += 10;
+				Play.GoddessSkillPoints += 10;
 				Play.SendNinthJobSkillBook(num);
 				Play.UpdatePlayerData(Play);
 				Play.UpdateExperienceAndTraining();
@@ -1211,7 +1211,7 @@ public class MissionClass : IDisposable
 				Play.SendJobChangeWeapon();
 				BuildMissionHint(任务ID, 21, 1);
 				SetMissionStage(任务ID, 1);
-				Play.神女武功点数 += 10;
+				Play.GoddessSkillPoints += 10;
 				Play.SendTenthJobSkillBook(num);
 				Play.UpdatePlayerData(Play);
 				Play.UpdateExperienceAndTraining();
@@ -1277,7 +1277,7 @@ public class MissionClass : IDisposable
 				Play.SendJobChangeWeapon();
 				BuildMissionHint(任务ID, 21, 1);
 				SetMissionStage(任务ID, 1);
-				Play.神女武功点数 += 10;
+				Play.GoddessSkillPoints += 10;
 				Play.SendEleventhJobSkillBook(num);
 				Play.UpdatePlayerData(Play);
 				Play.UpdateExperienceAndTraining();
@@ -1343,7 +1343,7 @@ public class MissionClass : IDisposable
 				Play.SendJobChangeWeapon();
 				BuildMissionHint(任务ID, 21, 1);
 				SetMissionStage(任务ID, 1);
-				Play.神女武功点数 += 28;
+				Play.GoddessSkillPoints += 28;
 				Play.SendTwelfthJobSkillBook(num);
 				Play.StoreCounterQigong();
 				Play.UpdatePlayerData(Play);

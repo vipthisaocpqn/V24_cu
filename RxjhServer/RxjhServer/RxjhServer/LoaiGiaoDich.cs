@@ -50,8 +50,8 @@ public class LoaiGiaoDich : IDisposable
 			DangGiaoDich = false;
 			if (交易人 != null)
 			{
-				交易人.打开仓库中 = false;
-				交易人.GiaoDich.交易人.打开仓库中 = false;
+				交易人.IsWarehouseOpen = false;
+				交易人.GiaoDich.交易人.IsWarehouseOpen = false;
 				交易人.GiaoDich.DangGiaoDich = false;
 				交易人.GiaoDich.交易人 = null;
 				交易人 = null;

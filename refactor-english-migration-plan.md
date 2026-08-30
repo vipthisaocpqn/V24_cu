@@ -5635,6 +5635,11 @@ Exit criteria:
 - Scope: moved robot NetState creation to English `CreateRobotConnection` and migrated the robot-management caller.
 - Compatibility: retained the Chinese method as `wrapper tương thích`; preserved loopback endpoint, generated port range, version state and connection startup order.
 - Verification: audited wrapper direction, caller residue, callback behavior and paired Debug|x86 builds.
+### GS PlayersBes runtime-state caller canonicalization I
+
+- Scope: migrated callers for 20 trade/store/combat/session state properties to the existing English canonical accessors.
+- Compatibility: preserved Chinese backing fields and accessors; preserved group, inventory, timer, item, packet and Lua behavior.
+- Verification: audited caller residue, substring collisions (`组队id`, `玫瑰称号积分`, `是否开启打坐打怪`), overloads and paired Debug|x86 builds.
 ### LoginServer ticket red-text state canonicalization I
 
 - Scope: introduced English canonical storage/property `TicketRedTextEnabled` and migrated all four LoginServer runtime callers.

@@ -505,7 +505,7 @@ public class xWSXB : Form
 	/// <summary>
 	/// 【查看玩家信息】(xem thông tin nhân vật) — Đọc dữ liệu nhân vật online đổ lên các textbox của form.
 	/// Chức năng: theo textBoxName tìm qua World.检查玩家name; điền WorldID/UserID/ngân/level/nghề/tiền/kinh nghiệm/武勋/历练/
-	/// bản đồ-tọa độ/điểm vũ công thăng thiên/chính tà/神女/ chuyển sinh/tỉ lệ chí mạng/giết-chết/IP đăng nhập/称号积分/số tiền kho...
+	/// bản đồ-tọa độ/điểm vũ công thăng thiên/chính tà/神女/ chuyển sinh/tỉ lệ chí mạng/giết-chết/IP đăng nhập/TitlePoints/số tiền kho...
 	/// Liên quan: World.检查玩家name, xxjhClass.GetUserIpadds, buttonPlayerEdit (đọc lại từ cùng các textbox để ghi).
 	/// </summary>
 	private void 查看玩家信息()
@@ -529,7 +529,7 @@ public class xWSXB : Form
 			textBoxPlayerY.Text = players.NhanVatToaDo_Y.ToString();
 			textBoxPlayerSTWG.Text = players.DiemVoCongThangThien.ToString();
 			textBoxSE.Text = players.NhanVatChinhTa.ToString();
-			textBoxShenLi.Text = players.神女武功点数.ToString();
+			textBoxShenLi.Text = players.GoddessSkillPoints.ToString();
 			textBox3.Text = players.SoLanChuyenSinh.ToString();
 			textBox4.Text = players.TanCong_Them_ChuyenSinh.ToString();
 			textBox5.Text = players.PhongNgu_Them_ChuyenSinh.ToString();
@@ -540,10 +540,10 @@ public class xWSXB : Form
 			textBox10.Text = players.ThoiGianOnlineCuoiCung.ToString();
 			textBox12.Text = players.SoTienTrongKhoCaNhan.ToString();
 			textBox13.Text = players.SoTienTrongKhoLuuChung.ToString();
-			textBox16.Text = players.称号积分.ToString();
+			textBox16.Text = players.TitlePoints.ToString();
 			textBox17.Text = players.玫瑰称号积分.ToString();
 			textBox18.Text = players.FLD_xXPIONTX.ToString();
-			textBox19.Text = players.设置固定伤害.ToString();
+			textBox19.Text = players.FixedDamage.ToString();
 			textBox20.Text = players.GMTool_XacSuat_CuongHoa_HopThanh.ToString();
 			textBox21.Text = players.NapTichLuy.ToString();
 			textBox14.Text = xxjhClass.GetUserIpadds(players.zastcoginip).ToString();
@@ -1644,7 +1644,7 @@ public class xWSXB : Form
 	/// 【buttonPlayerEdit_Click】— Nút "sửa nhân vật": ghi toàn bộ dữ liệu từ form vào nhân vật online.
 	/// Chức năng: QueryCashShopCurrency trước để có số dư mới; gán từ textbox: ngân/đá (LuuDuLieuCash), level, nghề cấp,
 	/// kinh nghiệm, 武勋, 历练, bản đồ, chính tà, tiền, điểm vũ công thăng thiên, 神女, chuyển sinh (+3 chỉ số cộng thêm),
-	/// tỉ lệ chí mạng, giết/chết, tiền 2 kho, 称号积分/玫瑰, 固定伤害, tỉ lệ cường hóa, nạp tích lũy, 游戏安全码 (lưu riêng
+	/// tỉ lệ chí mạng, giết/chết, tiền 2 kho, TitlePoints/玫瑰, 固定伤害, tỉ lệ cường hóa, nạp tích lũy, 游戏安全码 (lưu riêng
 	/// qua xxjhClass.保存安全码数据 nếu đổi); sau đó LuuDuLieuNhanVat + cập nhật client (UpdateMoneyAndWeight,
 	/// UpdateExperienceAndTraining, UpdateSkillsAndStatus, 更新人物数据, UpdateHealthManaSp).
 	/// Liên quan: 查看玩家信息 (đọc/ghi cùng bộ textbox), Players.LuuDuLieuNhanVat, xxjhClass.保存安全码数据.
@@ -1669,7 +1669,7 @@ public class xWSXB : Form
 				players.NhanVatChinhTa = int.Parse(textBoxSE.Text);
 				players.Player_Money = long.Parse(textBoxPlayerMoney.Text);
 				players.DiemVoCongThangThien = int.Parse(textBoxPlayerSTWG.Text);
-				players.神女武功点数 = int.Parse(textBoxShenLi.Text);
+				players.GoddessSkillPoints = int.Parse(textBoxShenLi.Text);
 				players.SoLanChuyenSinh = int.Parse(textBox3.Text);
 				players.TanCong_Them_ChuyenSinh = int.Parse(textBox4.Text);
 				players.PhongNgu_Them_ChuyenSinh = int.Parse(textBox5.Text);
@@ -1679,9 +1679,9 @@ public class xWSXB : Form
 				players.SoLanBiGiet = int.Parse(textBox9.Text);
 				players.SoTienTrongKhoCaNhan = long.Parse(textBox12.Text);
 				players.SoTienTrongKhoLuuChung = long.Parse(textBox13.Text);
-				players.称号积分 = int.Parse(textBox16.Text);
+				players.TitlePoints = int.Parse(textBox16.Text);
 				players.玫瑰称号积分 = int.Parse(textBox17.Text);
-				players.设置固定伤害 = int.Parse(textBox19.Text);
+				players.FixedDamage = int.Parse(textBox19.Text);
 				players.GMTool_XacSuat_CuongHoa_HopThanh = double.Parse(textBox20.Text);
 				players.NapTichLuy = int.Parse(textBox21.Text);
 				if (players.游戏安全码 != textBox22.Text)
@@ -1753,7 +1753,7 @@ public class xWSXB : Form
 					players.DiemVoCongThangThien += int.Parse(textBoxPlayerSXValue.Text);
 					break;
 				case "神女神力点":
-					players.神女武功点数 += int.Parse(textBoxPlayerSXValue.Text);
+					players.GoddessSkillPoints += int.Parse(textBoxPlayerSXValue.Text);
 					break;
 				case "转生次数":
 					players.SoLanChuyenSinh += int.Parse(textBoxPlayerSXValue.Text);
@@ -1777,10 +1777,10 @@ public class xWSXB : Form
 					players.SoLanBiGiet += int.Parse(textBoxPlayerSXValue.Text);
 					break;
 				case "宝石称号":
-					players.称号积分 += int.Parse(textBoxPlayerSXValue.Text);
+					players.TitlePoints += int.Parse(textBoxPlayerSXValue.Text);
 					break;
 				case "玫瑰称号":
-					players.玫瑰称号积分 += int.Parse(textBoxPlayerSXValue.Text);
+				players.玫瑰称号积分 += int.Parse(textBoxPlayerSXValue.Text);
 					break;
 				case "累计充值":
 					players.NapTichLuy += int.Parse(textBoxPlayerSXValue.Text);
@@ -1856,7 +1856,7 @@ public class xWSXB : Form
 					players.DiemVoCongThangThien -= int.Parse(textBoxPlayerSXValue.Text);
 					break;
 				case "神女神力点":
-					players.神女武功点数 -= int.Parse(textBoxPlayerSXValue.Text);
+					players.GoddessSkillPoints -= int.Parse(textBoxPlayerSXValue.Text);
 					break;
 				case "转生次数":
 					players.SoLanChuyenSinh -= int.Parse(textBoxPlayerSXValue.Text);
@@ -1880,10 +1880,10 @@ public class xWSXB : Form
 					players.SoLanBiGiet -= int.Parse(textBoxPlayerSXValue.Text);
 					break;
 				case "宝石称号":
-					players.称号积分 -= int.Parse(textBoxPlayerSXValue.Text);
+					players.TitlePoints -= int.Parse(textBoxPlayerSXValue.Text);
 					break;
 				case "玫瑰称号":
-					players.玫瑰称号积分 -= int.Parse(textBoxPlayerSXValue.Text);
+				players.玫瑰称号积分 -= int.Parse(textBoxPlayerSXValue.Text);
 					break;
 				case "累计充值":
 					players.NapTichLuy -= int.Parse(textBoxPlayerSXValue.Text);

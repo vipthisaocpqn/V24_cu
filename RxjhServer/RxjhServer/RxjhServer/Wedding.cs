@@ -279,7 +279,7 @@ public class Wedding : IDisposable
 			{
 				play.DanhSachTrangThaiThem[1001202].ClearAdditionalStatus();
 			}
-			play.行走状态id = 1;
+			play.MovementStateId = 1;
 		}
 		catch
 		{

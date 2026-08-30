@@ -2634,7 +2634,7 @@ public class NpcClass : IDisposable
 	{
 		try
 		{
-			if (yxqplayer.组队id == 0 || yxqplayer.GiaiDoanToDoi != 2 || !World.W组队.TryGetValue(yxqplayer.组队id, out var value))
+			if (yxqplayer.PartyId == 0 || yxqplayer.GiaiDoanToDoi != 2 || !World.W组队.TryGetValue(yxqplayer.PartyId, out var value))
 			{
 				DistributeDeathDrop(yxqplayer, isParty: false);
 				return;
@@ -2891,7 +2891,7 @@ public class NpcClass : IDisposable
 				{
 					continue;
 				}
-				if (players.组队id == 0)
+				if (players.PartyId == 0)
 				{
 					if (num < playGjClass.攻击血量)
 					{
@@ -2900,7 +2900,7 @@ public class NpcClass : IDisposable
 					}
 					continue;
 				}
-				int num2 = players.CalculatePartyTotalAttackHealth(this, players.组队id);
+				int num2 = players.CalculatePartyTotalAttackHealth(this, players.PartyId);
 				if (num < num2)
 				{
 					num = num2;
@@ -3080,15 +3080,15 @@ public class NpcClass : IDisposable
 					continue;
 				}
 				num = 4;
-				if (players.组队id != 0)
+				if (players.PartyId != 0)
 				{
 					num = 5;
-					if (!sortedDictionary.ContainsKey(players.组队id))
+					if (!sortedDictionary.ContainsKey(players.PartyId))
 					{
 						num = 6;
-						num6 = players.CalculatePartyTotalAttackHealth(this, players.组队id);
+						num6 = players.CalculatePartyTotalAttackHealth(this, players.PartyId);
 						num = 7;
-						sortedDictionary.Add(players.组队id, num6);
+						sortedDictionary.Add(players.PartyId, num6);
 						num = 8;
 						GrantCombatRewards(players, num6, num3, num4, num2, num5);
 						num = 9;
@@ -3147,13 +3147,13 @@ public class NpcClass : IDisposable
 				{
 					damageAmount = Max_xxjh_HP;
 				}
-				if (player.组队id != 0)
+				if (player.PartyId != 0)
 				{
 					double num4 = experience * (double)damageAmount / (double)Max_xxjh_HP;
 					double num5 = training * (double)damageAmount / (double)Max_xxjh_HP;
 					double num6 = money * (double)damageAmount / (double)Max_xxjh_HP;
 					double num7 = ascensionTraining * (double)damageAmount / (double)Max_xxjh_HP;
-					if (!World.W组队.TryGetValue(player.组队id, out var value))
+					if (!World.W组队.TryGetValue(player.PartyId, out var value))
 					{
 						return;
 					}
@@ -3363,7 +3363,7 @@ public class NpcClass : IDisposable
 								}
 							}
 							value3.Player_ExpErience += (int)num13;
-								value3.升天历练当前获得数 += (int)num11;
+								value3.AscensionTrainingGained += (int)num11;
 							if (World.CoBatVuongLongKhong == 1)
 							{
 								if (value3.NhanVatToaDo_BanDo >= 23001 && value3.NhanVatToaDo_BanDo <= 24000)
@@ -3565,7 +3565,7 @@ public class NpcClass : IDisposable
 					}
 				}
 				player.Player_ExpErience += (int)num27;
-				player.升天历练当前获得数 += (int)num29;
+				player.AscensionTrainingGained += (int)num29;
 				if (World.CoBatVuongLongKhong == 1)
 				{
 					if (player.NhanVatToaDo_BanDo >= 23001 && player.NhanVatToaDo_BanDo <= 24000)
@@ -3924,7 +3924,7 @@ public class NpcClass : IDisposable
 			{
 				num2 *= World.HeSoTiLexotVatPhamKhiThuongGapDoi;
 			}
-			if (yxqname.组队id != 0 && World.W组队.TryGetValue(yxqname.组队id, out var value))
+			if (yxqname.PartyId != 0 && World.W组队.TryGetValue(yxqname.PartyId, out var value))
 			{
 				num2 += (int)((double)num2 * World.获得队伍暴率加成(value));
 			}
@@ -4336,7 +4336,7 @@ public class NpcClass : IDisposable
 			{
 				num2 *= World.HeSoTiLexotVatPhamKhiThuongGapDoi;
 			}
-			if (yxqname.组队id != 0 && World.W组队.TryGetValue(yxqname.组队id, out var value))
+			if (yxqname.PartyId != 0 && World.W组队.TryGetValue(yxqname.PartyId, out var value))
 			{
 				num2 += (int)((double)num2 * World.获得队伍暴率加成(value));
 			}
@@ -4553,7 +4553,7 @@ public class NpcClass : IDisposable
 			if (yxqname != null)
 			{
 				Players players = yxqname;
-				if (yxqname.组队id != 0)
+				if (yxqname.PartyId != 0)
 				{
 					players = yxqname.组队分配(yxqname);
 				}
