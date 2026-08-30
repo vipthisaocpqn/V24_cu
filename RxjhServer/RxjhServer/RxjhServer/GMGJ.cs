@@ -779,7 +779,7 @@ public class GMGJ : Form
 			Players players = World.FindPlayerByName(textBox1.Text);
 		if (players != null)
 		{
-			players.武勋加减(武勋, 1, "GM工具2");
+			players.AdjustMartialMerit(武勋, 1, "GM工具2");
 			players.CalculateCharacterBaseData3();
 			players.UpdateHealthManaSp();
 			players.UpdateSkillsAndStatus();
@@ -1251,7 +1251,7 @@ public class GMGJ : Form
 			Players players = World.FindPlayerByName(textBox1.Text);
 		if (players != null)
 		{
-			players.武勋加减(武勋, 0, "GM工具2");
+			players.AdjustMartialMerit(武勋, 0, "GM工具2");
 			tishi.Text = "玩家后台刷取减少武勋成功";
 		}
 		else

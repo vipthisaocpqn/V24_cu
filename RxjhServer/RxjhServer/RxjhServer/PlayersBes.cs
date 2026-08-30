@@ -19630,19 +19630,20 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 武勋加减(int 武勋, int 增加, string 来源)
+	// Nghiệp vụ: cộng hoặc trừ võ huân và phát thông báo thay đổi cho người chơi.
+	public void AdjustMartialMerit(int martialMerit, int amount, string source)
 	{
-		if (武勋 > 0)
+		if (martialMerit > 0)
 		{
-			if (增加 == 0)
+			if (amount == 0)
 			{
-				Player_WuXun -= 武勋;
+				Player_WuXun -= martialMerit;
 			}
 			else
 			{
-				Player_WuXun += 武勋;
+				Player_WuXun += martialMerit;
 			}
-			武勋消耗提示(武勋, 增加, 来源);
+			SendMartialMeritConsumptionPrompt(martialMerit, amount, source);
 		}
 	}
 
@@ -25304,8 +25305,8 @@ public class PlayersBes : 气功属性
 	public void 检察钻石数据(int diamond, int type, string source) => AuditDiamondData(diamond, type, source);
 	// Nghiệp vụ: lưu lịch sử tiêu hao nguyên bảo.
 	public void SaveGoldConsumption(int gold, int type) => 元宝消费存档(gold, type);
-	// Nghiệp vụ: cộng hoặc trừ võ huân và ghi nguồn thay đổi.
-	public void AdjustMartialMerit(int martialMerit, int amount, string source) => 武勋加减(martialMerit, amount, source);
+	// wrapper tương thích cho API Chinese cộng/trừ võ huân.
+	public void 武勋加减(int martialMerit, int amount, string source) => AdjustMartialMerit(martialMerit, amount, source);
 	// Nghiệp vụ: gửi thông báo thay đổi số lượng võ huân cho người chơi.
 	public void SendMartialMeritConsumptionPrompt(int amount, int increase, string source) => 武勋消耗提示(amount, increase, source);
 	// wrapper tương thích cho API lưu dữ liệu sư đồ legacy.

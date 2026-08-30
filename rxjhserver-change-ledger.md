@@ -2986,3 +2986,4 @@ Purpose: line-level audit trail for every meaningful planning, environment, and 
 - GS gold-operation caller migration IV: changed the final 18 runtime gold-operation callers to `AuditGoldData`; preserved wrapper, ScriptClass, SQL/schema, stored procedure, packet and protocol contracts.
 - GS diamond-operation caller migration I: moved the implementation to English `AuditDiamondData` with Vietnamese business comment and migrated 20 callers; preserved the Chinese wrapper, diamond persistence, SQL/schema, packet/protocol and script contracts.
 - GS diamond-operation caller migration II: changed the final 15 runtime diamond callers to `AuditDiamondData`; preserved wrapper-only legacy API and all diamond persistence/protocol contracts.
+- GS martial-merit caller migration I: moved the implementation to English `AdjustMartialMerit` and migrated 20 callers; preserved Chinese wrapper, merit history, packet data, SQL/schema and script contracts.

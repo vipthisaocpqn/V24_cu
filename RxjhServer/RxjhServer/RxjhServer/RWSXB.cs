@@ -1738,7 +1738,7 @@ public class xWSXB : Form
 					players.KinhNghiemNhanVat += long.Parse(textBoxPlayerSXValue.Text);
 					break;
 				case "人物武勋":
-					players.武勋加减(int.Parse(textBoxPlayerSXValue.Text), 1, "GM工具3");
+					players.AdjustMartialMerit(int.Parse(textBoxPlayerSXValue.Text), 1, "GM工具3");
 					break;
 				case "人物历练":
 					players.Player_ExpErience += int.Parse(textBoxPlayerSXValue.Text);
@@ -1841,7 +1841,7 @@ public class xWSXB : Form
 					players.KinhNghiemNhanVat -= long.Parse(textBoxPlayerSXValue.Text);
 					break;
 				case "人物武勋":
-					players.武勋加减(int.Parse(textBoxPlayerSXValue.Text), 0, "GM工具3");
+					players.AdjustMartialMerit(int.Parse(textBoxPlayerSXValue.Text), 0, "GM工具3");
 					break;
 				case "人物历练":
 					players.Player_ExpErience -= int.Parse(textBoxPlayerSXValue.Text);

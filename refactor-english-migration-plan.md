@@ -4647,3 +4647,9 @@ Exit criteria:
 - Scope: migrated the final 15 runtime diamond-operation callers in GS/GM tools to `AuditDiamondData`.
 - Compatibility: `检察钻石数据` remains the sole one-way `wrapper tương thích`; all diamond values, operation types, persistence, SQL/schema, packet/protocol and script surfaces are unchanged.
 - Verification: paired `Debug|x86` builds passed; runtime legacy inventory is wrapper-only.
+
+### GS martial-merit caller migration I
+
+- Scope: canonicalized `PlayersBes.AdjustMartialMerit(...)` and migrated 20 gameplay/GM callers.
+- Compatibility: `武勋加减(...)` remains a one-way `wrapper tương thích`; merit values, operation types, history logging, packet data, SQL/schema and script surfaces are unchanged.
+- Verification: paired builds passed; parameter order, wrapper direction, recursion, overloads, collisions and caller inventory were audited.

@@ -1362,7 +1362,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.FLD_PhanThuongCapDo = value.Tier;
 				if (value.MartialHonor != 0)
 				{
-					武勋加减(value.MartialHonor, 1, "冲级奖励");
+					AdjustMartialMerit(value.MartialHonor, 1, "冲级奖励");
 					UpdateSkillsAndStatus();
 				}
 				if (value.EquipmentSetId != 0)
@@ -1431,7 +1431,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.FLD_PhanThuongCapDo = value.Tier;
 				if (value.MartialHonor != 0)
 				{
-					武勋加减(value.MartialHonor, 1, "假人冲级奖励");
+					AdjustMartialMerit(value.MartialHonor, 1, "假人冲级奖励");
 					UpdateSkillsAndStatus();
 				}
 				if (value.EquipmentSetId != 0)
@@ -1556,7 +1556,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if (value.MartialHonor != 0)
 				{
-					武勋加减(value.MartialHonor, 1, "比武泡点");
+					AdjustMartialMerit(value.MartialHonor, 1, "比武泡点");
 					SendSystemMessage("比武第" + value.Placement + "排名,获得到武勋" + value.MartialHonor + "点！", 20, "比武泡点");
 					UpdateSkillsAndStatus();
 				}
@@ -1618,7 +1618,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if (value.MartialHonor != 0)
 				{
-					武勋加减(value.MartialHonor, 1, "大乱斗");
+					AdjustMartialMerit(value.MartialHonor, 1, "大乱斗");
 					SendSystemMessage("大乱斗第" + value.Placement + "排名,获得到武勋" + value.MartialHonor + "点！", 20, "大乱斗");
 					UpdateSkillsAndStatus();
 				}
@@ -3138,7 +3138,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					return;
 				}
 				int num4 = num3 - num;
-				players.武勋加减(num, 1, "门派分配");
+				players.AdjustMartialMerit(num, 1, "门派分配");
 				players.UpdateSkillsAndStatus();
 				DBA.ExeSqlCommand(string.Format("UPDATE TBL_XWWL_Guild SET 门派武勋={1} WHExE ID={0}", num2, num4));
 				QueryGuild();
@@ -5281,7 +5281,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			player.UpdateMoneyAndWeight();
 			return;
 		case 909000005:
-			player.武勋加减(value2.ItemQuantity, 1, "奖励任务");
+			player.AdjustMartialMerit(value2.ItemQuantity, 1, "奖励任务");
 			player.UpdateSkillsAndStatus();
 			return;
 		case 800000023:
@@ -6563,7 +6563,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				break;
 			}
 			SendQuestPrompt(num, 21, 1);
-			武勋加减(50000, 0, "武勋兑换任务");
+			AdjustMartialMerit(50000, 0, "武勋兑换任务");
 			base.Player_Whtb += 50000;
 			UpdateSkillsAndStatus();
 			SendQuestPrompt(num, 41, 0);
@@ -7307,7 +7307,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			UpdateMoneyAndWeight();
 			return;
 		case 909000005:
-			武勋加减(itemQuantity, 0, "任务");
+			AdjustMartialMerit(itemQuantity, 0, "任务");
 			UpdateSkillsAndStatus();
 			return;
 		}
@@ -29969,7 +29969,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	{
 		if (神器兑换.需要武勋 != 0)
 		{
-			武勋加减(神器兑换.需要武勋, 0, "神器兑换");
+			AdjustMartialMerit(神器兑换.需要武勋, 0, "神器兑换");
 			UpdateSkillsAndStatus();
 		}
 		if (神器兑换.需要武皇币 != 0)
@@ -30763,7 +30763,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			else
 			{
-				武勋加减(num, 0, "命令兑换");
+			AdjustMartialMerit(num, 0, "命令兑换");
 				base.Player_Whtb += num;
 				UpdateSkillsAndStatus();
 							UpdatePlayerData(this);
@@ -31817,7 +31817,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			else if (base.FLD_VIP == 1)
 			{
-				武勋加减(World.SoLuongVoHuanThuongKhiDangNhap, 1, "签到");
+				AdjustMartialMerit(World.SoLuongVoHuanThuongKhiDangNhap, 1, "签到");
 				AuditGoldData(World.SoLuongCashThuongKhiDangNhap, 1, "签到");
 				UpdateSkillsAndStatus();
 				SendSystemMessage("领取每日签到：" + World.SoLuongCashThuongKhiDangNhap + "元宝");
@@ -38326,7 +38326,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					SendSystemMessage("激活斗神称号失败,当前武勋值小于" + World.斗神称号需要数量);
 					return;
 				}
-				武勋加减(World.斗神称号需要数量, 0, "激活斗神");
+			AdjustMartialMerit(World.斗神称号需要数量, 0, "激活斗神");
 				break;
 			case 3:
 				if (base.Player_Money < World.斗神称号需要数量)
@@ -38397,7 +38397,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		if (base.得到称号药品类型 == 0 && Config.武勋开关 == 2 && (double)base.Player_WuXun >= num && base.GiaiDoanVoCong == 7 && base.Player_Zx != 0)
 		{
 			base.GiaiDoanVoCong = 8;
-			武勋加减(50000, 0, "激活八阶段");
+			AdjustMartialMerit(50000, 0, "激活八阶段");
 			if (base.Player_Zx == 1)
 			{
 				AddTitleMedicine(1008001042, 30.0);
@@ -38411,7 +38411,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		else if (base.得到称号药品类型 == 0 && Config.武勋开关 == 3 && (double)base.Player_WuXun >= num2 && base.GiaiDoanVoCong == 7 && base.Player_Zx != 0)
 		{
 			base.GiaiDoanVoCong = 9;
-			武勋加减(150000, 0, "激活九阶段");
+			AdjustMartialMerit(150000, 0, "激活九阶段");
 			if (base.Player_Zx == 1)
 			{
 				AddTitleMedicine(1008002376, 30.0);
@@ -38470,7 +38470,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		if (base.得到称号药品类型 == 0 && Config.武勋开关 == 2 && (double)base.Player_WuXun >= num && base.GiaiDoanVoCong == 7 && base.Player_Zx != 0)
 		{
 			base.GiaiDoanVoCong = 8;
-			武勋加减(50000, 0, "激活八阶段");
+			AdjustMartialMerit(50000, 0, "激活八阶段");
 			if (base.Player_Zx == 1)
 			{
 				AddTitleMedicine(1008001042, 30.0);

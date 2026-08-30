@@ -1282,7 +1282,7 @@ public class SendItem : Form
 		Player = World.FindPlayerByName(textBox2.Text);
 		if (Player != null)
 		{
-			Player.武勋加减(int.Parse(textBox31.Text), 1, "GM工具3");
+				Player.AdjustMartialMerit(int.Parse(textBox31.Text), 1, "GM工具3");
 			if (Player.Player_WuXun <= 0)
 			{
 				Player.Player_WuXun = 0;
