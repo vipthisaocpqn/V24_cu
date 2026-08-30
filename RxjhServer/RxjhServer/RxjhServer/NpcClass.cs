@@ -602,7 +602,7 @@ public class NpcClass : IDisposable
 		Buffer.BlockCopy(BitConverter.GetBytes(FLD_PID), 0, array, 12, 2);
 		Buffer.BlockCopy(BitConverter.GetBytes(xxjh_HP), 0, array, 14, 4);
 		Buffer.BlockCopy(BitConverter.GetBytes(Max_xxjh_HP), 0, array, 18, 4);
-		广播数据(array, array.Length);
+		BroadcastNpcData(array, array.Length);
 	}
 
 	// Gửi dữ liệu sát thương của hiệu ứng Diêm Vương Bạo.
@@ -614,7 +614,7 @@ public class NpcClass : IDisposable
 		Buffer.BlockCopy(BitConverter.GetBytes(INDEX), 0, array, 4, 2);
 		Buffer.BlockCopy(BitConverter.GetBytes(0), 0, array, 10, 2);
 		Buffer.BlockCopy(BitConverter.GetBytes(掉落血量), 0, array, 18, 2);
-		广播数据(array, array.Length);
+		BroadcastNpcData(array, array.Length);
 	}
 
 	// Gửi lượng sát thương hiển thị của hiệu ứng báo thù.
@@ -627,7 +627,7 @@ public class NpcClass : IDisposable
 		Buffer.BlockCopy(BitConverter.GetBytes(FLD_INDEX), 0, array, 4, 2);
 		Buffer.BlockCopy(BitConverter.GetBytes(0), 0, array, 10, 2);
 		Buffer.BlockCopy(BitConverter.GetBytes(掉落血量), 0, array, 18, 4);
-		广播数据(array, array.Length);
+		BroadcastNpcData(array, array.Length);
 	}
 
 	// Kích hoạt hiệu ứng Diêm Vương Bạo trên mục tiêu được chọn.
@@ -3624,7 +3624,7 @@ public class NpcClass : IDisposable
 		Buffer.BlockCopy(BitConverter.GetBytes(FLD_INDEX), 0, array, 4, 2);
 		Buffer.BlockCopy(BitConverter.GetBytes(playerId), 0, array, 10, 2);
 		Buffer.BlockCopy(BitConverter.GetBytes(damage), 0, array, 18, 2);
-		广播数据(array, array.Length);
+		BroadcastNpcData(array, array.Length);
 	}
 
 	// Nghiệp vụ: tạo dữ liệu vật phẩm rơi và trả về packet/item record tương ứng.
@@ -4666,7 +4666,7 @@ public class NpcClass : IDisposable
 		byte[] array = Converter.hexStringToByte(hex);
 		Buffer.BlockCopy(BitConverter.GetBytes(FLD_INDEX), 0, array, 14, 4);
 		Buffer.BlockCopy(BitConverter.GetBytes(isRemoved), 0, array, 18, 4);
-		广播数据(array, array.Length);
+		BroadcastNpcData(array, array.Length);
 	}
 
 	// Thu thập và lưu các người chơi đang nằm trong phạm vi NPC.
@@ -4703,7 +4703,7 @@ public class NpcClass : IDisposable
 	// Nghiệp vụ: phát payload NPC tới các client trong vùng.
 	public void BroadcastData(byte[] data, int length)
 	{
-		广播数据(data, length);
+		BroadcastNpcData(data, length);
 	}
 
 	// Phát dữ liệu NPC tới các client đã được thu thập trong phạm vi.
@@ -4808,7 +4808,7 @@ public class NpcClass : IDisposable
 			Buffer.BlockCopy(BitConverter.GetBytes(num), 0, array, 46, 4);
 			怪物数字 = num;
 		}
-		广播数据(array, array.Length);
+		BroadcastNpcData(array, array.Length);
 		templayer.Clear();
 		NPC死亡 = true;
 		if (自动攻击 != null)
@@ -4842,7 +4842,7 @@ public class NpcClass : IDisposable
 		Buffer.BlockCopy(BitConverter.GetBytes(FLD_INDEX), 0, array, 10, 2);
 		Buffer.BlockCopy(BitConverter.GetBytes(xxjh_X), 0, array, 18, 4);
 		Buffer.BlockCopy(BitConverter.GetBytes(xxjh_Y), 0, array, 26, 4);
-		广播数据(array, array.Length);
+		BroadcastNpcData(array, array.Length);
 		if (自动复活 != null)
 		{
 			自动复活.Enabled = false;

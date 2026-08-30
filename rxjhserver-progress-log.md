@@ -2651,3 +2651,4 @@ GS NPC drop caller migration I: migrated six internal `NpcClass` callers to `Dro
 GS boss drop API canonicalization I: canonicalized `ProcessBossMonsterDrop` and migrated its internal caller; retained Chinese wrapper and preserved drop behavior; paired builds passed.
 GS party job restriction API canonicalization I: canonicalized `CalculatePartyJobRestriction` and migrated its caller; retained Chinese wrapper and preserved thresholds/ratios; paired builds passed.
 GS NPC combat broadcast caller migration I: migrated four typed NPC callers to English APIs; retained Chinese wrappers and preserved combat/death/packet behavior; paired builds passed.
+GS NPC area broadcast caller migration I: migrated eight internal raw broadcast callers to `BroadcastNpcData`; retained legacy path and preserved packet bytes/lengths; paired builds passed.

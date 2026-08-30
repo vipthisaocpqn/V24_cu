@@ -5349,3 +5349,8 @@ Exit criteria:
 - Scope: migrated four internal NPC combat/status callers to `BroadcastYanwangBurstAttack`, `ClearMonsterAbsorption`, `CollectNearbyPlayers` and `UpdateNpcDeathData`.
 - Compatibility: retained Chinese broadcast/status wrappers for legacy dispatch; damage, range checks, death state and packet behavior remain unchanged.
 - Verification: receiver/overload, caller, recursion and paired Debug|x86 builds passed.
+### GS NPC area broadcast caller migration I
+
+- Scope: migrated eight internal raw NPC broadcast callers to `BroadcastNpcData`.
+- Compatibility: retained `广播数据` as the legacy wrapper path; packet bytes, lengths, recipients and operation codes remain unchanged.
+- Verification: caller residue, receiver mapping, recursion and paired Debug|x86 builds passed.
