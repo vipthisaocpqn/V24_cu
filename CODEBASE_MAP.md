@@ -117,3 +117,9 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Scope: normalized 21+ parameters across `World.cs` party bonuses/system notices and `PlayersBes.cs` item duplication, reward records, orb/pet/equipment attributes and element calculations.
 - Compatibility: preserved public Chinese method names, overloads, callers, SQL/schema, packet payload/opcode/length/read-write offsets, protocol strings, Lua exports, reflection surfaces and behavior.
 - Verification: compiler residue and protected-surface audit passed; paired GS/LoginServer `Debug|x86` builds passed. Isolated local aliases remain staged in long methods for safe follow-up.
+
+## Batch GQ: GS calculation alias cleanup
+
+- Scope: removed 20+ Chinese alias occurrences from star-set and four-deity equipment calculations in `PlayersBes.cs`, using the English canonical parameters directly.
+- Compatibility: preserved public method names, overloads, callers, data types, SQL/schema, packet/protocol surfaces, Lua exports, reflection names and behavior.
+- Verification: residue, collision and compiler audit passed; paired GS/LoginServer `Debug|x86` builds passed.

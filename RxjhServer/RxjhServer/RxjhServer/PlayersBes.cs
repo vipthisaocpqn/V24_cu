@@ -12887,8 +12887,8 @@ public class PlayersBes : 气功属性
 	public void CalculatePetAdditionalAttributes(LoaiVatPham item)
 	{
 		LoaiVatPham 物品 = item;
-		long get物品ID = 物品.Get物品ID;
-		long num = get物品ID;
+		long itemId = item.Get物品ID;
+		long num = itemId;
 		if (num <= 1000001265)
 		{
 			long num2 = num - 1000001183;
@@ -13598,8 +13598,8 @@ public class PlayersBes : 气功属性
 	public void CalculateFlowerOrbAttributes(LoaiVatPham item)
 	{
 		LoaiVatPham 物品 = item;
-		long get物品ID = 物品.Get物品ID;
-		long num = get物品ID - 1900001;
+		long itemId = item.Get物品ID;
+		long num = itemId - 1900001;
 		if ((ulong)num > 14uL)
 		{
 			return;
@@ -13712,7 +13712,7 @@ public class PlayersBes : 气功属性
 	public void CalculateBloodEquipmentQiGong(LoaiVatPham item)
 	{
 		LoaiVatPham 物品 = item;
-		foreach (热血石加成 value in 物品.物品属性_热血石加成.Values)
+		foreach (热血石加成 value in item.物品属性_热血石加成.Values)
 		{
 			switch (气功加成属性.取气功位置(Player_Job, value.气功ID))
 			{
@@ -13996,11 +13996,10 @@ public class PlayersBes : 气功属性
 
 	public void 计算星套装追加属性(int starSetPieceCount)
 	{
-		int 星套餐件数 = starSetPieceCount;
 		switch (Player_Job)
 		{
 		case 1:
-			switch (星套餐件数)
+			switch (starSetPieceCount)
 			{
 			case 2:
 				FLD_TrangBi_Them_PhongThu += 20;
@@ -14023,7 +14022,7 @@ public class PlayersBes : 气功属性
 			}
 			break;
 		case 2:
-			switch (星套餐件数)
+			switch (starSetPieceCount)
 			{
 			case 2:
 				FLD_TrangBi_Them_PhongThu += 10;
@@ -14050,7 +14049,7 @@ public class PlayersBes : 气功属性
 			}
 			break;
 		case 3:
-			switch (星套餐件数)
+			switch (starSetPieceCount)
 			{
 			case 2:
 				FLD_TrangBi_Them_TanCong += 10;
@@ -14077,7 +14076,7 @@ public class PlayersBes : 气功属性
 			}
 			break;
 		case 4:
-			switch (星套餐件数)
+			switch (starSetPieceCount)
 			{
 			case 2:
 				FLD_TrangBi_Them_PhongThu += 10;
@@ -14104,7 +14103,7 @@ public class PlayersBes : 气功属性
 			}
 			break;
 		case 5:
-			switch (星套餐件数)
+			switch (starSetPieceCount)
 			{
 			case 2:
 				FLD_TrangBi_Them_HP += 100;
@@ -14130,7 +14129,7 @@ public class PlayersBes : 气功属性
 			}
 			break;
 		case 6:
-			switch (星套餐件数)
+			switch (starSetPieceCount)
 			{
 			case 2:
 				FLD_TrangBi_Them_TanCong += 10;
@@ -14157,7 +14156,7 @@ public class PlayersBes : 气功属性
 			}
 			break;
 		case 7:
-			switch (星套餐件数)
+			switch (starSetPieceCount)
 			{
 			case 2:
 				FLD_TrangBi_Them_TanCong += 10;
@@ -14184,7 +14183,7 @@ public class PlayersBes : 气功属性
 			}
 			break;
 		case 8:
-			switch (星套餐件数)
+			switch (starSetPieceCount)
 			{
 			case 2:
 				FLD_TrangBi_Them_PhongThu += 20;
@@ -14207,7 +14206,7 @@ public class PlayersBes : 气功属性
 			}
 			break;
 		case 9:
-			switch (星套餐件数)
+			switch (starSetPieceCount)
 			{
 			case 2:
 				FLD_TrangBi_Them_PhongThu += 10;
@@ -14234,7 +14233,7 @@ public class PlayersBes : 气功属性
 			}
 			break;
 		case 10:
-			switch (星套餐件数)
+			switch (starSetPieceCount)
 			{
 			case 2:
 				FLD_TrangBi_Them_PhongThu += 20;
@@ -14265,12 +14264,12 @@ public class PlayersBes : 气功属性
 
 	public int 计算武器四神相克(int weaponElement, int armorElement)
 	{
-		int 武器四神 = weaponElement; int 防具四神 = armorElement;
+
 		int result = 0;
-		switch (武器四神)
+		switch (weaponElement)
 		{
 		case 1:
-			switch (防具四神)
+			switch (armorElement)
 			{
 			case 0:
 				result = 1;
@@ -14290,7 +14289,7 @@ public class PlayersBes : 气功属性
 			}
 			break;
 		case 2:
-			switch (防具四神)
+			switch (armorElement)
 			{
 			case 0:
 				result = 1;
@@ -14310,7 +14309,7 @@ public class PlayersBes : 气功属性
 			}
 			break;
 		case 3:
-			switch (防具四神)
+			switch (armorElement)
 			{
 			case 0:
 				result = 1;
@@ -14330,7 +14329,7 @@ public class PlayersBes : 气功属性
 			}
 			break;
 		case 4:
-			switch (防具四神)
+			switch (armorElement)
 			{
 			case 0:
 				result = 1;
@@ -14355,12 +14354,12 @@ public class PlayersBes : 气功属性
 
 	public int 计算衣服四神相克(int armorElement, int weaponElement)
 	{
-		int 衣服四神 = armorElement; int 武器四神 = weaponElement;
+
 		int result = 0;
-		switch (衣服四神)
+		switch (armorElement)
 		{
 		case 1:
-			switch (武器四神)
+			switch (weaponElement)
 			{
 			case 0:
 				result = 1;
@@ -14380,7 +14379,7 @@ public class PlayersBes : 气功属性
 			}
 			break;
 		case 2:
-			switch (武器四神)
+			switch (weaponElement)
 			{
 			case 0:
 				result = 1;
@@ -14400,7 +14399,7 @@ public class PlayersBes : 气功属性
 			}
 			break;
 		case 3:
-			switch (武器四神)
+			switch (weaponElement)
 			{
 			case 0:
 				result = 1;
@@ -14420,7 +14419,7 @@ public class PlayersBes : 气功属性
 			}
 			break;
 		case 4:
-			switch (武器四神)
+		switch (weaponElement)
 			{
 			case 0:
 				result = 1;

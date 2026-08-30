@@ -6824,3 +6824,8 @@ Exit criteria:
 - Scope: rename 21+ parameters in party bonus/system notice and item duplication/reward/orb/pet/equipment/element workflows across `World.cs` and `PlayersBes.cs`.
 - Compatibility: preserve public names, overloads, callers, SQL/schema, packet payload/opcode/length/offsets, protocol strings, Lua exports and reflection surfaces.
 - Verification gate: audit residue, comments, recursion, overload/collision, callers and protected surfaces; build both projects and checkpoint GitHub. Track staged aliases for the next cleanup batch.
+
+## Batch GQ: GS calculation alias cleanup
+- Scope: remove 20+ Chinese alias occurrences from star-set and four-deity equipment calculations in `PlayersBes.cs`.
+- Compatibility: preserve public method names, overloads, callers, types, SQL/schema, packet/protocol surfaces, Lua exports and reflection names.
+- Verification gate: audit residue, collisions, wrappers and protected surfaces; build both projects and checkpoint GitHub.

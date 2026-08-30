@@ -3321,6 +3321,10 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Renamed 21+ GS parameters across `World` party bonuses/system notices and `PlayersBes` item duplication, reward records, orb/pet/equipment attributes and element calculations.
 - Preserved public Chinese method names, overloads, caller behavior, packet constants/offsets/lengths, SQL/schema, protocol strings and Lua/reflection surfaces; documented isolated aliases in long methods.
 - Verification: `git diff --check`, compiler residue audit and paired GS/LoginServer `Debug|x86` builds passed.
+### Entry 139 - Batch GQ
+- Removed 20+ Chinese alias occurrences from `PlayersBes` star-set and four-deity equipment calculations, using English canonical parameters directly.
+- Preserved public names, overloads, callers, types, packet constants/offsets/lengths, SQL/schema, protocol strings and Lua/reflection surfaces.
+- Verification: `git diff --check`, residue/collision audit and paired GS/LoginServer `Debug|x86` builds passed.
 ### Entry 136 - Batch GN
 - Renamed 25+ GS `PlayersBes` parameters to English across guild emblem, party/guild teleport prompts, countdown, mail notification/creation and item-description formatting.
 - Preserved method names, overloads, caller behavior, packet constants/offsets/lengths, SQL/schema literals, protocol strings, Lua/reflection surfaces and legacy APIs.
