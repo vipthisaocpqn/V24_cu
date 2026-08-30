@@ -38344,7 +38344,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		Config.组队 = packetxeader.ReadInt8();
 		Config.交易 = packetxeader.ReadInt8();
 		Config.传音 = packetxeader.ReadInt8();
-		packetxeader.xeadInt8();
+		packetxeader.ReadInt8();
 		int 原著衣服 = Config.原著衣服;
 		Config.原著衣服 = packetxeader.ReadInt8();
 		Config.查装备 = packetxeader.ReadInt8();
@@ -38387,12 +38387,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			World.BroadcastGrandMartialTitleAward(base.UserName, base.Player_Zx);
 		}
-		Config.搜索开关 = packetxeader.xeadInt8();
-		Config.告白开关 = packetxeader.xeadInt8();
+		Config.搜索开关 = packetxeader.ReadInt8();
+		Config.告白开关 = packetxeader.ReadInt8();
 		int 蔬菜武器开关 = Config.蔬菜武器开关;
-		Config.蔬菜武器开关 = packetxeader.xeadInt8();
-		packetxeader.xeadInt8();
-		Config.宠物经验 = packetxeader.xeadInt8();
+		Config.蔬菜武器开关 = packetxeader.ReadInt8();
+		packetxeader.ReadInt8();
+		Config.宠物经验 = packetxeader.ReadInt8();
 		UpdatePlayerData(this);
 		更新装备效果to(this, this);
 		if (原著衣服 != Config.原著衣服 || 蔬菜武器开关 != Config.蔬菜武器开关 || 头发开关 != Config.头发开关 || 武勋开关 != Config.武勋开关)
@@ -38414,17 +38414,17 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		封包修改(packetData, packetLength);
 		PacketReader packetxeader = new PacketReader(packetData, packetLength, fixedSize: false);
 		packetxeader.Seek(10, SeekOrigin.Begin);
-		Config.组队 = packetxeader.xeadInt8();
-		Config.交易 = packetxeader.xeadInt8();
-		Config.传音 = packetxeader.xeadInt8();
-		packetxeader.xeadInt8();
+		Config.组队 = packetxeader.ReadInt8();
+		Config.交易 = packetxeader.ReadInt8();
+		Config.传音 = packetxeader.ReadInt8();
+		packetxeader.ReadInt8();
 		int 原著衣服 = Config.原著衣服;
-		Config.原著衣服 = packetxeader.xeadInt8();
-		Config.查装备 = packetxeader.xeadInt8();
+		Config.原著衣服 = packetxeader.ReadInt8();
+		Config.查装备 = packetxeader.ReadInt8();
 		int 头发开关 = Config.头发开关;
-		Config.头发开关 = packetxeader.xeadInt8();
+		Config.头发开关 = packetxeader.ReadInt8();
 		int 武勋开关 = Config.武勋开关;
-		Config.武勋开关 = packetxeader.xeadInt8();
+		Config.武勋开关 = packetxeader.ReadInt8();
 		double num = World.Wxlever[8].武勋点;
 		double num2 = World.Wxlever[9].武勋点;
 		if (base.GiaiDoanVoCong < 8 && base.Player_Zx != 0)
@@ -38460,12 +38460,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			World.BroadcastGrandMartialTitleAward(base.UserName, base.Player_Zx);
 		}
-		Config.搜索开关 = packetxeader.xeadInt8();
-		Config.告白开关 = packetxeader.xeadInt8();
+		Config.搜索开关 = packetxeader.ReadInt8();
+		Config.告白开关 = packetxeader.ReadInt8();
 		int 蔬菜武器开关 = Config.蔬菜武器开关;
-		Config.蔬菜武器开关 = packetxeader.xeadInt8();
-		packetxeader.xeadInt8();
-		Config.宠物经验 = packetxeader.xeadInt8();
+		Config.蔬菜武器开关 = packetxeader.ReadInt8();
+		packetxeader.ReadInt8();
+		Config.宠物经验 = packetxeader.ReadInt8();
 		UpdatePlayerData(this);
 		更新装备效果to(this, this);
 		if (原著衣服 != Config.原著衣服 || 蔬菜武器开关 != Config.蔬菜武器开关 || 头发开关 != Config.头发开关 || 武勋开关 != Config.武勋开关)
@@ -73507,7 +73507,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	{
 		PacketReader packetxeader = new PacketReader(packetData, packetLength, fixedSize: false);
 		packetxeader.Seek(4, SeekOrigin.Begin);
-		int num = packetxeader.xeadInt16();
+		int num = packetxeader.ReadInt16();
 		packetxeader.Seek(10, SeekOrigin.Begin);
 		int num2 = packetxeader.ReadInt32();
 		LoaiVoCong value2;

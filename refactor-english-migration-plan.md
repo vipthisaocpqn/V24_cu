@@ -4208,3 +4208,10 @@ Exit criteria:
 - Scope: migrated 15 GS `Players` packet-reading callers to `ReadInt16`, `ReadInt8` and `ReadFixedString` English APIs.
 - Compatibility: legacy `xead*` methods remain one-way `wrapper tương thích`; packet offsets, bounds, byte order, payload/opcodes, SQL/schema and Lua/reflection exports remain unchanged.
 - Verification: caller audit reports 15 English calls and 20 legacy calls remaining for controlled follow-up; overload, collision, recursion and both `Debug|x86` builds passed.
+
+### Protocol map and batch GS Players PacketReader caller migration II
+
+- Protocol map: GS `Connect` sends/receives LoginServer text commands inside `CC 99` frames (`2-byte marker + 4-byte little-endian payload length + payload`); LoginServer `SockClient` uses the same framing in the opposite direction. Command strings such as `服务器连接登陆`, `用户登陆`, `用户换线登陆`, `更新配置`, `复查用户登陆`, `用户踢出` and `用户踢出ID` remain unchanged.
+- Client packet boundary: GS `Players` continues reading the existing packet offsets and byte order through `ReadInt8`/`ReadInt16`; no opcode, packet length, payload field, SQL/schema, Lua export or reflection name was changed.
+- Scope: migrated the remaining 20 direct `Players` callers from `xeadInt8`/`xeadInt16` to the English packet-reader APIs. LoginServer `World` protocol callers were audited and use the existing English implementations; Chinese methods remain wrappers where exposed.
+- Verification: no legacy `packetxeader.xead*` callers remain in `Players.cs`; wrapper direction, overloads, substring collisions, protocol strings and adjacent Vietnamese comments audited; paired `Debug|x86` builds passed.
