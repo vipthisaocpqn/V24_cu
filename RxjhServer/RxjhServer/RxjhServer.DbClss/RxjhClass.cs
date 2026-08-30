@@ -429,7 +429,8 @@ public class xxjhClass
 	// wrapper tương thích cho API Chinese tải dữ liệu nhân vật theo tài khoản.
 	public static DataTable 得到人物数据ID(string Userid) => GetCharacterDataByAccountId(Userid);
 
-	public static void 商店记录(string UserId, string UserName, int 物品ID, string 物品名, string 类型, int 数量, long 单价, int MAGIC0, int MAGIC1, int MAGIC2, int MAGIC3, int MAGIC4, long 全局ID, string 分区)
+	// Ghi lịch sử giao dịch cửa hàng của nhân vật vào GameLog.
+	public static void RecordStoreTransaction(string UserId, string UserName, int 物品ID, string 物品名, string 类型, int 数量, long 单价, int MAGIC0, int MAGIC1, int MAGIC2, int MAGIC3, int MAGIC4, long 全局ID, string 分区)
 	{
 		if (World.LichSuCuaHang == 1)
 		{
@@ -461,7 +462,11 @@ public class xxjhClass
 		}
 	}
 
-	public static void 仓库记录(string UserId, string UserName, int 物品ID, string 物品名, string 类型, int 数量, long 单价, int MAGIC0, int MAGIC1, int MAGIC2, int MAGIC3, int MAGIC4, long 全局ID, string 分区)
+	// wrapper tương thích cho API Chinese ghi lịch sử cửa hàng.
+	public static void 商店记录(string UserId, string UserName, int 物品ID, string 物品名, string 类型, int 数量, long 单价, int MAGIC0, int MAGIC1, int MAGIC2, int MAGIC3, int MAGIC4, long 全局ID, string 分区) => RecordStoreTransaction(UserId, UserName, 物品ID, 物品名, 类型, 数量, 单价, MAGIC0, MAGIC1, MAGIC2, MAGIC3, MAGIC4, 全局ID, 分区);
+
+	// Ghi lịch sử thay đổi vật phẩm trong kho của nhân vật vào GameLog.
+	public static void RecordWarehouseTransaction(string UserId, string UserName, int 物品ID, string 物品名, string 类型, int 数量, long 单价, int MAGIC0, int MAGIC1, int MAGIC2, int MAGIC3, int MAGIC4, long 全局ID, string 分区)
 	{
 		if (World.LichSuKho == 1)
 		{
@@ -492,6 +497,9 @@ public class xxjhClass
 			});
 		}
 	}
+
+	// wrapper tương thích cho API Chinese ghi lịch sử kho.
+	public static void 仓库记录(string UserId, string UserName, int 物品ID, string 物品名, string 类型, int 数量, long 单价, int MAGIC0, int MAGIC1, int MAGIC2, int MAGIC3, int MAGIC4, long 全局ID, string 分区) => RecordWarehouseTransaction(UserId, UserName, 物品ID, 物品名, 类型, 数量, 单价, MAGIC0, MAGIC1, MAGIC2, MAGIC3, MAGIC4, 全局ID, 分区);
 
 	// Ghi nhận lịch sử sử dụng thuốc/vật phẩm tiêu hao của nhân vật vào GameLog.
 	public static void RecordMedicineUsage(string userId, string userName, int itemId, string itemName, int quantity, string regionId)
