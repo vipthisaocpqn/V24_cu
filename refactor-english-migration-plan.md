@@ -6769,3 +6769,8 @@ Exit criteria:
 - Confirmed `CODEBASE_MAP.md` is the living GS/LS mapping authority for connection, authentication, character selection, hand-off, disconnect and protected packet/data surfaces.
 - Corrected the handoff document's stale 5-12-method/50-caller wording to the current broad-batch target of 20+ related methods/identifiers, with a fully mapped smaller-batch exception.
 - Made the hard gates explicit: Vietnamese comments, one-way Chinese compatibility wrappers, full audit, paired GS/LS Debug|x86 builds, updates to all four tracking artifacts, Git checkpoint/push verification, and automatic continuation.
+
+## Mapping batch EH: LoginServer World registry and routing
+- Scope: mapped 20 English canonical LoginServer `World` members against their Chinese compatibility surfaces for multi-login, broadcasts, port notifications, session registry, kick/disconnect and restriction flows.
+- Compatibility: preserved Chinese configuration keys, LS-GS command strings, packet/data fields, and all wrapper entry points; no runtime symbol was changed because this surface is externally coupled and already has canonical English implementations.
+- Next action: inspect the remaining unmapped LoginServer World wrappers and migrate only direct internal callers with complete reflection/config/protocol evidence.

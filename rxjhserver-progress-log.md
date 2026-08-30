@@ -3285,3 +3285,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Reviewed the handoff, rules, mapping, plan and tracking logs against the current GS/LS refactor objective.
 - Corrected the stale handoff batch rule from 5-12 methods/50 callers to the current 20+ broad-batch target, while retaining the fully mapped smaller-batch exception.
 - Confirmed mandatory Vietnamese comments, compatibility-wrapper direction, paired builds, four-document evidence, GitHub checkpoint verification and automatic next-batch continuation.
+### Entry 128 - Mapping batch EH
+- Mapped 20 LoginServer `World` English canonical members and corresponding Chinese compatibility surfaces covering registry, broadcasts, port notifications, kick/disconnect, multi-login and restrictions.
+- No runtime rename was forced: protected Chinese config keys and protocol strings remain unchanged, and the mapped canonical APIs already serve internal English logic.
+- Next batch remains focused on unmapped LoginServer/GS connection and hand-off residues with direct caller evidence.
