@@ -5177,3 +5177,4 @@ Exit criteria:
 - Scope: canonicalized ten `PlayersBes` equipment/stat methods, including guild level, orb, pet, flower-orb, blood-stone QiGong, collection, PVP and display workflows; migrated internal callers to English.
 - Compatibility: Chinese entrypoints remain one-way `wrapper tương thích`; SQL identifiers, packet hex/payload and runtime protocol strings remain unchanged.
 - Verification: English method comments, wrapper direction/recursion, overload/collision and caller residue audited; paired Debug|x86 builds passed.
+- Note: parameter names remain unchanged where the implementation body is legacy-heavy; variable-only normalization is tracked separately to avoid unsafe blind replacement.
