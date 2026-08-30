@@ -11661,11 +11661,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		{
 		case 3:
 			人物灵兽.骑 = 1;
-			更新移动速度();
+			UpdateMovementSpeed();
 			break;
 		case 4:
 			人物灵兽.骑 = 0;
-			更新移动速度();
+			UpdateMovementSpeed();
 			break;
 		case 5:
 		case 6:
@@ -34230,7 +34230,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				num = 62;
 				负数武勋();
 				num = 44;
-				更新移动速度();
+			UpdateMovementSpeed();
 				num = 45;
 				假人其他();
 				num = 46;
@@ -35452,7 +35452,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				num = 62;
 				负数武勋();
 				num = 38;
-				更新移动速度();
+			UpdateMovementSpeed();
 				num = 39;
 				其他();
 				num = 40;
@@ -39378,7 +39378,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				num = 62;
 				负数武勋();
 				num = 44;
-				更新移动速度();
+				UpdateMovementSpeed();
 				num = 45;
 				其他();
 				num = 46;
@@ -51517,7 +51517,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, 300000);
 					行走状态id = 2;
 					行走状态(array, 2);
-					更新移动速度();
+				UpdateMovementSpeed();
 					break;
 				}
 				case 601102:
@@ -51541,7 +51541,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					行走状态id = 3;
 					行走状态(array, 3);
-					更新移动速度();
+					UpdateMovementSpeed();
 					break;
 				case 601103:
 					if (CheDoAnThan == 1)
@@ -51564,7 +51564,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					行走状态id = 5;
 					行走状态(array, 5);
-					更新移动速度();
+					UpdateMovementSpeed();
 					break;
 				case 430102:
 				case 430202:
@@ -51636,7 +51636,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 0, 0);
 					行走状态(BitConverter.GetBytes(value.FLD_PID), 0);
-					更新移动速度();
+					UpdateMovementSpeed();
 					break;
 				case 801201:
 				{
@@ -51819,7 +51819,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					行走状态id = 6;
 					行走状态(array, 6);
-					更新移动速度();
+					UpdateMovementSpeed();
 					break;
 				case 901401:
 				{
@@ -51866,7 +51866,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, 3000);
 					行走状态id = 9;
 					行走状态(array, 9);
-					更新移动速度();
+					UpdateMovementSpeed();
 					break;
 				}
 				case 1001201:
@@ -51880,7 +51880,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, 3000);
 					行走状态id = 8;
 					行走状态(array, 8);
-					更新移动速度();
+					UpdateMovementSpeed();
 					break;
 				}
 				case 1001102:
@@ -51896,7 +51896,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					行走状态id = 7;
 					行走状态(array, 7);
-					更新移动速度();
+					UpdateMovementSpeed();
 					break;
 				case 1001401:
 					if (base.NhanVatToaDo_BanDo == 28401)
@@ -52065,7 +52065,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			行走状态id = 1;
 			id1_TrangThaiDiChuyen = 0;
 			行走状态(array, 1);
-			更新移动速度();
+			UpdateMovementSpeed();
 		}
 		catch
 		{
@@ -71010,7 +71010,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						ApplyStatusEffect(BitConverter.GetBytes(601101), 1, 300000);
 						行走状态(BitConverter.GetBytes(601101), 2);
 						num = 17;
-						更新移动速度();
+					UpdateMovementSpeed();
 					}
 					break;
 				case 3:
@@ -71022,7 +71022,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						ApplyStatusEffect(BitConverter.GetBytes(601102), 1, 300000);
 						行走状态(BitConverter.GetBytes(601102), 3);
 						num = 18;
-						更新移动速度();
+						UpdateMovementSpeed();
 					}
 					break;
 				case 5:
@@ -71034,7 +71034,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						ApplyStatusEffect(BitConverter.GetBytes(601103), 1, 300000);
 						行走状态(BitConverter.GetBytes(601103), 5);
 						num = 19;
-						更新移动速度();
+						UpdateMovementSpeed();
 					}
 					break;
 				case 6:
@@ -71050,7 +71050,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						ApplyStatusEffect(BitConverter.GetBytes(1001101), 1, 300000);
 						行走状态(BitConverter.GetBytes(1001101), 6);
 						num = 20;
-						更新移动速度();
+						UpdateMovementSpeed();
 					}
 					break;
 				case 7:
@@ -71066,7 +71066,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						ApplyStatusEffect(BitConverter.GetBytes(1001102), 1, 300000);
 						行走状态(BitConverter.GetBytes(1001102), 7);
 						num = 21;
-						更新移动速度();
+						UpdateMovementSpeed();
 					}
 					break;
 				case 8:
@@ -71082,7 +71082,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						ApplyStatusEffect(BitConverter.GetBytes(1001201), 1, 300000);
 						行走状态(BitConverter.GetBytes(1001201), 8);
 						num = 22;
-						更新移动速度();
+						UpdateMovementSpeed();
 					}
 					break;
 				case 9:
@@ -84659,6 +84659,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
     // Nghiệp vụ: cập nhật trạng thái ẩn thân của nhân vật theo trạng thái chiến đấu.
     public void UpdateStealthState(int state) => 潜行状态(state);
+
+    // Nghiệp vụ: đồng bộ tốc độ di chuyển hiện tại của nhân vật với trạng thái trang bị và hiệu ứng.
+    public void UpdateMovementSpeed() => 更新移动速度();
 
     public void MoveCharacter(float x, float y, float z, int map) => 移动(x, y, z, map);
     // Nghiệp vụ: nạp dữ liệu chiến tranh môn phái vào trạng thái nhân vật.

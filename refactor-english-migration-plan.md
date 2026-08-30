@@ -5883,3 +5883,9 @@ Exit criteria:
 - Scope: migrated 20 party packet callers from the Chinese wrapper to the existing `SendPartyData` English implementation.
 - Compatibility: preserved inviter, result, prompt, distribution rule, marker values and packet ordering; no SQL/schema, protocol command, opcode/payload or Lua changes.
 - Verification: audited signature matching, wrapper direction, recursion, collision risk, exact 20-line diff and paired Debug|x86 builds.
+
+### GS movement-speed state caller canonicalization I
+
+- Scope: added the Vietnamese-documented `UpdateMovementSpeed` bridge and migrated 20 callers of the no-argument movement-speed state update.
+- Compatibility: preserved movement-speed calculation, equipment/effect state and Chinese implementation/wrapper; no SQL/schema, protocol command, packet payload/opcode or Lua changes.
+- Verification: audited no-argument signature, caller count, recursion, collision risks and paired Debug|x86 builds.
