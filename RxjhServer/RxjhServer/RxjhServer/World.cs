@@ -7212,8 +7212,10 @@ public class World
         dBToDataTable.Dispose();
     }
 
-    public void 强化概率(int 强化数, double 首饰加工, double 属性阶段, double 水晶属性阶段, double NPC强化, double 至尊符强化, double 灵宠强化, double 披风强化)
+    public void 强化概率(int enhancementLevel, double accessoryCrafting, double attributeStage, double crystalAttributeStage, double npcEnhancement, double supremeTalismanEnhancement, double petEnhancement, double capeEnhancement)
     {
+        int 强化数 = enhancementLevel; double 首饰加工 = accessoryCrafting; double 属性阶段 = attributeStage; double 水晶属性阶段 = crystalAttributeStage;
+        double NPC强化 = npcEnhancement; double 至尊符强化 = supremeTalismanEnhancement; double 灵宠强化 = petEnhancement; double 披风强化 = capeEnhancement;
         try
         {
             switch (强化数)
@@ -9974,22 +9976,22 @@ public class World
         return BitConverter.ToInt32(array, 0);
     }
 
-    public static void 异常状态效果(Players player, int 人物全服ID, int 异常ID, int 开关, int 异常数量, int 时间)
+    public static void 异常状态效果(Players player, int characterGlobalId, int statusId, int enabled, int statusAmount, int duration)
     {
         if (jlMsg == 1)
         {
             Form1.WriteLine(17, "异常状态类-状态效果");
         }
         byte[] array = Converter.hexStringToByte("AA553E00D3044015380000000000D30400001C000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000055AA");
-        Buffer.BlockCopy(BitConverter.GetBytes(异常ID), 0, array, 18, 4);
-        Buffer.BlockCopy(BitConverter.GetBytes(异常ID), 0, array, 58, 4);
-        Buffer.BlockCopy(BitConverter.GetBytes(开关), 0, array, 22, 4);
-        Buffer.BlockCopy(BitConverter.GetBytes(开关), 0, array, 62, 4);
-        Buffer.BlockCopy(BitConverter.GetBytes(时间), 0, array, 38, 4);
-        Buffer.BlockCopy(BitConverter.GetBytes(异常数量), 0, array, 42, 4);
-        if (人物全服ID < 10000)
+        Buffer.BlockCopy(BitConverter.GetBytes(statusId), 0, array, 18, 4);
+        Buffer.BlockCopy(BitConverter.GetBytes(statusId), 0, array, 58, 4);
+        Buffer.BlockCopy(BitConverter.GetBytes(enabled), 0, array, 22, 4);
+        Buffer.BlockCopy(BitConverter.GetBytes(enabled), 0, array, 62, 4);
+        Buffer.BlockCopy(BitConverter.GetBytes(duration), 0, array, 38, 4);
+        Buffer.BlockCopy(BitConverter.GetBytes(statusAmount), 0, array, 42, 4);
+        if (characterGlobalId < 10000)
         {
-            Players players = 检查玩家世界ID(人物全服ID);
+            Players players = 检查玩家世界ID(characterGlobalId);
             if (players != null)
             {
                 Buffer.BlockCopy(BitConverter.GetBytes(players.ID_ToanServerCuaNhanVat), 0, array, 14, 2);
@@ -10003,7 +10005,7 @@ public class World
         }
         else
         {
-            NpcClass npc = MapClass.GetNpc(player.NhanVatToaDo_BanDo, 人物全服ID);
+            NpcClass npc = MapClass.GetNpc(player.NhanVatToaDo_BanDo, characterGlobalId);
             if (npc != null)
             {
                 Buffer.BlockCopy(BitConverter.GetBytes(npc.FLD_INDEX), 0, array, 14, 2);
@@ -10944,9 +10946,9 @@ public class World
     // wrapper tương thích cho caller legacy lấy nội dung nghề nghiệp.
     public static string 得到职业文本(int player_job) => GetProfessionText(player_job);
     // wrapper tương thích cho caller legacy phát server shout toàn server.
-    public static void 发送全服狮子吼消息广播数据(int 人物全服ID, string name, int msgid, string msg, int 线, int map, int 样式) => BroadcastGlobalServerShoutPacket(人物全服ID, name, msgid, msg, 线, map, 样式);
+    public static void 发送全服狮子吼消息广播数据(int characterGlobalId, string name, int messageId, string message, int lineId, int map, int style) => BroadcastGlobalServerShoutPacket(characterGlobalId, name, messageId, message, lineId, map, style);
     // wrapper tương thích cho caller legacy thông báo mở chiến tranh thế lực.
-    public static void 势力战开启公告(int 最低转职, int 最高转职) => BroadcastFactionBattleOpeningNotice(最低转职, 最高转职);
+    public static void 势力战开启公告(int minPromotion, int maxPromotion) => BroadcastFactionBattleOpeningNotice(minPromotion, maxPromotion);
     // wrapper tương thích cho caller legacy lấy thứ trong tuần.
     public static int 取星期几() => GetDayOfWeekValue();
     // wrapper tương thích cho caller legacy chạy hệ thống BOSS ngẫu nhiên.

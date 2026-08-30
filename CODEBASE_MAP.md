@@ -105,3 +105,9 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Scope: normalized 25+ parameters in `PlayersBes.cs` across guild emblem, party/guild teleport prompts, countdown, mail notification/creation and item-description formatting.
 - Compatibility: preserved public method names, overloads, callers, packet payload/opcode/length/read-write offsets, SQL/schema, protocol strings, Lua exports, reflection surfaces and legacy APIs.
 - Verification: changed-method residue audit and paired GS/LoginServer `Debug|x86` builds passed.
+
+## Batch GO: GS World status and broadcast parameter normalization
+
+- Scope: normalized 22+ parameter identifiers in `World.cs` across enhancement probability, abnormal-status packets, global shout and faction-war announcement wrappers.
+- Compatibility: preserved Chinese wrapper names, method overloads, callers, packet payload/opcode/length/read-write offsets, SQL/schema, protocol strings, Lua exports, reflection surfaces and behavior.
+- Verification: residue/protected-surface audit passed; paired GS/LoginServer `Debug|x86` builds passed. Existing local aliases in `强化概率` remain intentionally isolated for staged safety.

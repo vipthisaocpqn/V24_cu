@@ -6814,3 +6814,8 @@ Exit criteria:
 - Scope: rename 25+ Chinese parameters in guild emblem, party/guild teleport, countdown, mail and item-description workflows in `PlayersBes.cs`.
 - Compatibility: preserve public names, overloads, callers, SQL/schema, packet payload/opcode/length/offsets, protocol strings, Lua exports and legacy APIs.
 - Verification gate: audit residue, comments, recursion, overload/collision, callers and protected surfaces; build both projects and checkpoint GitHub.
+
+## Batch GO: GS World status and broadcast parameter normalization
+- Scope: rename 22+ parameters in enhancement probability, abnormal-status, global-shout and faction-war announcement workflows in `World.cs`.
+- Compatibility: preserve Chinese wrapper names, overloads, callers, SQL/schema, packet payload/opcode/length/offsets, protocol strings, Lua exports and reflection surfaces.
+- Verification gate: audit residue, comments, recursion, overload/collision, callers and protected surfaces; build both projects and checkpoint GitHub. Keep staged aliases only where needed for safe follow-up.

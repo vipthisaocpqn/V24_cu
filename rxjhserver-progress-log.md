@@ -3321,3 +3321,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Renamed 25+ GS `PlayersBes` parameters to English across guild emblem, party/guild teleport prompts, countdown, mail notification/creation and item-description formatting.
 - Preserved method names, overloads, caller behavior, packet constants/offsets/lengths, SQL/schema literals, protocol strings, Lua/reflection surfaces and legacy APIs.
 - Verification: `git diff --check`, changed-method residue audit and paired GS/LoginServer `Debug|x86` builds passed.
+### Entry 137 - Batch GO
+- Renamed 22+ GS `World` parameters to English across enhancement probability, abnormal-status packet handling and global/faction broadcast wrappers.
+- Preserved Chinese wrapper names, overloads, callers, packet constants/offsets/lengths, SQL/schema, protocol strings and Lua/reflection surfaces; retained isolated `强化概率` aliases for staged safety.
+- Verification: `git diff --check`, old-parameter residue audit and paired GS/LoginServer `Debug|x86` builds passed.
