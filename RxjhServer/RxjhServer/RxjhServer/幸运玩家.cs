@@ -18,12 +18,12 @@ public class 幸运玩家 : IDisposable
 	{
 		dateTime_0 = DateTime.Now.AddMinutes(2.0);
 		timer_0 = new System.Timers.Timer(10000.0);
-		timer_0.Elapsed += 发送幸运奖开始时间公告;
+		timer_0.Elapsed += HandleLuckyPlayerCountdown;
 		timer_0.Enabled = true;
 		timer_0.AutoReset = true;
-		发送幸运奖开始时间公告(null, null);
+		HandleLuckyPlayerCountdown(null, null);
 		timer_1 = new System.Timers.Timer(90000.0);
-		timer_1.Elapsed += 幸运奖开始;
+		timer_1.Elapsed += StartLuckyPlayerEvent;
 		timer_1.Enabled = true;
 	}
 
@@ -51,7 +51,8 @@ public class 幸运玩家 : IDisposable
 		Form1.WriteLine(22, "Kết thúc sự kiện Người Chơi May Mắn");
 	}
 
-	public void 发送幸运奖开始时间公告(object sender, ElapsedEventArgs e)
+	// Phát thời gian đếm ngược trước khi bắt đầu sự kiện Người Chơi May Mắn.
+	public void HandleLuckyPlayerCountdown(object sender, ElapsedEventArgs e)
 	{
 		try
 		{
@@ -72,7 +73,8 @@ public class 幸运玩家 : IDisposable
 		}
 	}
 
-	public void 幸运奖开始(object sender, ElapsedEventArgs e)
+	// Chuyển sự kiện Người Chơi May Mắn sang giai đoạn trao thưởng.
+	public void StartLuckyPlayerEvent(object sender, ElapsedEventArgs e)
 	{
 		timer_0.Enabled = false;
 		timer_0.Close();
@@ -81,7 +83,7 @@ public class 幸运玩家 : IDisposable
 		timer_1.Close();
 		timer_1.Dispose();
 		timer_2 = new System.Timers.Timer(30000.0);
-		timer_2.Elapsed += 幸运奖战结束;
+		timer_2.Elapsed += CompleteLuckyPlayerEvent;
 		timer_2.Enabled = true;
 		List<MonSterClss> list = new List<MonSterClss>();
 		try
@@ -97,7 +99,8 @@ public class 幸运玩家 : IDisposable
 		}
 	}
 
-	public void 幸运奖战结束(object sender, ElapsedEventArgs e)
+	// Chọn người chơi và trao phần thưởng khi sự kiện kết thúc.
+	public void CompleteLuckyPlayerEvent(object sender, ElapsedEventArgs e)
 	{
 		timer_2.Enabled = false;
 		timer_2.Close();
@@ -132,4 +135,11 @@ public class 幸运玩家 : IDisposable
 		{
 		}
 	}
+
+	// wrapper tương thích cho callback đếm ngược may mắn legacy.
+	public void 发送幸运奖开始时间公告(object sender, ElapsedEventArgs e) => HandleLuckyPlayerCountdown(sender, e);
+	// wrapper tương thích cho callback bắt đầu may mắn legacy.
+	public void 幸运奖开始(object sender, ElapsedEventArgs e) => StartLuckyPlayerEvent(sender, e);
+	// wrapper tương thích cho callback kết thúc may mắn legacy.
+	public void 幸运奖战结束(object sender, ElapsedEventArgs e) => CompleteLuckyPlayerEvent(sender, e);
 }

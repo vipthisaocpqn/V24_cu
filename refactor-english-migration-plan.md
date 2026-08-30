@@ -4960,3 +4960,9 @@ Exit criteria:
 - Scope: canonicalized seven private timer handlers across `NpcClass`, `Form1` and `组队Class`, and redirected all active registrations to English names.
 - Compatibility: private legacy names had no external API surface; diagnostic Chinese log text, timer behavior, commands, packets, SQL/schema and Lua exports are unchanged.
 - Verification: audited every registration and handler reference, comments, recursion, overload/collision risk; paired Debug|x86 builds passed.
+
+### GS lucky-player event callback canonicalization I
+
+- Scope: canonicalized the three public lucky-player timer callbacks and all timer registrations to English names.
+- Compatibility: retained Chinese callbacks as explicit `wrapper tương thích`; reward timing, selection, messages, commands, packet data, SQL/schema and Lua exports are unchanged.
+- Verification: audited registrations, wrapper direction, recursion, overload/collision risk and Vietnamese business comments; paired Debug|x86 builds passed.
