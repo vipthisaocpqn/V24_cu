@@ -945,13 +945,13 @@ public class SendItem : Form
 				string hex = "000000000000000055AA";
 				byte[] array2 = Converter.hexStringToByte("AA5522000000CA0014000100000000000000000000000600");
 				byte[] array3 = Converter.hexStringToByte(hex);
-				byte[] array4 = new byte[array2.Length + array3.Length + Player.个人商店.商店名.Length];
+				byte[] array4 = new byte[array2.Length + array3.Length + Player.个人商店.ShopNameBytes.Length];
 				Buffer.BlockCopy(array2, 0, array4, 0, array2.Length);
-				Buffer.BlockCopy(Player.个人商店.商店名, 0, array4, 24, Player.个人商店.商店名.Length);
+				Buffer.BlockCopy(Player.个人商店.ShopNameBytes, 0, array4, 24, Player.个人商店.ShopNameBytes.Length);
 				Buffer.BlockCopy(array3, 0, array4, array4.Length - array3.Length, array3.Length);
-				array4[2] = (byte)(28 + Player.个人商店.商店名.Length);
-				array4[9] = (byte)(14 + Player.个人商店.商店名.Length);
-				array4[22] = (byte)Player.个人商店.商店名.Length;
+				array4[2] = (byte)(28 + Player.个人商店.ShopNameBytes.Length);
+				array4[9] = (byte)(14 + Player.个人商店.ShopNameBytes.Length);
+				array4[22] = (byte)Player.个人商店.ShopNameBytes.Length;
 				Buffer.BlockCopy(BitConverter.GetBytes(Player.ID_ToanServerCuaNhanVat), 0, array4, 14, 4);
 				Buffer.BlockCopy(BitConverter.GetBytes(Player.ID_ToanServerCuaNhanVat), 0, array4, 18, 4);
 				Buffer.BlockCopy(BitConverter.GetBytes(Player.ID_ToanServerCuaNhanVat), 0, array4, 4, 2);

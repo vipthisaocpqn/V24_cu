@@ -2804,3 +2804,4 @@ GS automatic medicine state property canonicalization I: added `AutoMedicineEnab
 GS personal shop state property canonicalization I: added `IsPersonalShopEnabled` and migrated 20 personal-shop state callers; preserved Chinese compatibility property and paired builds passed.
 GS personal shop usage and inventory aliases I: added English shop usage/name/item aliases and migrated confirmed usage callers; paired builds passed, one ambiguous receiver remains intentionally unchanged.
 GS personal shop inventory caller canonicalization I: migrated 20 inventory collection callers to `ShopItems`; preserved keys, values and packet serialization, paired builds passed.
+GS personal shop name and inventory state canonicalization II: migrated 23 `商店名` callers to `ShopNameBytes` while preserving byte lengths/offsets; paired builds passed.

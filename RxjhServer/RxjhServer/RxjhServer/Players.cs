@@ -7670,7 +7670,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			元宝个人商店功能包(1, 1, text, null);
 			IsWarehouseOpen = true;
 			个人商店 = new 个人商店类();
-			个人商店.商店名 = array3;
+			个人商店.ShopNameBytes = array3;
 			个人商店.商店类型 = 2;
 			break;
 		}
@@ -7741,7 +7741,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 		case 3:
 			元宝个人商店功能包(3, 3, null, null);
-			个人商店显示包(3, base.ID_ToanServerCuaNhanVat, 个人商店.商店名);
+			个人商店显示包(3, base.ID_ToanServerCuaNhanVat, 个人商店.ShopNameBytes);
 			个人商店.IsPersonalShopEnabled = true;
 			break;
 		case 4:
@@ -7833,7 +7833,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					DangVaoCuaHang = true;
 					进店中ID = num;
 					打开仓库中 = true;
-					进元宝个人商店功能包(1, 1, players2.ID_ToanServerCuaNhanVat, 0, players2.个人商店.商店名, players2.个人商店.ShopItems);
+					进元宝个人商店功能包(1, 1, players2.ID_ToanServerCuaNhanVat, 0, players2.个人商店.ShopNameBytes, players2.个人商店.ShopItems);
 					players2.进元宝个人商店功能包(1, 1, players2.ID_ToanServerCuaNhanVat, base.ID_ToanServerCuaNhanVat, null, null);
 				}
 				break;
@@ -32827,7 +32827,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			array3[2] = (byte)(18 + bytes.Length);
 			array3[9] = (byte)(4 + bytes.Length);
 			array3[12] = (byte)bytes.Length;
-			个人商店.商店名 = bytes;
+			个人商店.ShopNameBytes = bytes;
 			Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array3, 4, 2);
 			if (base.Client != null)
 			{
@@ -33095,15 +33095,15 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				byte[] array5 = Converter.hexStringToByte("AA5522000000CA0014000100000000000000000000000600");
 				byte[] array6 = Converter.hexStringToByte(hex);
 				num = 20;
-				byte[] array7 = new byte[array5.Length + array6.Length + 个人商店.商店名.Length];
+			byte[] array7 = new byte[array5.Length + array6.Length + 个人商店.ShopNameBytes.Length];
 				num = 21;
 				Buffer.BlockCopy(array5, 0, array7, 0, array5.Length);
-				Buffer.BlockCopy(个人商店.商店名, 0, array7, 24, 个人商店.商店名.Length);
+			Buffer.BlockCopy(个人商店.ShopNameBytes, 0, array7, 24, 个人商店.ShopNameBytes.Length);
 				Buffer.BlockCopy(array6, 0, array7, array7.Length - array6.Length, array6.Length);
 				num = 22;
-				array7[2] = (byte)(28 + 个人商店.商店名.Length);
-				array7[9] = (byte)(14 + 个人商店.商店名.Length);
-				array7[22] = (byte)个人商店.商店名.Length;
+			array7[2] = (byte)(28 + 个人商店.ShopNameBytes.Length);
+			array7[9] = (byte)(14 + 个人商店.ShopNameBytes.Length);
+			array7[22] = (byte)个人商店.ShopNameBytes.Length;
 				num = 23;
 				Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array7, 14, 4);
 				Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array7, 18, 4);
@@ -33156,8 +33156,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				发包类.Write(1);
 				发包类.Write(1);
 				发包类.Write4(Playe.ID_ToanServerCuaNhanVat);
-				发包类.Write2(Playe.个人商店.商店名.Length);
-				发包类.Write(Playe.个人商店.商店名, 0, Playe.个人商店.商店名.Length);
+				发包类.Write2(Playe.个人商店.ShopNameBytes.Length);
+				发包类.Write(Playe.个人商店.ShopNameBytes, 0, Playe.个人商店.ShopNameBytes.Length);
 				发包类.Write2(Playe.个人商店.ShopItems.Count);
 				foreach (个人商店物品类 value in Playe.个人商店.ShopItems.Values)
 				{
@@ -34430,7 +34430,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				text = text.Substring(0, 11);
 			}
-			个人商店.商店名 = Encoding.Default.GetBytes(empty + text);
+			个人商店.ShopNameBytes = Encoding.Default.GetBytes(empty + text);
 				个人商店.IsPersonalShopEnabled = true;
 			byte[] array = Converter.hexStringToByte("AA551100000000CD0002000303000000000000000055AA");
 			Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
@@ -34442,13 +34442,13 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			string hex2 = "000000000000000055AA";
 			byte[] array2 = Converter.hexStringToByte(hex);
 			byte[] array3 = Converter.hexStringToByte(hex2);
-			byte[] array4 = new byte[array2.Length + array3.Length + 个人商店.商店名.Length];
+			byte[] array4 = new byte[array2.Length + array3.Length + 个人商店.ShopNameBytes.Length];
 			Buffer.BlockCopy(array2, 0, array4, 0, array2.Length);
-			Buffer.BlockCopy(个人商店.商店名, 0, array4, 24, 个人商店.商店名.Length);
+			Buffer.BlockCopy(个人商店.ShopNameBytes, 0, array4, 24, 个人商店.ShopNameBytes.Length);
 			Buffer.BlockCopy(array3, 0, array4, array4.Length - array3.Length, array3.Length);
-			array4[2] = (byte)(28 + 个人商店.商店名.Length);
-			array4[9] = (byte)(14 + 个人商店.商店名.Length);
-			array4[22] = (byte)个人商店.商店名.Length;
+			array4[2] = (byte)(28 + 个人商店.ShopNameBytes.Length);
+			array4[9] = (byte)(14 + 个人商店.ShopNameBytes.Length);
+			array4[22] = (byte)个人商店.ShopNameBytes.Length;
 			Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array4, 14, 4);
 			Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array4, 18, 4);
 			Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array4, 4, 2);

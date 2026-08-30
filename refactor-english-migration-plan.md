@@ -6176,3 +6176,8 @@ Exit criteria:
 - Scope: migrated 20 personal-shop inventory callers from `商店物品列表` to `ShopItems`.
 - Compatibility: retained the Chinese property as a `wrapper tương thích`; preserved collection type, item keys/values, serialization order, packet payloads, protocol, SQL/schema and Lua surfaces.
 - Verification: audited receiver qualification, collection operations, collision and wrapper direction; paired GS/LS Debug|x86 builds passed.
+### GS personal shop name and inventory state canonicalization II
+
+- Scope: migrated 23 personal-shop name callers from `商店名` to `ShopNameBytes`, including length calculations, copies and packet-builder arguments.
+- Compatibility: retained Chinese properties as `wrapper tương thích`; preserved byte arrays, lengths, offsets, collection keys, packet/protocol, SQL/schema and Lua surfaces.
+- Verification: audited serialization expressions, receiver qualification and wrapper direction; paired GS/LS Debug|x86 builds passed.

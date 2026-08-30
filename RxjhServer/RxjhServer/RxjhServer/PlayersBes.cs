@@ -21679,8 +21679,8 @@ public class PlayersBes : 气功属性
 		发包类.Write4(1);
 		发包类.Write4(Play.ID_ToanServerCuaNhanVat);
 		发包类.Write4(Play.ID_ToanServerCuaNhanVat);
-		发包类.Write2((byte)Play.个人商店.商店名.Length);
-		发包类.Write(Play.个人商店.商店名, 0, Play.个人商店.商店名.Length);
+		发包类.Write2((byte)Play.个人商店.ShopNameBytes.Length);
+		发包类.Write(Play.个人商店.ShopNameBytes, 0, Play.个人商店.ShopNameBytes.Length);
 		if (Client != null)
 		{
 			Client.SendPacket(发包类, 51712, ID_ToanServerCuaNhanVat);
