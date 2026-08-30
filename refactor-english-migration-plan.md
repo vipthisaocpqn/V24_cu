@@ -5259,3 +5259,8 @@ Exit criteria:
 - Scope: added 16 English canonical properties to `HcItimesClass` for slot, raw item data, IDs, quantities, attributes, enhancement, stage, qigong and four attribute records.
 - Compatibility: preserved existing Chinese properties and `FLD_*` data members; no encoded item bytes, offsets, schema or packet behavior changed.
 - Verification: comments, name-collision and paired Debug|x86 builds passed.
+### GS ranking and event model API canonicalization I
+
+- Scope: added 10 documented English properties to `EventTopClass` and canonicalized `Guildxanking.Rebirth` while correcting the legacy `xebirth` typo.
+- Compatibility: Chinese data fields and the `xebirth`/Chinese ranking aliases remain available; record layout and persistence mapping are unchanged.
+- Verification: comment, collision, alias direction and paired Debug|x86 builds passed.

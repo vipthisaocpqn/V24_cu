@@ -68,10 +68,18 @@ public class Guildxanking
         set => _job = value;
     }
 
-    public int xebirth
+    // Nghiệp vụ: lưu số lần nhân vật đã tái sinh trong bảng xếp hạng bang hội.
+    public int Rebirth
     {
         get => _rebirth;
         set => _rebirth = value;
+    }
+
+    // wrapper tương thích cho tên English cũ bị thiếu chữ đầu.
+    public int xebirth
+    {
+        get => Rebirth;
+        set => Rebirth = value;
     }
 }
 
@@ -128,7 +136,7 @@ public class 门派排名 : Guildxanking
 
     public int 门派转职
     {
-        get => xebirth;
-        set => xebirth = value;
+        get => Rebirth;
+        set => Rebirth = value;
     }
 }
