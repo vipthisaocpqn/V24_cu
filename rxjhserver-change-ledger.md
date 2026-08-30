@@ -3040,3 +3040,4 @@ Purpose: line-level audit trail for every meaningful planning, environment, and 
 \n+- GS lucky-player event callback canonicalization I: renamed three public timer callbacks, redirected all event registrations, retained compatibility wrappers and changed no reward/protocol/persistence behavior.
 \n+- GS Players combat timer callback canonicalization I: renamed six timer handlers and redirected eight registrations, retained Chinese wrappers for three public callbacks, and changed no combat/resource/protocol/persistence behavior.
 \n+- GS DB account/siege API canonicalization I: renamed five DB methods and migrated five GS callers; retained Chinese wrappers and changed no SQL text, schema, protocol or packet surface.
+\n+- GS DB drop/loot history API canonicalization I: renamed five DB methods and migrated safe callers; retained Chinese wrappers and changed no SQL/schema, protocol or packet surface.

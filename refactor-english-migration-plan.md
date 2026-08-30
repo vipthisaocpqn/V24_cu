@@ -4978,3 +4978,9 @@ Exit criteria:
 - Scope: canonicalized five DB methods for first-character lookup, read-mail cleanup, guild emblem updates and siege-temple occupation; migrated five GS callers.
 - Compatibility: retained Chinese DB wrappers as explicit `wrapper tương thích`; SQL text, table/column names, parameters, command strings, packet data, schema and Lua exports are unchanged.
 - Verification: audited caller direction, overload/collision risk, wrapper recursion and SQL-literal invariance; paired Debug|x86 builds passed.
+
+### GS DB drop/loot history API canonicalization I
+
+- Scope: canonicalized five DB methods for normal drop rates, drop history, first-drop lookup/history and box-opening history; migrated safe internal callers.
+- Compatibility: retained Chinese DB wrappers as explicit `wrapper tương thích`; SQL literals, table/column names, parameters, commands, packet data, schema and Lua exports are unchanged.
+- Verification: audited method signatures, wrappers, caller direction, recursion, overload/collision risk and SQL-literal invariance; paired Debug|x86 builds passed.

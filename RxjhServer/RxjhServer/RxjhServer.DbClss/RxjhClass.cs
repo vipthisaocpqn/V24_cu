@@ -168,7 +168,8 @@ public class xxjhClass
 		return 0;
 	}
 
-	public static void 保存普通暴率(DropClass drop)
+	// Ghi nhận số lượng rơi hiện tại của vật phẩm vào hàng đợi cập nhật DB.
+	public static void SaveNormalDropRate(DropClass drop)
 	{
 		SqlParameter[] prams = new SqlParameter[2]
 		{
@@ -184,7 +185,12 @@ public class xxjhClass
 		World.SqlPool.Enqueue(obj);
 	}
 
-	public static void 掉落记录(string userId, string userName, long globalId, int itemId, string itemName, int magic0, int magic1, int magic2, int magic3, int magic4, int mapId, int x, int y, string type, string regionId)
+	// Ghi log vật phẩm bị rơi để phục vụ lịch sử và kiểm tra vật phẩm.
+	// wrapper tương thích cho API Chinese lưu tỷ lệ rơi vật phẩm.
+	public static void 保存普通暴率(DropClass drop) => SaveNormalDropRate(drop);
+
+	// Ghi log vật phẩm bị rơi để phục vụ lịch sử và kiểm tra vật phẩm.
+	public static void RecordDrop(string userId, string userName, long globalId, int itemId, string itemName, int magic0, int magic1, int magic2, int magic3, int magic4, int mapId, int x, int y, string type, string regionId)
 	{
 		string UserId = userId, UserName = userName, 物品名 = itemName, 分区 = regionId;
 		long 全局ID = globalId;
@@ -220,7 +226,12 @@ public class xxjhClass
 		}
 	}
 
-	public static DataTable 读取首爆记录表(int recordId, string regionId, int attribute)
+	// Đọc bản ghi vật phẩm đầu tiên bị tiêu diệt theo khu vực và thuộc tính.
+	// wrapper tương thích cho API Chinese ghi log vật phẩm rơi.
+	public static void 掉落记录(string userId, string userName, long globalId, int itemId, string itemName, int magic0, int magic1, int magic2, int magic3, int magic4, int mapId, int x, int y, string type, string regionId) => RecordDrop(userId, userName, globalId, itemId, itemName, magic0, magic1, magic2, magic3, magic4, mapId, x, y, type, regionId);
+
+	// Đọc bản ghi vật phẩm đầu tiên bị tiêu diệt theo khu vực và thuộc tính.
+	public static DataTable GetFirstDropRecord(int recordId, string regionId, int attribute)
 	{
 		string 分区 = regionId;
 		int ID = recordId, SX = attribute;
@@ -241,7 +252,12 @@ public class xxjhClass
 		return dBToDataTable;
 	}
 
-	public static void 首爆记录(string userId, string userName, long globalId, int itemId, string itemName, int magic0, int magic1, int magic2, int magic3, int magic4, int mapId, int x, int y, string type, string regionId)
+	// Ghi nhận vật phẩm đầu tiên rơi ra để trao thưởng và chống ghi trùng.
+	// wrapper tương thích cho API Chinese đọc bản ghi đầu tiên rơi.
+	public static DataTable 读取首爆记录表(int recordId, string regionId, int attribute) => GetFirstDropRecord(recordId, regionId, attribute);
+
+	// Ghi nhận vật phẩm đầu tiên rơi ra để trao thưởng và chống ghi trùng.
+	public static void RecordFirstDrop(string userId, string userName, long globalId, int itemId, string itemName, int magic0, int magic1, int magic2, int magic3, int magic4, int mapId, int x, int y, string type, string regionId)
 	{
 		string UserId = userId, UserName = userName, 物品名 = itemName, 分区 = regionId;
 		long 全局ID = globalId;
@@ -277,7 +293,12 @@ public class xxjhClass
 		}
 	}
 
-	public static void 开盒记录(string userId, string userName, long globalId, int itemId, string itemName, int magic0, int magic1, int magic2, int magic3, int magic4, int mapId, int x, int y, string type, string regionId)
+	// Ghi log vật phẩm nhận được từ thao tác mở hộp hoặc vật phẩm tương tự.
+	// wrapper tương thích cho API Chinese ghi nhận first-drop.
+	public static void 首爆记录(string userId, string userName, long globalId, int itemId, string itemName, int magic0, int magic1, int magic2, int magic3, int magic4, int mapId, int x, int y, string type, string regionId) => RecordFirstDrop(userId, userName, globalId, itemId, itemName, magic0, magic1, magic2, magic3, magic4, mapId, x, y, type, regionId);
+
+	// Ghi log vật phẩm nhận được từ thao tác mở hộp hoặc vật phẩm tương tự.
+	public static void RecordBoxOpening(string userId, string userName, long globalId, int itemId, string itemName, int magic0, int magic1, int magic2, int magic3, int magic4, int mapId, int x, int y, string type, string regionId)
 	{
 		string UserId = userId, UserName = userName, 物品名 = itemName, 分区 = regionId;
 		long 全局ID = globalId;
@@ -312,6 +333,9 @@ public class xxjhClass
 			});
 		}
 	}
+
+	// wrapper tương thích cho API Chinese ghi log mở hộp.
+	public static void 开盒记录(string userId, string userName, long globalId, int itemId, string itemName, int magic0, int magic1, int magic2, int magic3, int magic4, int mapId, int x, int y, string type, string regionId) => RecordBoxOpening(userId, userName, globalId, itemId, itemName, magic0, magic1, magic2, magic3, magic4, mapId, x, y, type, regionId);
 
 	public static void 保存安全码数据(string id, string nip)
 	{

@@ -641,7 +641,7 @@ public class DropClass
 						return null;
 					}
 					item2.当前数量++;
-					xxjhClass.保存普通暴率(item2);
+					xxjhClass.SaveNormalDropRate(item2);
 					return item2;
 				}
 				return item2;

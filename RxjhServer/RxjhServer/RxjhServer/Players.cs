@@ -57393,7 +57393,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 									int 元宝 = 0;
 									string text2 = string.Empty;
 									int num4 = 0;
-									DataTable dataTable = xxjhClass.读取首爆记录表(BitConverter.ToInt32(itme.物品.物品ID, 0), World.MaPhanKhu, itme.物品.FLD_MAGIC0);
+						DataTable dataTable = xxjhClass.GetFirstDropRecord(BitConverter.ToInt32(itme.物品.物品ID, 0), World.MaPhanKhu, itme.物品.FLD_MAGIC0);
 									if (value5.xeward1 != 0 && (dataTable == null || dataTable.Rows.Count == 0))
 									{
 										元宝 = value5.xeward1;
