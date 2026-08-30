@@ -12,7 +12,8 @@ namespace loginServer
 
 		private string m_UserClientIP;
 
-		private int m_线Id;
+		// Mã line dùng để định tuyến thông báo tới đúng server game.
+		private int lineId;
 
 		private int m_Map;
 
@@ -82,11 +83,11 @@ namespace loginServer
 		{
 			get
 			{
-				return m_线Id;
+				return lineId;
 			}
 			set
 			{
-				m_线Id = value;
+				lineId = value;
 			}
 		}
 

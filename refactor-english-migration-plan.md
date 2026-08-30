@@ -4930,3 +4930,9 @@ Exit criteria:
 - Scope: canonicalized `OnSended` and both `OnSended2` implementations to `OnSendCompleted` and `OnAuxiliarySendCompleted`; active `BeginSend` registrations now use English names.
 - Compatibility: retained one-way legacy callbacks marked `wrapper tương thích`; frame bytes, payload lengths, socket completion behavior, commands, SQL/schema and Lua exports are unchanged.
 - Verification: audit comments, wrapper direction/recursion, overloads, substring collisions and callback registrations; paired Debug|x86 builds required.
+
+### LoginServer connection model state identifier migration I
+
+- Scope: renamed private backing fields `_绑定帐号`, `_离线挂机` and `m_线Id` to `boundAccount`, `offlineTraining` and `lineId`.
+- Compatibility: public Chinese properties remain unchanged and English aliases continue to map to the same state; protocol commands, packet data, SQL/schema and Lua exports are unchanged.
+- Verification: audited all 9 field references and property mappings; paired Debug|x86 builds passed.

@@ -12,9 +12,11 @@ namespace loginServer
 
 		private string _WorldID;
 
-		private string _绑定帐号;
+		// Trạng thái tài khoản liên kết khi chuyển phiên giữa các line.
+		private string boundAccount;
 
-		private string _离线挂机;
+		// Trạng thái nhân vật đang offline hoặc treo máy.
+		private string offlineTraining;
 
 		public SockClient Server
 		{
@@ -80,11 +82,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _绑定帐号;
+				return boundAccount;
 			}
 			set
 			{
-				_绑定帐号 = value;
+				boundAccount = value;
 			}
 		}
 
@@ -92,11 +94,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _离线挂机;
+				return offlineTraining;
 			}
 			set
 			{
-				_离线挂机 = value;
+				offlineTraining = value;
 			}
 		}
 
