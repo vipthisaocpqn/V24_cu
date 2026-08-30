@@ -3415,3 +3415,5 @@ LoginServer wrapper comment normalization: added adjacent Vietnamese business/co
 GS MissionClass local identifier migration: migrated the first 20 Chinese local identifier usages in pet-mission handlers to `missionId`, `operationId` and `missionStageId`; preserved mission value flow and packet/protocol/SQL/schema/Lua surfaces.
 
 GS MissionClass local identifier migration II: migrated 20 additional Chinese local identifier usages in pet-promotion handlers to English identifiers; preserved mission value flow and packet/protocol/SQL/schema/Lua surfaces.
+
+GS MissionClass local identifier migration III: migrated 20+ additional Chinese local aliases in mission packet and character-promotion handlers; preserved packet offsets, mission values and packet/protocol/SQL/schema/Lua surfaces.

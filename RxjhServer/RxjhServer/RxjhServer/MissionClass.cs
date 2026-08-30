@@ -367,11 +367,11 @@ public class MissionClass : IDisposable
 	// Tạo phản hồi hướng dẫn cho thao tác nhiệm vụ của nhân vật.
 	public void BuildMissionHint(int missionId, int operationId, int missionStageId)
 	{
-		int 任务ID = missionId; int 操作ID = operationId; int 任务阶段ID = missionStageId;
+		int missionIdentifier = missionId; int operationCode = operationId; int missionStage = missionStageId;
 		byte[] array = Converter.hexStringToByte("AA551400000084000600120033000000000000000000000055AA");
-		Buffer.BlockCopy(BitConverter.GetBytes(任务ID), 0, array, 10, 2);
-		Buffer.BlockCopy(BitConverter.GetBytes(操作ID), 0, array, 12, 2);
-		Buffer.BlockCopy(BitConverter.GetBytes(任务阶段ID), 0, array, 14, 2);
+		Buffer.BlockCopy(BitConverter.GetBytes(missionIdentifier), 0, array, 10, 2);
+		Buffer.BlockCopy(BitConverter.GetBytes(operationCode), 0, array, 12, 2);
+		Buffer.BlockCopy(BitConverter.GetBytes(missionStage), 0, array, 14, 2);
 		Buffer.BlockCopy(BitConverter.GetBytes(Play.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
 		if (Play.Client != null)
 		{
@@ -383,20 +383,17 @@ public class MissionClass : IDisposable
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp một của nhân vật.
 	public void HandlePromotionOne(int missionId, int operationId, int missionStageId)
 	{
-		int 任务ID = missionId;
-		int 操作ID = operationId;
-		int 任务阶段ID = missionStageId;
-		switch (操作ID)
+		switch (operationId)
 		{
 		case 1:
 			if (Play.Player_Level < 10 || Play.Player_Job_leve >= 1)
 			{
 				Play.SendSystemMessage("申请[一]转职必须是10级。");
-				BuildMissionHint(任务ID, 12, 任务阶段ID);
+				BuildMissionHint(missionId, 12, missionStageId);
 			}
 			else
 			{
-				BuildMissionHint(任务ID, 11, 任务阶段ID);
+				BuildMissionHint(missionId, 11, missionStageId);
 			}
 			break;
 		case 2:
@@ -404,8 +401,8 @@ public class MissionClass : IDisposable
 			{
 				Play.ChangeCharacterClass(0, 1);
 				Play.SendJobChangeWeapon();
-				BuildMissionHint(任务ID, 21, 1);
-				SetMissionStage(任务ID, 1);
+				BuildMissionHint(missionId, 21, 1);
+				SetMissionStage(missionId, 1);
 				Play.LearnNewQigong(5, 0);
 				Play.UpdatePlayerData(Play);
 				Play.更新装备效果to(Play, Play);
@@ -413,17 +410,17 @@ public class MissionClass : IDisposable
 			}
 			break;
 		case 3:
-			BuildMissionHint(任务ID, 31, 任务阶段ID);
+			BuildMissionHint(missionId, 31, missionStageId);
 			break;
 		case 4:
-			if (Play.NhiemVu.ContainsKey(任务ID))
+			if (Play.NhiemVu.ContainsKey(missionId))
 			{
-				Play.NhiemVu.TryRemove(任务ID, out var _);
+				Play.NhiemVu.TryRemove(missionId, out var _);
 			}
-			BuildMissionHint(任务ID, 41, 任务阶段ID);
+			BuildMissionHint(missionId, 41, missionStageId);
 			break;
 		case 5:
-			BuildMissionHint(任务ID, 51, 任务阶段ID);
+			BuildMissionHint(missionId, 51, missionStageId);
 			break;
 		}
 	}
@@ -432,20 +429,17 @@ public class MissionClass : IDisposable
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp hai chính phái của nhân vật.
 	public void HandlePromotionTwoGood(int missionId, int operationId, int missionStageId)
 	{
-		int 任务ID = missionId;
-		int 操作ID = operationId;
-		int 任务阶段ID = missionStageId;
-		switch (操作ID)
+		switch (operationId)
 		{
 		case 1:
 			if (Play.Player_Level < 35 || Play.Player_Job_leve != 1 || Play.Player_Zx != 0)
 			{
 				Play.SendSystemMessage("申请[二]转职必须是35级一转。");
-				BuildMissionHint(任务ID, 12, 任务阶段ID);
+				BuildMissionHint(missionId, 12, missionStageId);
 			}
 			else
 			{
-				BuildMissionHint(任务ID, 11, 任务阶段ID);
+				BuildMissionHint(missionId, 11, missionStageId);
 			}
 			break;
 		case 2:
@@ -459,8 +453,8 @@ public class MissionClass : IDisposable
 			{
 				Play.ChangeCharacterClass(1, 2);
 				Play.SendJobChangeWeapon();
-				BuildMissionHint(任务ID, 21, 1);
-				SetMissionStage(任务ID, 1);
+				BuildMissionHint(missionId, 21, 1);
+				SetMissionStage(missionId, 1);
 				Play.LearnNewQigong(6, 0);
 				Play.GoddessSkillPoints += 5;
 				Play.UpdatePlayerData(Play);
@@ -474,22 +468,22 @@ public class MissionClass : IDisposable
 			else
 			{
 				Play.SendSystemMessage("背包空位不足。");
-				BuildMissionHint(任务ID, 31, 任务阶段ID);
+				BuildMissionHint(missionId, 31, missionStageId);
 			}
 			break;
 		}
 		case 3:
-			BuildMissionHint(任务ID, 31, 任务阶段ID);
+			BuildMissionHint(missionId, 31, missionStageId);
 			break;
 		case 4:
-			if (Play.NhiemVu.ContainsKey(任务ID))
+			if (Play.NhiemVu.ContainsKey(missionId))
 			{
-				Play.NhiemVu.TryRemove(任务ID, out var _);
+				Play.NhiemVu.TryRemove(missionId, out var _);
 			}
-			BuildMissionHint(任务ID, 41, 任务阶段ID);
+			BuildMissionHint(missionId, 41, missionStageId);
 			break;
 		case 5:
-			BuildMissionHint(任务ID, 51, 任务阶段ID);
+			BuildMissionHint(missionId, 51, missionStageId);
 			break;
 		}
 	}
