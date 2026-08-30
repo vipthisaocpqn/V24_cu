@@ -3455,3 +3455,4 @@ LoginServer configuration wrapper alignment: redirected 20 Chinese properties to
 LoginServer playerS state wrapper alignment: redirected 20 Chinese session, hand-off, identity and worker properties to English canonical properties; preserved backing fields and network state contracts.
 Connection-state continuation: corrected 5 remaining SevConnClass/SockClient properties to English canonical access; preserved all packet/protocol payload behavior.
 Batch BX: aligned 20 LoginServer configuration, line, shout, online and connection properties to English canonical access; preserved Chinese wrappers and all config/network contracts.
+Batch BY: normalized English parameters in 20 GS database compatibility wrappers; preserved Chinese API names, SQL/schema, argument order and network/Lua contracts.

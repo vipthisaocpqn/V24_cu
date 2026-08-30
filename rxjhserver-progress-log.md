@@ -3051,4 +3051,8 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 ### Entry 0YT - Batch BX
 - Aligned 20 LoginServer configuration and connection-state properties to English canonical access.
 - Chinese wrappers, config keys, protocol commands and packet payloads preserved; build audit completed.
+
+### Entry 0YU - Batch BY
+- Normalized English parameters in 20 GS database compatibility wrappers across transaction, guild, ranking, mail and relation workflows.
+- Preserved method names, SQL/schema and argument order; paired build audit completed.
 - Preserved drop/event values and protocol/data surfaces; caller residue and collision audits completed.

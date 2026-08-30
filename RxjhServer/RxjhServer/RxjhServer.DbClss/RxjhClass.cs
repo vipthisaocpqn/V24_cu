@@ -704,9 +704,9 @@ public class xxjhClass
 	}
 
 	// wrapper tương thích cho API Chinese ghi lịch sử tiền tệ.
-	public static void 元宝记录(string 账号, string 名字, string 类型, string 来源, string 币种, int 数量, string 分区) => RecordCurrencyChange(账号, 名字, 类型, 来源, 币种, 数量, 分区);
+	public static void 元宝记录(string accountId, string accountName, string changeType, string source, string currency, int amount, string regionId) => RecordCurrencyChange(accountId, accountName, changeType, source, currency, amount, regionId);
 	// wrapper tương thích cho API Chinese ghi lịch sử võ huân.
-	public static void 武勋记录(string 账号, string 名字, string 类型, string 来源, string 币种, int 数量, string 分区) => RecordHonorChange(账号, 名字, 类型, 来源, 币种, 数量, 分区);
+	public static void 武勋记录(string accountId, string accountName, string changeType, string source, string currency, int amount, string regionId) => RecordHonorChange(accountId, accountName, changeType, source, currency, amount, regionId);
 
 	// Ghi vị trí xếp hạng nạp và phần thưởng vị trí vào dữ liệu GameLog.
 	public static void WriteRechargeRanking(int id, string accountId, string characterName, string ranking, int mapId, int coordinateX, int coordinateY, int amount, string regionId)
@@ -721,9 +721,9 @@ public class xxjhClass
 	}
 
 	// wrapper tương thích cho API Chinese ghi xếp hạng nạp mới.
-	public static void 写入充值排名(int id, string 账号, string 名称, string 排名, int 地图, int 坐标X, int 坐标Y, int 额度, string 分区) => WriteRechargeRanking(id, 账号, 名称, 排名, 地图, 坐标X, 坐标Y, 额度, 分区);
+	public static void 写入充值排名(int rankingId, string accountId, string characterName, string rank, int mapId, int coordinateX, int coordinateY, int amount, string regionId) => WriteRechargeRanking(rankingId, accountId, characterName, rank, mapId, coordinateX, coordinateY, amount, regionId);
 	// wrapper tương thích cho API Chinese cập nhật xếp hạng nạp.
-	public static void 修改充值排名(int id, string 账号, string 名称, int 额度, string 分区) => UpdateRechargeRanking(id, 账号, 名称, 额度, 分区);
+	public static void 修改充值排名(int id, string accountId, string characterName, int amount, string regionId) => UpdateRechargeRanking(id, accountId, characterName, amount, regionId);
 
 	// Ghi lịch sử đăng nhập của tài khoản và địa chỉ IP vào GameLog.
 	public static void RecordLoginHistory(string userId, string userName, string userIp, string loginType, string regionId)
@@ -750,7 +750,7 @@ public class xxjhClass
 	}
 
 	// wrapper tương thích cho API Chinese ghi lịch sử đăng nhập.
-	public static void 登陆记录(string UserId, string UserName, string UserIp, string 类型, string 分区) => RecordLoginHistory(UserId, UserName, UserIp, 类型, 分区);
+	public static void 登陆记录(string userId, string userName, string userIp, string recordType, string regionId) => RecordLoginHistory(userId, userName, userIp, recordType, regionId);
 
 	// Ghi lịch sử chuyển vật phẩm hoặc tiền giữa các nhân vật vào GameLog.
 	public static void RecordItemTransaction(string userId, string userName, string targetUserId, string targetUserName, double globalItemId, int itemId, string itemName, int itemQuantity, string itemAttributes, double moneyAmount, string transactionType, string regionId)
@@ -784,7 +784,7 @@ public class xxjhClass
 	}
 
 	// wrapper tương thích cho API Chinese ghi lịch sử giao dịch vật phẩm.
-	public static void 物品记录(string UserId, string UserName, string ToUserId, string ToUserName, double 全局ID, int 物品ID, string 物品名, int 物品数量, string 物品属性, double 钱数, string 类型, string 分区) => RecordItemTransaction(UserId, UserName, ToUserId, ToUserName, 全局ID, 物品ID, 物品名, 物品数量, 物品属性, 钱数, 类型, 分区);
+	public static void 物品记录(string userId, string userName, string toUserId, string toUserName, double globalId, int itemId, string itemName, int itemQuantity, string itemAttributes, double moneyAmount, string recordType, string regionId) => RecordItemTransaction(userId, userName, toUserId, toUserName, globalId, itemId, itemName, itemQuantity, itemAttributes, moneyAmount, recordType, regionId);
 
 	// Ghi trạng thái khóa vật phẩm trong giao dịch để chống sử dụng đồng thời.
 	public static void RecordItemLock(string userId, string userName, string targetUserId, string targetUserName, double globalItemId, int itemId, string itemName, int itemQuantity, string itemAttributes, double lockKey, string transactionType, string regionId)
@@ -818,7 +818,7 @@ public class xxjhClass
 	}
 
 	// wrapper tương thích cho API Chinese ghi khóa vật phẩm.
-	public static void 锁定记录(string UserId, string UserName, string ToUserId, string ToUserName, double 全局ID, int 物品ID, string 物品名, int 物品数量, string 物品属性, double 秘钥, string 类型, string 分区) => RecordItemLock(UserId, UserName, ToUserId, ToUserName, 全局ID, 物品ID, 物品名, 物品数量, 物品属性, 秘钥, 类型, 分区);
+	public static void 锁定记录(string userId, string userName, string toUserId, string toUserName, double globalId, int itemId, string itemName, int itemQuantity, string itemAttributes, double lockKey, string recordType, string regionId) => RecordItemLock(userId, userName, toUserId, toUserName, globalId, itemId, itemName, itemQuantity, itemAttributes, lockKey, recordType, regionId);
 
 	// Ghi nhận khoản đặt cược của bang hội trong trận bang chiến.
 	public static void RecordGuildWarBet(string userId, string userName, int guildId, int currencyAmount, string regionId)
@@ -827,7 +827,7 @@ public class xxjhClass
 	}
 
 	// wrapper tương thích cho API Chinese ghi đặt cược bang chiến.
-	public static void 帮战赌注(string UserId, string UserName, int 帮派ID, int 元宝数, string 分区) => RecordGuildWarBet(UserId, UserName, 帮派ID, 元宝数, 分区);
+	public static void 帮战赌注(string userId, string userName, int guildId, int goldAmount, string regionId) => RecordGuildWarBet(userId, userName, guildId, goldAmount, regionId);
 
 	// Cập nhật hoặc hủy khoản đặt cược bang chiến theo thay đổi trận đấu.
 	public static void UpdateGuildWarBet(string userId, string userName, int guildId, int resultState)
@@ -850,7 +850,7 @@ public class xxjhClass
 	}
 
 	// wrapper tương thích cho API Chinese cập nhật/hủy cược bang chiến.
-	public static void 帮战赌注删除(string UserId, string UserName, int 帮派ID, int sl) => UpdateGuildWarBet(UserId, UserName, 帮派ID, sl);
+	public static void 帮战赌注删除(string userId, string userName, int guildId, int settlementAmount) => UpdateGuildWarBet(userId, userName, guildId, settlementAmount);
 
 	// Lưu huy hiệu bang hội mới được đăng ký vào dữ liệu bang.
 	public static void ApplyGuildEmblem(int guildId, byte[] emblemData)
@@ -859,7 +859,7 @@ public class xxjhClass
 	}
 
 	// wrapper tương thích cho API Chinese đăng ký huy hiệu bang hội.
-	public static void 申请门徽(int 帮派id, byte[] _门徽) => ApplyGuildEmblem(帮派id, _门徽);
+	public static void 申请门徽(int guildId, byte[] guildEmblem) => ApplyGuildEmblem(guildId, guildEmblem);
 
 	// Đọc danh sách huy hiệu bang hội theo mã bang.
 	public static byte[] GetGuildEmblem(int id)
@@ -898,7 +898,7 @@ public class xxjhClass
 	}
 
 	// wrapper tương thích cho API Chinese đọc huy hiệu bang hội.
-	public static byte[] 得到门徽(int id) => GetGuildEmblem(id);
+	public static byte[] 得到门徽(int guildId) => GetGuildEmblem(guildId);
 
 	// Gán cấp bậc thành viên trong bang hội cho người chơi.
 	public static void AssignGuildRole(int roleLevel, string playerName)
@@ -942,7 +942,7 @@ public class xxjhClass
 	}
 
 	// wrapper tương thích cho API Chinese xác nhận tạo guild.
-	public static int 创建帮派确认(string guildName) => ValidateGuildCreation(guildName);
+	public static int 创建帮派确认(string requestedGuildName) => ValidateGuildCreation(requestedGuildName);
 
 	// Tạo guild mới và đăng ký người chơi đầu tiên làm thành viên.
 	public static int CreateGuild(string playerName, string guildName, int level, string regionId, int playerJob)
@@ -959,7 +959,7 @@ public class xxjhClass
 	}
 
 	// wrapper tương thích cho API Chinese tạo guild.
-	public static int 创建帮派(string playerName, string guildName, int level, string regionId, int playerJob) => CreateGuild(playerName, guildName, level, regionId, playerJob);
+	public static int 创建帮派(string playerName, string requestedGuildName, int guildLevel, string regionId, int playerJob) => CreateGuild(playerName, requestedGuildName, guildLevel, regionId, playerJob);
 
 	// Thêm người chơi vào guild hiện có sau khi kiểm tra điều kiện gia nhập.
 	public static int JoinGuild(string playerName, string guildName, int level, string regionId, int playerJob)
@@ -1028,7 +1028,7 @@ public class xxjhClass
 	}
 
 	// wrapper tương thích cho API Chinese truy vấn thành viên guild.
-	public static DataTable 得到帮派人数(string name) => GetGuildMembers(name);
+	public static DataTable 得到帮派人数(string guildName) => GetGuildMembers(guildName);
 
 	// Nghiệp vụ: truy vấn dữ liệu thành viên online của guild theo tên guild.
 	public static DataTable GetOnlineGuildMembers(string name)
@@ -1042,7 +1042,7 @@ public class xxjhClass
 	}
 
 	// wrapper tương thích cho API Chinese truy vấn thành viên online guild.
-	public static DataTable 得到帮派在线人数(string name) => GetOnlineGuildMembers(name);
+	public static DataTable 得到帮派在线人数(string guildName) => GetOnlineGuildMembers(guildName);
 
 	// Nghiệp vụ: truy vấn bản ghi thông tin guild theo tên guild.
 	public static DataTable GetGuildData(string name)
@@ -1056,7 +1056,7 @@ public class xxjhClass
 	}
 
 	// wrapper tương thích cho API Chinese truy vấn dữ liệu guild.
-	public static DataTable 得到帮派数据(string name) => GetGuildData(name);
+	public static DataTable 得到帮派数据(string guildName) => GetGuildData(guildName);
 
 	public static DataTable GetUserNameBp(string name)
 	{
@@ -1248,7 +1248,7 @@ public class xxjhClass
 	}
 
 	// wrapper tương thích cho API Chinese cập nhật hoàn thành nhiệm vụ ngày.
-	public static int 更新玩家每日任务完成(int id, string userName) => UpdatePlayerDailyTaskCompletion(id, userName);
+	public static int 更新玩家每日任务完成(int taskRecordId, string userName) => UpdatePlayerDailyTaskCompletion(taskRecordId, userName);
 
 	// Nghiệp vụ: tải các giai đoạn của nhiệm vụ tùy chỉnh theo mã nhiệm vụ.
 	public static DataTable GetCustomTaskStages(int taskId)
@@ -2203,9 +2203,9 @@ public class xxjhClass
 	public static DataTable 得到势力荣誉数据(string characterName, string regionId) => GetFactionPowerHonorData(characterName, regionId);
 
 	// wrapper tương thích cho API Chinese truy vấn dữ liệu sư phụ.
-	public static DataTable 得到师傅数据(string name) => GetMasterData(name);
+	public static DataTable 得到师傅数据(string masterName) => GetMasterData(masterName);
 	// wrapper tương thích cho API Chinese truy vấn dữ liệu đệ tử.
-	public static DataTable 得到徒弟数据(string name) => GetApprenticeData(name);
+	public static DataTable 得到徒弟数据(string apprenticeName) => GetApprenticeData(apprenticeName);
 	// wrapper tương thích cho API Chinese tạo quan hệ sư đồ.
 	public static int 创建师徒关系(string apprenticeName, string masterName, int transferLevel, int relationIndex, string regionId) => CreateMasterApprenticeRelation(apprenticeName, masterName, transferLevel, relationIndex, regionId);
 	// wrapper tương thích cho API Chinese xóa quan hệ sư đồ.

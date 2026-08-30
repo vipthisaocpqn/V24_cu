@@ -6460,6 +6460,11 @@ Exit criteria:
 - Scope: aligned 20 remaining Chinese configuration/line/shout/online and connection properties to English canonical access.
 - Compatibility: Chinese properties remain wrappers; config keys, backing state, protocol commands and packet payloads are unchanged.
 - Verification: audited wrapper direction, recursion, collisions, callers and both Debug|x86 builds.
+
+## Batch BY: GS database wrapper parameter normalization
+- Scope: normalized English parameter names across 20 GS database compatibility wrappers for currency, item, guild, ranking, mail and master-apprentice workflows.
+- Compatibility: Chinese method names, SQL/schema, values, call order and network/Lua surfaces are unchanged.
+- Verification: audited parameter flow, overload/collision safety and paired builds.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.
