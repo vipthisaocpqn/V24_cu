@@ -2938,7 +2938,7 @@ public class World
     }
 
     // wrapper tương thích cho caller legacy phát thông báo hệ thống.
-    public static void 发送特殊公告(string 内容, int 颜色, string 提示) => BroadcastSystemNotice(内容, 颜色, 提示);
+    public static void 发送特殊公告(string content, int color, string title) => BroadcastSystemNotice(content, color, title);
 
     // Phát thông báo hệ thống đặc biệt theo kênh tương thích của client.
     // Nghiệp vụ: phát thông báo hệ thống đặc biệt theo màu và tiêu đề.
@@ -8835,10 +8835,10 @@ public class World
         dBToDataTable.Dispose();
     }
 
-    public static double 获得队伍加成(组队Class 组队a)
+    public static double 获得队伍加成(组队Class party)
     {
         double result = 0.0;
-        switch (组队a.组队列表.Count)
+        switch (party.组队列表.Count)
         {
             case 1:
                 result = 0.0;
@@ -8865,10 +8865,10 @@ public class World
                 result = TangTiLeKhiToDoi8Nguoi;
                 break;
         }
-        Players players = 检查玩家name(组队a.队长);
+        Players players = 检查玩家name(party.队长);
         if (players != null)
         {
-            foreach (Players value in 组队a.组队列表.Values)
+            foreach (Players value in party.组队列表.Values)
             {
                 if (!value.IsPlayerWithinRange(组队范围距离, players))
                 {
@@ -8879,10 +8879,10 @@ public class World
         return result;
     }
 
-    public static double 获得队伍暴率加成(组队Class 组队a)
+    public static double 获得队伍暴率加成(组队Class party)
     {
         double result = 0.0;
-        switch (组队a.组队列表.Count)
+        switch (party.组队列表.Count)
         {
             case 1:
                 result = 0.0;
@@ -8909,10 +8909,10 @@ public class World
                 result = PhanTramTyLexoiDoKhiNhom8Nguoi;
                 break;
         }
-        Players players = 检查玩家name(组队a.队长);
+        Players players = 检查玩家name(party.队长);
         if (players != null)
         {
-            foreach (Players value in 组队a.组队列表.Values)
+            foreach (Players value in party.组队列表.Values)
             {
                 if (!value.IsPlayerWithinRange(组队范围距离, players))
                 {

@@ -6819,3 +6819,8 @@ Exit criteria:
 - Scope: rename 22+ parameters in enhancement probability, abnormal-status, global-shout and faction-war announcement workflows in `World.cs`.
 - Compatibility: preserve Chinese wrapper names, overloads, callers, SQL/schema, packet payload/opcode/length/offsets, protocol strings, Lua exports and reflection surfaces.
 - Verification gate: audit residue, comments, recursion, overload/collision, callers and protected surfaces; build both projects and checkpoint GitHub. Keep staged aliases only where needed for safe follow-up.
+
+## Batch GP: GS party and item-attribute parameter normalization
+- Scope: rename 21+ parameters in party bonus/system notice and item duplication/reward/orb/pet/equipment/element workflows across `World.cs` and `PlayersBes.cs`.
+- Compatibility: preserve public names, overloads, callers, SQL/schema, packet payload/opcode/length/offsets, protocol strings, Lua exports and reflection surfaces.
+- Verification gate: audit residue, comments, recursion, overload/collision, callers and protected surfaces; build both projects and checkpoint GitHub. Track staged aliases for the next cleanup batch.

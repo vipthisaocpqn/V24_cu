@@ -7429,8 +7429,9 @@ public class PlayersBes : 气功属性
 	/// Liên quan: 检查物品系统 (kiểm tra hạn dùng + vật phẩm phi pháp), xxjhClass.复制记录, Connsend.Send.
 	/// </summary>
 	// Nghiệp vụ: kiểm tra và loại bỏ vật phẩm trùng dữ liệu trong các kho/trang bị.
-	public void ValidateAndRemoveDuplicatedItem(Players play, string 位置, ref LoaiVatPham 物品)
+	public void ValidateAndRemoveDuplicatedItem(Players player, string itemLocation, ref LoaiVatPham item)
 	{
+		Players play = player; string 位置 = itemLocation; LoaiVatPham 物品 = item;
 		switch (位置)
 		{
 		case "个人穿戴":
@@ -9077,13 +9078,13 @@ public class PlayersBes : 气功属性
 		return result;
 	}
 
-	public void 保存充值礼包领取记录(int 档位)
+	public void 保存充值礼包领取记录(int rewardTier)
 	{
 		if (World.jlMsg == 1)
 		{
 			Form1.WriteLine(0, "PlayersBes_获取累计充值数组()");
 		}
-		if (DBA.ExeSqlCommand("insert into 礼包领取记录(领取人账号,领取人角色,领取档位) values('" + Userid + "','" + UserName + "'," + 档位 + ")", "BBG") == -1)
+		if (DBA.ExeSqlCommand("insert into 礼包领取记录(领取人账号,领取人角色,领取档位) values('" + Userid + "','" + UserName + "'," + rewardTier + ")", "BBG") == -1)
 		{
 			Form1.WriteLine(1, "保存充值礼包领取记录 出错[" + Userid + "]-[" + UserName + "]");
 		}
@@ -10589,8 +10590,9 @@ public class PlayersBes : 气功属性
 	}
 
 	// Tính các thuộc tính cộng thêm của trang bị ngọc theo ô và cấp cường hóa.
-	public void CalculateOrbAdditionalAttributes(int FLD_xESIDE2, int 位置, int 强化等级)
+	public void CalculateOrbAdditionalAttributes(int equipmentSide, int itemPosition, int enhancementLevel)
 	{
+		int FLD_xESIDE2 = equipmentSide; int 位置 = itemPosition; int 强化等级 = enhancementLevel;
 		switch (FLD_xESIDE2)
 		{
 		case 1:
@@ -12882,8 +12884,9 @@ public class PlayersBes : 气功属性
 	}
 
 	// Tính thuộc tính cộng thêm của vật phẩm trang bị linh thú.
-	public void CalculatePetAdditionalAttributes(LoaiVatPham 物品)
+	public void CalculatePetAdditionalAttributes(LoaiVatPham item)
 	{
+		LoaiVatPham 物品 = item;
 		long get物品ID = 物品.Get物品ID;
 		long num = get物品ID;
 		if (num <= 1000001265)
@@ -13592,8 +13595,9 @@ public class PlayersBes : 气功属性
 	}
 
 	// Tính thuộc tính cộng thêm của vật phẩm hoa châu.
-	public void CalculateFlowerOrbAttributes(LoaiVatPham 物品)
+	public void CalculateFlowerOrbAttributes(LoaiVatPham item)
 	{
+		LoaiVatPham 物品 = item;
 		long get物品ID = 物品.Get物品ID;
 		long num = get物品ID - 1900001;
 		if ((ulong)num > 14uL)
@@ -13705,8 +13709,9 @@ public class PlayersBes : 气功属性
 	}
 
 	// Tính khí công cộng thêm từ các thuộc tính huyết thạch trên trang bị.
-	public void CalculateBloodEquipmentQiGong(LoaiVatPham 物品)
+	public void CalculateBloodEquipmentQiGong(LoaiVatPham item)
 	{
+		LoaiVatPham 物品 = item;
 		foreach (热血石加成 value in 物品.物品属性_热血石加成.Values)
 		{
 			switch (气功加成属性.取气功位置(Player_Job, value.气功ID))
@@ -13989,8 +13994,9 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 计算星套装追加属性(int 星套餐件数)
+	public void 计算星套装追加属性(int starSetPieceCount)
 	{
+		int 星套餐件数 = starSetPieceCount;
 		switch (Player_Job)
 		{
 		case 1:
@@ -14257,8 +14263,9 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public int 计算武器四神相克(int 武器四神, int 防具四神)
+	public int 计算武器四神相克(int weaponElement, int armorElement)
 	{
+		int 武器四神 = weaponElement; int 防具四神 = armorElement;
 		int result = 0;
 		switch (武器四神)
 		{
@@ -14346,8 +14353,9 @@ public class PlayersBes : 气功属性
 		return result;
 	}
 
-	public int 计算衣服四神相克(int 衣服四神, int 武器四神)
+	public int 计算衣服四神相克(int armorElement, int weaponElement)
 	{
+		int 衣服四神 = armorElement; int 武器四神 = weaponElement;
 		int result = 0;
 		switch (衣服四神)
 		{
@@ -20545,8 +20553,9 @@ public class PlayersBes : 气功属性
 		return DanhSachTrangThaiThem.TryGetValue(Key, out value);
 	}
 
-	public void 地面物品消失(long 全局ID)
+	public void 地面物品消失(long globalItemId)
 	{
+		long 全局ID = globalItemId;
 		try
 		{
 			using 发包类 发包类 = new 发包类();
@@ -22595,8 +22604,9 @@ public class PlayersBes : 气功属性
 		return null;
 	}
 
-	public LoaiVatPham 得到包裹物品(int 物品ID)
+	public LoaiVatPham 得到包裹物品(int itemId)
 	{
+		int 物品ID = itemId;
 		return GetInventoryItem(物品ID);
 	}
 
@@ -22806,8 +22816,9 @@ public class PlayersBes : 气功属性
 		return list;
 	}
 
-    public List<int> 得到包裹空位位置组(int 数量)
+	public List<int> 得到包裹空位位置组(int requestedCount)
 	{
+		int 数量 = requestedCount;
 		return GetInventoryEmptySlotPositions(数量);
 	}
 

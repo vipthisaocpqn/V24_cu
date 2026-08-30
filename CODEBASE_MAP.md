@@ -111,3 +111,9 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Scope: normalized 22+ parameter identifiers in `World.cs` across enhancement probability, abnormal-status packets, global shout and faction-war announcement wrappers.
 - Compatibility: preserved Chinese wrapper names, method overloads, callers, packet payload/opcode/length/read-write offsets, SQL/schema, protocol strings, Lua exports, reflection surfaces and behavior.
 - Verification: residue/protected-surface audit passed; paired GS/LoginServer `Debug|x86` builds passed. Existing local aliases in `强化概率` remain intentionally isolated for staged safety.
+
+## Batch GP: GS party and item-attribute parameter normalization
+
+- Scope: normalized 21+ parameters across `World.cs` party bonuses/system notices and `PlayersBes.cs` item duplication, reward records, orb/pet/equipment attributes and element calculations.
+- Compatibility: preserved public Chinese method names, overloads, callers, SQL/schema, packet payload/opcode/length/read-write offsets, protocol strings, Lua exports, reflection surfaces and behavior.
+- Verification: compiler residue and protected-surface audit passed; paired GS/LoginServer `Debug|x86` builds passed. Isolated local aliases remain staged in long methods for safe follow-up.
