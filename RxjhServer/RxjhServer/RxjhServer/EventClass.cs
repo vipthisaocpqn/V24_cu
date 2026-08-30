@@ -521,12 +521,11 @@ public class EventClass : IDisposable
 	// Loại người chơi không đạt điểm tối thiểu khỏi chiến tranh thế lực.
 	public void RemoveLowScoreFactionWarPlayers(int minimumScore)
 	{
-		int 最低分数 = minimumScore;
 		try
 		{
 			foreach (Players value2 in World.allConnectedChars.Values)
 			{
-				if (value2.NhanVatToaDo_BanDo == 801 && World.EventTop.TryGetValue(value2.UserName, out var value) && value.玩家杀人分数 + value.玩家杀怪分数 < 最低分数)
+				if (value2.NhanVatToaDo_BanDo == 801 && World.EventTop.TryGetValue(value2.UserName, out var value) && value.玩家杀人分数 + value.玩家杀怪分数 < minimumScore)
 				{
 					if (value2.HP_NhanVat <= 0 || value2.PlayerDeath)
 					{

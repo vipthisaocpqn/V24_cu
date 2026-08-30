@@ -161,25 +161,25 @@ public class FormCreateCdk : Form
 	{
 		try
 		{
-			string 小写 = "qwertyuiopasdfghjklzxcvbnm";
+			string lowercaseLetters = "qwertyuiopasdfghjklzxcvbnm";
 			int regScueessQty = 0;
 			int regFailQty = 0;
-			string 分区 = textBox4.Text;
+			string regionCode = textBox4.Text;
 			if (textBox4.Text != World.MaPhanKhu)
 			{
-				分区 = World.MaPhanKhu;
+				regionCode = World.MaPhanKhu;
 			}
 			Invoke((Action)delegate
 			{
 				int num = int.Parse(txtRegenerateRobotSum.Text);
 				for (int i = 1; i <= num; i++)
 				{
-					string text = Get10RandomStr(out 小写);
+					string text = Get10RandomStr(out lowercaseLetters);
 					string sqlCommand = "select * from 兑换记录 where FLD_CDK = '" + text + "'";
 					DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "GameLog");
 					if (dBToDataTable != null && dBToDataTable.Rows.Count == 0)
 					{
-						sqlCommand = "INSExT [兑换记录] (FLD_CDK,玩家名字,称号,物品编号,元宝,IP地址,是否使用,时间,说明,分区) VALUES ('" + text + "','" + string.Empty + "'," + int.Parse(txtFQ.Text) + "," + int.Parse(textBox3.Text) + " ," + int.Parse(textBox1.Text) + ",'" + string.Empty + "',0 ,'" + DateTime.Now.ToString() + "','" + textBox2.Text + "','" + 分区 + "')";
+						sqlCommand = "INSExT [兑换记录] (FLD_CDK,玩家名字,称号,物品编号,元宝,IP地址,是否使用,时间,说明,分区) VALUES ('" + text + "','" + string.Empty + "'," + int.Parse(txtFQ.Text) + "," + int.Parse(textBox3.Text) + " ," + int.Parse(textBox1.Text) + ",'" + string.Empty + "',0 ,'" + DateTime.Now.ToString() + "','" + textBox2.Text + "','" + regionCode + "')";
 						if (DBA.ExeSqlCommand(sqlCommand, "GameLog") > 0)
 						{
 							regScueessQty++;
@@ -348,11 +348,11 @@ public class FormCreateCdk : Form
 	// Tra cứu tên phân khu server từ mã phân khu.
 	public static string GetRegionName(string region)
 	{
-		string 分区 = region;
+		string regionCode = region;
 		if (1 == 0)
 		{
 		}
-		string result = 分区 switch
+		string result = regionCode switch
 		{
 			"d1" => "一区", 
 			"d2" => "二区", 

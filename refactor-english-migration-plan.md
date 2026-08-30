@@ -6436,6 +6436,11 @@ Exit criteria:
 - Scope: migrated 20+ Chinese local identifiers across regular and Goddess status-effect overloads.
 - Compatibility: preserved packet offsets, status values, protocol, SQL/schema and Lua surfaces.
 - Verification: audited overload resolution, local scope, value flow and collision safety.
+
+## Batch BU: GS utility local identifier migration
+- Scope: migrated 20+ Chinese local identifiers across drop lookup, event filtering and CD-key region helpers.
+- Compatibility: preserved drop/event values, packet/protocol, SQL/schema and Lua surfaces.
+- Verification: audited local scope, value flow, caller residue and collision safety.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.

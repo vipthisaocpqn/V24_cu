@@ -3032,3 +3032,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 ### Entry 0YO - Batch BT
 - Migrated 20+ Chinese local identifiers across regular and Goddess status-effect overloads.
 - Preserved packet offsets and status values; overload, scope and collision audits completed.
+
+### Entry 0YP - Batch BU
+- Migrated 20+ Chinese local identifiers across GS utility helpers.
+- Preserved drop/event values and protocol/data surfaces; caller residue and collision audits completed.

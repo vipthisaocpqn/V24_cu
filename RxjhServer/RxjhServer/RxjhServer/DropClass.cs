@@ -367,7 +367,6 @@ public class DropClass
 	// Kiểm tra điều kiện quái tinh anh bắt buộc rơi vật phẩm.
 	public static bool MustDropEliteItem(int mapId, int monsterId)
 	{
-		int 地图 = mapId; int 怪物 = monsterId;
 		bool result = false;
 		try
 		{
@@ -377,7 +376,7 @@ public class DropClass
 			}
 			foreach (DropClass drop_G in World.Drop_GS)
 			{
-				if (drop_G.GuaranteedDrop == 1 && 地图 == drop_G.MAPID && 怪物 == drop_G.NPCPID)
+				if (drop_G.GuaranteedDrop == 1 && mapId == drop_G.MAPID && monsterId == drop_G.NPCPID)
 				{
 					result = true;
 					break;
@@ -394,12 +393,11 @@ public class DropClass
 	// Lấy cấu hình vật phẩm do quái tinh anh đang sở hữu.
 	public static DropClass GetEliteMonsterDrop(int mapId, int monsterId)
 	{
-		int 地图2 = mapId; int 怪物2 = monsterId;
 		try
 		{
 			foreach (DropClass drop_G in World.Drop_GS)
 			{
-				if (drop_G.GuaranteedDrop == 1 && 地图2 == drop_G.MAPID && 怪物2 == drop_G.NPCPID)
+				if (drop_G.GuaranteedDrop == 1 && mapId == drop_G.MAPID && monsterId == drop_G.NPCPID)
 				{
 					return new DropClass
 					{
