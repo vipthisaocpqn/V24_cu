@@ -5479,3 +5479,8 @@ Exit criteria:
 - Scope: migrated runtime callers for drop quantity/member/guaranteed-drop state and faction-war end/victory state to English properties.
 - Compatibility: retained Chinese declarations and SQL column names; drop selection, counters, event timing, packet/protocol, SQL/schema and Lua exports are unchanged.
 - Verification: audited declaration/alias residue, SQL-string boundaries, state direction and paired Debug|x86 builds.
+### GS PVP and event callback wrapper documentation I
+
+- Scope: documented 20 PVP/event/drop callback compatibility APIs with Vietnamese business comments.
+- Compatibility: retained callback names, timer registration order, event state, packet/protocol, SQL/schema and Lua exports.
+- Verification: audited wrapper direction, timer overloads, collision risk and paired Debug|x86 builds.

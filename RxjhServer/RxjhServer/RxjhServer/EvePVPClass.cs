@@ -508,15 +508,21 @@ public class EvePVPClass : IDisposable
 	}
 
 	// wrapper tương thích cho timer PvP 1.
+	// wrapper tương thích cho callback timer bắt đầu trận PVP legacy.
 	public void 时间结束事件1(object source, ElapsedEventArgs e) => HandlePvpTimer1(source, e);
 	// wrapper tương thích cho timer PvP 2.
+	// wrapper tương thích cho callback timer cập nhật trận PVP legacy.
 	public void 时间结束事件2(object source, ElapsedEventArgs e) => HandlePvpTimer2(source, e);
 	// wrapper tương thích cho timer PvP 3.
+	// wrapper tương thích cho callback timer kết thúc trận PVP legacy.
 	public void 时间结束事件3(object source, ElapsedEventArgs e) => HandlePvpTimer3(source, e);
 	// wrapper tương thích cho timer PvP 4.
+	// wrapper tương thích cho callback timer kết toán trận PVP legacy.
 	public void 时间结束事件4(object source, ElapsedEventArgs e) => HandlePvpTimer4(source, e);
 	// wrapper tương thích cho timer PvP 5.
+	// wrapper tương thích cho callback timer dọn trạng thái PVP legacy.
 	public void 时间结束事件5(object source, ElapsedEventArgs e) => HandlePvpTimer5(source, e);
 	// wrapper tương thích cho timer PvP 6.
+	// wrapper tương thích cho callback timer kiểm tra bỏ chạy PVP legacy.
 	public void 时间结束事件6(object source, ElapsedEventArgs e) => HandlePvpTimer6(source, e);
 }

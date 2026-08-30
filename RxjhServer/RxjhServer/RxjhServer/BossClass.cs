@@ -214,9 +214,12 @@ public class BossClass : IDisposable
 	}
 
 	// wrapper tương thích cho callback đếm ngược Nam Lâm Chung Ly.
+	// wrapper tương thích cho callback thông báo đếm ngược Nam Lâm Chung Ly legacy.
 	public void 发送距离南林钟离开始时间公告(object y1, ElapsedEventArgs y2) => BroadcastNanlinZhongliCountdown(y1, y2);
 	// wrapper tương thích cho callback bắt đầu Nam Lâm Chung Ly.
+	// wrapper tương thích cho callback bắt đầu sự kiện Nam Lâm Chung Ly legacy.
 	public void 南林钟离开始(object y1, ElapsedEventArgs y2) => StartNanlinZhongliEvent(y1, y2);
 	// wrapper tương thích cho callback kết thúc Nam Lâm Chung Ly.
+	// wrapper tương thích cho callback kết thúc sự kiện Nam Lâm Chung Ly legacy.
 	public void 南林钟离战结束(object y1, ElapsedEventArgs y2) => EndNanlinZhongliEvent(y1, y2);
 }
