@@ -6515,6 +6515,11 @@ Exit criteria:
 - Scope: normalized packet parameter names across 5 LoginServer auth/list handlers and 15 GS session, party, guild, pet and crafting handlers, including connection login and character hand-off paths.
 - Compatibility: Chinese entry points remain one-way wrappers; packet bytes, opcodes, length fields, offsets, protocol commands, SQL/schema and Lua/API surfaces are unchanged.
 - Verification: audited English caller mapping, wrapper direction, recursion, overload/collision residue and paired GS/LS Debug|x86 builds.
+
+## Batch CJ: GS connection-adjacent packet handler parameter normalization
+- Scope: normalized packet parameter names across 20 GS guild, party, trade, crafting, emote, PvP and broadcast handlers.
+- Compatibility: Chinese entry points remain one-way wrappers; packet bytes, opcodes, length fields, offsets, protocol commands, SQL/schema and Lua/API surfaces are unchanged.
+- Verification: audited caller mapping, wrapper direction, recursion, overload/collision residue and paired GS/LS Debug|x86 builds.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.

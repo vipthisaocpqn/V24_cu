@@ -1434,8 +1434,9 @@ MoveCharacter(415f, 1528f, 15f, 101);
 	// Phát một payload tới các người chơi lân cận trong khu vực.
 	// Phát packet tới các nhân vật lân cận trong cùng khu vực.
 	// Nghiệp vụ: phát nhiều packet tới các người chơi trong vùng lân cận.
-	public void BroadcastMultiplePacketsToNearbyPlayers(byte[] data, int length)
+	public void BroadcastMultiplePacketsToNearbyPlayers(byte[] packetData, int packetLength)
 	{
+		byte[] data = packetData; int length = packetLength;
 		发送当前范围广播数据多包(data, length);
 	}
 
@@ -1800,7 +1801,7 @@ MoveCharacter(415f, 1528f, 15f, 101);
 	// Nhận và xử lý heartbeat để duy trì kết nối client.
 	// Xử lý heartbeat để xác nhận kết nối client còn hoạt động.
 	// Nghiệp vụ: tiếp nhận packet heartbeat để duy trì phiên client.
-	public void HandleHeartbeat(byte[] packetData, int length) { 心跳检测(packetData, length); }
+	public void HandleHeartbeat(byte[] packetData, int packetLength) { 心跳检测(packetData, packetLength); }
 
 	// Kiểm tra nhịp heartbeat client để phát hiện packet bất thường hoặc tăng tốc.
 // Nghiệp vụ: Xử lý heartbeat để duy trì phiên kết nối.
@@ -3225,26 +3226,28 @@ MoveCharacter(415f, 1528f, 15f, 101);
 	}
 
 	// Nghiệp vụ: tiếp nhận yêu cầu nhận tài sản môn phái.
-	public void HandleClaimGuildProperty(byte[] packetData, int length) { HandleFactionPropertyClaim(packetData, length); }
+	public void HandleClaimGuildProperty(byte[] packetData, int packetLength) { HandleFactionPropertyClaim(packetData, packetLength); }
 
 	// Xử lý nhận tài sản được phân bổ từ môn phái.
 	// Xử lý nhận tài sản được phân phối từ môn phái.
 	// Nghiệp vụ: xử lý lõi nhận và đồng bộ tài sản môn phái.
-	public void HandleFactionPropertyClaim(byte[] packetData, int length)
+	public void HandleFactionPropertyClaim(byte[] packetData, int packetLength)
 	{
+		int length = packetLength;
 		
 		ModifyPacket(packetData, length);
 		BitConverter.ToInt64(packetData, 14);
 	}
 
 	// Nghiệp vụ: tiếp nhận yêu cầu phân phối đóng góp môn phái.
-	public void HandleDistributeGuildContribution(byte[] packetData, int length) { HandleFactionHonorDistribution(packetData, length); }
+	public void HandleDistributeGuildContribution(byte[] packetData, int packetLength) { HandleFactionHonorDistribution(packetData, packetLength); }
 
 	// Xử lý phân phối võ huân hoặc danh dự trong môn phái.
 	// Xử lý phân phối võ huân môn phái cho thành viên.
 	// Nghiệp vụ: phân phối điểm danh dự môn phái theo yêu cầu hợp lệ.
-	public void HandleFactionHonorDistribution(byte[] packetData, int length)
+	public void HandleFactionHonorDistribution(byte[] packetData, int packetLength)
 	{
+		int length = packetLength;
 		
 		ModifyPacket(packetData, length);
 		int num = BitConverter.ToInt32(packetData, 14);
@@ -3372,7 +3375,7 @@ MoveCharacter(415f, 1528f, 15f, 101);
 	}
 
 	// Nghiệp vụ: tiếp nhận packet di chuyển trong khu luyện công.
-	public void HandleTrainingGroundMovement(byte[] packetData, int length) { HandleTrainingGroundMove(packetData, length); }
+	public void HandleTrainingGroundMovement(byte[] packetData, int packetLength) { HandleTrainingGroundMove(packetData, packetLength); }
 
 	// Xử lý di chuyển tới khu vực tu luyện.
 	// Xử lý di chuyển nhân vật vào khu tu luyện.
@@ -3722,7 +3725,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	}
 
 	// Nghiệp vụ: tiếp nhận packet yêu cầu đổi trang bị phụ.
-	public void HandleAuxiliaryEquipmentSwap(byte[] packetData, int length) { HandleAuxiliaryEquipmentSwitch(packetData, length); }
+	public void HandleAuxiliaryEquipmentSwap(byte[] packetData, int packetLength) { HandleAuxiliaryEquipmentSwitch(packetData, packetLength); }
 
 	// Xử lý packet chuyển đổi trang bị hỗ trợ.
 	// Xử lý packet yêu cầu đổi trang bị hỗ trợ.
@@ -10165,8 +10168,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	}
 
 	// Xác thực điều kiện phân giải vật phẩm chế tạo từ packet client.
-	public void ValidateCraftDisassembly(byte[] data, int length)
+	public void ValidateCraftDisassembly(byte[] packetData, int packetLength)
 	{
+		byte[] data = packetData; int length = packetLength;
 		try
 		{
 			ModifyPacket(data, length);
@@ -10328,8 +10332,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	}
 
 	// Xác thực công thức, nguyên liệu và điều kiện chế tạo từ packet client.
-	public void ValidateCraftCreation(byte[] packetData, int length)
+	public void ValidateCraftCreation(byte[] packetData, int packetLength)
 	{
+		int length = packetLength;
 		try
 		{
 			ModifyPacket(packetData, length);
@@ -28172,8 +28177,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
 	// Xử lý packet dịch chuyển theo đội.
 	// Nghiệp vụ: xử lý packet dịch chuyển toàn nhóm.
-	public void HandlePartyTeleportPacket(byte[] packetData, int length)
+	public void HandlePartyTeleportPacket(byte[] packetData, int packetLength)
 	{
+		int length = packetLength;
 		
 		try
 		{
@@ -28241,8 +28247,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
 	// Xử lý packet rời đội của người chơi.
 	// Nghiệp vụ: xử lý yêu cầu rời nhóm của nhân vật.
-	public void HandlePartyLeavePacket(byte[] data, int length)
+	public void HandlePartyLeavePacket(byte[] packetData, int packetLength)
 	{
+		byte[] data = packetData; int length = packetLength;
 		if (World.W组队.TryGetValue(组队id, out var value))
 		{
 			value.RemovePartyMember(this, 0);
@@ -28251,8 +28258,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
 	// Xử lý thao tác quản lý đội của đội trưởng.
 	// Nghiệp vụ: xử lý thao tác quản lý trưởng nhóm.
-	public void HandlePartyLeaderManagement(byte[] data, int length)
+	public void HandlePartyLeaderManagement(byte[] packetData, int packetLength)
 	{
+		byte[] data = packetData; int length = packetLength;
 		try
 		{
 			byte[] array = new byte[14];
@@ -28476,8 +28484,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
 	// Xử lý packet hủy đội từ người chơi hiện tại.
 	// Nghiệp vụ: xử lý hủy yêu cầu nhóm của chính nhân vật.
-	public void HandleSelfPartyCancel(byte[] data, int length)
+	public void HandleSelfPartyCancel(byte[] packetData, int packetLength)
 	{
+		byte[] data = packetData; int length = packetLength;
 		try
 		{
 			byte[] array = Converter.hexStringToByte("AA5512000B003300040001000100000000000000000055AA");
@@ -28516,8 +28525,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
 	// Xử lý packet hủy đội từ phía đối phương.
 	// Nghiệp vụ: xử lý hủy yêu cầu nhóm từ nhân vật khác.
-	public void HandleOtherPartyCancel(byte[] data, int length)
+	public void HandleOtherPartyCancel(byte[] packetData, int packetLength)
 	{
+		byte[] data = packetData; int length = packetLength;
 		try
 		{
 			byte[] array = new byte[4];
@@ -28633,8 +28643,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
 	// Xử lý packet mời người chơi vào đội.
 	// Nghiệp vụ: tiếp nhận packet mời nhân vật vào nhóm.
-	public void HandlePartyInvitePacket(byte[] data, int length)
+	public void HandlePartyInvitePacket(byte[] packetData, int packetLength)
 	{
+		byte[] data = packetData; int length = packetLength;
 		int num = 0;
 		try
 		{
@@ -52424,8 +52435,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
 	// Xử lý packet đặt vật phẩm vào giao dịch của người chơi.
 	// Nghiệp vụ: xử lý đặt vật phẩm vào giao diện giao dịch.
-	public void HandleTradeItemPlacement(byte[] packetData, int length)
+	public void HandleTradeItemPlacement(byte[] packetData, int packetLength)
 	{
+		int length = packetLength;
 		HandleTradeItemPlacementCore(packetData, length);
 	}
 
@@ -52676,8 +52688,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	// Điều phối packet giao dịch theo loại thao tác từ client.
 	// Nghiệp vụ: điều phối packet thao tác giao dịch của người chơi.
 	// Nghiệp vụ: điều phối packet thao tác giao dịch của người chơi.
-	public void HandleTradePacket(byte[] packetData, int length)
+	public void HandleTradePacket(byte[] packetData, int packetLength)
 	{
+		int length = packetLength;
 		HandleTradePacketCore(packetData, length);
 	}
 
@@ -74468,8 +74481,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	// Xử lý packet biểu cảm nhân vật gửi từ client.
 	// Nghiệp vụ: tiếp nhận packet biểu cảm của nhân vật.
 	// Nghiệp vụ: xử lý packet biểu cảm của nhân vật.
-	public void HandleEmotePacket(byte[] packetData, int length)
+	public void HandleEmotePacket(byte[] packetData, int packetLength)
 	{
+		int length = packetLength;
 		动作表情(packetData, length);
 	}
 
@@ -74520,8 +74534,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	// Nghiệp vụ: xử lý packet bật hoặc tắt chế độ PVP.
 	// Nghiệp vụ: bật hoặc tắt trạng thái PvP theo packet client.
 	// Nghiệp vụ: xử lý packet bật/tắt trạng thái PvP của nhân vật.
-	public void HandlePvpToggle(byte[] packetData, int length)
+	public void HandlePvpToggle(byte[] packetData, int packetLength)
 	{
+		int length = packetLength;
 		PK开关(packetData, length);
 	}
 
