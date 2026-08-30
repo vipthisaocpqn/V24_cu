@@ -63112,7 +63112,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					加血(70);
 				}
 				SuDungVatPham(num2, num3, 1);
-				吃药效果(num5);
+				ApplyCharacterPotionEffect(num5);
 				break;
 			case 1000000102:
 				if (base.HP_NhanVat >= base.NhanVatToiDa_HP || (int)DateTime.Now.Subtract(_potionUseTime).TotalMilliseconds < 50)
@@ -63137,7 +63137,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					加血(160);
 				}
 				SuDungVatPham(num2, num3, 1);
-				吃药效果(num5);
+				ApplyCharacterPotionEffect(num5);
 				break;
 			case 1000000103:
 				if (base.HP_NhanVat >= base.NhanVatToiDa_HP || (int)DateTime.Now.Subtract(_potionUseTime).TotalMilliseconds < 50)
@@ -63162,7 +63162,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					加血(300);
 				}
 				SuDungVatPham(num2, num3, 1);
-				吃药效果(num5);
+				ApplyCharacterPotionEffect(num5);
 				break;
 			case 1000000104:
 				if (base.NhanVat_MP >= base.NhanVatToiDa_MP || (int)DateTime.Now.Subtract(_potionUseTime).TotalMilliseconds < 50)
@@ -63183,7 +63183,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					加魔(70);
 				}
 				SuDungVatPham(num2, num3, 1);
-				吃药效果(num5);
+				ApplyCharacterPotionEffect(num5);
 				break;
 			case 1000000105:
 				if (base.NhanVat_MP >= base.NhanVatToiDa_MP || (int)DateTime.Now.Subtract(_potionUseTime).TotalMilliseconds < 50)
@@ -63204,7 +63204,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					加魔(160);
 				}
 				SuDungVatPham(num2, num3, 1);
-				吃药效果(num5);
+				ApplyCharacterPotionEffect(num5);
 				break;
 			case 1000000106:
 				if (base.NhanVat_MP >= base.NhanVatToiDa_MP || (int)DateTime.Now.Subtract(_potionUseTime).TotalMilliseconds < 50)
@@ -63225,7 +63225,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					加魔(300);
 				}
 				SuDungVatPham(num2, num3, 1);
-				吃药效果(num5);
+				ApplyCharacterPotionEffect(num5);
 				break;
 			case 1000000110:
 			{
@@ -64145,7 +64145,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					加血(600);
 				}
 				SuDungVatPham(num2, num3, 1);
-				吃药效果(num5);
+				ApplyCharacterPotionEffect(num5);
 				break;
 			case 1000000186:
 				if (base.NhanVat_MP >= base.NhanVatToiDa_MP || (int)DateTime.Now.Subtract(_potionUseTime).TotalMilliseconds < 100)
@@ -64166,7 +64166,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					加魔(600);
 				}
 				SuDungVatPham(num2, num3, 1);
-				吃药效果(num5);
+				ApplyCharacterPotionEffect(num5);
 				break;
 			case 1000000199:
 				附混石头();
@@ -64378,7 +64378,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					加血(1000);
 				}
 				SuDungVatPham(num2, num3, 1);
-				吃药效果(num5);
+				ApplyCharacterPotionEffect(num5);
 				break;
 			case 1000000296:
 				if (base.NhanVat_MP >= base.NhanVatToiDa_MP || (int)DateTime.Now.Subtract(_potionUseTime).TotalMilliseconds < 100)
@@ -64399,7 +64399,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					加魔(1000);
 				}
 				SuDungVatPham(num2, num3, 1);
-				吃药效果(num5);
+				ApplyCharacterPotionEffect(num5);
 				break;
 			case 1000000297:
 				if (base.HP_NhanVat >= base.NhanVatToiDa_HP || (int)DateTime.Now.Subtract(_potionUseTime).TotalMilliseconds < 100)
@@ -64424,7 +64424,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					加血(1700);
 				}
 				SuDungVatPham(num2, num3, 1);
-				吃药效果(num5);
+				ApplyCharacterPotionEffect(num5);
 				break;
 			case 1000000298:
 				if (base.NhanVat_MP >= base.NhanVatToiDa_MP || (int)DateTime.Now.Subtract(_potionUseTime).TotalMilliseconds < 100)
@@ -64445,7 +64445,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					加魔(1700);
 				}
 				SuDungVatPham(num2, num3, 1);
-				吃药效果(num5);
+				ApplyCharacterPotionEffect(num5);
 				break;
 			case 1000000408:
 			{
@@ -64972,7 +64972,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				_potionUseTime = DateTime.Now;
 				加魔(1200);
 				SuDungVatPham(num2, num3, 1);
-				吃药效果(num5);
+				ApplyCharacterPotionEffect(num5);
 				break;
 			case 1000000838:
 				if (base.HP_NhanVat >= base.NhanVatToiDa_HP || (int)DateTime.Now.Subtract(_potionUseTime).TotalMilliseconds < 100)
@@ -64982,7 +64982,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				_potionUseTime = DateTime.Now;
 				加血(1200);
 				SuDungVatPham(num2, num3, 1);
-				吃药效果(num5);
+				ApplyCharacterPotionEffect(num5);
 				break;
 			case 1000000839:
 				if (TrangThaiBatThuong == null || TrangThaiBatThuong.Count == 0)
@@ -65660,7 +65660,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				int num16 = base.NhanVatToiDa_HP - base.HP_NhanVat;
 				加血(num16);
 				物品使用千年雪参(num3, num16);
-				吃药效果(1000000101);
+				ApplyCharacterPotionEffect(1000000101);
 				break;
 			}
 			case 1008000006:
@@ -65683,7 +65683,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				int num21 = base.NhanVatToiDa_MP - base.NhanVat_MP;
 				加魔(num21);
 				物品使用千年雪参(num3, num21);
-				吃药效果(1000000104);
+				ApplyCharacterPotionEffect(1000000104);
 				break;
 			}
 			case 1000001670:
@@ -65928,7 +65928,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				int num82 = base.NhanVatToiDa_HP - base.HP_NhanVat;
 				加血(num82);
 				物品使用无双九转丹(num3, num82);
-				吃药效果(1000000101);
+				ApplyCharacterPotionEffect(1000000101);
 				if (GetAddState(1000000775))
 				{
 					DanhSachTrangThaiThem[1000000775].ClearAdditionalStatus();
@@ -65957,7 +65957,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				int num77 = base.NhanVatToiDa_MP - base.NhanVat_MP;
 				加魔(num77);
 				物品使用无双千年雪参(num3, num77);
-				吃药效果(1000000104);
+				ApplyCharacterPotionEffect(1000000104);
 				if (GetAddState(1000000776))
 				{
 					DanhSachTrangThaiThem[1000000776].ClearAdditionalStatus();
@@ -69008,7 +69008,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				守城城主是否在守城雕像附近();
 				players6.发送移动数据包(坐标Class2.xxjh_X, 坐标Class2.xxjh_Y, 坐标Class2.xxjh_Z, 坐标Class2.xxjh_Map);
 				players6.守城城主是否在守城雕像附近();
-				吃药效果(1008002197);
+				ApplyCharacterPotionEffect(1008002197);
 				SuDungVatPham(1, num3, 1);
 				UpdateSkillsAndStatus();
 				UpdatePlayerData(this);
@@ -82868,47 +82868,47 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	{
 		if (player.Player_Level >= 1 && player.Player_Level < 35 && (player.NhanVatToaDo_BanDo != 101 || player.触发新手安全区(player)))
 		{
-			内挂地图读取(player, 1);
+			ReadAutoPlayMap(player, 1);
 		}
 		else if (player.Player_Level >= 35 && player.Player_Level < 60 && player.NhanVatToaDo_BanDo != 201 && player.NhanVatToaDo_BanDo != 301 && player.NhanVatToaDo_BanDo != 601 && player.NhanVatToaDo_BanDo != 701)
 		{
-			内挂地图读取(player, 2);
+			ReadAutoPlayMap(player, 2);
 		}
 		else if (player.Player_Level >= 60 && player.Player_Level < 80 && player.NhanVatToaDo_BanDo != 1001 && player.NhanVatToaDo_BanDo != 1101 && player.NhanVatToaDo_BanDo != 1301 && player.NhanVatToaDo_BanDo != 1701)
 		{
-			内挂地图读取(player, 3);
+			ReadAutoPlayMap(player, 3);
 		}
 		else if (player.Player_Level >= 80 && player.Player_Level < 100 && player.NhanVatToaDo_BanDo != 1801 && player.NhanVatToaDo_BanDo != 1901 && player.NhanVatToaDo_BanDo != 1401 && player.NhanVatToaDo_BanDo != 1501)
 		{
-			内挂地图读取(player, 4);
+			ReadAutoPlayMap(player, 4);
 		}
 		else if (player.Player_Level >= 100 && player.Player_Level < 115 && player.NhanVatToaDo_BanDo != 2101 && player.NhanVatToaDo_BanDo != 2201)
 		{
-			内挂地图读取(player, 5);
+			ReadAutoPlayMap(player, 5);
 		}
 		else if (player.Player_Level >= 115 && player.Player_Level < 120 && player.NhanVatToaDo_BanDo != 5001)
 		{
-			内挂地图读取(player, 6);
+			ReadAutoPlayMap(player, 6);
 		}
 		else if (player.Player_Level >= 120 && player.Player_Level < 130 && player.NhanVatToaDo_BanDo != 6001)
 		{
-			内挂地图读取(player, 7);
+			ReadAutoPlayMap(player, 7);
 		}
 		else if (player.Player_Level >= 130 && player.Player_Level < 140 && player.NhanVatToaDo_BanDo != 25100)
 		{
-			内挂地图读取(player, 8);
+			ReadAutoPlayMap(player, 8);
 		}
 		else if (player.Player_Level >= 140 && player.Player_Level < 150 && player.NhanVatToaDo_BanDo != 26000)
 		{
-			内挂地图读取(player, 9);
+			ReadAutoPlayMap(player, 9);
 		}
 		else if (player.Player_Level >= 150 && player.Player_Level < 160 && player.NhanVatToaDo_BanDo != 26100)
 		{
-			内挂地图读取(player, 10);
+			ReadAutoPlayMap(player, 10);
 		}
 		else if (player.Player_Level >= 160 && player.Player_Level < 255 && player.NhanVatToaDo_BanDo != 26200)
 		{
-			内挂地图读取(player, 11);
+			ReadAutoPlayMap(player, 11);
 		}
 	}
 

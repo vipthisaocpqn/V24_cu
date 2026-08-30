@@ -6027,3 +6027,9 @@ Exit criteria:
 - Scope: migrated 20 callers: 14 `魔法使用`, 2 `活动奖励系统`, 3 offline double-experience checks and 1 PvP training-area check to English APIs.
 - Compatibility: preserved MP values, reward categories, area predicates, Chinese implementations/wrappers and all SQL/schema, protocol, packet and Lua surfaces.
 - Verification: audited exact 20-call diff, overload/predicate mapping, recursion, collision risks and paired Debug|x86 builds.
+
+### GS auto-play item and map caller canonicalization I
+
+- Scope: migrated 30 callers: 19 `吃药效果` callers to `ApplyCharacterPotionEffect` and 11 `内挂地图读取` callers to `ReadAutoPlayMap`.
+- Compatibility: preserved item IDs, map/job-level values, auto-play ordering, Chinese implementations/wrappers and all SQL/schema, protocol, packet and Lua surfaces.
+- Verification: audited exact 30-call diff, argument mapping, recursion, overload/collision risks and paired Debug|x86 builds.

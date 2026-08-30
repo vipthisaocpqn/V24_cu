@@ -2775,3 +2775,4 @@ GS movement-state and skill-resource caller canonicalization I: migrated 20 call
 GS equipment-set selection caller canonicalization II: migrated 20 additional callers to GetSetItemIdForProfile; preserved five selection arguments and paired GS/LS Debug|x86 builds passed.
 GS equipment-reward and skill-resource caller canonicalization I: migrated 20 callers (10 set-item, 4 spirit-orb, 6 skill-MP); preserved values and paired GS/LS Debug|x86 builds passed.
 GS skill-resource and training-state caller canonicalization I: migrated 20 callers (14 skill-MP, 2 rewards, 3 double-exp, 1 PvP-area); preserved values and paired GS/LS Debug|x86 builds passed.
+GS auto-play item and map caller canonicalization I: migrated 30 callers (19 potion, 11 map); preserved item/map values and paired GS/LS Debug|x86 builds passed.
