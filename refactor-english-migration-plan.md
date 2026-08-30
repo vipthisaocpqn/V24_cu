@@ -6540,6 +6540,11 @@ Exit criteria:
 - Scope: normalized timer parameter names and Vietnamese business comments across 20 faction-war, PvP, status and wedding Chinese compatibility callbacks.
 - Compatibility: Chinese callback names, English targets, delegate order, timer behavior, protocol/data surfaces, SQL/schema and Lua/API surfaces are unchanged.
 - Verification: audited one-way forwarding, recursion, overload/collision safety, caller residue and paired GS/LS Debug|x86 builds.
+
+## Batch CP: GS event timer wrapper parameter normalization
+- Scope: normalized timer parameter names and Vietnamese business comments across 20 Boss, lucky-player, immortal-demon and wedding compatibility callbacks.
+- Compatibility: Chinese callback names, English targets, delegate order, timer behavior, protocol/data surfaces, SQL/schema and Lua/API surfaces are unchanged.
+- Verification: audited one-way forwarding, recursion, overload/collision safety, caller residue and paired GS/LS Debug|x86 builds.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.

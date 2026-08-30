@@ -8,9 +8,11 @@ namespace xxjhServer;
 public class boss攻城 : IDisposable
 {
 	// wrapper tương thích cho đếm ngược công thành BOSS.
-	public void 发送BOSS攻城快开始公告(object sender, ElapsedEventArgs e) => BroadcastBossSiegeCountdown(sender, e);
+	// wrapper tương thích: phát cảnh báo đếm ngược công thành Boss.
+	public void 发送BOSS攻城快开始公告(object timerSource, ElapsedEventArgs timerEvent) => BroadcastBossSiegeCountdown(timerSource, timerEvent);
 	// wrapper tương thích cho kết thúc công thành BOSS.
-	public void BOSS战攻城结束(object sender, ElapsedEventArgs e) => EndBossSiegeEvent(sender, e);
+	// wrapper tương thích: kết thúc sự kiện công thành Boss.
+	public void BOSS战攻城结束(object timerSource, ElapsedEventArgs timerEvent) => EndBossSiegeEvent(timerSource, timerEvent);
 	private System.Timers.Timer timer_0;
 
 	private System.Timers.Timer timer_1;

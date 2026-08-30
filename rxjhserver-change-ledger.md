@@ -3471,3 +3471,4 @@ Batch CK: normalized packet parameter names across 20 GS expedition and mercenar
 Batch CL: normalized English quest parameter names across 20 GS promotion and pet-promotion compatibility wrappers; preserved Chinese method names, canonical targets, argument order and packet/protocol/data surfaces.
 Batch CM: normalized English parameter names across 20 GS NpcClass combat, broadcast, range-check and drop compatibility wrappers; preserved Chinese wrapper names, canonical targets and packet/protocol/data surfaces.
 Batch CN: normalized timer parameter names and comments across 20 GS faction-war, PvP, status and wedding compatibility callbacks; preserved Chinese callback names, English targets, delegate order and timer behavior.
+Batch CP: normalized timer parameter names and comments across 20 GS Boss, lucky-player, immortal-demon and wedding compatibility callbacks; preserved Chinese callback names, English targets, delegate order and timer behavior.

@@ -137,9 +137,12 @@ public class 幸运玩家 : IDisposable
 	}
 
 	// wrapper tương thích cho callback đếm ngược may mắn legacy.
-	public void 发送幸运奖开始时间公告(object sender, ElapsedEventArgs e) => HandleLuckyPlayerCountdown(sender, e);
+	// wrapper tương thích: phát đếm ngược giải thưởng người may mắn.
+	public void 发送幸运奖开始时间公告(object timerSource, ElapsedEventArgs timerEvent) => HandleLuckyPlayerCountdown(timerSource, timerEvent);
 	// wrapper tương thích cho callback bắt đầu may mắn legacy.
-	public void 幸运奖开始(object sender, ElapsedEventArgs e) => StartLuckyPlayerEvent(sender, e);
+	// wrapper tương thích: bắt đầu sự kiện người chơi may mắn.
+	public void 幸运奖开始(object timerSource, ElapsedEventArgs timerEvent) => StartLuckyPlayerEvent(timerSource, timerEvent);
 	// wrapper tương thích cho callback kết thúc may mắn legacy.
-	public void 幸运奖战结束(object sender, ElapsedEventArgs e) => CompleteLuckyPlayerEvent(sender, e);
+	// wrapper tương thích: hoàn tất sự kiện người chơi may mắn.
+	public void 幸运奖战结束(object timerSource, ElapsedEventArgs timerEvent) => CompleteLuckyPlayerEvent(timerSource, timerEvent);
 }

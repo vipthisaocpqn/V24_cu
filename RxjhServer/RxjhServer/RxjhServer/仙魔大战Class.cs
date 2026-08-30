@@ -436,11 +436,16 @@ public class 仙魔大战Class : IDisposable
 	}
 
 	// wrapper tương thích cho các callback timer tiên ma legacy.
-	public void 时间结束事件1(object source, ElapsedEventArgs e) => HandleImmortalDemonTimer1(source, e);
-	public void 时间结束事件2(object source, ElapsedEventArgs e) => HandleImmortalDemonTimer2(source, e);
-	public void 时间结束事件3(object source, ElapsedEventArgs e) => HandleImmortalDemonTimer3(source, e);
-	public void 时间结束事件4(object source, ElapsedEventArgs e) => HandleImmortalDemonTimer4(source, e);
-	public void 时间结束事件5(object source, ElapsedEventArgs e) => HandleImmortalDemonTimer5(source, e);
+	// wrapper tương thích: xử lý timer chiến Tiên Ma số 1.
+	public void 时间结束事件1(object timerSource, ElapsedEventArgs timerEvent) => HandleImmortalDemonTimer1(timerSource, timerEvent);
+	// wrapper tương thích: xử lý timer chiến Tiên Ma số 2.
+	public void 时间结束事件2(object timerSource, ElapsedEventArgs timerEvent) => HandleImmortalDemonTimer2(timerSource, timerEvent);
+	// wrapper tương thích: xử lý timer chiến Tiên Ma số 3.
+	public void 时间结束事件3(object timerSource, ElapsedEventArgs timerEvent) => HandleImmortalDemonTimer3(timerSource, timerEvent);
+	// wrapper tương thích: xử lý timer chiến Tiên Ma số 4.
+	public void 时间结束事件4(object timerSource, ElapsedEventArgs timerEvent) => HandleImmortalDemonTimer4(timerSource, timerEvent);
+	// wrapper tương thích: xử lý timer chiến Tiên Ma số 5.
+	public void 时间结束事件5(object timerSource, ElapsedEventArgs timerEvent) => HandleImmortalDemonTimer5(timerSource, timerEvent);
 
 	public void Dispose()
 	{

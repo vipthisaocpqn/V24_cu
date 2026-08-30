@@ -1027,23 +1027,32 @@ public class Wedding : IDisposable
 	// wrapper tương thích: xử lý hết thời gian cô dâu tiến lễ.
 	public void _bride入场时间结束事件(object timerSource, ElapsedEventArgs timerEvent) => HandleBrideEntranceTimeout(timerSource, timerEvent);
 	// Chinese wrapper tương thích cho timer phát biểu.
-	public void 致辞时间结束事件(object source, ElapsedEventArgs e) => HandleSpeechTimeout(source, e);
+	// wrapper tương thích: xử lý hết thời gian phát biểu trong lễ cưới.
+	public void 致辞时间结束事件(object timerSource, ElapsedEventArgs timerEvent) => HandleSpeechTimeout(timerSource, timerEvent);
 	// Chinese wrapper tương thích cho timer hỏi chú rể.
-	public void 提问_groom时间结束事件(object source, ElapsedEventArgs e) => HandleGroomQuestionTimeout(source, e);
+	// wrapper tương thích: xử lý hết thời gian chú rể trả lời câu hỏi.
+	public void 提问_groom时间结束事件(object timerSource, ElapsedEventArgs timerEvent) => HandleGroomQuestionTimeout(timerSource, timerEvent);
 	// Chinese wrapper tương thích cho timer hỏi cô dâu.
-	public void 提问_bride时间结束事件(object source, ElapsedEventArgs e) => HandleBrideQuestionTimeout(source, e);
+	// wrapper tương thích: xử lý hết thời gian cô dâu trả lời câu hỏi.
+	public void 提问_bride时间结束事件(object timerSource, ElapsedEventArgs timerEvent) => HandleBrideQuestionTimeout(timerSource, timerEvent);
 	// Chinese wrapper tương thích cho timer trả lời.
-	public void 回答时间结束事件(object source, ElapsedEventArgs e) => HandleAnswerTimeout(source, e);
+	// wrapper tương thích: xử lý hết thời gian trả lời trong nghi lễ.
+	public void 回答时间结束事件(object timerSource, ElapsedEventArgs timerEvent) => HandleAnswerTimeout(timerSource, timerEvent);
 	// Chinese wrapper tương thích cho nghi thức trao nhẫn.
-	public void 交换戒指时间结束事件(object source, ElapsedEventArgs e) => HandleRingExchangeTimeout(source, e);
+	// wrapper tương thích: xử lý hết thời gian trao nhẫn.
+	public void 交换戒指时间结束事件(object timerSource, ElapsedEventArgs timerEvent) => HandleRingExchangeTimeout(timerSource, timerEvent);
 	// Chinese wrapper tương thích cho giai đoạn cảm ơn khách mời.
-	public void 酬谢嘉宾时间结束事件(object source, ElapsedEventArgs e) => HandleGuestThankYouTimeout(source, e);
+	// wrapper tương thích: xử lý hết thời gian cảm ơn khách mời.
+	public void 酬谢嘉宾时间结束事件(object timerSource, ElapsedEventArgs timerEvent) => HandleGuestThankYouTimeout(timerSource, timerEvent);
 	// Chinese wrapper tương thích cho timer phụ thứ nhất.
-	public void 时间结束事件1(object source, ElapsedEventArgs e) => HandleWeddingTimer1(source, e);
+	// wrapper tương thích: xử lý timer phụ số 1 của lễ cưới.
+	public void 时间结束事件1(object timerSource, ElapsedEventArgs timerEvent) => HandleWeddingTimer1(timerSource, timerEvent);
 	// Chinese wrapper tương thích cho timer phụ thứ hai.
-	public void 时间结束事件2(object source, ElapsedEventArgs e) => HandleWeddingTimer2(source, e);
+	// wrapper tương thích: xử lý timer phụ số 2 của lễ cưới.
+	public void 时间结束事件2(object timerSource, ElapsedEventArgs timerEvent) => HandleWeddingTimer2(timerSource, timerEvent);
 	// Chinese wrapper tương thích cho timer phụ thứ ba.
-	public void 时间结束事件3(object source, ElapsedEventArgs e) => HandleWeddingTimer3(source, e);
+	// wrapper tương thích: xử lý timer phụ số 3 của lễ cưới.
+	public void 时间结束事件3(object timerSource, ElapsedEventArgs timerEvent) => HandleWeddingTimer3(timerSource, timerEvent);
 	// Chinese wrapper tương thích cho việc trao phần thưởng lễ cưới.
 	public void 颁发婚礼奖励() => GrantWeddingRewards();
 
