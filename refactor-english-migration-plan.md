@@ -4425,3 +4425,9 @@ Exit criteria:
 - Scope: moved the summon and pet-naming prompt bodies behind `SendSummonPromptCore` and `SendPetNamingPromptCore`; English entrypoints now call Core directly.
 - Compatibility: `召唤提示` and `起名提示` remain one-way `wrapper tương thích`; packet bytes, opcode 22288, lengths, SQL/schema and Lua/reflection surfaces remain unchanged.
 - Verification: wrapper direction, recursion, overload and packet-literal audits passed; paired `Debug|x86` builds passed with zero errors.
+
+### GS qi-gong implementation bridge migration I
+
+- Scope: moved the qi-gong counter-storage and new-qi-gong bodies behind `StoreCounterQigongCore` and `LearnNewQigongCore`; English entrypoints now call Core directly.
+- Compatibility: `储存反制气功()` and `新学气功(...)` remain one-way `wrapper tương thích`; skill state, packet behavior, SQL/schema and Lua/reflection surfaces remain unchanged.
+- Verification: caller, overload, recursion and collision audits passed; paired `Debug|x86` builds passed with zero errors.

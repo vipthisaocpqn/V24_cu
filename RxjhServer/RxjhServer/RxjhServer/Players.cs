@@ -4649,9 +4649,10 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	}
 
 	// Nghiệp vụ: lưu kỹ năng khí công phản chế của nhân vật.
-	public void StoreCounterQigong() { 储存反制气功(); }
+	public void StoreCounterQigong() { StoreCounterQigongCore(); }
 
-	public void 储存反制气功()
+	// Nghiệp vụ: thực hiện lõi lưu danh sách khí công phản chế của nhân vật.
+	private void StoreCounterQigongCore()
 	{
 		foreach (反制气功总类 value in World.反制气功List.Values)
 		{
@@ -4664,10 +4665,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 	}
 
-	// Nghiệp vụ: học khí công mới và cập nhật vị trí kỹ năng.
-	public void LearnNewQigong(int qigongPosition, int type) { 新学气功(qigongPosition, type); }
+	// wrapper tương thích cho API lưu khí công phản chế legacy.
+	public void 储存反制气功() => StoreCounterQigongCore();
 
-	public void 新学气功(int 气功位置, int type)
+	// Nghiệp vụ: học khí công mới và cập nhật vị trí kỹ năng.
+	public void LearnNewQigong(int qigongPosition, int type) { LearnNewQigongCore(qigongPosition, type); }
+
+	// Nghiệp vụ: thực hiện lõi học khí công mới và cập nhật trạng thái kỹ năng.
+	private void LearnNewQigongCore(int 气功位置, int type)
 	{
 		if (type == 0)
 		{
@@ -4685,6 +4690,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			UpdateSkillsAndStatus();
 		}
 	}
+
+	// wrapper tương thích cho API học khí công mới legacy.
+	public void 新学气功(int 气功位置, int type) => LearnNewQigongCore(气功位置, type);
 
 	// Xử lý packet di chuyển theo nhiệm vụ.
 	// Nghiệp vụ: xử lý packet di chuyển trong luồng nhiệm vụ.
