@@ -40038,107 +40038,107 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				if (value.人物职业1 == 1)
 				{
-					AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value.物品ID), 得到行囊空位(this), BitConverter.GetBytes(1), new byte[60]);
+					AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value.物品ID), FindBagEmptySlot(this), BitConverter.GetBytes(1), new byte[60]);
 				}
 			}
 			break;
 		}
 		case 2:
-			AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000247), 得到行囊空位(this), BitConverter.GetBytes(1), new byte[60]);
+			AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000247), FindBagEmptySlot(this), BitConverter.GetBytes(1), new byte[60]);
 			{
 				foreach (升天气功总类 value2 in World.升天气功List.Values)
 				{
 					if (value2.人物职业2 == 1)
 					{
-						AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value2.物品ID), 得到行囊空位(this), BitConverter.GetBytes(1), new byte[60]);
+						AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value2.物品ID), FindBagEmptySlot(this), BitConverter.GetBytes(1), new byte[60]);
 					}
 				}
 				break;
 			}
 		case 3:
-			AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000248), 得到行囊空位(this), BitConverter.GetBytes(1), new byte[60]);
+			AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000248), FindBagEmptySlot(this), BitConverter.GetBytes(1), new byte[60]);
 			{
 				foreach (升天气功总类 value3 in World.升天气功List.Values)
 				{
 					if (value3.人物职业3 == 1)
 					{
-						AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value3.物品ID), 得到行囊空位(this), BitConverter.GetBytes(1), new byte[60]);
+						AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value3.物品ID), FindBagEmptySlot(this), BitConverter.GetBytes(1), new byte[60]);
 					}
 				}
 				break;
 			}
 		case 4:
-			AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000249), 得到行囊空位(this), BitConverter.GetBytes(1), new byte[60]);
+			AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000249), FindBagEmptySlot(this), BitConverter.GetBytes(1), new byte[60]);
 			{
 				foreach (升天气功总类 value4 in World.升天气功List.Values)
 				{
 					if (value4.人物职业4 == 1)
 					{
-						AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value4.物品ID), 得到行囊空位(this), BitConverter.GetBytes(1), new byte[60]);
+						AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value4.物品ID), FindBagEmptySlot(this), BitConverter.GetBytes(1), new byte[60]);
 					}
 				}
 				break;
 			}
 		case 5:
-			AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000313), 得到行囊空位(this), BitConverter.GetBytes(1), new byte[60]);
-			AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000314), 得到行囊空位(this), BitConverter.GetBytes(1), new byte[60]);
-			AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000315), 得到行囊空位(this), BitConverter.GetBytes(1), new byte[60]);
-			AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000316), 得到行囊空位(this), BitConverter.GetBytes(1), new byte[60]);
-			AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000317), 得到行囊空位(this), BitConverter.GetBytes(1), new byte[60]);
+			AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000313), FindBagEmptySlot(this), BitConverter.GetBytes(1), new byte[60]);
+			AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000314), FindBagEmptySlot(this), BitConverter.GetBytes(1), new byte[60]);
+			AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000315), FindBagEmptySlot(this), BitConverter.GetBytes(1), new byte[60]);
+			AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000316), FindBagEmptySlot(this), BitConverter.GetBytes(1), new byte[60]);
+			AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000317), FindBagEmptySlot(this), BitConverter.GetBytes(1), new byte[60]);
 			{
 				foreach (升天气功总类 value5 in World.升天气功List.Values)
 				{
 					if (value5.人物职业5 == 1)
 					{
-						AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value5.物品ID), 得到行囊空位(this), BitConverter.GetBytes(1), new byte[60]);
+						AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value5.物品ID), FindBagEmptySlot(this), BitConverter.GetBytes(1), new byte[60]);
 					}
 				}
 				break;
 			}
 		case 6:
-			AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000318), 得到行囊空位(this), BitConverter.GetBytes(1), new byte[60]);
+			AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000318), FindBagEmptySlot(this), BitConverter.GetBytes(1), new byte[60]);
 			{
 				foreach (升天气功总类 value6 in World.升天气功List.Values)
 				{
 					if (value6.人物职业6 == 1)
 					{
-						AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value6.物品ID), 得到行囊空位(this), BitConverter.GetBytes(1), new byte[60]);
+						AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value6.物品ID), FindBagEmptySlot(this), BitConverter.GetBytes(1), new byte[60]);
 					}
 				}
 				break;
 			}
 		case 7:
-			AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000320), 得到行囊空位(this), BitConverter.GetBytes(1), new byte[60]);
+			AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000320), FindBagEmptySlot(this), BitConverter.GetBytes(1), new byte[60]);
 			{
 				foreach (升天气功总类 value7 in World.升天气功List.Values)
 				{
 					if (value7.人物职业7 == 1)
 					{
-						AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value7.物品ID), 得到行囊空位(this), BitConverter.GetBytes(1), new byte[60]);
+						AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value7.物品ID), FindBagEmptySlot(this), BitConverter.GetBytes(1), new byte[60]);
 					}
 				}
 				break;
 			}
 		case 8:
-			AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000570), 得到行囊空位(this), BitConverter.GetBytes(1), new byte[60]);
+			AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000570), FindBagEmptySlot(this), BitConverter.GetBytes(1), new byte[60]);
 			{
 				foreach (升天气功总类 value8 in World.升天气功List.Values)
 				{
 					if (value8.人物职业8 == 1)
 					{
-						AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value8.物品ID), 得到行囊空位(this), BitConverter.GetBytes(1), new byte[60]);
+						AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value8.物品ID), FindBagEmptySlot(this), BitConverter.GetBytes(1), new byte[60]);
 					}
 				}
 				break;
 			}
 		case 9:
-			AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000001009), 得到行囊空位(this), BitConverter.GetBytes(1), new byte[60]);
+			AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000001009), FindBagEmptySlot(this), BitConverter.GetBytes(1), new byte[60]);
 			{
 				foreach (升天气功总类 value9 in World.升天气功List.Values)
 				{
 					if (value9.人物职业9 == 1)
 					{
-						AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value9.物品ID), 得到行囊空位(this), BitConverter.GetBytes(1), new byte[60]);
+						AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value9.物品ID), FindBagEmptySlot(this), BitConverter.GetBytes(1), new byte[60]);
 					}
 				}
 				break;
@@ -40149,7 +40149,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				if (value10.人物职业10 == 1)
 				{
-					AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value10.物品ID), 得到行囊空位(this), BitConverter.GetBytes(1), new byte[60]);
+					AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value10.物品ID), FindBagEmptySlot(this), BitConverter.GetBytes(1), new byte[60]);
 				}
 			}
 			break;
@@ -40160,7 +40160,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				if (value11.人物职业11 == 1)
 				{
-					AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value11.物品ID), 得到行囊空位(this), BitConverter.GetBytes(1), new byte[60]);
+					AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value11.物品ID), FindBagEmptySlot(this), BitConverter.GetBytes(1), new byte[60]);
 				}
 			}
 			break;
@@ -40171,7 +40171,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				if (value12.人物职业12 == 1)
 				{
-					AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value12.物品ID), 得到行囊空位(this), BitConverter.GetBytes(1), new byte[60]);
+					AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value12.物品ID), FindBagEmptySlot(this), BitConverter.GetBytes(1), new byte[60]);
 				}
 			}
 			break;
@@ -40182,7 +40182,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				if (value13.人物职业13 == 1)
 				{
-					AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value13.物品ID), 得到行囊空位(this), BitConverter.GetBytes(1), new byte[60]);
+					AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value13.物品ID), FindBagEmptySlot(this), BitConverter.GetBytes(1), new byte[60]);
 				}
 			}
 			break;

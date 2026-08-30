@@ -25175,11 +25175,11 @@ public class PlayersBes : 气功属性
 	// Nghiệp vụ: kiểm tra hiệu ứng hợp âm đang tác động lên nhân vật.
 	public bool HasChordStatus() => 检查和弦状态();
 	// Nghiệp vụ: truy vấn vị trí trống và dữ liệu túi đồ của nhân vật.
-	public int FindPackageEmptySlot(Players player) => 得到包裹空位(player);
+	public int FindPackageEmptySlot(Players player) => GetInventoryEmptySlot(player);
 	// Nghiệp vụ: tìm vị trí trống trong hành trang chính của nhân vật.
-	public int FindMainInventoryEmptySlotLegacy(Players player) => 得到背包空位(player);
+	public int FindMainInventoryEmptySlotLegacy(Players player) => FindMainInventoryEmptySlot(player);
 	// Nghiệp vụ: tìm vị trí trống trong túi phụ của nhân vật.
-	public int FindBagEmptySlotLegacy(Players player) => 得到行囊空位(player);
+	public int FindBagEmptySlotLegacy(Players player) => FindBagEmptySlot(player);
 	// Nghiệp vụ: đếm số ô trống trong package của nhân vật.
 	public int GetPackageEmptySlotCount() => 得到包裹空位数();
 	// Nghiệp vụ: đếm số ô trống trong túi phụ của nhân vật.

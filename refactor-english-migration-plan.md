@@ -4305,3 +4305,9 @@ Exit criteria:
 - Scope: renamed 9 private `LoaiVoCong` backing fields for skill damage, targets, type, level caps, mana, experience, skill points and training level; public data properties and their external names remain unchanged.
 - Compatibility: no packet, protocol command, SQL/schema, Lua export or reflection-facing public name was changed.
 - Verification: old private identifiers have zero references; class ownership and property accessors were checked; paired `Debug|x86` builds passed with zero errors. This is a focused variable batch, not a 20-method caller batch.
+
+### Batch GS inventory empty-slot caller migration I
+
+- Scope: migrated 25 direct callers in the character skill-book item-grant flow from `得到行囊空位` to `FindBagEmptySlot`; English legacy helpers now call English implementations directly.
+- Compatibility: the Chinese inventory API remains a one-way `wrapper tương thích`; inventory ranges, item IDs, packet layout, SQL/schema and Lua/reflection surfaces are unchanged.
+- Verification: 25 English callers confirmed, only the wrapper declaration remains in the runtime audit, recursion/overload/collision checks passed, and paired `Debug|x86` builds passed with zero errors.
