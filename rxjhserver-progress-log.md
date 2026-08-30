@@ -47,6 +47,13 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 - Summary: promoted `加血` and `加魔` to `RestoreCharacterHealth` and `RestoreCharacterMana` with Vietnamese business comments.
 - Audit: Chinese wrappers delegate one-way; more than 50 combined callers; no recovery behavior or packet/protocol/SQL surface changed; GS and LoginServer builds passed.
 
+### Entry 0XD - Batch AK
+
+- Status: completed
+- Topic: combat percentage bonus cores
+- Summary: promoted four attack/defense percentage bonus methods to documented English cores and retained Chinese compatibility wrappers.
+- Audit: more than 200 combined callers; wrapper direction/recursion passed; lock keys and formulas preserved; GS and LoginServer builds passed with exit code 0.
+
 ### Entry 001
 
 - Status: completed

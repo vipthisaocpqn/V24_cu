@@ -51,6 +51,12 @@ Refactor the `loginServer` and `RxjhServer` source code to use English identifie
 - Retained Chinese recovery wrappers as one-way compatibility delegates; recovery formulas, event rules, and HP/MP limits were unchanged.
 - The two methods have more than 50 direct callers combined and both server builds passed.
 
+## Batch AK: combat percentage bonus cores
+
+- Promoted four combat-stat methods to English cores: `AddAttackPercentBonus`, `RemoveAttackPercentBonus`, `AddDefensePercentBonus`, and `RemoveDefensePercentBonus`.
+- Retained the four Chinese names as one-way compatibility wrappers; lock keys, formulas, clamping, and all callers remain behavior-compatible.
+- The group has more than 200 combined direct callers and both server builds passed.
+
 - The workspace contains later source changes outside the earlier rename batches; because neither source tree is a Git repository, those changes are treated as authoritative working state and are not reverted.
 - All six runtime databases are online in the local SQL Server instance.
 - Login Server `Debug|x86` builds with 2 existing warnings and 0 errors.

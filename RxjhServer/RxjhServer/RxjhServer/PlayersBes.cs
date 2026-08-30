@@ -7251,11 +7251,12 @@ public class PlayersBes : 气功属性
 	/// Chức năng: FL D_ThemPhanTram_TanCong += i, thực hiện dưới Lock(thisLock) để thread-safe.
 	/// Liên quan: delFLD_追加百分比_攻击 (trả lại khi hết buff), 计算人物基本数据 (tính lại chỉ số).
 	/// </summary>
-	public void addFLD_追加百分比_攻击(double i)
+	// Nghiệp vụ: cộng phần trăm tấn công bổ sung của nhân vật dưới khóa đồng bộ.
+	public void AddAttackPercentBonus(double amount)
 	{
 		using (new Lock(thisLock, "addFLD_追加百分比_攻击"))
 		{
-			FLD_ThemPhanTram_TanCong += i;
+			FLD_ThemPhanTram_TanCong += amount;
 		}
 	}
 
@@ -7264,11 +7265,12 @@ public class PlayersBes : 气功属性
 	/// Chức năng: FL D_ThemPhanTram_TanCong -= i, kẹp về 0 nếu âm; thực hiện dưới Lock(thisLock).
 	/// Liên quan: addFLD_追加百分比_攻击 (cộng khi nhận buff).
 	/// </summary>
-	public void delFLD_追加百分比_攻击(double i)
+	// Nghiệp vụ: trừ phần trăm tấn công bổ sung và chặn giá trị âm.
+	public void RemoveAttackPercentBonus(double amount)
 	{
 		using (new Lock(thisLock, "dllFLD_追加百分比_攻击"))
 		{
-			FLD_ThemPhanTram_TanCong -= i;
+			FLD_ThemPhanTram_TanCong -= amount;
 			if (FLD_ThemPhanTram_TanCong < 0.0)
 			{
 				FLD_ThemPhanTram_TanCong = 0.0;
@@ -7281,11 +7283,12 @@ public class PlayersBes : 气功属性
 	/// Chức năng: FL D_ThemPhanTram_PhongThu += i, thực hiện dưới Lock(thisLock).
 	/// Liên quan: delFLD_追加百分比_防御 (trả lại khi hết buff).
 	/// </summary>
-	public void addFLD_追加百分比_防御(double i)
+	// Nghiệp vụ: cộng phần trăm phòng thủ bổ sung của nhân vật dưới khóa đồng bộ.
+	public void AddDefensePercentBonus(double amount)
 	{
 		using (new Lock(thisLock, "addFLD_追加百分比_防御"))
 		{
-			FLD_ThemPhanTram_PhongThu += i;
+			FLD_ThemPhanTram_PhongThu += amount;
 		}
 	}
 
@@ -7294,17 +7297,27 @@ public class PlayersBes : 气功属性
 	/// Chức năng: FL D_ThemPhanTram_PhongThu -= i, kẹp về 0 nếu âm; thực hiện dưới Lock(thisLock).
 	/// Liên quan: addFLD_追加百分比_防御 (cộng khi nhận buff).
 	/// </summary>
-	public void delFLD_追加百分比_防御(double i)
+	// Nghiệp vụ: trừ phần trăm phòng thủ bổ sung và chặn giá trị âm.
+	public void RemoveDefensePercentBonus(double amount)
 	{
 		using (new Lock(thisLock, "dllFLD_追加百分比_防御"))
 		{
-			FLD_ThemPhanTram_PhongThu -= i;
+			FLD_ThemPhanTram_PhongThu -= amount;
 			if (FLD_ThemPhanTram_PhongThu < 0.0)
 			{
 				FLD_ThemPhanTram_PhongThu = 0.0;
 			}
 		}
 	}
+
+	// wrapper tương thích cho cộng phần trăm tấn công legacy.
+	public void addFLD_追加百分比_攻击(double i) => AddAttackPercentBonus(i);
+	// wrapper tương thích cho trừ phần trăm tấn công legacy.
+	public void delFLD_追加百分比_攻击(double i) => RemoveAttackPercentBonus(i);
+	// wrapper tương thích cho cộng phần trăm phòng thủ legacy.
+	public void addFLD_追加百分比_防御(double i) => AddDefensePercentBonus(i);
+	// wrapper tương thích cho trừ phần trăm phòng thủ legacy.
+	public void delFLD_追加百分比_防御(double i) => RemoveDefensePercentBonus(i);
 
 	/// <summary>
 	/// 【addFLD_装备_追加_武器_强化】(cộng强化 vũ khí từ trang bị) — Cộng điểm cường hóa vũ khí thêm từ hiệu ứng trang bị.
