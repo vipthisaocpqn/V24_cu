@@ -1805,8 +1805,9 @@ MoveCharacter(415f, 1528f, 15f, 101);
 	// Kiểm tra nhịp heartbeat client để phát hiện packet bất thường hoặc tăng tốc.
 // Nghiệp vụ: Xử lý heartbeat để duy trì phiên kết nối.
 	// Nghiệp vụ: kiểm tra lõi heartbeat và cập nhật thời điểm hoạt động.
-	public void HandleHeartbeatCore(byte[] data, int length)
+	public void HandleHeartbeatCore(byte[] packetData, int packetLength)
 	{
+		byte[] data = packetData; int length = packetLength;
 		try
 		{
 			if (AutoMedicineEnabled == 1)
@@ -3181,16 +3182,18 @@ MoveCharacter(415f, 1528f, 15f, 101);
 	}
 
 	// Nghiệp vụ: xử lý thao tác kho dược phẩm của nhân vật.
-	public void HandleWarehousePharmacy(byte[] packetData, int length)
+	public void HandleWarehousePharmacy(byte[] packetData, int packetLength)
 	{
+		int length = packetLength;
 		仓库药店(packetData, length);
 	}
 
 	// Xử lý thao tác cửa hàng kho của nhân vật.
 	// Xử lý thao tác mua thuốc tại kho hoặc cửa hàng dược phẩm.
 	// Nghiệp vụ: xử lý thao tác kho vật phẩm cửa hàng.
-	public void HandleWarehouseShop(byte[] packetData, int length)
+	public void HandleWarehouseShop(byte[] packetData, int packetLength)
 	{
+		int length = packetLength;
 		
 		if (base.HP_NhanVat <= 0 || base.PlayerDeath || DangThoat || GiaoDich.IsTrading || IsWarehouseOpen || IsInsidePersonalShop || 个人商店 != null)
 		{
@@ -3373,8 +3376,9 @@ MoveCharacter(415f, 1528f, 15f, 101);
 
 	// Xử lý di chuyển tới khu vực tu luyện.
 	// Xử lý di chuyển nhân vật vào khu tu luyện.
-	public void HandleTrainingGroundMove(byte[] data, int length)
+	public void HandleTrainingGroundMove(byte[] packetData, int packetLength)
 	{
+		byte[] data = packetData; int length = packetLength;
 		ModifyPacket(data, length);
 		try
 		{
@@ -3723,8 +3727,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	// Xử lý packet chuyển đổi trang bị hỗ trợ.
 	// Xử lý packet yêu cầu đổi trang bị hỗ trợ.
 	// Nghiệp vụ: xử lý lõi chuyển đổi trang bị phụ theo packet client.
-	public void HandleAuxiliaryEquipmentSwitch(byte[] data, int length)
+	public void HandleAuxiliaryEquipmentSwitch(byte[] packetData, int packetLength)
 	{
+		byte[] data = packetData; int length = packetLength;
 		ModifyPacket(data, length);
 		Thread thread = new Thread(更换辅助装备);
 		thread.Name = "Timer      Thread";
@@ -10694,8 +10699,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	}
 
 	// Nghiệp vụ: xử lý packet đồng thanh của nhóm người chơi.
-	public void HandleGroupVoice(byte[] data, int len)
+	public void HandleGroupVoice(byte[] packetData, int packetLength)
 	{
+		byte[] data = packetData; int len = packetLength;
 		try
 		{
 			byte[] array = new byte[100];
@@ -11177,8 +11183,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	}
 
 	// Nghiệp vụ: áp dụng biến đổi packet theo trạng thái phiên hiện tại.
-	public void ModifyPacket(byte[] data, int length)
+	public void ModifyPacket(byte[] packetData, int packetLength)
 	{
+		byte[] data = packetData; int length = packetLength;
 		try
 		{
 			if (base.ID_ToanServerCuaNhanVat == 0)
@@ -13946,8 +13953,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	}
 
 	// Nghiệp vụ: duy trì xử lý tương thích khôi phục kinh nghiệm legacy.
-	public void HandleExperiencePenaltyRecoveryLegacy(byte[] packetData, int length)
+	public void HandleExperiencePenaltyRecoveryLegacy(byte[] packetData, int packetLength)
 	{
+		int length = packetLength;
 		
 		byte b = packetData[10];
 		byte b2 = packetData[11];
@@ -14065,15 +14073,17 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
 	// Xử lý yêu cầu sử dụng bùa hộ mệnh đất từ client.
 	// Nghiệp vụ: tiếp nhận yêu cầu sử dụng bùa địa hành.
-	public void HandleUseEarthTalisman(byte[] packetData, int length)
+	public void HandleUseEarthTalisman(byte[] packetData, int packetLength)
 	{
+		int length = packetLength;
 		HandleEarthTalismanUse(packetData, length);
 	}
 
 	// Xử lý sử dụng thổ linh phù.
 	// Nghiệp vụ: xử lý lõi dịch chuyển bằng bùa địa hành.
-	public void HandleEarthTalismanUse(byte[] packetData, int length)
+	public void HandleEarthTalismanUse(byte[] packetData, int packetLength)
 	{
+		int length = packetLength;
 		
 		try
 		{
@@ -33962,8 +33972,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
 	// Xử lý packet đăng nhập kết nối và khởi tạo phiên nhân vật trên GS.
 // Nghiệp vụ: Xử lý packet kết nối đăng nhập của nhân vật.
-	public void HandleConnectionLoginCore(byte[] data, int length)
+	public void HandleConnectionLoginCore(byte[] packetData, int packetLength)
 	{
+		byte[] data = packetData; int length = packetLength;
 		try
 		{
 			PacketReader packetxeader = new PacketReader(data, length, fixedSize: false);
@@ -35787,8 +35798,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
 	// Kiểm tra phiên bản client trước khi cho phép tiếp tục đăng nhập.
 // Nghiệp vụ: Xác thực phiên bản client trước khi vào game.
-	public void HandleVersionValidationCore(byte[] data, int length)
+	public void HandleVersionValidationCore(byte[] packetData, int packetLength)
 	{
+		byte[] data = packetData; int length = packetLength;
 		connectionEstablished = true;
 		try
 		{
@@ -35814,8 +35826,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	}
 
 	// Xác thực dữ liệu hand-off và gửi thông tin đăng nhập tới GS đích.
-	public void ValidateServerSwitch(byte[] data, int length)
+	public void ValidateServerSwitch(byte[] packetData, int packetLength)
 	{
+		byte[] data = packetData; int length = packetLength;
 		int num = 0;
 		connectionEstablished = true;
 		try
@@ -35878,8 +35891,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
 	// Xử lý packet xóa nhân vật và cập nhật trạng thái tài khoản.
 // Nghiệp vụ: Xử lý packet yêu cầu xóa nhân vật.
-	public void DeleteCharacterPacketCore(byte[] data, int length)
+	public void DeleteCharacterPacketCore(byte[] packetData, int packetLength)
 	{
+		byte[] data = packetData; int length = packetLength;
 		try
 		{
 			if (World.开启人物删除 == 0)
@@ -36196,8 +36210,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	// Nghiệp vụ: Đổi tên nhân vật theo yêu cầu packet hợp lệ.
 	// Nghiệp vụ: xử lý lõi cập nhật tên nhân vật và đồng bộ client.
 	// Nghiệp vụ: kiểm tra và lưu tên nhân vật mới.
-	public void RenameCharacterCore(byte[] data, int length)
+	public void RenameCharacterCore(byte[] packetData, int packetLength)
 	{
+		byte[] data = packetData; int length = packetLength;
 		ModifyPacket(data, length);
 		byte[] array = Converter.hexStringToByte("AA551E002C01910010002F000000000000000000000000000000000000000000000055AA");
 		try

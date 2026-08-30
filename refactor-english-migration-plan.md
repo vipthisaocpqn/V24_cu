@@ -6510,6 +6510,11 @@ Exit criteria:
 - Scope: normalized English parameter names across 20 LoginServer authentication, session, hand-off, kick, server lookup and message-routing methods.
 - Compatibility: Chinese method names remain compatibility wrappers; SQL strings, protocol commands, packet payloads/opcodes and Lua/API surfaces are unchanged.
 - Verification: audited wrapper direction, caller residue, overload/collision safety and paired GS/LS Debug|x86 builds.
+
+## Batch CI: Cross-server auth and character packet parameter normalization
+- Scope: normalized packet parameter names across 5 LoginServer auth/list handlers and 15 GS session, party, guild, pet and crafting handlers, including connection login and character hand-off paths.
+- Compatibility: Chinese entry points remain one-way wrappers; packet bytes, opcodes, length fields, offsets, protocol commands, SQL/schema and Lua/API surfaces are unchanged.
+- Verification: audited English caller mapping, wrapper direction, recursion, overload/collision residue and paired GS/LS Debug|x86 builds.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.

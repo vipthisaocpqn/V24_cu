@@ -3091,4 +3091,8 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 ### Entry 0ZD - Batch CH
 - Normalized English parameter names across 20 LoginServer authentication, session, hand-off, kick, server lookup and message-routing methods.
 - Preserved Chinese wrapper names, SQL/protocol strings, packet payloads/opcodes and Lua surfaces; paired builds passed after residue audit.
+
+### Entry 0ZE - Batch CI
+- Normalized packet parameter names across 5 LoginServer auth/list handlers and 15 GS session, party, guild, pet and crafting handlers.
+- Preserved Chinese entry points, packet bytes/opcodes/lengths/offsets and protocol surfaces; paired builds and caller/wrapper audits passed.
 - Preserved drop/event values and protocol/data surfaces; caller residue and collision audits completed.

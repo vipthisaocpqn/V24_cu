@@ -30,8 +30,9 @@ namespace loginServer
 		}
 
 		// Nghiệp vụ: phân loại và điều phối packet nhận từ client đăng nhập.
-		public void ManagePacket(byte[] data, int length)
+		public void ManagePacket(byte[] packetData, int packetLength)
 		{
+			byte[] data = packetData; int length = packetLength;
 			try
 			{
 				byte[] array = new byte[4];
@@ -84,8 +85,9 @@ namespace loginServer
 
 		// Nghiệp vụ: tiếp nhận và xử lý thông tin xác thực tài khoản.
 		// Nghiệp vụ: xác thực thông tin đăng nhập và tạo phiên người chơi.
-		public void HandleLoginCredentials(byte[] data, int length)
+		public void HandleLoginCredentials(byte[] packetData, int packetLength)
 		{
+			byte[] data = packetData; int length = packetLength;
 			bool flag = false;
 			byte[] array = Converter.hexStringToByte("018004000A000300");
 			Converter.hexStringToByte("018004000B000300");
@@ -404,16 +406,18 @@ namespace loginServer
 
 		// Nghiệp vụ: kiểm tra phiên bản client trước khi cho phép đăng nhập.
 		// Nghiệp vụ: kiểm tra phiên bản client trước khi cho phép đăng nhập.
-		public void HandleVersionVerification(byte[] data, int length)
+		public void HandleVersionVerification(byte[] packetData, int packetLength)
 		{
+			byte[] data = packetData; int length = packetLength;
 			byte[] array = Converter.hexStringToByte("0B8128004C4F47494E5F5345525645525F3030000159424F6E6C696E652D2D31323535363334313137005546");
 			Client.Send(array, array.Length);
 		}
 
 		// Nghiệp vụ: xử lý lựa chọn server hoặc line của người chơi.
 		// Nghiệp vụ: tiếp nhận lựa chọn server game của người chơi.
-		public void HandleServerSelection(byte[] data, int length)
+		public void HandleServerSelection(byte[] packetData, int packetLength)
 		{
+			byte[] data = packetData; int length = packetLength;
 			try
 			{
 				if (RxjhClass.DAXIE(UserIdentifier) == -1)
@@ -501,8 +505,9 @@ namespace loginServer
 
 		// Nghiệp vụ: tạo và gửi danh sách server khả dụng cho client.
 		// Nghiệp vụ: trả danh sách server game khả dụng cho client.
-		public void HandleServerListRequest(byte[] data, int length)
+		public void HandleServerListRequest(byte[] packetData, int packetLength)
 		{
+			byte[] data = packetData; int length = packetLength;
 			List<byte[]> list = new List<byte[]>();
 			int serverCount = World.ServerCount;
 			int num = 0;
