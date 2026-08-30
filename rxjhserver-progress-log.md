@@ -3107,4 +3107,8 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 ### Entry 0ZH - Batch CL
 - Normalized English quest parameter names across 20 GS promotion and pet-promotion compatibility wrappers.
 - Preserved Chinese method names, canonical targets, argument order and packet/protocol/data surfaces; paired builds passed.
+
+### Entry 0ZI - Batch CM
+- Normalized English parameter names across 20 GS NpcClass combat, broadcast, range-check and drop compatibility wrappers.
+- Preserved Chinese wrapper names, canonical targets and packet/protocol/data surfaces; named-argument residue was corrected and paired builds passed.
 - Preserved drop/event values and protocol/data surfaces; caller residue and collision audits completed.

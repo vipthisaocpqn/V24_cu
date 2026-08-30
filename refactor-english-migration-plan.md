@@ -6530,6 +6530,11 @@ Exit criteria:
 - Scope: normalized English quest parameter names across 20 Chinese promotion and pet-promotion wrappers in `MissionClass.cs`.
 - Compatibility: Chinese method names, English canonical targets, argument order, packet values, protocol commands, SQL/schema and Lua/API surfaces are unchanged.
 - Verification: audited one-way forwarding, overload/collision safety, caller residue and paired GS/LS Debug|x86 builds.
+
+## Batch CM: GS NpcClass combat/drop wrapper parameter normalization
+- Scope: normalized English parameter names across 20 GS NPC broadcast, combat, range-check and drop compatibility wrappers.
+- Compatibility: Chinese method names, English canonical targets, argument order, packet/protocol values, SQL/schema and Lua/API surfaces are unchanged.
+- Verification: audited one-way forwarding, named-argument residue, overload/collision safety, caller residue and paired GS/LS Debug|x86 builds.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.

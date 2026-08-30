@@ -1163,7 +1163,7 @@ public class NpcClass : IDisposable
 				}
 				else if (FLD_PID != 16555)
 				{
-					地狱火龙副本状态效果消失(killedByPlayer: false);
+					地狱火龙副本状态效果消失(isKilledByPlayer: false);
 					if (自动复活 != null)
 					{
 						自动复活.Enabled = false;
@@ -5004,40 +5004,40 @@ public class NpcClass : IDisposable
 	// wrapper tương thích cho gửi HP NPC.
 	public void 发送怪物当前血量() => BroadcastCurrentHealth();
 	// wrapper tương thích cho gửi sát thương Diêm Vương Bạo.
-	public void 发送阎王爆攻击数据(int droppedHealth, int index) => BroadcastYanwangBurstAttack(droppedHealth, index);
+	public void 发送阎王爆攻击数据(int healthAmount, int attackIndex) => BroadcastYanwangBurstAttack(healthAmount, attackIndex);
 	// wrapper tương thích cho gửi sát thương báo thù.
 // Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
-	public void 发送复仇显示伤害血量(int droppedHealth) => BroadcastRevengeDamage(droppedHealth);
+	public void 发送复仇显示伤害血量(int damageAmount) => BroadcastRevengeDamage(damageAmount);
 	// wrapper tương thích cho kích hoạt Diêm Vương Bạo.
-	public void 触发阎王爆(Players players, int burstId) => TriggerYanwangBurst(players, burstId);
+	public void 触发阎王爆(Players targetPlayer, int burstId) => TriggerYanwangBurst(targetPlayer, burstId);
 	// wrapper tương thích cho tìm mục tiêu Diêm Vương Bạo.
-	public List<NpcClass> 阎王爆查找范围Npc(Players player, int range, int count) => FindYanwangBurstTargets(player, range, count);
+	public List<NpcClass> 阎王爆查找范围Npc(Players targetPlayer, int searchRange, int targetCount) => FindYanwangBurstTargets(targetPlayer, searchRange, targetCount);
 	// wrapper tương thích cho dọn hút quái.
-	public void 吸怪清理(Players player) => ClearMonsterAbsorption(player);
+	public void 吸怪清理(Players targetPlayer) => ClearMonsterAbsorption(targetPlayer);
 	// wrapper tương thích cho kiểm tra khoảng cách NPC.
 // Nghiệp vụ: Kiểm tra NPC có nằm trong phạm vi khoảng cách.
-	public bool 怪距离检测(Players npcTemp) => IsNpcWithinRange(npcTemp);
+	public bool 怪距离检测(Players targetPlayer) => IsNpcWithinRange(targetPlayer);
 	// wrapper tương thích cho kiểm tra phạm vi nhân vật.
 // Nghiệp vụ: Kiểm tra người chơi có nằm trong phạm vi khoảng cách.
-	public bool 玩家是否在指定范围内(int searchxange, Players player) => IsPlayerWithinRange(searchxange, player);
+	public bool 玩家是否在指定范围内(int searchRange, Players targetPlayer) => IsPlayerWithinRange(searchRange, targetPlayer);
 	// wrapper tương thích cho gửi packet NPC xuất hiện.
 	public void 获取范围玩家发送增加数据包() => SendSpawnPacketToNearbyPlayers();
 	// wrapper tương thích cho gửi packet NPC biến mất.
 	public void 获取范围玩家发送消失数据包() => SendDespawnPacketToNearbyPlayers();
 	// wrapper tương thích cho tìm mục tiêu đánh diện rộng.
-	public List<NpcClass> 群攻查找范围Npc2(Players player, int count) => FindAreaAttackTargets(player, count);
+	public List<NpcClass> 群攻查找范围Npc2(Players targetPlayer, int targetCount) => FindAreaAttackTargets(targetPlayer, targetCount);
 	// wrapper tương thích cho cập nhật NPC.
-	public static void 更新NPC数据(ConcurrentDictionary<int, NpcClass> npcList, Players player) => UpdateNpcData(npcList, player);
+	public static void 更新NPC数据(ConcurrentDictionary<int, NpcClass> npcList, Players targetPlayer) => UpdateNpcData(npcList, targetPlayer);
 	// wrapper tương thích cho cập nhật xóa NPC.
 // Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
-	public static void 更新NPC删除数据(ConcurrentDictionary<int, NpcClass> npcList, Players player) => UpdateNpcRemovalData(npcList, player);
+	public static void 更新NPC删除数据(ConcurrentDictionary<int, NpcClass> npcList, Players targetPlayer) => UpdateNpcRemovalData(npcList, targetPlayer);
 	// wrapper tương thích cho xóa NPC khỏi view.
-	public void 更新NPC删除数据(Players player) => RemoveNpcFromPlayerView(player);
+	public void 更新NPC删除数据(Players targetPlayer) => RemoveNpcFromPlayerView(targetPlayer);
 	// wrapper tương thích cho cập nhật NPC hồi sinh.
 // Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
 	public void 更新NPC复活数据() => UpdateNpcReviveData();
 	// wrapper tương thích cho gửi di chuyển NPC.
-	public void 发送移动数据(float x, float y, int speed, int movementMode) => BroadcastNpcMovement(x, y, speed, movementMode);
+	public void 发送移动数据(float positionX, float positionY, int movementSpeed, int movementMode) => BroadcastNpcMovement(positionX, positionY, movementSpeed, movementMode);
 	// wrapper tương thích cho gửi tấn công NPC.
 	public void 发送攻击数据(int attackPower, int attackType, int characterGlobalId, int recoveredMentalPower) => BroadcastNpcAttack(attackPower, attackType, characterGlobalId, recoveredMentalPower);
 	// wrapper tương thích cho broadcast packet vùng NPC.
@@ -5047,32 +5047,32 @@ public class NpcClass : IDisposable
 	// wrapper tương thích cho gửi dữ liệu thu thập dược liệu.
 	public void 发送采药数据() => BroadcastHerbGatheringData();
 	// wrapper tương thích cho danh sách quái phụ bản hiển thị.
-	public static void 发送当前显示的讨伐副本怪物(ConcurrentDictionary<int, NpcClass> npcList, Players player) => BroadcastDisplayedDungeonMonsters(npcList, player);
+	public static void 发送当前显示的讨伐副本怪物(ConcurrentDictionary<int, NpcClass> npcList, Players targetPlayer) => BroadcastDisplayedDungeonMonsters(npcList, targetPlayer);
 	// wrapper tương thích cho hiệu ứng Hỏa Long Địa Ngục.
 	public void 地狱火龙副本状态效果() => ApplyHellfireDragonDungeonEffect();
 	// wrapper tương thích cho gỡ hiệu ứng Hỏa Long Địa Ngục.
-	public void 地狱火龙副本状态效果消失(bool killedByPlayer) => RemoveHellfireDragonDungeonEffect(killedByPlayer);
+	public void 地狱火龙副本状态效果消失(bool isKilledByPlayer) => RemoveHellfireDragonDungeonEffect(isKilledByPlayer);
 	// wrapper tương thích cho cơ chế hạ gục tức thời phụ bản.
 	public void 讨伐副本怪物秒人() => ExecuteDungeonInstantKill();
 	// wrapper tương thích cho dữ liệu NPC hồi sinh hàng loạt.
 // Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
-	public static void 更新NPC复活数据(ConcurrentDictionary<int, NpcClass> npcList, Players player) => BroadcastNpcReviveData(npcList, player);
+	public static void 更新NPC复活数据(ConcurrentDictionary<int, NpcClass> npcList, Players targetPlayer) => BroadcastNpcReviveData(npcList, targetPlayer);
 	// wrapper tương thích cho drop elite theo nhân vật.
-	public void 高手PlayerDrop(Players player) => ProcessElitePlayerDrop(player);
+	public void 高手PlayerDrop(Players targetPlayer) => ProcessElitePlayerDrop(targetPlayer);
 	// wrapper tương thích cho drop quái thường.
-	public void 普通怪掉落(Players player) => ProcessNormalMonsterDrop(player);
+	public void 普通怪掉落(Players targetPlayer) => ProcessNormalMonsterDrop(targetPlayer);
 	// wrapper tương thích cho đưa drop vào túi.
-	public void 暴物品到背包(Players player, DropClass dropItem) => AddDropToPlayerInventory(player, dropItem);
+	public void 暴物品到背包(Players targetPlayer, DropClass dropItem) => AddDropToPlayerInventory(targetPlayer, dropItem);
 	// wrapper tương thích cho cập nhật trạng thái bất thường.
 	public void 异常状态列表() => UpdateAbnormalStatusList();
 	// wrapper tương thích cho kiểm tra phạm vi NPC.
 // Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
-	public bool 查找范围Npc(int range, NpcClass npc) => IsNpcWithinSearchRange(range, npc);
+	public bool 查找范围Npc(int searchRange, NpcClass targetNpc) => IsNpcWithinSearchRange(searchRange, targetNpc);
 	// wrapper tương thích cho kiểm tra phạm vi người chơi.
 // Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
-	public bool 查找范围玩家(int range, Players player) => IsPlayerWithinNpcRange(range, player);
+	public bool 查找范围玩家(int searchRange, Players targetPlayer) => IsPlayerWithinNpcRange(searchRange, targetPlayer);
 	// wrapper tương thích cho kiểm tra khoảng cách NPC.
-	public bool 查找NPC范围距离(int range, Players player) => IsNpcDistanceValid(range, player);
+	public bool 查找NPC范围距离(int searchRange, Players targetPlayer) => IsNpcDistanceValid(searchRange, targetPlayer);
 	// wrapper tương thích cho icon trạng thái NPC.
 	public void 发送怪物头上图标(int shouldDisappear) => BroadcastNpcStatusIcon(shouldDisappear);
 	// wrapper tương thích cho thu thập người chơi gần NPC.
