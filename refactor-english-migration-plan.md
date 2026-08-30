@@ -4984,3 +4984,9 @@ Exit criteria:
 - Scope: canonicalized five DB methods for normal drop rates, drop history, first-drop lookup/history and box-opening history; migrated safe internal callers.
 - Compatibility: retained Chinese DB wrappers as explicit `wrapper tương thích`; SQL literals, table/column names, parameters, commands, packet data, schema and Lua exports are unchanged.
 - Verification: audited method signatures, wrappers, caller direction, recursion, overload/collision risk and SQL-literal invariance; paired Debug|x86 builds passed.
+
+### GS DB account data API canonicalization II
+
+- Scope: canonicalized five DB methods for account security code, account currency, online/offline referral lists and character data loading.
+- Compatibility: retained Chinese DB APIs as explicit `wrapper tương thích`; stored-procedure names, SQL text, parameters, schema, commands, packet data and Lua exports are unchanged.
+- Verification: audited signatures, caller compatibility, wrapper direction/recursion, overload/collision risk and SQL-literal invariance; paired Debug|x86 builds passed.

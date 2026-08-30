@@ -337,7 +337,8 @@ public class xxjhClass
 	// wrapper tương thích cho API Chinese ghi log mở hộp.
 	public static void 开盒记录(string userId, string userName, long globalId, int itemId, string itemName, int magic0, int magic1, int magic2, int magic3, int magic4, int mapId, int x, int y, string type, string regionId) => RecordBoxOpening(userId, userName, globalId, itemId, itemName, magic0, magic1, magic2, magic3, magic4, mapId, x, y, type, regionId);
 
-	public static void 保存安全码数据(string id, string nip)
+	// Lưu mã an toàn tài khoản để phục vụ xác thực và bảo vệ nhân vật.
+	public static void SaveAccountSecurityCode(string id, string nip)
 	{
 		if (World.jlMsg == 1)
 		{
@@ -351,7 +352,12 @@ public class xxjhClass
 		}
 	}
 
-	public static void 保存元宝数据(string Userid, int rxpiont, int rxpiontx, int zjf, int SPxEADEx_LEVEL, string 名字)
+	// Cập nhật số dư tiền tệ và cấp độ giới thiệu của tài khoản.
+	// wrapper tương thích cho API Chinese lưu mã an toàn tài khoản.
+	public static void 保存安全码数据(string id, string nip) => SaveAccountSecurityCode(id, nip);
+
+	// Cập nhật số dư tiền tệ và cấp độ giới thiệu của tài khoản.
+	public static void SaveAccountCurrencyData(string Userid, int rxpiont, int rxpiontx, int zjf, int SPxEADEx_LEVEL, string 名字)
 	{
 		SqlDBA.xunProc(new SqlConnection(DBA.getstrConnection("rxjhaccount")), "XWWL_UPDATE_xXPIONTX", new SqlParameter[5]
 		{
@@ -363,7 +369,12 @@ public class xxjhClass
 		}, 名字);
 	}
 
-	public static DataTable 得到下线账号(string strSpId)
+	// Lấy danh sách tài khoản offline thuộc mã giới thiệu được chỉ định.
+	// wrapper tương thích cho API Chinese lưu dữ liệu tiền tệ tài khoản.
+	public static void 保存元宝数据(string Userid, int rxpiont, int rxpiontx, int zjf, int SPxEADEx_LEVEL, string 名字) => SaveAccountCurrencyData(Userid, rxpiont, rxpiontx, zjf, SPxEADEx_LEVEL, 名字);
+
+	// Lấy danh sách tài khoản offline thuộc mã giới thiệu được chỉ định.
+	public static DataTable GetOfflineAccounts(string strSpId)
 	{
 		DataTable dataTable = SqlDBA.xunProcc(new SqlConnection(DBA.getstrConnection("rxjhaccount")), "XWWL_WEB_LOAD_ACCOUNT_SPxEADExID", new SqlParameter[1] { SqlDBA.MakeInParam("@id", SqlDbType.VarChar, 30, strSpId) });
 		if (dataTable != null)
@@ -377,7 +388,12 @@ public class xxjhClass
 		return null;
 	}
 
-	public static DataTable 得到上线账号(string strSpId)
+	// Lấy danh sách tài khoản online thuộc mã giới thiệu được chỉ định.
+	// wrapper tương thích cho API Chinese lấy danh sách tài khoản offline.
+	public static DataTable 得到下线账号(string strSpId) => GetOfflineAccounts(strSpId);
+
+	// Lấy danh sách tài khoản online thuộc mã giới thiệu được chỉ định.
+	public static DataTable GetOnlineAccounts(string strSpId)
 	{
 		DataTable dataTable = SqlDBA.xunProcc(new SqlConnection(DBA.getstrConnection("rxjhaccount")), "XWWL_WEB_LOAD_ACCOUNT_USExID", new SqlParameter[1] { SqlDBA.MakeInParam("@id", SqlDbType.VarChar, 30, strSpId) });
 		if (dataTable != null)
@@ -391,7 +407,12 @@ public class xxjhClass
 		return null;
 	}
 
-	public static DataTable 得到人物数据ID(string Userid)
+	// Tải dữ liệu các nhân vật thuộc tài khoản để xử lý nghiệp vụ game.
+	// wrapper tương thích cho API Chinese lấy danh sách tài khoản online.
+	public static DataTable 得到上线账号(string strSpId) => GetOnlineAccounts(strSpId);
+
+	// Tải dữ liệu các nhân vật thuộc tài khoản để xử lý nghiệp vụ game.
+	public static DataTable GetCharacterDataByAccountId(string Userid)
 	{
 		DataTable dataTable = SqlDBA.xunProcc(new SqlConnection(DBA.getstrConnection(null)), "XWWL_LOAD_CHAxS", new SqlParameter[1] { SqlDBA.MakeInParam("@id", SqlDbType.VarChar, 30, Userid) });
 		if (dataTable != null)
@@ -404,6 +425,9 @@ public class xxjhClass
 		}
 		return null;
 	}
+
+	// wrapper tương thích cho API Chinese tải dữ liệu nhân vật theo tài khoản.
+	public static DataTable 得到人物数据ID(string Userid) => GetCharacterDataByAccountId(Userid);
 
 	public static void 商店记录(string UserId, string UserName, int 物品ID, string 物品名, string 类型, int 数量, long 单价, int MAGIC0, int MAGIC1, int MAGIC2, int MAGIC3, int MAGIC4, long 全局ID, string 分区)
 	{

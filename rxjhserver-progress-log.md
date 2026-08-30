@@ -2580,3 +2580,4 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 \n+- GS Players combat timer callback canonicalization I: completed; six handlers and eight registrations use English names, three Chinese public wrappers remain one-way, and paired Debug|x86 builds passed.
 \n+- GS DB account/siege API canonicalization I: completed; five implementations and five internal callers use English names, Chinese wrappers remain one-way, and paired Debug|x86 builds passed.
 \n+- GS DB drop/loot history API canonicalization I: completed; five implementations use English names with compatibility wrappers, safe callers were migrated, and paired Debug|x86 builds passed.
+\n+- GS DB account data API canonicalization II: completed; five account-data implementations now have English canonical names with Chinese wrappers, and paired Debug|x86 builds passed.
