@@ -3313,3 +3313,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Renamed 20+ GS `Players` event, reward, job, shop, pet, crafting and CDK parameter identifiers to English, including fixing all internal references in `制造物品` and job equipment conversion.
 - Preserved method signatures, caller contracts, SQL/schema literals, packet constants/offsets/lengths, protocol strings, Lua/reflection surfaces and Chinese compatibility APIs.
 - Verification: `git diff --check`, residue/compiler audit and paired GS/LoginServer `Debug|x86` builds passed; no build errors.
+### Entry 135 - Batch GM
+- Renamed 20+ GS `PlayersBes` parameters to English across couple-state, currency, martial-merit, team broadcast, voice-message and security-code workflows.
+- Preserved overloads, caller behavior, packet constants/offsets/lengths, SQL/schema literals, protocol strings, Lua/reflection surfaces and Chinese APIs.
+- Verification: `git diff --check`, old-parameter residue audit and paired GS/LoginServer `Debug|x86` builds passed.

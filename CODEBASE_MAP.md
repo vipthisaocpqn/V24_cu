@@ -93,3 +93,9 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Scope: normalized 20+ Chinese parameter identifiers to English across quest/event detection, job equipment/faction changes, cosmetic effects, shop, pet experience, recharge rewards, crafting and CDK redemption methods in `Players.cs`.
 - Compatibility: preserved CLR method signatures, callers, SQL literals/columns, packet payload/opcode/length/offset values, protocol strings, Lua exports, reflection surfaces and Chinese API surfaces.
 - Verification: checked changed-method residue and protected wire/database literals; paired GS/LoginServer `Debug|x86` builds passed.
+
+## Batch GM: GS player utility parameter normalization
+
+- Scope: normalized 20+ parameters in `PlayersBes.cs` across couple-state, currency, martial-merit, team broadcast, voice-message and security-code workflows.
+- Compatibility: preserved method overloads, callers, SQL/schema, packet payload/opcode/length/read-write offsets, protocol strings, Lua exports, reflection surfaces and Chinese API names.
+- Verification: residue/protected-surface audit passed; paired GS/LoginServer `Debug|x86` builds passed.

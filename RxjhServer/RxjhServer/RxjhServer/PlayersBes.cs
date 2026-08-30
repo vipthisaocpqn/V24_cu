@@ -18513,17 +18513,17 @@ public class PlayersBes : 气功属性
 		return 发包类.ToArray3();
 	}
 
-	public void 发送PVP战斗力减少图标(int 开关, int 数量)
+	public void 发送PVP战斗力减少图标(int displaySwitch, int quantity)
 	{
 		发包类 发包类 = new 发包类();
 		发包类.Write4(882);
 		发包类.Write4(13);
-		发包类.Write4(开关);
+		发包类.Write4(displaySwitch);
 		发包类.Write4(0);
 		发包类.Write4(0);
 		发包类.Write4(2);
 		发包类.Write4(2);
-		发包类.Write4(数量);
+		发包类.Write4(quantity);
 		发包类.Write4(2);
 		发包类.Write4(1);
 		发包类.Write4(0);
@@ -19140,22 +19140,22 @@ public class PlayersBes : 气功属性
 
 	public void UpdateCoupleSystem(int partnerOnline, string partnerName, string ringInscription, int relationshipStatus, DateTime divorceDate) { 更新情侣系统(partnerOnline, partnerName, ringInscription, relationshipStatus, divorceDate); }
 
-	public void 更新情侣系统(int 对方是否在线, string 对方名字, string 戒指刻字, int 关系状态, DateTime 离婚日期)
+	public void 更新情侣系统(int partnerOnline, string partnerName, string ringInscription, int relationshipStatus, DateTime divorceDate)
 	{
 		byte[] array = Converter.hexStringToByte("AA558E00A6007C17800001000000714C7E0000000000C4687E0000000000BDD600000000000000000000000000B7709C000000000000AC89014D00000000AC89014D040000002330000002D0A9B77406000000000000A59D0300CB1C0A4D00000000010000000000000000000000000000000000000000000000000000000000000000000000001F86A3000000000000568055AA");
 		DateTime value = new DateTime(1970, 1, 1, 8, 0, 0);
-		Buffer.BlockCopy(BitConverter.GetBytes(对方是否在线), 0, array, 10, 2);
-		byte[] bytes = Encoding.Default.GetBytes(对方名字);
+		Buffer.BlockCopy(BitConverter.GetBytes(partnerOnline), 0, array, 10, 2);
+		byte[] bytes = Encoding.Default.GetBytes(partnerName);
 		Buffer.BlockCopy(bytes, 0, array, 30, bytes.Length);
-		if (关系状态 == 0)
+		if (relationshipStatus == 0)
 		{
-			Buffer.BlockCopy(BitConverter.GetBytes(关系状态), 0, array, 58, 4);
+			Buffer.BlockCopy(BitConverter.GetBytes(relationshipStatus), 0, array, 58, 4);
 			Buffer.BlockCopy(BitConverter.GetBytes(0), 0, array, 62, 4);
 		}
 		else
 		{
 			Buffer.BlockCopy(BitConverter.GetBytes(1), 0, array, 58, 4);
-			Buffer.BlockCopy(BitConverter.GetBytes((int)DateTime.Now.AddMinutes(关系状态 - 4320 - 5760).Subtract(value).TotalSeconds), 0, array, 62, 4);
+			Buffer.BlockCopy(BitConverter.GetBytes((int)DateTime.Now.AddMinutes(relationshipStatus - 4320 - 5760).Subtract(value).TotalSeconds), 0, array, 62, 4);
 		}
 		Buffer.BlockCopy(BitConverter.GetBytes(FLD_CapDoTinhYeu), 0, array, 66, 4);
 		Buffer.BlockCopy(BitConverter.GetBytes(FLD_TinhNhan_MucDoTinhYeu), 0, array, 70, 4);
@@ -19168,9 +19168,9 @@ public class PlayersBes : 气功属性
 			Buffer.BlockCopy(BitConverter.GetBytes(0), 0, array, 74, 1);
 		}
 		Buffer.BlockCopy(BitConverter.GetBytes((int)FLD_NgayKyNiemKetHon.Subtract(value).TotalSeconds), 0, array, 90, 4);
-		if (戒指刻字.Length != 0)
+		if (ringInscription.Length != 0)
 		{
-			byte[] bytes2 = Encoding.Default.GetBytes(戒指刻字);
+			byte[] bytes2 = Encoding.Default.GetBytes(ringInscription);
 			Buffer.BlockCopy(bytes2, 0, array, 102, bytes2.Length);
 		}
 		Buffer.BlockCopy(BitConverter.GetBytes(ID_ToanServerCuaNhanVat), 0, array, 4, 2);
@@ -19523,13 +19523,13 @@ public class PlayersBes : 气功属性
 		元宝数据保存中 = false;
 	}
 
-	public void 返利元宝数据(int 元宝, string 来源)
+	public void 返利元宝数据(int bonusGold, string source)
 	{
-		if (元宝 > 0)
+		if (bonusGold > 0)
 		{
-			FLD_xXPIONT += 元宝;
-			SendSystemMessage("推广返利,您获得" + 元宝 + "个元宝 [" + DateTime.Now.ToString() + "]。", 22, 来源 ?? "");
-				xxjhClass.RecordCurrencyChange(Userid, UserName, "增加", 来源, "元宝", 元宝, World.MaPhanKhu);
+			FLD_xXPIONT += bonusGold;
+			SendSystemMessage("推广返利,您获得" + bonusGold + "个元宝 [" + DateTime.Now.ToString() + "]。", 22, source ?? "");
+				xxjhClass.RecordCurrencyChange(Userid, UserName, "增加", source, "元宝", bonusGold, World.MaPhanKhu);
 		}
 	}
 
@@ -19663,17 +19663,17 @@ public class PlayersBes : 气功属性
 		LuuDuLieuCash();
 	}
 
-	public void 元宝消费存档(int 元宝, int 类型)
+	public void 元宝消费存档(int goldAmount, int transactionType)
 	{
-		if (元宝 > 0)
+		if (goldAmount > 0)
 		{
-			if (类型 == 0)
+			if (transactionType == 0)
 			{
-				TieuHaoCash -= 元宝;
+				TieuHaoCash -= goldAmount;
 			}
 			else
 			{
-				TieuHaoCash += 元宝;
+				TieuHaoCash += goldAmount;
 			}
 		}
 	}
@@ -19695,18 +19695,18 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 武勋消耗提示(int 数量, int 增加, string 来源)
+	public void 武勋消耗提示(int meritAmount, int increaseMode, string source)
 	{
-		string 类型 = ((增加 != 0) ? "增加" : "减少");
-		xxjhClass.RecordHonorChange(Userid, UserName, 类型, 来源, "武勋", 数量, World.MaPhanKhu);
+		string 类型 = ((increaseMode != 0) ? "增加" : "减少");
+		xxjhClass.RecordHonorChange(Userid, UserName, 类型, source, "武勋", meritAmount, World.MaPhanKhu);
 		byte[] array = Converter.hexStringToByte("AA5516008A02D218080013000000F0D8FFFF000000000000DA1F55AA");
-		if (增加 == 0)
+		if (increaseMode == 0)
 		{
-			Buffer.BlockCopy(BitConverter.GetBytes(-数量), 0, array, 14, 4);
+			Buffer.BlockCopy(BitConverter.GetBytes(-meritAmount), 0, array, 14, 4);
 		}
 		else
 		{
-			Buffer.BlockCopy(BitConverter.GetBytes(数量), 0, array, 14, 4);
+			Buffer.BlockCopy(BitConverter.GetBytes(meritAmount), 0, array, 14, 4);
 		}
 		Buffer.BlockCopy(BitConverter.GetBytes(ID_ToanServerCuaNhanVat), 0, array, 4, 2);
 		if (Client != null)
@@ -19715,17 +19715,17 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 钻石消费存档(int 钻石, int 类型)
+	public void 钻石消费存档(int diamondAmount, int transactionType)
 	{
-		if (钻石 > 0)
+		if (diamondAmount > 0)
 		{
-			if (类型 == 0)
+			if (transactionType == 0)
 			{
-				TieuHaoBonus -= 钻石;
+				TieuHaoBonus -= diamondAmount;
 			}
 			else
 			{
-				TieuHaoBonus += 钻石;
+				TieuHaoBonus += diamondAmount;
 			}
 		}
 	}
@@ -22262,11 +22262,11 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 发送组队消息广播数据(byte[] data, int length, ConcurrentDictionary<int, Players> 组队列表)
+	public void 发送组队消息广播数据(byte[] data, int length, ConcurrentDictionary<int, Players> partyMembers)
 	{
 		try
 		{
-			foreach (Players value in 组队列表.Values)
+			foreach (Players value in partyMembers.Values)
 			{
 				if (World.allConnectedChars.ContainsKey(value.ID_ToanServerCuaNhanVat) && value.Client != null)
 				{
@@ -22280,20 +22280,20 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 发送传音消息(Players ToPlaye, string msg, int msgType)
+	public void 发送传音消息(Players recipient, string message, int messageType)
 	{
 		try
 		{
 			byte[] array = Converter.hexStringToByte("AA55A50000006600970000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055AA");
-			array[10] = (byte)msgType;
+			array[10] = (byte)messageType;
 			byte[] bytes = Encoding.Default.GetBytes(UserName);
-			byte[] bytes2 = Encoding.Default.GetBytes(msg);
+			byte[] bytes2 = Encoding.Default.GetBytes(message);
 			Buffer.BlockCopy(bytes2, 0, array, 35, bytes2.Length);
 			Buffer.BlockCopy(bytes, 0, array, 12, bytes.Length);
 			Buffer.BlockCopy(BitConverter.GetBytes(ID_ToanServerCuaNhanVat), 0, array, 4, 2);
-			if (ToPlaye.Client != null)
+			if (recipient.Client != null)
 			{
-				ToPlaye.Client.Send(array, array.Length);
+				recipient.Client.Send(array, array.Length);
 			}
 		}
 		catch
@@ -22302,20 +22302,20 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 发送传音消息(string name, int PID, Players ToPlaye, string msg, int msgType)
+	public void 发送传音消息(string senderName, int playerId, Players recipient, string message, int messageType)
 	{
 		try
 		{
 			byte[] array = Converter.hexStringToByte("AA55A50000006600970000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055AA");
-			array[10] = (byte)msgType;
-			byte[] bytes = Encoding.Default.GetBytes(name);
-			byte[] bytes2 = Encoding.Default.GetBytes(msg);
+			array[10] = (byte)messageType;
+			byte[] bytes = Encoding.Default.GetBytes(senderName);
+			byte[] bytes2 = Encoding.Default.GetBytes(message);
 			Buffer.BlockCopy(bytes2, 0, array, 35, bytes2.Length);
 			Buffer.BlockCopy(bytes, 0, array, 12, bytes.Length);
-			Buffer.BlockCopy(BitConverter.GetBytes(PID), 0, array, 4, 2);
-			if (ToPlaye.Client != null)
+			Buffer.BlockCopy(BitConverter.GetBytes(playerId), 0, array, 4, 2);
+			if (recipient.Client != null)
 			{
-				ToPlaye.Client.Send(array, array.Length);
+				recipient.Client.Send(array, array.Length);
 			}
 		}
 		catch
@@ -22487,7 +22487,7 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 发送安全码消息(int 操作ID)
+	public void 发送安全码消息(int operationId)
 	{
 		try
 		{
@@ -22497,7 +22497,7 @@ public class PlayersBes : 气功属性
 			{
 				Client.Send(array, array.Length);
 			}
-			IDThaoTacMaAnToan = 操作ID;
+			IDThaoTacMaAnToan = operationId;
 		}
 		catch
 		{

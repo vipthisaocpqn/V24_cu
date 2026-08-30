@@ -6804,3 +6804,8 @@ Exit criteria:
 - Scope: rename 20+ Chinese parameter identifiers to English across quest/event, job equipment/faction, cosmetic, shop, pet experience, recharge reward, crafting and CDK workflows in `Players.cs`.
 - Compatibility: preserve method signatures, callers, SQL/schema, packet payload/opcode/length/offset values, protocol strings, Lua exports and legacy Chinese APIs.
 - Verification gate: audit residue, comments, recursion, overload/collision, callers and protected surfaces; build GS and LoginServer `Debug|x86`; checkpoint GitHub before continuing.
+
+## Batch GM: GS player utility parameter normalization
+- Scope: rename 20+ Chinese parameter identifiers in couple, currency, merit, team broadcast, voice and security-code workflows in `PlayersBes.cs`.
+- Compatibility: preserve overloads, callers, SQL/schema, packet payload/opcode/length/offsets, protocol strings, Lua exports and legacy Chinese APIs.
+- Verification gate: audit residue, comments, recursion, overload/collision, callers and protected surfaces; build both projects and checkpoint GitHub.
