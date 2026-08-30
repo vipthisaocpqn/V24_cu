@@ -377,6 +377,44 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	public float RobotTargetX { get => 假人本次目标X; set => 假人本次目标X = value; }
 	// Nghiệp vụ: tọa độ Y mục tiêu hiện tại của nhân vật giả.
 	public float RobotTargetY { get => 假人本次目标Y; set => 假人本次目标Y = value; }
+	// Nghiệp vụ: tọa độ X mục tiêu khi nhân vật đang di chuyển.
+	public float MovingTargetX { get => 移动中目标坐标X; set => 移动中目标坐标X = value; }
+	// Nghiệp vụ: tọa độ Y mục tiêu khi nhân vật đang di chuyển.
+	public float MovingTargetY { get => 移动中目标坐标Y; set => 移动中目标坐标Y = value; }
+	// Nghiệp vụ: ID nhân vật mục tiêu của đòn đánh vật lý.
+	public int PhysicalAttackTargetId { get => 物理攻击人物ID; set => 物理攻击人物ID = value; }
+	// Nghiệp vụ: lượng nộ khí hiện tại của nhân vật.
+	public int RageAmount { get => 怒气; set => 怒气 = value; }
+	// Nghiệp vụ: điểm nộ dùng cho kỹ năng đặc biệt.
+	public int RagePoints { get => 怒点; set => 怒点 = value; }
+	// Nghiệp vụ: xác định nhân vật đang luyện công offline.
+	public bool IsOfflineTrainingCharacter { get => 是否人物离线挂机; set => 是否人物离线挂机 = value; }
+	// Nghiệp vụ: thời điểm kết thúc cooldown chuyển trạng thái PK.
+	public DateTime PkSwitchTime { get => 切换PKtime; set => 切换PKtime = value; }
+	// Nghiệp vụ: cấp độ quá tải tác động lên chiến đấu.
+	public int OverloadLevel { get => 超负荷等级; set => 超负荷等级 = value; }
+	// Nghiệp vụ: ID hiệu ứng suy yếu của Thần Nữ.
+	public int GoddessWeaknessId { get => 神女虚弱ID; set => 神女虚弱ID = value; }
+	// Nghiệp vụ: lượng phong ấn thuộc tính hiện tại.
+	public double AttributeSealAmount { get => 属性封印; set => 属性封印 = value; }
+	// Nghiệp vụ: xác định nhân vật đang trong trạng thái di chuyển.
+	public bool IsCharacterMoving { get => 人物移动中; set => 人物移动中 = value; }
+	// Nghiệp vụ: khoảng thời gian giữa hai đòn tấn công hiện tại.
+	public int CurrentAttackInterval { get => 当前攻击时间间隔; set => 当前攻击时间间隔 = value; }
+	// Nghiệp vụ: ID người chơi bị tấn công ở lần trước.
+	public int LastPlayerAttackTargetId { get => 上次攻击人物ID; set => 上次攻击人物ID = value; }
+	// Nghiệp vụ: số lần liên tiếp tấn công quái vật.
+	public int ConsecutiveMonsterAttackCount { get => 连续攻击怪物次数; set => 连续攻击怪物次数 = value; }
+	// Nghiệp vụ: số lần xác nhận đòn tấn công hợp lệ.
+	public int AttackConfirmationCount { get => 攻击确认次数; set => 攻击确认次数 = value; }
+	// Nghiệp vụ: số lần kéo quái trong chu kỳ tự động.
+	public int MonsterPullCount { get => 引怪次数; set => 引怪次数 = value; }
+	// Nghiệp vụ: cờ cho phép thực hiện tấn công.
+	public bool IsAttackAvailable { get => 攻击可用标志; set => 攻击可用标志 = value; }
+	// Nghiệp vụ: cờ xác định đăng nhập bằng packet hay luồng thông thường.
+	public int PacketLoginMode { get => 判断是否用封包登陆; set => 判断是否用封包登陆 = value; }
+	// Nghiệp vụ: cờ hiển thị thông báo PK cho nhân vật.
+	public int PkNotificationEnabled { get => PK提示; set => PK提示 = value; }
 
 	bool ICompetitionPlayer.ExtremeArenaIsDeath => base.HP_NhanVat <= 0;
 

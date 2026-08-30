@@ -3126,3 +3126,4 @@ GS wedding state caller migration I: migrated internal wedding state callers to 
 GS shop cooldown caller migration I: migrated nine internal cooldown callers to English properties; preserved Chinese storage, thresholds, config keys, packet state, SQL/schema and Lua surfaces.
 GS treasure-store cooldown caller migration II: migrated eight repeated treasure-store cooldown branches; preserved Chinese storage, item IDs, config keys, usage logging, packet state, SQL/schema and Lua surfaces.
 GS synthesis state caller migration I: migrated 131 internal synthesis/revival state references to `GoldIngotSynthesisEnabled`; preserved Chinese storage, values, item IDs, transaction logging, packet state, SQL/schema and Lua surfaces.
+GS player combat state English aliases II: added 20 English properties over unchanged combat/session storage; preserved Chinese fields, packet/reflection behavior, SQL/schema and Lua surfaces.

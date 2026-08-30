@@ -5419,3 +5419,8 @@ Exit criteria:
 - Scope: migrated 131 internal synthesis/revival state references from `元宝合成开关` to `GoldIngotSynthesisEnabled`.
 - Compatibility: retained the Chinese field and English alias over the same storage; values `0/1`, item IDs, transaction logging, packet state, SQL/schema and Lua exports are unchanged.
 - Verification: Chinese residue is declaration/alias-only; caller, branch, recursion/collision and paired Debug|x86 builds passed.
+### GS player combat state English aliases II
+
+- Scope: added 20 English properties for movement targets, attack targets, rage, offline training, PK, overload, status seal and attack-control state.
+- Compatibility: preserved original Chinese public fields and storage; no packet/reflection fields, protocol commands, SQL/schema or Lua exports were changed.
+- Verification: property type, collision/recursion audit and paired Debug|x86 builds passed.
