@@ -5106,3 +5106,8 @@ Exit criteria:
 - Scope: normalized English parameters in `WriteRechargeRanking`, `UpdateRechargeRanking` and `RecordLoginHistory`.
 - Compatibility: Chinese wrapper signatures, SQL literals/placeholders, schema, protocol, packet and Lua exports are unchanged.
 - Verification: diff check and paired GS/LoginServer Debug|x86 builds passed.
+### GS DB item transaction parameter canonicalization I
+
+- Scope: normalized Chinese implementation parameters in `RecordItemTransaction` and `RecordItemLock` to English names.
+- Compatibility: Chinese wrapper signatures and SQL placeholders/literals, schema, protocol, packet and Lua exports remain unchanged.
+- Verification: parameter audit, diff check and paired Debug|x86 builds passed.

@@ -749,25 +749,25 @@ public class xxjhClass
 	public static void 登陆记录(string UserId, string UserName, string UserIp, string 类型, string 分区) => RecordLoginHistory(UserId, UserName, UserIp, 类型, 分区);
 
 	// Ghi lịch sử chuyển vật phẩm hoặc tiền giữa các nhân vật vào GameLog.
-	public static void RecordItemTransaction(string UserId, string UserName, string ToUserId, string ToUserName, double 全局ID, int 物品ID, string 物品名, int 物品数量, string 物品属性, double 钱数, string 类型, string 分区)
+	public static void RecordItemTransaction(string userId, string userName, string targetUserId, string targetUserName, double globalItemId, int itemId, string itemName, int itemQuantity, string itemAttributes, double moneyAmount, string transactionType, string regionId)
 	{
 		if (World.LichSuVatPham == 1)
 		{
 			string sql = "INSExT  INTO  物品记录  (UserId,UserName,ToUserId,ToUserName,全局ID,物品ID,物品名,物品数量,物品属性,钱数,类型,分区)      VALUES      (@UserId,@UserName,@ToUserId,@ToUserName,@全局ID,@物品ID,@物品名,@物品数量,@物品属性,@钱数,@类型,@fq)";
 			SqlParameter[] prams = new SqlParameter[12]
 			{
-				SqlDBA.MakeInParam("@UserId", SqlDbType.VarChar, 30, UserId),
-				SqlDBA.MakeInParam("@UserName", SqlDbType.VarChar, 30, UserName),
-				SqlDBA.MakeInParam("@ToUserId", SqlDbType.VarChar, 30, ToUserId),
-				SqlDBA.MakeInParam("@ToUserName", SqlDbType.VarChar, 30, ToUserName),
-				SqlDBA.MakeInParam("@全局ID", SqlDbType.VarChar, 30, 全局ID),
-				SqlDBA.MakeInParam("@物品ID", SqlDbType.VarChar, 30, 物品ID),
-				SqlDBA.MakeInParam("@物品名", SqlDbType.VarChar, 30, 物品名),
-				SqlDBA.MakeInParam("@物品数量", SqlDbType.Int, 4, 物品数量),
-				SqlDBA.MakeInParam("@物品属性", SqlDbType.VarChar, 100, 物品属性),
-				SqlDBA.MakeInParam("@钱数", SqlDbType.VarChar, 30, 钱数),
-				SqlDBA.MakeInParam("@类型", SqlDbType.VarChar, 10, 类型),
-				SqlDBA.MakeInParam("@fq", SqlDbType.VarChar, 30, 分区)
+				SqlDBA.MakeInParam("@UserId", SqlDbType.VarChar, 30, userId),
+				SqlDBA.MakeInParam("@UserName", SqlDbType.VarChar, 30, userName),
+				SqlDBA.MakeInParam("@ToUserId", SqlDbType.VarChar, 30, targetUserId),
+				SqlDBA.MakeInParam("@ToUserName", SqlDbType.VarChar, 30, targetUserName),
+				SqlDBA.MakeInParam("@全局ID", SqlDbType.VarChar, 30, globalItemId),
+				SqlDBA.MakeInParam("@物品ID", SqlDbType.VarChar, 30, itemId),
+				SqlDBA.MakeInParam("@物品名", SqlDbType.VarChar, 30, itemName),
+				SqlDBA.MakeInParam("@物品数量", SqlDbType.Int, 4, itemQuantity),
+				SqlDBA.MakeInParam("@物品属性", SqlDbType.VarChar, 100, itemAttributes),
+				SqlDBA.MakeInParam("@钱数", SqlDbType.VarChar, 30, moneyAmount),
+				SqlDBA.MakeInParam("@类型", SqlDbType.VarChar, 10, transactionType),
+				SqlDBA.MakeInParam("@fq", SqlDbType.VarChar, 30, regionId)
 			};
 			World.SqlPool.Enqueue(new DbPoolClass
 			{
@@ -783,25 +783,25 @@ public class xxjhClass
 	public static void 物品记录(string UserId, string UserName, string ToUserId, string ToUserName, double 全局ID, int 物品ID, string 物品名, int 物品数量, string 物品属性, double 钱数, string 类型, string 分区) => RecordItemTransaction(UserId, UserName, ToUserId, ToUserName, 全局ID, 物品ID, 物品名, 物品数量, 物品属性, 钱数, 类型, 分区);
 
 	// Ghi trạng thái khóa vật phẩm trong giao dịch để chống sử dụng đồng thời.
-	public static void RecordItemLock(string UserId, string UserName, string ToUserId, string ToUserName, double 全局ID, int 物品ID, string 物品名, int 物品数量, string 物品属性, double 秘钥, string 类型, string 分区)
+	public static void RecordItemLock(string userId, string userName, string targetUserId, string targetUserName, double globalItemId, int itemId, string itemName, int itemQuantity, string itemAttributes, double lockKey, string transactionType, string regionId)
 	{
 		if (World.LichSuKhoa == 1)
 		{
 			string sql = "INSExT  INTO  锁定记录  (UserId,UserName,ToUserId,ToUserName,全局ID,物品ID,物品名,物品数量,物品属性,秘钥,类型,分区)      VALUES      (@UserId,@UserName,@ToUserId,@ToUserName,@全局ID,@物品ID,@物品名,@物品数量,@物品属性,@秘钥,@类型,@fq)";
 			SqlParameter[] prams = new SqlParameter[12]
 			{
-				SqlDBA.MakeInParam("@UserId", SqlDbType.VarChar, 30, UserId),
-				SqlDBA.MakeInParam("@UserName", SqlDbType.VarChar, 30, UserName),
-				SqlDBA.MakeInParam("@ToUserId", SqlDbType.VarChar, 30, ToUserId),
-				SqlDBA.MakeInParam("@ToUserName", SqlDbType.VarChar, 30, ToUserName),
-				SqlDBA.MakeInParam("@全局ID", SqlDbType.VarChar, 30, 全局ID),
-				SqlDBA.MakeInParam("@物品ID", SqlDbType.VarChar, 30, 物品ID),
-				SqlDBA.MakeInParam("@物品名", SqlDbType.VarChar, 30, 物品名),
-				SqlDBA.MakeInParam("@物品数量", SqlDbType.Int, 4, 物品数量),
-				SqlDBA.MakeInParam("@物品属性", SqlDbType.VarChar, 100, 物品属性),
-				SqlDBA.MakeInParam("@秘钥", SqlDbType.VarChar, 30, 秘钥),
-				SqlDBA.MakeInParam("@类型", SqlDbType.VarChar, 10, 类型),
-				SqlDBA.MakeInParam("@fq", SqlDbType.VarChar, 30, 分区)
+				SqlDBA.MakeInParam("@UserId", SqlDbType.VarChar, 30, userId),
+				SqlDBA.MakeInParam("@UserName", SqlDbType.VarChar, 30, userName),
+				SqlDBA.MakeInParam("@ToUserId", SqlDbType.VarChar, 30, targetUserId),
+				SqlDBA.MakeInParam("@ToUserName", SqlDbType.VarChar, 30, targetUserName),
+				SqlDBA.MakeInParam("@全局ID", SqlDbType.VarChar, 30, globalItemId),
+				SqlDBA.MakeInParam("@物品ID", SqlDbType.VarChar, 30, itemId),
+				SqlDBA.MakeInParam("@物品名", SqlDbType.VarChar, 30, itemName),
+				SqlDBA.MakeInParam("@物品数量", SqlDbType.Int, 4, itemQuantity),
+				SqlDBA.MakeInParam("@物品属性", SqlDbType.VarChar, 100, itemAttributes),
+				SqlDBA.MakeInParam("@秘钥", SqlDbType.VarChar, 30, lockKey),
+				SqlDBA.MakeInParam("@类型", SqlDbType.VarChar, 10, transactionType),
+				SqlDBA.MakeInParam("@fq", SqlDbType.VarChar, 30, regionId)
 			};
 			World.SqlPool.Enqueue(new DbPoolClass
 			{

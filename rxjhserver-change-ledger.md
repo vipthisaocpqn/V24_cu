@@ -3061,3 +3061,4 @@ GS DB daily-task and guild-query caller migration II: moved remaining targeted c
 GS item-name caller migration I: replaced one Chinese getter caller with English `GetItemName`; no item layout, SQL/schema, protocol or packet changes.
 GS DB history parameter canonicalization I: renamed implementation parameters for currency/honor history; no persistence, protocol, packet or Lua contract changes.
 GS DB ranking/login parameter canonicalization II: renamed implementation parameters only; preserved Chinese wrappers, SQL/schema, protocol, packet and Lua surfaces.
+GS DB item transaction parameter canonicalization I: renamed transaction/lock implementation parameters only; SQL/schema/protocol/packet/Lua surfaces unchanged.
