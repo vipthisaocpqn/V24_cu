@@ -1147,18 +1147,17 @@ public class MissionClass : IDisposable
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp mười của nhân vật.
 	public void HandlePromotionTen(int missionId, int operationId, int missionStageId)
 	{
-		int 任务ID = missionId; int 操作ID = operationId; int 任务阶段ID = missionStageId;
-		switch (操作ID)
+		switch (operationId)
 		{
 		case 1:
 			if (Play.Player_Level < 150 || Play.Player_Job_leve != 9 || Play.Player_Zx == 0)
 			{
 				Play.SendSystemMessage("申请[升天五]转职必须是150级升天四。");
-				BuildMissionHint(任务ID, 10, 任务阶段ID);
+				BuildMissionHint(missionId, 10, missionStageId);
 			}
 			else
 			{
-				BuildMissionHint(任务ID, 11, 任务阶段ID);
+				BuildMissionHint(missionId, 11, missionStageId);
 			}
 			break;
 		case 2:
@@ -1172,8 +1171,8 @@ public class MissionClass : IDisposable
 			{
 				Play.ChangeCharacterClass(Play.Player_Zx, 10);
 				Play.SendJobChangeWeapon();
-				BuildMissionHint(任务ID, 21, 1);
-				SetMissionStage(任务ID, 1);
+				BuildMissionHint(missionId, 21, 1);
+				SetMissionStage(missionId, 1);
 				Play.GoddessSkillPoints += 10;
 				Play.SendTenthJobSkillBook(num);
 				Play.UpdatePlayerData(Play);
@@ -1189,22 +1188,22 @@ public class MissionClass : IDisposable
 			else
 			{
 				Play.SendSystemMessage("背包空位不足。");
-				BuildMissionHint(任务ID, 31, 任务阶段ID);
+				BuildMissionHint(missionId, 31, missionStageId);
 			}
 			break;
 		}
 		case 3:
-			BuildMissionHint(任务ID, 31, 任务阶段ID);
+			BuildMissionHint(missionId, 31, missionStageId);
 			break;
 		case 4:
-			if (Play.NhiemVu.ContainsKey(任务ID))
+			if (Play.NhiemVu.ContainsKey(missionId))
 			{
-				Play.NhiemVu.TryRemove(任务ID, out var _);
+				Play.NhiemVu.TryRemove(missionId, out var _);
 			}
-			BuildMissionHint(任务ID, 41, 任务阶段ID);
+			BuildMissionHint(missionId, 41, missionStageId);
 			break;
 		case 5:
-			BuildMissionHint(任务ID, 51, 任务阶段ID);
+			BuildMissionHint(missionId, 51, missionStageId);
 			break;
 		}
 	}
