@@ -1344,18 +1344,17 @@ public class MissionClass : IDisposable
 	// Nghiệp vụ: cập nhật phase hiện tại của nhiệm vụ nhân vật.
 	public void SetMissionStage(int missionId, int missionStageId)
 	{
-		int 任务ID = missionId; int 任务阶段ID = missionStageId;
-		if (Play.NhiemVu.TryGetValue(任务ID, out var value))
+		if (Play.NhiemVu.TryGetValue(missionId, out var value))
 		{
-			value.ActiveStageId = 任务阶段ID;
+			value.ActiveStageId = missionStageId;
 			return;
 		}
-		QuestDefinition 任务类2 = new QuestDefinition();
-		任务类2.ActiveQuestId = 任务ID;
-		任务类2.ActiveStageId = 任务阶段ID;
-		if (!Play.NhiemVu.ContainsKey(任务ID))
+		QuestDefinition questDefinition = new QuestDefinition();
+		questDefinition.ActiveQuestId = missionId;
+		questDefinition.ActiveStageId = missionStageId;
+		if (!Play.NhiemVu.ContainsKey(missionId))
 		{
-			Play.NhiemVu.TryAdd(任务ID, 任务类2);
+			Play.NhiemVu.TryAdd(missionId, questDefinition);
 		}
 	}
 
@@ -1363,20 +1362,19 @@ public class MissionClass : IDisposable
 	// Nghiệp vụ: xử lý nhánh bí mật của nhiệm vụ Ngưng Thần Châu.
 	public void HandleConcentrationOrbSecret(int missionId, int operationId, int missionStageId)
 	{
-		int 任务ID = missionId; int 操作ID = operationId; int 任务阶段ID = missionStageId;
-		if (任务阶段ID == 0)
+		if (missionStageId == 0)
 		{
-			switch (操作ID)
+			switch (operationId)
 			{
 			case 1:
-				BuildMissionHint(任务ID, 11, 任务阶段ID);
+				BuildMissionHint(missionId, 11, missionStageId);
 				break;
 			case 2:
-				BuildMissionHint(任务ID, 21, 任务阶段ID);
-				设置任务(任务ID, 1);
+				BuildMissionHint(missionId, 21, missionStageId);
+				设置任务(missionId, 1);
 				break;
 			case 3:
-				BuildMissionHint(任务ID, 31, 任务阶段ID);
+				BuildMissionHint(missionId, 31, missionStageId);
 				break;
 			}
 			return;
@@ -1411,7 +1409,7 @@ public class MissionClass : IDisposable
 		}
 		if (num == 0 || num2 == 0 || num3 == 0 || num4 == 0 || num5 == 0)
 		{
-			BuildMissionHint(任务ID, 12, 任务阶段ID);
+			BuildMissionHint(missionId, 12, missionStageId);
 			return;
 		}
 		for (int j = 0; j < 36; j++)
@@ -1438,8 +1436,8 @@ public class MissionClass : IDisposable
 			}
 		}
 		Play.AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000365), Play.GetInventoryEmptySlot(Play), BitConverter.GetBytes(1), new byte[60]);
-		BuildMissionHint(任务ID, 11, 2);
-		SetMissionStage(任务ID, 3);
+		BuildMissionHint(missionId, 11, 2);
+		SetMissionStage(missionId, 3);
 	}
 
 	// wrapper tương thích cho packet nhiệm vụ.

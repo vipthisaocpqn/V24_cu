@@ -3016,3 +3016,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 ### Entry 0YK - Batch BP
 - Migrated 20 Chinese local alias usages in `HandlePromotionEleven` to English parameters.
 - Preserved mission values and packet offsets; scope and collision audits completed.
+
+### Entry 0YL - Batch BQ
+- Migrated 20 Chinese local identifier usages in quest-state handlers.
+- Preserved quest IDs/stages and packet offsets; scope and collision audits completed.
