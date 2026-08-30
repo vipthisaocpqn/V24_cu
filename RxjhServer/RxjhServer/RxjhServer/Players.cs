@@ -2988,7 +2988,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				players.DanhSachTrangThaiThem = new ConcurrentDictionary<int, LoaiTrangThaiThem>();
 			}
 			int num6 = World.ChuKyThoiGianThuongKhiTuDanhAFK * 1000 * 60;
-			players.状态效果(BitConverter.GetBytes(num), 1, num6);
+			players.ApplyStatusEffect(BitConverter.GetBytes(num), 1, num6);
 			LoaiTrangThaiThem 追加状态类2 = new LoaiTrangThaiThem(players, num6, num, 0);
 			players.DanhSachTrangThaiThem.TryAdd(追加状态类2.FLD_PID, 追加状态类2);
 			switch (players.FLD_CapDoTinhYeu)
@@ -8182,7 +8182,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							}
 							LoaiTrangThaiThem 追加状态类3 = new LoaiTrangThaiThem(this, 900000, 1000000408, 1);
 							DanhSachTrangThaiThem.TryAdd(追加状态类3.FLD_PID, 追加状态类3);
-							状态效果(BitConverter.GetBytes(追加状态类3.FLD_PID), 1, 900000);
+							ApplyStatusEffect(BitConverter.GetBytes(追加状态类3.FLD_PID), 1, 900000);
 							addFLD_追加百分比_攻击(0.1);
 							UpdateSkillsAndStatus();
 							BroadcastPlayerData();
@@ -8198,7 +8198,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							}
 							LoaiTrangThaiThem 追加状态类4 = new LoaiTrangThaiThem(this, 900000, 1000000409, 1);
 							DanhSachTrangThaiThem.TryAdd(追加状态类4.FLD_PID, 追加状态类4);
-							状态效果(BitConverter.GetBytes(追加状态类4.FLD_PID), 1, 900000);
+							ApplyStatusEffect(BitConverter.GetBytes(追加状态类4.FLD_PID), 1, 900000);
 							base.NhanVatThemToiDa_HP += 500;
 							UpdateHealthManaSp();
 							UpdateSkillsAndStatus();
@@ -8215,7 +8215,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							}
 							LoaiTrangThaiThem 追加状态类6 = new LoaiTrangThaiThem(this, 900000, 1000000410, 1);
 							DanhSachTrangThaiThem.TryAdd(追加状态类6.FLD_PID, 追加状态类6);
-							状态效果(BitConverter.GetBytes(追加状态类6.FLD_PID), 1, 900000);
+							ApplyStatusEffect(BitConverter.GetBytes(追加状态类6.FLD_PID), 1, 900000);
 							base.NhanVatThemToiDa_MP += 500;
 							UpdateHealthManaSp();
 							UpdateSkillsAndStatus();
@@ -8236,7 +8236,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							}
 							LoaiTrangThaiThem 追加状态类7 = new LoaiTrangThaiThem(this, 900000, 1000000411, 1);
 							DanhSachTrangThaiThem.TryAdd(追加状态类7.FLD_PID, 追加状态类7);
-							状态效果(BitConverter.GetBytes(追加状态类7.FLD_PID), 1, 900000);
+							ApplyStatusEffect(BitConverter.GetBytes(追加状态类7.FLD_PID), 1, 900000);
 							addFLD_追加百分比_防御(0.1);
 							UpdateSkillsAndStatus();
 							BroadcastPlayerData();
@@ -8252,7 +8252,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							}
 							LoaiTrangThaiThem 追加状态类8 = new LoaiTrangThaiThem(this, 900000, 1000000412, 1);
 							DanhSachTrangThaiThem.TryAdd(追加状态类8.FLD_PID, 追加状态类8);
-							状态效果(BitConverter.GetBytes(追加状态类8.FLD_PID), 1, 900000);
+							ApplyStatusEffect(BitConverter.GetBytes(追加状态类8.FLD_PID), 1, 900000);
 							addFLD_追加百分比_攻击(0.05);
 							UpdateSkillsAndStatus();
 							BroadcastPlayerData();
@@ -8268,7 +8268,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							}
 							LoaiTrangThaiThem 追加状态类5 = new LoaiTrangThaiThem(this, 900000, 1000000413, 1);
 							DanhSachTrangThaiThem.TryAdd(追加状态类5.FLD_PID, 追加状态类5);
-							状态效果(BitConverter.GetBytes(追加状态类5.FLD_PID), 1, 900000);
+							ApplyStatusEffect(BitConverter.GetBytes(追加状态类5.FLD_PID), 1, 900000);
 							addFLD_追加百分比_防御(0.05);
 							UpdateSkillsAndStatus();
 							BroadcastPlayerData();
@@ -8284,7 +8284,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							}
 							LoaiTrangThaiThem 追加状态类2 = new LoaiTrangThaiThem(this, 900000, 1000000414, 1);
 							DanhSachTrangThaiThem.TryAdd(追加状态类2.FLD_PID, 追加状态类2);
-							状态效果(BitConverter.GetBytes(追加状态类2.FLD_PID), 1, 900000);
+							ApplyStatusEffect(BitConverter.GetBytes(追加状态类2.FLD_PID), 1, 900000);
 							base.FLD_NhanVat_ThemPhanTram_NeTranh += 0.05;
 							UpdateSkillsAndStatus();
 							BroadcastPlayerData();
@@ -8460,7 +8460,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类3 = new LoaiTrangThaiThem(this, 900000, 1000000408, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类3.FLD_PID, 追加状态类3);
-					状态效果(BitConverter.GetBytes(追加状态类3.FLD_PID), 1, 900000);
+					ApplyStatusEffect(BitConverter.GetBytes(追加状态类3.FLD_PID), 1, 900000);
 					addFLD_追加百分比_攻击(0.1);
 					UpdateSkillsAndStatus();
 							BroadcastPlayerData();
@@ -8476,7 +8476,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类4 = new LoaiTrangThaiThem(this, 900000, 1000000409, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类4.FLD_PID, 追加状态类4);
-					状态效果(BitConverter.GetBytes(追加状态类4.FLD_PID), 1, 900000);
+					ApplyStatusEffect(BitConverter.GetBytes(追加状态类4.FLD_PID), 1, 900000);
 					base.NhanVatThemToiDa_HP += 500;
 					UpdateHealthManaSp();
 					UpdateSkillsAndStatus();
@@ -8493,7 +8493,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类6 = new LoaiTrangThaiThem(this, 900000, 1000000410, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类6.FLD_PID, 追加状态类6);
-					状态效果(BitConverter.GetBytes(追加状态类6.FLD_PID), 1, 900000);
+					ApplyStatusEffect(BitConverter.GetBytes(追加状态类6.FLD_PID), 1, 900000);
 					base.NhanVatThemToiDa_MP += 500;
 					UpdateHealthManaSp();
 					UpdateSkillsAndStatus();
@@ -8514,7 +8514,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类7 = new LoaiTrangThaiThem(this, 900000, 1000000411, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类7.FLD_PID, 追加状态类7);
-					状态效果(BitConverter.GetBytes(追加状态类7.FLD_PID), 1, 900000);
+					ApplyStatusEffect(BitConverter.GetBytes(追加状态类7.FLD_PID), 1, 900000);
 					addFLD_追加百分比_防御(0.1);
 					UpdateSkillsAndStatus();
 							BroadcastPlayerData();
@@ -8530,7 +8530,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类8 = new LoaiTrangThaiThem(this, 900000, 1000000412, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类8.FLD_PID, 追加状态类8);
-					状态效果(BitConverter.GetBytes(追加状态类8.FLD_PID), 1, 900000);
+					ApplyStatusEffect(BitConverter.GetBytes(追加状态类8.FLD_PID), 1, 900000);
 					addFLD_追加百分比_攻击(0.05);
 					UpdateSkillsAndStatus();
 							BroadcastPlayerData();
@@ -8546,7 +8546,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类5 = new LoaiTrangThaiThem(this, 900000, 1000000413, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类5.FLD_PID, 追加状态类5);
-					状态效果(BitConverter.GetBytes(追加状态类5.FLD_PID), 1, 900000);
+					ApplyStatusEffect(BitConverter.GetBytes(追加状态类5.FLD_PID), 1, 900000);
 					addFLD_追加百分比_防御(0.05);
 					UpdateSkillsAndStatus();
 							BroadcastPlayerData();
@@ -8562,7 +8562,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类2 = new LoaiTrangThaiThem(this, 900000, 1000000414, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类2.FLD_PID, 追加状态类2);
-					状态效果(BitConverter.GetBytes(追加状态类2.FLD_PID), 1, 900000);
+					ApplyStatusEffect(BitConverter.GetBytes(追加状态类2.FLD_PID), 1, 900000);
 					base.FLD_NhanVat_ThemPhanTram_NeTranh += 0.05;
 					UpdateSkillsAndStatus();
 							BroadcastPlayerData();
@@ -9068,7 +9068,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem = new ConcurrentDictionary<int, LoaiTrangThaiThem>();
 					}
-					状态效果(BitConverter.GetBytes(num10), 1, 1790000);
+					ApplyStatusEffect(BitConverter.GetBytes(num10), 1, 1790000);
 					LoaiTrangThaiThem 追加状态类2 = new LoaiTrangThaiThem(this, 1790000, num10, 0);
 					DanhSachTrangThaiThem.TryAdd(追加状态类2.FLD_PID, 追加状态类2);
 					switch (FLD_CapDoTinhYeu)
@@ -12444,7 +12444,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				LoaiTrangThaiThem 追加状态类2 = new LoaiTrangThaiThem(this, 864000000, 900000201, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类2.FLD_PID, 追加状态类2);
-				状态效果(BitConverter.GetBytes(900000201), 1, 864000000);
+				ApplyStatusEffect(BitConverter.GetBytes(900000201), 1, 864000000);
 				UpdateHealthManaSp();
 				UpdateSkillsAndStatus();
 				CalculateCharacterEquipmentData();
@@ -12469,7 +12469,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				LoaiTrangThaiThem 追加状态类3 = new LoaiTrangThaiThem(this, 864000000, 900000202, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类3.FLD_PID, 追加状态类3);
-				状态效果(BitConverter.GetBytes(900000202), 1, 864000000);
+				ApplyStatusEffect(BitConverter.GetBytes(900000202), 1, 864000000);
 				UpdateHealthManaSp();
 				UpdateSkillsAndStatus();
 				CalculateCharacterEquipmentData();
@@ -12494,7 +12494,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				LoaiTrangThaiThem 追加状态类4 = new LoaiTrangThaiThem(this, 864000000, 900000203, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类4.FLD_PID, 追加状态类4);
-				状态效果(BitConverter.GetBytes(900000203), 1, 864000000);
+				ApplyStatusEffect(BitConverter.GetBytes(900000203), 1, 864000000);
 				UpdateHealthManaSp();
 				UpdateSkillsAndStatus();
 				CalculateCharacterEquipmentData();
@@ -12522,7 +12522,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				LoaiTrangThaiThem 追加状态类5 = new LoaiTrangThaiThem(this, 864000000, 900000204, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类5.FLD_PID, 追加状态类5);
-				状态效果(BitConverter.GetBytes(900000204), 1, 864000000);
+				ApplyStatusEffect(BitConverter.GetBytes(900000204), 1, 864000000);
 				UpdateHealthManaSp();
 				UpdateSkillsAndStatus();
 				CalculateCharacterEquipmentData();
@@ -12598,7 +12598,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[1000000675].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(1000000672), 1, 864000000);
+					ApplyStatusEffect(BitConverter.GetBytes(1000000672), 1, 864000000);
 					LoaiTrangThaiThem 追加状态类2 = new LoaiTrangThaiThem(this, 864000000, 1000000672, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类2.FLD_PID, 追加状态类2);
 					base.FLD_CuongHoa_Them_AT = int.Parse(World.全套强12增加属性[0]);
@@ -12623,7 +12623,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[1000000675].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(1000000673), 1, 864000000);
+					ApplyStatusEffect(BitConverter.GetBytes(1000000673), 1, 864000000);
 					LoaiTrangThaiThem 追加状态类3 = new LoaiTrangThaiThem(this, 864000000, 1000000673, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类3.FLD_PID, 追加状态类3);
 					base.FLD_CuongHoa_Them_AT = int.Parse(World.全套强13增加属性[0]);
@@ -12648,7 +12648,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[1000000675].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(1000000674), 1, 864000000);
+					ApplyStatusEffect(BitConverter.GetBytes(1000000674), 1, 864000000);
 					LoaiTrangThaiThem 追加状态类4 = new LoaiTrangThaiThem(this, 864000000, 1000000674, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类4.FLD_PID, 追加状态类4);
 					base.FLD_CuongHoa_Them_AT = int.Parse(World.全套强14增加属性[0]);
@@ -12673,7 +12673,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[1000000675].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(1000000675), 1, 864000000);
+					ApplyStatusEffect(BitConverter.GetBytes(1000000675), 1, 864000000);
 					LoaiTrangThaiThem 追加状态类5 = new LoaiTrangThaiThem(this, 864000000, 1000000675, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类5.FLD_PID, 追加状态类5);
 					base.FLD_CuongHoa_Them_AT = int.Parse(World.全套强15增加属性[0]);
@@ -14834,7 +14834,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类30 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类30.FLD_PID, 追加状态类30);
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					base.FLD_NhanVat_Them_TanCong += 60;
 					base.FLD_NhanVat_Them_PhongThu += 60;
 					base.NhanVatThemToiDa_HP += 300;
@@ -14860,7 +14860,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类41 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类41.FLD_PID, 追加状态类41);
 					base.FLD_NhanVat_Them_KyNangTheoPhanTram += 0.5;
@@ -14890,7 +14890,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类8 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类8.FLD_PID, 追加状态类8);
 					base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.2;
@@ -14904,7 +14904,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类66 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类66.FLD_PID, 追加状态类66);
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					base.FLD_NhanVat_Them_TanCong += 100;
 					base.FLD_NhanVat_Them_PhongThu += 100;
 					base.NhanVatThemToiDa_HP += 500;
@@ -14916,7 +14916,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类44 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类44.FLD_PID, 追加状态类44);
 					base.FLD_NhanVat_Them_KyNangTheoPhanTram += 1.0;
@@ -14930,7 +14930,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类34 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类34.FLD_PID, 追加状态类34);
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					base.NhanVatThemToiDa_HP += 100;
 					break;
 				}
@@ -14942,7 +14942,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类74 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类74.FLD_PID, 追加状态类74);
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					base.NhanVatThemToiDa_HP += 50;
 					break;
 				}
@@ -14954,7 +14954,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类63 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类63.FLD_PID, 追加状态类63);
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					base.NhanVatThemToiDa_HP += 100;
 					base.NhanVatThemToiDa_MP += 100;
 					break;
@@ -14967,7 +14967,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类19 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类19.FLD_PID, 追加状态类19);
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					base.FLD_ThemPhanTram_MP_Max += 0.05;
 					break;
 				}
@@ -14979,7 +14979,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类78 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类78.FLD_PID, 追加状态类78);
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					base.FLD_ThemPhanTram_HP_Max += 0.05;
 					break;
 				}
@@ -14991,7 +14991,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类59 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类59.FLD_PID, 追加状态类59);
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					addFLD_追加百分比_攻击(0.1);
 					break;
 				}
@@ -15003,7 +15003,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类56 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类56.FLD_PID, 追加状态类56);
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					base.NhanVatThemToiDa_HP += 500;
 					break;
 				}
@@ -15015,7 +15015,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类21 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类21.FLD_PID, 追加状态类21);
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					base.NhanVatThemToiDa_MP += 500;
 					break;
 				}
@@ -15027,7 +15027,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类10 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类10.FLD_PID, 追加状态类10);
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					addFLD_追加百分比_防御(0.1);
 					break;
 				}
@@ -15039,7 +15039,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类76 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类76.FLD_PID, 追加状态类76);
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					addFLD_追加百分比_攻击(0.05);
 					break;
 				}
@@ -15051,7 +15051,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类72 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类72.FLD_PID, 追加状态类72);
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					addFLD_追加百分比_防御(0.05);
 					break;
 				}
@@ -15063,7 +15063,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类52 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类52.FLD_PID, 追加状态类52);
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					base.FLD_NhanVat_ThemPhanTram_NeTranh += 0.05;
 					break;
 				}
@@ -15075,7 +15075,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类47 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类47.FLD_PID, 追加状态类47);
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					break;
 				}
 				case 1007000014:
@@ -15084,7 +15084,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类27 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类27.FLD_PID, 追加状态类27);
 					base.NhanVatThemToiDa_HP += 700;
@@ -15096,7 +15096,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类22 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类22.FLD_PID, 追加状态类22);
 					base.NhanVatThemToiDa_HP += 300;
@@ -15108,7 +15108,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类7 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类7.FLD_PID, 追加状态类7);
 					base.NhanVatThemToiDa_HP += 500;
@@ -15120,7 +15120,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类3 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类3.FLD_PID, 追加状态类3);
 					base.NhanVatThemToiDa_HP += 700;
@@ -15132,7 +15132,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类68 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类68.FLD_PID, 追加状态类68);
 					base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.1;
@@ -15144,7 +15144,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类65 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类65.FLD_PID, 追加状态类65);
 					addFLD_追加百分比_攻击(0.1);
@@ -15156,7 +15156,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类57 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类57.FLD_PID, 追加状态类57);
 					addFLD_追加百分比_防御(0.1);
@@ -15168,7 +15168,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类50 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类50.FLD_PID, 追加状态类50);
 					addFLD_装备_追加_武器_强化(2);
@@ -15180,7 +15180,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类38 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类38.FLD_PID, 追加状态类38);
 					addFLD_装备_追加_防具_强化(1);
@@ -15192,7 +15192,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类35 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类35.FLD_PID, 追加状态类35);
 					base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.2;
@@ -15204,7 +15204,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类24 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类24.FLD_PID, 追加状态类24);
 					TruySatThemQuaiVatTanCong += 100;
@@ -15217,7 +15217,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类15 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类15.FLD_PID, 追加状态类15);
 					base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.3;
@@ -15229,7 +15229,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类13 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类13.FLD_PID, 追加状态类13);
 					base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.4;
@@ -15241,7 +15241,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类81 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类81.FLD_PID, 追加状态类81);
 					base.FLD_ThemPhanTram_HP_Max += 0.08;
@@ -15253,7 +15253,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类79 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类79.FLD_PID, 追加状态类79);
 					addFLD_追加百分比_攻击(0.08);
@@ -15265,7 +15265,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类71 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类71.FLD_PID, 追加状态类71);
 					addFLD_追加百分比_防御(0.08);
@@ -15277,7 +15277,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类69 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类69.FLD_PID, 追加状态类69);
 					base.FLD_NhanVat_PhanTramPhongThuVoCong += 0.1;
@@ -15289,10 +15289,10 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类62 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类62.FLD_PID, 追加状态类62);
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					break;
 				}
 				case 1008000160:
@@ -15301,10 +15301,10 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类60 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类60.FLD_PID, 追加状态类60);
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					break;
 				}
 				case 1008000188:
@@ -15313,7 +15313,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[1008000188].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类54 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类54.FLD_PID, 追加状态类54);
 					addFLD_追加百分比_攻击(0.15);
@@ -15327,7 +15327,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (!YeuHoaVaCoXanh)
 					{
 						YeuHoaVaCoXanh = true;
-						状态效果(BitConverter.GetBytes(num), 1, num2);
+						ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 						LoaiTrangThaiThem 追加状态类49 = new LoaiTrangThaiThem(this, num2, num, 1);
 						DanhSachTrangThaiThem.TryAdd(追加状态类49.FLD_PID, 追加状态类49);
 						base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.05;
@@ -15341,7 +15341,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (!YeuHoaVaCoXanh)
 					{
 						YeuHoaVaCoXanh = true;
-						状态效果(BitConverter.GetBytes(num), 1, num2);
+						ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 						LoaiTrangThaiThem 追加状态类46 = new LoaiTrangThaiThem(this, num2, num, 1);
 						DanhSachTrangThaiThem.TryAdd(追加状态类46.FLD_PID, 追加状态类46);
 						base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.05;
@@ -15355,7 +15355,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (!YeuHoaVaCoXanh)
 					{
 						YeuHoaVaCoXanh = true;
-						状态效果(BitConverter.GetBytes(num), 1, num2);
+						ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 						LoaiTrangThaiThem 追加状态类43 = new LoaiTrangThaiThem(this, num2, num, 1);
 						DanhSachTrangThaiThem.TryAdd(追加状态类43.FLD_PID, 追加状态类43);
 						base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.1;
@@ -15369,7 +15369,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (!YeuHoaVaCoXanh)
 					{
 						YeuHoaVaCoXanh = true;
-						状态效果(BitConverter.GetBytes(num), 1, num2);
+						ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 						LoaiTrangThaiThem 追加状态类40 = new LoaiTrangThaiThem(this, num2, num, 1);
 						DanhSachTrangThaiThem.TryAdd(追加状态类40.FLD_PID, 追加状态类40);
 						base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.1;
@@ -15385,7 +15385,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类36 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类36.FLD_PID, 追加状态类36);
 					base.NhanVatThemToiDa_HP += 300;
@@ -15400,7 +15400,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类33 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类33.FLD_PID, 追加状态类33);
 					base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 1.0;
@@ -15410,7 +15410,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (!YeuHoaVaCoXanh)
 					{
 						YeuHoaVaCoXanh = true;
-						状态效果(BitConverter.GetBytes(num), 1, num2);
+						ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 						LoaiTrangThaiThem 追加状态类31 = new LoaiTrangThaiThem(this, num2, num, 1);
 						DanhSachTrangThaiThem.TryAdd(追加状态类31.FLD_PID, 追加状态类31);
 						base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.05;
@@ -15423,7 +15423,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (!YeuHoaVaCoXanh)
 					{
 						YeuHoaVaCoXanh = true;
-						状态效果(BitConverter.GetBytes(num), 1, num2);
+						ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 						LoaiTrangThaiThem 追加状态类28 = new LoaiTrangThaiThem(this, num2, num, 1);
 						DanhSachTrangThaiThem.TryAdd(追加状态类28.FLD_PID, 追加状态类28);
 						base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.05;
@@ -15436,7 +15436,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (!YeuHoaVaCoXanh)
 					{
 						YeuHoaVaCoXanh = true;
-						状态效果(BitConverter.GetBytes(num), 1, num2);
+						ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 						LoaiTrangThaiThem 追加状态类25 = new LoaiTrangThaiThem(this, num2, num, 1);
 						DanhSachTrangThaiThem.TryAdd(追加状态类25.FLD_PID, 追加状态类25);
 						base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.05;
@@ -15451,7 +15451,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类18 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类18.FLD_PID, 追加状态类18);
 					addFLD_追加百分比_攻击(0.2);
@@ -15467,7 +15467,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类16 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类16.FLD_PID, 追加状态类16);
 					base.NhanVatThemToiDa_HP += 300;
@@ -15482,7 +15482,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类11 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类11.FLD_PID, 追加状态类11);
 					base.NhanVatThemToiDa_HP += 700;
@@ -15499,7 +15499,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类5 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类5.FLD_PID, 追加状态类5);
 					base.NhanVatThemToiDa_HP += 700;
@@ -15514,7 +15514,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类80 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类80.FLD_PID, 追加状态类80);
 					base.NhanVatThemToiDa_HP += 1000;
@@ -15531,7 +15531,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类77 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类77.FLD_PID, 追加状态类77);
 					base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 1.0;
@@ -15544,7 +15544,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (!YeuHoaVaCoXanh)
 					{
 						YeuHoaVaCoXanh = true;
-						状态效果(BitConverter.GetBytes(num), 1, num2);
+						ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 						LoaiTrangThaiThem 追加状态类75 = new LoaiTrangThaiThem(this, num2, num, 1);
 						DanhSachTrangThaiThem.TryAdd(追加状态类75.FLD_PID, 追加状态类75);
 						base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.05;
@@ -15558,7 +15558,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (!YeuHoaVaCoXanh)
 					{
 						YeuHoaVaCoXanh = true;
-						状态效果(BitConverter.GetBytes(num), 1, num2);
+						ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 						LoaiTrangThaiThem 追加状态类73 = new LoaiTrangThaiThem(this, num2, num, 1);
 						DanhSachTrangThaiThem.TryAdd(追加状态类73.FLD_PID, 追加状态类73);
 						base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.05;
@@ -15574,7 +15574,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类70 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类70.FLD_PID, 追加状态类70);
 					base.FLD_NhanVat_Them_PhongThu += 30;
@@ -15590,7 +15590,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类67 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类67.FLD_PID, 追加状态类67);
 					base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 1.5;
@@ -15602,7 +15602,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类64 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类64.FLD_PID, 追加状态类64);
 					base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.4;
@@ -15614,7 +15614,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类61 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类61.FLD_PID, 追加状态类61);
 					base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.4;
@@ -15626,7 +15626,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类58 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类58.FLD_PID, 追加状态类58);
 					base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 1.0;
@@ -15638,7 +15638,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类55 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类55.FLD_PID, 追加状态类55);
 					base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 1.0;
@@ -15648,7 +15648,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (!YeuHoaVaCoXanh)
 					{
 						YeuHoaVaCoXanh = true;
-						状态效果(BitConverter.GetBytes(num), 1, num2);
+						ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 						LoaiTrangThaiThem 追加状态类53 = new LoaiTrangThaiThem(this, num2, num, 1);
 						DanhSachTrangThaiThem.TryAdd(追加状态类53.FLD_PID, 追加状态类53);
 						base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.1;
@@ -15663,7 +15663,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (!YeuHoaVaCoXanh)
 					{
 						YeuHoaVaCoXanh = true;
-						状态效果(BitConverter.GetBytes(num), 1, num2);
+						ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 						LoaiTrangThaiThem 追加状态类51 = new LoaiTrangThaiThem(this, num2, num, 1);
 						DanhSachTrangThaiThem.TryAdd(追加状态类51.FLD_PID, 追加状态类51);
 						base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.1;
@@ -15682,7 +15682,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类48 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类48.FLD_PID, 追加状态类48);
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 3.0;
 					break;
 				}
@@ -15692,7 +15692,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类45 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类45.FLD_PID, 追加状态类45);
 					base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 1.5;
@@ -15706,7 +15706,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类42 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类42.FLD_PID, 追加状态类42);
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					base.FLD_NhanVat_Them_TanCong += 30;
 					base.FLD_NhanVat_Them_PhongThu += 30;
 					base.NhanVatThemToiDa_HP += 300;
@@ -15721,7 +15721,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类39 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类39.FLD_PID, 追加状态类39);
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 1.5;
 					break;
 				}
@@ -15729,7 +15729,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (!YeuHoaVaCoXanh)
 					{
 						YeuHoaVaCoXanh = true;
-						状态效果(BitConverter.GetBytes(num), 1, num2);
+						ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 						LoaiTrangThaiThem 追加状态类37 = new LoaiTrangThaiThem(this, num2, num, 1);
 						DanhSachTrangThaiThem.TryAdd(追加状态类37.FLD_PID, 追加状态类37);
 						base.NhanVatThemToiDa_HP += 500;
@@ -15749,7 +15749,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						LoaiTrangThaiThem 追加状态类32 = new LoaiTrangThaiThem(this, num2, num, 1);
 						DanhSachTrangThaiThem.TryAdd(追加状态类32.FLD_PID, 追加状态类32);
-						状态效果(BitConverter.GetBytes(num), 1, num2);
+						ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 						Thuoc_Them_TrangSuc_CuongHoa += num - 1008001155;
 						CalculateCharacterEquipmentData();
 						UpdateSkillsAndStatus();
@@ -15772,7 +15772,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类29 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类29.FLD_PID, 追加状态类29);
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					break;
 				}
 				case 1008000569:
@@ -15781,7 +15781,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类26 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类26.FLD_PID, 追加状态类26);
 					base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 2.0;
@@ -15799,7 +15799,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类23 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类23.FLD_PID, 追加状态类23);
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					break;
 				}
 				case 1008001182:
@@ -15813,7 +15813,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类20 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类20.FLD_PID, 追加状态类20);
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					break;
 				}
 				case 1008001513:
@@ -15824,7 +15824,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类17 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类17.FLD_PID, 追加状态类17);
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					break;
 				}
 				case 1008002585:
@@ -15837,14 +15837,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类14 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类14.FLD_PID, 追加状态类14);
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					break;
 				}
 				case 1008001112:
 					if (!YeuHoaVaCoXanh)
 					{
 						YeuHoaVaCoXanh = true;
-						状态效果(BitConverter.GetBytes(num), 1, num2);
+						ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 						LoaiTrangThaiThem 追加状态类12 = new LoaiTrangThaiThem(this, num2, num, 1);
 						DanhSachTrangThaiThem.TryAdd(追加状态类12.FLD_PID, 追加状态类12);
 						base.NhanVatThemToiDa_HP += 800;
@@ -15862,7 +15862,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类9 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类9.FLD_PID, 追加状态类9);
 					base.NhanVatThemToiDa_HP += 1000;
@@ -15877,7 +15877,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem[num].ClearAdditionalStatus();
 					}
-					状态效果(BitConverter.GetBytes(num), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 					LoaiTrangThaiThem 追加状态类6 = new LoaiTrangThaiThem(this, num2, num, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类6.FLD_PID, 追加状态类6);
 					addFLD_追加百分比_攻击(0.28);
@@ -15895,7 +15895,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (!YeuHoaVaCoXanh)
 					{
 						YeuHoaVaCoXanh = true;
-						状态效果(BitConverter.GetBytes(num), 1, num2);
+						ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 						LoaiTrangThaiThem 追加状态类4 = new LoaiTrangThaiThem(this, num2, num, 1);
 						DanhSachTrangThaiThem.TryAdd(追加状态类4.FLD_PID, 追加状态类4);
 						base.FLD_NhanVat_Them_TanCong += 100;
@@ -15912,7 +15912,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (!YeuHoaVaCoXanh)
 					{
 						YeuHoaVaCoXanh = true;
-						状态效果(BitConverter.GetBytes(num), 1, num2);
+						ApplyStatusEffect(BitConverter.GetBytes(num), 1, num2);
 						LoaiTrangThaiThem 追加状态类2 = new LoaiTrangThaiThem(this, num2, num, 1);
 						DanhSachTrangThaiThem.TryAdd(追加状态类2.FLD_PID, 追加状态类2);
 						base.FLD_NhanVat_Them_TanCong += 100;
@@ -31755,7 +31755,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					int num10 = World.安全挂机时间 * 60000;
 					LoaiTrangThaiThem 追加状态类2 = new LoaiTrangThaiThem(this, num10, 900000619, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类2.FLD_PID, 追加状态类2);
-					状态效果(BitConverter.GetBytes(900000619), 1, num10);
+					ApplyStatusEffect(BitConverter.GetBytes(900000619), 1, num10);
 					CheDoAnToan = 1;
 					SendSystemMessage("恭喜你,安全模式开启成功,请放心挂 机。");
 					UpdateSkillsAndStatus();
@@ -34140,7 +34140,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					LoaiTrangThaiThem 追加状态类2 = new LoaiTrangThaiThem(this, 864000000.0, 1008000387.0, 1.0);
 					DanhSachTrangThaiThem.TryAdd(追加状态类2.FLD_PID, 追加状态类2);
-					状态效果(BitConverter.GetBytes(1008000387), 1, 864000000);
+					ApplyStatusEffect(BitConverter.GetBytes(1008000387), 1, 864000000);
 					base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.5;
 					UpdateHealthManaSp();
 					UpdateSkillsAndStatus();
@@ -34159,7 +34159,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							long num2 = (ticks - ticks2) / 10000;
 							LoaiTrangThaiThem 追加状态类3 = new LoaiTrangThaiThem(this, num2, 900000047.0, 1.0);
 							DanhSachTrangThaiThem.TryAdd(追加状态类3.FLD_PID, 追加状态类3);
-							状态效果(BitConverter.GetBytes(900000047), 1, (int)num2);
+							ApplyStatusEffect(BitConverter.GetBytes(900000047), 1, (int)num2);
 							base.FLD_NhanVat_Them_TanCong += 100;
 							base.FLD_NhanVat_Them_PhongThu += 100;
 							base.NhanVatThemToiDa_HP += 500;
@@ -34179,7 +34179,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							long num3 = (ticks3 - ticks4) / 10000;
 							LoaiTrangThaiThem 追加状态类4 = new LoaiTrangThaiThem(this, num3, 900000046.0, 1.0);
 							DanhSachTrangThaiThem.TryAdd(追加状态类4.FLD_PID, 追加状态类4);
-							状态效果(BitConverter.GetBytes(900000046), 1, (int)num3);
+							ApplyStatusEffect(BitConverter.GetBytes(900000046), 1, (int)num3);
 							base.FLD_NhanVat_Them_TanCong += 60;
 							base.FLD_NhanVat_Them_PhongThu += 60;
 							base.NhanVatThemToiDa_HP += 300;
@@ -35339,7 +35339,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					LoaiTrangThaiThem 追加状态类2 = new LoaiTrangThaiThem(this, 864000000.0, 1008000387.0, 1.0);
 					DanhSachTrangThaiThem.TryAdd(追加状态类2.FLD_PID, 追加状态类2);
-					状态效果(BitConverter.GetBytes(1008000387), 1, 864000000);
+					ApplyStatusEffect(BitConverter.GetBytes(1008000387), 1, 864000000);
 					base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.5;
 					UpdateHealthManaSp();
 					UpdateSkillsAndStatus();
@@ -35358,7 +35358,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							long num2 = (ticks - ticks2) / 10000;
 							LoaiTrangThaiThem 追加状态类3 = new LoaiTrangThaiThem(this, num2, 900000047.0, 1.0);
 							DanhSachTrangThaiThem.TryAdd(追加状态类3.FLD_PID, 追加状态类3);
-							状态效果(BitConverter.GetBytes(900000047), 1, (int)num2);
+							ApplyStatusEffect(BitConverter.GetBytes(900000047), 1, (int)num2);
 							base.FLD_NhanVat_Them_TanCong += 100;
 							base.FLD_NhanVat_Them_PhongThu += 100;
 							base.NhanVatThemToiDa_HP += 500;
@@ -35378,7 +35378,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							long num3 = (ticks3 - ticks4) / 10000;
 							LoaiTrangThaiThem 追加状态类4 = new LoaiTrangThaiThem(this, num3, 900000046.0, 1.0);
 							DanhSachTrangThaiThem.TryAdd(追加状态类4.FLD_PID, 追加状态类4);
-							状态效果(BitConverter.GetBytes(900000046), 1, (int)num3);
+							ApplyStatusEffect(BitConverter.GetBytes(900000046), 1, (int)num3);
 							base.FLD_NhanVat_Them_TanCong += 60;
 							base.FLD_NhanVat_Them_PhongThu += 60;
 							base.NhanVatThemToiDa_HP += 300;
@@ -39290,7 +39290,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					LoaiTrangThaiThem 追加状态类2 = new LoaiTrangThaiThem(this, 864000000.0, 1008000387.0, 1.0);
 					DanhSachTrangThaiThem.TryAdd(追加状态类2.FLD_PID, 追加状态类2);
-					状态效果(BitConverter.GetBytes(1008000387), 1, 864000000);
+					ApplyStatusEffect(BitConverter.GetBytes(1008000387), 1, 864000000);
 					base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.5;
 					UpdateHealthManaSp();
 					UpdateSkillsAndStatus();
@@ -39309,7 +39309,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							long num2 = (ticks - ticks2) / 10000;
 							LoaiTrangThaiThem 追加状态类3 = new LoaiTrangThaiThem(this, num2, 900000047.0, 1.0);
 							DanhSachTrangThaiThem.TryAdd(追加状态类3.FLD_PID, 追加状态类3);
-							状态效果(BitConverter.GetBytes(900000047), 1, (int)num2);
+							ApplyStatusEffect(BitConverter.GetBytes(900000047), 1, (int)num2);
 							base.FLD_NhanVat_Them_TanCong += 100;
 							base.FLD_NhanVat_Them_PhongThu += 100;
 							base.NhanVatThemToiDa_HP += 500;
@@ -39329,7 +39329,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							long num3 = (ticks3 - ticks4) / 10000;
 							LoaiTrangThaiThem 追加状态类4 = new LoaiTrangThaiThem(this, num3, 900000046.0, 1.0);
 							DanhSachTrangThaiThem.TryAdd(追加状态类4.FLD_PID, 追加状态类4);
-							状态效果(BitConverter.GetBytes(900000046), 1, (int)num3);
+							ApplyStatusEffect(BitConverter.GetBytes(900000046), 1, (int)num3);
 							base.FLD_NhanVat_Them_TanCong += 60;
 							base.FLD_NhanVat_Them_PhongThu += 60;
 							base.NhanVatThemToiDa_HP += 300;
@@ -42707,7 +42707,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类2 = new LoaiTrangThaiThem(this, base.弓_流星三矢时间, 700047.0, 1.0);
 					DanhSachTrangThaiThem.TryAdd(追加状态类2.FLD_PID, 追加状态类2);
-					状态效果(BitConverter.GetBytes(700047), 1, (int)base.弓_流星三矢时间);
+					ApplyStatusEffect(BitConverter.GetBytes(700047), 1, (int)base.弓_流星三矢时间);
 					UpdateSkillsAndStatus();
 					if (DanhSachTrangThaiThem.ContainsKey(700047))
 					{
@@ -42877,7 +42877,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						int num22 = xNG.Next(900401, 900404);
 						LoaiTrangThaiThem value3 = new LoaiTrangThaiThem(this, 10000, num22, 0);
 						DanhSachTrangThaiThem.TryAdd(num22, value3);
-						状态效果(BitConverter.GetBytes(num22), 1, 10000);
+						ApplyStatusEffect(BitConverter.GetBytes(num22), 1, 10000);
 						UpdatePlayerData(this);
 					}
 				}
@@ -43693,7 +43693,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						LoaiTrangThaiThem 追加状态类2 = new LoaiTrangThaiThem(this, base.弓_流星三矢时间, 700047.0, 1.0);
 						DanhSachTrangThaiThem.TryAdd(追加状态类2.FLD_PID, 追加状态类2);
-						状态效果(BitConverter.GetBytes(700047), 1, (int)base.弓_流星三矢时间);
+						ApplyStatusEffect(BitConverter.GetBytes(700047), 1, (int)base.弓_流星三矢时间);
 						UpdateSkillsAndStatus();
 						if (DanhSachTrangThaiThem.ContainsKey(700047))
 						{
@@ -43869,7 +43869,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							int num59 = xNG.Next(900401, 900404);
 							LoaiTrangThaiThem value3 = new LoaiTrangThaiThem(this, 10000, num59, 0);
 							DanhSachTrangThaiThem.TryAdd(num59, value3);
-							状态效果(BitConverter.GetBytes(num59), 1, 10000);
+							ApplyStatusEffect(BitConverter.GetBytes(num59), 1, 10000);
 							UpdatePlayerData(this);
 						}
 					}
@@ -44210,7 +44210,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							value.ThoiGianChoPhatDongKyNangBang = DateTime.Now;
 							LoaiTrangThaiThem value8 = new LoaiTrangThaiThem(value, 5000, 700574, 0);
 							value.DanhSachTrangThaiThem.TryAdd(700574, value8);
-							value.状态效果(BitConverter.GetBytes(700574), 1, 5000);
+							value.ApplyStatusEffect(BitConverter.GetBytes(700574), 1, 5000);
 						}
 						if (value.GetAddState(700574))
 						{
@@ -44257,7 +44257,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								LoaiTrangThaiThem 追加状态类3 = new LoaiTrangThaiThem(this, 3000, 1008001198, 0);
 								value.DanhSachTrangThaiThem.TryAdd(追加状态类3.FLD_PID, 追加状态类3);
 								value.FLD_NhanVat_ThemPhanTram_NeTranh += 0.1;
-								value.状态效果(BitConverter.GetBytes(1008001198), 1, 3000);
+								value.ApplyStatusEffect(BitConverter.GetBytes(1008001198), 1, 3000);
 								value.UpdateSkillsAndStatus();
 							}
 						}
@@ -44349,7 +44349,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							LoaiTrangThaiThem value10 = new LoaiTrangThaiThem(value, 1500, 1008002012, 0);
 							value.DanhSachTrangThaiThem.TryAdd(1008002012, value10);
-							value.状态效果(BitConverter.GetBytes(1008002012), 1, 1500);
+							value.ApplyStatusEffect(BitConverter.GetBytes(1008002012), 1, 1500);
 							value.UpdatePlayerData(value);
 							value.BroadcastPlayerData();
 							value.吃药时间 = DateTime.Now.AddSeconds(1.5);
@@ -44649,7 +44649,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					DanhSachTrangThaiThem.TryAdd(追加状态类2.FLD_PID, 追加状态类2);
 					addFLD_追加百分比_防御(0.1);
 					base.FLD_NhanVat_KhiCong_PhanTramSucTanCongVoCong += 0.3;
-					状态效果(BitConverter.GetBytes(700310), 1, 10000);
+					ApplyStatusEffect(BitConverter.GetBytes(700310), 1, 10000);
 					UpdateSkillsAndStatus();
 				}
 			}
@@ -44928,7 +44928,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						LoaiTrangThaiThem value6 = new LoaiTrangThaiThem(this, 10000, num27, 0);
 						DanhSachTrangThaiThem.TryAdd(num27, value6);
-						状态效果(BitConverter.GetBytes(num27), 1, 10000);
+						ApplyStatusEffect(BitConverter.GetBytes(num27), 1, 10000);
 						UpdatePlayerData(this);
 					}
 				}
@@ -46045,7 +46045,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							}
 							LoaiTrangThaiThem value7 = new LoaiTrangThaiThem(this, 10000, num64, 0);
 							DanhSachTrangThaiThem.TryAdd(num64, value7);
-							状态效果(BitConverter.GetBytes(num64), 1, 10000);
+							ApplyStatusEffect(BitConverter.GetBytes(num64), 1, 10000);
 							UpdatePlayerData(this);
 						}
 					}
@@ -46337,7 +46337,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						LoaiTrangThaiThem value14 = new LoaiTrangThaiThem(value2, 1500, 1008002012, 0);
 						value2.DanhSachTrangThaiThem.TryAdd(1008002012, value14);
-						value2.状态效果(BitConverter.GetBytes(1008002012), 1, 1500);
+						value2.ApplyStatusEffect(BitConverter.GetBytes(1008002012), 1, 1500);
 						value2.UpdatePlayerData(value2);
 							value2.BroadcastPlayerData();
 						value2.吃药时间 = DateTime.Now.AddSeconds(1.5);
@@ -46409,7 +46409,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						value2.ThoiGianChoPhatDongKyNangBang = DateTime.Now;
 						LoaiTrangThaiThem value16 = new LoaiTrangThaiThem(value2, 5000, 700574, 0);
 						value2.DanhSachTrangThaiThem.TryAdd(700574, value16);
-						value2.状态效果(BitConverter.GetBytes(700574), 1, 5000);
+						value2.ApplyStatusEffect(BitConverter.GetBytes(700574), 1, 5000);
 					}
 					if (value2.GetAddState(700574))
 					{
@@ -46506,7 +46506,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							LoaiTrangThaiThem 追加状态类2 = new LoaiTrangThaiThem(this, 3000, 1008001198, 0);
 							value2.DanhSachTrangThaiThem.TryAdd(追加状态类2.FLD_PID, 追加状态类2);
 							value2.FLD_NhanVat_ThemPhanTram_NeTranh += 0.1;
-							value2.状态效果(BitConverter.GetBytes(1008001198), 1, 3000);
+							value2.ApplyStatusEffect(BitConverter.GetBytes(1008001198), 1, 3000);
 							value2.UpdateSkillsAndStatus();
 						}
 					}
@@ -46770,7 +46770,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								if ((double)new Random().Next(1, 100) < num18 && !value62.DanhSachTrangThaiThem.ContainsKey(700350))
 								{
 									value62.显示大字(value62.ID_ToanServerCuaNhanVat, 350);
-									value62.状态效果(BitConverter.GetBytes(700350), 1, 363000);
+									value62.ApplyStatusEffect(BitConverter.GetBytes(700350), 1, 363000);
 									LoaiTrangThaiThem value30 = new LoaiTrangThaiThem(value62, 363000, 700350, 0);
 									value62.TangThemHoThe = num17;
 									value62.DanhSachTrangThaiThem.TryAdd(700350, value30);
@@ -46827,7 +46827,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						魔法使用(value3.FLD_MP);
 						LoaiTrangThaiThem value59 = new LoaiTrangThaiThem(value63, 180000 + (int)base.弓_回流真气, 武功ID, 0);
 						value63.DanhSachTrangThaiThem.TryAdd(武功ID, value59);
-						value63.状态效果(BitConverter.GetBytes(武功ID), 1, 180000 + (int)base.弓_回流真气);
+						value63.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, 180000 + (int)base.弓_回流真气);
 						value63.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.1;
 						UpdateHealthManaSp();
 					}
@@ -46843,7 +46843,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				魔法使用(value3.FLD_MP);
 				LoaiTrangThaiThem value60 = new LoaiTrangThaiThem(value4, 180000 + (int)base.弓_回流真气, 武功ID, 0);
 				value4.DanhSachTrangThaiThem.TryAdd(武功ID, value60);
-				value4.状态效果(BitConverter.GetBytes(武功ID), 1, 180000 + (int)base.弓_回流真气);
+				value4.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, 180000 + (int)base.弓_回流真气);
 				value4.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.1;
 				发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 				UpdateHealthManaSp();
@@ -46870,7 +46870,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						魔法使用(value3.FLD_MP);
 						LoaiTrangThaiThem value35 = new LoaiTrangThaiThem(value64, 180000 + (int)base.弓_回流真气, 武功ID, 0);
 						value64.DanhSachTrangThaiThem.TryAdd(武功ID, value35);
-						value64.状态效果(BitConverter.GetBytes(武功ID), 1, 180000 + (int)base.弓_回流真气);
+						value64.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, 180000 + (int)base.弓_回流真气);
 						value64.FLD_NhanVat_PhanTramPhongThuVoCong += 0.1;
 						UpdateHealthManaSp();
 					}
@@ -46886,7 +46886,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				魔法使用(value3.FLD_MP);
 				LoaiTrangThaiThem value36 = new LoaiTrangThaiThem(value4, 180000 + (int)base.弓_回流真气, 武功ID, 0);
 				value4.DanhSachTrangThaiThem.TryAdd(武功ID, value36);
-				value4.状态效果(BitConverter.GetBytes(武功ID), 1, 180000 + (int)base.弓_回流真气);
+				value4.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, 180000 + (int)base.弓_回流真气);
 				value4.FLD_NhanVat_PhanTramPhongThuVoCong += 0.1;
 				发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 				UpdateHealthManaSp();
@@ -46907,7 +46907,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			魔法使用(value3.FLD_MP);
 			LoaiTrangThaiThem value48 = new LoaiTrangThaiThem(value4, 185000 + (int)base.弓_回流真气, 武功ID, 0);
 			value4.DanhSachTrangThaiThem.TryAdd(武功ID, value48);
-			value4.状态效果(BitConverter.GetBytes(武功ID), 1, 185000 + (int)base.弓_回流真气);
+			value4.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, 185000 + (int)base.弓_回流真气);
 			int player_Job = value4.Player_Job;
 			int num33 = player_Job;
 			if (num33 == 4 && value4.弓_致命绝杀 > 0.0)
@@ -46943,7 +46943,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						魔法使用(value3.FLD_MP);
 						LoaiTrangThaiThem value50 = new LoaiTrangThaiThem(value65, 18000 + (int)base.弓_回流真气, 武功ID, 0);
 						value65.DanhSachTrangThaiThem.TryAdd(武功ID, value50);
-						value65.状态效果(BitConverter.GetBytes(武功ID), 1, 180000 + (int)base.弓_回流真气);
+						value65.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, 180000 + (int)base.弓_回流真气);
 						value65.FLD_NhanVat_Them_ChinhXac += 40;
 						value65.FLD_NhanVat_Them_NeTranh -= 20;
 						value65.UpdateSkillsAndStatus();
@@ -46961,7 +46961,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				魔法使用(value3.FLD_MP);
 				LoaiTrangThaiThem value51 = new LoaiTrangThaiThem(value4, 18000 + (int)base.弓_回流真气, 武功ID, 0);
 				value4.DanhSachTrangThaiThem.TryAdd(武功ID, value51);
-				value4.状态效果(BitConverter.GetBytes(武功ID), 1, 180000 + (int)base.弓_回流真气);
+				value4.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, 180000 + (int)base.弓_回流真气);
 				value4.FLD_NhanVat_Them_ChinhXac += 40;
 				value4.FLD_NhanVat_Them_NeTranh -= 20;
 				value4.UpdateSkillsAndStatus();
@@ -46990,7 +46990,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						魔法使用(value3.FLD_MP);
 						LoaiTrangThaiThem value14 = new LoaiTrangThaiThem(value66, 180000 + (int)base.弓_回流真气, 武功ID, 0);
 						value66.DanhSachTrangThaiThem.TryAdd(武功ID, value14);
-						value66.状态效果(BitConverter.GetBytes(武功ID), 1, 180000 + (int)base.弓_回流真气);
+						value66.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, 180000 + (int)base.弓_回流真气);
 						value66.FLD_NhanVat_Them_ChinhXac -= 20;
 						value66.FLD_NhanVat_Them_NeTranh += 40;
 						value66.UpdateSkillsAndStatus();
@@ -47008,7 +47008,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				魔法使用(value3.FLD_MP);
 				LoaiTrangThaiThem value15 = new LoaiTrangThaiThem(value4, 180000 + (int)base.弓_回流真气, 武功ID, 0);
 				value4.DanhSachTrangThaiThem.TryAdd(武功ID, value15);
-				value4.状态效果(BitConverter.GetBytes(武功ID), 1, 180000 + (int)base.弓_回流真气);
+				value4.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, 180000 + (int)base.弓_回流真气);
 				value4.FLD_NhanVat_Them_ChinhXac -= 20;
 				value4.FLD_NhanVat_Them_NeTranh += 40;
 				value4.UpdateSkillsAndStatus();
@@ -47048,7 +47048,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			LoaiTrangThaiThem value31 = new LoaiTrangThaiThem(value4, (int)num21, 武功ID, 0, num22);
 			value4.DanhSachTrangThaiThem.TryAdd(武功ID, value31);
-			value4.状态效果(BitConverter.GetBytes(武功ID), 1, (int)num21);
+			value4.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, (int)num21);
 			value4.addFLD_追加百分比_防御(num22);
 			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			UpdateHealthManaSp();
@@ -47089,7 +47089,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						LoaiTrangThaiThem value26 = new LoaiTrangThaiThem(value67, (int)num14, 武功ID, 0, num15);
 						value67.DanhSachTrangThaiThem.TryAdd(武功ID, value26);
-						value67.状态效果(BitConverter.GetBytes(武功ID), 1, (int)num14);
+						value67.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, (int)num14);
 						value67.addFLD_追加百分比_防御(num15);
 						value67.UpdateSkillsAndStatus();
 					}
@@ -47115,7 +47115,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				LoaiTrangThaiThem value27 = new LoaiTrangThaiThem(value4, (int)num14, 武功ID, 0, num15);
 				value4.DanhSachTrangThaiThem.TryAdd(武功ID, value27);
-				value4.状态效果(BitConverter.GetBytes(武功ID), 1, (int)num14);
+				value4.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, (int)num14);
 				value4.addFLD_追加百分比_防御(num15);
 				value4.UpdateSkillsAndStatus();
 				发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
@@ -47154,7 +47154,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						LoaiTrangThaiThem value44 = new LoaiTrangThaiThem(value68, (int)num26, 武功ID, 0, num27);
 						value68.DanhSachTrangThaiThem.TryAdd(武功ID, value44);
-						value68.状态效果(BitConverter.GetBytes(武功ID), 1, (int)num26);
+						value68.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, (int)num26);
 						value68.addFLD_追加百分比_攻击(num27);
 						value68.UpdateSkillsAndStatus();
 					}
@@ -47176,7 +47176,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				LoaiTrangThaiThem value45 = new LoaiTrangThaiThem(value4, (int)num26, 武功ID, 0, num27);
 				value4.DanhSachTrangThaiThem.TryAdd(武功ID, value45);
-				value4.状态效果(BitConverter.GetBytes(武功ID), 1, (int)num26);
+				value4.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, (int)num26);
 				value4.addFLD_追加百分比_攻击(num27);
 				value4.UpdateSkillsAndStatus();
 				发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
@@ -47193,7 +47193,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			LoaiTrangThaiThem value56 = new LoaiTrangThaiThem(value4, 1800000, 武功ID, 0);
 			value4.DanhSachTrangThaiThem.TryAdd(武功ID, value56);
-			value4.状态效果(BitConverter.GetBytes(武功ID), 1, 1800000);
+			value4.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, 1800000);
 			base.FLD_HoTroVoChong_Them_Giap_ThuocTinh = 1;
 			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			value4.CalculateCharacterEquipmentData();
@@ -47232,7 +47232,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						LoaiTrangThaiThem value17 = new LoaiTrangThaiThem(value69, (int)num9, 武功ID, 0, num10);
 						value69.DanhSachTrangThaiThem.TryAdd(武功ID, value17);
-						value69.状态效果(BitConverter.GetBytes(武功ID), 1, (int)num9);
+						value69.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, (int)num9);
 						value69.FLD_ThemPhanTram_HP_Max += num10;
 						value69.UpdateHealthManaSp();
 					}
@@ -47254,7 +47254,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				LoaiTrangThaiThem value18 = new LoaiTrangThaiThem(value4, (int)num9, 武功ID, 0, num10);
 				value4.DanhSachTrangThaiThem.TryAdd(武功ID, value18);
-				value4.状态效果(BitConverter.GetBytes(武功ID), 1, (int)num9);
+				value4.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, (int)num9);
 				value4.FLD_ThemPhanTram_HP_Max += num10;
 				value4.UpdateHealthManaSp();
 				发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
@@ -47293,7 +47293,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						LoaiTrangThaiThem value20 = new LoaiTrangThaiThem(value70, (int)num11, 武功ID, 0, num12);
 						value70.DanhSachTrangThaiThem.TryAdd(武功ID, value20);
-						value70.状态效果(BitConverter.GetBytes(武功ID), 1, (int)num11);
+						value70.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, (int)num11);
 						value70.FLD_ThemPhanTram_ChinhXac += num12;
 						value70.UpdateSkillsAndStatus();
 					}
@@ -47315,7 +47315,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				LoaiTrangThaiThem value21 = new LoaiTrangThaiThem(value4, (int)num11, 武功ID, 0, num12);
 				value4.DanhSachTrangThaiThem.TryAdd(武功ID, value21);
-				value4.状态效果(BitConverter.GetBytes(武功ID), 1, (int)num11);
+				value4.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, (int)num11);
 				value4.FLD_ThemPhanTram_ChinhXac += num12;
 				value4.UpdateSkillsAndStatus();
 				发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
@@ -47359,7 +47359,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem value53 = new LoaiTrangThaiThem(value71, (int)num34, 武功ID, 0, num35);
 					value71.DanhSachTrangThaiThem.TryAdd(武功ID, value53);
-					value71.状态效果(BitConverter.GetBytes(武功ID), 1, (int)num34);
+					value71.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, (int)num34);
 					value71.FLD_NhanVat_ThemPhanTram_NeTranh += num35;
 					value71.UpdateSkillsAndStatus();
 				}
@@ -47380,7 +47380,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				LoaiTrangThaiThem value54 = new LoaiTrangThaiThem(value4, (int)num34, 武功ID, 0, num35);
 				value4.DanhSachTrangThaiThem.TryAdd(武功ID, value54);
-				value4.状态效果(BitConverter.GetBytes(武功ID), 1, (int)num34);
+				value4.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, (int)num34);
 				value4.FLD_NhanVat_ThemPhanTram_NeTranh += num35;
 				value4.UpdateSkillsAndStatus();
 				发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
@@ -47397,7 +47397,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			LoaiTrangThaiThem value9 = new LoaiTrangThaiThem(value4, 1800000, 武功ID, 0);
 			value4.DanhSachTrangThaiThem.TryAdd(武功ID, value9);
-			value4.状态效果(BitConverter.GetBytes(武功ID), 1, 1800000);
+			value4.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, 1800000);
 			base.FLD_HoTroVoChong_Them_VuKhi_ThuocTinh = 1;
 			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			value4.CalculateCharacterEquipmentData();
@@ -48027,7 +48027,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				double num13 = 5000.0;
 				LoaiTrangThaiThem value22 = new LoaiTrangThaiThem(value4, (int)num13, 1008001174, 0);
 				value4.DanhSachTrangThaiThem.TryAdd(1008001174, value22);
-				value4.状态效果(BitConverter.GetBytes(1008001174), 1, (int)num13);
+				value4.ApplyStatusEffect(BitConverter.GetBytes(1008001174), 1, (int)num13);
 				value4.NhanVatThemToiDa_HP += 1000;
 				value4.UpdateHealthManaSp();
 				value4.显示大字(人物ID, 354);
@@ -48049,7 +48049,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			int num8 = 3000;
 			LoaiTrangThaiThem value12 = new LoaiTrangThaiThem(value4, num8, 901501, 0);
 			value4.DanhSachTrangThaiThem.TryAdd(901501, value12);
-			value4.状态效果(BitConverter.GetBytes(901501), 1, num8);
+			value4.ApplyStatusEffect(BitConverter.GetBytes(901501), 1, num8);
 			value4.addFLD_追加百分比_防御(0.1);
 			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			UpdateHealthManaSp();
@@ -48070,7 +48070,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				double num = 5000.0;
 				LoaiTrangThaiThem value5 = new LoaiTrangThaiThem(value4, (int)num, 1008001174, 0);
 				value4.DanhSachTrangThaiThem.TryAdd(1008001174, value5);
-				value4.状态效果(BitConverter.GetBytes(1008001174), 1, (int)num);
+				value4.ApplyStatusEffect(BitConverter.GetBytes(1008001174), 1, (int)num);
 				value4.NhanVatThemToiDa_HP += 1000;
 				value4.UpdateHealthManaSp();
 				value4.显示大字(人物ID, 614);
@@ -48293,7 +48293,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 									}
 									LoaiTrangThaiThem value2 = new LoaiTrangThaiThem(value13, 5000, 1008001175, 0);
 									value13.DanhSachTrangThaiThem.TryAdd(1008001175, value2);
-									value13.状态效果(BitConverter.GetBytes(1008001175), 1, 5000);
+									value13.ApplyStatusEffect(BitConverter.GetBytes(1008001175), 1, 5000);
 									value13.addFLD_追加百分比_防御(0.1);
 									value13.UpdateSkillsAndStatus();
 									value13.UpdateHealthManaSp();
@@ -48316,7 +48316,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							}
 						}
 						DanhSachTrangThaiThem.TryAdd(1008001175, new LoaiTrangThaiThem(this, 5000, 1008001175, 0));
-						状态效果(BitConverter.GetBytes(1008001175), 1, 5000);
+						ApplyStatusEffect(BitConverter.GetBytes(1008001175), 1, 5000);
 						addFLD_追加百分比_防御(0.1);
 						UpdateSkillsAndStatus();
 						UpdateHealthManaSp();
@@ -48349,7 +48349,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								}
 								LoaiTrangThaiThem value4 = new LoaiTrangThaiThem(value14, 5000, 1008001174, 0);
 								value14.DanhSachTrangThaiThem.TryAdd(1008001174, value4);
-								value14.状态效果(BitConverter.GetBytes(1008001174), 1, 5000);
+								value14.ApplyStatusEffect(BitConverter.GetBytes(1008001174), 1, 5000);
 								value14.NhanVatThemToiDa_HP += 1000;
 								value14.UpdateHealthManaSp();
 								num = 4;
@@ -48371,7 +48371,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 					}
 					DanhSachTrangThaiThem.TryAdd(1008001174, new LoaiTrangThaiThem(this, 5000, 1008001174, 0));
-					状态效果(BitConverter.GetBytes(1008001174), 1, 5000);
+					ApplyStatusEffect(BitConverter.GetBytes(1008001174), 1, 5000);
 					base.NhanVatThemToiDa_HP += 1000;
 					UpdateHealthManaSp();
 					num = 5;
@@ -48392,7 +48392,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					LoaiTrangThaiThem value5 = new LoaiTrangThaiThem(Playe, 5000, 1008001169, 0);
 					Playe.DanhSachTrangThaiThem.TryAdd(1008001169, value5);
-					Playe.状态效果(BitConverter.GetBytes(1008001169), 1, 5000);
+					Playe.ApplyStatusEffect(BitConverter.GetBytes(1008001169), 1, 5000);
 					Playe.UpdateSkillsAndStatus();
 					Playe.UpdatePlayerData(Playe);
 					Playe.BroadcastPlayerData();
@@ -48430,7 +48430,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						if (!value15.HasRedMoonStormStatus())
 						{
-							value15.状态效果(BitConverter.GetBytes(1008001172), 1, 5000);
+							value15.ApplyStatusEffect(BitConverter.GetBytes(1008001172), 1, 5000);
 							LoaiTrangThaiThem value6 = new LoaiTrangThaiThem(value15, 5000, 1008001172, 0);
 							value15.DanhSachTrangThaiThem.TryAdd(1008001172, value6);
 							num = 7;
@@ -48457,7 +48457,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					LoaiTrangThaiThem value7 = new LoaiTrangThaiThem(Playe, 3000, 1008001170, 0);
 					Playe.DanhSachTrangThaiThem.TryAdd(1008001170, value7);
-					Playe.状态效果(BitConverter.GetBytes(1008001170), 1, 3000);
+					Playe.ApplyStatusEffect(BitConverter.GetBytes(1008001170), 1, 3000);
 					Playe.UpdatePlayerData(Playe);
 					Playe.BroadcastPlayerData();
 				}
@@ -48476,7 +48476,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							value16.ConThinhNo = true;
 							LoaiTrangThaiThem value9 = new LoaiTrangThaiThem(value16, 5000, 1008001171, 0);
 							value16.DanhSachTrangThaiThem.TryAdd(1008001171, value9);
-							value16.状态效果(BitConverter.GetBytes(700014), 1, 5000);
+							value16.ApplyStatusEffect(BitConverter.GetBytes(700014), 1, 5000);
 							value16.TrangTron_ThemPhanTram_TanCong = 0.25;
 							value16.TrangTron_TangTheoPhanTram_PhongThu = 0.25;
 							value16.UpdatePlayerData(value16);
@@ -48529,7 +48529,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							value17.FLD_Them_AiHongPhienDan_HP_Max -= 0.15;
 							LoaiTrangThaiThem value10 = new LoaiTrangThaiThem(value17, 10000, 1008001176, 0);
 							value17.DanhSachTrangThaiThem.TryAdd(1008001176, value10);
-							value17.状态效果(BitConverter.GetBytes(1008001176), 1, 10000);
+							value17.ApplyStatusEffect(BitConverter.GetBytes(1008001176), 1, 10000);
 							value17.UpdatePlayerData(value17);
 							value17.BroadcastPlayerData();
 							value17.UpdateHealthManaSp();
@@ -48573,7 +48573,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						LoaiTrangThaiThem value11 = new LoaiTrangThaiThem(value18, 5000, 1008001173, 0);
 						value18.DanhSachTrangThaiThem.TryAdd(1008001173, value11);
-						value18.状态效果(BitConverter.GetBytes(1008001173), 1, 5000);
+						value18.ApplyStatusEffect(BitConverter.GetBytes(1008001173), 1, 5000);
 						value18.TruongHongQuanThien_Them_TanCong = 100;
 						value18.TruongHongQuanThien_Them_PhongThu = 100;
 						value18.NhanVatThemToiDa_HP += 1000;
@@ -48599,7 +48599,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				LoaiTrangThaiThem value12 = new LoaiTrangThaiThem(this, 3000, 1008001694, 0);
 				DanhSachTrangThaiThem.TryAdd(1008001694, value12);
-				状态效果(BitConverter.GetBytes(1008001694), 1, 3000);
+				ApplyStatusEffect(BitConverter.GetBytes(1008001694), 1, 3000);
 				base.ThangHienTai_ThemPhanTram_TanCong = 0.07;
 				base.ThangHienTai_TangTheoPhanTram_PhongThu = 0.07;
 							UpdatePlayerData(this);
@@ -48651,7 +48651,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 										}
 										LoaiTrangThaiThem value2 = new LoaiTrangThaiThem(value14, 5000, 1008001175, 0);
 										value14.DanhSachTrangThaiThem.TryAdd(1008001175, value2);
-										value14.状态效果(BitConverter.GetBytes(1008001175), 1, 5000);
+										value14.ApplyStatusEffect(BitConverter.GetBytes(1008001175), 1, 5000);
 										value14.addFLD_追加百分比_防御(0.1);
 										value14.UpdateSkillsAndStatus();
 										value14.UpdateHealthManaSp();
@@ -48670,7 +48670,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								Playe.DanhSachTrangThaiThem[1008001170].ClearAdditionalStatus();
 							}
 							Playe.DanhSachTrangThaiThem.TryAdd(1008001175, new LoaiTrangThaiThem(this, 5000, 1008001175, 0));
-							Playe.状态效果(BitConverter.GetBytes(1008001175), 1, 5000);
+							Playe.ApplyStatusEffect(BitConverter.GetBytes(1008001175), 1, 5000);
 							Playe.addFLD_追加百分比_防御(0.1);
 							Playe.UpdateSkillsAndStatus();
 							Playe.UpdateHealthManaSp();
@@ -48702,7 +48702,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 									}
 									LoaiTrangThaiThem value4 = new LoaiTrangThaiThem(value15, 5000, 1008001174, 0);
 									value15.DanhSachTrangThaiThem.TryAdd(1008001174, value4);
-									value15.状态效果(BitConverter.GetBytes(1008001174), 1, 5000);
+									value15.ApplyStatusEffect(BitConverter.GetBytes(1008001174), 1, 5000);
 									value15.NhanVatThemToiDa_HP += 1000;
 									value15.UpdateHealthManaSp();
 								}
@@ -48723,7 +48723,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							}
 						}
 						Playe.DanhSachTrangThaiThem.TryAdd(1008001174, new LoaiTrangThaiThem(Playe, 5000, 1008001174, 0));
-						Playe.状态效果(BitConverter.GetBytes(1008001174), 1, 5000);
+						Playe.ApplyStatusEffect(BitConverter.GetBytes(1008001174), 1, 5000);
 						Playe.NhanVatThemToiDa_HP += 1000;
 						Playe.UpdateHealthManaSp();
 					}
@@ -48742,7 +48742,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								{
 									Playe.DanhSachTrangThaiThem[1008001172].ClearAdditionalStatus();
 								}
-								Playe.状态效果(BitConverter.GetBytes(1008001172), 1, 3000);
+								Playe.ApplyStatusEffect(BitConverter.GetBytes(1008001172), 1, 3000);
 								LoaiTrangThaiThem value5 = new LoaiTrangThaiThem(this, 3000, 1008001172, 0);
 								Playe.DanhSachTrangThaiThem.TryAdd(1008001172, value5);
 								Playe.HongNguyetCuongPhong_Them_TanCong = 150;
@@ -48760,7 +48760,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 									{
 										DanhSachTrangThaiThem[1008001172].ClearAdditionalStatus();
 									}
-									value16.状态效果(BitConverter.GetBytes(1008001172), 1, 3000);
+									value16.ApplyStatusEffect(BitConverter.GetBytes(1008001172), 1, 3000);
 									LoaiTrangThaiThem value7 = new LoaiTrangThaiThem(value16, 3000, 1008001172, 0);
 									value16.DanhSachTrangThaiThem.TryAdd(1008001172, value7);
 									value16.HongNguyetCuongPhong_Them_TanCong = 150;
@@ -48796,7 +48796,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 									value17.ConThinhNo = true;
 									LoaiTrangThaiThem value9 = new LoaiTrangThaiThem(value17, 5000, 1008001171, 0);
 									value17.DanhSachTrangThaiThem.TryAdd(1008001171, value9);
-									value17.状态效果(BitConverter.GetBytes(700014), 1, 5000);
+									value17.ApplyStatusEffect(BitConverter.GetBytes(700014), 1, 5000);
 									value17.TrangTron_ThemPhanTram_TanCong = 0.25;
 									value17.TrangTron_TangTheoPhanTram_PhongThu = 0.25;
 									value17.UpdatePlayerData(value17);
@@ -48851,7 +48851,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 									{
 										LoaiTrangThaiThem value11 = new LoaiTrangThaiThem(value18, 5000, 1008001173, 0);
 										value18.DanhSachTrangThaiThem.TryAdd(1008001173, value11);
-										value18.状态效果(BitConverter.GetBytes(1008001173), 1, 5000);
+										value18.ApplyStatusEffect(BitConverter.GetBytes(1008001173), 1, 5000);
 										value18.TruongHongQuanThien_Them_TanCong = 100;
 										value18.TruongHongQuanThien_Them_PhongThu = 100;
 										value18.NhanVatThemToiDa_HP += 1000;
@@ -48866,7 +48866,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							LoaiTrangThaiThem value12 = new LoaiTrangThaiThem(Playe, 5000, 1008001173, 0);
 							Playe.DanhSachTrangThaiThem.TryAdd(1008001173, value12);
-							Playe.状态效果(BitConverter.GetBytes(1008001173), 1, 5000);
+							Playe.ApplyStatusEffect(BitConverter.GetBytes(1008001173), 1, 5000);
 							Playe.TruongHongQuanThien_Them_TanCong = 100;
 							Playe.TruongHongQuanThien_Them_PhongThu = 100;
 							Playe.NhanVatThemToiDa_HP += 1000;
@@ -48900,7 +48900,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						LoaiTrangThaiThem value13 = new LoaiTrangThaiThem(Playe, 3000, 1008001694, 0);
 						Playe.DanhSachTrangThaiThem.TryAdd(1008001694, value13);
-						Playe.状态效果(BitConverter.GetBytes(1008001694), 1, 3000);
+						Playe.ApplyStatusEffect(BitConverter.GetBytes(1008001694), 1, 3000);
 						Playe.ThangHienTai_ThemPhanTram_TanCong = 0.07;
 						Playe.ThangHienTai_TangTheoPhanTram_PhongThu = 0.07;
 						Playe.UpdatePlayerData(Playe);
@@ -51340,7 +51340,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					addFLD_追加百分比_攻击(0.1);
 					base.FLD_ThemPhanTram_HP_Max += 0.05;
 					UpdateSkillsAndStatus();
-					状态效果(BitConverter.GetBytes(value.FLD_PID), 1, 1800000);
+					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, 1800000);
 					发送攻击人物数据(this, base.ID_ToanServerCuaNhanVat, value.FLD_PID, 1, 0, 0, 0, 0);
 					break;
 				}
@@ -51354,7 +51354,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					DanhSachTrangThaiThem.TryAdd(value.FLD_PID, value20);
 					addFLD_追加百分比_攻击(0.05);
 					UpdateSkillsAndStatus();
-					状态效果(BitConverter.GetBytes(value.FLD_PID), 1, 1800000);
+					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, 1800000);
 					发送攻击人物数据(this, base.ID_ToanServerCuaNhanVat, value.FLD_PID, 1, 0, 0, 0, 0);
 					break;
 				}
@@ -51369,7 +51369,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.FLD_ThemPhanTram_ChinhXac += 0.4;
 					base.FLD_ThemPhanTram_HP_Max += 0.02;
 					UpdateSkillsAndStatus();
-					状态效果(BitConverter.GetBytes(value.FLD_PID), 1, 30000 + (int)base.弓_回流真气);
+					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, 30000 + (int)base.弓_回流真气);
 					发送攻击人物数据(this, base.ID_ToanServerCuaNhanVat, value.FLD_PID, 1, 0, 0, 0, 0);
 					break;
 				}
@@ -51393,7 +51393,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem value6 = new LoaiTrangThaiThem(this, 300000, value.FLD_PID, 0);
 					DanhSachTrangThaiThem.TryAdd(value.FLD_PID, value6);
-					状态效果(BitConverter.GetBytes(value.FLD_PID), 1, 300000);
+					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, 300000);
 					行走状态id = 2;
 					行走状态(array, 2);
 					更新移动速度();
@@ -51416,7 +51416,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						LoaiTrangThaiThem value5 = new LoaiTrangThaiThem(this, 300000, value.FLD_PID, 0);
 						DanhSachTrangThaiThem.TryAdd(value.FLD_PID, value5);
-						状态效果(BitConverter.GetBytes(value.FLD_PID), 1, 300000);
+						ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, 300000);
 					}
 					行走状态id = 3;
 					行走状态(array, 3);
@@ -51439,7 +51439,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						LoaiTrangThaiThem value7 = new LoaiTrangThaiThem(this, 300000, value.FLD_PID, 0);
 						DanhSachTrangThaiThem.TryAdd(value.FLD_PID, value7);
-						状态效果(BitConverter.GetBytes(value.FLD_PID), 1, 300000);
+						ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, 300000);
 					}
 					行走状态id = 5;
 					行走状态(array, 5);
@@ -51513,7 +51513,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						潜行状态(0);
 					}
-					状态效果(BitConverter.GetBytes(value.FLD_PID), 0, 0);
+					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 0, 0);
 					行走状态(BitConverter.GetBytes(value.FLD_PID), 0);
 					更新移动速度();
 					break;
@@ -51532,7 +51532,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					DanhSachTrangThaiThem.TryAdd(value.FLD_PID, value10);
 					base.FLD_TocDoTanCong = 150;
 					UpdateSkillsAndStatus();
-					状态效果(BitConverter.GetBytes(value.FLD_PID), 1, num6);
+					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, num6);
 					行走状态(BitConverter.GetBytes(value.FLD_PID), 1);
 					更新攻击速度();
 					break;
@@ -51545,7 +51545,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem value22 = new LoaiTrangThaiThem(this, 30000, value.FLD_PID, 0);
 					DanhSachTrangThaiThem.TryAdd(value.FLD_PID, value22);
-					状态效果(BitConverter.GetBytes(value.FLD_PID), 1, 30000);
+					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, 30000);
 					行走状态(BitConverter.GetBytes(value.FLD_PID), 1);
 					发送攻击人物数据(this, base.ID_ToanServerCuaNhanVat, value.FLD_PID, 1, 0, 0, 0, 0);
 					break;
@@ -51558,7 +51558,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem value16 = new LoaiTrangThaiThem(this, 60000, value.FLD_PID, 0);
 					DanhSachTrangThaiThem.TryAdd(value.FLD_PID, value16);
-					状态效果(BitConverter.GetBytes(value.FLD_PID), 1, 60000);
+					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, 60000);
 					行走状态(BitConverter.GetBytes(value.FLD_PID), 1);
 					delFLD_追加百分比_防御(0.2);
 					base.FLD_NhanVat_ThemPhanTram_NeTranh += 1.0;
@@ -51583,7 +51583,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					int num3 = (int)base.琴师_高山流水 * 10000 + 60000;
 					LoaiTrangThaiThem value4 = new LoaiTrangThaiThem(this, num3, value.FLD_PID, 0);
 					DanhSachTrangThaiThem.TryAdd(value.FLD_PID, value4);
-					状态效果(BitConverter.GetBytes(value.FLD_PID), 1, num3);
+					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, num3);
 					发送攻击人物数据(this, base.ID_ToanServerCuaNhanVat, value.FLD_PID, 1, 0, 0, 0, 0);
 					UpdateSkillsAndStatus();
 					base.SoLuot_ThuongHaDieu = 0;
@@ -51607,7 +51607,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					int num10 = (int)base.琴师_高山流水 * 10000 + 60000;
 					LoaiTrangThaiThem value19 = new LoaiTrangThaiThem(this, num10, value.FLD_PID, 0);
 					DanhSachTrangThaiThem.TryAdd(value.FLD_PID, value19);
-					状态效果(BitConverter.GetBytes(value.FLD_PID), 1, num10);
+					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, num10);
 					发送攻击人物数据(this, base.ID_ToanServerCuaNhanVat, value.FLD_PID, 1, 0, 0, 0, 0);
 					UpdateSkillsAndStatus();
 					base.SoLuot_HaHaDieu = 0;
@@ -51635,7 +51635,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					int num5 = (int)base.琴师_高山流水 * 10000 + 60000;
 					LoaiTrangThaiThem value9 = new LoaiTrangThaiThem(this, num5, value.FLD_PID, 0);
 					DanhSachTrangThaiThem.TryAdd(value.FLD_PID, value9);
-					状态效果(BitConverter.GetBytes(value.FLD_PID), 1, num5);
+					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, num5);
 					发送攻击人物数据(this, base.ID_ToanServerCuaNhanVat, value.FLD_PID, 1, 0, 0, 0, 0);
 					UpdateSkillsAndStatus();
 					base.SoLuot_NgocLienHoan = 0;
@@ -51694,7 +51694,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						LoaiTrangThaiThem value14 = new LoaiTrangThaiThem(this, 300000, value.FLD_PID, 0);
 						DanhSachTrangThaiThem.TryAdd(value.FLD_PID, value14);
-						状态效果(BitConverter.GetBytes(value.FLD_PID), 1, 300000);
+						ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, 300000);
 					}
 					行走状态id = 6;
 					行走状态(array, 6);
@@ -51729,7 +51729,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					int num12 = (int)base.琴师_高山流水 * 10000 + 60000;
 					LoaiTrangThaiThem value21 = new LoaiTrangThaiThem(this, num12, num11, 0);
 					DanhSachTrangThaiThem.TryAdd(num11, value21);
-					状态效果(BitConverter.GetBytes(num11), 1, num12);
+					ApplyStatusEffect(BitConverter.GetBytes(num11), 1, num12);
 					发送攻击人物数据(this, base.ID_ToanServerCuaNhanVat, num11, 1, 0, 0, 0, 0);
 					UpdateSkillsAndStatus();
 					break;
@@ -51742,7 +51742,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem value17 = new LoaiTrangThaiThem(this, 3000, value.FLD_PID, 0);
 					DanhSachTrangThaiThem.TryAdd(value.FLD_PID, value17);
-					状态效果(BitConverter.GetBytes(value.FLD_PID), 1, 3000);
+					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, 3000);
 					行走状态id = 9;
 					行走状态(array, 9);
 					更新移动速度();
@@ -51756,7 +51756,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem value15 = new LoaiTrangThaiThem(this, 3000, value.FLD_PID, 0);
 					DanhSachTrangThaiThem.TryAdd(value.FLD_PID, value15);
-					状态效果(BitConverter.GetBytes(value.FLD_PID), 1, 3000);
+					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, 3000);
 					行走状态id = 8;
 					行走状态(array, 8);
 					更新移动速度();
@@ -51771,7 +51771,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						LoaiTrangThaiThem value11 = new LoaiTrangThaiThem(this, 300000, value.FLD_PID, 0);
 						DanhSachTrangThaiThem.TryAdd(value.FLD_PID, value11);
-						状态效果(BitConverter.GetBytes(value.FLD_PID), 1, 300000);
+						ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, 300000);
 					}
 					行走状态id = 7;
 					行走状态(array, 7);
@@ -51817,7 +51817,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.ThucTinhHoaLongTrongKhoangThoiGian += num9;
 					LoaiTrangThaiThem value18 = new LoaiTrangThaiThem(this, num9, value.FLD_PID, 0);
 					DanhSachTrangThaiThem.TryAdd(value.FLD_PID, value18);
-					状态效果(BitConverter.GetBytes(value.FLD_PID), 1, num9);
+					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, num9);
 					发送攻击人物数据(this, base.ID_ToanServerCuaNhanVat, value.FLD_PID, 1, 0, 0, 0, 0);
 					base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.05;
 					base.KichHoatThucTinhHoaLong = 1;
@@ -51844,7 +51844,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.ThoiGianThucTinhHoaLongGiaiDoanHai += num7;
 					LoaiTrangThaiThem value12 = new LoaiTrangThaiThem(this, num7, value.FLD_PID, 0);
 					DanhSachTrangThaiThem.TryAdd(value.FLD_PID, value12);
-					状态效果(BitConverter.GetBytes(value.FLD_PID), 1, num7);
+					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, num7);
 					发送攻击人物数据(this, base.ID_ToanServerCuaNhanVat, value.FLD_PID, 1, 0, 0, 0, 0);
 					base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.1;
 					base.KichHoatThucTinhHoaLong = 2;
@@ -51865,7 +51865,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					int num4 = 10000 + (int)base.韩_火龙问鼎;
 					LoaiTrangThaiThem value8 = new LoaiTrangThaiThem(this, num4, value.FLD_PID, 0);
 					DanhSachTrangThaiThem.TryAdd(value.FLD_PID, value8);
-					状态效果(BitConverter.GetBytes(value.FLD_PID), 1, num4);
+					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, num4);
 					发送攻击人物数据(this, base.ID_ToanServerCuaNhanVat, value.FLD_PID, 1, 0, 0, 0, 0);
 					base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.15;
 					base.KichHoatThucTinhHoaLong = 3;
@@ -51902,7 +51902,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					DanhSachTrangThaiThem.TryAdd(value.FLD_PID, value2);
 					addFLD_追加百分比_攻击(0.03);
 					UpdateSkillsAndStatus();
-					状态效果(BitConverter.GetBytes(value.FLD_PID), 1, 1800000);
+					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, 1800000);
 					发送攻击人物数据(this, base.ID_ToanServerCuaNhanVat, value.FLD_PID, 1, 0, 0, 0, 0);
 					break;
 				}
@@ -62435,7 +62435,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				LoaiTrangThaiThem 追加状态类76 = new LoaiTrangThaiThem(this, num75, num5, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类76.FLD_PID, 追加状态类76);
-				状态效果(array, 1, num75);
+				ApplyStatusEffect(array, 1, num75);
 				base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.2;
 				SuDungVatPham(num2, num3, 1);
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
@@ -62613,7 +62613,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				LoaiTrangThaiThem 追加状态类31 = new LoaiTrangThaiThem(this, num15, num5, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类31.FLD_PID, 追加状态类31);
-				状态效果(array, 1, num15);
+				ApplyStatusEffect(array, 1, num15);
 				base.FLD_NhanVat_Them_KyNangTheoPhanTram += 0.5;
 				SuDungVatPham(num2, num3, 1);
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
@@ -62698,7 +62698,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					int num93 = World.安全挂机时间 * 60000;
 					LoaiTrangThaiThem 追加状态类97 = new LoaiTrangThaiThem(this, num93, num5, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类97.FLD_PID, 追加状态类97);
-					状态效果(array, 1, num93);
+					ApplyStatusEffect(array, 1, num93);
 					CheDoAnToan = 1;
 					SuDungVatPham(num2, num3, 1);
 					SendSystemMessage("恭喜你,安全模式开启成功,请放心挂机。");
@@ -62806,7 +62806,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				LoaiTrangThaiThem 追加状态类66 = new LoaiTrangThaiThem(this, 3600000, num5, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类66.FLD_PID, 追加状态类66);
-				状态效果(array, 1, 3600000);
+				ApplyStatusEffect(array, 1, 3600000);
 				base.FLD_NhanVat_Them_KyNangTheoPhanTram += 1.0;
 				SuDungVatPham(num2, num3, 1);
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
@@ -62839,7 +62839,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								}
 								LoaiTrangThaiThem 追加状态类59 = new LoaiTrangThaiThem(value45, value21.红包时间, 1000000050, 0);
 								value45.DanhSachTrangThaiThem.TryAdd(追加状态类59.FLD_PID, 追加状态类59);
-								value45.状态效果(BitConverter.GetBytes(1000000050), 1, value21.红包时间);
+								value45.ApplyStatusEffect(BitConverter.GetBytes(1000000050), 1, value21.红包时间);
 							}
 						}
 						xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
@@ -62963,7 +62963,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				LoaiTrangThaiThem 追加状态类67 = new LoaiTrangThaiThem(this, 28800000, num5, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类67.FLD_PID, 追加状态类67);
-				状态效果(array, 1, 28800000);
+				ApplyStatusEffect(array, 1, 28800000);
 				SuDungVatPham(num2, num3, 1);
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				return;
@@ -64332,7 +64332,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					DanhSachTrangThaiThem[1000000408].ClearAdditionalStatus();
 				}
-				状态效果(BitConverter.GetBytes(1000000408), 1, 90000);
+				ApplyStatusEffect(BitConverter.GetBytes(1000000408), 1, 90000);
 				LoaiTrangThaiThem 追加状态类62 = new LoaiTrangThaiThem(this, 90000, 1000000408, 0);
 				DanhSachTrangThaiThem.TryAdd(追加状态类62.FLD_PID, 追加状态类62);
 				addFLD_追加百分比_攻击(0.1);
@@ -64697,7 +64697,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					ThongBaoSuDungThuocMoi();
 					return;
 				}
-				状态效果(BitConverter.GetBytes(1000000830), 1, num62);
+				ApplyStatusEffect(BitConverter.GetBytes(1000000830), 1, num62);
 				LoaiTrangThaiThem 追加状态类68 = new LoaiTrangThaiThem(this, num62, 1000000830, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类68.FLD_PID, 追加状态类68);
 				base.NhanVatThemToiDa_HP += 100;
@@ -64714,7 +64714,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					ThongBaoSuDungThuocMoi();
 					return;
 				}
-				状态效果(BitConverter.GetBytes(1000000831), 1, num61);
+				ApplyStatusEffect(BitConverter.GetBytes(1000000831), 1, num61);
 				LoaiTrangThaiThem 追加状态类65 = new LoaiTrangThaiThem(this, num61, 1000000831, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类65.FLD_PID, 追加状态类65);
 				base.NhanVatThemToiDa_HP += 50;
@@ -64731,7 +64731,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					ThongBaoSuDungThuocMoi();
 					return;
 				}
-				状态效果(BitConverter.GetBytes(1000000832), 1, num60);
+				ApplyStatusEffect(BitConverter.GetBytes(1000000832), 1, num60);
 				LoaiTrangThaiThem 追加状态类64 = new LoaiTrangThaiThem(this, num60, 1000000832, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类64.FLD_PID, 追加状态类64);
 				base.NhanVatThemToiDa_HP += 100;
@@ -64755,7 +64755,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					goto IL_80ca;
 				}
-				状态效果(BitConverter.GetBytes(1000000833), 1, num50);
+				ApplyStatusEffect(BitConverter.GetBytes(1000000833), 1, num50);
 				LoaiTrangThaiThem 追加状态类60 = new LoaiTrangThaiThem(this, num50, 1000000833, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类60.FLD_PID, 追加状态类60);
 				CalculateCharacterEquipmentData();
@@ -64777,7 +64777,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					goto IL_8186;
 				}
-				状态效果(BitConverter.GetBytes(1000000834), 1, num45);
+				ApplyStatusEffect(BitConverter.GetBytes(1000000834), 1, num45);
 				LoaiTrangThaiThem 追加状态类58 = new LoaiTrangThaiThem(this, num45, 1000000834, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类58.FLD_PID, 追加状态类58);
 				CalculateCharacterEquipmentData();
@@ -64794,7 +64794,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						ThongBaoSuDungThuocMoi();
 						return;
 					}
-					状态效果(BitConverter.GetBytes(1000000835), 1, num42);
+					ApplyStatusEffect(BitConverter.GetBytes(1000000835), 1, num42);
 					LoaiTrangThaiThem 追加状态类56 = new LoaiTrangThaiThem(this, num42, 1000000835, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类56.FLD_PID, 追加状态类56);
 					base.FLD_ThemPhanTram_MP_Max += 0.05;
@@ -64816,7 +64816,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						ThongBaoSuDungThuocMoi();
 						return;
 					}
-					状态效果(BitConverter.GetBytes(1000000836), 1, num40);
+					ApplyStatusEffect(BitConverter.GetBytes(1000000836), 1, num40);
 					LoaiTrangThaiThem 追加状态类53 = new LoaiTrangThaiThem(this, num40, 1000000836, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类53.FLD_PID, 追加状态类53);
 					base.FLD_ThemPhanTram_HP_Max += 0.05;
@@ -65164,7 +65164,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				ApplyAdditionalItemStatus(1, num51, 20, 2);
 				ApplyAdditionalItemStatus(7, num51, 15, 2);
 				ApplyAdditionalItemStatus(14, num51, 2, 1);
-				状态效果(BitConverter.GetBytes(1008000194), 1, num51);
+				ApplyStatusEffect(BitConverter.GetBytes(1008000194), 1, num51);
 				LoaiTrangThaiThem 追加状态类61 = new LoaiTrangThaiThem(this, num51, 1008000194, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类61.FLD_PID, 追加状态类61);
 				addFLD_追加百分比_攻击(0.15);
@@ -65173,7 +65173,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.4;
 				base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.1;
 				base.FLD_NhanVat_PhanTramPhongThuVoCong += 0.1;
-				状态效果(BitConverter.GetBytes(1008001814), 1, num51);
+				ApplyStatusEffect(BitConverter.GetBytes(1008001814), 1, num51);
 				追加状态类61 = new LoaiTrangThaiThem(this, num51, 1008001814, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类61.FLD_PID, 追加状态类61);
 				addFLD_追加百分比_攻击(0.28);
@@ -65186,7 +65186,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 2.1;
 				base.FLD_NhanVat_Them_XacSuatHutHon += 10.0;
 				YeuHoaVaCoXanh = true;
-				状态效果(BitConverter.GetBytes(1008001112), 1, num51);
+				ApplyStatusEffect(BitConverter.GetBytes(1008001112), 1, num51);
 				追加状态类61 = new LoaiTrangThaiThem(this, num51, 1008001112, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类61.FLD_PID, 追加状态类61);
 				base.NhanVatThemToiDa_HP += 800;
@@ -65195,7 +65195,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.FLD_NhanVat_Them_TanCong += 100;
 				base.FLD_NhanVat_Them_PhongThu += 50;
 				base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.1;
-				状态效果(BitConverter.GetBytes(1008000243), 1, num51);
+				ApplyStatusEffect(BitConverter.GetBytes(1008000243), 1, num51);
 				追加状态类61 = new LoaiTrangThaiThem(this, num51, 1008000243, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类61.FLD_PID, 追加状态类61);
 				addFLD_追加百分比_攻击(0.2);
@@ -65203,7 +65203,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.NhanVatThemToiDa_HP += 200;
 				base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.15;
 				base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.05;
-				状态效果(BitConverter.GetBytes(1008000197), 1, num51);
+				ApplyStatusEffect(BitConverter.GetBytes(1008000197), 1, num51);
 				追加状态类61 = new LoaiTrangThaiThem(this, num51, 1008000197, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类61.FLD_PID, 追加状态类61);
 				base.NhanVatThemToiDa_HP += 700;
@@ -65211,14 +65211,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				addFLD_追加百分比_攻击(0.1);
 				base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.05;
 				base.FLD_NhanVat_PhanTramPhongThuVoCong += 0.1;
-				状态效果(BitConverter.GetBytes(1008000185), 1, num51);
+				ApplyStatusEffect(BitConverter.GetBytes(1008000185), 1, num51);
 				追加状态类61 = new LoaiTrangThaiThem(this, num51, 1008000185, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类61.FLD_PID, 追加状态类61);
 				base.NhanVatThemToiDa_HP += 700;
 				base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.4;
 				base.FLD_NhanVat_Them_KyNangTheoPhanTram += 2.0;
 				addFLD_追加百分比_防御(0.1);
-				状态效果(BitConverter.GetBytes(1008000188), 1, num51);
+				ApplyStatusEffect(BitConverter.GetBytes(1008000188), 1, num51);
 				追加状态类61 = new LoaiTrangThaiThem(this, num51, 1008000188, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类61.FLD_PID, 追加状态类61);
 				addFLD_追加百分比_攻击(0.15);
@@ -65226,25 +65226,25 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.NhanVatThemToiDa_HP += 300;
 				base.NhanVatThemToiDa_MP += 300;
 				base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.1;
-				状态效果(BitConverter.GetBytes(1008000232), 1, num51);
+				ApplyStatusEffect(BitConverter.GetBytes(1008000232), 1, num51);
 				追加状态类61 = new LoaiTrangThaiThem(this, num51, 1008000232, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类61.FLD_PID, 追加状态类61);
 				base.NhanVatThemToiDa_HP += 300;
 				base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.1;
 				base.FLD_NhanVat_Them_GoldTheoPhanTram += 0.4;
 				base.FLD_NhanVat_Them_PhanTramXacSuatxoiVatPham += 0.2;
-				状态效果(BitConverter.GetBytes(1008000248), 1, num51);
+				ApplyStatusEffect(BitConverter.GetBytes(1008000248), 1, num51);
 				追加状态类61 = new LoaiTrangThaiThem(this, num51, 1008000248, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类61.FLD_PID, 追加状态类61);
 				base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 1.0;
 				base.FLD_NhanVat_Them_KyNangTheoPhanTram += 1.0;
 				base.FLD_NhanVat_Them_GoldTheoPhanTram += 1.0;
 				base.FLD_NhanVat_Them_PhanTramXacSuatxoiVatPham += 1.0;
-				状态效果(BitConverter.GetBytes(1008000362), 1, num51);
+				ApplyStatusEffect(BitConverter.GetBytes(1008000362), 1, num51);
 				追加状态类61 = new LoaiTrangThaiThem(this, num51, 1008000362, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类61.FLD_PID, 追加状态类61);
 				base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 1.5;
-				状态效果(BitConverter.GetBytes(1008001022), 1, num51);
+				ApplyStatusEffect(BitConverter.GetBytes(1008001022), 1, num51);
 				追加状态类61 = new LoaiTrangThaiThem(this, num51, 1008001022, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类61.FLD_PID, 追加状态类61);
 				SuDungVatPham(num2, num3, 1);
@@ -65265,7 +65265,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					ThongBaoSuDungThuocMoi();
 					return;
 				}
-				状态效果(BitConverter.GetBytes(1000000861), 1, num44);
+				ApplyStatusEffect(BitConverter.GetBytes(1000000861), 1, num44);
 				LoaiTrangThaiThem 追加状态类57 = new LoaiTrangThaiThem(this, num44, 1000000861, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类57.FLD_PID, 追加状态类57);
 				base.FLD_ThemPhanTram_HP_Max += 0.05;
@@ -65459,7 +65459,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				LoaiTrangThaiThem 追加状态类47 = new LoaiTrangThaiThem(this, 3600000, num5, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类47.FLD_PID, 追加状态类47);
 				base.NhanVatThemToiDa_HP += 300;
-				状态效果(array, 1, 3600000);
+				ApplyStatusEffect(array, 1, 3600000);
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				break;
 			}
@@ -65474,7 +65474,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				LoaiTrangThaiThem 追加状态类45 = new LoaiTrangThaiThem(this, 3600000, num5, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类45.FLD_PID, 追加状态类45);
 				base.NhanVatThemToiDa_HP += 500;
-				状态效果(array, 1, 3600000);
+				ApplyStatusEffect(array, 1, 3600000);
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				break;
 			}
@@ -65494,7 +65494,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				LoaiTrangThaiThem 追加状态类39 = new LoaiTrangThaiThem(this, 86400000, num5, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类39.FLD_PID, 追加状态类39);
 				base.NhanVatThemToiDa_HP += 700;
-				状态效果(array, 1, 86400000);
+				ApplyStatusEffect(array, 1, 86400000);
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				break;
 			}
@@ -65515,7 +65515,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				LoaiTrangThaiThem 追加状态类32 = new LoaiTrangThaiThem(this, 3600000, num5, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类32.FLD_PID, 追加状态类32);
 				base.NhanVatThemToiDa_HP += 700;
-				状态效果(array, 1, 3600000);
+				ApplyStatusEffect(array, 1, 3600000);
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				break;
 			}
@@ -65584,7 +65584,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					goto IL_aa97;
 				}
 				SuDungVatPham(num2, num3, 1);
-				状态效果(BitConverter.GetBytes(1000001670), 1, 300000);
+				ApplyStatusEffect(BitConverter.GetBytes(1000001670), 1, 300000);
 				LoaiTrangThaiThem 追加状态类30 = new LoaiTrangThaiThem(this, 300000, 1000001670, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类30.FLD_PID, 追加状态类30);
 				base.FLD_ThemPhanTram_HP_Max += 0.08;
@@ -65612,7 +65612,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					goto IL_ab98;
 				}
 				SuDungVatPham(num2, num3, 1);
-				状态效果(BitConverter.GetBytes(1000001673), 1, 300000);
+				ApplyStatusEffect(BitConverter.GetBytes(1000001673), 1, 300000);
 				LoaiTrangThaiThem 追加状态类27 = new LoaiTrangThaiThem(this, 300000, 1000001673, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类27.FLD_PID, 追加状态类27);
 				addFLD_追加百分比_攻击(0.08);
@@ -65639,7 +65639,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					goto IL_ac8b;
 				}
 				SuDungVatPham(num2, num3, 1);
-				状态效果(BitConverter.GetBytes(1000001676), 1, 300000);
+				ApplyStatusEffect(BitConverter.GetBytes(1000001676), 1, 300000);
 				LoaiTrangThaiThem 追加状态类15 = new LoaiTrangThaiThem(this, 300000, 1000001676, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类15.FLD_PID, 追加状态类15);
 				addFLD_追加百分比_防御(0.08);
@@ -65661,7 +65661,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					goto IL_ad55;
 				}
 				SuDungVatPham(num2, num3, 1);
-				状态效果(BitConverter.GetBytes(1008000018), 1, 3600000);
+				ApplyStatusEffect(BitConverter.GetBytes(1008000018), 1, 3600000);
 				LoaiTrangThaiThem 追加状态类12 = new LoaiTrangThaiThem(this, 3600000, 1008000018, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类12.FLD_PID, 追加状态类12);
 				addFLD_装备_追加_武器_强化(2);
@@ -65684,7 +65684,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					goto IL_ae1e;
 				}
 				SuDungVatPham(num2, num3, 1);
-				状态效果(BitConverter.GetBytes(1008000019), 1, 3600000);
+				ApplyStatusEffect(BitConverter.GetBytes(1008000019), 1, 3600000);
 				LoaiTrangThaiThem 追加状态类10 = new LoaiTrangThaiThem(this, 3600000, 1008000019, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类10.FLD_PID, 追加状态类10);
 				addFLD_装备_追加_防具_强化(1);
@@ -65703,7 +65703,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				xeduceItemAttributeQuantity(num3, 1);
 				LoaiTrangThaiThem 追加状态类11 = new LoaiTrangThaiThem(this, 3600000, num5, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类11.FLD_PID, 追加状态类11);
-				状态效果(array, 1, 3600000);
+				ApplyStatusEffect(array, 1, 3600000);
 				base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.1;
 				UpdateSkillsAndStatus();
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
@@ -65719,7 +65719,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				xeduceItemAttributeQuantity(num3, 1);
 				LoaiTrangThaiThem 追加状态类3 = new LoaiTrangThaiThem(this, 3600000, num5, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类3.FLD_PID, 追加状态类3);
-				状态效果(array, 1, 3600000);
+				ApplyStatusEffect(array, 1, 3600000);
 				base.FLD_NhanVat_PhanTramPhongThuVoCong += 0.1;
 				UpdateSkillsAndStatus();
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
@@ -65749,7 +65749,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					DanhSachTrangThaiThem[1007000005].ClearAdditionalStatus();
 				}
-				状态效果(BitConverter.GetBytes(1007000005), 1, num87);
+				ApplyStatusEffect(BitConverter.GetBytes(1007000005), 1, num87);
 				LoaiTrangThaiThem 追加状态类88 = new LoaiTrangThaiThem(this, num87, 1007000005, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类88.FLD_PID, 追加状态类88);
 				base.NhanVatThemToiDa_HP += 300;
@@ -65757,7 +65757,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					DanhSachTrangThaiThem[1008000016].ClearAdditionalStatus();
 				}
-				状态效果(BitConverter.GetBytes(1008000016), 1, num87);
+				ApplyStatusEffect(BitConverter.GetBytes(1008000016), 1, num87);
 				LoaiTrangThaiThem 追加状态类89 = new LoaiTrangThaiThem(this, num87, 1008000016, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类89.FLD_PID, 追加状态类89);
 				addFLD_追加百分比_攻击(0.1);
@@ -65765,7 +65765,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					DanhSachTrangThaiThem[1008000017].ClearAdditionalStatus();
 				}
-				状态效果(BitConverter.GetBytes(1008000017), 1, num87);
+				ApplyStatusEffect(BitConverter.GetBytes(1008000017), 1, num87);
 				LoaiTrangThaiThem 追加状态类90 = new LoaiTrangThaiThem(this, num87, 1008000017, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类90.FLD_PID, 追加状态类90);
 				addFLD_追加百分比_防御(0.1);
@@ -65773,7 +65773,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					DanhSachTrangThaiThem[1008000018].ClearAdditionalStatus();
 				}
-				状态效果(BitConverter.GetBytes(1008000018), 1, num87);
+				ApplyStatusEffect(BitConverter.GetBytes(1008000018), 1, num87);
 				LoaiTrangThaiThem 追加状态类91 = new LoaiTrangThaiThem(this, num87, 1008000018, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类91.FLD_PID, 追加状态类91);
 				addFLD_装备_追加_武器_强化(2);
@@ -65781,7 +65781,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					DanhSachTrangThaiThem[1008000019].ClearAdditionalStatus();
 				}
-				状态效果(BitConverter.GetBytes(1008000019), 1, num87);
+				ApplyStatusEffect(BitConverter.GetBytes(1008000019), 1, num87);
 				LoaiTrangThaiThem 追加状态类92 = new LoaiTrangThaiThem(this, num87, 1008000019, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类92.FLD_PID, 追加状态类92);
 				addFLD_装备_追加_防具_强化(1);
@@ -65812,7 +65812,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					DanhSachTrangThaiThem[1000000775].ClearAdditionalStatus();
 				}
-				状态效果(BitConverter.GetBytes(1000000775), 1, 10000);
+				ApplyStatusEffect(BitConverter.GetBytes(1000000775), 1, 10000);
 				LoaiTrangThaiThem 追加状态类84 = new LoaiTrangThaiThem(this, 10000, 1000000775, 0);
 				DanhSachTrangThaiThem.TryAdd(追加状态类84.FLD_PID, 追加状态类84);
 				base.FLD_NhanVat_Them_PhongThu += 20;
@@ -65841,7 +65841,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					DanhSachTrangThaiThem[1000000776].ClearAdditionalStatus();
 				}
-				状态效果(BitConverter.GetBytes(1000000776), 1, 10000);
+				ApplyStatusEffect(BitConverter.GetBytes(1000000776), 1, 10000);
 				LoaiTrangThaiThem 追加状态类80 = new LoaiTrangThaiThem(this, 10000, 1000000776, 0);
 				DanhSachTrangThaiThem.TryAdd(追加状态类80.FLD_PID, 追加状态类80);
 				base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.05;
@@ -65873,7 +65873,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					DanhSachTrangThaiThem[1007000005].ClearAdditionalStatus();
 				}
-				状态效果(BitConverter.GetBytes(1007000005), 1, num66);
+				ApplyStatusEffect(BitConverter.GetBytes(1007000005), 1, num66);
 				LoaiTrangThaiThem 追加状态类71 = new LoaiTrangThaiThem(this, num66, 1007000005, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类71.FLD_PID, 追加状态类71);
 				base.NhanVatThemToiDa_HP += 300;
@@ -65881,7 +65881,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					DanhSachTrangThaiThem[1008000016].ClearAdditionalStatus();
 				}
-				状态效果(BitConverter.GetBytes(1008000016), 1, num66);
+				ApplyStatusEffect(BitConverter.GetBytes(1008000016), 1, num66);
 				LoaiTrangThaiThem 追加状态类72 = new LoaiTrangThaiThem(this, num66, 1008000016, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类72.FLD_PID, 追加状态类72);
 				addFLD_追加百分比_攻击(0.1);
@@ -65890,7 +65890,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					DanhSachTrangThaiThem[1008000017].ClearAdditionalStatus();
 				}
 				int num67;
-				状态效果(BitConverter.GetBytes(1008000017), 1, num67 = num66 + 3000);
+				ApplyStatusEffect(BitConverter.GetBytes(1008000017), 1, num67 = num66 + 3000);
 				LoaiTrangThaiThem 追加状态类73 = new LoaiTrangThaiThem(this, num67, 1008000017, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类73.FLD_PID, 追加状态类73);
 				addFLD_追加百分比_防御(0.1);
@@ -65899,7 +65899,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					DanhSachTrangThaiThem[1008000018].ClearAdditionalStatus();
 				}
 				int num68;
-				状态效果(BitConverter.GetBytes(1008000018), 1, num68 = num67 + 3000);
+				ApplyStatusEffect(BitConverter.GetBytes(1008000018), 1, num68 = num67 + 3000);
 				LoaiTrangThaiThem 追加状态类74 = new LoaiTrangThaiThem(this, num68, 1008000018, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类74.FLD_PID, 追加状态类74);
 				addFLD_装备_追加_武器_强化(2);
@@ -65908,7 +65908,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					DanhSachTrangThaiThem[1008000019].ClearAdditionalStatus();
 				}
 				int 时间6;
-				状态效果(BitConverter.GetBytes(1008000019), 1, 时间6 = num68 + 3000);
+				ApplyStatusEffect(BitConverter.GetBytes(1008000019), 1, 时间6 = num68 + 3000);
 				LoaiTrangThaiThem 追加状态类75 = new LoaiTrangThaiThem(this, 时间6, 1008000019, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类75.FLD_PID, 追加状态类75);
 				addFLD_装备_追加_防具_强化(1);
@@ -65948,7 +65948,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				LoaiTrangThaiThem 追加状态类63 = new LoaiTrangThaiThem(this, num52, num5, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类63.FLD_PID, 追加状态类63);
-				状态效果(array, 1, num52);
+				ApplyStatusEffect(array, 1, num52);
 				switch (num5)
 				{
 				case 1008000095:
@@ -66091,7 +66091,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				LoaiTrangThaiThem 追加状态类55 = new LoaiTrangThaiThem(this, 28800000, num5, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类55.FLD_PID, 追加状态类55);
-				状态效果(array, 1, 28800000);
+				ApplyStatusEffect(array, 1, 28800000);
 				SuDungVatPham(num2, num3, 1);
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				return;
@@ -66111,7 +66111,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				LoaiTrangThaiThem 追加状态类54 = new LoaiTrangThaiThem(this, 86400000, num5, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类54.FLD_PID, 追加状态类54);
-				状态效果(array, 1, 86400000);
+				ApplyStatusEffect(array, 1, 86400000);
 				SuDungVatPham(num2, num3, 1);
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				return;
@@ -66150,7 +66150,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					DanhSachTrangThaiThem[1008000018].ClearAdditionalStatus();
 				}
-				状态效果(BitConverter.GetBytes(1008000018), 1, num38);
+				ApplyStatusEffect(BitConverter.GetBytes(1008000018), 1, num38);
 				LoaiTrangThaiThem 追加状态类51 = new LoaiTrangThaiThem(this, num38, 1008000018, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类51.FLD_PID, 追加状态类51);
 				addFLD_装备_追加_武器_强化(2);
@@ -66158,7 +66158,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					DanhSachTrangThaiThem[1008000019].ClearAdditionalStatus();
 				}
-				状态效果(BitConverter.GetBytes(1008000019), 1, num38);
+				ApplyStatusEffect(BitConverter.GetBytes(1008000019), 1, num38);
 				LoaiTrangThaiThem 追加状态类52 = new LoaiTrangThaiThem(this, num38, 1008000019, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类52.FLD_PID, 追加状态类52);
 				addFLD_装备_追加_防具_强化(1);
@@ -66271,7 +66271,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				UpdateSkillsAndStatus();
 				UpdatePlayerData(this);
 		BroadcastPlayerData();
-				状态效果(array, 1, 14400000);
+				ApplyStatusEffect(array, 1, 14400000);
 				SuDungVatPham(num2, num3, 1);
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				break;
@@ -66317,7 +66317,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.ThuocGiamSatThuongDoiPhuong += 30;
 				base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.05;
 				base.FLD_NhanVat_PhanTramPhongThuVoCong += 0.1;
-				状态效果(array, 1, 3600000);
+				ApplyStatusEffect(array, 1, 3600000);
 				SuDungVatPham(num2, num3, 1);
 				CalculateCharacterEquipmentData();
 				UpdateSkillsAndStatus();
@@ -66503,7 +66503,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.4;
 				base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.1;
 				base.FLD_NhanVat_PhanTramPhongThuVoCong += 0.1;
-				状态效果(array, 1, 7200000);
+				ApplyStatusEffect(array, 1, 7200000);
 				xeduceItemAttributeQuantity(num3, 1);
 				UpdatePlayerData(this);
 				UpdateSkillsAndStatus();
@@ -66522,7 +66522,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.4;
 				base.FLD_NhanVat_Them_KyNangTheoPhanTram += 2.0;
 				addFLD_追加百分比_防御(0.1);
-				状态效果(array, 1, 3600000);
+				ApplyStatusEffect(array, 1, 3600000);
 				SuDungVatPham(num2, num3, 1);
 				CalculateCharacterEquipmentData();
 				UpdateSkillsAndStatus();
@@ -66593,7 +66593,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.1;
 				base.FLD_NhanVat_Them_GoldTheoPhanTram += 0.4;
 				base.FLD_NhanVat_Them_PhanTramXacSuatxoiVatPham += 0.2;
-				状态效果(array, 1, 7200000);
+				ApplyStatusEffect(array, 1, 7200000);
 				UpdatePlayerData(this);
 		BroadcastPlayerData();
 				xeduceItemAttributeQuantity(num3, 1);
@@ -66613,7 +66613,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.05;
 				base.FLD_NhanVat_Them_TanCong += 30;
 				base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.03;
-				状态效果(array, 1, 7200000);
+				ApplyStatusEffect(array, 1, 7200000);
 				xeduceItemAttributeQuantity(num3, 1);
 				UpdateSkillsAndStatus();
 		BroadcastPlayerData();
@@ -66635,7 +66635,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.05;
 				base.FLD_NhanVat_Them_TanCong += 30;
 				base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.03;
-				状态效果(array, 1, 7200000);
+				ApplyStatusEffect(array, 1, 7200000);
 				xeduceItemAttributeQuantity(num3, 1);
 				UpdateSkillsAndStatus();
 		BroadcastPlayerData();
@@ -66657,7 +66657,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.05;
 				base.FLD_NhanVat_Them_TanCong += 30;
 				base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.03;
-				状态效果(array, 1, 7200000);
+				ApplyStatusEffect(array, 1, 7200000);
 				xeduceItemAttributeQuantity(num3, 1);
 				UpdateSkillsAndStatus();
 		BroadcastPlayerData();
@@ -66680,7 +66680,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.NhanVatThemToiDa_HP += 200;
 					base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.15;
 					base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.05;
-					状态效果(array, 1, 36000000);
+					ApplyStatusEffect(array, 1, 36000000);
 					xeduceItemAttributeQuantity(num3, 1);
 					UpdateSkillsAndStatus();
 					xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
@@ -66710,7 +66710,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				UpdateSkillsAndStatus();
 				UpdatePlayerData(this);
 		BroadcastPlayerData();
-				状态效果(array, 1, 14400000);
+				ApplyStatusEffect(array, 1, 14400000);
 				xeduceItemAttributeQuantity(num3, 1);
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				break;
@@ -66720,7 +66720,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					LoaiTrangThaiThem 追加状态类98 = new LoaiTrangThaiThem(this, 14400000, num5, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类98.FLD_PID, 追加状态类98);
-					状态效果(array, 1, 14400000);
+					ApplyStatusEffect(array, 1, 14400000);
 					base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 1.0;
 					base.FLD_NhanVat_Them_GoldTheoPhanTram += 1.0;
 					base.FLD_NhanVat_Them_PhanTramXacSuatxoiVatPham += 1.0;
@@ -66747,7 +66747,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.FLD_NhanVat_Them_TanCong += 30;
 				base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.03;
 				base.FLD_NhanVat_Them_KhiCong++;
-				状态效果(array, 1, 7200000);
+				ApplyStatusEffect(array, 1, 7200000);
 				xeduceItemAttributeQuantity(num3, 1);
 				UpdateSkillsAndStatus();
 			BroadcastPlayerData();
@@ -66770,7 +66770,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.FLD_NhanVat_Them_TanCong += 30;
 				base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.03;
 				base.FLD_NhanVat_Them_KhiCong++;
-				状态效果(array, 1, 86400000);
+				ApplyStatusEffect(array, 1, 86400000);
 				xeduceItemAttributeQuantity(num3, 1);
 				UpdateSkillsAndStatus();
 			BroadcastPlayerData();
@@ -66801,7 +66801,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				UpdateSkillsAndStatus();
 				UpdatePlayerData(this);
 			BroadcastPlayerData();
-				状态效果(array, 1, 3600000);
+				ApplyStatusEffect(array, 1, 3600000);
 				xeduceItemAttributeQuantity(num3, 1);
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				return;
@@ -67311,7 +67311,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.FLD_NhanVat_Them_TanCong += 30;
 				base.FLD_NhanVat_Them_PhongThu += 30;
 				base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.03;
-				状态效果(array, 1, 7200000);
+				ApplyStatusEffect(array, 1, 7200000);
 				xeduceItemAttributeQuantity(num3, 1);
 				UpdateSkillsAndStatus();
 			BroadcastPlayerData();
@@ -67334,7 +67334,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.FLD_NhanVat_Them_TanCong += 30;
 				base.FLD_NhanVat_Them_PhongThu += 30;
 				base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.03;
-				状态效果(array, 1, 86400000);
+				ApplyStatusEffect(array, 1, 86400000);
 				xeduceItemAttributeQuantity(num3, 1);
 				UpdateSkillsAndStatus();
 			BroadcastPlayerData();
@@ -67357,7 +67357,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.FLD_NhanVat_Them_TanCong += 40;
 				base.FLD_NhanVat_Them_PhongThu += 40;
 				base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.05;
-				状态效果(array, 1, 7200000);
+				ApplyStatusEffect(array, 1, 7200000);
 				xeduceItemAttributeQuantity(num3, 1);
 				UpdateSkillsAndStatus();
 			BroadcastPlayerData();
@@ -67380,7 +67380,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.FLD_NhanVat_Them_TanCong += 40;
 				base.FLD_NhanVat_Them_PhongThu += 40;
 				base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.05;
-				状态效果(array, 1, 86400000);
+				ApplyStatusEffect(array, 1, 86400000);
 				xeduceItemAttributeQuantity(num3, 1);
 				UpdateSkillsAndStatus();
 			BroadcastPlayerData();
@@ -67419,7 +67419,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.FLD_NhanVat_Them_PhongThu += 40;
 				base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.05;
 				base.NhanVatThemToiDa_HP += 300;
-				状态效果(array, 1, 7200000);
+				ApplyStatusEffect(array, 1, 7200000);
 				xeduceItemAttributeQuantity(num3, 1);
 				UpdateSkillsAndStatus();
 			BroadcastPlayerData();
@@ -67443,7 +67443,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.FLD_NhanVat_Them_PhongThu += 40;
 				base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.05;
 				base.NhanVatThemToiDa_HP += 300;
-				状态效果(array, 1, 86400000);
+				ApplyStatusEffect(array, 1, 86400000);
 				xeduceItemAttributeQuantity(num3, 1);
 				UpdateSkillsAndStatus();
 			BroadcastPlayerData();
@@ -67461,7 +67461,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				LoaiTrangThaiThem 追加状态类36 = new LoaiTrangThaiThem(this, 1800000, num5, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类36.FLD_PID, 追加状态类36);
-				状态效果(array, 1, 1800000);
+				ApplyStatusEffect(array, 1, 1800000);
 				base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 3.0;
 				SuDungVatPham(num2, num3, 1);
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
@@ -67476,7 +67476,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				LoaiTrangThaiThem 追加状态类35 = new LoaiTrangThaiThem(this, 1800000, num5, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类35.FLD_PID, 追加状态类35);
-				状态效果(array, 1, 1800000);
+				ApplyStatusEffect(array, 1, 1800000);
 				base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 1.5;
 				SuDungVatPham(num2, num3, 1);
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
@@ -67527,7 +67527,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					goto IL_10561;
 				}
-				状态效果(BitConverter.GetBytes(num5), 1, 86400000);
+				ApplyStatusEffect(BitConverter.GetBytes(num5), 1, 86400000);
 				LoaiTrangThaiThem 追加状态类29 = new LoaiTrangThaiThem(this, 86400000, num5, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类29.FLD_PID, 追加状态类29);
 				UpdateSkillsAndStatus();
@@ -67562,7 +67562,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					goto IL_10713;
 				}
-				状态效果(BitConverter.GetBytes(num5), 1, 604800000);
+				ApplyStatusEffect(BitConverter.GetBytes(num5), 1, 604800000);
 				LoaiTrangThaiThem 追加状态类26 = new LoaiTrangThaiThem(this, 604800000, num5, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类26.FLD_PID, 追加状态类26);
 				UpdateSkillsAndStatus();
@@ -67582,7 +67582,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				LoaiTrangThaiThem 追加状态类16 = new LoaiTrangThaiThem(this, 3600000, num5, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类16.FLD_PID, 追加状态类16);
-				状态效果(array, 1, 3600000);
+				ApplyStatusEffect(array, 1, 3600000);
 				Thuoc_Them_TrangSuc_CuongHoa += num5 - 1008001155;
 				SuDungVatPham(num2, num3, 1);
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
@@ -67609,7 +67609,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类18 = new LoaiTrangThaiThem(this, 900000, 1000000408, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类18.FLD_PID, 追加状态类18);
-					状态效果(BitConverter.GetBytes(追加状态类18.FLD_PID), 1, 900000);
+					ApplyStatusEffect(BitConverter.GetBytes(追加状态类18.FLD_PID), 1, 900000);
 					addFLD_追加百分比_攻击(0.1);
 					UpdateSkillsAndStatus();
 			BroadcastPlayerData();
@@ -67625,7 +67625,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类19 = new LoaiTrangThaiThem(this, 900000, 1000000409, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类19.FLD_PID, 追加状态类19);
-					状态效果(BitConverter.GetBytes(追加状态类19.FLD_PID), 1, 900000);
+					ApplyStatusEffect(BitConverter.GetBytes(追加状态类19.FLD_PID), 1, 900000);
 					base.NhanVatThemToiDa_HP += 500;
 					UpdateHealthManaSp();
 					UpdateSkillsAndStatus();
@@ -67642,7 +67642,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类21 = new LoaiTrangThaiThem(this, 900000, 1000000410, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类21.FLD_PID, 追加状态类21);
-					状态效果(BitConverter.GetBytes(追加状态类21.FLD_PID), 1, 900000);
+					ApplyStatusEffect(BitConverter.GetBytes(追加状态类21.FLD_PID), 1, 900000);
 					base.NhanVatThemToiDa_MP += 500;
 					UpdateHealthManaSp();
 					UpdateSkillsAndStatus();
@@ -67663,7 +67663,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类22 = new LoaiTrangThaiThem(this, 900000, 1000000411, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类22.FLD_PID, 追加状态类22);
-					状态效果(BitConverter.GetBytes(追加状态类22.FLD_PID), 1, 900000);
+					ApplyStatusEffect(BitConverter.GetBytes(追加状态类22.FLD_PID), 1, 900000);
 					addFLD_追加百分比_防御(0.1);
 					UpdateSkillsAndStatus();
 							BroadcastPlayerData();
@@ -67679,7 +67679,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类23 = new LoaiTrangThaiThem(this, 900000, 1000000412, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类23.FLD_PID, 追加状态类23);
-					状态效果(BitConverter.GetBytes(追加状态类23.FLD_PID), 1, 900000);
+					ApplyStatusEffect(BitConverter.GetBytes(追加状态类23.FLD_PID), 1, 900000);
 					addFLD_追加百分比_攻击(0.05);
 					UpdateSkillsAndStatus();
 							BroadcastPlayerData();
@@ -67695,7 +67695,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类20 = new LoaiTrangThaiThem(this, 900000, 1000000413, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类20.FLD_PID, 追加状态类20);
-					状态效果(BitConverter.GetBytes(追加状态类20.FLD_PID), 1, 900000);
+					ApplyStatusEffect(BitConverter.GetBytes(追加状态类20.FLD_PID), 1, 900000);
 					addFLD_追加百分比_防御(0.05);
 					UpdateSkillsAndStatus();
 							BroadcastPlayerData();
@@ -67711,7 +67711,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					LoaiTrangThaiThem 追加状态类17 = new LoaiTrangThaiThem(this, 900000, 1000000414, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类17.FLD_PID, 追加状态类17);
-					状态效果(BitConverter.GetBytes(追加状态类17.FLD_PID), 1, 900000);
+					ApplyStatusEffect(BitConverter.GetBytes(追加状态类17.FLD_PID), 1, 900000);
 					base.FLD_NhanVat_ThemPhanTram_NeTranh += 0.05;
 					UpdateSkillsAndStatus();
 							BroadcastPlayerData();
@@ -67736,7 +67736,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.FLD_NhanVat_Them_TanCong += 50;
 					base.FLD_NhanVat_Them_PhongThu += 100;
 					base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.1;
-					状态效果(array, 1, 21600000);
+					ApplyStatusEffect(array, 1, 21600000);
 					xeduceItemAttributeQuantity(num3, 1);
 					UpdateHealthManaSp();
 					UpdateSkillsAndStatus();
@@ -67761,7 +67761,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.FLD_NhanVat_Them_TanCong += 100;
 					base.FLD_NhanVat_Them_PhongThu += 50;
 					base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.1;
-					状态效果(array, 1, 21600000);
+					ApplyStatusEffect(array, 1, 21600000);
 					xeduceItemAttributeQuantity(num3, 1);
 					UpdateHealthManaSp();
 					UpdateSkillsAndStatus();
@@ -68021,7 +68021,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				LoaiTrangThaiThem 追加状态类94 = new LoaiTrangThaiThem(this, num88, num5, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类94.FLD_PID, 追加状态类94);
-				状态效果(BitConverter.GetBytes(num5), 1, num88);
+				ApplyStatusEffect(BitConverter.GetBytes(num5), 1, num88);
 				UpdateSkillsAndStatus();
 				SuDungVatPham(num2, num3, 1);
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
@@ -68044,7 +68044,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				LoaiTrangThaiThem 追加状态类87 = new LoaiTrangThaiThem(this, num83, num5, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类87.FLD_PID, 追加状态类87);
-				状态效果(BitConverter.GetBytes(num5), 1, num83);
+				ApplyStatusEffect(BitConverter.GetBytes(num5), 1, num83);
 				UpdateSkillsAndStatus();
 				SuDungVatPham(num2, num3, 1);
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
@@ -68069,7 +68069,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				LoaiTrangThaiThem 追加状态类83 = new LoaiTrangThaiThem(this, num79, num5, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类83.FLD_PID, 追加状态类83);
-				状态效果(BitConverter.GetBytes(num5), 1, num79);
+				ApplyStatusEffect(BitConverter.GetBytes(num5), 1, num79);
 				UpdateSkillsAndStatus();
 				SuDungVatPham(num2, num3, 1);
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
@@ -68081,7 +68081,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					LoaiTrangThaiThem 追加状态类81 = new LoaiTrangThaiThem(this, 43200000, num5, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类81.FLD_PID, 追加状态类81);
 					base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 2.0;
-					状态效果(array, 1, 43200000);
+					ApplyStatusEffect(array, 1, 43200000);
 					SuDungVatPham(num2, num3, 1);
 					UpdateSkillsAndStatus();
 					UpdateHealthManaSp();
@@ -68140,7 +68140,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				LoaiTrangThaiThem 追加状态类78 = new LoaiTrangThaiThem(this, num76, num5, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类78.FLD_PID, 追加状态类78);
-				状态效果(BitConverter.GetBytes(num5), 1, num76);
+				ApplyStatusEffect(BitConverter.GetBytes(num5), 1, num76);
 				UpdateSkillsAndStatus();
 				SuDungVatPham(num2, num3, 1);
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
@@ -69079,7 +69079,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				LoaiTrangThaiThem 追加状态类9 = new LoaiTrangThaiThem(this, 7200000, 1008001814, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类9.FLD_PID, 追加状态类9);
-				状态效果(BitConverter.GetBytes(1008001814), 1, 7200000);
+				ApplyStatusEffect(BitConverter.GetBytes(1008001814), 1, 7200000);
 				addFLD_追加百分比_攻击(0.28);
 				base.FLD_NhanVat_Them_TanCong += 80;
 				addFLD_追加百分比_防御(0.03);
@@ -69113,7 +69113,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.FLD_NhanVat_Them_TanCong += 200;
 				base.FLD_NhanVat_Them_PhongThu += 200;
 				base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram++;
-				状态效果(array, 1, 86400000);
+				ApplyStatusEffect(array, 1, 86400000);
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				break;
 			}
@@ -69134,7 +69134,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.1;
 				base.FLD_NhanVat_Them_NeTranh += (int)((double)base.FLD_NeTranh * 0.05);
 				base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.4;
-				状态效果(array, 1, 43200000);
+				ApplyStatusEffect(array, 1, 43200000);
 				xeduceItemAttributeQuantity(num3, 1);
 				UpdateSkillsAndStatus();
 				BroadcastPlayerData();
@@ -69178,7 +69178,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.1;
 					base.FLD_NhanVat_Them_NeTranh += (int)((double)base.FLD_NeTranh * 0.05);
 					base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.4;
-					状态效果(array, 1, 7200000);
+					ApplyStatusEffect(array, 1, 7200000);
 					xeduceItemAttributeQuantity(num3, 1);
 					UpdateSkillsAndStatus();
 					BroadcastPlayerData();
@@ -70886,7 +70886,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						DanhSachTrangThaiThem[601101].ClearAdditionalStatus();
 						DanhSachTrangThaiThem.TryAdd(601101, new LoaiTrangThaiThem(this, 300000, 601101, 0));
 						行走状态id = 2;
-						状态效果(BitConverter.GetBytes(601101), 1, 300000);
+						ApplyStatusEffect(BitConverter.GetBytes(601101), 1, 300000);
 						行走状态(BitConverter.GetBytes(601101), 2);
 						num = 17;
 						更新移动速度();
@@ -70898,7 +70898,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						DanhSachTrangThaiThem[601102].ClearAdditionalStatus();
 						DanhSachTrangThaiThem.TryAdd(601102, new LoaiTrangThaiThem(this, 300000, 601102, 0));
 						行走状态id = 3;
-						状态效果(BitConverter.GetBytes(601102), 1, 300000);
+						ApplyStatusEffect(BitConverter.GetBytes(601102), 1, 300000);
 						行走状态(BitConverter.GetBytes(601102), 3);
 						num = 18;
 						更新移动速度();
@@ -70910,7 +70910,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						DanhSachTrangThaiThem[601103].ClearAdditionalStatus();
 						DanhSachTrangThaiThem.TryAdd(601103, new LoaiTrangThaiThem(this, 300000, 601103, 0));
 						行走状态id = 5;
-						状态效果(BitConverter.GetBytes(601103), 1, 300000);
+						ApplyStatusEffect(BitConverter.GetBytes(601103), 1, 300000);
 						行走状态(BitConverter.GetBytes(601103), 5);
 						num = 19;
 						更新移动速度();
@@ -70926,7 +70926,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						DanhSachTrangThaiThem[1001101].ClearAdditionalStatus();
 						DanhSachTrangThaiThem.TryAdd(1001101, new LoaiTrangThaiThem(this, 300000, 1001101, 0));
 						行走状态id = 6;
-						状态效果(BitConverter.GetBytes(1001101), 1, 300000);
+						ApplyStatusEffect(BitConverter.GetBytes(1001101), 1, 300000);
 						行走状态(BitConverter.GetBytes(1001101), 6);
 						num = 20;
 						更新移动速度();
@@ -70942,7 +70942,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						DanhSachTrangThaiThem[1001102].ClearAdditionalStatus();
 						DanhSachTrangThaiThem.TryAdd(1001102, new LoaiTrangThaiThem(this, 300000, 1001102, 0));
 						行走状态id = 7;
-						状态效果(BitConverter.GetBytes(1001102), 1, 300000);
+						ApplyStatusEffect(BitConverter.GetBytes(1001102), 1, 300000);
 						行走状态(BitConverter.GetBytes(1001102), 7);
 						num = 21;
 						更新移动速度();
@@ -70958,7 +70958,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						DanhSachTrangThaiThem[1001201].ClearAdditionalStatus();
 						DanhSachTrangThaiThem.TryAdd(1001201, new LoaiTrangThaiThem(this, 300000, 1001201, 0));
 						行走状态id = 8;
-						状态效果(BitConverter.GetBytes(1001201), 1, 300000);
+						ApplyStatusEffect(BitConverter.GetBytes(1001201), 1, 300000);
 						行走状态(BitConverter.GetBytes(1001201), 8);
 						num = 22;
 						更新移动速度();
@@ -70974,7 +70974,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						DanhSachTrangThaiThem[1001202].ClearAdditionalStatus();
 						DanhSachTrangThaiThem.TryAdd(1001202, new LoaiTrangThaiThem(this, 300000, 1001202, 0));
 						行走状态id = 9;
-						状态效果(BitConverter.GetBytes(1001202), 1, 300000);
+						ApplyStatusEffect(BitConverter.GetBytes(1001202), 1, 300000);
 						行走状态(BitConverter.GetBytes(1001202), 9);
 						num = 23;
 						更新移动速度();
@@ -71105,7 +71105,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						DanhSachTrangThaiThem[601101].ClearAdditionalStatus();
 						DanhSachTrangThaiThem.TryAdd(601101, new LoaiTrangThaiThem(this, 300000, 601101, 0));
 						行走状态id = 2;
-						状态效果(BitConverter.GetBytes(601101), 1, 300000);
+						ApplyStatusEffect(BitConverter.GetBytes(601101), 1, 300000);
 						行走状态(BitConverter.GetBytes(601101), 2);
 						num = 9;
 						更新移动速度();
@@ -71117,7 +71117,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						DanhSachTrangThaiThem[601102].ClearAdditionalStatus();
 						DanhSachTrangThaiThem.TryAdd(601102, new LoaiTrangThaiThem(this, 300000, 601102, 0));
 						行走状态id = 3;
-						状态效果(BitConverter.GetBytes(601102), 1, 300000);
+						ApplyStatusEffect(BitConverter.GetBytes(601102), 1, 300000);
 						行走状态(BitConverter.GetBytes(601102), 3);
 						num = 10;
 						更新移动速度();
@@ -71129,7 +71129,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						DanhSachTrangThaiThem[601103].ClearAdditionalStatus();
 						DanhSachTrangThaiThem.TryAdd(601103, new LoaiTrangThaiThem(this, 300000, 601103, 0));
 						行走状态id = 5;
-						状态效果(BitConverter.GetBytes(601103), 1, 300000);
+						ApplyStatusEffect(BitConverter.GetBytes(601103), 1, 300000);
 						行走状态(BitConverter.GetBytes(601103), 5);
 						num = 11;
 						更新移动速度();
@@ -71145,7 +71145,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						DanhSachTrangThaiThem[1001101].ClearAdditionalStatus();
 						DanhSachTrangThaiThem.TryAdd(1001101, new LoaiTrangThaiThem(this, 300000, 1001101, 0));
 						行走状态id = 6;
-						状态效果(BitConverter.GetBytes(1001101), 1, 300000);
+						ApplyStatusEffect(BitConverter.GetBytes(1001101), 1, 300000);
 						行走状态(BitConverter.GetBytes(1001101), 6);
 						更新移动速度();
 					}
@@ -71160,7 +71160,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						DanhSachTrangThaiThem[1001102].ClearAdditionalStatus();
 						DanhSachTrangThaiThem.TryAdd(1001102, new LoaiTrangThaiThem(this, 300000, 1001102, 0));
 						行走状态id = 7;
-						状态效果(BitConverter.GetBytes(1001102), 1, 300000);
+						ApplyStatusEffect(BitConverter.GetBytes(1001102), 1, 300000);
 						行走状态(BitConverter.GetBytes(1001102), 7);
 						更新移动速度();
 					}
@@ -71175,7 +71175,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						DanhSachTrangThaiThem[1001201].ClearAdditionalStatus();
 						DanhSachTrangThaiThem.TryAdd(1001201, new LoaiTrangThaiThem(this, 300000, 1001201, 0));
 						行走状态id = 8;
-						状态效果(BitConverter.GetBytes(1001201), 1, 300000);
+						ApplyStatusEffect(BitConverter.GetBytes(1001201), 1, 300000);
 						行走状态(BitConverter.GetBytes(1001201), 8);
 						更新移动速度();
 					}
@@ -71190,7 +71190,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						DanhSachTrangThaiThem[1001202].ClearAdditionalStatus();
 						DanhSachTrangThaiThem.TryAdd(1001202, new LoaiTrangThaiThem(this, 300000, 1001202, 0));
 						行走状态id = 9;
-						状态效果(BitConverter.GetBytes(1001202), 1, 300000);
+						ApplyStatusEffect(BitConverter.GetBytes(1001202), 1, 300000);
 						行走状态(BitConverter.GetBytes(1001202), 9);
 						更新移动速度();
 					}
@@ -71406,7 +71406,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							DanhSachTrangThaiThem[601101].ClearAdditionalStatus();
 							DanhSachTrangThaiThem.TryAdd(601101, new LoaiTrangThaiThem(this, 300000, 601101, 0));
 							行走状态id = 2;
-							状态效果(BitConverter.GetBytes(601101), 1, 300000);
+							ApplyStatusEffect(BitConverter.GetBytes(601101), 1, 300000);
 							行走状态(BitConverter.GetBytes(601101), 2);
 							num = 9;
 							更新移动速度();
@@ -71418,7 +71418,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							DanhSachTrangThaiThem[601102].ClearAdditionalStatus();
 							DanhSachTrangThaiThem.TryAdd(601102, new LoaiTrangThaiThem(this, 300000, 601102, 0));
 							行走状态id = 3;
-							状态效果(BitConverter.GetBytes(601102), 1, 300000);
+							ApplyStatusEffect(BitConverter.GetBytes(601102), 1, 300000);
 							行走状态(BitConverter.GetBytes(601102), 3);
 							num = 10;
 							更新移动速度();
@@ -71430,7 +71430,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							DanhSachTrangThaiThem[601103].ClearAdditionalStatus();
 							DanhSachTrangThaiThem.TryAdd(601103, new LoaiTrangThaiThem(this, 300000, 601103, 0));
 							行走状态id = 5;
-							状态效果(BitConverter.GetBytes(601103), 1, 300000);
+							ApplyStatusEffect(BitConverter.GetBytes(601103), 1, 300000);
 							行走状态(BitConverter.GetBytes(601103), 5);
 							num = 11;
 							更新移动速度();
@@ -71446,7 +71446,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							DanhSachTrangThaiThem[1001101].ClearAdditionalStatus();
 							DanhSachTrangThaiThem.TryAdd(1001101, new LoaiTrangThaiThem(this, 300000, 1001101, 0));
 							行走状态id = 6;
-							状态效果(BitConverter.GetBytes(1001101), 1, 300000);
+							ApplyStatusEffect(BitConverter.GetBytes(1001101), 1, 300000);
 							行走状态(BitConverter.GetBytes(1001101), 6);
 							更新移动速度();
 						}
@@ -71461,7 +71461,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							DanhSachTrangThaiThem[1001102].ClearAdditionalStatus();
 							DanhSachTrangThaiThem.TryAdd(1001102, new LoaiTrangThaiThem(this, 300000, 1001102, 0));
 							行走状态id = 7;
-							状态效果(BitConverter.GetBytes(1001102), 1, 300000);
+							ApplyStatusEffect(BitConverter.GetBytes(1001102), 1, 300000);
 							行走状态(BitConverter.GetBytes(1001102), 7);
 							更新移动速度();
 						}
@@ -71476,7 +71476,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							DanhSachTrangThaiThem[1001201].ClearAdditionalStatus();
 							DanhSachTrangThaiThem.TryAdd(1001201, new LoaiTrangThaiThem(this, 300000, 1001201, 0));
 							行走状态id = 8;
-							状态效果(BitConverter.GetBytes(1001201), 1, 300000);
+							ApplyStatusEffect(BitConverter.GetBytes(1001201), 1, 300000);
 							行走状态(BitConverter.GetBytes(1001201), 8);
 							更新移动速度();
 						}
@@ -71491,7 +71491,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							DanhSachTrangThaiThem[1001202].ClearAdditionalStatus();
 							DanhSachTrangThaiThem.TryAdd(1001202, new LoaiTrangThaiThem(this, 300000, 1001202, 0));
 							行走状态id = 9;
-							状态效果(BitConverter.GetBytes(1001202), 1, 300000);
+							ApplyStatusEffect(BitConverter.GetBytes(1001202), 1, 300000);
 							行走状态(BitConverter.GetBytes(1001202), 9);
 							更新移动速度();
 						}
@@ -73390,7 +73390,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								LoaiTrangThaiThem value = new LoaiTrangThaiThem(this, 60000, num, 0);
 								DanhSachTrangThaiThem.TryAdd(num, value);
 							}
-							状态效果(BitConverter.GetBytes(num), 1, 60000);
+							ApplyStatusEffect(BitConverter.GetBytes(num), 1, 60000);
 							base.SoLuot_ThuongHaDieu++;
 						}
 					}
@@ -73431,7 +73431,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								LoaiTrangThaiThem value2 = new LoaiTrangThaiThem(this, 60000, num, 0);
 								DanhSachTrangThaiThem.TryAdd(num, value2);
 							}
-							状态效果(BitConverter.GetBytes(num), 1, 60000);
+							ApplyStatusEffect(BitConverter.GetBytes(num), 1, 60000);
 							base.SoLuot_HaHaDieu++;
 						}
 					}
@@ -73481,7 +73481,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								LoaiTrangThaiThem value3 = new LoaiTrangThaiThem(this, 60000, num, 0);
 								DanhSachTrangThaiThem.TryAdd(num, value3);
 							}
-							状态效果(BitConverter.GetBytes(num), 1, 60000);
+							ApplyStatusEffect(BitConverter.GetBytes(num), 1, 60000);
 							base.SoLuot_NgocLienHoan++;
 						}
 					}
@@ -73540,7 +73540,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						DanhSachTrangThaiThem.TryAdd(700014, value4);
 					}
-					状态效果(BitConverter.GetBytes(700014), 1, num2);
+					ApplyStatusEffect(BitConverter.GetBytes(700014), 1, num2);
 					UpdatePlayerData(this);
 					BroadcastPlayerData();
 					UpdateSkillsAndStatus();
@@ -73556,7 +73556,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								value9.ConThinhNoCuaThanNu = true;
 								LoaiTrangThaiThem value7 = new LoaiTrangThaiThem(value9, 3000, 1008002013, 0);
 								value9.DanhSachTrangThaiThem.TryAdd(1008002013, value7);
-								value9.状态效果(BitConverter.GetBytes(1008002013), 1, 3000);
+								value9.ApplyStatusEffect(BitConverter.GetBytes(1008002013), 1, 3000);
 							}
 						}
 					}
@@ -73564,7 +73564,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						LoaiTrangThaiThem value8 = new LoaiTrangThaiThem(this, 3000, 1008002013, 0);
 						DanhSachTrangThaiThem.TryAdd(1008002013, value8);
-						状态效果(BitConverter.GetBytes(1008002013), 1, 3000);
+						ApplyStatusEffect(BitConverter.GetBytes(1008002013), 1, 3000);
 					}
 				}
 			}
@@ -77358,7 +77358,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				if (!DanhSachTrangThaiThem.ContainsKey(900000451))
 				{
 					int 时间;
-					状态效果(BitConverter.GetBytes(900000451), 1, 时间 = num + 3000);
+					ApplyStatusEffect(BitConverter.GetBytes(900000451), 1, 时间 = num + 3000);
 					LoaiTrangThaiThem 追加状态类2 = new LoaiTrangThaiThem(this, 时间, 900000451, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类2.FLD_PID, 追加状态类2);
 					addFLD_追加百分比_防御(0.05);
@@ -77373,7 +77373,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				if (!DanhSachTrangThaiThem.ContainsKey(900000452))
 				{
 					int 时间2;
-					状态效果(BitConverter.GetBytes(900000452), 1, 时间2 = num2 + 3000);
+					ApplyStatusEffect(BitConverter.GetBytes(900000452), 1, 时间2 = num2 + 3000);
 					LoaiTrangThaiThem 追加状态类3 = new LoaiTrangThaiThem(this, 时间2, 900000452, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类3.FLD_PID, 追加状态类3);
 					addFLD_追加百分比_攻击(0.05);
@@ -77388,7 +77388,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				if (!DanhSachTrangThaiThem.ContainsKey(900000462))
 				{
 					int 时间3;
-					状态效果(BitConverter.GetBytes(900000462), 1, 时间3 = num3 + 3000);
+					ApplyStatusEffect(BitConverter.GetBytes(900000462), 1, 时间3 = num3 + 3000);
 					LoaiTrangThaiThem 追加状态类4 = new LoaiTrangThaiThem(this, 时间3, 900000462, 1);
 					DanhSachTrangThaiThem.TryAdd(追加状态类4.FLD_PID, 追加状态类4);
 					base.FLD_NhanVat_PhanTramPhongThuVoCong += 0.05;
@@ -78335,7 +78335,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.FLD_NhanVat_Them_PhongThu += 10;
 				base.NhanVatThemToiDa_HP += 250;
 				base.NhanVatThemToiDa_MP += 150;
-				状态效果(BitConverter.GetBytes(201), 1, 900);
+				ApplyStatusEffect(BitConverter.GetBytes(201), 1, 900);
 				CalculateCharacterEquipmentData();
 				UpdateSkillsAndStatus();
 				UpdateHealthManaSp();
@@ -83172,7 +83172,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			LoaiTrangThaiThem value = new LoaiTrangThaiThem(this, 300000, 601101, 0);
 			DanhSachTrangThaiThem.TryAdd(601101, value);
-			状态效果(BitConverter.GetBytes(601101), 1, 300000);
+			ApplyStatusEffect(BitConverter.GetBytes(601101), 1, 300000);
 			行走状态id = 2;
 			行走状态(BitConverter.GetBytes(601101), 2);
 		}
@@ -83195,7 +83195,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			LoaiTrangThaiThem value2 = new LoaiTrangThaiThem(this, 300000, 601102, 0);
 			DanhSachTrangThaiThem.TryAdd(601102, value2);
-			状态效果(BitConverter.GetBytes(601102), 1, 300000);
+			ApplyStatusEffect(BitConverter.GetBytes(601102), 1, 300000);
 			行走状态id = 3;
 			行走状态(BitConverter.GetBytes(601102), 3);
 		}
@@ -83218,7 +83218,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			LoaiTrangThaiThem value3 = new LoaiTrangThaiThem(this, 300000, 601103, 0);
 			DanhSachTrangThaiThem.TryAdd(601103, value3);
-			状态效果(BitConverter.GetBytes(601103), 1, 300000);
+			ApplyStatusEffect(BitConverter.GetBytes(601103), 1, 300000);
 			行走状态id = 5;
 			行走状态(BitConverter.GetBytes(601103), 5);
 		}
