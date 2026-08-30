@@ -444,7 +444,7 @@ namespace loginServer
 				{
 					string[] array = Encoding.Default.GetString(data).Split('|');
 					AtSend = new AtServerConnect(int.Parse(array[1]));
-					AtSend.Sestup(int.Parse(array[1]));
+					AtSend.Setup(int.Parse(array[1]));
 				}
 				catch (Exception ex)
 				{

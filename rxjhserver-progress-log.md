@@ -2567,5 +2567,6 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 \n+- LoginServer AT transport canonicalization I: renamed `Decrypta` to `DecryptServerPacket` and normalized `Send` parameters, preserving encryption and packet behavior; paired builds passed.
 \n+- LoginServer AT payload sender canonicalization I: migrated 10 `ATPlayerHandler` callers to `SendBinaryPayload`, retained `Sendbyte` wrapper and preserved AT framing; paired builds passed.
 \n+- LoginServer AT connection identifier migration I: normalized `Atport`/`Port` to `atPort`/`port`, fixed one reconnect reference caught by compiler, preserved endpoint behavior and paired builds passed.
+\n+- LoginServer AT setup lifecycle canonicalization I: migrated `ATPlayerHandler` and reconnect timer to English `Setup`, retained `Sestup` wrapper and preserved socket lifecycle; paired builds passed.
 \n+- GS cloud-offline mode canonicalization I: renamed the cloud-offline implementation to `EnableCloudOfflineMode`, migrated one caller, retained the legacy wrapper and preserved cloud/socket behavior; paired builds passed.
 \n+- GS socket logout callback canonicalization I: renamed the canonical callback to `HandleSocketLogout`, migrated `Listener`, retained `logout` wrapper and preserved cleanup behavior; paired builds passed.

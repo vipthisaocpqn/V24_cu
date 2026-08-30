@@ -117,7 +117,8 @@ namespace loginServer
 		// Thiết lập kết nối AT tới cổng server được cấu hình.
 		// Nghiệp vụ: thiết lập kết nối và cổng liên lạc với game server.
 		// Nghiệp vụ: thiết lập hoặc khởi động lại kết nối AT tới GameServer.
-		public void Sestup(int port)
+		// Nghiệp vụ: thiết lập hoặc khởi động lại kết nối AT tới GameServer.
+		public void Setup(int port)
 		{
 			try
 			{
@@ -134,6 +135,9 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích cho API legacy khởi động kết nối AT.
+		public void Sestup(int port) => Setup(port);
+
 		// Tự động duy trì kết nối giữa LoginServer và dịch vụ máy chủ đích.
 		// Nghiệp vụ: tự động duy trì và khôi phục kết nối tới game server.
 		// Nghiệp vụ: tự động thử kết nối lại khi kênh AT bị gián đoạn.
@@ -141,7 +145,7 @@ namespace loginServer
 		{
 			if (listenSocket != null && !listenSocket.Connected)
 			{
-				Sestup(atPort);
+				Setup(atPort);
 			}
 		}
 	}

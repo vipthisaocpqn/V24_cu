@@ -4895,6 +4895,12 @@ Exit criteria:
 - Compatibility: endpoint selection, configured port value, timer/callback behavior, commands, packets, SQL/schema and Lua exports are unchanged.
 - Verification: audited all identifier references and case-collision risks; paired Debug|x86 builds passed.
 
+### LoginServer AT setup lifecycle canonicalization I
+
+- Scope: made `Setup` the English canonical connection initializer and migrated the AT handler plus reconnect timer callers.
+- Compatibility: `Sestup` remains a one-way `wrapper tương thích`; endpoint, reconnect timing, socket callback, packet, command, SQL/schema and Lua exports are unchanged.
+- Verification: audited caller inventory, wrapper recursion, overload/collision and Vietnamese method comments; paired Debug|x86 builds passed.
+
 ### GS activity-time state alias migration I
 
 - Scope: added the English `LastActivityTime` state alias and routed GS connection initialization through it.
