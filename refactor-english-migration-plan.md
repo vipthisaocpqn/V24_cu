@@ -5189,3 +5189,8 @@ Exit criteria:
 - Scope: canonicalized companion bonus and party/personal attack-health calculations into three English implementations; retained Chinese wrappers.
 - Compatibility: no combat packet, SQL, schema or inter-server protocol surface changed.
 - Verification: comments, wrapper direction/recursion, overload/collision and caller audit passed; paired Debug|x86 builds passed.
+### GS inventory item-creation API canonicalization I
+
+- Scope: canonicalized the 13-argument `AddItemWithAttributes` implementation used by inventory, pet, reward and shop flows; existing English callers remain canonical.
+- Compatibility: retained the Chinese overload/wrapper surface and separately verified the 14-argument divine-power overload; packet bytes, item layout, SQL and protocol strings remain unchanged.
+- Verification: 142 English call occurrences, wrapper direction/recursion, overload/collision and comment audit passed; paired Debug|x86 builds passed.

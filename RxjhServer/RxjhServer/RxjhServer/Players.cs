@@ -58504,15 +58504,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 	}
 
-	// Nghiệp vụ: thêm vật phẩm cùng thuộc tính và thời hạn sử dụng.
-	// Nghiệp vụ: tạo vật phẩm mới kèm đầy đủ thuộc tính và thời hạn.
-	public void AddItemWithAttributes(int itemId, int position, int quantity, int attribute0, int attribute1, int attribute2, int attribute3, int attribute4, int primarySoul, int secondarySoul, int evolution, int isBound, int usageDays)
-	{
-		增加物品带属性(itemId, position, quantity, attribute0, attribute1, attribute2, attribute3, attribute4, primarySoul, secondarySoul, evolution, isBound, usageDays);
-	}
-
-	// wrapper tương thích: giữ implementation Chinese trong thời gian tách thân thêm vật phẩm sang Core.
-	public void 增加物品带属性(int 物品ID, int 位置, int 数量, int 物品属性0, int 物品属性1, int 物品属性2, int 物品属性3, int 物品属性4, int 初级附魂, int 中级附魂, int 进化, int 绑定, int 使用天数)
+	// Tạo vật phẩm mới với thuộc tính, linh hồn, trạng thái khóa và thời hạn sử dụng.
+	public void AddItemWithAttributes(int 物品ID, int 位置, int 数量, int 物品属性0, int 物品属性1, int 物品属性2, int 物品属性3, int 物品属性4, int 初级附魂, int 中级附魂, int 进化, int 绑定, int 使用天数)
 	{
 		try
 		{
@@ -58593,6 +58586,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		{
 			Form1.WriteLine(1, "增加物品带属性出错[" + base.Userid + "][" + base.UserName + "]  位置[" + 位置 + "]  数量[" + 数量 + "]" + ex.Message);
 		}
+	}
+
+	// wrapper tương thích cho caller legacy thêm vật phẩm kèm thuộc tính.
+	public void 增加物品带属性(int itemId, int position, int quantity, int attribute0, int attribute1, int attribute2, int attribute3, int attribute4, int primarySoul, int secondarySoul, int evolution, int isBound, int usageDays)
+	{
+		AddItemWithAttributes(itemId, position, quantity, attribute0, attribute1, attribute2, attribute3, attribute4, primarySoul, secondarySoul, evolution, isBound, usageDays);
 	}
 
 	public void 增加行囊物品带属性(int 物品ID, int 位置, int 数量, int 物品属性0, int 物品属性1, int 物品属性2, int 物品属性3, int 物品属性4, int 初级附魂, int 中级附魂, int 进化, int 绑定, int 使用天数)
