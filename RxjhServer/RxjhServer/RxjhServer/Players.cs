@@ -438,7 +438,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		XTtime = DateTime.Now;
 		个人商店时间 = DateTime.Now;
 		人物上线锁定时间 = DateTime.Now;
-		切换PKtime = DateTime.Now;
+		PkSwitchTime = DateTime.Now;
 		一键回收卡time = DateTime.Now;
 		meditationRecoveryTime = DateTime.Now;
 		使用大土time = DateTime.Now;
@@ -454,16 +454,16 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		tradeCompletionTime = DateTime.Now;
 		times = 0;
 		Pktime = DateTime.Now;
-		超负荷等级 = 0;
-		神女虚弱ID = 0;
-		人物移动中 = false;
-		引怪次数 = 0;
-		PK提示 = 1;
+		OverloadLevel = 0;
+		GoddessWeaknessId = 0;
+		IsCharacterMoving = false;
+		MonsterPullCount = 0;
+		PkNotificationEnabled = 1;
 		开箱提示 = 1;
 		开箱保底 = 0;
 		掉落提示 = 1;
 		最终致命一击 = 0;
-		属性封印 = 0.0;
+		AttributeSealAmount = 0.0;
 		自动吃药开关 = 0;
 		自动轻功开关 = 0;
 		自动召宠开关 = 0;
@@ -2453,7 +2453,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			if (num != 7)
 			{
-				人物移动中 = false;
+				IsCharacterMoving = false;
 			}
 		}
 		catch (Exception ex)
@@ -31048,16 +31048,16 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			SendSystemMessage("开启自动召宠成功。", 20, "系统提示");
 			return true;
 		}
-		if (array.Length >= 1 && array[0] == "!关闭PK提示")
+		if (array.Length >= 1 && array[0] == "!关闭PkNotificationEnabled")
 		{
-			PK提示 = 0;
-			SendSystemMessage("关闭PK提示成功。", 20, "系统提示");
+			PkNotificationEnabled = 0;
+			SendSystemMessage("关闭PkNotificationEnabled成功。", 20, "系统提示");
 			return true;
 		}
-		if (array.Length >= 1 && array[0] == "!开启PK提示")
+		if (array.Length >= 1 && array[0] == "!开启PkNotificationEnabled")
 		{
-			PK提示 = 1;
-			SendSystemMessage("开启PK提示成功。", 20, "系统提示");
+			PkNotificationEnabled = 1;
+			SendSystemMessage("开启PkNotificationEnabled成功。", 20, "系统提示");
 			return true;
 		}
 		if (array.Length >= 1 && array[0] == "!关闭掉落提示")
@@ -34213,7 +34213,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				更新武功冷却();
 				num = 54;
 				characterLoggedIn = true;
-				判断是否用封包登陆 = 1;
+				PacketLoginMode = 1;
 				num = 55;
 				if (World.BatTatBuffKhiDangNhap == 1 && !DanhSachTrangThaiThem.ContainsKey(1008000387))
 				{
@@ -34478,7 +34478,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	{
 		Task.Factory.StartNew(delegate
 		{
-			if (是否人物离线挂机)
+			if (IsOfflineTrainingCharacter)
 			{
 				自动吃药开关 = 1;
 				自动轻功开关 = 1;
@@ -34513,7 +34513,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	{
 		Task.Factory.StartNew(delegate
 		{
-			if (是否人物离线挂机)
+			if (IsOfflineTrainingCharacter)
 			{
 				CheDoOfflinePvP = 1;
 				自动吃药开关 = 1;
@@ -35599,7 +35599,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				CloseTradeWindow();
 				num = 62;
 				Online = true;
-				判断是否用封包登陆 = 1;
+				PacketLoginMode = 1;
 				World.SerList.Clear();
 				Connect conn2 = World.conn;
 				string msg2 = "获取服务器列表|" + base.Userid + "|" + base.SoThuTu_MayChuGoc + "|" + base.IP_MayChuGoc + "|" + base.Port_MayChuGoc + "|" + base.ID_MayChuGoc;
@@ -35807,7 +35807,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			int num2 = data[30];
 			int num3 = data[34];
 			num = 15;
-			World.conn.SendText("用户换线登陆|" + text2 + "|" + num2 + "|" + num3 + "|" + base.Client.WorldId + "|" + base.Client.ToString() + "|" + World.IDMayChu + "|" + 判断是否用封包登陆);
+			World.conn.SendText("用户换线登陆|" + text2 + "|" + num2 + "|" + num3 + "|" + base.Client.WorldId + "|" + base.Client.ToString() + "|" + World.IDMayChu + "|" + PacketLoginMode);
 			byte[] array4 = Converter.hexStringToByte("AA550700AE04DB0001000155AA");
 			Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array4, 4, 2);
 			if (base.Client != null)
@@ -39363,7 +39363,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				药品冷却();
 				num = 54;
 				characterLoggedIn = true;
-				判断是否用封包登陆 = 1;
+				PacketLoginMode = 1;
 				num = 55;
 				if (World.BatTatBuffKhiDangNhap == 1 && !DanhSachTrangThaiThem.ContainsKey(1008000387))
 				{
@@ -40825,14 +40825,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	{
 		try
 		{
-			float num = 移动中目标坐标X - base.NhanVatToaDo_X;
-			float num2 = 移动中目标坐标Y - base.NhanVatToaDo_Y;
+			float num = MovingTargetX - base.NhanVatToaDo_X;
+			float num2 = MovingTargetY - base.NhanVatToaDo_Y;
 			当前移动距离 = (float)Math.Sqrt(num * num + num2 * num2);
 			float num3 = 计算移动速度();
 			if (当前移动距离 == 0.0)
 			{
-				float_5 = 移动中目标坐标X;
-				float_6 = 移动中目标坐标Y;
+				float_5 = MovingTargetX;
+				float_6 = MovingTargetY;
 			}
 			else
 			{
@@ -40843,8 +40843,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			if (当前移动距离 <= (double)num3)
 			{
-				float_5 = 移动中目标坐标X;
-				float_6 = 移动中目标坐标Y;
+				float_5 = MovingTargetX;
+				float_6 = MovingTargetY;
 				当前移动距离 = 0.0;
 				StopAutoCoordinate();
 			}
@@ -40853,8 +40853,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		{
 			StopAutoCoordinate();
 			Form1.WriteLine(1, "人物移动GET出错[" + base.Userid + "]-[" + base.UserName + "]" + ex.Message);
-			float_5 = 移动中目标坐标X;
-			float_6 = 移动中目标坐标Y;
+			float_5 = MovingTargetX;
+			float_6 = MovingTargetY;
 		}
 	}
 
@@ -40955,8 +40955,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				PlayerInvincible = false;
 				StopAutoAttack();
 				打坐 = false;
-				移动中目标坐标X = BitConverter.ToSingle(array, 0);
-				移动中目标坐标Y = BitConverter.ToSingle(array2, 0);
+				MovingTargetX = BitConverter.ToSingle(array, 0);
+				MovingTargetY = BitConverter.ToSingle(array2, 0);
 				byte[] array5 = new byte[packetLength];
 				Buffer.BlockCopy(packetData, 0, array5, 0, packetLength);
 				Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array5, 4, 2);
@@ -40966,14 +40966,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				BroadcastDataToNearbyPlayers(array5, array5.Length);
 				if (World.开启实时坐标检测 == 1)
 				{
-					if (移动中目标坐标X != base.NhanVatToaDo_X && 移动中目标坐标Y != base.NhanVatToaDo_Y)
+					if (MovingTargetX != base.NhanVatToaDo_X && MovingTargetY != base.NhanVatToaDo_Y)
 					{
 						触发实时移动();
 					}
 					double num3 = 计算实时移动速度(new Pointx(num, num2), new Pointx(base.NhanVatToaDo_X, base.NhanVatToaDo_Y));
 					if (World.是否开启实时坐标显示 == 1)
 					{
-						SendSystemMessage("上次坐标:" + (int)base.NhanVatToaDo_X + "." + (int)base.NhanVatToaDo_Y + "/开始坐标:" + (int)previousCoordinateX + "." + (int)previousCoordinateY + "/目的坐标:" + (int)移动中目标坐标X + "." + (int)移动中目标坐标Y + "/临时坐标:" + (int)num + "." + (int)num2 + "/distance:" + (int)num3 + "/" + (int)DateTime.Now.Subtract(movementTimestamp).TotalMilliseconds + "/行走状态：" + 行走状态id, 9, "系统提示");
+						SendSystemMessage("上次坐标:" + (int)base.NhanVatToaDo_X + "." + (int)base.NhanVatToaDo_Y + "/开始坐标:" + (int)previousCoordinateX + "." + (int)previousCoordinateY + "/目的坐标:" + (int)MovingTargetX + "." + (int)MovingTargetY + "/临时坐标:" + (int)num + "." + (int)num2 + "/distance:" + (int)num3 + "/" + (int)DateTime.Now.Subtract(movementTimestamp).TotalMilliseconds + "/行走状态：" + 行走状态id, 9, "系统提示");
 					}
 					if (num3 >= (double)World.实时检测距离)
 					{
@@ -41056,8 +41056,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			PlayerInvincible = false;
 			StopAutoAttack();
 			打坐 = false;
-			移动中目标坐标X = BitConverter.ToSingle(array, 0);
-			移动中目标坐标Y = BitConverter.ToSingle(array2, 0);
+			MovingTargetX = BitConverter.ToSingle(array, 0);
+			MovingTargetY = BitConverter.ToSingle(array2, 0);
 			byte[] array7 = new byte[packetLength];
 			Buffer.BlockCopy(packetData, 0, array7, 0, packetLength);
 			Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array7, 4, 2);
@@ -41075,14 +41075,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			if (World.开启实时坐标检测 == 1)
 			{
-				if (移动中目标坐标X != base.NhanVatToaDo_X && 移动中目标坐标Y != base.NhanVatToaDo_Y)
+				if (MovingTargetX != base.NhanVatToaDo_X && MovingTargetY != base.NhanVatToaDo_Y)
 				{
 					触发实时移动();
 				}
 				double num4 = 计算实时移动速度(new Pointx(num2, num3), new Pointx(base.NhanVatToaDo_X, base.NhanVatToaDo_Y));
 				if (World.是否开启实时坐标显示 == 1)
 				{
-						SendSystemMessage("上次坐标:" + (int)base.NhanVatToaDo_X + "." + (int)base.NhanVatToaDo_Y + "/开始坐标:" + (int)previousCoordinateX + "." + (int)previousCoordinateY + "/目的坐标:" + (int)移动中目标坐标X + "." + (int)移动中目标坐标Y + "/临时坐标:" + (int)num2 + "." + (int)num3 + "/distance:" + (int)num4 + "/" + (int)DateTime.Now.Subtract(movementTimestamp).TotalMilliseconds + "/行走状态：" + 行走状态id, 9, "系统提示");
+						SendSystemMessage("上次坐标:" + (int)base.NhanVatToaDo_X + "." + (int)base.NhanVatToaDo_Y + "/开始坐标:" + (int)previousCoordinateX + "." + (int)previousCoordinateY + "/目的坐标:" + (int)MovingTargetX + "." + (int)MovingTargetY + "/临时坐标:" + (int)num2 + "." + (int)num3 + "/distance:" + (int)num4 + "/" + (int)DateTime.Now.Subtract(movementTimestamp).TotalMilliseconds + "/行走状态：" + 行走状态id, 9, "系统提示");
 				}
 				if (num4 >= (double)World.实时检测距离)
 				{
@@ -42291,7 +42291,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					return;
 				}
-				攻击确认次数 = 0;
+				AttackConfirmationCount = 0;
 				int num3 = 判断是否触发绝命技(this, 人物ID, 武功ID);
 				num = 2;
 				LoaiVoCong 武功类2 = World.TBL_KONGFU[武功ID];
@@ -42307,7 +42307,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			else if (num2 > 500)
 			{
-				攻击确认次数 = 0;
+				AttackConfirmationCount = 0;
 				SoLanXacNhanTanCongLienTuc = 1;
 				num = 5;
 				物理攻击(人物ID);
@@ -44362,10 +44362,10 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							value.NhanVat_AP = value.NhanVatToiDa_AP;
 							value.显示大字(value.ID_ToanServerCuaNhanVat, 801);
 						}
-						if (value.梅_愤怒爆发 - num23 > 0.0 && xNG.Next(1, 100) <= 40 && value.怒点 < 3)
+						if (value.梅_愤怒爆发 - num23 > 0.0 && xNG.Next(1, 100) <= 40 && value.RagePoints < 3)
 						{
 							Players players = value;
-							players.怒点++;
+							players.RagePoints++;
 						}
 						if (value.梅_吸血进击 > 0.0 && (double)xNG.Next(1, 100) <= value.梅_吸血进击 && value.HP_NhanVat * 2 < value.NhanVatToiDa_HP)
 						{
@@ -44663,9 +44663,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					num9 = (int)((double)num9 * (1.0 + base.梅_玄武危化));
 				}
-				if (怒点 >= 3)
+				if (RagePoints >= 3)
 				{
-					怒点 = 0;
+					RagePoints = 0;
 					if (base.梅_愤怒爆发 > 0.0)
 					{
 						num9 = (int)((double)num9 * (1.0 + base.梅_愤怒爆发));
@@ -44872,15 +44872,15 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						Pktime801303 = DateTime.Now;
 						num10 = 0.0;
-						怒气++;
-						if (怒气 > 5)
+						RageAmount++;
+						if (RageAmount > 5)
 						{
-							怒气 = 5;
+							RageAmount = 5;
 						}
 					}
 					else if (武功.FLD_INDEX == 1 || 武功.FLD_INDEX == 5 || 武功.FLD_INDEX == 9 || 武功.FLD_INDEX == 13 || 武功.FLD_INDEX == 17 || 武功.FLD_INDEX == 21 || 武功.FLD_INDEX == 25)
 					{
-						if (怒气 > 0)
+						if (RageAmount > 0)
 						{
 							double fLD_JSDF = 0.005;
 							switch (武功.FLD_INDEX)
@@ -44920,12 +44920,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								LoaiTrangThaiBatThuong value4 = new LoaiTrangThaiBatThuong(npcTemp, base.ID_ToanServerCuaNhanVat, (int)num22, 11, 0.0);
 								npcTemp.异常状态.TryAdd(11, value4);
 							}
-							怒气--;
+							RageAmount--;
 						}
 					}
 					else if (武功.FLD_INDEX == 2 || 武功.FLD_INDEX == 6 || 武功.FLD_INDEX == 10 || 武功.FLD_INDEX == 14 || 武功.FLD_INDEX == 18 || 武功.FLD_INDEX == 22 || 武功.FLD_INDEX == 26)
 					{
-						if (怒气 > 0)
+						if (RageAmount > 0)
 						{
 							double num23 = 0.005;
 							switch (武功.FLD_INDEX)
@@ -44966,14 +44966,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				异常状态类2.StartBleedingMonsterEffect(this, num10 * num23);
 								npcTemp.异常状态.TryAdd(10, 异常状态类2);
 							}
-							怒气--;
+							RageAmount--;
 						}
 					}
-					else if ((武功.FLD_INDEX == 3 || 武功.FLD_INDEX == 7 || 武功.FLD_INDEX == 11 || 武功.FLD_INDEX == 15 || 武功.FLD_INDEX == 19 || 武功.FLD_INDEX == 23 || 武功.FLD_INDEX == 27) && 怒气 > 0)
+					else if ((武功.FLD_INDEX == 3 || 武功.FLD_INDEX == 7 || 武功.FLD_INDEX == 11 || 武功.FLD_INDEX == 15 || 武功.FLD_INDEX == 19 || 武功.FLD_INDEX == 23 || 武功.FLD_INDEX == 27) && RageAmount > 0)
 					{
-						num10 += num10 * 0.3 * (double)怒气;
+						num10 += num10 * 0.3 * (double)RageAmount;
 						显示大字(base.ID_ToanServerCuaNhanVat, 80);
-						怒气 = 0;
+						RageAmount = 0;
 					}
 				}
 				catch (Exception)
@@ -45352,15 +45352,15 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			if (TrangThaiBatThuongCuaThanNu.ContainsKey(39))
 			{
-				if (超负荷等级 == 1)
+				if (OverloadLevel == 1)
 				{
 					base.HP_NhanVat -= (int)((double)base.NhanVatToiDa_HP * 0.05);
 				}
-				else if (超负荷等级 == 2)
+				else if (OverloadLevel == 2)
 				{
 					base.HP_NhanVat -= (int)((double)base.NhanVatToiDa_HP * 0.1);
 				}
-				else if (超负荷等级 == 3)
+				else if (OverloadLevel == 3)
 				{
 					base.HP_NhanVat -= (int)((double)base.NhanVatToiDa_HP * 0.15);
 				}
@@ -45615,7 +45615,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				num36 += (double)TanCongVukhi * (1.0 + (double)(TrangBiDaMacTrongO[3].AwakeningState / 100));
 			}
-			double num38 = num35 * (1.0 - base.FLD_TrangBi_Them_Giam_PhanTramPhongNgu - base.武勋降低百分比防御 - value2.属性封印);
+			double num38 = num35 * (1.0 - base.FLD_TrangBi_Them_Giam_PhanTramPhongNgu - base.武勋降低百分比防御 - value2.AttributeSealAmount);
 			if (!value2.HasViperOutStatus() && value2.Player_Job == 12 && value2.牢不可破 > 0.0)
 			{
 				value2.TangThuocTinhTrangPhuc = 0;
@@ -45704,9 +45704,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						num39 = (int)((double)num39 * (1.0 + base.梅_玄武危化));
 					}
-					if (怒点 >= 3)
+					if (RagePoints >= 3)
 					{
-						怒点 = 0;
+						RagePoints = 0;
 						if (base.梅_愤怒爆发 > 0.0)
 						{
 							num39 = (int)((double)num39 * (1.0 + base.梅_愤怒爆发));
@@ -46014,15 +46014,15 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						Pktime801303 = DateTime.Now;
 						num48 = 0.0;
 						flag = true;
-						怒气++;
-						if (怒气 > 5)
+						RageAmount++;
+						if (RageAmount > 5)
 						{
-							怒气 = 5;
+							RageAmount = 5;
 						}
 					}
 					else if (value.FLD_INDEX == 1 || value.FLD_INDEX == 5 || value.FLD_INDEX == 9 || value.FLD_INDEX == 13 || value.FLD_INDEX == 17 || value.FLD_INDEX == 21 || value.FLD_INDEX == 25)
 					{
-						if (怒气 > 0)
+						if (RageAmount > 0)
 						{
 							if (xNG.Next(1, 100) <= 35)
 							{
@@ -46041,12 +46041,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 									value2.TrangThaiBatThuong.TryAdd(11, value5);
 								}
 							}
-							怒气--;
+							RageAmount--;
 						}
 					}
 					else if (value.FLD_INDEX == 2 || value.FLD_INDEX == 6 || value.FLD_INDEX == 10 || value.FLD_INDEX == 14 || value.FLD_INDEX == 18 || value.FLD_INDEX == 22 || value.FLD_INDEX == 26)
 					{
-						if (怒气 > 0)
+						if (RageAmount > 0)
 						{
 							if (!value2.GetAbnormalState(9) && xNG.Next(1, 100) <= 35)
 							{
@@ -46088,14 +46088,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								value2.TrangThaiBatThuong.TryAdd(10, 异常状态类2);
 				异常状态类2.StartBleedingPlayerEffect(num48 * num61);
 							}
-							怒气--;
+							RageAmount--;
 						}
 					}
-					else if ((value.FLD_INDEX == 3 || value.FLD_INDEX == 7 || value.FLD_INDEX == 11 || value.FLD_INDEX == 15 || value.FLD_INDEX == 19 || value.FLD_INDEX == 23 || value.FLD_INDEX == 27) && 怒气 > 0)
+					else if ((value.FLD_INDEX == 3 || value.FLD_INDEX == 7 || value.FLD_INDEX == 11 || value.FLD_INDEX == 15 || value.FLD_INDEX == 19 || value.FLD_INDEX == 23 || value.FLD_INDEX == 27) && RageAmount > 0)
 					{
-						num48 += num48 * 0.3 * (double)怒气;
+						num48 += num48 * 0.3 * (double)RageAmount;
 						显示大字(base.ID_ToanServerCuaNhanVat, 80);
-						怒气 = 0;
+						RageAmount = 0;
 					}
 				}
 				if (base.Player_Job == 7)
@@ -46617,12 +46617,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						value2.NhanVat_AP = value2.NhanVatToiDa_AP;
 						value2.显示大字(value2.ID_ToanServerCuaNhanVat, 801);
 					}
-					if (value2.梅_愤怒爆发 > 0.0 && (double)xNG.Next(1, 100) <= 40.0 - num26 && value2.怒点 < 3)
+					if (value2.梅_愤怒爆发 > 0.0 && (double)xNG.Next(1, 100) <= 40.0 - num26 && value2.RagePoints < 3)
 					{
 						Players players = value2;
 						Players players2 = players;
 						Players players3 = players2;
-						players3.怒点++;
+						players3.RagePoints++;
 					}
 					if (value2.梅_吸血进击 > 0.0 && (double)xNG.Next(1, 100) <= value2.梅_吸血进击 && value2.HP_NhanVat * 2 < value2.NhanVatToiDa_HP)
 					{
@@ -47699,7 +47699,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					value4.TrangThaiBatThuongCuaThanNu.TryAdd(39, value57);
 					value4.UpdateHealthManaSp();
 					value4.UpdateSkillsAndStatus();
-					value4.超负荷等级 = VoCongMoi[1, value3.FLD_INDEX].武功_等级;
+					value4.OverloadLevel = VoCongMoi[1, value3.FLD_INDEX].武功_等级;
 					UpdateHealthManaSp();
 					UpdateSkillsAndStatus();
 				}
@@ -47910,7 +47910,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					num37 -= (int)((double)num37 * value4.谭花灵电光朝露);
 					LoaiTrangThaiBatThuongCuaThanNu value61 = new LoaiTrangThaiBatThuongCuaThanNu(value4, num37, 40, 0.0, 0.0);
 					value4.TrangThaiBatThuongCuaThanNu.TryAdd(40, value61);
-					value4.神女虚弱ID = base.ID_ToanServerCuaNhanVat;
+					value4.GoddessWeaknessId = base.ID_ToanServerCuaNhanVat;
 					value4.UpdateHealthManaSp();
 					value4.UpdateSkillsAndStatus();
 					UpdateHealthManaSp();
@@ -47948,7 +47948,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					num24 -= (int)((double)num24 * value4.谭花灵电光朝露);
 					LoaiTrangThaiBatThuongCuaThanNu value33 = new LoaiTrangThaiBatThuongCuaThanNu(value4, num24, 41, 0.0, 0.0);
 					value4.TrangThaiBatThuongCuaThanNu.TryAdd(41, value33);
-					value4.神女虚弱ID = base.ID_ToanServerCuaNhanVat;
+					value4.GoddessWeaknessId = base.ID_ToanServerCuaNhanVat;
 					value4.UpdateHealthManaSp();
 					value4.UpdateSkillsAndStatus();
 					UpdateHealthManaSp();
@@ -47986,17 +47986,17 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (VoCongMoi[1, value3.FLD_INDEX].武功_等级 == 3)
 					{
 						num3 = 9000;
-						value4.属性封印 = 0.07;
+						value4.AttributeSealAmount = 0.07;
 					}
 					else if (VoCongMoi[1, value3.FLD_INDEX].武功_等级 == 2)
 					{
 						num3 = 7000;
-						value4.属性封印 = 0.05;
+						value4.AttributeSealAmount = 0.05;
 					}
 					else
 					{
 						num3 = 5000;
-						value4.属性封印 = 0.03;
+						value4.AttributeSealAmount = 0.03;
 					}
 					num3 -= (int)((double)num3 * value4.谭花灵电光朝露);
 					LoaiTrangThaiBatThuongCuaThanNu value6 = new LoaiTrangThaiBatThuongCuaThanNu(value4, num3, 42, 0.0, 0.0);
@@ -48037,7 +48037,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				LoaiTrangThaiBatThuongCuaThanNu value47 = new LoaiTrangThaiBatThuongCuaThanNu(value4, num30, 43, 0.0, 0.0);
 				value4.TrangThaiBatThuongCuaThanNu.TryAdd(43, value47);
-				value4.神女虚弱ID = base.ID_ToanServerCuaNhanVat;
+				value4.GoddessWeaknessId = base.ID_ToanServerCuaNhanVat;
 				value4.UpdateHealthManaSp();
 				value4.UpdateSkillsAndStatus();
 				float num31 = value4.NhanVatToaDo_X;
@@ -48078,7 +48078,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					LoaiTrangThaiBatThuongCuaThanNu value32 = new LoaiTrangThaiBatThuongCuaThanNu(value4, num23, 44, 0.0, 0.0);
 					value4.TrangThaiBatThuongCuaThanNu.TryAdd(44, value32);
-					value4.神女虚弱ID = base.ID_ToanServerCuaNhanVat;
+					value4.GoddessWeaknessId = base.ID_ToanServerCuaNhanVat;
 					value4.UpdateHealthManaSp();
 					value4.UpdateSkillsAndStatus();
 					发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
@@ -49221,7 +49221,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				攻击力 = 0;
 			}
 			num = 3;
-			上次攻击人物ID = 人物ID;
+			LastPlayerAttackTargetId = 人物ID;
 			int 宠物攻击力 = 0;
 			int num2 = 0;
 			if (人物灵兽 != null)
@@ -49357,7 +49357,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					num = 8;
 					DanhSachTanCong.Clear();
-					攻击确认次数 = 1;
+					AttackConfirmationCount = 1;
 					using (new Lock(DanhSachTanCong, "攻击列表"))
 					{
 						DanhSachTanCong.Add(攻击类2);
@@ -49441,7 +49441,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						DanhSachTanCong.Clear();
 					}
 				}
-				攻击确认次数 = 1;
+				AttackConfirmationCount = 1;
 				using (new Lock(DanhSachTanCong, "攻击列表"))
 				{
 					num = 14;
@@ -49457,7 +49457,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				宠物攻击力 = 人物灵兽.灵兽基本攻击 + 人物灵兽.灵兽基本命中 + num2;
 			}
-			攻击确认次数 = 1;
+			AttackConfirmationCount = 1;
 			if (人物ID >= 10000 && 中级附魂_复仇 != 0 && new Random().Next(1, 100) <= 中级附魂_复仇 && npc2.FLD_BOSS == 0)
 			{
 				显示大字(人物ID, 401);
@@ -49467,7 +49467,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			if (攻击类型 == 128 || 攻击类型 == 129 || 攻击类型 == 130 || 攻击类型 == 131 || 攻击类型 == 132 || 攻击类型 == 133 || 攻击类型 == 136)
 			{
-				攻击确认次数 = 3;
+				AttackConfirmationCount = 3;
 			}
 			num = 17;
 			发送攻击人物数据(Play, 人物ID, 武功ID, 攻击力, 攻击类型, 最后血量, 障力吸收, 宠物攻击力);
@@ -49648,7 +49648,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 		catch (Exception ex)
 		{
-			攻击确认次数 = 1;
+			AttackConfirmationCount = 1;
 			Form1.WriteLine(1, "打坐错误" + ex.Message);
 		}
 	}
@@ -50041,12 +50041,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		try
 		{
 			num = 1;
-			if (攻击确认次数 < 1)
+			if (AttackConfirmationCount < 1)
 			{
 				DanhSachTanCong.Clear();
 				return;
 			}
-			攻击确认次数--;
+			AttackConfirmationCount--;
 			SoLanXacNhanTanCongLienTuc++;
 			num = 2;
 			if (人物ID > 40000)
@@ -50454,7 +50454,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					value.HandleCharacterDeath(base.ID_ToanServerCuaNhanVat);
 				}
-				if (TrangThaiBatThuongCuaThanNu.ContainsKey(40) && value.ID_ToanServerCuaNhanVat == 神女虚弱ID)
+				if (TrangThaiBatThuongCuaThanNu.ContainsKey(40) && value.ID_ToanServerCuaNhanVat == GoddessWeaknessId)
 				{
 					base.HP_NhanVat -= (int)((double)base.NhanVatToiDa_HP * 0.15);
 					if (base.HP_NhanVat <= 1)
@@ -50463,7 +50463,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					UpdateHealthManaSp();
 				}
-				else if (TrangThaiBatThuongCuaThanNu.ContainsKey(41) && value.ID_ToanServerCuaNhanVat == 神女虚弱ID)
+				else if (TrangThaiBatThuongCuaThanNu.ContainsKey(41) && value.ID_ToanServerCuaNhanVat == GoddessWeaknessId)
 				{
 					base.HP_NhanVat -= (int)((double)base.NhanVatToiDa_HP * 0.3);
 					if (base.HP_NhanVat <= 1)
@@ -50728,7 +50728,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								base.NhanVatChinhTa += 100;
 							}
 							string text = base.UserName + "在" + World.IDMayChu + "线" + 坐标Class.getname(base.NhanVatToaDo_BanDo) + "[" + (int)base.NhanVatToaDo_X + "," + (int)base.NhanVatToaDo_Y + "]击杀：" + value.UserName + "不服来战！";
-							World.conn.SendText("PK提示|" + int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[2]) + "|" + text);
+							World.conn.SendText("PkNotificationEnabled|" + int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[2]) + "|" + text);
 							if (World.是否开启武勋系统 == 1)
 							{
 								武勋系统(this, value);
@@ -50798,7 +50798,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			else if ((uint)(攻击类型 - 112) <= 1u || (uint)(攻击类型 - 126) <= 8u || 攻击类型 == 136)
 			{
-				物理攻击人物ID = 人物ID;
+				PhysicalAttackTargetId = 人物ID;
 				StopAutoAttack();
 				StartAutoAttack(800.0);
 			}
@@ -50936,7 +50936,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						num = 9;
 						if (攻击模式 < 150)
 						{
-							物理攻击人物ID = 人物ID;
+							PhysicalAttackTargetId = 人物ID;
 							StopAutoAttack();
 							num = 10;
 							StartAutoAttack(800.0);
@@ -51174,11 +51174,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 		try
 		{
-			if (base.Client != null && 物理攻击人物ID > 0)
+			if (base.Client != null && PhysicalAttackTargetId > 0)
 			{
 				if (!base.PlayerDeath && base.HP_NhanVat > 0)
 				{
-					物理攻击(物理攻击人物ID);
+					物理攻击(PhysicalAttackTargetId);
 				}
 				StopAutoAttack();
 			}
@@ -70889,8 +70889,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			base.NhanVatToaDo_Y = y;
 			base.NhanVatToaDo_Z = z;
 			base.NhanVatToaDo_BanDo = map;
-			移动中目标坐标X = x;
-			移动中目标坐标Y = y;
+			MovingTargetX = x;
+			MovingTargetY = y;
 			movementTimestamp = DateTime.Now;
 			num = 3;
 			Buffer.BlockCopy(BitConverter.GetBytes(base.NhanVatToaDo_X), 0, array, 14, 4);
@@ -71117,8 +71117,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			base.NhanVatToaDo_Y = y;
 			base.NhanVatToaDo_Z = z;
 			base.NhanVatToaDo_BanDo = map;
-			移动中目标坐标X = x;
-			移动中目标坐标Y = y;
+			MovingTargetX = x;
+			MovingTargetY = y;
 			movementTimestamp = DateTime.Now;
 			num = 7;
 			Buffer.BlockCopy(BitConverter.GetBytes(base.NhanVatToaDo_X), 0, array, 14, 4);
@@ -71382,8 +71382,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					World.极限比武台服务.OnLeaveField(this);
 				}
-				移动中目标坐标X = x;
-				移动中目标坐标Y = y;
+				MovingTargetX = x;
+				MovingTargetY = y;
 				movementTimestamp = DateTime.Now;
 				num = 3;
 				Buffer.BlockCopy(BitConverter.GetBytes(base.NhanVatToaDo_X), 0, array2, 14, 4);
@@ -73423,10 +73423,10 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.NhanVat_SP = 0;
 				if (base.Player_Job == 6)
 				{
-					怒气++;
-					if (怒气 > 5)
+					RageAmount++;
+					if (RageAmount > 5)
 					{
-						怒气 = 5;
+						RageAmount = 5;
 					}
 				}
 				else if (base.Player_Job == 7)
@@ -73679,7 +73679,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			发包类.Write4(base.NhanVatToiDa_HP);
 			发包类.Write4(base.NhanVatToiDa_MP);
 			发包类.Write4(base.NhanVatToiDa_SP);
-			发包类.Write4(怒气);
+			发包类.Write4(RageAmount);
 			if (base.Player_Job == 11)
 			{
 				发包类.Write4(base.NhanVatToiDa_AP);
@@ -73693,7 +73693,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				发包类.Write4(0);
 			}
 			发包类.Write(0);
-			发包类.Write(怒点);
+			发包类.Write(RagePoints);
 			发包类.Write2(0);
 			发包类.Write4(0);
 			发包类.Write4(base.TongCuongKhi);
@@ -74432,7 +74432,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		if (base.Player_Level >= 35)
 		{
 			int pK = data[10];
-			切换PKtime = DateTime.Now;
+			PkSwitchTime = DateTime.Now;
 			SetPvpMode(pK);
 		}
 	}
@@ -78067,8 +78067,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			base.NhanVatToaDo_Y = y;
 			base.NhanVatToaDo_Z = z;
 			base.NhanVatToaDo_BanDo = Tomap;
-			移动中目标坐标X = x;
-			移动中目标坐标Y = y;
+			MovingTargetX = x;
+			MovingTargetY = y;
 			movementTimestamp = DateTime.Now;
 			Buffer.BlockCopy(BitConverter.GetBytes(base.NhanVatToaDo_X), 0, array, 14, 4);
 			Buffer.BlockCopy(BitConverter.GetBytes(base.NhanVatToaDo_Y), 0, array, 22, 4);
@@ -78151,13 +78151,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			Buffer.BlockCopy(BitConverter.GetBytes(port), 0, array2, 30, 4);
 			byte[] bytes = Encoding.Default.GetBytes(IP);
 			Buffer.BlockCopy(bytes, 0, array2, 34, bytes.Length);
-				World.conn.SendText("用户换线通知|" + base.Userid + "|" + 判断是否用封包登陆);
+				World.conn.SendText("用户换线通知|" + base.Userid + "|" + PacketLoginMode);
 			if (base.Client != null)
 			{
 				base.Client.Send(array2, array2.Length);
 			}
 			LuuDuLieuNhanVat();
-			Form1.WriteLine(1, "用户换线通知|" + base.Userid + "|" + 判断是否用封包登陆);
+			Form1.WriteLine(1, "用户换线通知|" + base.Userid + "|" + PacketLoginMode);
 		}
 		catch
 		{
@@ -78323,7 +78323,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
 	public void 触发人物阎王爆()
 	{
-		Players players = World.FindPlayerByWorldId(神女虚弱ID);
+		Players players = World.FindPlayerByWorldId(GoddessWeaknessId);
 		if (players == null || !查找范围玩家(100, players))
 		{
 			return;

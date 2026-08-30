@@ -5424,3 +5424,8 @@ Exit criteria:
 - Scope: added 20 English properties for movement targets, attack targets, rage, offline training, PK, overload, status seal and attack-control state.
 - Compatibility: preserved original Chinese public fields and storage; no packet/reflection fields, protocol commands, SQL/schema or Lua exports were changed.
 - Verification: property type, collision/recursion audit and paired Debug|x86 builds passed.
+### GS player combat caller migration I
+
+- Scope: migrated internal callers for the 19 newly added movement/attack/session properties to English names.
+- Compatibility: retained Chinese fields and aliases; packet/reflection behavior and state values are unchanged.
+- Verification: audit caught and corrected the `怒气` substring collision inside method name `清除怒气`; final caller/residue audit and paired Debug|x86 builds passed.
