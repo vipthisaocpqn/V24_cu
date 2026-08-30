@@ -6729,6 +6729,11 @@ Exit criteria:
 - Compatibility: preserved all implementations, packet payload/opcodes/lengths, Chinese protocol strings, SQL/schema and Lua/API surfaces; wrappers remain one-way to English methods.
 - Verification: audited comment placement, wrapper direction, recursion, overload/collision residue and packet literals; paired GS/LS Debug|x86 builds passed.
 
+## Batch EB: LoginServer TCP transport comments
+- Scope: added Vietnamese business comments above 20 public TCP lifecycle, send, buffer, file-transfer and disconnect methods.
+- Compatibility: preserved native handles, overloads, ABI/PInvoke behavior, socket framing, packet bytes, protocol strings, SQL/schema and Lua/API surfaces.
+- Verification: audited comment placement and overload grouping, ran `git diff --check`, and passed paired GS/LS Debug|x86 builds.
+
 ## Batch DZ: GS World business comment normalization
 - Scope: replaced 24 generic comments around English canonical world/event/reward/configuration methods and their Chinese compatibility wrappers with Vietnamese business descriptions.
 - Compatibility: no method body, parameter, configuration key, packet/protocol, SQL/schema or Lua/API surface changed; wrapper direction remains one-way to English canonical methods.

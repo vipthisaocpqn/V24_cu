@@ -3257,3 +3257,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Normalized business comments for 20+ GS faction-war methods and their Chinese compatibility wrappers.
 - Preserved faction-war implementations, packet payload/opcodes/lengths, protocol strings, SQL/schema and Lua/reflection surfaces; no generic comment remains in the batch.
 - Verification: wrapper/recursion/overload/collision audit passed; GS and LoginServer Debug|x86 builds passed with exit code 0.
+### Entry 121 - Batch EB
+- Added Vietnamese business comments for 20 LoginServer TCP transport methods covering startup, shutdown, send overloads, serialization, file transfer and disconnect cleanup.
+- Preserved native socket ABI, overload behavior, packet bytes, protocol strings and all data/API surfaces.
+- Verification: comment and overload audit passed; GS and LoginServer Debug|x86 builds passed with exit code 0.

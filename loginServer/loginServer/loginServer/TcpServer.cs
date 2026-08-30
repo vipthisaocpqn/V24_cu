@@ -303,6 +303,7 @@ namespace loginServer
 		}
 
 	// Nghiệp vụ: khởi động TCP server với định danh listener được chỉ định.
+	// Nghiệp vụ: khởi động socket listener của LoginServer theo định danh server.
 	public bool StartTcpServer(int StartID)
 		{
 			if (!IsCreate || IsStarted)
@@ -316,6 +317,7 @@ namespace loginServer
 		}
 
 	// Nghiệp vụ: dừng nhận kết nối mới và ngắt listener TCP.
+	// Nghiệp vụ: dừng listener và ngăn các kết nối mới vào LoginServer.
 	public bool StopTcpServer()
 		{
 			if (IsStarted)
@@ -326,6 +328,7 @@ namespace loginServer
 		}
 
 	// Nghiệp vụ: kiểm tra listener đang trong trạng thái hủy tài nguyên hay không.
+	// Nghiệp vụ: giải phóng toàn bộ tài nguyên socket của LoginServer.
 	public bool DestroyingTcpServer()
 		{
 			if (IsStarted)
@@ -336,39 +339,47 @@ namespace loginServer
 		}
 
 	// wrapper tương thích cho caller legacy khởi động TCP server.
+	// Nghiệp vụ: compatibility entry point khởi động TCP server.
 	public bool Start(int StartID) => StartTcpServer(StartID);
 
 	// wrapper tương thích cho caller legacy dừng TCP server.
+	// Nghiệp vụ: compatibility entry point dừng TCP server.
 	public bool Stop() => StopTcpServer();
 
 	// wrapper tương thích cho caller legacy hủy TCP server.
+	// Nghiệp vụ: compatibility entry point giải phóng TCP server.
 	public bool Destroying() => DestroyingTcpServer();
 
 	// Nghiệp vụ: gửi mảng byte tới connection ID với kích thước xác định.
+	// Nghiệp vụ: gửi vùng byte tới một kết nối client cụ thể.
 	public bool Send(IntPtr connId, byte[] bytes, int size)
 		{
 			return Sdk.HP_Server_Send(pServer, connId, bytes, size);
 		}
 
 	// Nghiệp vụ: gửi buffer native tới connection ID qua socket TCP.
+	// Nghiệp vụ: gửi buffer native tới một kết nối client cụ thể.
 	public bool Send(IntPtr connId, IntPtr bufferPtr, int size)
 		{
 			return Sdk.HP_Server_Send(pServer, connId, bufferPtr, size);
 		}
 
 	// Nghiệp vụ: gửi một đoạn mảng byte từ offset tới connection ID.
+	// Nghiệp vụ: gửi một đoạn byte có offset tới kết nối client.
 	public bool Send(IntPtr connId, byte[] bytes, int offset, int size)
 		{
 			return Sdk.HP_Server_SendPart(pServer, connId, bytes, size, offset);
 		}
 
 	// Nghiệp vụ: gửi một đoạn buffer native với offset và kích thước chỉ định.
+	// Nghiệp vụ: gửi một đoạn buffer native có offset tới kết nối client.
 	public bool Send(IntPtr connId, IntPtr bufferPtr, int offset, int size)
 		{
 			return Sdk.HP_Server_SendPart(pServer, connId, bufferPtr, size, offset);
 		}
 
 		// Nghiệp vụ: tuần tự hóa object generic rồi gửi qua connection TCP.
+		// Nghiệp vụ: tuần tự hóa object generic và gửi qua kết nối client.
 		public bool Send<T>(IntPtr connId, T obj)
 		{
 			byte[] array = StructureToByte(obj);
@@ -376,6 +387,7 @@ namespace loginServer
 		}
 
 	// Nghiệp vụ: tuần tự hóa object rồi gửi tới connection ID.
+	// Nghiệp vụ: tuần tự hóa object theo serializer hiện hành rồi gửi tới client.
 	public bool SendBySerializable(IntPtr connId, object obj)
 		{
 			byte[] array = ObjectToBytes(obj);
@@ -383,12 +395,14 @@ namespace loginServer
 		}
 
 	// Nghiệp vụ: gửi nhiều buffer WSABUF trong một thao tác socket.
+	// Nghiệp vụ: gửi nhiều buffer WSABUF trong một lượt truyền socket.
 	public bool SendPackets(IntPtr connId, WSABUF[] pBuffers, int count)
 		{
 			return Sdk.HP_Server_SendPackets(pServer, connId, pBuffers, count);
 		}
 
 		// Nghiệp vụ: chuyển mảng object generic thành nhiều buffer và gửi theo batch.
+		// Nghiệp vụ: tuần tự hóa nhiều object generic thành các buffer gửi liên tiếp.
 		public bool SendPackets<T>(IntPtr connId, T[] objects)
 		{
 			WSABUF[] array = new WSABUF[objects.Length];
@@ -421,12 +435,14 @@ namespace loginServer
 		}
 
 	// Nghiệp vụ: gửi file nhỏ kèm buffer đầu và cuối tới connection.
+	// Nghiệp vụ: gửi file nhỏ kèm buffer đầu và cuối tới client.
 	public bool SendSmallFile(IntPtr connId, string filePath, ref WSABUF head, ref WSABUF tail)
 		{
 			return Sdk.HP_TcpServer_SendSmallFile(pServer, connId, filePath, ref head, ref tail);
 		}
 
 	// Nghiệp vụ: gửi file nhỏ kèm mảng byte header và trailer.
+	// Nghiệp vụ: gửi file nhỏ kèm byte header và trailer tới client.
 	public bool SendSmallFile(IntPtr connId, string filePath, byte[] head, byte[] tail)
 		{
 			IntPtr zero = IntPtr.Zero;
@@ -453,6 +469,7 @@ namespace loginServer
 		}
 
 		// Nghiệp vụ: tuần tự hóa header/trailer generic và gửi file nhỏ qua connection.
+		// Nghiệp vụ: tuần tự hóa header/trailer generic và gửi cùng file nhỏ.
 		public bool SendSmallFile<T1, T2>(IntPtr connId, string filePath, T1 head, T2 tail)
 		{
 			byte[] head2 = null;
@@ -469,18 +486,21 @@ namespace loginServer
 		}
 
 	// Nghiệp vụ: ngắt một connection TCP theo ID và tùy chọn cưỡng chế.
+	// Nghiệp vụ: đóng một kết nối client theo handle native.
 	public bool Disconnect(IntPtr connId, bool force = true)
 		{
 			return Sdk.HP_Server_Disconnect(pServer, connId, force);
 		}
 
 	// Nghiệp vụ: ngắt các connection TCP đã tồn tại quá thời gian quy định.
+	// Nghiệp vụ: đóng các kết nối đã hoạt động vượt quá thời gian cho phép.
 	public bool DisconnectLongConnections(uint period, bool force = true)
 		{
 			return Sdk.HP_Server_DisconnectLongConnections(pServer, period, force);
 		}
 
 	// Nghiệp vụ: ngắt các connection TCP không phát sinh dữ liệu trong thời gian quy định.
+	// Nghiệp vụ: đóng các kết nối im lặng quá thời gian cho phép.
 	public bool DisconnectSilenceConnections(uint period, bool force = true)
 		{
 			return Sdk.HP_Server_DisconnectSilenceConnections(pServer, period, force);
