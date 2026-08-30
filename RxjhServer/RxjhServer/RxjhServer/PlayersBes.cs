@@ -23044,10 +23044,11 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 得到钱的提示(uint 数量)
+	// Nghiệp vụ: gửi packet thông báo số tiền vừa nhận cho client.
+	public void SendMoneyPrompt(uint amount)
 	{
 		byte[] array = Converter.hexStringToByte("AA554200EA010D0034000100000000000000000000000094357700000000A701000000000000000000000000000000000000000000000000000000000000000000000000000055AA");
-		byte[] bytes = BitConverter.GetBytes(数量);
+		byte[] bytes = BitConverter.GetBytes(amount);
 		Buffer.BlockCopy(bytes, 0, array, 30, bytes.Length);
 		Buffer.BlockCopy(BitConverter.GetBytes(ID_ToanServerCuaNhanVat), 0, array, 4, 2);
 		if (Client != null)
@@ -23102,11 +23103,12 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 捡物品提示(int id, long 物品全局ID)
+	// Nghiệp vụ: gửi packet thông báo trạng thái nhặt vật phẩm cho client.
+	public void SendPickupItemPrompt(int id, long globalItemId)
 	{
 		byte[] array = Converter.hexStringToByte("AA551A0000000D000C00030000006843030000000000000000000000000055AA");
 		Buffer.BlockCopy(BitConverter.GetBytes(id), 0, array, 10, 1);
-		Buffer.BlockCopy(BitConverter.GetBytes(物品全局ID), 0, array, 14, 8);
+		Buffer.BlockCopy(BitConverter.GetBytes(globalItemId), 0, array, 14, 8);
 		Buffer.BlockCopy(BitConverter.GetBytes(ID_ToanServerCuaNhanVat), 0, array, 4, 2);
 		if (Client != null)
 		{
@@ -25269,10 +25271,10 @@ public class PlayersBes : 气功属性
 	public int GetPackageItemPositionById(int pid) => 得到包裹物品位置(pid);
 	// Nghiệp vụ: đếm số ô trống còn lại trong package.
 	public int GetPackageEmptyPositionCount() => 得到包裹空位数();
-	// Nghiệp vụ: gửi thông báo số tiền cho người chơi.
-	public void SendMoneyPrompt(uint amount) => 得到钱的提示(amount);
-	// Nghiệp vụ: gửi thông báo nhặt item cho người chơi.
-	public void SendPickupItemPrompt(int id, long globalItemId) => 捡物品提示(id, globalItemId);
+	// wrapper tương thích cho API Chinese gửi thông báo số tiền.
+	public void 得到钱的提示(uint amount) => SendMoneyPrompt(amount);
+	// wrapper tương thích cho API Chinese gửi thông báo nhặt vật phẩm.
+	public void 捡物品提示(int id, long globalItemId) => SendPickupItemPrompt(id, globalItemId);
 	// Nghiệp vụ: gửi thông báo đếm ngược cho người chơi.
 	public void SendCountdownPrompt(int seconds) => 倒计时提示(seconds);
 	// wrapper tương thích cho API Chinese khóa tài khoản.

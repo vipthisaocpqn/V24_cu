@@ -3353,14 +3353,14 @@ public class NpcClass : IDisposable
 								else
 								{
 									value3.Player_Money += (uint)num14;
-									value3.得到钱的提示((uint)num14);
+					value3.SendMoneyPrompt((uint)num14);
 									value3.UpdateMoneyAndWeight();
 								}
 							}
 							else
 							{
 								value3.Player_Money += (uint)num14;
-								value3.得到钱的提示((uint)num14);
+				value3.SendMoneyPrompt((uint)num14);
 								value3.UpdateMoneyAndWeight();
 							}
 							value3.CalculateCharacterBaseData3();
@@ -3555,14 +3555,14 @@ public class NpcClass : IDisposable
 					else
 					{
 						player.Player_Money += (uint)num28;
-						player.得到钱的提示((uint)num28);
+						player.SendMoneyPrompt((uint)num28);
 						player.UpdateMoneyAndWeight();
 					}
 				}
 				else
 				{
 					player.Player_Money += (uint)num28;
-					player.得到钱的提示((uint)num28);
+					player.SendMoneyPrompt((uint)num28);
 					player.UpdateMoneyAndWeight();
 				}
 				player.CalculateCharacterBaseData3();

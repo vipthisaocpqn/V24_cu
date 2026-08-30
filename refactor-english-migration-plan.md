@@ -4683,3 +4683,9 @@ Exit criteria:
 - Scope: canonicalized `SendOtherActivityCountdown` and migrated all 26 traced event/dungeon/boss/PvP countdown callers.
 - Compatibility: `发送其他活动开始倒计时` remains a one-way `wrapper tương thích`; packet bytes, opcode, length, countdown offset and client protocol are unchanged.
 - Verification: paired builds passed; legacy caller inventory is wrapper-only.
+
+### GS money/pickup prompt caller migration I
+
+- Scope: canonicalized `SendMoneyPrompt(...)` and `SendPickupItemPrompt(...)`, migrated 30 runtime callers across rewards, NPC currency, item flows and ground-item pickup.
+- Compatibility: Chinese methods remain one-way `wrapper tương thích`; unrelated `扔捡物品提示(...)` remains protected after collision audit.
+- Verification: paired GS/LoginServer Debug|x86 builds passed; packet byte/offset/opcode contracts were audited unchanged.

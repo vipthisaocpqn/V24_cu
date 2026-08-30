@@ -1384,7 +1384,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					base.Player_Money += long.Parse(value.Money);
 					SendSystemMessage("Nhâòn ðýõòc : " + value.Money + " Lýõòng!", 20, "PhâÌn thýõÒng");
-					得到钱的提示(uint.Parse(value.Money));
+					SendMoneyPrompt(uint.Parse(value.Money));
 					UpdateMoneyAndWeight();
 				}
 				if (value.SingleItem != "")
@@ -1453,7 +1453,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					base.Player_Money += long.Parse(value.Money);
 					SendSystemMessage("Nhâòn ðýõòc : " + value.Money + " Lýõòng!", 20, "等级奖励");
-					得到钱的提示(uint.Parse(value.Money));
+					SendMoneyPrompt(uint.Parse(value.Money));
 					UpdateMoneyAndWeight();
 				}
 				if (value.SingleItem != "")
@@ -1583,7 +1583,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					base.Player_Money += long.Parse(value.Money);
 					SendSystemMessage("比武第" + value.Placement + "排名,获得到游戏币" + value.Money + "两！", 20, "比武泡点");
-					得到钱的提示(uint.Parse(value.Money));
+					SendMoneyPrompt(uint.Parse(value.Money));
 					UpdateMoneyAndWeight();
 				}
 				if (value.SingleItem != "")
@@ -1647,7 +1647,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					base.Player_Money += long.Parse(value.Money);
 					SendSystemMessage("大乱斗第" + value.Placement + "排名,获得到游戏币" + value.Money + "两！", 20, "大乱斗");
-					得到钱的提示(uint.Parse(value.Money));
+					SendMoneyPrompt(uint.Parse(value.Money));
 					UpdateMoneyAndWeight();
 				}
 				if (value.SingleItem != "")
@@ -5277,7 +5277,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			return;
 		case 909000004:
 			player.Player_Money += (uint)value2.ItemQuantity;
-			player.得到钱的提示((uint)value2.ItemQuantity);
+			player.SendMoneyPrompt((uint)value2.ItemQuantity);
 			player.UpdateMoneyAndWeight();
 			return;
 		case 909000005:
@@ -7303,7 +7303,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			return;
 		case 909000004:
 			base.Player_Money -= (uint)itemQuantity;
-			得到钱的提示((uint)itemQuantity);
+			SendMoneyPrompt((uint)itemQuantity);
 			UpdateMoneyAndWeight();
 			return;
 		case 909000005:
@@ -41172,7 +41172,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				if (World.CoSoVangChoCamDiemDauVo != 0)
 				{
 					base.Player_Money += (uint)((double)World.CoSoVangChoCamDiemDauVo * num3);
-					得到钱的提示((uint)((double)World.CoSoVangChoCamDiemDauVo * num3));
+					SendMoneyPrompt((uint)((double)World.CoSoVangChoCamDiemDauVo * num3));
 					UpdateMoneyAndWeight();
 				}
 				if (World.CoSoVoHocChoCamDiemDauVo != 0)
@@ -41388,7 +41388,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							int num5 = Convert.ToInt32(World.VangThuongAFKDanhChoHoiVien);
 							base.Player_Money += (uint)num5;
-							得到钱的提示((uint)num5);
+							SendMoneyPrompt((uint)num5);
 							UpdateMoneyAndWeight();
 						}
 					}
@@ -41411,7 +41411,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							int num6 = Convert.ToInt32(World.VangThuongAFKThongThuong);
 							base.Player_Money += (uint)num6;
-							得到钱的提示((uint)num6);
+							SendMoneyPrompt((uint)num6);
 							UpdateMoneyAndWeight();
 						}
 					}
@@ -48190,7 +48190,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						int num5 = xNG.Next(World.BOSS掉落金币数量下限, World.BOSS掉落金币数量上限);
 						base.Player_Money += (uint)num5;
-						得到钱的提示((uint)num5);
+						SendMoneyPrompt((uint)num5);
 						UpdateMoneyAndWeight();
 					}
 					else if (xNG.Next(1, 100) <= World.BOSS掉落武勋几率)
@@ -57268,7 +57268,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		long num = BitConverter.ToInt64(data, 10);
 		if (base.HP_NhanVat <= 0 || base.PlayerDeath || DangThoat || GiaoDich.DangGiaoDich || 打开仓库中 || DangVaoCuaHang)
 		{
-			捡物品提示(5, num);
+			SendPickupItemPrompt(5, num);
 			return;
 		}
 		for (int i = 0; i < 96; i++)
@@ -57276,7 +57276,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			long num2 = BitConverter.ToInt64(TuiOTrangBi[i].物品全局ID, 0);
 			if (num2 != 0L && num2 == num)
 			{
-				捡物品提示(5, num);
+				SendPickupItemPrompt(5, num);
 				return;
 			}
 		}
@@ -57293,12 +57293,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						if (组队id == 0)
 						{
-							捡物品提示(5, num);
+							SendPickupItemPrompt(5, num);
 							return;
 						}
 						if (!World.W组队.TryGetValue(组队id, out var value))
 						{
-							捡物品提示(5, num);
+							SendPickupItemPrompt(5, num);
 							return;
 						}
 						foreach (Players value4 in value.组队列表.Values)
@@ -57310,7 +57310,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						if (!flag)
 						{
-							捡物品提示(5, num);
+							SendPickupItemPrompt(5, num);
 							return;
 						}
 					}
@@ -57319,13 +57319,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						players = 组队分配(this);
 						if (players == null)
 						{
-							捡物品提示(5, num);
+							SendPickupItemPrompt(5, num);
 							return;
 						}
 					}
 					if (itme.物品.物品总重量 + players.SucTaiHienTaiCuaNhanVat >= players.TongSucTai)
 					{
-						players.捡物品提示(2, num);
+						players.SendPickupItemPrompt(2, num);
 						return;
 					}
 					int num3 = GetInventoryEmptySlot(players);
@@ -57447,12 +57447,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					else
 					{
-						捡物品提示(7, num);
+						SendPickupItemPrompt(7, num);
 					}
 				}
 				else
 				{
-					捡物品提示(5, num);
+					SendPickupItemPrompt(5, num);
 				}
 			}
 		}
@@ -60531,7 +60531,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					return;
 				case 909000004:
 					base.Player_Money += (uint)open.FLD_NUMBEx;
-					得到钱的提示((uint)open.FLD_NUMBEx);
+					SendMoneyPrompt((uint)open.FLD_NUMBEx);
 					UpdateMoneyAndWeight();
 					return;
 				case 909000005:
@@ -69504,7 +69504,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				base.Player_Money += long.Parse(物品兑换.金钱);
 				SendSystemMessage("得到游戏币" + 物品兑换.金钱 + "两。");
-				得到钱的提示(uint.Parse(物品兑换.金钱));
+				SendMoneyPrompt(uint.Parse(物品兑换.金钱));
 			}
 			else
 			{
@@ -82824,7 +82824,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						playe.Player_Money += fLD_xECYCLE_MONEY;
 						playe.UpdateMoneyAndWeight();
-						playe.得到钱的提示((uint)fLD_xECYCLE_MONEY);
+						playe.SendMoneyPrompt((uint)fLD_xECYCLE_MONEY);
 						playe.xemoveItem(i, num2);
 					}
 				}
