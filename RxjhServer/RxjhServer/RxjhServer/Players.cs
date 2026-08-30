@@ -54750,10 +54750,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				MoveCharacter(0f, -10f, 15f, 23700);
 				break;
 			case 81:
-				移动(0f, -10f, 15f, 23900);
+				MoveCharacter(0f, -10f, 15f, 23900);
 				break;
 			case 82:
-				移动(0f, -10f, 15f, 23800);
+				MoveCharacter(0f, -10f, 15f, 23800);
 				break;
 			case 92:
 				MoveCharacter(0f, -10f, 15f, 23050);
@@ -54842,26 +54842,26 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				MoveCharacter(-2080f, -2093f, 15f, 26100);
 				break;
 			case 303:
-				移动(-422f, -960f, 15f, 42101);
+				MoveCharacter(-422f, -960f, 15f, 42101);
 				break;
 			case 304:
-				移动(-75f, 15f, 15f, 1201);
+				MoveCharacter(-75f, 15f, 15f, 1201);
 				break;
 			case 315:
 				if (base.BangChuLienMinhMonPhai == World.天魔神宫占领者)
 				{
-					移动(-437f, 89f, 15f, 42001);
+					MoveCharacter(-437f, 89f, 15f, 42001);
 				}
 				else
 				{
-					移动(-430f, -660f, 15f, 42001);
+					MoveCharacter(-430f, -660f, 15f, 42001);
 				}
 				break;
 			case 325:
-				移动(-2257f, -2378f, 15f, 26200);
+				MoveCharacter(-2257f, -2378f, 15f, 26200);
 				break;
 			case 326:
-				移动(1810f, 2200f, 15f, 26100);
+				MoveCharacter(1810f, 2200f, 15f, 26100);
 				break;
 			}
 		}
@@ -54899,7 +54899,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 		base.NhanVat_MP = base.NhanVatToiDa_MP;
 		UpdateHealthManaSp();
-		移动(0f, 0f, 15f, 8001);
+		MoveCharacter(0f, 0f, 15f, 8001);
 	}
 
 	public void 解除男女关系()
@@ -63252,7 +63252,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					土灵符坐标.Remove(1);
 				}
 				土灵符坐标.Add(1, value34);
-				移动(485f, 2188f, 15f, 101);
+				MoveCharacter(485f, 2188f, 15f, 101);
 				SuDungVatPham(num2, num3, 1);
 				return;
 			}
@@ -63281,7 +63281,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					土灵符坐标.Remove(1);
 				}
 				土灵符坐标.Add(1, value22);
-				移动(-6950f, 16f, 15f, 301);
+				MoveCharacter(-6950f, 16f, 15f, 301);
 				SuDungVatPham(num2, num3, 1);
 				return;
 			}
@@ -63310,7 +63310,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					土灵符坐标.Remove(1);
 				}
 				土灵符坐标.Add(1, value17);
-				移动(6824f, 437f, 15f, 201);
+				MoveCharacter(6824f, 437f, 15f, 201);
 				SuDungVatPham(num2, num3, 1);
 				return;
 			}
@@ -63400,7 +63400,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					土灵符坐标.Remove(1);
 				}
 				土灵符坐标.Add(1, value4);
-				移动(-1360f, -580f, 15f, 1001);
+				MoveCharacter(-1360f, -580f, 15f, 1001);
 				SuDungVatPham(num2, num3, 1);
 				return;
 			}
@@ -63429,7 +63429,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					土灵符坐标.Remove(1);
 				}
 				土灵符坐标.Add(1, value39);
-				移动(976f, 598f, 15f, 1101);
+				MoveCharacter(976f, 598f, 15f, 1101);
 				SuDungVatPham(num2, num3, 1);
 				return;
 			}
@@ -63471,7 +63471,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					土灵符坐标.Remove(1);
 				}
 				土灵符坐标.Add(1, value30);
-				移动(1214f, 91f, 15f, 2201);
+				MoveCharacter(1214f, 91f, 15f, 2201);
 				SuDungVatPham(num2, num3, 1);
 				return;
 			}
@@ -63500,7 +63500,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					土灵符坐标.Remove(1);
 				}
 				土灵符坐标.Add(1, value20);
-				移动(-440f, 341f, 15f, 2101);
+				MoveCharacter(-440f, 341f, 15f, 2101);
 				SuDungVatPham(num2, num3, 1);
 				return;
 			}
@@ -63645,7 +63645,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					{
 						if (item2.是否别墅 == 1 && item2.别墅名字 == base.UserName && base.NhanVatToaDo_BanDo != item2.xxjh_Map)
 						{
-							移动(item2.xxjh_X, item2.xxjh_Y, item2.xxjh_Z, item2.xxjh_Map);
+							MoveCharacter(item2.xxjh_X, item2.xxjh_Y, item2.xxjh_Z, item2.xxjh_Map);
 							SendCharacterGlow();
 						}
 					}
@@ -64504,7 +64504,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						SendSystemMessage("此处不允许使用。");
 						return;
 					}
-					移动(players8.NhanVatToaDo_X, players8.NhanVatToaDo_Y, players8.NhanVatToaDo_Z, players8.NhanVatToaDo_BanDo);
+					MoveCharacter(players8.NhanVatToaDo_X, players8.NhanVatToaDo_Y, players8.NhanVatToaDo_Z, players8.NhanVatToaDo_BanDo);
 					SendCharacterGlow();
 					xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				}
@@ -64544,7 +64544,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					土灵符坐标.Remove(1);
 				}
 				土灵符坐标.Add(1, value12);
-				移动(1660f, -698f, 15f, 5001);
+					MoveCharacter(1660f, -698f, 15f, 5001);
 				SuDungVatPham(num2, num3, 1);
 				return;
 			}
@@ -64578,7 +64578,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					土灵符坐标.Remove(1);
 				}
 				土灵符坐标.Add(1, value11);
-				移动(-75f, 338f, 15f, 6001);
+					MoveCharacter(-75f, 338f, 15f, 6001);
 				SuDungVatPham(num2, num3, 1);
 				return;
 			}
