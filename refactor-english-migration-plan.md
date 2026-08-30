@@ -6708,6 +6708,11 @@ Exit criteria:
 - Compatibility: no implementation, field, configuration key, protocol, SQL/schema or Lua/API surface changed.
 - Verification: audited comment placement and direct field mapping; paired GS/LS Debug|x86 builds required.
 
+## Batch DX: GS experience and timed-PK alias comments
+- Scope: documented 22 existing English canonical aliases for experience thresholds, timed-PK maps and offline-hunt settings.
+- Compatibility: no implementation, field, configuration key, protocol, SQL/schema or Lua/API surface changed.
+- Verification: audited comment placement and direct field mapping; paired GS/LS Debug|x86 builds required.
+
 ## Batch DN: GS world/NPC business comment cleanup
 - Scope: removed 29 generic workflow comments from GS NpcClass and World methods/wrappers where precise Vietnamese business comments already existed.
 - Compatibility: no method bodies, Chinese compatibility names, English targets, arguments, packet/protocol, SQL/schema or Lua/API surfaces changed.

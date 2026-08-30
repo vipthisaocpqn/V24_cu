@@ -11312,28 +11312,46 @@ public class World
     public static double ExperienceMultiplierBelow80 { get => HeSoKinhNghiemChoCapDuoi80; set => HeSoKinhNghiemChoCapDuoi80 = value; }
     // Nghiệp vụ: hệ số kinh nghiệm cho nhân vật dưới cấp 100.
     public static double ExperienceMultiplierBelow100 { get => HeSoKinhNghiemChoCapDuoi100; set => HeSoKinhNghiemChoCapDuoi100 = value; }
+    // Nghiệp vụ: hệ số kinh nghiệm cho nhân vật dưới cấp 101.
     public static double ExperienceMultiplierBelow101 { get => HeSoKinhNghiemChoCapDuoi101; set => HeSoKinhNghiemChoCapDuoi101 = value; }
+    // Nghiệp vụ: hệ số kinh nghiệm cho nhân vật dưới cấp 102.
     public static double ExperienceMultiplierBelow102 { get => HeSoKinhNghiemChoCapDuoi102; set => HeSoKinhNghiemChoCapDuoi102 = value; }
+    // Nghiệp vụ: hệ số kinh nghiệm cho nhân vật dưới cấp 103.
     public static double ExperienceMultiplierBelow103 { get => HeSoKinhNghiemChoCapDuoi103; set => HeSoKinhNghiemChoCapDuoi103 = value; }
+    // Nghiệp vụ: hệ số kinh nghiệm cho nhân vật dưới cấp 104.
     public static double ExperienceMultiplierBelow104 { get => HeSoKinhNghiemChoCapDuoi104; set => HeSoKinhNghiemChoCapDuoi104 = value; }
+    // Nghiệp vụ: hệ số kinh nghiệm cho nhân vật dưới cấp 105.
     public static double ExperienceMultiplierBelow105 { get => HeSoKinhNghiemChoCapDuoi105; set => HeSoKinhNghiemChoCapDuoi105 = value; }
+    // Nghiệp vụ: hệ số kinh nghiệm cho nhân vật dưới cấp 106.
     public static double ExperienceMultiplierBelow106 { get => HeSoKinhNghiemChoCapDuoi106; set => HeSoKinhNghiemChoCapDuoi106 = value; }
+    // Nghiệp vụ: cấp độ dùng khi áp dụng hệ số kinh nghiệm tùy chỉnh.
     public static int CustomExperienceLevel { get => CapKinhNghiemTuyChinh; set => CapKinhNghiemTuyChinh = value; }
+    // Nghiệp vụ: hệ số kinh nghiệm tùy chỉnh theo cấp độ.
     public static double CustomExperienceMultiplier { get => HeSoKinhNghiemTheoCapTuyChinh; set => HeSoKinhNghiemTheoCapTuyChinh = value; }
     // Nghiệp vụ: danh sách và lịch mở/tắt các bản đồ PK giới hạn.
     public static List<int> RestrictedPkMaps { get => 限制PK地图列表; set => 限制PK地图列表 = value; }
+    // Nghiệp vụ: danh sách bản đồ PK theo khung giờ giới hạn.
     public static List<int> TimedPkMaps { get => 限时PK地图列表; set => 限时PK地图列表 = value; }
+    // Nghiệp vụ: giờ bắt đầu mở PK trên bản đồ giới hạn.
     public static int RestrictedMapPkStartHour { get => ThoiGianMoPKTrenBanDoGioiHan; set => ThoiGianMoPKTrenBanDoGioiHan = value; }
+    // Nghiệp vụ: giờ kết thúc PK trên bản đồ giới hạn.
     public static int RestrictedMapPkEndHour { get => ThoiGianTatPKTrenBanDoGioiHan; set => ThoiGianTatPKTrenBanDoGioiHan = value; }
+    // Nghiệp vụ: bật hoặc tắt bản đồ PK theo thời gian.
     public static int TimedMapPkEnabled { get => 限时地图是否开启; set => 限时地图是否开启 = value; }
+    // Nghiệp vụ: bật hoặc tắt PK toàn thời gian cuối tuần.
     public static int WeekendAllDayPkEnabled { get => 周末全天PK是否开启; set => 周末全天PK是否开启 = value; }
+    // Nghiệp vụ: danh sách bản đồ PK toàn thời gian cuối tuần.
     public static List<int> WeekendAllDayPkMaps { get => 周末全天PK地图列表; set => 周末全天PK地图列表 = value; }
+    // Nghiệp vụ: giờ mở PK bản đồ theo lịch ngày thường.
     public static int WorkdayTimedMapPkStart { get => 工作日限时地图开PK时间; set => 工作日限时地图开PK时间 = value; }
 
     // Nghiệp vụ: cấu hình tự động lưu, săn offline và giới hạn di chuyển.
     public static int AutoSaveTime { get => 自动存取时间; set => 自动存取时间 = value; }
+    // Nghiệp vụ: chu kỳ bot phát lời thoại khi tự động săn quái.
     public static int AutoHuntTalkInterval { get => 内挂打怪说话时间; set => 内挂打怪说话时间 = value; }
+    // Nghiệp vụ: nội dung lời thoại của bot khi tự động săn quái.
     public static string AutoHuntTalkContent { get => 内挂打怪说话内容; set => 内挂打怪说话内容 = value; }
+    // Nghiệp vụ: bán kính săn quái tự động offline.
     public static int OfflineAutoHuntRange { get => 离线挂机打怪范围; set => 离线挂机打怪范围 = value; }
     public static int OfflinePlayerTotal { get => 离线数量; set => 离线数量 = value; }
     public static int DummyPlayerTotal { get => 假人数量; set => 假人数量 = value; }

@@ -3505,3 +3505,4 @@ Batch DT: added 21 English GS World rebirth/gameplay configuration aliases; reta
 Batch DU: documented 20 existing GS World English canonical aliases for expedition, bot/offline and BOSS configuration; no implementation or compatibility surface changed.
 Batch DV: documented 20 existing GS World English canonical aliases for gameplay restrictions, anti-cheat, event state and administration; no implementation or compatibility surface changed.
 Batch DW: documented 20 existing GS World English canonical aliases for progression, quests, events and experience thresholds; no implementation or compatibility surface changed.
+Batch DX: documented 22 existing GS World English canonical aliases for experience, timed-PK and offline-hunt configuration; no implementation or compatibility surface changed.

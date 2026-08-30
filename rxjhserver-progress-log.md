@@ -3242,3 +3242,6 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 ### Entry 116 - Batch DW
 - Documented 20 GS World English canonical aliases for progression, quest, event and experience configuration.
 - Preserved implementation and all Chinese/configuration/protocol/data surfaces; comment placement audit completed before build.
+### Entry 117 - Batch DX
+- Documented 22 GS World English canonical aliases for experience thresholds, timed-PK maps and offline hunting.
+- Preserved implementation and all compatibility/configuration/protocol/data surfaces; comment audit completed before build.
