@@ -10668,7 +10668,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public bool 判断PVP装备(int pid, int level)
+	// Nghiệp vụ: kiểm tra ID và cấp độ có phải trang bị PVP hợp lệ hay không.
+	public bool IsPvpEquipment(int pid, int level)
 	{
 		PVP类 value;
 		return World.PVP装备.TryGetValue(pid, out value) && value.物品等级 == level;
@@ -10730,7 +10731,7 @@ public class PlayersBes : 气功属性
 			{
 				num++;
 			}
-			else if (判断PVP装备((int)TrangBiDaMacTrongO[i].ItemId, 115))
+			else if (IsPvpEquipment((int)TrangBiDaMacTrongO[i].ItemId, 115))
 			{
 				num2++;
 			}
@@ -11448,43 +11449,43 @@ public class PlayersBes : 气功属性
 		int num10 = 0;
 		for (int i = 0; i < 6; i++)
 		{
-			if (判断PVP装备((int)TrangBiDaMacTrongO[i].ItemId, 110))
+			if (IsPvpEquipment((int)TrangBiDaMacTrongO[i].ItemId, 110))
 			{
 				num++;
 			}
-			else if (判断PVP装备((int)TrangBiDaMacTrongO[i].ItemId, 120))
+			else if (IsPvpEquipment((int)TrangBiDaMacTrongO[i].ItemId, 120))
 			{
 				num2++;
 			}
-			else if (判断PVP装备((int)TrangBiDaMacTrongO[i].ItemId, 130))
+			else if (IsPvpEquipment((int)TrangBiDaMacTrongO[i].ItemId, 130))
 			{
 				num3++;
 			}
-			else if (判断PVP装备((int)TrangBiDaMacTrongO[i].ItemId, 140))
+			else if (IsPvpEquipment((int)TrangBiDaMacTrongO[i].ItemId, 140))
 			{
 				num4++;
 			}
-			else if (判断PVP装备((int)TrangBiDaMacTrongO[i].ItemId, 150))
+			else if (IsPvpEquipment((int)TrangBiDaMacTrongO[i].ItemId, 150))
 			{
 				num5++;
 			}
-			else if (判断PVP装备((int)TrangBiDaMacTrongO[i].ItemId, 160))
+			else if (IsPvpEquipment((int)TrangBiDaMacTrongO[i].ItemId, 160))
 			{
 				num6++;
 			}
-			else if (判断PVP装备((int)TrangBiDaMacTrongO[i].ItemId, 170))
+			else if (IsPvpEquipment((int)TrangBiDaMacTrongO[i].ItemId, 170))
 			{
 				num7++;
 			}
-			else if (判断PVP装备((int)TrangBiDaMacTrongO[i].ItemId, 180))
+			else if (IsPvpEquipment((int)TrangBiDaMacTrongO[i].ItemId, 180))
 			{
 				num8++;
 			}
-			else if (判断PVP装备((int)TrangBiDaMacTrongO[i].ItemId, 190))
+			else if (IsPvpEquipment((int)TrangBiDaMacTrongO[i].ItemId, 190))
 			{
 				num9++;
 			}
-			else if (判断PVP装备((int)TrangBiDaMacTrongO[i].ItemId, 200))
+			else if (IsPvpEquipment((int)TrangBiDaMacTrongO[i].ItemId, 200))
 			{
 				num10++;
 			}
@@ -18515,17 +18516,17 @@ public class PlayersBes : 气功属性
 		}
 		int result = level switch
 		{
-			2 => World.二转每日武勋上限 + 计算武皇丹增加每日武勋上限(), 
-			3 => World.三转每日武勋上限 + 计算武皇丹增加每日武勋上限(), 
-			4 => World.四转每日武勋上限 + 计算武皇丹增加每日武勋上限(), 
-			5 => World.五转每日武勋上限 + 计算武皇丹增加每日武勋上限(), 
-			6 => World.六转每日武勋上限 + 计算武皇丹增加每日武勋上限(), 
-			7 => World.七转每日武勋上限 + 计算武皇丹增加每日武勋上限(), 
-			8 => World.八转每日武勋上限 + 计算武皇丹增加每日武勋上限(), 
-			9 => World.九转每日武勋上限 + 计算武皇丹增加每日武勋上限(), 
-			10 => World.十转每日武勋上限 + 计算武皇丹增加每日武勋上限(), 
-			11 => World.十一转每日武勋上限 + 计算武皇丹增加每日武勋上限(), 
-			12 => World.十一转每日武勋上限 + 计算武皇丹增加每日武勋上限(), 
+			2 => World.二转每日武勋上限 + CalculateDailyMartialPillLimit(),
+			3 => World.三转每日武勋上限 + CalculateDailyMartialPillLimit(),
+			4 => World.四转每日武勋上限 + CalculateDailyMartialPillLimit(),
+			5 => World.五转每日武勋上限 + CalculateDailyMartialPillLimit(),
+			6 => World.六转每日武勋上限 + CalculateDailyMartialPillLimit(),
+			7 => World.七转每日武勋上限 + CalculateDailyMartialPillLimit(),
+			8 => World.八转每日武勋上限 + CalculateDailyMartialPillLimit(),
+			9 => World.九转每日武勋上限 + CalculateDailyMartialPillLimit(),
+			10 => World.十转每日武勋上限 + CalculateDailyMartialPillLimit(),
+			11 => World.十一转每日武勋上限 + CalculateDailyMartialPillLimit(),
+			12 => World.十一转每日武勋上限 + CalculateDailyMartialPillLimit(),
 			_ => 0, 
 		};
 		if (1 == 0)
@@ -18620,7 +18621,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public int 计算武皇丹增加每日武勋上限()
+	// Nghiệp vụ: tính số lượng võ huân tối đa hằng ngày được cộng bởi Võ Hoàng Đan.
+	public int CalculateDailyMartialPillLimit()
 	{
 		if (ThuocTheoThoiGian != null)
 		{
@@ -25250,7 +25252,8 @@ public class PlayersBes : 气功属性
 	// wrapper tương thích cho API Chinese tra cứu ID khí công.
 	public int 得到气功ID(int index, int job) => GetQiGongId(index, job);
 	// Nghiệp vụ: kiểm tra item có phải trang bị PVP hợp lệ không.
-	public bool IsPvpEquipment(int pid, int level) => 判断PVP装备(pid, level);
+	// wrapper tương thích cho API Chinese kiểm tra trang bị PVP.
+	public bool 判断PVP装备(int pid, int level) => IsPvpEquipment(pid, level);
 	// Nghiệp vụ: kiểm tra trang bị tùy biến theo ID và võ huân.
 	public bool IsCustomEquipment(int pid, int martialMerit) => 判断定制装备(pid, martialMerit);
 	// Nghiệp vụ: kiểm tra trang bị có thuộc bộ sao hay không.
@@ -25264,7 +25267,8 @@ public class PlayersBes : 气功属性
 	// Nghiệp vụ: tính lượng võ huân hằng ngày theo cấp nhân vật.
 	public int CalculateDailyMartialMerit(int level) => 计算每日武勋量(level);
 	// Nghiệp vụ: tính giới hạn võ huân hằng ngày từ Võ Hoàng Đan.
-	public int CalculateDailyMartialPillLimit() => 计算武皇丹增加每日武勋上限();
+	// wrapper tương thích cho API Chinese tính giới hạn Võ Hoàng Đan.
+	public int 计算武皇丹增加每日武勋上限() => CalculateDailyMartialPillLimit();
 	// Nghiệp vụ: cập nhật dữ liệu nhân vật và trả trạng thái xử lý.
 	public bool UpdateCharacterData(Players player, 发包类 packet) => 得到更新人物数据(player, packet);
 	// Nghiệp vụ: kiểm tra nhân vật có nằm trong top nạp tiền hay không.

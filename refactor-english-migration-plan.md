@@ -4694,3 +4694,8 @@ Exit criteria:
 - Scope: canonicalized `GetQiGongId(...)` and migrated 25 gameplay callers in `PlayersBes.cs` and `Players.cs`.
 - Compatibility: `得到气功ID(...)` remains a one-way `wrapper tương thích`; the unrelated private `World.得到气功ID(...)` overload was preserved after collision audit.
 - Verification: paired GS/LoginServer Debug|x86 builds passed; return values, caller arguments and packet write layout were unchanged.
+\n+### GS PVP equipment and martial-pill limit caller migration I
+
+- Scope: canonicalized `IsPvpEquipment(...)` and `CalculateDailyMartialPillLimit(...)`, migrating 24 runtime callers in `PlayersBes.cs`.
+- Compatibility: `判断PVP装备(...)` and `计算武皇丹增加每日武勋上限(...)` remain one-way `wrapper tương thích`; packet, SQL/schema, protocol and Lua surfaces are unchanged.
+- Verification: comments, wrapper direction, recursion, overload/collision and caller inventory audited; paired Debug|x86 builds passed.
