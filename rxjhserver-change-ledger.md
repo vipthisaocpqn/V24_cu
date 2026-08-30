@@ -3545,3 +3545,8 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 
 - Audited `World.cs` session and hand-off compatibility surface.
 - No code or protocol payload changed; retained legacy entry points and verified one-way wrapper intent.
+
+# 2026-08-31 - Next batch scope
+
+- Reserved scope: GS `World.cs` configuration/ranking/event loader pairs, 20+ methods.
+- No code changed in scope discovery; protected SQL identifiers and event dispatch surfaces remain unchanged.

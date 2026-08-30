@@ -170,3 +170,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - `World.cs` Chinese-named session, server-query, kick, login, logout, and server-switch methods are compatibility wrappers over English canonical methods.
 - `Process狮子吼Queue` is retained as a compatibility entry point because it is mixed Chinese/English and may be reached by legacy dispatch; it delegates one-way to `ProcessServerShoutQueue`.
 - Timer, packet, and protocol-facing names remain protected; no payload, opcode, or dispatch string was changed.
+
+# Next code batch: GS World configuration and event loaders
+
+- Candidate scope is the 20+ English/Chinese pairs near the `World.cs` initialization surface: profession/enhancement configuration, rankings, guild battle data, item configuration, safe/challenge rewards, and event loaders.
+- Current risk: several English entry points still delegate to Chinese implementations. The safe transformation is to rename each implementation to an English core, make English the canonical public path, then retain a clearly marked Chinese compatibility wrapper. Do not rename the underlying SQL-facing identifiers or event dispatch names.

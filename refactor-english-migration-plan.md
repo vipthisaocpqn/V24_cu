@@ -6864,3 +6864,5 @@ Exit criteria:
 Ngày 2026-08-31: đối chiếu `RxjhServer.DbClss.RxjhClass` với `loginServer.DbClss.RxjhClass`. GS có nhiều API lưu trữ dùng riêng cho game; LoginServer chỉ có contract chung tương ứng rõ ràng như `UpdateLoginIp`. Không tạo API giả ở LS để đạt số lượng batch. Tiếp tục chọn batch từ contract thật, giữ nguyên SQL/schema/procedure và wrapper Chinese một chiều.
 
 Ngày 2026-08-31: audit thêm `loginServer/World.cs`. Bề mặt session, hand-off, kick, query và notification đã có canonical English; các tên Chinese còn lại là wrapper tương thích. Không đổi callback/protocol-facing name chỉ để tăng số lượng method.
+
+Batch kế tiếp đã được khoanh vùng ở `RxjhServer/World.cs`, gồm hơn 20 method cấu hình/ranking/event. Phải xử lý theo cặp implementation + English canonical + Chinese wrapper, không dùng thay thế chuỗi trực tiếp vì file có nhiều điểm khởi tạo và phụ thuộc dữ liệu.

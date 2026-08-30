@@ -3372,3 +3372,8 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Đã audit các wrapper session/handoff/query/kick trong `World.cs` của LoginServer.
 - Đã xác nhận hướng gọi là Chinese wrapper -> English canonical, không có recursion ngược.
 - Các entry point timer/packet/protocol được giữ nguyên để bảo toàn dispatch runtime.
+
+# 2026-08-31 - Next batch identified
+
+- Đã xác định cụm GS `World.cs` hơn 20 method cấu hình, ranking và event có English entry point nhưng một số implementation còn tên Chinese.
+- Chưa đổi mã trong lượt khoanh vùng này; cần tạo core English và wrapper Chinese tương thích theo từng cặp để tránh hỏng khởi tạo server.
