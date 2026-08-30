@@ -5194,3 +5194,8 @@ Exit criteria:
 - Scope: canonicalized the 13-argument `AddItemWithAttributes` implementation used by inventory, pet, reward and shop flows; existing English callers remain canonical.
 - Compatibility: retained the Chinese overload/wrapper surface and separately verified the 14-argument divine-power overload; packet bytes, item layout, SQL and protocol strings remain unchanged.
 - Verification: 142 English call occurrences, wrapper direction/recursion, overload/collision and comment audit passed; paired Debug|x86 builds passed.
+### GS gameplay random helper canonicalization I
+
+- Scope: made `GetRandomNumber` the canonical implementation and retained `获取随机数1` as a `wrapper tương thích`.
+- Compatibility: random range semantics and all gameplay callers remain unchanged; no packet/SQL/protocol surface changed.
+- Verification: comment, recursion, collision and paired Debug|x86 build audit passed.

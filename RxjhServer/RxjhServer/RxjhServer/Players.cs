@@ -16166,18 +16166,17 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		return num;
 	}
 
-	public int GetRandomNumber(int minimum, int maximum)
-	{
-		return 获取随机数1(minimum, maximum);
-	}
-
-	public int 获取随机数1(int 数1, int 数2)
+	// Tạo số ngẫu nhiên trong khoảng phục vụ các phép tính gameplay.
+	public int GetRandomNumber(int 数1, int 数2)
 	{
 		byte[] value = Guid.NewGuid().ToByteArray();
 		int seed = BitConverter.ToInt32(value, 0);
 		Random random = new Random(seed);
 		return random.Next(数1, 数2);
 	}
+
+	// wrapper tương thích cho caller legacy tạo số ngẫu nhiên.
+	public int 获取随机数1(int minimum, int maximum) => GetRandomNumber(minimum, maximum);
 
 	public void SendCraftingPrompt(int operationId, int promptId, int currency, LoaiVatPham item)
 	{
