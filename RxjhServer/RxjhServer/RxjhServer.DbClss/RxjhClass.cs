@@ -704,15 +704,22 @@ public class xxjhClass
 	// wrapper tương thích cho API Chinese ghi lịch sử võ huân.
 	public static void 武勋记录(string 账号, string 名字, string 类型, string 来源, string 币种, int 数量, string 分区) => RecordHonorChange(账号, 名字, 类型, 来源, 币种, 数量, 分区);
 
-	public static void 写入充值排名(int id, string 账号, string 名称, string 排名, int 地图, int 坐标X, int 坐标Y, int 额度, string 分区)
+	// Ghi vị trí xếp hạng nạp và phần thưởng vị trí vào dữ liệu GameLog.
+	public static void WriteRechargeRanking(int id, string 账号, string 名称, string 排名, int 地图, int 坐标X, int 坐标Y, int 额度, string 分区)
 	{
 		DBA.ExeSqlCommand($"INSExT  INTO  充值排名  (全局id,账号,排名,名称,地图,坐标X,坐标Y,额度,分区信息)  VALUES  ({id},'{账号}','{排名}','{名称}',{地图},{坐标X},{坐标Y},{额度},'{分区}')");
 	}
 
-	public static void 修改充值排名(int id, string 账号, string 名称, int 额度, string 分区)
+	// Cập nhật người chơi và số điểm nạp trong vị trí xếp hạng hiện có.
+	public static void UpdateRechargeRanking(int id, string 账号, string 名称, int 额度, string 分区)
 	{
 		DBA.ExeSqlCommand(string.Format("UPDATE [充值排名] SET 账号 = '{1}',名称 = '{2}',额度 = {3} ,分区信息 = '{4}' WHExE 全局id = {0}", id, 账号, 名称, 额度, 分区));
 	}
+
+	// wrapper tương thích cho API Chinese ghi xếp hạng nạp mới.
+	public static void 写入充值排名(int id, string 账号, string 名称, string 排名, int 地图, int 坐标X, int 坐标Y, int 额度, string 分区) => WriteRechargeRanking(id, 账号, 名称, 排名, 地图, 坐标X, 坐标Y, 额度, 分区);
+	// wrapper tương thích cho API Chinese cập nhật xếp hạng nạp.
+	public static void 修改充值排名(int id, string 账号, string 名称, int 额度, string 分区) => UpdateRechargeRanking(id, 账号, 名称, 额度, 分区);
 
 	// Ghi lịch sử đăng nhập của tài khoản và địa chỉ IP vào GameLog.
 	public static void RecordLoginHistory(string UserId, string UserName, string UserIp, string 类型, string 分区)

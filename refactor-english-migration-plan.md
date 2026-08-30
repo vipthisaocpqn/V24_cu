@@ -5014,3 +5014,9 @@ Exit criteria:
 - Scope: migrated six shop/warehouse history callers in `Players` to `RecordStoreTransaction` and `RecordWarehouseTransaction`.
 - Compatibility: Chinese DB methods remain one-way `wrapper tương thích`; all transaction arguments and SQL/table/column literals are unchanged.
 - Verification: audited all callers, signatures, wrapper direction/recursion and collision risk; paired Debug|x86 builds passed.
+
+### GS DB recharge ranking API canonicalization I
+
+- Scope: canonicalized the two DB recharge-ranking implementations to `WriteRechargeRanking` and `UpdateRechargeRanking`; 20 `Form2` callers remain temporarily routed through wrappers for the next caller migration step.
+- Compatibility: retained Chinese APIs as explicit `wrapper tương thích`; ranking SQL/table/column names, values, commands, packet data, schema and Lua exports are unchanged.
+- Verification: audited signatures, overload/collision risk and wrapper direction/recursion; paired Debug|x86 builds passed.

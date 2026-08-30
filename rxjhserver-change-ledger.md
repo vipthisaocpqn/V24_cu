@@ -3046,3 +3046,4 @@ Purpose: line-level audit trail for every meaningful planning, environment, and 
 \n+- GS DB currency/honor/login history API canonicalization I: renamed three DB history methods, retained Chinese wrappers, and changed no SQL/schema, protocol or packet surface.
 \n+- GS DB account/history caller migration I: migrated internal callers for seven account/history APIs to English canonical methods; wrappers and all SQL/protocol/persistence contracts preserved.
 \n+- GS DB shop/warehouse caller migration I: migrated six transaction-history callers to English methods; preserved Chinese wrappers, transaction arguments, SQL/schema, protocol and packet contracts.
+\n+- GS DB recharge ranking API canonicalization I: renamed two ranking DB methods, retained Chinese wrappers and preserved ranking SQL/schema, protocol and packet contracts.
