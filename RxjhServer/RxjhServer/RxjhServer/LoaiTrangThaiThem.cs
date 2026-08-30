@@ -403,7 +403,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.ConThinhNo = false;
 						Play.DanhSachTrangThaiThem.TryRemove(FLD_PID, out value);
 						Play.状态效果(BitConverter.GetBytes(FLD_PID), 0, 0);
-						if (Play.检查红月狂风状态())
+						if (Play.HasRedMoonStormStatus())
 						{
 							Play.HongNguyetCuongPhong_Them_TanCong = 0;
 							Play.HongNguyetCuongPhong_Them_PhongThu = 0;

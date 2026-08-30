@@ -10737,7 +10737,7 @@ public class PlayersBes : 气功属性
 		int num6 = 0;
 		for (int i = 0; i < 11; i++)
 		{
-			if (判断定制装备((int)TrangBiDaMacTrongO[i].ItemId, 80))
+			if (IsCustomEquipment((int)TrangBiDaMacTrongO[i].ItemId, 80))
 			{
 				num++;
 			}
@@ -10745,19 +10745,19 @@ public class PlayersBes : 气功属性
 			{
 				num2++;
 			}
-			else if (判断定制装备((int)TrangBiDaMacTrongO[i].ItemId, 170))
+			else if (IsCustomEquipment((int)TrangBiDaMacTrongO[i].ItemId, 170))
 			{
 				num3++;
 			}
-			else if (判断定制装备((int)TrangBiDaMacTrongO[i].ItemId, 180))
+			else if (IsCustomEquipment((int)TrangBiDaMacTrongO[i].ItemId, 180))
 			{
 				num4++;
 			}
-			else if (判断定制装备((int)TrangBiDaMacTrongO[i].ItemId, 190))
+			else if (IsCustomEquipment((int)TrangBiDaMacTrongO[i].ItemId, 190))
 			{
 				num5++;
 			}
-			else if (判断定制装备((int)TrangBiDaMacTrongO[i].ItemId, 200))
+			else if (IsCustomEquipment((int)TrangBiDaMacTrongO[i].ItemId, 200))
 			{
 				num6++;
 			}
@@ -14973,7 +14973,7 @@ public class PlayersBes : 气功属性
 				IL_1db6:
 				if (TrangBiDaMacTrongO[i].FLD_xESIDE2 == 12)
 				{
-					检查五行披风属性符();
+					HasFiveElementsCloakCharm();
 					FLD_TrangBi_Them_ChinhXacTheoPhanTram += TrangBiDaMacTrongO[i].AttributeAccuracyPercent;
 					FLD_TrangBi_Them_NeTranh += TrangBiDaMacTrongO[i].AttributeEvasionBonus;
 				}
@@ -15099,25 +15099,25 @@ public class PlayersBes : 气功属性
 						FLD_TrangBi_Them_PhongThu += num10;
 						LucPhongThuCuaTrangPhuc += num10;
 					}
-					if (判断星装(TrangBiDaMacTrongO[i].ItemId, TrangBiDaMacTrongO[i].FLD_xESIDE2))
+					if (IsStarEquipment(TrangBiDaMacTrongO[i].ItemId, TrangBiDaMacTrongO[i].FLD_xESIDE2))
 					{
 						num2++;
 					}
 					break;
 				case 2:
-					if (判断星装(TrangBiDaMacTrongO[i].ItemId, TrangBiDaMacTrongO[i].FLD_xESIDE2))
+					if (IsStarEquipment(TrangBiDaMacTrongO[i].ItemId, TrangBiDaMacTrongO[i].FLD_xESIDE2))
 					{
 						num2++;
 					}
 					break;
 				case 5:
-					if (判断星装(TrangBiDaMacTrongO[i].ItemId, TrangBiDaMacTrongO[i].FLD_xESIDE2))
+					if (IsStarEquipment(TrangBiDaMacTrongO[i].ItemId, TrangBiDaMacTrongO[i].FLD_xESIDE2))
 					{
 						num2++;
 					}
 					break;
 				case 6:
-					if (判断星装(TrangBiDaMacTrongO[i].ItemId, TrangBiDaMacTrongO[i].FLD_xESIDE2))
+					if (IsStarEquipment(TrangBiDaMacTrongO[i].ItemId, TrangBiDaMacTrongO[i].FLD_xESIDE2))
 					{
 						num2++;
 					}
@@ -15343,7 +15343,7 @@ public class PlayersBes : 气功属性
 			{
 				计算星套装追加属性(num2);
 			}
-			检查武器属性符();
+			HasWeaponAttributeCharm();
 			CalculatePvpAccessoryBonus();
 			CalculatePvpEquipmentBonus();
 			CalculateCloakCollectionBonus();
@@ -17097,7 +17097,7 @@ public class PlayersBes : 气功属性
 			}
 			if (升天历练数 >= 50000000)
 			{
-				int num3 = 得到包裹空位位置();
+				int num3 = GetPackageEmptyPosition();
 				if (num3 != -1)
 				{
 					升天历练数 -= 50000000;
@@ -17455,7 +17455,7 @@ public class PlayersBes : 气功属性
 			}
 			else
 			{
-				int num = 当前荣誉称号();
+			int num = GetCurrentHonorTitle();
 				if (num != 0)
 				{
 					DanhSachTrangThaiThem[num].ClearAdditionalStatus();
@@ -21574,7 +21574,7 @@ public class PlayersBes : 气功属性
 		try
 		{
 			using 发包类 发包类 = new 发包类();
-			if (得到更新人物数据(Client.Player, 发包类))
+			if (UpdateCharacterData(Client.Player, 发包类))
 			{
 				BroadcastDataToNearbyPlayers(发包类, 25600, ID_ToanServerCuaNhanVat);
 			}
@@ -21643,7 +21643,7 @@ public class PlayersBes : 气功属性
 		try
 		{
 			using 发包类 发包类 = new 发包类();
-			if (得到更新人物数据(Play, 发包类))
+			if (UpdateCharacterData(Play, 发包类))
 			{
 				Client.SendPacket(发包类, 25600, Play.ID_ToanServerCuaNhanVat);
 				if (发包类.Length < 224)

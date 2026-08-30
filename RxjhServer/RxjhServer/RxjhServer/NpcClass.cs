@@ -1254,7 +1254,7 @@ public class NpcClass : IDisposable
 					int num4 = 28;
 					double num5 = value.FLD_NhanVatCoBan_PhongThu + value.TongPhongThuNhanVatTruocQuaiVat;
 					num = 12;
-					if (!value.检查毒蛇出洞状态() && value.Player_Job == 12 && value.牢不可破 > 0.0)
+					if (!value.HasViperOutStatus() && value.Player_Job == 12 && value.牢不可破 > 0.0)
 					{
 						value.TangThuocTinhTrangPhuc = 0;
 						if (value.牢不可破 >= (double)xNG.Next(1, 100))

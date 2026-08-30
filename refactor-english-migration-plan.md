@@ -5650,6 +5650,12 @@ Exit criteria:
 - Scope: migrated callers for 15 related inventory, QiGong, equipment and PVP methods to English canonical methods.
 - Compatibility: preserved Chinese forwarding methods; preserved inventory slot semantics, effect calculations, PVP values and packet/SQL/Lua surfaces.
 - Verification: audited overloads, substring collisions, caller residue and paired Debug|x86 builds.
+
+### GS PlayersBes effect/inventory caller canonicalization II
+
+- Scope: migrated 20 internal callers for effect checks, inventory positions, special equipment checks, honor lookup and character-data refresh to English canonical methods.
+- Compatibility: retained all Chinese compatibility wrappers; preserved packet payload/opcodes, SQL/schema, DB column names and Lua exports.
+- Verification: audit wrapper direction, overloads, substring collisions and paired GS/LoginServer Debug|x86 builds.
 ### LoginServer ticket red-text state canonicalization I
 
 - Scope: introduced English canonical storage/property `TicketRedTextEnabled` and migrated all four LoginServer runtime callers.

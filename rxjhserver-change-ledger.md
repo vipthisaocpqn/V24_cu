@@ -3174,3 +3174,4 @@ GS robot connection factory canonicalization I: moved robot connection creation 
 GS PlayersBes runtime-state caller canonicalization I: migrated 20 state caller groups to existing English accessors; preserved Chinese backing fields, group/inventory/timer behavior and all packet/SQL/Lua surfaces.
 GS PlayersBes movement/effect state caller canonicalization I: migrated 19 state caller groups to English accessors; preserved Chinese backing fields, combat values and packet/SQL/Lua surfaces.
 GS PlayersBes inventory/QiGong/PVP method caller canonicalization I: migrated 15 inventory/QiGong/equipment/PVP callers to English methods; preserved Chinese wrappers, calculations and packet/SQL/Lua surfaces.
+GS PlayersBes effect/inventory caller canonicalization II: migrated 20 effect, inventory, equipment, honor and character-refresh callers to English methods; preserved Chinese wrappers and packet/SQL/Lua surfaces.

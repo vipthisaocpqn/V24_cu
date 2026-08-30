@@ -2713,3 +2713,4 @@ GS robot connection factory canonicalization I: migrated robot NetState creation
 GS PlayersBes runtime-state caller canonicalization I: migrated 20 trade/store/combat/session state caller groups to English canonical accessors; fixed substring collisions; paired GS/LS builds passed.
 GS PlayersBes movement/effect state caller canonicalization I: migrated 19 movement/combat-effect/soul/defense state caller groups to English canonical accessors; paired GS/LS builds passed.
 GS PlayersBes inventory/QiGong/PVP method caller canonicalization I: migrated 15 related callers to English canonical methods; paired GS/LS builds passed.
+GS PlayersBes effect/inventory caller canonicalization II: migrated 20 internal callers to English canonical methods; Chinese wrappers and protocol/data surfaces preserved; verification/build in progress.
