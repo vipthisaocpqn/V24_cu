@@ -446,15 +446,15 @@ public class LoaiTrangThaiThem : IDisposable
 						break;
 					case 700401:
 						Play.UpdatePetMovementState(BitConverter.GetBytes(FLD_PID), 1);
-						Play.状态效果人物灵兽(BitConverter.GetBytes(FLD_PID), 0, 300000);
+						Play.ApplyPetStatusEffect(BitConverter.GetBytes(FLD_PID), 0, 300000);
 						break;
 					case 700402:
 						Play.UpdatePetMovementState(BitConverter.GetBytes(FLD_PID), 1);
-						Play.状态效果人物灵兽(BitConverter.GetBytes(FLD_PID), 0, 300000);
+						Play.ApplyPetStatusEffect(BitConverter.GetBytes(FLD_PID), 0, 300000);
 						break;
 					case 700403:
 						Play.UpdatePetMovementState(BitConverter.GetBytes(FLD_PID), 1);
-						Play.状态效果人物灵兽(BitConverter.GetBytes(FLD_PID), 0, 300000);
+						Play.ApplyPetStatusEffect(BitConverter.GetBytes(FLD_PID), 0, 300000);
 						break;
 					case 700350:
 						Play.DanhSachTrangThaiThem.TryRemove(FLD_PID, out value);
@@ -482,12 +482,12 @@ public class LoaiTrangThaiThem : IDisposable
 							Play.FLD_NhanVat_ThemPhanTram_NeTranh = 0.0;
 						}
 						Play.UpdateSkillsAndStatus();
-						Play.更新攻击速度();
+					Play.UpdateAttackSpeed();
 						break;
 					case 801201:
 						Play.FLD_TocDoTanCong = 100;
 						Play.UpdateSkillsAndStatus();
-						Play.更新攻击速度();
+					Play.UpdateAttackSpeed();
 						break;
 					case 1001101:
 						Play.UpdateCharacterMovementState(BitConverter.GetBytes(FLD_PID), 1);
@@ -772,7 +772,7 @@ public class LoaiTrangThaiThem : IDisposable
 									Play.人物灵兽.FLD_MP = Play.人物灵兽.灵兽基本最大_MP;
 								}
 							}
-							Play.状态效果人物灵兽(BitConverter.GetBytes(FLD_PID), 0, 0);
+							Play.ApplyPetStatusEffect(BitConverter.GetBytes(FLD_PID), 0, 0);
 							Play.UpdatePetHealthManaSp();
 							if (Play.DanhSachTrangThaiThem != null)
 							{

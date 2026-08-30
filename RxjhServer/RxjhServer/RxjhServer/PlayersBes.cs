@@ -22113,6 +22113,7 @@ public class PlayersBes : 气功属性
 		}
 	}
 
+	// wrapper tương thích cho API tốc độ tấn công legacy.
 	public void 更新攻击速度()
 	{
 		byte[] array = Converter.hexStringToByte("AA551A00B20206200C00060000008801580064000000000000000000000055AA");

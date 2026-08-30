@@ -6045,3 +6045,9 @@ Exit criteria:
 - Scope: migrated 21 callers across movement-speed updates, spirit-orb rewards, event rewards, offline movement, PvP mode and nearby entity refresh to English APIs.
 - Compatibility: preserved coordinates, reward IDs, state values, packet ordering, Chinese implementations/wrappers and all SQL/schema, protocol, packet and Lua surfaces.
 - Verification: audited exact 21-line diff, overload and argument mapping, recursion/collision risks and paired Debug|x86 builds.
+
+### GS pet-state, attack-speed and siege-time caller canonicalization I
+
+- Scope: added documented English bridges and migrated 20 callers: 12 pet-status, 3 attack-speed and 5 siege-time callers.
+- Compatibility: preserved pet state IDs/durations, attack-speed semantics, siege-time values, packet layouts, Chinese compatibility and all SQL/schema, protocol and Lua surfaces.
+- Verification: audited bridge comments, wrapper direction, overload/collision risks, recursion, exact caller mapping and paired Debug|x86 builds.

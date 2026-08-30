@@ -136,7 +136,7 @@ public class 攻城战 : IDisposable
 			{
 				if (value.NhanVatToaDo_BanDo == 42001)
 				{
-					value.发送攻城战剩余时间(180);
+					value.SendSiegeRemainingTime(180);
 				}
 				else if (value.CongBoTanCongThanh == 1 && value.TenBangHoi != "")
 				{
@@ -184,7 +184,7 @@ public class 攻城战 : IDisposable
 				if (value.NhanVatToaDo_BanDo == 42001)
 				{
 					value.SetPvpMode(2);
-					value.发送攻城战剩余时间(World.ThoiLuongCongThanhChien * 60);
+					value.SendSiegeRemainingTime(World.ThoiLuongCongThanhChien * 60);
 					if (value.BangChuLienMinhMonPhai == World.天魔神宫占领者)
 					{
 						value.MoveCharacter(-437f, 89f, 15f, 42001);
@@ -319,7 +319,7 @@ public class 攻城战 : IDisposable
 							{
 								value4.SetPvpMode(2);
 							}
-							value4.发送攻城战剩余时间(600);
+							value4.SendSiegeRemainingTime(600);
 							if (value4.BangChuLienMinhMonPhai == World.天魔神宫占领者)
 							{
 								value4.MoveAfterDeath(-437f, 89f, 15f, 42001);

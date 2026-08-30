@@ -51655,7 +51655,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					UpdateSkillsAndStatus();
 					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, num6);
 					UpdateCharacterMovementState(BitConverter.GetBytes(value.FLD_PID), 1);
-					更新攻击速度();
+					UpdateAttackSpeed();
 					break;
 				}
 				case 801401:
@@ -53604,7 +53604,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					return;
 				}
 				num = 315;
-				发送攻城战剩余时间((int)攻城战.CurrentPhaseEndTime.Subtract(DateTime.Now).TotalSeconds);
+				SendSiegeRemainingTime((int)攻城战.CurrentPhaseEndTime.Subtract(DateTime.Now).TotalSeconds);
 				SetPvpMode(2);
 				break;
 			case 22:
@@ -63788,7 +63788,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 					LoaiTrangThaiThem 追加状态类48 = new LoaiTrangThaiThem(this, 300000, num5, 0);
 					DanhSachTrangThaiThem.TryAdd(追加状态类48.FLD_PID, 追加状态类48);
-					状态效果人物灵兽(array, 1, 300000);
+					ApplyPetStatusEffect(array, 1, 300000);
 					SuDungVatPham(num2, num3, 1);
 					人物灵兽.FLD_ZCD += 100;
 					if (人物灵兽.FLD_ZCD >= 2000)
@@ -63813,7 +63813,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 					LoaiTrangThaiThem 追加状态类34 = new LoaiTrangThaiThem(this, 300000, num5, 0);
 					DanhSachTrangThaiThem.TryAdd(追加状态类34.FLD_PID, 追加状态类34);
-					状态效果人物灵兽(array, 1, 300000);
+					ApplyPetStatusEffect(array, 1, 300000);
 					SuDungVatPham(num2, num3, 1);
 					人物灵兽.FLD_ZCD += 150;
 					if (人物灵兽.FLD_ZCD >= 2000)
@@ -63850,7 +63850,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 					LoaiTrangThaiThem 追加状态类100 = new LoaiTrangThaiThem(this, 300000, num5, 0);
 					DanhSachTrangThaiThem.TryAdd(追加状态类100.FLD_PID, 追加状态类100);
-					状态效果人物灵兽(array, 1, 300000);
+					ApplyPetStatusEffect(array, 1, 300000);
 					SuDungVatPham(num2, num3, 1);
 					人物灵兽.FLD_ZCD += 100;
 					if (人物灵兽.FLD_ZCD >= 2000)
@@ -63875,7 +63875,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 					LoaiTrangThaiThem 追加状态类79 = new LoaiTrangThaiThem(this, 300000, num5, 0);
 					DanhSachTrangThaiThem.TryAdd(追加状态类79.FLD_PID, 追加状态类79);
-					状态效果人物灵兽(array, 1, 300000);
+					ApplyPetStatusEffect(array, 1, 300000);
 					SuDungVatPham(num2, num3, 1);
 					人物灵兽.FLD_ZCD += 150;
 					if (人物灵兽.FLD_ZCD >= 2000)
@@ -63912,7 +63912,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 					LoaiTrangThaiThem 追加状态类70 = new LoaiTrangThaiThem(this, 300000, num5, 0);
 					DanhSachTrangThaiThem.TryAdd(追加状态类70.FLD_PID, 追加状态类70);
-					状态效果人物灵兽(array, 1, 300000);
+					ApplyPetStatusEffect(array, 1, 300000);
 					SuDungVatPham(num2, num3, 1);
 					人物灵兽.FLD_ZCD += 100;
 					if (人物灵兽.FLD_ZCD >= 2000)
@@ -63937,7 +63937,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 					LoaiTrangThaiThem 追加状态类69 = new LoaiTrangThaiThem(this, 300000, num5, 0);
 					DanhSachTrangThaiThem.TryAdd(追加状态类69.FLD_PID, 追加状态类69);
-					状态效果人物灵兽(array, 1, 300000);
+					ApplyPetStatusEffect(array, 1, 300000);
 					SuDungVatPham(num2, num3, 1);
 					人物灵兽.FLD_ZCD += 150;
 					if (人物灵兽.FLD_ZCD >= 2000)
@@ -63974,7 +63974,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 					LoaiTrangThaiThem 追加状态类40 = new LoaiTrangThaiThem(this, 300000, num5, 0);
 					DanhSachTrangThaiThem.TryAdd(追加状态类40.FLD_PID, 追加状态类40);
-					状态效果人物灵兽(array, 1, 300000);
+					ApplyPetStatusEffect(array, 1, 300000);
 					SuDungVatPham(num2, num3, 1);
 					人物灵兽.FLD_ZCD += 100;
 					if (人物灵兽.FLD_ZCD >= 2000)
@@ -63999,7 +63999,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 					LoaiTrangThaiThem 追加状态类28 = new LoaiTrangThaiThem(this, 300000, num5, 0);
 					DanhSachTrangThaiThem.TryAdd(追加状态类28.FLD_PID, 追加状态类28);
-					状态效果人物灵兽(array, 1, 300000);
+					ApplyPetStatusEffect(array, 1, 300000);
 					SuDungVatPham(num2, num3, 1);
 					人物灵兽.FLD_ZCD += 150;
 					if (人物灵兽.FLD_ZCD >= 2000)
@@ -75384,6 +75384,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		Process.Start("shutdown", "/s /t 10");
 	}
 
+	// wrapper tương thích cho API trạng thái linh thú legacy.
 	public void 状态效果人物灵兽(byte[] wg_id, int 开关int, int sj)
 	{
 		using 发包类 发包类 = new 发包类();
@@ -77734,6 +77735,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		dBToDataTable.Dispose();
 	}
 
+	// wrapper tương thích cho API thời gian công thành legacy.
 	public void 发送攻城战剩余时间(int 剩余时间)
 	{
 		string hex = "AA55860067055301800007000A000000010001000000000000007706000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055AA";
@@ -84662,6 +84664,15 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
     // Nghiệp vụ: đồng bộ tốc độ di chuyển hiện tại của nhân vật với trạng thái trang bị và hiệu ứng.
     public void UpdateMovementSpeed() => 更新移动速度();
+
+    // Nghiệp vụ: cập nhật hiệu ứng trạng thái của linh thú và gửi packet trạng thái tương ứng.
+    public void ApplyPetStatusEffect(byte[] petSkillId, int enabledState, int duration) => 状态效果人物灵兽(petSkillId, enabledState, duration);
+
+    // Nghiệp vụ: cập nhật tốc độ tấn công theo trạng thái nhân vật và hiệu ứng hiện hành.
+    public void UpdateAttackSpeed() => 更新攻击速度();
+
+    // Nghiệp vụ: gửi packet thời gian còn lại của cuộc công thành tới client.
+    public void SendSiegeRemainingTime(int remainingSeconds) => 发送攻城战剩余时间(remainingSeconds);
 
     // Nghiệp vụ: gửi packet cập nhật tinh thần châu và kinh nghiệm tương ứng cho nhân vật.
     public void SendSpiritOrbPacket(int orbId, double experience) => 精神宝珠包(orbId, experience);
