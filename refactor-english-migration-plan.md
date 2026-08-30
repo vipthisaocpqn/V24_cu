@@ -4227,3 +4227,9 @@ Exit criteria:
 - Scope: added immediate Vietnamese business-purpose comments to 10 English AT attack handlers and 4 English player session/server-switch handlers already used by delegates, timers and hand-off flow.
 - Compatibility: Chinese callback names remain `wrapper tương thích`; attack packet dispatch, session state, hand-off timing, packet payload/opcodes, inter-server commands, SQL/schema and Lua/reflection surfaces remain unchanged.
 - Verification: English caller/delegate audit, wrapper direction, overload/collision/recursion checks and paired `Debug|x86` builds passed.
+
+### Batch LoginServer World configuration state access
+
+- Scope: migrated the 4 remaining logic accesses of `开启节点`, `多开查询操作` and `复查查询操作` to `NodeEnabled`, `MultiLoginAction` and `RecheckMultiLoginAction`.
+- Compatibility: Chinese backing fields and English property bridges remain; INI key strings, SQL/schema, protocol commands, packet payload/opcodes and Lua/reflection names are unchanged.
+- Verification: old-name audit is limited to declarations/property bridges and required INI key strings; collision, recursion and paired `Debug|x86` builds passed.

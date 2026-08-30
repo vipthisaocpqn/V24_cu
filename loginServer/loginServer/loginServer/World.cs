@@ -236,7 +236,7 @@ namespace loginServer
 			RealLineSwitchEnabled = ((Config.IniReadValue("LoginServer", "真实线路切换") == "") ? RealLineSwitchEnabled : int.Parse(Config.IniReadValue("LoginServer", "真实线路切换")));
 			RecheckMultiLoginCount = ((Config.IniReadValue("LoginServer", "复查多开数量") == "") ? RecheckMultiLoginCount : int.Parse(Config.IniReadValue("LoginServer", "复查多开数量")));
 			RecheckMultiLoginEnabled = ((Config.IniReadValue("LoginServer", "复查查询多开") == "") ? RecheckMultiLoginEnabled : int.Parse(Config.IniReadValue("LoginServer", "复查查询多开")));
-			复查查询操作 = ((Config.IniReadValue("LoginServer", "复查查询操作") == "") ? 复查查询操作 : int.Parse(Config.IniReadValue("LoginServer", "复查查询操作")));
+			RecheckMultiLoginAction = ((Config.IniReadValue("LoginServer", "复查查询操作") == "") ? RecheckMultiLoginAction : int.Parse(Config.IniReadValue("LoginServer", "复查查询操作")));
 			EncryptionEnabled = ((!(Config.IniReadValue("LoginServer", "是否加密") == "")) ? int.Parse(Config.IniReadValue("LoginServer", "是否加密")) : 0);
 			string[] array = Config.IniReadValue("LoginServer", "分区线路状态").Split(',');
 			for (int i = 0; i < 20; i++)
@@ -358,12 +358,12 @@ namespace loginServer
 			try
 			{
 				int num = 0;
-				if (开启节点 != 1)
+				if (NodeEnabled != 1)
 				{
 					return;
 				}
 				bNodeServer = new byte[(NodeServer.Count + 1) * 4 + 2];
-				bNodeServer[0] = (byte)开启节点;
+				bNodeServer[0] = (byte)NodeEnabled;
 				foreach (string value in NodeServer.Values)
 				{
 					long num2;
@@ -476,7 +476,7 @@ namespace loginServer
 									if (!flag)
 									{
 										Form1.WriteLine(6, "用户非法多开[" + sevConnClass.UserId + "]" + sevConnClass.BoundAccount + "其他多开账号：" + smsg);
-										switch (多开查询操作)
+						switch (MultiLoginAction)
 										{
 										case 1:
 											RxjhClass.SetUserIdONLINE(playerS2.UserId);
