@@ -3497,3 +3497,4 @@ Batch DL: normalized managed parameter names and comments across 20 LoginServer 
 Batch DM: refined Vietnamese business comments above 20 GS NpcClass NPC combat, range, lifecycle and broadcast compatibility wrappers; preserved Chinese names, English targets, arguments and packet/protocol/SQL/schema/Lua surfaces; paired builds passed.
 Batch DN: removed 29 redundant generic workflow comments in GS NpcClass and World; preserved implementation, names, wrapper direction, packet/protocol, SQL/schema and Lua/API surfaces; paired builds required.
 Batch DO: documented 21 GS ConfigClass/EventTopClass English/Chinese compatibility properties; preserved property names, backing fields, data shape and packet/protocol/SQL/schema/Lua surfaces.
+Batch DP: added 15 non-conflicting English canonical GS World configuration aliases and preserved 5 pre-existing aliases; retained Chinese fields and values, protocol, SQL/schema and Lua/API behavior.

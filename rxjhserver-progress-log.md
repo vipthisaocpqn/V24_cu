@@ -3218,3 +3218,6 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 ### Entry 108 - Batch DO
 - Documented 21 ConfigClass/EventTopClass compatibility properties with Vietnamese business comments and explicit `wrapper tương thích` markers.
 - Preserved property names, backing fields, data shape and protocol/SQL/schema/Lua surfaces.
+### Entry 109 - Batch DP
+- Added 15 non-conflicting English canonical aliases in GS World for expedition, offline-play, bot and event configuration fields; 5 existing aliases were preserved.
+- Kept Chinese fields and all existing data/protocol/SQL/schema/Lua surfaces unchanged; collision and mapping audit completed before build.

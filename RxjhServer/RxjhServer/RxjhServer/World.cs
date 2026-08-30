@@ -127,6 +127,37 @@ public class World
 
     public static List<Players> 参加红包列表;
 
+    // Nghiệp vụ: cung cấp tên English cho cấu hình đội phụ bản mà không đổi field legacy.
+    public static ConcurrentDictionary<int, 讨伐战队伍类> ExpeditionTeams { get => 讨伐队伍; set => 讨伐队伍 = value; }
+    // Nghiệp vụ: bật hoặc tắt cơ chế trừ võ huân kép của phụ bản.
+    public static 双倍扣武勋 DoubleMartialHonorCost { get => 开启双倍扣武勋; set => 开启双倍扣武勋 = value; }
+    // Nghiệp vụ: truy cập instance hệ thống phụ bản đang hoạt động.
+    public static 讨伐战系统 ExpeditionSystem { get => 讨伐战副本; set => 讨伐战副本 = value; }
+    // Nghiệp vụ: chu kỳ tự động lưu và đọc dữ liệu server.
+    public static int AutoPersistenceInterval { get => 自动存取时间; set => 自动存取时间 = value; }
+    // Nghiệp vụ: thời gian chờ giữa các thông báo của bot khi đánh quái.
+    public static int BotCombatSpeechInterval { get => 内挂打怪说话时间; set => 内挂打怪说话时间 = value; }
+    // Nghiệp vụ: nội dung thông báo bot phát khi đánh quái.
+    public static string BotCombatSpeechContent { get => 内挂打怪说话内容; set => 内挂打怪说话内容 = value; }
+    // Nghiệp vụ: bán kính hoạt động của chế độ đánh quái offline.
+    public static int OfflineCombatRange { get => 离线挂机打怪范围; set => 离线挂机打怪范围 = value; }
+    // Nghiệp vụ: khoảng thời gian giữa các lần nhắc người chơi trong event.
+    public static DateTime HonorEventReminderInterval { get => 膜拜大神时间间隔; set => 膜拜大神时间间隔 = value; }
+    // Nghiệp vụ: thời điểm hiện tại dùng để điều phối event phát lì xì.
+    public static DateTime RedEnvelopeCurrentTime { get => 发红包当前时间; set => 发红包当前时间 = value; }
+    // Nghiệp vụ: thời điểm cập nhật dữ liệu Thiên Ma Thần Cung.
+    public static DateTime HeavenlyDemonPalaceUpdateTime { get => 天魔神宫更新时间; set => 天魔神宫更新时间 = value; }
+    // Nghiệp vụ: bảng tốc độ di chuyển dùng trong kiểm tra runtime.
+    public static string[] MovementSpeeds { get => 移动速度; set => 移动速度 = value; }
+    // Nghiệp vụ: thời gian xác nhận điều kiện kỹ năng liên hoàn phi vũ.
+    public static int ChainDanceConfirmationTime { get => 限制连环飞舞确认时间; set => 限制连环飞舞确认时间 = value; }
+    // Nghiệp vụ: số nhân vật bot hiện đang hoạt động.
+    public static int BotPlayerCount { get => 假人数量; set => 假人数量 = value; }
+    // Nghiệp vụ: bật chức năng bot mở cửa hàng.
+    public static int BotShopOpenEnabled { get => 假人开商店; set => 假人开商店 = value; }
+    // Nghiệp vụ: bật chức năng bot đóng cửa hàng.
+    public static int BotShopCloseEnabled { get => 假人关商店; set => 假人关商店 = value; }
+
     public static ConcurrentDictionary<string, Players> 申请仙魔大战人物列表;
 
     public static ConcurrentDictionary<int, Players> Iplist;
