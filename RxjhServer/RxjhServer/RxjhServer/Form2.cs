@@ -490,11 +490,11 @@ public class Form2 : Form
 				DataTable dBToDataTable2 = DBA.GetDBToDataTable(string.Format("SELECT * FxOM 充值排名 where 全局id=31 and 分区信息= '" + World.MaPhanKhu + "' "), "GameServer");
 				if (dBToDataTable2.Rows.Count <= 0)
 				{
-					xxjhClass.写入充值排名(31, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), "★充值第一名★", 101, 350, 1347, (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
+					xxjhClass.WriteRechargeRanking(31, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), "★充值第一名★", 101, 350, 1347, (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
 				}
 				else
 				{
-					xxjhClass.修改充值排名(31, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
+						xxjhClass.UpdateRechargeRanking(31, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
 				}
 			}
 			if (i == 1)
@@ -502,11 +502,11 @@ public class Form2 : Form
 				DataTable dBToDataTable3 = DBA.GetDBToDataTable(string.Format("SELECT * FxOM 充值排名 where 全局id=32 and 分区信息= '" + World.MaPhanKhu + "' "), "GameServer");
 				if (dBToDataTable3.Rows.Count <= 0)
 				{
-					xxjhClass.写入充值排名(32, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), "★充值第二名★", 101, 330, 1347, (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
+						xxjhClass.WriteRechargeRanking(32, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), "★充值第二名★", 101, 330, 1347, (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
 				}
 				else
 				{
-					xxjhClass.修改充值排名(32, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
+						xxjhClass.UpdateRechargeRanking(32, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
 				}
 			}
 			if (i == 2)
@@ -514,11 +514,11 @@ public class Form2 : Form
 				DataTable dBToDataTable4 = DBA.GetDBToDataTable(string.Format("SELECT * FxOM 充值排名 where 全局id=33 and 分区信息= '" + World.MaPhanKhu + "' "), "GameServer");
 				if (dBToDataTable4.Rows.Count <= 0)
 				{
-					xxjhClass.写入充值排名(33, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), "★充值第三名★", 101, 310, 1347, (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
+						xxjhClass.WriteRechargeRanking(33, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), "★充值第三名★", 101, 310, 1347, (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
 				}
 				else
 				{
-					xxjhClass.修改充值排名(33, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
+						xxjhClass.UpdateRechargeRanking(33, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
 				}
 			}
 			if (i == 3)
@@ -526,11 +526,11 @@ public class Form2 : Form
 				DataTable dBToDataTable5 = DBA.GetDBToDataTable(string.Format("SELECT * FxOM 充值排名 where 全局id=34 and 分区信息= '" + World.MaPhanKhu + "' "), "GameServer");
 				if (dBToDataTable5.Rows.Count <= 0)
 				{
-					xxjhClass.写入充值排名(34, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), "★充值第四名★", 101, 290, 1347, (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
+						xxjhClass.WriteRechargeRanking(34, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), "★充值第四名★", 101, 290, 1347, (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
 				}
 				else
 				{
-					xxjhClass.修改充值排名(34, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
+						xxjhClass.UpdateRechargeRanking(34, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
 				}
 			}
 			if (i == 4)
@@ -538,11 +538,11 @@ public class Form2 : Form
 				DataTable dBToDataTable6 = DBA.GetDBToDataTable(string.Format("SELECT * FxOM 充值排名 where 全局id=35 and 分区信息= '" + World.MaPhanKhu + "' "), "GameServer");
 				if (dBToDataTable6.Rows.Count <= 0)
 				{
-					xxjhClass.写入充值排名(35, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), "★充值第五名★", 101, 270, 1347, (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
+						xxjhClass.WriteRechargeRanking(35, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), "★充值第五名★", 101, 270, 1347, (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
 				}
 				else
 				{
-					xxjhClass.修改充值排名(35, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
+						xxjhClass.UpdateRechargeRanking(35, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
 				}
 			}
 			if (i == 5)
@@ -550,11 +550,11 @@ public class Form2 : Form
 				DataTable dBToDataTable7 = DBA.GetDBToDataTable(string.Format("SELECT * FxOM 充值排名 where 全局id=36 and 分区信息= '" + World.MaPhanKhu + "' "), "GameServer");
 				if (dBToDataTable7.Rows.Count <= 0)
 				{
-					xxjhClass.写入充值排名(36, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), "★充值第六名★", 101, 250, 1347, (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
+						xxjhClass.WriteRechargeRanking(36, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), "★充值第六名★", 101, 250, 1347, (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
 				}
 				else
 				{
-					xxjhClass.修改充值排名(36, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
+						xxjhClass.UpdateRechargeRanking(36, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
 				}
 			}
 			if (i == 6)
@@ -562,11 +562,11 @@ public class Form2 : Form
 				DataTable dBToDataTable8 = DBA.GetDBToDataTable(string.Format("SELECT * FxOM 充值排名 where 全局id=37 and 分区信息= '" + World.MaPhanKhu + "' "), "GameServer");
 				if (dBToDataTable8.Rows.Count <= 0)
 				{
-					xxjhClass.写入充值排名(37, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), "★充值第七名★", 101, 230, 1347, (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
+						xxjhClass.WriteRechargeRanking(37, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), "★充值第七名★", 101, 230, 1347, (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
 				}
 				else
 				{
-					xxjhClass.修改充值排名(37, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
+						xxjhClass.UpdateRechargeRanking(37, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
 				}
 			}
 			if (i == 7)
@@ -574,11 +574,11 @@ public class Form2 : Form
 				DataTable dBToDataTable9 = DBA.GetDBToDataTable(string.Format("SELECT * FxOM 充值排名 where 全局id=38 and 分区信息= '" + World.MaPhanKhu + "' "), "GameServer");
 				if (dBToDataTable9.Rows.Count <= 0)
 				{
-					xxjhClass.写入充值排名(38, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), "★充值第八名★", 101, 210, 1347, (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
+						xxjhClass.WriteRechargeRanking(38, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), "★充值第八名★", 101, 210, 1347, (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
 				}
 				else
 				{
-					xxjhClass.修改充值排名(38, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
+						xxjhClass.UpdateRechargeRanking(38, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
 				}
 			}
 			if (i == 8)
@@ -586,11 +586,11 @@ public class Form2 : Form
 				DataTable dBToDataTable10 = DBA.GetDBToDataTable(string.Format("SELECT * FxOM 充值排名 where 全局id=39 and 分区信息= '" + World.MaPhanKhu + "' "), "GameServer");
 				if (dBToDataTable10.Rows.Count <= 0)
 				{
-					xxjhClass.写入充值排名(39, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), "★充值第九名★", 101, 190, 1347, (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
+						xxjhClass.WriteRechargeRanking(39, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), "★充值第九名★", 101, 190, 1347, (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
 				}
 				else
 				{
-					xxjhClass.修改充值排名(39, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
+						xxjhClass.UpdateRechargeRanking(39, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
 				}
 			}
 			if (i == 9)
@@ -598,11 +598,11 @@ public class Form2 : Form
 				DataTable dBToDataTable11 = DBA.GetDBToDataTable(string.Format("SELECT * FxOM 充值排名 where 全局id=40 and 分区信息= '" + World.MaPhanKhu + "' "), "GameServer");
 				if (dBToDataTable11.Rows.Count <= 0)
 				{
-					xxjhClass.写入充值排名(40, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), "★充值第十名★", 101, 170, 1347, (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
+						xxjhClass.WriteRechargeRanking(40, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), "★充值第十名★", 101, 170, 1347, (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
 				}
 				else
 				{
-					xxjhClass.修改充值排名(40, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
+						xxjhClass.UpdateRechargeRanking(40, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
 				}
 			}
 		}

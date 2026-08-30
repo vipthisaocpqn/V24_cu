@@ -5020,3 +5020,9 @@ Exit criteria:
 - Scope: canonicalized the two DB recharge-ranking implementations to `WriteRechargeRanking` and `UpdateRechargeRanking`; 20 `Form2` callers remain temporarily routed through wrappers for the next caller migration step.
 - Compatibility: retained Chinese APIs as explicit `wrapper tương thích`; ranking SQL/table/column names, values, commands, packet data, schema and Lua exports are unchanged.
 - Verification: audited signatures, overload/collision risk and wrapper direction/recursion; paired Debug|x86 builds passed.
+
+### GS DB recharge ranking caller migration I
+
+- Scope: migrated all 20 `Form2` recharge-ranking callers to `WriteRechargeRanking` and `UpdateRechargeRanking`.
+- Compatibility: Chinese DB methods remain explicit one-way `wrapper tương thích`; ranking arguments, SQL/table/column names, commands, packet data, schema and Lua exports are unchanged.
+- Verification: audited 20/20 caller references, signatures, wrapper direction/recursion and collision risk; paired Debug|x86 builds passed.
