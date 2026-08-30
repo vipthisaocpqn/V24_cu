@@ -5734,6 +5734,12 @@ Exit criteria:
 - Scope: migrated the final 13 movement callers and 7 level-up notification callers to `MoveCharacter` and `UpgradeLevelPrompt`.
 - Compatibility: preserved `移动` and `升级后的提示` implementations, coordinates, map IDs and level-up packet layout; no SQL/schema, protocol command or Lua export changes.
 - Verification: audited English caller counts, bridge direction, recursion, overload/collision risks and paired Debug|x86 builds.
+
+### GS movement and level-up caller canonicalization IV
+
+- Scope: migrated 13 remaining movement callers and 7 level-up notification callers to `MoveCharacter` and `UpgradeLevelPrompt`.
+- Compatibility: retained the Chinese implementations and preserved coordinates, map IDs, level-up packet layout, SQL/schema, protocol commands and Lua exports.
+- Verification: audited caller counts, English bridge comment, recursion, overload/collision risks and paired Debug|x86 builds.
 ### LoginServer ticket red-text state canonicalization I
 
 - Scope: introduced English canonical storage/property `TicketRedTextEnabled` and migrated all four LoginServer runtime callers.

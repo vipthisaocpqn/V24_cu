@@ -2727,3 +2727,4 @@ LoginServer hand-off session worker state canonicalization I: added 28 documente
 GS movement workflow caller canonicalization I: migrated 20 wedding, faction-war, guild-war, battle and instance movement callers to `MoveCharacter`; preserved `移动` compatibility and paired GS/LS Debug|x86 builds passed.
 GS movement workflow caller canonicalization II: migrated 20 additional character, dungeon, battle and offline-training callers to `MoveCharacter`; preserved coordinates/map IDs and paired GS/LS Debug|x86 builds passed.
 GS movement and level-up caller canonicalization III: migrated 13 remaining movement callers and 7 level-up notification callers to documented English APIs; paired GS/LS Debug|x86 builds passed.
+GS movement and level-up caller canonicalization IV: migrated 20 additional callers to `MoveCharacter` and `UpgradeLevelPrompt`; preserved Chinese implementations and paired GS/LS Debug|x86 builds passed.
