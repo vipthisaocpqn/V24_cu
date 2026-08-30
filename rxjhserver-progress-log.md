@@ -2803,3 +2803,4 @@ GS party member property caller canonicalization I: added `PartyMembers` and mig
 GS automatic medicine state property canonicalization I: added `AutoMedicineEnabled` and migrated 10 state callers; Chinese backing field and toggle semantics preserved, paired builds passed.
 GS personal shop state property canonicalization I: added `IsPersonalShopEnabled` and migrated 20 personal-shop state callers; preserved Chinese compatibility property and paired builds passed.
 GS personal shop usage and inventory aliases I: added English shop usage/name/item aliases and migrated confirmed usage callers; paired builds passed, one ambiguous receiver remains intentionally unchanged.
+GS personal shop inventory caller canonicalization I: migrated 20 inventory collection callers to `ShopItems`; preserved keys, values and packet serialization, paired builds passed.

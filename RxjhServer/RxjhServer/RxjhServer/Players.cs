@@ -7710,7 +7710,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				元宝个人商店功能包(2, 25, null, null);
 				break;
 			}
-			if (个人商店.商店物品列表.Count >= 8)
+			if (个人商店.ShopItems.Count >= 8)
 			{
 				元宝个人商店功能包(2, 26, null, null);
 				break;
@@ -7725,7 +7725,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				元宝个人商店功能包(2, 27, null, null);
 				break;
 			}
-			if (个人商店.商店物品列表.TryGetValue(BitConverter.ToInt64(TuiOTrangBi[num].物品全局ID, 0), out var _))
+			if (个人商店.ShopItems.TryGetValue(BitConverter.ToInt64(TuiOTrangBi[num].物品全局ID, 0), out var _))
 			{
 				元宝个人商店功能包(2, 27, null, null);
 				break;
@@ -7735,7 +7735,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			个人商店物品类2.价格 = BitConverter.ToInt32(array, 0);
 			个人商店物品类2.位置 = num;
 			个人商店物品类2.物品 = TuiOTrangBi[num];
-			个人商店.商店物品列表.TryAdd(BitConverter.ToInt64(TuiOTrangBi[num].物品全局ID, 0), 个人商店物品类2);
+			个人商店.ShopItems.TryAdd(BitConverter.ToInt64(TuiOTrangBi[num].物品全局ID, 0), 个人商店物品类2);
 			元宝个人商店功能包(2, 2, null, 个人商店物品类2);
 			break;
 		}
@@ -7775,7 +7775,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				个人商店.进入人.进元宝个人商店功能包(3, 3, base.ID_ToanServerCuaNhanVat, 个人商店.进入人.ID_ToanServerCuaNhanVat, null, null);
 			}
 			个人商店.IsPersonalShopEnabled = false;
-			个人商店.商店物品列表.Clear();
+			个人商店.ShopItems.Clear();
 			个人商店.Dispose();
 			个人商店.进入人 = null;
 			个人商店 = null;
@@ -7833,7 +7833,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					DangVaoCuaHang = true;
 					进店中ID = num;
 					打开仓库中 = true;
-					进元宝个人商店功能包(1, 1, players2.ID_ToanServerCuaNhanVat, 0, players2.个人商店.商店名, players2.个人商店.商店物品列表);
+					进元宝个人商店功能包(1, 1, players2.ID_ToanServerCuaNhanVat, 0, players2.个人商店.商店名, players2.个人商店.ShopItems);
 					players2.进元宝个人商店功能包(1, 1, players2.ID_ToanServerCuaNhanVat, base.ID_ToanServerCuaNhanVat, null, null);
 				}
 				break;
@@ -7850,7 +7850,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				long num3 = BitConverter.ToInt64(data, 23);
 				int num4 = BitConverter.ToInt16(data, 31);
 				Players players = 得到人物数据(num);
-				if (players == null || !players.IsWarehouseOpen || !players.个人商店.商店物品列表.TryGetValue(num3, out var value))
+				if (players == null || !players.IsWarehouseOpen || !players.个人商店.ShopItems.TryGetValue(num3, out var value))
 				{
 					break;
 				}
@@ -7988,11 +7988,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 					else
 					{
-						players.个人商店.商店物品列表.TryRemove(num3, out var _);
+						players.个人商店.ShopItems.TryRemove(num3, out var _);
 					}
 					LuuDuLieuCash();
 					players.LuuDuLieuCash();
-					if (players.个人商店.商店物品列表.Count == 0)
+					if (players.个人商店.ShopItems.Count == 0)
 					{
 						players.元宝个人商店关店();
 					}
@@ -33027,11 +33027,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					num = 12;
 					个人商店物品类2.物品 = TuiOTrangBi[BitConverter.ToInt32(array12, 0)];
 					num = 13;
-					if (个人商店 == null || 个人商店.商店物品列表 == null)
+					if (个人商店 == null || 个人商店.ShopItems == null)
 					{
 						break;
 					}
-					个人商店.商店物品列表.TryAdd(BitConverter.ToInt64(TuiOTrangBi[BitConverter.ToInt32(array12, 0)].物品全局ID, 0), 个人商店物品类2);
+					个人商店.ShopItems.TryAdd(BitConverter.ToInt64(TuiOTrangBi[BitConverter.ToInt32(array12, 0)].物品全局ID, 0), 个人商店物品类2);
 					num = 14;
 					using 发包类 发包类 = new 发包类();
 					发包类.Write(2);
@@ -33158,8 +33158,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				发包类.Write4(Playe.ID_ToanServerCuaNhanVat);
 				发包类.Write2(Playe.个人商店.商店名.Length);
 				发包类.Write(Playe.个人商店.商店名, 0, Playe.个人商店.商店名.Length);
-				发包类.Write2(Playe.个人商店.商店物品列表.Count);
-				foreach (个人商店物品类 value in Playe.个人商店.商店物品列表.Values)
+				发包类.Write2(Playe.个人商店.ShopItems.Count);
+				foreach (个人商店物品类 value in Playe.个人商店.ShopItems.Values)
 				{
 					发包类.Write8(value.物品.Get物品ID);
 					发包类.Write8(value.物品.Get物品全局ID);
@@ -33568,7 +33568,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				int num3 = BitConverter.ToInt32(data, 15);
 				long num4 = BitConverter.ToInt64(data, 23);
 				int num5 = BitConverter.ToInt16(data, 31);
-				if (!players.个人商店.商店物品列表.TryGetValue(num4, out var value))
+				if (!players.个人商店.ShopItems.TryGetValue(num4, out var value))
 				{
 					LeaveStore(进店中ID);
 					break;
@@ -33792,7 +33792,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 					else
 					{
-						players.个人商店.商店物品列表.TryRemove(num4, out var _);
+						players.个人商店.ShopItems.TryRemove(num4, out var _);
 					}
 					if (players.元宝金币商店开关 == 1)
 					{
@@ -33800,10 +33800,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						players.UpdateMoneyAndWeight();
 					}
 				}
-				if (players.个人商店.商店物品列表.Count == 0)
+					if (players.个人商店.ShopItems.Count == 0)
 				{
 					players.个人商店.IsPersonalShopEnabled = false;
-					players.个人商店.商店物品列表.Clear();
+						players.个人商店.ShopItems.Clear();
 					players.个人商店.进入人 = null;
 					players.个人商店.Dispose();
 					players.个人商店 = null;
@@ -33893,7 +33893,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				个人商店.IsPersonalShopEnabled = false;
 				num = 7;
-				个人商店.商店物品列表.Clear();
+				个人商店.ShopItems.Clear();
 				num = 8;
 				个人商店.Dispose();
 				num = 9;
@@ -34413,9 +34413,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				个人商店物品类2.位置 = i;
 				个人商店物品类2.物品 = TuiOTrangBi[i];
-				if (个人商店.商店物品列表.ContainsKey(BitConverter.ToInt64(TuiOTrangBi[i].物品全局ID, 0)))
+				if (个人商店.ShopItems.ContainsKey(BitConverter.ToInt64(TuiOTrangBi[i].物品全局ID, 0)))
 				{
-					个人商店.商店物品列表[BitConverter.ToInt64(TuiOTrangBi[i].物品全局ID, 0)] = 个人商店物品类2;
+					个人商店.ShopItems[BitConverter.ToInt64(TuiOTrangBi[i].物品全局ID, 0)] = 个人商店物品类2;
 				}
 				else
 				{
