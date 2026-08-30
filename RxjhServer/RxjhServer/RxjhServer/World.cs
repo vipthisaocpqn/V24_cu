@@ -11268,29 +11268,49 @@ public class World
     public static int SnowSceneEnabled { get => 开启下雪场景; set => 开启下雪场景 = value; }
     // Nghiệp vụ: giới hạn võ huân hằng ngày theo từng bậc chuyển chức.
     public static int SecondPromotionDailyMeritLimit { get => 二转每日武勋上限; set => 二转每日武勋上限 = value; }
+    // Nghiệp vụ: giới hạn võ huân hằng ngày ở bậc chuyển chức lần ba.
     public static int ThirdPromotionDailyMeritLimit { get => 三转每日武勋上限; set => 三转每日武勋上限 = value; }
+    // Nghiệp vụ: giới hạn võ huân hằng ngày ở bậc chuyển chức lần bốn.
     public static int FourthPromotionDailyMeritLimit { get => 四转每日武勋上限; set => 四转每日武勋上限 = value; }
+    // Nghiệp vụ: giới hạn võ huân hằng ngày ở bậc chuyển chức lần năm.
     public static int FifthPromotionDailyMeritLimit { get => 五转每日武勋上限; set => 五转每日武勋上限 = value; }
+    // Nghiệp vụ: giới hạn võ huân hằng ngày ở bậc chuyển chức lần sáu.
     public static int SixthPromotionDailyMeritLimit { get => 六转每日武勋上限; set => 六转每日武勋上限 = value; }
+    // Nghiệp vụ: giới hạn võ huân hằng ngày ở bậc chuyển chức lần bảy.
     public static int SeventhPromotionDailyMeritLimit { get => 七转每日武勋上限; set => 七转每日武勋上限 = value; }
+    // Nghiệp vụ: giới hạn võ huân hằng ngày ở bậc chuyển chức lần tám.
     public static int EighthPromotionDailyMeritLimit { get => 八转每日武勋上限; set => 八转每日武勋上限 = value; }
+    // Nghiệp vụ: giới hạn võ huân hằng ngày ở bậc chuyển chức lần chín.
     public static int NinthPromotionDailyMeritLimit { get => 九转每日武勋上限; set => 九转每日武勋上限 = value; }
+    // Nghiệp vụ: giới hạn võ huân hằng ngày ở bậc chuyển chức lần mười.
     public static int TenthPromotionDailyMeritLimit { get => 十转每日武勋上限; set => 十转每日武勋上限 = value; }
+    // Nghiệp vụ: giới hạn võ huân hằng ngày ở bậc chuyển chức lần mười một.
     public static int EleventhPromotionDailyMeritLimit { get => 十一转每日武勋上限; set => 十一转每日武勋上限 = value; }
+    // Nghiệp vụ: bật hoặc tắt nhận vật phẩm nhiệm vụ.
     public static int QuestClaimEnabled { get => 是否开启任务领取; set => 是否开启任务领取 = value; }
+    // Nghiệp vụ: mã vật phẩm dùng để bù nhiệm vụ.
     public static int QuestCompensationItemId { get => 补偿的任务物品ID; set => 补偿的任务物品ID = value; }
     // Nghiệp vụ: cấu hình event voice, lucky player và phần thưởng nhân đôi.
     public static int VoiceEventEnabled { get => 异口同声开启中; set => 异口同声开启中 = value; }
+    // Nghiệp vụ: bật hoặc tắt event người chơi may mắn.
     public static int LuckyPlayerEventEnabled { get => CoBatNguoiChoiMayManHayKhong; set => CoBatNguoiChoiMayManHayKhong = value; }
+    // Nghiệp vụ: thời điểm bắt đầu event người chơi may mắn.
     public static int LuckyPlayerStartTime { get => ThoiGianBatDauNguoiChoiMayMan; set => ThoiGianBatDauNguoiChoiMayMan = value; }
+    // Nghiệp vụ: phút bắt đầu event người chơi may mắn.
     public static int LuckyPlayerStartMinute { get => PhutBatDauNguoiChoiMayMan; set => PhutBatDauNguoiChoiMayMan = value; }
+    // Nghiệp vụ: giây bắt đầu event người chơi may mắn.
     public static int LuckyPlayerStartSecond { get => GiayBatDauNguoiChoiMayMan; set => GiayBatDauNguoiChoiMayMan = value; }
+    // Nghiệp vụ: thời điểm kết thúc event người chơi may mắn.
     public static int LuckyPlayerEndTime { get => ThoiGianKetThucNguoiChoiMayMan; set => ThoiGianKetThucNguoiChoiMayMan = value; }
+    // Nghiệp vụ: nội dung thông báo của event người chơi may mắn.
     public static string LuckyPlayerMessage { get => NoiDungNguoiChoiMayMan; set => NoiDungNguoiChoiMayMan = value; }
     // Nghiệp vụ: hệ số kinh nghiệm theo ngưỡng cấp độ nhân vật.
     public static double ExperienceMultiplierBelow35 { get => HeSoKinhNghiemChoCapDuoi35; set => HeSoKinhNghiemChoCapDuoi35 = value; }
+    // Nghiệp vụ: hệ số kinh nghiệm cho nhân vật dưới cấp 60.
     public static double ExperienceMultiplierBelow60 { get => HeSoKinhNghiemChoCapDuoi60; set => HeSoKinhNghiemChoCapDuoi60 = value; }
+    // Nghiệp vụ: hệ số kinh nghiệm cho nhân vật dưới cấp 80.
     public static double ExperienceMultiplierBelow80 { get => HeSoKinhNghiemChoCapDuoi80; set => HeSoKinhNghiemChoCapDuoi80 = value; }
+    // Nghiệp vụ: hệ số kinh nghiệm cho nhân vật dưới cấp 100.
     public static double ExperienceMultiplierBelow100 { get => HeSoKinhNghiemChoCapDuoi100; set => HeSoKinhNghiemChoCapDuoi100 = value; }
     public static double ExperienceMultiplierBelow101 { get => HeSoKinhNghiemChoCapDuoi101; set => HeSoKinhNghiemChoCapDuoi101 = value; }
     public static double ExperienceMultiplierBelow102 { get => HeSoKinhNghiemChoCapDuoi102; set => HeSoKinhNghiemChoCapDuoi102 = value; }

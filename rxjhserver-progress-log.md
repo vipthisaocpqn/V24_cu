@@ -3239,3 +3239,6 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 ### Entry 115 - Batch DV
 - Documented 20 existing GS World English canonical aliases for gameplay restrictions, anti-cheat, event and administration settings.
 - Preserved implementation and all compatibility/configuration/protocol/data surfaces; comment audit completed before build.
+### Entry 116 - Batch DW
+- Documented 20 GS World English canonical aliases for progression, quest, event and experience configuration.
+- Preserved implementation and all Chinese/configuration/protocol/data surfaces; comment placement audit completed before build.
