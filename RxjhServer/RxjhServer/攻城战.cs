@@ -27,17 +27,27 @@ public class 攻城战 : IDisposable
 	// Nghiệp vụ: thời điểm bắt đầu toàn bộ phiên công thành để giới hạn thời lượng.
 	private DateTime _eventStartTime;
 
-	public bool 火龙之力释放;
+	// Nghiệp vụ: lưu trạng thái quyền năng Hỏa Long đang bảo vệ tượng thủ thành.
+	public bool DragonPowerReleased;
 
-	public static DateTime 当前进程结束时间;
+	// Nghiệp vụ: lưu thời điểm kết thúc giai đoạn hiện tại của công thành chiến.
+	public static DateTime CurrentPhaseEndTime;
 
-	public string 攻城前天魔神宫占领者;
+	// Nghiệp vụ: lưu bang hội chiếm Thiên Ma Thần Cung trước khi công thành bắt đầu.
+	public string PreSiegeTempleOccupier;
 
-	public NpcClass 守城雕像;
+	// Nghiệp vụ: tham chiếu tượng thủ thành để xử lý tấn công và trạng thái NPC.
+	public NpcClass DefendingStatue;
+
+	// wrapper tương thích cho state công thành legacy.
+	public bool 火龙之力释放 { get => DragonPowerReleased; set => DragonPowerReleased = value; }
+	public static DateTime 当前进程结束时间 { get => CurrentPhaseEndTime; set => CurrentPhaseEndTime = value; }
+	public string 攻城前天魔神宫占领者 { get => PreSiegeTempleOccupier; set => PreSiegeTempleOccupier = value; }
+	public NpcClass 守城雕像 { get => DefendingStatue; set => DefendingStatue = value; }
 
 	public 攻城战()
 	{
-		守城雕像 = null;
+		DefendingStatue = null;
 		try
 		{
 			if (World.jlMsg == 1)
@@ -48,7 +58,7 @@ public class 攻城战 : IDisposable
 			World.天魔神宫东门是否死亡 = 0;
 			_eventStartTime = DateTime.Now;
 			_preparationDeadline = DateTime.Now.AddMinutes(1.0);
-			当前进程结束时间 = _preparationDeadline;
+			CurrentPhaseEndTime = _preparationDeadline;
 			World.攻城战进程 = 1;
 			timer_0 = new System.Timers.Timer(10000.0);
 		timer_0.Elapsed += HandleSiegeTimer1;
@@ -68,8 +78,8 @@ public class 攻城战 : IDisposable
 				npcClass2.xxjh_HP = npcClass2.Max_xxjh_HP;
 				npcClass2.FLD_DF += World.城门强化等级 * 50;
 			}
-			守城雕像 = World.AddNpc(16435, -436f, 530f, 42001, 0, 0, isOneTimeMonster: true, 600);
-			攻城前天魔神宫占领者 = World.天魔神宫占领者;
+			DefendingStatue = World.AddNpc(16435, -436f, 530f, 42001, 0, 0, isOneTimeMonster: true, 600);
+			PreSiegeTempleOccupier = World.天魔神宫占领者;
 			if (World.PhatThongBaoTheLucChienSangMayChuKhac == 1)
 			{
 				if (World.IDMayChu == 28)
@@ -117,7 +127,7 @@ public class 攻城战 : IDisposable
 			timer_0.Close();
 			timer_0.Dispose();
 			_stagingDeadline = DateTime.Now.AddMinutes(World.ThoiGianChuanBiCongThanhChien);
-			当前进程结束时间 = _stagingDeadline;
+			CurrentPhaseEndTime = _stagingDeadline;
 			timer_1 = new System.Timers.Timer(10000.0);
 			timer_1.Elapsed += HandleSiegeTimer2;
 			timer_1.Enabled = true;
@@ -164,7 +174,7 @@ public class 攻城战 : IDisposable
 			timer_1.Close();
 			timer_1.Dispose();
 			_battleDeadline = DateTime.Now.AddMinutes(World.ThoiLuongCongThanhChien);
-			当前进程结束时间 = _battleDeadline;
+			CurrentPhaseEndTime = _battleDeadline;
 			timer_2 = new System.Timers.Timer(10000.0);
 			timer_2.Elapsed += HandleSiegeTimer3;
 			timer_2.Enabled = true;
@@ -223,7 +233,7 @@ public class 攻城战 : IDisposable
 			{
 				if (World.天魔神宫占领者 != "")
 				{
-					if (World.天魔神宫占领者 == 攻城前天魔神宫占领者)
+					if (World.天魔神宫占领者 == PreSiegeTempleOccupier)
 					{
 						xxjhClass.UpdateSiegeTempleOccupation(World.天魔神宫占领者, World.初始占领日期.ToString(), 0, World.MaPhanKhu);
 						foreach (Players value in World.allConnectedChars.Values)
@@ -243,7 +253,7 @@ public class 攻城战 : IDisposable
 							if (value2.NhanVatToaDo_BanDo == 42001)
 							{
 								value2.发送守城成功消息(11, World.天魔神宫占领者);
-								if (value2.BangChuLienMinhMonPhai == 攻城前天魔神宫占领者)
+								if (value2.BangChuLienMinhMonPhai == PreSiegeTempleOccupier)
 								{
 									天魔神宫.发送攻城相关BUFF(value2, 是否消失: false);
 								}
@@ -290,12 +300,12 @@ public class 攻城战 : IDisposable
 				}
 				World.AddNpc(16430, -430f, -393f, 42001, 0, 0, isOneTimeMonster: true, 600);
 				World.AddNpc(16431, 50f, 468f, 42001, 1, 0, isOneTimeMonster: true, 600);
-				守城雕像 = World.AddNpc(16435, -436f, 530f, 42001, 0, 0, isOneTimeMonster: true, 600);
+				DefendingStatue = World.AddNpc(16435, -436f, 530f, 42001, 0, 0, isOneTimeMonster: true, 600);
 				World.攻城战进程 = 3;
 				World.天魔神宫大门是否死亡 = 0;
 				World.天魔神宫东门是否死亡 = 0;
 				_battleDeadline = DateTime.Now.AddMinutes(10.0);
-				当前进程结束时间 = _battleDeadline;
+				CurrentPhaseEndTime = _battleDeadline;
 				timer_2 = new System.Timers.Timer(10000.0);
 				timer_2.Elapsed += HandleSiegeTimer3;
 				timer_2.Enabled = true;
