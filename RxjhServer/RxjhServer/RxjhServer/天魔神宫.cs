@@ -667,7 +667,7 @@ public class 天魔神宫
 			{
 				player.移动(-430f, -660f, 15f, 42001);
 			}
-			player.发送攻城战剩余时间((int)攻城战.当前进程结束时间.Subtract(DateTime.Now).TotalSeconds);
+			player.发送攻城战剩余时间((int)攻城战.CurrentPhaseEndTime.Subtract(DateTime.Now).TotalSeconds);
 		}
 	}
 
