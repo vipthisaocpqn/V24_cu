@@ -1726,7 +1726,7 @@ public class xWSXB : Form
 					players.AuditGoldData(int.Parse(textBoxPlayerSXValue.Text), 1, "GM工具3");
 					break;
 				case "人物钻石":
-					players.检察钻石数据(int.Parse(textBoxPlayerSXValue.Text), 1, "GM工具3");
+					players.AuditDiamondData(int.Parse(textBoxPlayerSXValue.Text), 1, "GM工具3");
 					break;
 				case "人物等级":
 					players.Player_Level += int.Parse(textBoxPlayerSXValue.Text);
@@ -1829,7 +1829,7 @@ public class xWSXB : Form
 					players.AuditGoldData(int.Parse(textBoxPlayerSXValue.Text), 0, "GM工具3");
 					break;
 				case "人物钻石":
-					players.检察钻石数据(int.Parse(textBoxPlayerSXValue.Text), 0, "GM工具3");
+					players.AuditDiamondData(int.Parse(textBoxPlayerSXValue.Text), 0, "GM工具3");
 					break;
 				case "人物等级":
 					players.Player_Level -= int.Parse(textBoxPlayerSXValue.Text);

@@ -71738,7 +71738,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if ((long)int.Parse(array4[2]) != 0)
 				{
-					检察钻石数据(int.Parse(array4[2]), 1, "仙魔");
+					AuditDiamondData(int.Parse(array4[2]), 1, "仙魔");
 				}
 				if (long.Parse(array4[3]) != 0)
 				{
@@ -71793,7 +71793,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if ((long)int.Parse(array10[2]) != 0)
 				{
-					检察钻石数据(int.Parse(array10[2]), 1, "门战");
+					AuditDiamondData(int.Parse(array10[2]), 1, "门战");
 				}
 				if (long.Parse(array10[3]) != 0)
 				{
@@ -71848,7 +71848,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if ((long)int.Parse(array5[2]) != 0)
 				{
-					检察钻石数据(int.Parse(array5[2]), 1, "势力战");
+					AuditDiamondData(int.Parse(array5[2]), 1, "势力战");
 				}
 				if (long.Parse(array5[3]) != 0)
 				{
@@ -71903,7 +71903,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if ((long)int.Parse(array7[2]) != 0)
 				{
-					检察钻石数据(int.Parse(array7[2]), 1, "势力战");
+					AuditDiamondData(int.Parse(array7[2]), 1, "势力战");
 				}
 				if (long.Parse(array7[3]) != 0)
 				{
@@ -71958,7 +71958,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if ((long)int.Parse(array6[2]) != 0)
 				{
-					检察钻石数据(int.Parse(array6[2]), 1, "势力战");
+					AuditDiamondData(int.Parse(array6[2]), 1, "势力战");
 				}
 				if (long.Parse(array6[3]) != 0)
 				{
@@ -72013,7 +72013,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if ((long)int.Parse(array3[2]) != 0)
 				{
-					检察钻石数据(int.Parse(array3[2]), 1, "极限比武");
+					AuditDiamondData(int.Parse(array3[2]), 1, "极限比武");
 				}
 				if (long.Parse(array3[3]) != 0)
 				{
@@ -72068,7 +72068,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if ((long)int.Parse(array[2]) != 0)
 				{
-					检察钻石数据(int.Parse(array[2]), 1, "极限比武");
+					AuditDiamondData(int.Parse(array[2]), 1, "极限比武");
 				}
 				if (long.Parse(array[3]) != 0)
 				{
@@ -76829,7 +76829,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					players.师徒请求接受(513, base.UserName);
 					return;
 				}
-				players.检察钻石数据(World.SoLuongYeuCauDeNhanSuPhu, 0, "拜师收徒");
+				players.AuditDiamondData(World.SoLuongYeuCauDeNhanSuPhu, 0, "拜师收徒");
 				break;
 			case 2:
 				if (players.Player_Money < World.SoLuongYeuCauDeNhanSuPhu)
@@ -83625,7 +83625,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				AuditGoldData(num2, 0, "新百宝阁");
 				if (World.BatTatTinhNangDoiCashSangDiem == 1)
 				{
-					检察钻石数据(num2, 1, "新百宝阁");
+				AuditDiamondData(num2, 1, "新百宝阁");
 				}
 			}
 			else if (商品.FLD_SALE_PxICE_TYPE >= 2)
@@ -83634,7 +83634,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					return;
 				}
-				检察钻石数据(num2, 0, "新百宝阁");
+				AuditDiamondData(num2, 0, "新百宝阁");
 			}
 			if (数量 >= 1)
 			{
@@ -83698,7 +83698,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				AuditGoldData(fLD_SALE_PxICE, 0, "新百宝阁");
 				if (World.BatTatTinhNangDoiCashSangDiem == 1)
 				{
-					检察钻石数据(fLD_SALE_PxICE, 1, "新百宝阁");
+				AuditDiamondData(fLD_SALE_PxICE, 1, "新百宝阁");
 				}
 			}
 			else if (商品.FLD_SALE_PxICE_TYPE >= 2)
@@ -83707,7 +83707,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					break;
 				}
-				检察钻石数据(fLD_SALE_PxICE, 0, "新百宝阁");
+				AuditDiamondData(fLD_SALE_PxICE, 0, "新百宝阁");
 			}
 			switch (商品.FLD_ITEM_ID)
 			{

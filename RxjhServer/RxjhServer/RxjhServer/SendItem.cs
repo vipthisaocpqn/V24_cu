@@ -1308,7 +1308,7 @@ public class SendItem : Form
 		Player = World.FindPlayerByName(textBox2.Text);
 			if (Player != null)
 			{
-				Player.检察钻石数据(int.Parse(textBox32.Text), 1, "GM工具");
+				Player.AuditDiamondData(int.Parse(textBox32.Text), 1, "GM工具");
 				MessageBox.Show("已经发送游戏中查看");
 			}
 			else

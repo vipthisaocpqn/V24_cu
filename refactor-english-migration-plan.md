@@ -4641,3 +4641,9 @@ Exit criteria:
 - Scope: canonicalized `PlayersBes.AuditDiamondData(...)` and migrated 20 diamond-operation callers, including the previously uncheckpointed PvP caller changes.
 - Compatibility: `检察钻石数据(...)` remains a one-way `wrapper tương thích`; diamond persistence, operation values, SQL/stored procedure, protocol, packet and script surfaces are unchanged.
 - Verification: paired builds passed; wrapper direction, parameter order, recursion, overloads, collisions and caller inventory were audited.
+
+### GS diamond-operation caller migration II
+
+- Scope: migrated the final 15 runtime diamond-operation callers in GS/GM tools to `AuditDiamondData`.
+- Compatibility: `检察钻石数据` remains the sole one-way `wrapper tương thích`; all diamond values, operation types, persistence, SQL/schema, packet/protocol and script surfaces are unchanged.
+- Verification: paired `Debug|x86` builds passed; runtime legacy inventory is wrapper-only.
