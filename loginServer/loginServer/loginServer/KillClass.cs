@@ -9,7 +9,7 @@ namespace loginServer
 
 		public DateTime time;
 
-		private string userid;
+		private string userId;
 
 		private int _conn;
 
@@ -19,11 +19,11 @@ namespace loginServer
 		{
 			get
 			{
-				return userid;
+				return userId;
 			}
 			set
 			{
-				userid = value;
+				userId = value;
 			}
 		}
 

@@ -4768,3 +4768,9 @@ Exit criteria:
 - Scope: normalized four LoginServer Chinese compatibility-wrapper parameters (`serverId`, `worldId`) to English naming in online-count, server-query, port-notice and restricted-user entrypoints.
 - Compatibility: method names remain unchanged as `wrapper tương thích`; English core calls, packet payloads, command strings, SQL/schema and Lua exports are unchanged.
 - Verification: audited overload/collision/recursion and cross-server caller parity; paired Debug|x86 builds passed.
+
+### LoginServer connection-state identifier migration I
+
+- Scope: renamed non-English/inconsistent backing identifiers in `KillClass`, `SevConnClass` and `NetState` (`userId`, `worldId`) while preserving public Chinese APIs and legacy wrappers.
+- Compatibility: socket routing keys, LoginServer-GS commands, packet data, SQL/schema and Lua exports are unchanged.
+- Verification: audited comments, wrapper recursion, overload/collision and callers; paired Debug|x86 builds passed.

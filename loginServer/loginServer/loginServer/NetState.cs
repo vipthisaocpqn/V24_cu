@@ -60,13 +60,13 @@ namespace loginServer
 
 	// Nghiệp vụ: gắn mã world vào trạng thái kết nối client hiện tại.
 	// Đăng ký world vào bảng định tuyến kết nối client.
-	public void AddWorldId(int worldid)
+	public void AddWorldId(int worldId)
 		{
 			try
 			{
-				if (!World.ConnectLst.TryGetValue(worldid, out var _))
+				if (!World.ConnectLst.TryGetValue(worldId, out var _))
 				{
-					World.ConnectLst.Add(worldid, this);
+					World.ConnectLst.Add(worldId, this);
 				}
 			}
 			catch
@@ -158,7 +158,7 @@ namespace loginServer
 
 		// wrapper tương thích cho caller legacy thêm world.
 		// wrapper tương thích cho API thêm world ID legacy.
-		public void addWorldIdd(int worldid) => AddWorldId(worldid);
+		public void addWorldIdd(int worldId) => AddWorldId(worldId);
 
 		// wrapper tương thích cho caller legacy xóa world.
 		// wrapper tương thích cho API xóa world ID legacy.

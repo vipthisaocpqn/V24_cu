@@ -4,7 +4,7 @@ namespace loginServer
 	{
 		private SockClient _Server;
 
-		private string userid;
+		private string userId;
 
 		private string _UserIp;
 
@@ -32,11 +32,11 @@ namespace loginServer
 		{
 			get
 			{
-				return userid;
+				return userId;
 			}
 			set
 			{
-				userid = value;
+				userId = value;
 			}
 		}
 
