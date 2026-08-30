@@ -3111,3 +3111,4 @@ GS NPC drop API canonicalization I: canonicalized three-argument `DropItem`; pre
 GS NPC drop caller migration I: migrated six `NpcClass` drop callers to `DropItem`; preserved Chinese wrapper, item/drop payload behavior, SQL/schema and Lua surfaces.
 GS boss drop API canonicalization I: canonicalized `ProcessBossMonsterDrop` and migrated its caller; preserved Chinese wrapper, drop/item payload behavior, SQL/schema and Lua surfaces.
 GS party job restriction API canonicalization I: canonicalized `CalculatePartyJobRestriction` and migrated its caller; preserved Chinese wrapper, thresholds/ratios, packet behavior, SQL/schema and Lua surfaces.
+GS NPC combat broadcast caller migration I: migrated four typed callers to English NPC APIs; preserved Chinese wrappers, combat/death state, packet behavior, SQL/schema and Lua surfaces.

@@ -5344,3 +5344,8 @@ Exit criteria:
 - Scope: canonicalized `CalculatePartyJobRestriction` and migrated its internal reward/damage caller.
 - Compatibility: retained `队伍限制职业` as a one-way `wrapper tương thích`; restriction thresholds and reduction ratios remain unchanged.
 - Verification: caller, mapping, recursion, collision and paired Debug|x86 builds passed.
+### GS NPC combat broadcast caller migration I
+
+- Scope: migrated four internal NPC combat/status callers to `BroadcastYanwangBurstAttack`, `ClearMonsterAbsorption`, `CollectNearbyPlayers` and `UpdateNpcDeathData`.
+- Compatibility: retained Chinese broadcast/status wrappers for legacy dispatch; damage, range checks, death state and packet behavior remain unchanged.
+- Verification: receiver/overload, caller, recursion and paired Debug|x86 builds passed.

@@ -42267,7 +42267,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				else
 				{
 					npcTemp.NPC死亡 = false;
-					npcTemp.更新死亡数据();
+					npcTemp.UpdateNpcDeathData();
 					npcTemp.xxjh_HP = 0;
 					if (AutoAttackTimer != null)
 					{

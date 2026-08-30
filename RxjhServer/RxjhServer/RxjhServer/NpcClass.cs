@@ -667,7 +667,7 @@ public class NpcClass : IDisposable
 					npcClass.Play_Add(players, npcClass.xxjh_HP);
 					npcClass.xxjh_HP = 0;
 				}
-				发送阎王爆攻击数据(num, npcClass.FLD_INDEX);
+				BroadcastYanwangBurstAttack(num, npcClass.FLD_INDEX);
 				if (npcClass.xxjh_HP <= 0 && !npcClass.NPC死亡)
 				{
 					npcClass.SendDeathData(ID);
@@ -1115,7 +1115,7 @@ public class NpcClass : IDisposable
 					自动移动.AutoReset = true;
 					自动移动.Enabled = true;
 				}
-				if (FLD_AUTO == 1 && 获取范围玩家())
+				if (FLD_AUTO == 1 && CollectNearbyPlayers())
 				{
 					num = 4;
 					自动移动.Enabled = false;
@@ -4683,7 +4683,7 @@ public class NpcClass : IDisposable
 			{
 				if (value.HP_NhanVat > 0 && 查找范围玩家(World.引怪距离, value))
 				{
-					吸怪清理(value);
+					ClearMonsterAbsorption(value);
 					if (value.DanhSachTanCongQuaiVat.Count < World.吸怪数量)
 					{
 						npc_Add(value);
