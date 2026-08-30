@@ -677,7 +677,8 @@ public class NetState : IDisposable
 		}
 	}
 
-	public void logout(SocketOperation enOperation, int errorCode)
+	// Nghiệp vụ: xử lý callback socket đóng và dọn state phiên người chơi trên GS.
+	public void HandleSocketLogout(SocketOperation enOperation, int errorCode)
 	{
 		try
 		{
@@ -753,4 +754,7 @@ public class NetState : IDisposable
 		{
 		}
 	}
+
+	// wrapper tương thích cho callback socket logout legacy.
+	public void logout(SocketOperation enOperation, int errorCode) => HandleSocketLogout(enOperation, errorCode);
 }

@@ -4817,6 +4817,12 @@ Exit criteria:
 - Compatibility: `IDout` remains an explicit `wrapper tương thích`; Listener callback `logout`, command `用户登出`, packet framing, SQL/schema and Lua exports are unchanged.
 - Verification: audited caller direction, wrapper recursion, callback overloads, comments and protocol-string invariance; paired Debug|x86 builds passed.
 
+### GS socket logout callback canonicalization I
+
+- Scope: made `HandleSocketLogout` the English canonical socket cleanup callback and migrated `Listener` to call it.
+- Compatibility: `logout` remains a one-way `wrapper tương thích`; session flags, logout notification, cleanup order, commands, packet, SQL/schema and Lua exports are unchanged.
+- Verification: audited callback caller direction, recursion, comments and overloads; paired Debug|x86 builds passed.
+
 ### GS bot-offline mode canonicalization I
 
 - Scope: made `EnableBotOfflineMode` the English canonical implementation for the bot-offline transition and migrated two internal callers.

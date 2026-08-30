@@ -337,7 +337,7 @@ public class Listener
 			if (extra != null)
 			{
 				num = 1;
-				extra.Client.logout(enOperation, errorCode);
+				extra.Client.HandleSocketLogout(enOperation, errorCode);
 				num = 2;
 			}
 			if (errorCode == 0)
