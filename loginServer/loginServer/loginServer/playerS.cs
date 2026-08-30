@@ -112,6 +112,7 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích: chỉ số server gốc dùng trong hand-off.
 		public int 原服务器序号
 		{
 			get
@@ -124,6 +125,7 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích: địa chỉ IP server gốc của phiên.
 		public string 原服务器IP
 		{
 			get
@@ -149,6 +151,7 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích: cổng server gốc dùng khi chuyển tuyến.
 		public string 原服务器端口
 		{
 			get
@@ -161,6 +164,7 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích: định danh server gốc trong session.
 		public int 原服务器ID
 		{
 			get
@@ -173,6 +177,7 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích: địa chỉ IP server quảng trường ngân phiếu.
 		public string 银币广场服务器IP
 		{
 			get
@@ -185,6 +190,7 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích: cổng server quảng trường ngân phiếu.
 		public string 银币广场服务器端口
 		{
 			get
@@ -197,6 +203,7 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích: tên người dùng legacy, ánh xạ sang UserName.
 		public string UserNmae
 		{
 			get
@@ -209,6 +216,7 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích: cờ phiên đã đăng xuất.
 		public bool LoginOut
 		{
 			get
@@ -277,6 +285,7 @@ namespace loginServer
 
 
 		// wrapper tương thích cho tài khoản liên kết phiên legacy.
+		// wrapper tương thích: tài khoản liên kết của nhân vật.
 		public string 绑定账号
 		{
 			get
@@ -290,6 +299,7 @@ namespace loginServer
 		}
 
 		// wrapper tương thích cho trạng thái luyện công offline legacy.
+		// wrapper tương thích: trạng thái luyện công ngoại tuyến.
 		public string 离线挂机
 		{
 			get
@@ -303,6 +313,7 @@ namespace loginServer
 		}
 
 		// wrapper tương thích cho cờ hand-off chuyển server legacy.
+		// wrapper tương thích: cờ phiên đang chuyển server.
 		public int 换线中
 		{
 			get
@@ -351,6 +362,7 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích: trạng thái kim phù của phiên.
 		public string 金符
 		{
 			get
@@ -363,6 +375,7 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích: nghề nghiệp nhân vật trong session.
 		public string 职业
 		{
 			get
@@ -803,18 +816,22 @@ namespace loginServer
 
 		// wrapper tương thích cho caller legacy bắt đầu chuyển line.
 		// wrapper tương thích cho API bắt đầu chuyển line legacy.
+		// wrapper tương thích: bắt đầu quy trình chuyển server của phiên.
 		public void 换线() { BeginServerSwitch(); }
 
 		// wrapper tương thích cho caller legacy hoàn tất chuyển line.
 		// wrapper tương thích cho API hoàn tất chuyển line legacy.
+		// wrapper tương thích: hoàn tất quy trình chuyển server của phiên.
 		public void 换线完成() { CompleteServerSwitch(); }
 
 		// wrapper tương thích cho callback timer legacy hết hạn.
 		// wrapper tương thích cho callback timeout phiên legacy.
+		// wrapper tương thích: xử lý hết hạn timer của phiên đăng nhập.
 		public void 时间结束事件(object timerSource, ElapsedEventArgs timerEvent) { HandleSessionTimeout(timerSource, timerEvent); }
 
 		// wrapper tương thích cho callback timeout chuyển line legacy.
 		// wrapper tương thích cho callback timeout chuyển line legacy.
+		// wrapper tương thích: xử lý hết hạn timer chuyển server.
 		public void 换线时间结束事件(object timerSource, ElapsedEventArgs timerEvent) { HandleServerSwitchTimeout(timerSource, timerEvent); }
 
 		// Tính khoảng thời gian phiên đăng nhập đã tồn tại để xử lý timeout.

@@ -534,12 +534,15 @@ namespace loginServer
 
 		// wrapper tương thích cho packet xác thực tài khoản legacy.
 		// wrapper tương thích cho API nhận thông tin đăng nhập legacy.
+		// wrapper tương thích: tiếp nhận packet xác thực tài khoản.
 		public void 得到ID(byte[] packetData, int packetLength) => HandleLoginCredentials(packetData, packetLength);
 		// wrapper tương thích cho packet kiểm tra phiên bản legacy.
 		// wrapper tương thích cho API xác thực phiên bản legacy.
+		// wrapper tương thích: kiểm tra phiên bản client khi đăng nhập.
 		public void 版本验证(byte[] packetData, int packetLength) => HandleVersionVerification(packetData, packetLength);
 		// wrapper tương thích cho packet chọn server legacy.
 		// wrapper tương thích cho API chọn server legacy.
+		// wrapper tương thích: tiếp nhận lựa chọn server từ client.
 		public void 选定服务器列表(byte[] packetData, int packetLength) => HandleServerSelection(packetData, packetLength);
 		// wrapper tương thích cho packet yêu cầu danh sách server legacy.
 		// wrapper tương thích cho API yêu cầu danh sách server legacy.

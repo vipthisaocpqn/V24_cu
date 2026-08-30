@@ -6500,6 +6500,11 @@ Exit criteria:
 - Scope: normalized English parameter names across 20 GS skill, quest, combat, pet, warehouse and item APIs; legacy internal aliases preserve existing logic flow.
 - Compatibility: Chinese entry points, argument order, packet payloads/opcodes, SQL/schema and Lua/API surfaces are unchanged.
 - Verification: audited comments, wrapper direction, recursion, overload/collision safety, caller residue and paired GS/LS Debug|x86 builds.
+
+## Batch CG: LoginServer session compatibility-wrapper documentation
+- Scope: documented 20 LoginServer Chinese session, hand-off, authentication and timeout compatibility wrappers with Vietnamese business comments.
+- Compatibility: English canonical properties/methods, backing state, packet/protocol behavior, SQL/schema and Lua/API surfaces are unchanged.
+- Verification: audited wrapper direction, direct self-call patterns, overload/collision surfaces and paired GS/LS Debug|x86 builds.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.
