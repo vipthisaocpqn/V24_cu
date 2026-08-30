@@ -9005,18 +9005,18 @@ public class World
                 {
                     Id = (int)dBToDataTable.Rows[i]["Id"],
                     ItemPid = (int)dBToDataTable.Rows[i]["ItemPid"],
-                    金币最低 = long.Parse(dBToDataTable.Rows[i]["金钱最低"].ToString()),
-                    金币最高 = long.Parse(dBToDataTable.Rows[i]["金钱最高"].ToString()),
+                    MinGoldPrice = long.Parse(dBToDataTable.Rows[i]["金钱最低"].ToString()),
+                    MaxGoldPrice = long.Parse(dBToDataTable.Rows[i]["金钱最高"].ToString()),
                     FLD_MAGIC0 = (int)dBToDataTable.Rows[i]["FLD_MAGIC0"],
                     FLD_MAGIC1 = (int)dBToDataTable.Rows[i]["FLD_MAGIC1"],
                     FLD_MAGIC2 = (int)dBToDataTable.Rows[i]["FLD_MAGIC2"],
                     FLD_MAGIC3 = (int)dBToDataTable.Rows[i]["FLD_MAGIC3"],
                     FLD_MAGIC4 = (int)dBToDataTable.Rows[i]["FLD_MAGIC4"],
                     ItemTitle = dBToDataTable.Rows[i]["ItemTitle"].ToString(),
-                    数量最小值 = (int)dBToDataTable.Rows[i]["数量最小值"],
-                    数量最大值 = (int)dBToDataTable.Rows[i]["数量最大值"],
-                    元宝最低 = (int)dBToDataTable.Rows[i]["元宝最低"],
-                    元宝最高 = (int)dBToDataTable.Rows[i]["元宝最高"]
+                    MinQuantity = (int)dBToDataTable.Rows[i]["数量最小值"],
+                    MaxQuantity = (int)dBToDataTable.Rows[i]["数量最大值"],
+                    MinGoldIngotPrice = (int)dBToDataTable.Rows[i]["元宝最低"],
+                    MaxGoldIngotPrice = (int)dBToDataTable.Rows[i]["元宝最高"]
                 };
                 假人出售物品 item = 假人出售物品;
                 假人出售物品列表.Add(item);

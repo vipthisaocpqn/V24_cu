@@ -5615,6 +5615,11 @@ Exit criteria:
 - Scope: added English canonical ranking properties and migrated arena ranking initializers and packet readers across 10 fields.
 - Compatibility: retained Chinese ranking properties as `wrapper tương thích`; preserved property types, packet order, widths, opcodes and Lua surfaces.
 - Verification: audited interface implementation, initializer mapping, substring collision (`GuildNameID`), property residue and paired Debug|x86 builds.
+### GS robot-market model canonicalization I
+
+- Scope: added English canonical price and quantity properties and migrated robot-sale item creation/loading callers.
+- Compatibility: retained Chinese properties as `wrapper tương thích`; preserved DB column names, item attributes, price semantics and Lua surfaces.
+- Verification: audited initializer mapping, property residue, collision risk and paired Debug|x86 builds.
 ### LoginServer ticket red-text state canonicalization I
 
 - Scope: introduced English canonical storage/property `TicketRedTextEnabled` and migrated all four LoginServer runtime callers.

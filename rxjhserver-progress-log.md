@@ -2705,3 +2705,4 @@ GS Players crafting cost state canonicalization I: migrated crafting fee and Wuh
 GS/LoginServer login-IP API alignment corrective fix: GS now calls English `UpdateLoginIp`; Chinese compatibility wrapper and stored procedure preserved; paired builds passed.
 GS DB audit-log API caller canonicalization I: migrated 17 GS DB caller lines to English canonical APIs across 20 related APIs; Chinese wrappers and SQL surfaces preserved; paired builds passed.
 GS Extreme Arena ranking model canonicalization I: migrated ranking initializers and packet readers to 10 English canonical properties; Chinese compatibility accessors and packet layout preserved; paired builds passed.
+GS robot-market model canonicalization I: migrated six robot-sale price/quantity properties and runtime callers to English canonical accessors; DB columns and Chinese compatibility accessors preserved; paired builds passed.

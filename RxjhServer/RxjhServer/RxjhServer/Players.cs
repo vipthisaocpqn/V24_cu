@@ -34394,18 +34394,18 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			for (int i = 0; i < num; i++)
 			{
 				假人出售物品 假人出售物品 = World.假人出售物品列表[GetRandomNumber(0, World.假人出售物品列表.Count)];
-				int 数量 = GetRandomNumber(假人出售物品.数量最小值, 假人出售物品.数量最大值);
+				int 数量 = GetRandomNumber(假人出售物品.MinQuantity, 假人出售物品.MaxQuantity);
 				AddItemWithAttributes(假人出售物品.ItemPid, i, 数量, 假人出售物品.FLD_MAGIC0, 假人出售物品.FLD_MAGIC1, 假人出售物品.FLD_MAGIC2, 假人出售物品.FLD_MAGIC3, 假人出售物品.FLD_MAGIC4, 0, 0, 0, 0, 0);
 				TuiOTrangBi[i].锁定 = true;
 				个人商店物品类 个人商店物品类2 = new 个人商店物品类();
 				个人商店物品类2.数量 = 数量;
 				if (元宝金币商店开关 == 0)
 				{
-					个人商店物品类2.价格 = GetRandomNumber(假人出售物品.元宝最低, 假人出售物品.元宝最高);
+					个人商店物品类2.价格 = GetRandomNumber(假人出售物品.MinGoldIngotPrice, 假人出售物品.MaxGoldIngotPrice);
 				}
 				else
 				{
-					个人商店物品类2.价格 = GetRandomNumber((int)假人出售物品.金币最低, (int)假人出售物品.金币最高);
+					个人商店物品类2.价格 = GetRandomNumber((int)假人出售物品.MinGoldPrice, (int)假人出售物品.MaxGoldPrice);
 				}
 				个人商店物品类2.位置 = i;
 				个人商店物品类2.物品 = TuiOTrangBi[i];
