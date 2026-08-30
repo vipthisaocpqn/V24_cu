@@ -159,27 +159,40 @@ public class ConfigClass
 	}
 
 	// Nghiệp vụ: bật hoặc tắt chức năng tổ đội trong game.
-	public int PartyEnabled { get => 组队; set => 组队 = value; }
+	// Nghiệp vụ: bật hoặc tắt chức năng tổ đội trong game.
+	public int PartyEnabled { get => _partyEnabled; set => _partyEnabled = value; }
 	// Nghiệp vụ: bật hoặc tắt chức năng giao dịch người chơi.
-	public int TradingEnabled { get => 交易; set => 交易 = value; }
+	// Nghiệp vụ: bật hoặc tắt chức năng giao dịch người chơi.
+	public int TradingEnabled { get => _tradingEnabled; set => _tradingEnabled = value; }
 	// Nghiệp vụ: bật hoặc tắt kênh truyền âm thanh toàn server.
-	public int VoiceMessageEnabled { get => 传音; set => 传音 = value; }
+	// Nghiệp vụ: bật hoặc tắt kênh truyền âm thanh toàn server.
+	public int VoiceMessageEnabled { get => _voiceMessageEnabled; set => _voiceMessageEnabled = value; }
 	// Nghiệp vụ: bật hoặc tắt trang phục nguyên bản của nhân vật.
-	public int OriginalClothingEnabled { get => 原著衣服; set => 原著衣服 = value; }
+	// Nghiệp vụ: bật hoặc tắt trang phục nguyên bản của nhân vật.
+	public int OriginalClothingEnabled { get => _originalClothingEnabled; set => _originalClothingEnabled = value; }
 	// Nghiệp vụ: bật hoặc tắt khả năng tra cứu trang bị.
-	public int EquipmentLookupEnabled { get => 查装备; set => 查装备 = value; }
+	// Nghiệp vụ: bật hoặc tắt khả năng tra cứu trang bị.
+	public int EquipmentLookupEnabled { get => _equipmentLookupEnabled; set => _equipmentLookupEnabled = value; }
 	// Nghiệp vụ: cấu hình kinh nghiệm nhận được của thú nuôi.
-	public int PetExperiencexate { get => 宠物经验; set => 宠物经验 = value; }
+	// Nghiệp vụ: cấu hình kinh nghiệm nhận được của thú nuôi.
+	public int PetExperienceRate { get => _petExperienceRate; set => _petExperienceRate = value; }
+	// wrapper tương thích cho tên English cũ bị sai chính tả.
+	public int PetExperiencexate { get => PetExperienceRate; set => PetExperienceRate = value; }
 	// Nghiệp vụ: bật hoặc tắt hệ thống võ huân.
-	public int MartialHonorEnabled { get => 武勋开关; set => 武勋开关 = value; }
+	// Nghiệp vụ: bật hoặc tắt hệ thống võ huân.
+	public int MartialHonorEnabled { get => _martialHonorEnabled; set => _martialHonorEnabled = value; }
 	// Nghiệp vụ: bật hoặc tắt chức năng thay đổi kiểu tóc.
-	public int HairStyleEnabled { get => 头发开关; set => 头发开关 = value; }
+	// Nghiệp vụ: bật hoặc tắt chức năng thay đổi kiểu tóc.
+	public int HairStyleEnabled { get => _hairStyleEnabled; set => _hairStyleEnabled = value; }
 	// Nghiệp vụ: bật hoặc tắt chức năng tỏ tình.
-	public int ConfessionEnabled { get => 告白开关; set => 告白开关 = value; }
+	// Nghiệp vụ: bật hoặc tắt chức năng tỏ tình.
+	public int ConfessionEnabled { get => _confessionEnabled; set => _confessionEnabled = value; }
 	// Nghiệp vụ: bật hoặc tắt chức năng tìm kiếm người chơi.
-	public int SearchEnabled { get => 搜索开关; set => 搜索开关 = value; }
+	// Nghiệp vụ: bật hoặc tắt chức năng tìm kiếm người chơi.
+	public int SearchEnabled { get => _searchEnabled; set => _searchEnabled = value; }
 	// Nghiệp vụ: bật hoặc tắt nhóm vũ khí rau củ theo cấu hình game.
-	public int VegetableWeaponEnabled { get => 蔬菜武器开关; set => 蔬菜武器开关 = value; }
+	// Nghiệp vụ: bật hoặc tắt nhóm vũ khí rau củ theo cấu hình game.
+	public int VegetableWeaponEnabled { get => _vegetableWeaponEnabled; set => _vegetableWeaponEnabled = value; }
 
 	// Nghiệp vụ: tạo bitmask tính năng vật phẩm theo cấu hình máy chủ và mã vật phẩm.
 	public static int GetConfig(ConfigClass Config, int MID)

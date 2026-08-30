@@ -3091,3 +3091,4 @@ GS warehouse equipment transfer canonicalization I: canonicalized two warehouse 
 GS warehouse transfer caller migration II: migrated 14 transfer and warehouse-money callers; preserved Chinese wrapper signatures and all packet/SQL contracts.
 LoginServer hand-off state caller migration I: changed five internal `SockClient` references to `PacketServerSwitchFlag`; preserved legacy property, command string, payload ordering, SQL/schema and Lua surfaces.
 GS item attribute state canonicalization I: renamed four `Itimesx` state properties to English canonical APIs and kept Chinese wrappers; preserved attribute bytes, offsets, protocol, SQL/schema and Lua surfaces.
+GS configuration API canonicalization I: canonicalized 11 configuration properties and added the corrected `PetExperienceRate` alias; preserved Chinese compatibility members, bitmask behavior, SQL/schema, protocol and Lua surfaces.

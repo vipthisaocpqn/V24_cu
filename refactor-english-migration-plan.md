@@ -5244,3 +5244,8 @@ Exit criteria:
 - Scope: canonicalized four `Itimesx` state properties as `Quantity`, `AttributeType`, `QigongAttributeType` and `AttributeQuantity`; constructor now calls the English parser directly.
 - Compatibility: Chinese properties and `属性阶段` remain one-way `wrapper tương thích`; encoded attribute bytes and parse offsets are unchanged.
 - Verification: comment, wrapper direction, collision and paired Debug|x86 builds passed.
+### GS configuration API canonicalization I
+
+- Scope: made 11 feature-configuration properties use English canonical backing-field access and added the corrected `PetExperienceRate` name.
+- Compatibility: retained all Chinese configuration properties and the misspelled `PetExperiencexate` alias; configuration values and bitmask behavior remain unchanged.
+- Verification: comment, alias direction, collision and paired Debug|x86 builds passed.
