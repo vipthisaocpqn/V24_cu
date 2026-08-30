@@ -6480,6 +6480,11 @@ Exit criteria:
 - Scope: normalized English parameter names across 20 Players combat, quest, item, pet and crafting wrappers.
 - Compatibility: Chinese method names, argument order, packet payloads/opcodes and Lua/API surfaces are unchanged.
 - Verification: audited wrapper call flow, parameter residue, overload/collision safety and paired builds.
+
+## Batch CC: GS PlayersBes inventory and status wrapper parameter normalization
+- Scope: normalized English parameter names across 20 PlayersBes inventory, Qi Gong, equipment, PVP, resource and notification wrappers.
+- Compatibility: Chinese method names, argument order, packet payloads/opcodes and Lua/API surfaces are unchanged.
+- Verification: audited parameter flow, wrapper direction, overload/collision safety and paired builds.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.

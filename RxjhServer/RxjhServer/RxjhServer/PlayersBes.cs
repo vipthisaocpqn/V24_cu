@@ -25376,26 +25376,26 @@ public class PlayersBes : 气功属性
 	// Nghiệp vụ: cung cấp các phép tính và truy vấn chỉ số nhân vật bằng tên English.
 	// Nghiệp vụ: lấy bonus khí công theo loại và cấp nhân vật.
 	// wrapper tương thích cho API Chinese lấy bonus khí công.
-	public double 得到气功加成值(int job, int index, int type) => GetQiGongBonus(job, index, type);
+	public double 得到气功加成值(int playerJob, int qiGongIndex, int bonusType) => GetQiGongBonus(playerJob, qiGongIndex, bonusType);
 	// Nghiệp vụ: lấy bonus khí công phản chế của nhân vật.
 	// wrapper tương thích cho API Chinese lấy bonus khí công phản chế.
-	public double 得到反制气功加成值(int pid) => GetCounterQiGongBonus(pid);
+	public double 得到反制气功加成值(int qiGongId) => GetCounterQiGongBonus(qiGongId);
 	// Nghiệp vụ: lấy bonus khí công thăng thiên của nhân vật.
 	// wrapper tương thích cho API Chinese lấy bonus khí công thăng thiên.
-	public double 得到升天气功加成值(int pid) => GetAscensionQiGongBonus(pid);
+	public double 得到升天气功加成值(int qiGongId) => GetAscensionQiGongBonus(qiGongId);
 	// Nghiệp vụ: lấy giá trị tăng của một khí công cụ thể.
 	// wrapper tương thích cho API Chinese lấy bonus một khí công.
-	public double 得到单项气功增加值(int id) => GetSingleQiGongBonus(id);
+	public double 得到单项气功增加值(int qiGongId) => GetSingleQiGongBonus(qiGongId);
 	// Nghiệp vụ: tra cứu ID khí công theo nghề và vị trí.
 	// wrapper tương thích cho API Chinese tra cứu ID khí công.
 	public int 得到气功ID(int index, int job) => GetQiGongId(index, job);
 	// Nghiệp vụ: kiểm tra item có phải trang bị PVP hợp lệ không.
 	// wrapper tương thích cho API Chinese kiểm tra trang bị PVP.
-	public bool 判断PVP装备(int pid, int level) => IsPvpEquipment(pid, level);
+	public bool 判断PVP装备(int playerId, int characterLevel) => IsPvpEquipment(playerId, characterLevel);
 	// Nghiệp vụ: kiểm tra trang bị tùy biến theo ID và võ huân.
-	public bool IsCustomEquipment(int pid, int martialMerit) => 判断定制装备(pid, martialMerit);
+	public bool IsCustomEquipment(int itemId, int martialMerit) => 判断定制装备(itemId, martialMerit);
 	// Nghiệp vụ: kiểm tra trang bị có thuộc bộ sao hay không.
-	public bool IsStarEquipment(long value, int stage) => 判断星装(value, stage);
+	public bool IsStarEquipment(long globalItemId, int enhancementStage) => 判断星装(globalItemId, enhancementStage);
 	// Nghiệp vụ: tính tương khắc tứ thần giữa vũ khí và giáp.
 	public int CalculateWeaponFourDeityCounter(int weaponDeity, int armorDeity) => 计算武器四神相克(weaponDeity, armorDeity);
 	// Nghiệp vụ: tính tương khắc tứ thần giữa giáp và vũ khí.
@@ -25403,7 +25403,7 @@ public class PlayersBes : 气功属性
 	// Nghiệp vụ: lấy danh hiệu vinh dự hiện tại của nhân vật.
 	public int GetCurrentHonorTitle() => 当前荣誉称号();
 	// Nghiệp vụ: tính lượng võ huân hằng ngày theo cấp nhân vật.
-	public int CalculateDailyMartialMerit(int level) => 计算每日武勋量(level);
+	public int CalculateDailyMartialMerit(int characterLevel) => 计算每日武勋量(characterLevel);
 	// Nghiệp vụ: tính giới hạn võ huân hằng ngày từ Võ Hoàng Đan.
 	// wrapper tương thích cho API Chinese tính giới hạn Võ Hoàng Đan.
 	public int 计算武皇丹增加每日武勋上限() => CalculateDailyMartialPillLimit();
@@ -25412,13 +25412,13 @@ public class PlayersBes : 气功属性
 	// Nghiệp vụ: kiểm tra nhân vật có nằm trong top nạp tiền hay không.
 	public bool IsTopTenRechargeName(Players player) => 充值前十名字(player);
 	// Nghiệp vụ: tìm vị trí item trong package theo ID.
-	public int GetPackageItemPositionById(int pid) => 得到包裹物品位置(pid);
+	public int GetPackageItemPositionById(int itemId) => 得到包裹物品位置(itemId);
 	// Nghiệp vụ: đếm số ô trống còn lại trong package.
 	public int GetPackageEmptyPositionCount() => 得到包裹空位数();
 	// wrapper tương thích cho API Chinese gửi thông báo số tiền.
 	public void 得到钱的提示(uint amount) => SendMoneyPrompt(amount);
 	// wrapper tương thích cho API Chinese gửi thông báo nhặt vật phẩm.
-	public void 捡物品提示(int id, long globalItemId) => SendPickupItemPrompt(id, globalItemId);
+	public void 捡物品提示(int itemId, long globalItemId) => SendPickupItemPrompt(itemId, globalItemId);
 	// Nghiệp vụ: gửi thông báo đếm ngược cho người chơi.
 	public void SendCountdownPrompt(int seconds) => 倒计时提示(seconds);
 	// Nghiệp vụ: gửi thông báo bắt đầu đếm ngược event tiên ma.
@@ -25432,7 +25432,7 @@ public class PlayersBes : 气功属性
 	// Nghiệp vụ: cập nhật các chỉ số khí công sau thay đổi trạng thái nhân vật.
 	public void RecalculateQiGongStatsCanonical() => 更新气功();
 	// wrapper tương thích cho API Chinese khóa tài khoản.
-	public void 封号(int duration, string account, string reason) => BanAccount(duration, account, reason);
+	public void 封号(int durationDays, string accountId, string reason) => BanAccount(durationDays, accountId, reason);
 	// wrapper tương thích cho API Chinese khóa tài khoản bằng lệnh.
 	public void 口令封号(Players player, string command) => BanAccountByCommand(player, command);
 	// Nghiệp vụ: kiểm tra và dọn item bị nhân bản khỏi nhân vật.
@@ -25448,7 +25448,7 @@ public class PlayersBes : 气功属性
 	// wrapper tương thích cho caller legacy cập nhật cấp môn phái.
 	public void 更新门派等级(string guildMaster) => UpdateGuildLevel(guildMaster);
 	// wrapper tương thích cho caller legacy tính thuộc tính bảo châu.
-	public void 计算宝珠物品追加属性(int sideAttribute, int slot, int enhancementLevel) => CalculateOrbAdditionalAttributes(sideAttribute, slot, enhancementLevel);
+	public void 计算宝珠物品追加属性(int sideAttributeId, int inventorySlot, int enhancementLevel) => CalculateOrbAdditionalAttributes(sideAttributeId, inventorySlot, enhancementLevel);
 	// wrapper tương thích cho caller legacy tính thuộc tính linh sủng.
 	public void 计算灵宠增加属性(LoaiVatPham item) => CalculatePetAdditionalAttributes(item);
 	// wrapper tương thích cho caller legacy tính thuộc tính hoa châu.
@@ -25466,19 +25466,19 @@ public class PlayersBes : 气功属性
 	// wrapper tương thích cho caller legacy tính bonus trang bị PVP.
 	public void PVP装备加成() => CalculatePvpEquipmentBonus();
 	// Nghiệp vụ: tính thuộc tính theo số lượng mảnh của bộ sao.
-	public void CalculateStarSetAttributes(int pieceCount) => 计算星套装追加属性(pieceCount);
+	public void CalculateStarSetAttributes(int setPieceCount) => 计算星套装追加属性(setPieceCount);
 	// Nghiệp vụ: gửi icon thay đổi lực chiến PVP.
-	public void SendPvpPowerChangeIcon(int enabled, int amount) => 发送PVP战斗力减少图标(enabled, amount);
+	public void SendPvpPowerChangeIcon(int isEnabled, int powerAmount) => 发送PVP战斗力减少图标(isEnabled, powerAmount);
 	// wrapper tương thích cho API Chinese kiểm tra dữ liệu nguyên bảo.
-	public void 检察元宝数据(int gold, int type, string source) => AuditGoldData(gold, type, source);
+	public void 检察元宝数据(int goldAmount, int transactionType, string source) => AuditGoldData(goldAmount, transactionType, source);
 	// Nghiệp vụ: ghi nhận dữ liệu nguyên bảo hoàn trả.
-	public void RecordGoldRebate(int gold, string source) => 返利元宝数据(gold, source);
+	public void RecordGoldRebate(int goldAmount, string source) => 返利元宝数据(goldAmount, source);
 	// wrapper tương thích cho API Chinese kiểm tra dữ liệu kim cương.
-	public void 检察钻石数据(int diamond, int type, string source) => AuditDiamondData(diamond, type, source);
+	public void 检察钻石数据(int diamondAmount, int transactionType, string source) => AuditDiamondData(diamondAmount, transactionType, source);
 	// Nghiệp vụ: lưu lịch sử tiêu hao nguyên bảo.
-	public void SaveGoldConsumption(int gold, int type) => 元宝消费存档(gold, type);
+	public void SaveGoldConsumption(int goldAmount, int transactionType) => 元宝消费存档(goldAmount, transactionType);
 	// wrapper tương thích cho API Chinese cộng/trừ võ huân.
-	public void 武勋加减(int martialMerit, int amount, string source) => AdjustMartialMerit(martialMerit, amount, source);
+	public void 武勋加减(int martialMeritAmount, int changeAmount, string source) => AdjustMartialMerit(martialMeritAmount, changeAmount, source);
 	// Nghiệp vụ: gửi thông báo thay đổi số lượng võ huân cho người chơi.
 	public void SendMartialMeritConsumptionPrompt(int amount, int increase, string source) => 武勋消耗提示(amount, increase, source);
 	// wrapper tương thích cho API lưu dữ liệu sư đồ legacy.
