@@ -5520,6 +5520,11 @@ Exit criteria:
 - Scope: renamed timer/deadline/countdown state in `红包雨系统` and `比武泡点系统`; renamed score map, four timers and three time fields in `帮派战_门战`.
 - Compatibility: retained Chinese class/callback APIs, timer intervals/order, event messages, packet/protocol, SQL/schema and Lua exports.
 - Verification: audited old-name residue, score-map mapping, timer disposal lifecycle, callback overloads and paired Debug|x86 builds.
+### GS Wedding timer state canonicalization I
+
+- Scope: renamed 12 internal ceremony timer fields in `Wedding` to English and migrated all lifecycle callers; retained existing English timer properties as the stable internal access surface.
+- Compatibility: retained Chinese callback wrappers, ceremony messages, timer intervals/order, packet/protocol, SQL/schema and Lua exports.
+- Verification: audited property-to-field mapping, wrapper direction, overloads, substring collisions, timer disposal lifecycle and paired Debug|x86 builds.
 ### GS blood guild-war and martial blood-war timer state canonicalization I
 
 - Scope: renamed preparation/battle timers and deadlines in `帮派战_血战`; renamed preparation, round, break and end timers/deadlines in `武林血战`, with Vietnamese comments beside every new English field.

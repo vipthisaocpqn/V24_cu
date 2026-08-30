@@ -42,58 +42,70 @@ public class Wedding : IDisposable
 	// Nghiệp vụ: bước hiện tại trong tiến trình điều phối lễ cưới.
 	public int CeremonyStage { get => 婚礼进程; set => 婚礼进程 = value; }
 
-	private readonly System.Timers.Timer 准备计时器;
+	// Nghiệp vụ: định thời gian cho người chơi đăng ký nghi lễ.
+	private readonly System.Timers.Timer _preparationTimer;
 
-	private System.Timers.Timer 开始计时器;
+	// Nghiệp vụ: định thời điểm bắt đầu nghi lễ cưới.
+	private System.Timers.Timer _ceremonyStartTimer;
 
 	private System.Timers.Timer _bride入场计时器;
 
-	private System.Timers.Timer 致辞计时器;
+	// Nghiệp vụ: điều phối phần phát biểu trong nghi lễ.
+	private System.Timers.Timer _speechTimer;
 
-	private System.Timers.Timer 提问_bride计时器;
+	// Nghiệp vụ: điều phối câu hỏi dành cho cô dâu.
+	private System.Timers.Timer _brideQuestionTimer;
 
-	private System.Timers.Timer 提问_groom计时器;
+	// Nghiệp vụ: điều phối câu hỏi dành cho chú rể.
+	private System.Timers.Timer _groomQuestionTimer;
 
-	private System.Timers.Timer 回答结果计时器;
+	// Nghiệp vụ: xử lý thời hạn và kết quả trả lời.
+	private System.Timers.Timer _answerResultTimer;
 
-	private System.Timers.Timer 交换戒指计时器;
+	// Nghiệp vụ: điều phối nghi thức trao nhẫn.
+	private System.Timers.Timer _ringExchangeTimer;
 
-	private System.Timers.Timer 酬谢嘉宾计时器;
+	// Nghiệp vụ: điều phối phần cảm ơn khách mời.
+	private System.Timers.Timer _guestThankYouTimer;
 
-	private System.Timers.Timer 结束计时器1;
+	// Nghiệp vụ: kết thúc giai đoạn đầu của nghi lễ.
+	private System.Timers.Timer _ceremonyEndTimer1;
 
-	private System.Timers.Timer 结束计时器2;
+	// Nghiệp vụ: kết thúc giai đoạn giữa của nghi lễ.
+	private System.Timers.Timer _ceremonyEndTimer2;
 
-	private System.Timers.Timer 结束计时器3;
+	// Nghiệp vụ: kết thúc giai đoạn cuối của nghi lễ.
+	private System.Timers.Timer _ceremonyEndTimer3;
 
-	private readonly System.Timers.Timer 结束计时器4;
+	// Nghiệp vụ: theo dõi toàn bộ thời lượng phiên cưới.
+	private readonly System.Timers.Timer _fullCeremonyTimer;
 
 	// Nghiệp vụ: timer chuẩn bị cho người chơi đăng ký nghi lễ.
-	public System.Timers.Timer PreparationTimer => 准备计时器;
+	public System.Timers.Timer PreparationTimer => _preparationTimer;
 	// Nghiệp vụ: timer bắt đầu nghi lễ cưới.
-	public System.Timers.Timer StartCeremonyTimer { get => 开始计时器; set => 开始计时器 = value; }
+	public System.Timers.Timer StartCeremonyTimer { get => _ceremonyStartTimer; set => _ceremonyStartTimer = value; }
 	// Nghiệp vụ: timer điều phối cô dâu tiến vào lễ đường.
 	public System.Timers.Timer BrideEntranceTimer { get => _bride入场计时器; set => _bride入场计时器 = value; }
 	// Nghiệp vụ: timer điều phối phần phát biểu trong nghi lễ.
-	public System.Timers.Timer SpeechTimer { get => 致辞计时器; set => 致辞计时器 = value; }
+	public System.Timers.Timer SpeechTimer { get => _speechTimer; set => _speechTimer = value; }
 	// Nghiệp vụ: timer đặt câu hỏi cho cô dâu.
-	public System.Timers.Timer BrideQuestionTimer { get => 提问_bride计时器; set => 提问_bride计时器 = value; }
+	public System.Timers.Timer BrideQuestionTimer { get => _brideQuestionTimer; set => _brideQuestionTimer = value; }
 	// Nghiệp vụ: timer đặt câu hỏi cho chú rể.
-	public System.Timers.Timer GroomQuestionTimer { get => 提问_groom计时器; set => 提问_groom计时器 = value; }
+	public System.Timers.Timer GroomQuestionTimer { get => _groomQuestionTimer; set => _groomQuestionTimer = value; }
 	// Nghiệp vụ: timer xử lý kết quả trả lời trong nghi lễ.
-	public System.Timers.Timer AnswerResultTimer { get => 回答结果计时器; set => 回答结果计时器 = value; }
+	public System.Timers.Timer AnswerResultTimer { get => _answerResultTimer; set => _answerResultTimer = value; }
 	// Nghiệp vụ: timer điều phối nghi thức trao nhẫn.
-	public System.Timers.Timer RingExchangeTimer { get => 交换戒指计时器; set => 交换戒指计时器 = value; }
+	public System.Timers.Timer RingExchangeTimer { get => _ringExchangeTimer; set => _ringExchangeTimer = value; }
 	// Nghiệp vụ: timer điều phối phần cảm ơn khách mời.
-	public System.Timers.Timer GuestThankYouTimer { get => 酬谢嘉宾计时器; set => 酬谢嘉宾计时器 = value; }
+	public System.Timers.Timer GuestThankYouTimer { get => _guestThankYouTimer; set => _guestThankYouTimer = value; }
 	// Nghiệp vụ: timer kết thúc giai đoạn đầu của nghi lễ.
-	public System.Timers.Timer CeremonyEndTimer1 { get => 结束计时器1; set => 结束计时器1 = value; }
+	public System.Timers.Timer CeremonyEndTimer1 { get => _ceremonyEndTimer1; set => _ceremonyEndTimer1 = value; }
 	// Nghiệp vụ: timer kết thúc giai đoạn giữa của nghi lễ.
-	public System.Timers.Timer CeremonyEndTimer2 { get => 结束计时器2; set => 结束计时器2 = value; }
+	public System.Timers.Timer CeremonyEndTimer2 { get => _ceremonyEndTimer2; set => _ceremonyEndTimer2 = value; }
 	// Nghiệp vụ: timer kết thúc giai đoạn cuối của nghi lễ.
-	public System.Timers.Timer CeremonyEndTimer3 { get => 结束计时器3; set => 结束计时器3 = value; }
+	public System.Timers.Timer CeremonyEndTimer3 { get => _ceremonyEndTimer3; set => _ceremonyEndTimer3 = value; }
 	// Nghiệp vụ: timer theo dõi toàn bộ thời lượng phiên cưới.
-	public System.Timers.Timer FullCeremonyTimer => 结束计时器4;
+	public System.Timers.Timer FullCeremonyTimer => _fullCeremonyTimer;
 
 	public Wedding(Players groom, Players bride, int mapId, int mode)
 	{
@@ -115,13 +127,13 @@ public class Wedding : IDisposable
 			break;
 		}
 		kssj = DateTime.Now.AddMinutes(10.0);
-		准备计时器 = new System.Timers.Timer(60000.0);
-		准备计时器.Elapsed += HandlePreparationTimeout;
-		准备计时器.Enabled = true;
-		准备计时器.AutoReset = true;
+		_preparationTimer = new System.Timers.Timer(60000.0);
+		_preparationTimer.Elapsed += HandlePreparationTimeout;
+		_preparationTimer.Enabled = true;
+		_preparationTimer.AutoReset = true;
 		HandlePreparationTimeout(null, null);
 		整场结束时间 = DateTime.Now.AddMinutes(30.0);
-		结束计时器4 = new System.Timers.Timer(60000.0);
+		_fullCeremonyTimer = new System.Timers.Timer(60000.0);
 		FullCeremonyTimer.Elapsed += EndWedding;
 		FullCeremonyTimer.Enabled = true;
 		FullCeremonyTimer.AutoReset = true;
@@ -293,9 +305,9 @@ public class Wedding : IDisposable
 			}
 			if (!是否在线())
 			{
-				准备计时器.Enabled = false;
-				准备计时器.Close();
-				准备计时器.Dispose();
+				_preparationTimer.Enabled = false;
+				_preparationTimer.Close();
+				_preparationTimer.Dispose();
 				kssjgj = DateTime.Now.AddSeconds(9.0);
 				CeremonyEndTimer1 = new System.Timers.Timer(3000.0);
 				CeremonyEndTimer1.Elapsed += HandleWeddingTimer1;
@@ -334,9 +346,9 @@ public class Wedding : IDisposable
 			_groom.SendSystemMessage("仪式正式开始 婚礼进行期间请停止外挂，切勿操作鼠标和键盘。", 6, "月下老人");
 			_bride.SendSystemMessage("仪式正式开始 婚礼进行期间请停止外挂，切勿操作鼠标和键盘。", 6, "月下老人");
 			CeremonyStage = 1;
-			准备计时器.Enabled = false;
-			准备计时器.Close();
-			准备计时器.Dispose();
+			_preparationTimer.Enabled = false;
+			_preparationTimer.Close();
+			_preparationTimer.Dispose();
 			kssjgj = DateTime.Now.AddSeconds(num2);
 			StartCeremonyTimer = new System.Timers.Timer(5000.0);
 			StartCeremonyTimer.Elapsed += HandleStartTimeout;
@@ -1040,11 +1052,11 @@ public class Wedding : IDisposable
 			_bride.WeddingMapId = 0;
 			_bride.婚礼入场券 = 0;
 			_bride.WeddingMode = 0;
-			if (准备计时器 != null)
+			if (_preparationTimer != null)
 			{
-				准备计时器.Enabled = false;
-				准备计时器.Close();
-				准备计时器.Dispose();
+				_preparationTimer.Enabled = false;
+				_preparationTimer.Close();
+				_preparationTimer.Dispose();
 			}
 			if (StartCeremonyTimer != null)
 			{

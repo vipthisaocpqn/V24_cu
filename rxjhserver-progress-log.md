@@ -2686,3 +2686,4 @@ GS world-boss and Fumo-instance timer state canonicalization I: renamed instance
 GS Ice-Palace, Brawl and RPS timer state canonicalization I: renamed instance timers/deadlines/countdowns to English backing state; retained Chinese callbacks and paired builds passed.
 GS red-packet, arena and guild-war timer state canonicalization I: renamed timer/deadline/countdown and guild-war score/time backing state; retained Chinese callbacks and paired builds passed.
 GS blood guild-war and martial blood-war timer state canonicalization I: renamed preparation/battle and round/break/end timer state in `帮派战_血战` and `武林血战`; restored and audited Chinese callback wrappers and messages; paired GS/LS Debug|x86 builds passed.
+GS Wedding timer state canonicalization I: renamed 12 internal ceremony timer fields to English, preserved Chinese callbacks/messages and existing English properties; paired GS/LS Debug|x86 builds passed.
