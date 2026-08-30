@@ -5389,3 +5389,8 @@ Exit criteria:
 - Scope: added 20 English properties for player shop, notification, combat-skill, event, trade and robot-target state.
 - Compatibility: preserved the original Chinese public fields and their storage; no packet/reflection fields, protocol commands, SQL/schema or Lua exports were changed.
 - Verification: property collision/recursion audit and paired Debug|x86 builds passed.
+### GS robot target caller migration I
+
+- Scope: migrated the robot shopping target workflow to `RobotTargetX` and `RobotTargetY` for target initialization, distance calculation and movement dispatch.
+- Compatibility: retained the original Chinese fields and English alias mapping; robot coordinates, movement timing and packet behavior are unchanged.
+- Verification: caller residue, type mapping, alias recursion/collision and paired Debug|x86 builds passed.

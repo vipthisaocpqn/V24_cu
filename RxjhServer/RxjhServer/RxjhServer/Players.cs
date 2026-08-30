@@ -34556,8 +34556,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				return;
 			}
-			假人本次目标X = 0f;
-			假人本次目标Y = 0f;
+			RobotTargetX = 0f;
+			RobotTargetY = 0f;
 			内挂自动轻功();
 			int num2 = base.NhanVatToaDo_BanDo;
 			int num3 = 0;
@@ -34581,14 +34581,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				num4 = random2.Next(-1800, 1831);
 			}
 			num = 5;
-			假人本次目标X = num3;
-			假人本次目标Y = num4;
-			float num5 = (int)base.NhanVatToaDo_X - (int)假人本次目标X;
-			float num6 = (int)base.NhanVatToaDo_Y - (int)假人本次目标Y;
+			RobotTargetX = num3;
+			RobotTargetY = num4;
+			float num5 = (int)base.NhanVatToaDo_X - (int)RobotTargetX;
+			float num6 = (int)base.NhanVatToaDo_Y - (int)RobotTargetY;
 			double num7 = (int)Math.Sqrt((double)num5 * (double)num5 + (double)num6 * (double)num6);
 			if ((double)(int)num7 > 200.0)
 			{
-				MoveRobot(假人本次目标X, 假人本次目标Y, (int)num7);
+				MoveRobot(RobotTargetX, RobotTargetY, (int)num7);
 				return;
 			}
 			num = 10;
@@ -34633,9 +34633,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	{
 		try
 		{
-			float num = 假人本次目标X - base.NhanVatToaDo_X;
-			float num2 = 假人本次目标Y - base.NhanVatToaDo_Y;
-			double num3 = Math.Atan2(假人本次目标Y - base.NhanVatToaDo_Y, 假人本次目标X - base.NhanVatToaDo_X) * 380.0 / Math.PI;
+			float num = RobotTargetX - base.NhanVatToaDo_X;
+			float num2 = RobotTargetY - base.NhanVatToaDo_Y;
+			double num3 = Math.Atan2(RobotTargetY - base.NhanVatToaDo_Y, RobotTargetX - base.NhanVatToaDo_X) * 380.0 / Math.PI;
 			当前移动距离 = (float)Math.Sqrt(num * num + num2 * num2);
 			float 速度 = 0.4811111f;
 			float 速度2 = 0.48f;
@@ -34647,8 +34647,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			CalculateRobotMovementSpeed(lx, out 速度, out 速度2);
 			if (当前移动距离 == 0.0)
 			{
-				x = 假人本次目标X;
-				y = 假人本次目标Y;
+				x = RobotTargetX;
+				y = RobotTargetY;
 				距离 = 0;
 			}
 			else
@@ -34666,8 +34666,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					行走状态id = 3;
 				}
-				x = 假人本次目标X;
-				y = 假人本次目标Y;
+				x = RobotTargetX;
+				y = RobotTargetY;
 				当前移动距离 = 0.0;
 				if (AutoCoordinateTimer != null)
 				{
