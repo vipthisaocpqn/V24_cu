@@ -84594,7 +84594,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
     // Nghiệp vụ: Trao thưởng cấp độ cho nhân vật bot theo workflow gameplay.
     public void 假人冲级奖励() => GrantBotLevelingRewardCore();
     // wrapper tương thích cho API tiền tệ cửa hàng legacy.
-    public void 查百宝阁元宝数() => QueryCashShopCurrencyCore();
+    // wrapper tương thích cho API Chinese truy vấn nguyên bảo web shop.
+    public void 查百宝阁元宝数() => QueryCashShopCurrency();
     // wrapper tương thích cho API xếp hạng nạp tiền legacy.
     // Nghiệp vụ: Cập nhật bảng xếp hạng nạp tiền trong game.
     public void 充值入排行榜() => UpdateRechargeRankingsCore();

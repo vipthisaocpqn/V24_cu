@@ -28,11 +28,14 @@ public interface ICompetitionPlayer
 
 	int ExtremeArenaPoints { get; set; }
 
-	void 系统提示(string msg, int msgType, string name);
+	// Nghiệp vụ: gửi thông báo nghiệp vụ tới giao diện người chơi trong cuộc thi.
+	void SendSystemMessage(string msg, int msgType, string name);
 
-	void 移动(float x, float y, float z, int map);
+	// Nghiệp vụ: di chuyển nhân vật tới vị trí event được chỉ định.
+	void MoveCharacter(float x, float y, float z, int map);
 
-	void 设置任务物品(int 物品ID, int 物品数量);
+	// Nghiệp vụ: cấp hoặc cập nhật vật phẩm nhiệm vụ cho nhân vật.
+	void SetQuestItem(int itemId, int itemQuantity);
 
 	void ExtremeArenaxeviveInPlace();
 

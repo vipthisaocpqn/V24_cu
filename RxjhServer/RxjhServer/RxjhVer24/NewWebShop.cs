@@ -382,7 +382,7 @@ internal class NewWebShop : INewWebShopService
 				packetDataWriteStream.Write1(0);
 				SendFullPacket(user, packetDataWriteStream, 213, 0);
 			}
-			user.查百宝阁元宝数();
+			user.QueryCashShopCurrency();
 		}
 	}
 

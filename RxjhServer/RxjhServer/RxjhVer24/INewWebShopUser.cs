@@ -12,7 +12,8 @@ public interface INewWebShopUser
 
 	int FLD_xXPIONTX { get; }
 
-	void 查百宝阁元宝数();
+	// Nghiệp vụ: truy vấn số nguyên bảo hiện có để xử lý giao dịch web shop.
+	void QueryCashShopCurrency();
 
 	bool CheckSingleItemBackpackSpace(INewWebShopSaleItem saleItem, int count);
 

@@ -85,13 +85,13 @@ internal class ExtremeArena : ICompetitionServeice
 			}
 			foreach (ExtremeArenaParticipant value in _participants.Values)
 			{
-				value.Player.系统提示("[" + participant.Name + "]在竞赛中被淘汰了", 10, "极限比武台");
+				value.Player.SendSystemMessage("[" + participant.Name + "]在竞赛中被淘汰了", 10, "极限比武台");
 			}
 			int points = 5;
 			int stampCount = 5;
 			participant.Player.ExtremeArenaSetxewards(0, participant.TotalDamage, participant.KillCount, participant.DeathCount, _participantCount, ref points, ref stampCount);
 			participant.Player.ExtremeArenaPoints -= points;
-			participant.Player.设置任务物品(900000842, stampCount);
+			participant.Player.SetQuestItem(900000842, stampCount);
 			CompetitionOpShowAnimationToParticipants(participant, isVictory: false, points);
 		}
 	}
@@ -131,7 +131,7 @@ internal class ExtremeArena : ICompetitionServeice
 					int stampCount = 5;
 					value.Player.ExtremeArenaSetxewards(1, value.TotalDamage, value.KillCount, value.DeathCount, _participantCount, ref points, ref stampCount);
 					value.Player.ExtremeArenaPoints += points;
-					value.Player.设置任务物品(900000842, stampCount);
+					value.Player.SetQuestItem(900000842, stampCount);
 					CompetitionOpShowAnimationToParticipants(value, isVictory: true, points);
 				}
 				else
@@ -140,18 +140,18 @@ internal class ExtremeArena : ICompetitionServeice
 					int stampCount2 = 5;
 					value.Player.ExtremeArenaSetxewards(0, value.TotalDamage, value.KillCount, value.DeathCount, _participantCount, ref points2, ref stampCount2);
 					value.Player.ExtremeArenaPoints -= points2;
-					value.Player.设置任务物品(900000842, stampCount2);
+					value.Player.SetQuestItem(900000842, stampCount2);
 					CompetitionOpShowAnimationToParticipants(value, isVictory: false, points2);
 				}
 				if (_victoryAppearedName != null)
 				{
-					value.Player.系统提示("[" + _victoryAppearedName + "]在竞赛中取得了胜利, 恭喜!", 10, "极限比武台");
+					value.Player.SendSystemMessage("[" + _victoryAppearedName + "]在竞赛中取得了胜利, 恭喜!", 10, "极限比武台");
 				}
 				else
 				{
-					value.Player.系统提示("本场未决出胜者, 所有参赛者判负", 10, "极限比武台");
+					value.Player.SendSystemMessage("本场未决出胜者, 所有参赛者判负", 10, "极限比武台");
 				}
-				value.Player.系统提示(judgmentExplanation + ")", 10, "(判决说明");
+				value.Player.SendSystemMessage(judgmentExplanation + ")", 10, "(判决说明");
 			}
 		}
 	}
@@ -215,7 +215,7 @@ internal class ExtremeArena : ICompetitionServeice
 				{
 					foreach (ExtremeArenaParticipant value2 in _participants.Values)
 					{
-						value2.Player.系统提示("[" + value2.Name + "]已确认前往等待区域", 10, "极限比武台");
+						value2.Player.SendSystemMessage("[" + value2.Name + "]已确认前往等待区域", 10, "极限比武台");
 					}
 				}
 				else
@@ -242,7 +242,7 @@ internal class ExtremeArena : ICompetitionServeice
 			{
 				foreach (ExtremeArenaParticipant value2 in _participants.Values)
 				{
-					value2.Player.系统提示("[" + item + "]因未到场而被判定为放弃参赛", 10, "极限比武台");
+					value2.Player.SendSystemMessage("[" + item + "]因未到场而被判定为放弃参赛", 10, "极限比武台");
 				}
 			}
 			foreach (string item2 in list)
@@ -265,15 +265,15 @@ internal class ExtremeArena : ICompetitionServeice
 				int num = _participants.Count - _maxParticipantCount;
 				for (int i = num; i < list2.Count; i++)
 				{
-					_participants[list2[i]].Player.系统提示("因参赛人数超限, 报名时间靠后的玩家已无法参赛", 10, "极限比武台");
+					_participants[list2[i]].Player.SendSystemMessage("因参赛人数超限, 报名时间靠后的玩家已无法参赛", 10, "极限比武台");
 					_participants.Remove(list2[i]);
 				}
 			}
 			_participantCount = _participants.Count;
 			foreach (ExtremeArenaParticipant value4 in _participants.Values)
 			{
-				value4.Player.移动(120f, 0f, 15f, 45001);
-				value4.Player.系统提示($"竞赛即将开始, 本场共有{_participantCount}人参赛, 请准备迎战", 10, "极限比武台");
+				value4.Player.MoveCharacter(120f, 0f, 15f, 45001);
+				value4.Player.SendSystemMessage($"竞赛即将开始, 本场共有{_participantCount}人参赛, 请准备迎战", 10, "极限比武台");
 			}
 		}
 	}
@@ -351,7 +351,7 @@ internal class ExtremeArena : ICompetitionServeice
 		{
 			if (participant.Player.NhanVatToaDo_BanDo == 45001)
 			{
-				participant.Player.移动(-4f, -60f, 15f, 1201);
+			participant.Player.MoveCharacter(-4f, -60f, 15f, 1201);
 			}
 		}
 	}
@@ -587,7 +587,7 @@ internal class ExtremeArena : ICompetitionServeice
 				{
 					foreach (ExtremeArenaParticipant value2 in _participants.Values)
 					{
-						value2.Player.系统提示("[" + value.Name + "]因退出游戏而被判定为放弃参赛", 10, "极限比武台");
+						value2.Player.SendSystemMessage("[" + value.Name + "]因退出游戏而被判定为放弃参赛", 10, "极限比武台");
 					}
 					return;
 				}
@@ -597,14 +597,14 @@ internal class ExtremeArena : ICompetitionServeice
 				_participants.Remove(value.Name);
 				foreach (ExtremeArenaParticipant value3 in _participants.Values)
 				{
-					value3.Player.系统提示("[" + value.Name + "]因在竞赛过程中退出游戏而被判负", 10, "极限比武台");
+					value3.Player.SendSystemMessage("[" + value.Name + "]因在竞赛过程中退出游戏而被判负", 10, "极限比武台");
 				}
 				int points = 5;
 				int stampCount = 5;
 				value.Player.ExtremeArenaSetxewards(0, value.TotalDamage, value.KillCount, value.DeathCount, _participantCount, ref points, ref stampCount);
 				value.Player.ExtremeArenaPoints -= points;
-				value.Player.设置任务物品(900000842, stampCount);
-				value.Player.移动(-4f, -60f, 15f, 1201);
+				value.Player.SetQuestItem(900000842, stampCount);
+				value.Player.MoveCharacter(-4f, -60f, 15f, 1201);
 				if (value.Player.ExtremeArenaIsDeath)
 				{
 					value.Player.ExtremeArenaxeviveInPlace();
@@ -618,9 +618,9 @@ internal class ExtremeArena : ICompetitionServeice
 			_participants.Remove(value.Name);
 			foreach (ExtremeArenaParticipant value4 in _participants.Values)
 			{
-				value4.Player.系统提示("[" + value.Name + "]已确认退场", 10, "极限比武台");
+				value4.Player.SendSystemMessage("[" + value.Name + "]已确认退场", 10, "极限比武台");
 			}
-			value.Player.移动(-4f, -60f, 15f, 1201);
+			value.Player.MoveCharacter(-4f, -60f, 15f, 1201);
 			if (value.Player.ExtremeArenaIsDeath)
 			{
 				value.Player.ExtremeArenaxeviveInPlace();
@@ -642,13 +642,13 @@ internal class ExtremeArena : ICompetitionServeice
 				_participants.Remove(value.Name);
 				foreach (ExtremeArenaParticipant value2 in _participants.Values)
 				{
-					value2.Player.系统提示("[" + value.Name + "]因在竞赛过程中离开场地而被判负", 10, "极限比武台");
+					value2.Player.SendSystemMessage("[" + value.Name + "]因在竞赛过程中离开场地而被判负", 10, "极限比武台");
 				}
 				int points = 5;
 				int stampCount = 5;
 				value.Player.ExtremeArenaSetxewards(0, value.TotalDamage, value.KillCount, value.DeathCount, _participantCount, ref points, ref stampCount);
 				value.Player.ExtremeArenaPoints -= points;
-				value.Player.设置任务物品(900000842, stampCount);
+				value.Player.SetQuestItem(900000842, stampCount);
 				value.Player.SendFullPacket(ExtremeArenaPacketFactory.SpMessageUpdateReviveCountStatus(value.Player.ID_ToanServerCuaNhanVat, 0, isShow: false));
 				if (value.Player.ExtremeArenaIsDeath)
 				{
@@ -663,7 +663,7 @@ internal class ExtremeArena : ICompetitionServeice
 			_participants.Remove(value.Name);
 			foreach (ExtremeArenaParticipant value3 in _participants.Values)
 			{
-				value3.Player.系统提示("[" + value.Name + "]已确认退场", 10, "极限比武台");
+				value3.Player.SendSystemMessage("[" + value.Name + "]已确认退场", 10, "极限比武台");
 			}
 			value.Player.SendFullPacket(ExtremeArenaPacketFactory.SpMessageUpdateReviveCountStatus(value.Player.ID_ToanServerCuaNhanVat, 0, isShow: false));
 			if (value.Player.ExtremeArenaIsDeath)
@@ -736,7 +736,7 @@ internal class ExtremeArena : ICompetitionServeice
 			player.SendFullPacket(ExtremeArenaPacketFactory.SpMessageRegistrationSuccessful());
 			foreach (ExtremeArenaParticipant value in _participants.Values)
 			{
-				value.Player.系统提示($"欢迎[{player.UserName}]参加本次竞赛, 目前已有{_participants.Count}人参加", 10, "极限比武台");
+				value.Player.SendSystemMessage($"欢迎[{player.UserName}]参加本次竞赛, 目前已有{_participants.Count}人参加", 10, "极限比武台");
 			}
 		}
 	}
@@ -748,7 +748,7 @@ internal class ExtremeArena : ICompetitionServeice
 			if (_isxegistrationOpen && player.Player_Level >= 130 && player.Player_WuXun >= 10000 && !_participants.ContainsKey(player.UserName) && !_rejecteds.Contains(player.UserName))
 			{
 				_rejecteds.Add(player.UserName);
-				player.系统提示("如果不小心拒绝参赛邀请, 可以到泫勃派找天云岳申请参加", 10, "极限比武台");
+				player.SendSystemMessage("如果不小心拒绝参赛邀请, 可以到泫勃派找天云岳申请参加", 10, "极限比武台");
 			}
 		}
 	}
@@ -761,10 +761,10 @@ internal class ExtremeArena : ICompetitionServeice
 			{
 				return;
 			}
-			value.Player.移动(-4f, -60f, 15f, 1201);
+			value.Player.MoveCharacter(-4f, -60f, 15f, 1201);
 			foreach (ExtremeArenaParticipant value2 in _participants.Values)
 			{
-				value2.Player.系统提示("[" + value.Name + "]已确认前往等待区域", 10, "极限比武台");
+				value2.Player.SendSystemMessage("[" + value.Name + "]已确认前往等待区域", 10, "极限比武台");
 			}
 		}
 	}
@@ -776,7 +776,7 @@ internal class ExtremeArena : ICompetitionServeice
 			if (_participants.TryGetValue(player.UserName, out var value) && value.Player.NhanVatToaDo_BanDo == 45001 && !(DateTime.Now.Subtract(value.xemindExitTime).TotalSeconds >= 10.0))
 			{
 				value.xemindExitTime = DateTime.MaxValue;
-				value.Player.移动(-4f, -60f, 15f, 1201);
+				value.Player.MoveCharacter(-4f, -60f, 15f, 1201);
 			}
 		}
 	}

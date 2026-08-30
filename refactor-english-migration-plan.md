@@ -5698,6 +5698,12 @@ Exit criteria:
 - Scope: migrated the remaining 9 verified callers for PVP power icons, star-set calculation and QiGong refresh in `Players`, `PlayersBes` and the item tool.
 - Compatibility: preserved Chinese implementations/wrappers, numeric values, item behavior, packet payloads, SQL/schema and Lua exports.
 - Verification: treated as a follow-up to the prior 20+ caller batch; audited residue, wrapper direction, overloads and paired Debug|x86 builds.
+
+### GS competition/web-shop interface canonicalization I
+
+- Scope: changed `ICompetitionPlayer` and `INewWebShopUser` contracts to English for system messages, movement, quest items and cash-shop currency; migrated Extreme Arena and web-shop callers.
+- Compatibility: retained Chinese class methods as compatibility entry points where required; preserved competition text, item IDs, coordinates, packet payloads/opcodes, SQL/schema and Lua exports.
+- Verification: audited interface implementation, overloads, wrapper direction, recursion, caller residue and paired Debug|x86 builds.
 ### LoginServer ticket red-text state canonicalization I
 
 - Scope: introduced English canonical storage/property `TicketRedTextEnabled` and migrated all four LoginServer runtime callers.
