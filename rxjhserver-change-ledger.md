@@ -3460,3 +3460,4 @@ Batch BZ: normalized English parameters in 21 GS Players quest, skill-book, acti
 Batch CA: normalized English parameters in 20 GS Players party, mentor, pet, guild and packet compatibility wrappers; preserved method names, packet payload/opcodes and Lua/API surfaces.
 Batch CB: normalized English parameters in 20 GS Players combat, quest, item, pet and crafting wrappers; preserved method names, packet payload/opcodes and Lua/API surfaces.
 Batch CC: normalized English parameters in 20 GS PlayersBes inventory, Qi Gong, equipment, PVP, resource and notification wrappers; preserved method names, packet payload/opcodes and Lua/API surfaces.
+Batch CD: normalized English parameters in 27 GS Players client notification, guild-war, countdown, enhancement-news and emote APIs; preserved method names, packet payload/opcodes and Lua/API surfaces.

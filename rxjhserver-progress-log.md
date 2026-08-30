@@ -3071,4 +3071,8 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 ### Entry 0YY - Batch CC
 - Normalized English parameters in 20 GS PlayersBes inventory, Qi Gong, equipment, PVP, resource and notification wrappers.
 - Preserved Chinese APIs, packet values/order, opcodes and Lua surfaces; paired build audit completed.
+
+### Entry 0YZ - Batch CD
+- Normalized English parameters in 27 GS Players client notification, guild-war, countdown, enhancement-news and emote APIs.
+- Preserved Chinese APIs, packet values/order, opcodes and Lua surfaces; caller, collision and paired GS/LS build audits passed.
 - Preserved drop/event values and protocol/data surfaces; caller residue and collision audits completed.

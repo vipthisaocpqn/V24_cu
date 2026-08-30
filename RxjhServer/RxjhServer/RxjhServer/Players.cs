@@ -12399,16 +12399,16 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
 	// Gửi thông báo yêu cầu tham gia chiến bang.
 // Nghiệp vụ: Gửi prompt phản hồi yêu cầu chiến bang hội.
-	public void SendGuildWarRequestPrompt(int id)
+	public void SendGuildWarRequestPrompt(int guildId)
 	{
-		SendGuildWarRequestPromptCore(id);
+		SendGuildWarRequestPromptCore(guildId);
 	}
 
 	// Nghiệp vụ: gửi phản hồi yêu cầu tham gia chiến tranh bang hội cho client.
-	public void SendGuildWarRequestPromptCore(int id)
+	public void SendGuildWarRequestPromptCore(int guildId)
 	{
 		byte[] array = Converter.hexStringToByte("AA5512003F003D10040004000000000000000000BE9A55AA");
-		Buffer.BlockCopy(BitConverter.GetBytes(id), 0, array, 10, 4);
+		Buffer.BlockCopy(BitConverter.GetBytes(guildId), 0, array, 10, 4);
 		Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
 		if (base.Client != null)
 		{
@@ -12417,16 +12417,16 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	}
 
 	// Gửi thông báo hủy yêu cầu chiến bang.
-	public void SendGuildWarCancelPrompt(int id)
+	public void SendGuildWarCancelPrompt(int guildId)
 	{
-		SendGuildWarCancelPromptCore(id);
+		SendGuildWarCancelPromptCore(guildId);
 	}
 
 	// Nghiệp vụ: gửi phản hồi hủy yêu cầu chiến tranh bang hội cho client.
-	public void SendGuildWarCancelPromptCore(int id)
+	public void SendGuildWarCancelPromptCore(int guildId)
 	{
 		byte[] array = Converter.hexStringToByte("AA5512003F003B10040001000000000000000000BE9A55AA");
-		Buffer.BlockCopy(BitConverter.GetBytes(id), 0, array, 10, 4);
+		Buffer.BlockCopy(BitConverter.GetBytes(guildId), 0, array, 10, 4);
 		Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
 		if (base.Client != null)
 		{
@@ -12472,17 +12472,17 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
 	// Gửi thông báo bắt đầu chiến bang.
 	// Nghiệp vụ: gửi prompt bắt đầu chiến tranh môn phái.
-	public void SendGuildWarStartPrompt(int state, int id)
+	public void SendGuildWarStartPrompt(int warState, int guildId)
 	{
-		SendGuildWarStartPromptCore(state, id);
+		SendGuildWarStartPromptCore(warState, guildId);
 	}
 
 	// Nghiệp vụ: bật hoặc tắt trạng thái chiến tranh bang hội và đồng bộ client.
 	// Nghiệp vụ: tạo packet lõi thông báo bắt đầu chiến tranh môn phái.
-	public void SendGuildWarStartPromptCore(int state, int id2)
+	public void SendGuildWarStartPromptCore(int warState, int guildId)
 	{
 		byte[] array = Converter.hexStringToByte("AA5510000000161002000100000000000000000055AA");
-		if (state == 1)
+		if (warState == 1)
 		{
 			base.CheDoPKCuaNhanVat = 2;
 			array[11] = 2;
@@ -12499,8 +12499,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			base.Client.Send(array, array.Length);
 		}
 		byte[] array2 = Converter.hexStringToByte("AA5542003B022C0134000100010013195D00821B5D0000000000000000000000000000000000000000000000000000000000000000000E020000DB0100000000000055AA");
-		Buffer.BlockCopy(BitConverter.GetBytes(state), 0, array2, 10, 2);
-		Buffer.BlockCopy(BitConverter.GetBytes(id2), 0, array2, 14, 4);
+		Buffer.BlockCopy(BitConverter.GetBytes(warState), 0, array2, 10, 2);
+		Buffer.BlockCopy(BitConverter.GetBytes(guildId), 0, array2, 14, 4);
 		Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array2, 4, 2);
 		if (base.Client != null)
 		{
@@ -12970,20 +12970,20 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
 	// Gửi trạng thái đếm ngược sự kiện tới client.
 	// Nghiệp vụ: gửi đồng hồ đếm ngược hệ thống tới client.
-	public void SendSystemCountdown(int state, int duration)
+	public void SendSystemCountdown(int countdownState, int durationSeconds)
 	{
-		SendSystemCountdownCore(state, duration);
+		SendSystemCountdownCore(countdownState, durationSeconds);
 	}
 
 	// Nghiệp vụ: gửi và cập nhật trạng thái đếm ngược hệ thống cho client.
 	// Nghiệp vụ: tạo packet lõi cho đồng hồ đếm ngược hệ thống.
-	public void SendSystemCountdownCore(int id, int id2)
+	public void SendSystemCountdownCore(int countdownState, int durationSeconds)
 	{
 		try
 		{
 			byte[] array = Converter.hexStringToByte("AA552E000F2713222000090001000B000000010000000C0000002101000000000000000000000000000000000000000002EE55AA");
-			Buffer.BlockCopy(BitConverter.GetBytes(id), 0, array, 12, 1);
-			Buffer.BlockCopy(BitConverter.GetBytes(id2), 0, array, 26, 2);
+			Buffer.BlockCopy(BitConverter.GetBytes(countdownState), 0, array, 12, 1);
+			Buffer.BlockCopy(BitConverter.GetBytes(durationSeconds), 0, array, 26, 2);
 			Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
 			if (base.Client != null)
 			{
@@ -16217,15 +16217,15 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	}
 
 	// Gửi thông báo cường hóa vật phẩm tới hệ thống thông báo server.
-	public void SendEnhancementNews(string playerName, int enhancementStage, byte[] itemId, int faction, int type)
+	public void SendEnhancementNews(string playerName, int enhancementStage, byte[] itemGlobalId, int factionId, int newsType)
 	{
-		发送快报(playerName, enhancementStage, itemId, faction, type);
+		发送快报(playerName, enhancementStage, itemGlobalId, factionId, newsType);
 	}
 
 	// Gửi thông báo kết quả cường hóa trang bị.
-	public void SendEnhancementNewsInternal(string characterName, int enhancementStage, byte[] pid, int characterFaction, int newsType)
+	public void SendEnhancementNewsInternal(string characterName, int enhancementStage, byte[] itemGlobalId, int characterFaction, int newsType)
 	{
-		string 人物名 = characterName; int 强化阶段 = enhancementStage; byte[] PID = pid; int 人物势力 = characterFaction; int 类型 = newsType;
+		string 人物名 = characterName; int 强化阶段 = enhancementStage; byte[] PID = itemGlobalId; int 人物势力 = characterFaction; int 类型 = newsType;
 		byte[] array = Converter.hexStringToByte("AA555E002C01005050000100000002000000000000000A000000C900000042EEF80500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000000008AF855AA");
 		byte[] bytes = Encoding.Default.GetBytes(人物名);
 		Buffer.BlockCopy(bytes, 0, array, 38, bytes.Length);
@@ -28838,15 +28838,15 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	}
 
 	// Nghiệp vụ: áp dụng hiệu ứng biểu cảm chó con cho nhân vật.
-	public static void ApplyCuteDogEmoteEffect(Players player, int pid, uint timestamp, int enabled)
+	public static void ApplyCuteDogEmoteEffect(Players player, int characterId, uint effectTimestamp, int isEnabled)
 	{
-		uint 时间 = timestamp; int 开关 = enabled;
+		uint 时间 = effectTimestamp; int 开关 = isEnabled;
 		DateTime date = DateTime.ParseExact(时间.ToString(), "yyMMddHHmm", CultureInfo.CurrentCulture);
 		long value = Convert.ToInt64(date.ToString("yyMMddHHmm"));
-		long value2 = Convert.ToInt64(得到萌犬表情开始时间(date, pid).ToString("yyMMddHHmm"));
+		long value2 = Convert.ToInt64(得到萌犬表情开始时间(date, characterId).ToString("yyMMddHHmm"));
 		发包类 发包类 = new 发包类();
 		发包类.Write4(1);
-		发包类.Write4(pid);
+		发包类.Write4(characterId);
 		发包类.Write4(0);
 		发包类.Write2(开关);
 		发包类.Write(1);
@@ -28984,10 +28984,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	}
 
 	// Nghiệp vụ: gửi packet biểu cảm chó con tới client.
-	public void SendCuteDogEmotePacket(int id)
+	public void SendCuteDogEmotePacket(int characterId)
 	{
 		byte[] array = Converter.hexStringToByte("AA55C4002C006600BC00190100000000000000000000000000000000000000000000000100000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055AA");
-		Buffer.BlockCopy(BitConverter.GetBytes(id), 0, array, 39, 1);
+		Buffer.BlockCopy(BitConverter.GetBytes(characterId), 0, array, 39, 1);
 		Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
 		if (base.Client != null)
 		{
