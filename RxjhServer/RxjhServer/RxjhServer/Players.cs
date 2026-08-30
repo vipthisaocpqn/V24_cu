@@ -83542,13 +83542,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		return value.FLD_SIDE != 0;
 	}
 
-	// Nghiệp vụ: thêm vật phẩm với thuộc tính, tiến hóa và thời hạn đầy đủ.
-	public void AddItemWithAttributes(int itemId, int position, int quantity, int attribute0, int attribute1, int attribute2, int attribute3, int attribute4, int primarySoul, int secondarySoul, int evolution, int divinePower, int isBound, int usageDays)
-	{
-		增加物品带属性(itemId, position, quantity, attribute0, attribute1, attribute2, attribute3, attribute4, primarySoul, secondarySoul, evolution, divinePower, isBound, usageDays);
-	}
-
-	public void 增加物品带属性(int 物品ID, int 位置, int 数量, int 物品属性0, int 物品属性1, int 物品属性2, int 物品属性3, int 物品属性4, int 初级附魂, int 中级附魂, int 进化, int 四神之力, int 绑定, int 使用天数)
+	// Tạo vật phẩm với thuộc tính, tiến hóa, sức mạnh tứ thần, khóa và thời hạn.
+	public void AddItemWithAttributes(int 物品ID, int 位置, int 数量, int 物品属性0, int 物品属性1, int 物品属性2, int 物品属性3, int 物品属性4, int 初级附魂, int 中级附魂, int 进化, int 四神之力, int 绑定, int 使用天数)
 	{
 		try
 		{
@@ -83629,6 +83624,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		{
 			Form1.WriteLine(1, "增加物品带属性出错1 [" + base.Userid + "][" + base.UserName + "] 位置[" + 位置 + "] 数量[" + 数量 + "]" + ex.Message);
 		}
+	}
+
+	// wrapper tương thích cho caller legacy thêm vật phẩm với sức mạnh tứ thần.
+	public void 增加物品带属性(int itemId, int position, int quantity, int attribute0, int attribute1, int attribute2, int attribute3, int attribute4, int primarySoul, int secondarySoul, int evolution, int divinePower, int isBound, int usageDays)
+	{
+		AddItemWithAttributes(itemId, position, quantity, attribute0, attribute1, attribute2, attribute3, attribute4, primarySoul, secondarySoul, evolution, divinePower, isBound, usageDays);
 	}
 
 	bool INewWebShopUser.CheckSingleItemBackpackSpace(INewWebShopSaleItem 商品, int 数量)

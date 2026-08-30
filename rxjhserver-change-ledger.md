@@ -3084,3 +3084,4 @@ GS inventory item-creation API canonicalization I: canonicalized the 13-argument
 GS gameplay random helper canonicalization I: moved random-range implementation to GetRandomNumber and preserved the Chinese wrapper; no protocol/SQL changes.
 GS trade-lock helper canonicalization I: canonicalized IsTradeItemLocked and IsItemJobLocked and migrated eight callers; preserved Chinese wrappers and trade/item packet contracts.
 GS warehouse workflow canonicalization I: canonicalized five warehouse operation/initialization APIs and preserved Chinese wrappers, warehouse packet layout and SQL behavior.
+GS inventory item-creation overload canonicalization II: canonicalized the 14-argument AddItemWithAttributes overload; preserved overload signature, item packet mapping, SQL and Chinese wrapper.

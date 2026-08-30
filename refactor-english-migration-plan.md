@@ -5209,3 +5209,8 @@ Exit criteria:
 - Scope: canonicalized five warehouse APIs: item operation plus personal, shared, companion and pet warehouse initialization.
 - Compatibility: Chinese entrypoints remain one-way `wrapper tương thích`; warehouse packet construction, item layout, SQL and database loading behavior remain unchanged.
 - Verification: 27 call/usage points, wrapper direction/recursion, overload/collision, comments and paired Debug|x86 builds passed.
+### GS inventory item-creation overload canonicalization II
+
+- Scope: canonicalized the 14-argument `AddItemWithAttributes` overload carrying divine-power data.
+- Compatibility: retained the Chinese overload as a one-way `wrapper tương thích`; overload separation from the 13-argument API, item mapping, packet bytes and SQL remain unchanged.
+- Verification: declaration/caller, overload collision, wrapper recursion and comment audit passed; paired Debug|x86 builds passed.

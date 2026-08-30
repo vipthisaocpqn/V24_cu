@@ -2623,3 +2623,4 @@ GS inventory item-creation API canonicalization I: canonicalized the 13-argument
 GS gameplay random helper canonicalization I: canonicalized GetRandomNumber and retained the Chinese compatibility wrapper; paired builds passed.
 GS trade-lock helper canonicalization I: two English implementations and eight migrated callers; Chinese wrappers retained; SQL/item-lock/packet contracts unchanged; paired builds passed.
 GS warehouse workflow canonicalization I: five warehouse APIs now use English implementations, 27 usages audited, Chinese wrappers preserved; packet/SQL contracts unchanged; paired builds passed.
+GS inventory item-creation overload canonicalization II: canonicalized the 14-argument divine-power overload and preserved its Chinese compatibility wrapper; overload audit and paired builds passed.
