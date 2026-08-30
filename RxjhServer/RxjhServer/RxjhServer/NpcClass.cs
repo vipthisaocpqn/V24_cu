@@ -2786,7 +2786,7 @@ public class NpcClass : IDisposable
 						{
 							World.天魔神宫占领者 = value.BangChuLienMinhMonPhai;
 							World.攻城战进程 = 2;
-							World.攻城.火龙之力释放 = false;
+							World.攻城.DragonPowerReleased = false;
 						}
 					}
 					else

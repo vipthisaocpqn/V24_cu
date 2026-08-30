@@ -42474,7 +42474,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					SendSystemMessage("攻城大门没有击破，无法攻击雕像。");
 					return false;
 				}
-				if (World.攻城.火龙之力释放 && (base.TenBangHoi != base.BangChuLienMinhMonPhai || base.CapDo_NhanVat_TrongBangHoi != 6))
+				if (World.攻城.DragonPowerReleased && (base.TenBangHoi != base.BangChuLienMinhMonPhai || base.CapDo_NhanVat_TrongBangHoi != 6))
 				{
 					SendSystemMessage("只有攻城队长才能攻击拥有火龙之力的守城雕像!");
 					return false;
@@ -53604,7 +53604,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					return;
 				}
 				num = 315;
-				发送攻城战剩余时间((int)攻城战.当前进程结束时间.Subtract(DateTime.Now).TotalSeconds);
+				发送攻城战剩余时间((int)攻城战.CurrentPhaseEndTime.Subtract(DateTime.Now).TotalSeconds);
 				SetPvpMode(2);
 				break;
 			case 22:
@@ -68866,7 +68866,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					SendPromptText("你是猴子请来的逗逼吧？守城人员不能攻击城门和守城雕像！");
 					break;
 				}
-				if (World.攻城.火龙之力释放 && (base.CapDo_NhanVat_TrongBangHoi != 6 || !(base.TenBangHoi == base.BangChuLienMinhMonPhai)))
+				if (World.攻城.DragonPowerReleased && (base.CapDo_NhanVat_TrongBangHoi != 6 || !(base.TenBangHoi == base.BangChuLienMinhMonPhai)))
 				{
 					SendPromptText("只有攻城队长才能攻击拥有火龙之力的守城雕像!");
 					break;
@@ -76191,23 +76191,23 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			bool flag = false;
 			if (base.CapDo_NhanVat_TrongBangHoi == 6 && base.BangChuLienMinhMonPhai == World.天魔神宫占领者)
 			{
-				if (World.攻城.守城雕像.IsPlayerWithinRange(100, this))
+				if (World.攻城.DefendingStatue.IsPlayerWithinRange(100, this))
 				{
-					if (!World.攻城.火龙之力释放)
+					if (!World.攻城.DragonPowerReleased)
 					{
 						flag = true;
-						World.攻城.守城雕像.BroadcastNpcStatusIcon(1);
+						World.攻城.DefendingStatue.BroadcastNpcStatusIcon(1);
 					}
-					World.攻城.火龙之力释放 = true;
+					World.攻城.DragonPowerReleased = true;
 				}
 				else
 				{
-					if (World.攻城.火龙之力释放)
+					if (World.攻城.DragonPowerReleased)
 					{
 						flag = true;
-						World.攻城.守城雕像.BroadcastNpcStatusIcon(0);
+						World.攻城.DefendingStatue.BroadcastNpcStatusIcon(0);
 					}
-					World.攻城.火龙之力释放 = false;
+					World.攻城.DragonPowerReleased = false;
 				}
 				if (!flag)
 				{
@@ -76216,7 +76216,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				string hex = "AA551A00150183031400040000000100000000000000000000000000000055AA";
 				byte[] array = Converter.hexStringToByte(hex);
 				Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
-				if (World.攻城.火龙之力释放)
+				if (World.攻城.DragonPowerReleased)
 				{
 					Buffer.BlockCopy(BitConverter.GetBytes(1), 0, array, 14, 1);
 				}
@@ -76235,11 +76235,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					return;
 				}
 			}
-			if (World.攻城.火龙之力释放)
+			if (World.攻城.DragonPowerReleased)
 			{
 				string hex2 = "AA551200E9478B100C0046050000E94700000100000055AA";
 				byte[] array2 = Converter.hexStringToByte(hex2);
-				Buffer.BlockCopy(BitConverter.GetBytes(World.攻城.守城雕像.FLD_INDEX), 0, array2, 14, 4);
+				Buffer.BlockCopy(BitConverter.GetBytes(World.攻城.DefendingStatue.FLD_INDEX), 0, array2, 14, 4);
 				Buffer.BlockCopy(BitConverter.GetBytes(1), 0, array2, 18, 4);
 				if (base.Client != null)
 				{

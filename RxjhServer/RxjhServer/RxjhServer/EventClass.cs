@@ -14,14 +14,21 @@ public class EventClass : IDisposable
 
 	private DateTime _battleStartDeadline;
 
-	public DateTime 势力战进行中结束时间;
+	// Nghiệp vụ: lưu thời điểm kết thúc giai đoạn chiến tranh thế lực.
+	public DateTime FactionWarActiveEndTime;
 
-	public int 势力战胜利状态;
+	// Nghiệp vụ: lưu trạng thái thắng/thua của chiến tranh thế lực.
+	public int FactionWarResultState;
 
 	// Nghiệp vụ: thời điểm kết thúc sự kiện chiến tranh thế lực đang chạy.
-	public DateTime FactionWarEndTime { get => 势力战进行中结束时间; set => 势力战进行中结束时间 = value; }
+	public DateTime FactionWarEndTime { get => FactionWarActiveEndTime; set => FactionWarActiveEndTime = value; }
 	// Nghiệp vụ: trạng thái thắng của phe trong sự kiện chiến tranh thế lực.
-	public int FactionWarVictoryState { get => 势力战胜利状态; set => 势力战胜利状态 = value; }
+	public int FactionWarVictoryState { get => FactionWarResultState; set => FactionWarResultState = value; }
+
+	// wrapper tương thích cho thời điểm kết thúc chiến tranh thế lực legacy.
+	public DateTime 势力战进行中结束时间 { get => FactionWarActiveEndTime; set => FactionWarActiveEndTime = value; }
+	// wrapper tương thích cho kết quả chiến tranh thế lực legacy.
+	public int 势力战胜利状态 { get => FactionWarResultState; set => FactionWarResultState = value; }
 
 	private System.Timers.Timer _factionTimer0;
 

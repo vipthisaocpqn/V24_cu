@@ -2707,3 +2707,4 @@ GS DB audit-log API caller canonicalization I: migrated 17 GS DB caller lines to
 GS Extreme Arena ranking model canonicalization I: migrated ranking initializers and packet readers to 10 English canonical properties; Chinese compatibility accessors and packet layout preserved; paired builds passed.
 GS robot-market model canonicalization I: migrated six robot-sale price/quantity properties and runtime callers to English canonical accessors; DB columns and Chinese compatibility accessors preserved; paired builds passed.
 GS event-ranking state canonicalization I: moved 10 `EventTopClass` fields to English backing state and retained Chinese compatibility accessors; paired builds passed.
+GS siege and faction-war state canonicalization I: added English canonical state for siege and faction-war runtime state while preserving Chinese compatibility accessors; paired builds passed.

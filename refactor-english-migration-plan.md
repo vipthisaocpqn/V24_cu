@@ -5625,6 +5625,11 @@ Exit criteria:
 - Scope: moved 10 `EventTopClass` ranking fields to English backing state and preserved English accessors for event consumers.
 - Compatibility: retained Chinese field names as `wrapper tương thích`; preserved event values, object shape and protocol consumers.
 - Verification: audited accessor direction, recursion, collision risk and paired Debug|x86 builds.
+### GS siege and faction-war state canonicalization I
+
+- Scope: added English canonical state for siege power/phase/occupier/statue and faction-war end/result state; migrated 25 internal/external state reads and writes where applicable.
+- Compatibility: retained Chinese accessors as `wrapper tương thích`; preserved event timing, NPC identity, command strings, packet layout, SQL/schema and Lua surfaces.
+- Verification: audited accessor direction, recursion, substring collisions, timer callbacks and paired Debug|x86 builds.
 ### LoginServer ticket red-text state canonicalization I
 
 - Scope: introduced English canonical storage/property `TicketRedTextEnabled` and migrated all four LoginServer runtime callers.
