@@ -51516,7 +51516,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					DanhSachTrangThaiThem.TryAdd(value.FLD_PID, value6);
 					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, 300000);
 					行走状态id = 2;
-					行走状态(array, 2);
+					UpdateCharacterMovementState(array, 2);
 				UpdateMovementSpeed();
 					break;
 				}
@@ -51540,7 +51540,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, 300000);
 					}
 					行走状态id = 3;
-					行走状态(array, 3);
+					UpdateCharacterMovementState(array, 3);
 					UpdateMovementSpeed();
 					break;
 				case 601103:
@@ -51563,7 +51563,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, 300000);
 					}
 					行走状态id = 5;
-					行走状态(array, 5);
+					UpdateCharacterMovementState(array, 5);
 					UpdateMovementSpeed();
 					break;
 				case 430102:
@@ -51635,7 +51635,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						UpdateStealthState(0);
 					}
 					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 0, 0);
-					行走状态(BitConverter.GetBytes(value.FLD_PID), 0);
+					UpdateCharacterMovementState(BitConverter.GetBytes(value.FLD_PID), 0);
 					UpdateMovementSpeed();
 					break;
 				case 801201:
@@ -51654,7 +51654,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.FLD_TocDoTanCong = 150;
 					UpdateSkillsAndStatus();
 					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, num6);
-					行走状态(BitConverter.GetBytes(value.FLD_PID), 1);
+					UpdateCharacterMovementState(BitConverter.GetBytes(value.FLD_PID), 1);
 					更新攻击速度();
 					break;
 				}
@@ -51667,7 +51667,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					LoaiTrangThaiThem value22 = new LoaiTrangThaiThem(this, 30000, value.FLD_PID, 0);
 					DanhSachTrangThaiThem.TryAdd(value.FLD_PID, value22);
 					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, 30000);
-					行走状态(BitConverter.GetBytes(value.FLD_PID), 1);
+					UpdateCharacterMovementState(BitConverter.GetBytes(value.FLD_PID), 1);
 					SendPlayerAttackData(this, base.ID_ToanServerCuaNhanVat, value.FLD_PID, 1, 0, 0, 0, 0);
 					break;
 				}
@@ -51680,7 +51680,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					LoaiTrangThaiThem value16 = new LoaiTrangThaiThem(this, 60000, value.FLD_PID, 0);
 					DanhSachTrangThaiThem.TryAdd(value.FLD_PID, value16);
 					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, 60000);
-					行走状态(BitConverter.GetBytes(value.FLD_PID), 1);
+					UpdateCharacterMovementState(BitConverter.GetBytes(value.FLD_PID), 1);
 					delFLD_追加百分比_防御(0.2);
 					base.FLD_NhanVat_ThemPhanTram_NeTranh += 1.0;
 					UpdateSkillsAndStatus();
@@ -51818,7 +51818,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, 300000);
 					}
 					行走状态id = 6;
-					行走状态(array, 6);
+					UpdateCharacterMovementState(array, 6);
 					UpdateMovementSpeed();
 					break;
 				case 901401:
@@ -51865,7 +51865,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					DanhSachTrangThaiThem.TryAdd(value.FLD_PID, value17);
 					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, 3000);
 					行走状态id = 9;
-					行走状态(array, 9);
+					UpdateCharacterMovementState(array, 9);
 					UpdateMovementSpeed();
 					break;
 				}
@@ -51879,7 +51879,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					DanhSachTrangThaiThem.TryAdd(value.FLD_PID, value15);
 					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, 3000);
 					行走状态id = 8;
-					行走状态(array, 8);
+					UpdateCharacterMovementState(array, 8);
 					UpdateMovementSpeed();
 					break;
 				}
@@ -51895,7 +51895,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, 300000);
 					}
 					行走状态id = 7;
-					行走状态(array, 7);
+					UpdateCharacterMovementState(array, 7);
 					UpdateMovementSpeed();
 					break;
 				case 1001401:
@@ -52042,7 +52042,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.NhanVatToaDo_X = BitConverter.ToSingle(array3, 0);
 				base.NhanVatToaDo_Y = BitConverter.ToSingle(array4, 0);
 				行走状态id = 1;
-				行走状态(array, 1);
+				UpdateCharacterMovementState(array, 1);
 				id1_TrangThaiDiChuyen = 1;
 				if (人物灵兽 == null || 人物灵兽.骑 != 1)
 				{
@@ -52064,7 +52064,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			行走状态id = 1;
 			id1_TrangThaiDiChuyen = 0;
-			行走状态(array, 1);
+						UpdateCharacterMovementState(array, 1);
 			UpdateMovementSpeed();
 		}
 		catch
@@ -71008,7 +71008,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						DanhSachTrangThaiThem.TryAdd(601101, new LoaiTrangThaiThem(this, 300000, 601101, 0));
 						行走状态id = 2;
 						ApplyStatusEffect(BitConverter.GetBytes(601101), 1, 300000);
-						行走状态(BitConverter.GetBytes(601101), 2);
+						UpdateCharacterMovementState(BitConverter.GetBytes(601101), 2);
 						num = 17;
 					UpdateMovementSpeed();
 					}
@@ -71020,7 +71020,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						DanhSachTrangThaiThem.TryAdd(601102, new LoaiTrangThaiThem(this, 300000, 601102, 0));
 						行走状态id = 3;
 						ApplyStatusEffect(BitConverter.GetBytes(601102), 1, 300000);
-						行走状态(BitConverter.GetBytes(601102), 3);
+						UpdateCharacterMovementState(BitConverter.GetBytes(601102), 3);
 						num = 18;
 						UpdateMovementSpeed();
 					}
@@ -71032,7 +71032,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						DanhSachTrangThaiThem.TryAdd(601103, new LoaiTrangThaiThem(this, 300000, 601103, 0));
 						行走状态id = 5;
 						ApplyStatusEffect(BitConverter.GetBytes(601103), 1, 300000);
-						行走状态(BitConverter.GetBytes(601103), 5);
+						UpdateCharacterMovementState(BitConverter.GetBytes(601103), 5);
 						num = 19;
 						UpdateMovementSpeed();
 					}
@@ -71048,7 +71048,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						DanhSachTrangThaiThem.TryAdd(1001101, new LoaiTrangThaiThem(this, 300000, 1001101, 0));
 						行走状态id = 6;
 						ApplyStatusEffect(BitConverter.GetBytes(1001101), 1, 300000);
-						行走状态(BitConverter.GetBytes(1001101), 6);
+						UpdateCharacterMovementState(BitConverter.GetBytes(1001101), 6);
 						num = 20;
 						UpdateMovementSpeed();
 					}
@@ -71064,7 +71064,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						DanhSachTrangThaiThem.TryAdd(1001102, new LoaiTrangThaiThem(this, 300000, 1001102, 0));
 						行走状态id = 7;
 						ApplyStatusEffect(BitConverter.GetBytes(1001102), 1, 300000);
-						行走状态(BitConverter.GetBytes(1001102), 7);
+						UpdateCharacterMovementState(BitConverter.GetBytes(1001102), 7);
 						num = 21;
 						UpdateMovementSpeed();
 					}
@@ -71080,7 +71080,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						DanhSachTrangThaiThem.TryAdd(1001201, new LoaiTrangThaiThem(this, 300000, 1001201, 0));
 						行走状态id = 8;
 						ApplyStatusEffect(BitConverter.GetBytes(1001201), 1, 300000);
-						行走状态(BitConverter.GetBytes(1001201), 8);
+						UpdateCharacterMovementState(BitConverter.GetBytes(1001201), 8);
 						num = 22;
 						UpdateMovementSpeed();
 					}
@@ -74424,7 +74424,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			发送打坐数据(4);
 			byte[] array = new byte[4] { 1, 0, 0, 0 };
 			行走状态id = 1;
-			行走状态(array, 1);
+			UpdateCharacterMovementState(array, 1);
 			return;
 		}
 		SendEmote(data[10]);

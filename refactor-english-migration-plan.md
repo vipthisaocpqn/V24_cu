@@ -5925,3 +5925,9 @@ Exit criteria:
 - Scope: migrated 20 callers: 18 item-gathering calls to `HandleGatheredItem` and 2 residual mentor prompts to `SendMentorPrompt`.
 - Compatibility: preserved item IDs, quantities, global IDs, attribute byte arrays, mentor IDs/names and all existing packet/data behavior; no SQL/schema, protocol command, opcode or Lua changes.
 - Verification: audited argument mapping, caller count, wrapper direction, recursion, overload/collision risks and paired Debug|x86 builds.
+
+### GS character movement-state caller canonicalization I
+
+- Scope: migrated 20 callers of the existing `UpdateCharacterMovementState(byte[],int)` bridge.
+- Compatibility: preserved movement state IDs, byte-array payloads, the separate pet-state overload, Chinese implementation/wrapper and all SQL/schema, protocol, packet and Lua surfaces.
+- Verification: audited overload separation, exact 20-line diff, caller residue, recursion/collision risks and paired Debug|x86 builds.
