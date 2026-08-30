@@ -45390,7 +45390,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				LoaiTrangThaiBatThuong value3 = new LoaiTrangThaiBatThuong(value2, 3000, 4, 0.0);
 				value2.TrangThaiBatThuong.TryAdd(4, value3);
-				移动(value2.NhanVatToaDo_X, value2.NhanVatToaDo_Y, 15f, value2.NhanVatToaDo_BanDo);
+				MoveCharacter(value2.NhanVatToaDo_X, value2.NhanVatToaDo_Y, 15f, value2.NhanVatToaDo_BanDo);
 			}
 			if (TrangThaiBatThuongCuaThanNu.ContainsKey(39))
 			{
@@ -48302,7 +48302,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				if (base.Player_Job == 10 && 武功ID == 3000401)
 				{
-					移动(value.xxjh_X, value.xxjh_Y, 15f, value.xxjh_Map);
+					MoveCharacter(value.xxjh_X, value.xxjh_Y, 15f, value.xxjh_Map);
 				}
 				if (value.xxjh_Map == World.世界BOSS出现地图 && value.FLD_PID == World.世界BOSS怪物ID && World.世界boss != null)
 				{
@@ -51903,11 +51903,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					{
 						if ((double)lastX == 0.0 && (double)lastY == 0.0 && lastMAP == 101)
 						{
-							移动(500f, 1575f, 15f, 101);
+							MoveCharacter(500f, 1575f, 15f, 101);
 						}
 						else
 						{
-							移动(lastX, lastY, 15f, lastMAP);
+							MoveCharacter(lastX, lastY, 15f, lastMAP);
 						}
 					}
 					else
@@ -51915,7 +51915,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						lastX = base.NhanVatToaDo_X;
 						lastY = base.NhanVatToaDo_Y;
 						lastMAP = base.NhanVatToaDo_BanDo;
-						移动(0f, 0f, 15f, 28401);
+							MoveCharacter(0f, 0f, 15f, 28401);
 					}
 					break;
 				case 1001301:
@@ -51998,11 +51998,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					{
 						if ((double)lastX == 0.0 && (double)lastY == 0.0 && lastMAP == 101)
 						{
-							移动(500f, 1575f, 15f, 101);
+							MoveCharacter(500f, 1575f, 15f, 101);
 						}
 						else
 						{
-							移动(lastX, lastY, 15f, lastMAP);
+							MoveCharacter(lastX, lastY, 15f, lastMAP);
 						}
 					}
 					else
@@ -52010,7 +52010,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						lastX = base.NhanVatToaDo_X;
 						lastY = base.NhanVatToaDo_Y;
 						lastMAP = base.NhanVatToaDo_BanDo;
-						移动(0f, 0f, 15f, 51201);
+							MoveCharacter(0f, 0f, 15f, 51201);
 					}
 					break;
 				case 2001301:
@@ -53826,31 +53826,31 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					Buffer.BlockCopy(array, 0, array3, 18, 2);
 					Buffer.BlockCopy(BitConverter.GetBytes(2), 0, array3, 10, 2);
 					Buffer.BlockCopy(BitConverter.GetBytes(2), 0, array3, 14, 2);
-					移动(750f, -880f, 15f, 601);
+					MoveCharacter(750f, -880f, 15f, 601);
 					break;
 				case 16:
 					Buffer.BlockCopy(array, 0, array3, 18, 1);
 					Buffer.BlockCopy(BitConverter.GetBytes(2), 0, array3, 10, 2);
 					Buffer.BlockCopy(BitConverter.GetBytes(2), 0, array3, 14, 2);
-					移动(0f, -600f, 15f, 501);
+					MoveCharacter(0f, -600f, 15f, 501);
 					break;
 				case 15:
 					Buffer.BlockCopy(array, 0, array3, 18, 2);
 					Buffer.BlockCopy(BitConverter.GetBytes(2), 0, array3, 10, 2);
 					Buffer.BlockCopy(BitConverter.GetBytes(2), 0, array3, 14, 2);
-					移动(0f, -600f, 15f, 401);
+					MoveCharacter(0f, -600f, 15f, 401);
 					break;
 				case 33:
 					Buffer.BlockCopy(array, 0, array3, 18, 2);
 					Buffer.BlockCopy(BitConverter.GetBytes(2), 0, array3, 10, 2);
 					Buffer.BlockCopy(BitConverter.GetBytes(2), 0, array3, 14, 2);
-					移动(1630f, -1578f, 15f, 1701);
+					MoveCharacter(1630f, -1578f, 15f, 1701);
 					break;
 				case 28:
 					Buffer.BlockCopy(array, 0, array3, 18, 2);
 					Buffer.BlockCopy(BitConverter.GetBytes(2), 0, array3, 10, 2);
 					Buffer.BlockCopy(BitConverter.GetBytes(2), 0, array3, 14, 2);
-					移动(-850f, -800f, 15f, 701);
+					MoveCharacter(-850f, -800f, 15f, 701);
 					break;
 				case 74:
 					Buffer.BlockCopy(array, 0, array3, 18, 2);
@@ -53858,18 +53858,18 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					Buffer.BlockCopy(BitConverter.GetBytes(2), 0, array3, 14, 2);
 					if (base.Player_Zx == 1)
 					{
-						移动(1125f, -1555f, 15f, 2001);
+						MoveCharacter(1125f, -1555f, 15f, 2001);
 					}
 					else
 					{
-						移动(-2231f, 1495f, 15f, 2001);
+						MoveCharacter(-2231f, 1495f, 15f, 2001);
 					}
 					break;
 				case 34:
 					Buffer.BlockCopy(array, 0, array3, 18, 2);
 					Buffer.BlockCopy(BitConverter.GetBytes(2), 0, array3, 10, 2);
 					Buffer.BlockCopy(BitConverter.GetBytes(2), 0, array3, 14, 2);
-					移动(-1624f, 1561f, 15f, 1401);
+					MoveCharacter(-1624f, 1561f, 15f, 1401);
 					break;
 				}
 				break;
@@ -54664,7 +54664,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				else
 				{
-					移动(10f, 10f, 15f, 1201);
+					MoveCharacter(10f, 10f, 15f, 1201);
 				}
 				break;
 			case 17:
@@ -54674,14 +54674,14 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				else
 				{
-					移动(500f, 1575f, 15f, 101);
+					MoveCharacter(500f, 1575f, 15f, 101);
 				}
 				break;
 			case 22:
-				移动(-302f, 288f, 15f, 2301);
+				MoveCharacter(-302f, 288f, 15f, 2301);
 				break;
 			case 23:
-				移动(-17f, -8f, 15f, 2341);
+				MoveCharacter(-17f, -8f, 15f, 2341);
 				break;
 			case 32:
 				移动(-17f, -8f, 15f, 2351);

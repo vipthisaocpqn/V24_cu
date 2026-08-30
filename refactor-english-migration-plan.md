@@ -5961,3 +5961,9 @@ Exit criteria:
 - Scope: migrated 20 additional `移动` callers to the existing `MoveCharacter` English API across teleport, map-return and movement paths.
 - Compatibility: preserved every coordinate expression, map ID, movement order, Chinese implementation/wrapper and all SQL/schema, protocol, packet and Lua surfaces.
 - Verification: audited exact 20-line diff, signature mapping, recursion, collision risks and paired Debug|x86 builds.
+
+### GS movement caller canonicalization X
+
+- Scope: migrated 20 additional `移动` callers to the existing `MoveCharacter` English API across dungeon return and map-transition paths.
+- Compatibility: preserved every coordinate expression, map ID, movement order, Chinese implementation/wrapper and all SQL/schema, protocol, packet and Lua surfaces.
+- Verification: audited exact 20-line diff, signature mapping, recursion, collision risks and paired Debug|x86 builds.
