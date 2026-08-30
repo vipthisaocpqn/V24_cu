@@ -653,6 +653,7 @@ namespace loginServer
 
 		// Bắt đầu trạng thái chuyển line và hẹn thời gian timeout hand-off.
 		// Nghiệp vụ: bắt đầu chuyển phiên người chơi sang server game khác.
+		// Nghiệp vụ: đánh dấu phiên bắt đầu chuyển line và khởi động timeout hand-off.
 		public void BeginServerSwitch()
 		{
 			IsServerSwitching = 1;
@@ -664,6 +665,7 @@ namespace loginServer
 
 		// Hoàn tất chuyển line và dọn phiên cũ khỏi bảng LoginServer.
 		// Nghiệp vụ: hoàn tất chuyển phiên sau khi server đích xác nhận.
+		// Nghiệp vụ: hoàn tất hand-off và trả phiên về trạng thái hoạt động bình thường.
 		public void CompleteServerSwitch()
 		{
 			IsServerSwitching = 0;
@@ -686,6 +688,7 @@ namespace loginServer
 
 		// Dọn phiên LoginServer khi timer hoạt động của người chơi hết hạn.
 		// Nghiệp vụ: xử lý timeout của phiên người chơi đang đăng nhập.
+		// Nghiệp vụ: xử lý timeout phiên đăng nhập và giải phóng trạng thái chờ.
 		public void HandleSessionTimeout(object source, ElapsedEventArgs e)
 		{
 			if (conn == 1)
@@ -699,6 +702,7 @@ namespace loginServer
 
 		// Dọn phiên chuyển line khi hand-off không hoàn tất đúng hạn.
 		// Nghiệp vụ: xử lý timeout khi chuyển người chơi giữa các line.
+		// Nghiệp vụ: xử lý timeout chuyển line và khôi phục trạng thái phiên.
 		public void HandleServerSwitchTimeout(object source, ElapsedEventArgs e)
 		{
 			if (IsServerSwitching == 1)

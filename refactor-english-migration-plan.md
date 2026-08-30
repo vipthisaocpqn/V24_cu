@@ -4221,3 +4221,9 @@ Exit criteria:
 - Scope: migrated 9 internal accesses of the LoginServer `Player` account identifier, login-progress state and online-count state to the documented English properties `UserIdentifier`, `LoginProcessState` and `OnlinePlayerCount`.
 - Compatibility: legacy backing fields remain public and unchanged for reflection/legacy consumers; SQL text, client packet layout, opcodes, inter-server command strings and GS behavior remain unchanged.
 - Verification: old-name audit is limited to declarations/property bridges plus the unrelated `World.在线人数` wrapper; adjacent English-property comments, collision and recursion checks passed; paired `Debug|x86` builds passed.
+
+### Batch LoginServer attack and hand-off API documentation
+
+- Scope: added immediate Vietnamese business-purpose comments to 10 English AT attack handlers and 4 English player session/server-switch handlers already used by delegates, timers and hand-off flow.
+- Compatibility: Chinese callback names remain `wrapper tương thích`; attack packet dispatch, session state, hand-off timing, packet payload/opcodes, inter-server commands, SQL/schema and Lua/reflection surfaces remain unchanged.
+- Verification: English caller/delegate audit, wrapper direction, overload/collision/recursion checks and paired `Debug|x86` builds passed.
