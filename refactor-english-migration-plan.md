@@ -5414,3 +5414,8 @@ Exit criteria:
 - Scope: migrated the remaining eight repeated treasure-store branches to `LastTreasureItemUseTime`.
 - Compatibility: retained the Chinese timestamp field and English alias mapping; item IDs, cooldown config, usage logging, packet state, SQL/schema and Lua exports are unchanged.
 - Verification: caller residue is limited to declaration/alias/initialization; recursion, collision and paired Debug|x86 builds passed.
+### GS synthesis state caller migration I
+
+- Scope: migrated 131 internal synthesis/revival state references from `元宝合成开关` to `GoldIngotSynthesisEnabled`.
+- Compatibility: retained the Chinese field and English alias over the same storage; values `0/1`, item IDs, transaction logging, packet state, SQL/schema and Lua exports are unchanged.
+- Verification: Chinese residue is declaration/alias-only; caller, branch, recursion/collision and paired Debug|x86 builds passed.

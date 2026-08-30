@@ -16064,7 +16064,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		{
 			if (base.PlayerDeath)
 			{
-				元宝合成开关 = 1;
+				GoldIngotSynthesisEnabled = 1;
 				base.NhanVat_SP = base.NhanVatToiDa_SP + 1;
 				base.KinhNghiemNhanVat += SoKinhNghiemMatKhiChet;
 				SoKinhNghiemMatKhiChet = 0L;
@@ -16081,7 +16081,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 		else if (BitConverter.ToInt32(array, 0) == 1008000161 && base.FLD_xXPIONT >= World.HopThanhCash)
 		{
-			元宝合成开关 = 1;
+			GoldIngotSynthesisEnabled = 1;
 			AuditGoldData(World.HopThanhCash, 0, "合成");
 			xxjhClass.RecordTreasureShopTransaction(base.Userid, base.UserName, 0.0, "元宝合成", 1, World.HopThanhCash, World.MaPhanKhu);
 			Buffer.BlockCopy(BitConverter.GetBytes(1), 0, array2, 10, 4);
@@ -16089,7 +16089,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 		else if (BitConverter.ToInt32(array, 0) == 1008000160 && base.FLD_xXPIONT >= World.死亡恢复固定经验元宝数)
 		{
-			元宝合成开关 = 1;
+			GoldIngotSynthesisEnabled = 1;
 			base.KinhNghiemNhanVat += (long)((double)SoKinhNghiemMatKhiChet * 0.99);
 			SoKinhNghiemMatKhiChet = 0L;
 			CalculateCharacterBaseData3();
@@ -16119,7 +16119,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				Buffer.BlockCopy(BitConverter.GetBytes(0), 0, array2, 22, 4);
 			}
-			元宝合成开关 = 0;
+			GoldIngotSynthesisEnabled = 0;
 		}
 		Buffer.BlockCopy(BitConverter.GetBytes(base.FLD_xXPIONT), 0, array2, 14, 4);
 		Buffer.BlockCopy(BitConverter.GetBytes(base.FLD_xXPIONTX), 0, array2, 18, 4);
@@ -16238,7 +16238,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 		Buffer.BlockCopy(BitConverter.GetBytes((long)currency), 0, array, 98, 8);
 		Buffer.BlockCopy(BitConverter.GetBytes(0), 0, array, 106, 4);
-		if (元宝合成开关 == 1)
+		if (GoldIngotSynthesisEnabled == 1)
 		{
 			Buffer.BlockCopy(BitConverter.GetBytes((long)World.HopThanhCash), 0, array, 110, 8);
 		}
@@ -16273,7 +16273,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 		Buffer.BlockCopy(BitConverter.GetBytes((long)currency), 0, array, 98, 8);
 		Buffer.BlockCopy(BitConverter.GetBytes(wuhuangCoins), 0, array, 106, 4);
-		if (元宝合成开关 == 1)
+		if (GoldIngotSynthesisEnabled == 1)
 		{
 			Buffer.BlockCopy(BitConverter.GetBytes((long)World.HopThanhCash), 0, array, 110, 8);
 		}
@@ -16773,7 +16773,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							}
 							合成物品表.Clear();
 							UnlockCraftingSystem();
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							合成手续费 = 0;
 							合成武皇通币 = 0;
 							goto end_IL_1239;
@@ -16962,7 +16962,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							{
 								num82 += (double)GetLuckyTalismanBonus(BitConverter.ToInt32(hcItimesClass114.物品id, 0));
 							}
-							if (元宝合成开关 == 1)
+							if (GoldIngotSynthesisEnabled == 1)
 							{
 								num82 += 5.0;
 							}
@@ -17231,7 +17231,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						catch (Exception ex65)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "合成系统 强化合成 合成 出错![" + base.Userid + "]-[" + base.UserName + "]" + ex65.Message);
 						}
 						break;
@@ -17423,11 +17423,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							}
 							合成物品表.Clear();
 							UnlockCraftingSystem();
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 						}
 						catch (Exception ex73)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "合成系统 强化合成 合成4 出错![" + base.Userid + "]-[" + base.UserName + "]" + ex73.Message);
 						}
 						break;
@@ -17621,7 +17621,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								{
 									num102 += (double)GetLuckyTalismanBonus(BitConverter.ToInt32(hcItimesClass149.物品id, 0));
 								}
-								if (元宝合成开关 == 1)
+								if (GoldIngotSynthesisEnabled == 1)
 								{
 									num102 += 5.0;
 								}
@@ -17776,14 +17776,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							TuiOTrangBi[hcItimesClass147.位置].锁定 = false;
 							合成物品表.Clear();
 							UnlockCraftingSystem();
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							合成手续费 = 0;
 							合成武皇通币 = 0;
 							end_IL_2f8a:;
 						}
 						catch (Exception ex96)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "合成系统 合成属性 合成 出错![" + base.Userid + "]-[" + base.UserName + "]" + ex96.Message);
 						}
 						break;
@@ -18030,11 +18030,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							}
 							合成物品表.Clear();
 							UnlockCraftingSystem();
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 						}
 						catch (Exception ex98)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "合成系统 合成属性 合成4 出错![" + base.Userid + "]-[" + base.UserName + "]" + ex98.Message);
 						}
 						break;
@@ -18598,14 +18598,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							{
 								TuiOTrangBi[value109.位置].锁定 = false;
 							}
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							合成物品表.Clear();
 							UnlockCraftingSystem();
 							SendCraftingPrompt(num, 1, 0, TuiOTrangBi[value109.位置]);
 						}
 						catch (Exception ex102)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "合成系统 再造合成石-取消 出错![" + base.Userid + "]-[" + base.UserName + "]" + ex102.Message);
 						}
 						break;
@@ -18662,7 +18662,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							UpdateMoneyAndWeight();
 							合成物品表.Clear();
 							UnlockCraftingSystem();
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							打开仓库中 = false;
 							合成手续费 = 0;
 							goto end_IL_60d4;
@@ -19056,7 +19056,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								{
 									num74 += (double)GetLuckyTalismanBonus(BitConverter.ToInt32(hcItimesClass104.物品id, 0));
 								}
-								if (元宝合成开关 == 1)
+								if (GoldIngotSynthesisEnabled == 1)
 								{
 									num74 += 5.0;
 								}
@@ -19538,7 +19538,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						catch (Exception ex57)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							base.Client.Dispose();
 							Form1.WriteLine(9, "合成水晶符确认出错![" + base.Userid + "]-[" + base.UserName + "]" + ex57.Message);
 						}
@@ -19928,12 +19928,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							}
 							合成物品表.Clear();
 							UnlockCraftingSystem();
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							打开仓库中 = false;
 						}
 						catch (Exception ex60)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							base.Client.Dispose();
 							Form1.WriteLine(9, "合成水晶符取消出错![" + base.Userid + "]-[" + base.UserName + "]" + ex60.Message);
 						}
@@ -20040,12 +20040,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							}
 							合成物品表.Clear();
 							UnlockCraftingSystem();
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							打开仓库中 = false;
 						}
 						catch (Exception ex100)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "合成系统 八卦回天符 合成4 出错![" + base.Userid + "]-[" + base.UserName + "]" + ex100.Message);
 						}
 						break;
@@ -20155,7 +20155,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							{
 								num72 += (double)GetLuckyTalismanBonus(BitConverter.ToInt32(hcItimesClass99.物品id, 0));
 							}
-							if (元宝合成开关 == 1)
+							if (GoldIngotSynthesisEnabled == 1)
 							{
 								num72 += 5.0;
 							}
@@ -20233,12 +20233,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							TuiOTrangBi[hcItimesClass97.位置].锁定 = false;
 							合成物品表.Clear();
 							UnlockCraftingSystem();
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							end_IL_ac96:;
 						}
 						catch (Exception ex56)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "合成系统 合成属性阶段 合成 出错![" + base.Userid + "]-[" + base.UserName + "]" + ex56.Message);
 						}
 						break;
@@ -20341,11 +20341,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							}
 							合成物品表.Clear();
 							UnlockCraftingSystem();
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 						}
 						catch (Exception ex86)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "合成系统 合成属性阶段 合成4 出错![" + base.Userid + "]-[" + base.UserName + "]" + ex86.Message);
 						}
 						break;
@@ -20430,12 +20430,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							}
 							合成物品表.Clear();
 							UnlockCraftingSystem();
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							打开仓库中 = false;
 						}
 						catch (Exception ex74)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "合成系统 八卦回天符 合成4 出错![" + base.Userid + "]-[" + base.UserName + "]" + ex74.Message);
 						}
 						break;
@@ -20682,13 +20682,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								TuiOTrangBi[value78.位置].锁定 = false;
 								合成物品表.Clear();
 								UnlockCraftingSystem();
-								元宝合成开关 = 0;
+								GoldIngotSynthesisEnabled = 0;
 								SendCraftingPrompt(num, 1, 0, TuiOTrangBi[value78.位置]);
 							}
 						}
 						catch (Exception ex68)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "合成系统 合成属性 合成4 出错![" + base.Userid + "]-[" + base.UserName + "]" + ex68.Message);
 						}
 						break;
@@ -20816,7 +20816,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							TuiOTrangBi[hcItimesClass153.位置].锁定 = false;
 							合成物品表.Clear();
 							UnlockCraftingSystem();
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							合成手续费 = 0;
 							合成武皇通币 = 0;
 							goto end_IL_cf52;
@@ -20833,7 +20833,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							{
 								num104 += (double)GetLuckyTalismanBonus(BitConverter.ToInt32(hcItimesClass155.物品id, 0));
 							}
-							if (元宝合成开关 == 1)
+							if (GoldIngotSynthesisEnabled == 1)
 							{
 								num104 += 5.0;
 							}
@@ -20929,7 +20929,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						catch (Exception ex103)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "合成系统 合成属性 合成 出错![" + base.Userid + "]-[" + base.UserName + "]" + ex103.Message);
 						}
 						break;
@@ -21015,12 +21015,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								SendCraftingPrompt(num, 1, 0, TuiOTrangBi[value66.位置]);
 								合成物品表.Clear();
 								UnlockCraftingSystem();
-								元宝合成开关 = 0;
+								GoldIngotSynthesisEnabled = 0;
 							}
 						}
 						catch (Exception ex63)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "合成系统 合成属性 合成4 出错![" + base.Userid + "]-[" + base.UserName + "]" + ex63.Message);
 						}
 						break;
@@ -21083,13 +21083,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 									UnlockCraftingSystem();
 									SendCraftingPrompt(num, 0, 0, TuiOTrangBi[num2]);
 								}
-								元宝合成开关 = 0;
+								GoldIngotSynthesisEnabled = 0;
 								SendCraftingPrompt(29, 0, 0, TuiOTrangBi[num2]);
 								SendSystemMessage("金额不足,需要支付" + num93 + "两游戏币。");
 							}
 							catch (Exception ex87)
 							{
-								元宝合成开关 = 0;
+								GoldIngotSynthesisEnabled = 0;
 								Form1.WriteLine(1, "合成系统 先强后合 合成4 出错![" + base.Userid + "]-[" + base.UserName + "]" + ex87.Message);
 							}
 							break;
@@ -21118,7 +21118,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							num94 += (double)GetLuckyTalismanBonus(BitConverter.ToInt32(hcItimesClass136.物品id, 0));
 						}
-						if (元宝合成开关 == 1)
+						if (GoldIngotSynthesisEnabled == 1)
 						{
 							num94 += 5.0;
 						}
@@ -21216,7 +21216,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						合成物品表.Clear();
 						UnlockCraftingSystem();
-						元宝合成开关 = 0;
+						GoldIngotSynthesisEnabled = 0;
 						break;
 					}
 					case 112:
@@ -21301,13 +21301,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								TuiOTrangBi[value89.位置].锁定 = false;
 								合成物品表.Clear();
 								UnlockCraftingSystem();
-								元宝合成开关 = 0;
+								GoldIngotSynthesisEnabled = 0;
 								SendCraftingPrompt(num, 1, 0, TuiOTrangBi[value89.位置]);
 							}
 						}
 						catch (Exception ex81)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "合成系统 合成属性 合成4 出错![" + base.Userid + "]-[" + base.UserName + "]" + ex81.Message);
 						}
 						break;
@@ -21468,7 +21468,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 									{
 										num67 += (double)GetLuckyTalismanBonus(BitConverter.ToInt32(hcItimesClass96.物品id, 0));
 									}
-									if (元宝合成开关 == 1)
+									if (GoldIngotSynthesisEnabled == 1)
 									{
 										num67 += 5.0;
 									}
@@ -21677,7 +21677,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 									{
 										num65 += (double)GetLuckyTalismanBonus(BitConverter.ToInt32(hcItimesClass94.物品id, 0));
 									}
-									if (元宝合成开关 == 1)
+									if (GoldIngotSynthesisEnabled == 1)
 									{
 										num65 += 5.0;
 									}
@@ -21891,7 +21891,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 									{
 										num63 += (double)GetLuckyTalismanBonus(BitConverter.ToInt32(hcItimesClass91.物品id, 0));
 									}
-									if (元宝合成开关 == 1)
+									if (GoldIngotSynthesisEnabled == 1)
 									{
 										num63 += 5.0;
 									}
@@ -22095,7 +22095,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 											{
 												num61 += (double)GetLuckyTalismanBonus(BitConverter.ToInt32(hcItimesClass87.物品id, 0));
 											}
-											if (元宝合成开关 == 1)
+											if (GoldIngotSynthesisEnabled == 1)
 											{
 												num61 += 5.0;
 											}
@@ -22229,7 +22229,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								TuiOTrangBi[hcItimesClass88.位置].锁定 = false;
 								合成物品表.Clear();
 								UnlockCraftingSystem();
-								元宝合成开关 = 0;
+								GoldIngotSynthesisEnabled = 0;
 								合成手续费 = 0;
 								打开仓库中 = false;
 								break;
@@ -22237,7 +22237,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								TuiOTrangBi[hcItimesClass92.位置].锁定 = false;
 								合成物品表.Clear();
 								UnlockCraftingSystem();
-								元宝合成开关 = 0;
+								GoldIngotSynthesisEnabled = 0;
 								合成手续费 = 0;
 								打开仓库中 = false;
 								break;
@@ -22245,7 +22245,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								TuiOTrangBi[hcItimesClass89.位置].锁定 = false;
 								合成物品表.Clear();
 								UnlockCraftingSystem();
-								元宝合成开关 = 0;
+								GoldIngotSynthesisEnabled = 0;
 								合成手续费 = 0;
 								打开仓库中 = false;
 								break;
@@ -22257,7 +22257,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								TuiOTrangBi[hcItimesClass85.位置].锁定 = false;
 								合成物品表.Clear();
 								UnlockCraftingSystem();
-								元宝合成开关 = 0;
+								GoldIngotSynthesisEnabled = 0;
 								合成手续费 = 0;
 								打开仓库中 = false;
 								break;
@@ -22278,7 +22278,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						catch (Exception ex55)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "合成系统 合成属性 合成 出错![" + base.Userid + "]-[" + base.UserName + "]" + ex55.Message);
 						}
 						break;
@@ -22597,12 +22597,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							}
 							合成物品表.Clear();
 							UnlockCraftingSystem();
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							打开仓库中 = false;
 						}
 						catch (Exception ex10)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "合成系统 合成属性 合成4 出错![" + base.Userid + "]-[" + base.UserName + "]" + ex10.Message);
 						}
 						break;
@@ -22656,14 +22656,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								合成物品表.Clear();
 								SendCraftingPrompt(num, 6, 0, TuiOTrangBi[num2]);
 								UnlockCraftingSystem();
-								元宝合成开关 = 0;
+								GoldIngotSynthesisEnabled = 0;
 								break;
 							}
 							if (hcItimesClass8 != null)
 							{
 								num18 += (double)GetLuckyTalismanBonus(BitConverter.ToInt32(hcItimesClass8.物品id, 0));
 							}
-							if (元宝合成开关 == 1)
+							if (GoldIngotSynthesisEnabled == 1)
 							{
 								num18 += 5.0;
 							}
@@ -22726,7 +22726,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							TuiOTrangBi[hcItimesClass6.位置].锁定 = false;
 							合成物品表.Clear();
 							UnlockCraftingSystem();
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							打开仓库中 = false;
 							goto end_IL_135df;
 							IL_137b9:
@@ -22740,7 +22740,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						catch (Exception ex9)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "合成系统 合成属性阶段 合成 出错![" + base.Userid + "]-[" + base.UserName + "]" + ex9.Message);
 						}
 						break;
@@ -22753,7 +22753,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								{
 									合成物品表.Clear();
 									UnlockCraftingSystem();
-									元宝合成开关 = 0;
+									GoldIngotSynthesisEnabled = 0;
 									打开仓库中 = false;
 									SendCraftingPrompt(num, 6, 0, TuiOTrangBi[num2]);
 								}
@@ -22761,7 +22761,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								{
 									合成物品表.Clear();
 									UnlockCraftingSystem();
-									元宝合成开关 = 0;
+									GoldIngotSynthesisEnabled = 0;
 									打开仓库中 = false;
 									SendCraftingPrompt(num, 6, 0, TuiOTrangBi[num2]);
 								}
@@ -22851,12 +22851,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							}
 							合成物品表.Clear();
 							UnlockCraftingSystem();
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							打开仓库中 = false;
 						}
 						catch (Exception ex116)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "合成系统 合成属性阶段 合成4 出错![" + base.Userid + "]-[" + base.UserName + "]" + ex116.Message);
 						}
 						break;
@@ -22930,7 +22930,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								{
 									num108 += (double)GetLuckyTalismanBonus(BitConverter.ToInt32(hcItimesClass169.物品id, 0));
 								}
-								if (元宝合成开关 == 1)
+								if (GoldIngotSynthesisEnabled == 1)
 								{
 									num108 += 5.0;
 								}
@@ -23005,13 +23005,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								TuiOTrangBi[hcItimesClass167.位置].锁定 = false;
 								合成物品表.Clear();
 								UnlockCraftingSystem();
-								元宝合成开关 = 0;
+								GoldIngotSynthesisEnabled = 0;
 								break;
 							}
 						}
 						catch (Exception ex114)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "合成系统 合成属性阶段 合成 出错![" + base.Userid + "]-[" + base.UserName + "]" + ex114.Message);
 						}
 						break;
@@ -23097,11 +23097,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							打开仓库中 = false;
 							合成物品表.Clear();
 							UnlockCraftingSystem();
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 						}
 						catch (Exception ex110)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "合成系统 合成属性阶段 合成4 出错![" + base.Userid + "]-[" + base.UserName + "]" + ex110.Message);
 						}
 						break;
@@ -23170,7 +23170,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								{
 									num106 += (double)GetLuckyTalismanBonus(BitConverter.ToInt32(hcItimesClass160.物品id, 0));
 								}
-								if (元宝合成开关 == 1)
+								if (GoldIngotSynthesisEnabled == 1)
 								{
 									num106 += 5.0;
 								}
@@ -23217,7 +23217,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 									TuiOTrangBi[hcItimesClass161.位置].锁定 = false;
 									合成物品表.Clear();
 									UnlockCraftingSystem();
-									元宝合成开关 = 0;
+									GoldIngotSynthesisEnabled = 0;
 									xxjhClass.RecordItemSynthesis(base.Userid, base.UserName, value112.ItmeNAME, num, "中级附魂", "成功", TuiOTrangBi[hcItimesClass161.位置], World.MaPhanKhu);
 									SendCraftingPrompt(num, 1, 0, TuiOTrangBi[num2]);
 								}
@@ -23238,7 +23238,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 									TuiOTrangBi[hcItimesClass161.位置].锁定 = false;
 									合成物品表.Clear();
 									UnlockCraftingSystem();
-									元宝合成开关 = 0;
+									GoldIngotSynthesisEnabled = 0;
 									xxjhClass.RecordItemSynthesis(base.Userid, base.UserName, value112.ItmeNAME, num, "中级附魂", "失败", TuiOTrangBi[hcItimesClass161.位置], World.MaPhanKhu);
 									SendCraftingPrompt(num, 0, 0, TuiOTrangBi[num2]);
 								}
@@ -23257,7 +23257,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						catch (Exception ex109)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "合成系统 中级附魂 合成 出错![" + base.Userid + "]-[" + base.UserName + "]" + ex109.Message);
 						}
 						break;
@@ -23391,13 +23391,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							合成物品表.Clear();
 							UnlockCraftingSystem();
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							打开仓库中 = false;
 							SendCraftingPrompt(num, 1, 0, TuiOTrangBi[num2]);
 						}
 						catch (Exception ex106)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "合成系统 合成属性阶段 合成4 出错![" + base.Userid + "]-[" + base.UserName + "]" + ex106.Message);
 						}
 						break;
@@ -23466,7 +23466,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							{
 								num56 += (double)GetLuckyTalismanBonus(BitConverter.ToInt32(hcItimesClass84.物品id, 0));
 							}
-							if (元宝合成开关 == 1)
+							if (GoldIngotSynthesisEnabled == 1)
 							{
 								num56 += 5.0;
 							}
@@ -23611,7 +23611,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							{
 								num87 += (double)GetLuckyTalismanBonus(BitConverter.ToInt32(hcItimesClass80.物品id, 0));
 							}
-							if (元宝合成开关 == 1)
+							if (GoldIngotSynthesisEnabled == 1)
 							{
 								num87 += 5.0;
 							}
@@ -23809,7 +23809,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							num51 += (double)GetLuckyTalismanBonus(BitConverter.ToInt32(hcItimesClass77.物品id, 0));
 						}
-						if (元宝合成开关 == 1)
+						if (GoldIngotSynthesisEnabled == 1)
 						{
 							num51 += 5.0;
 						}
@@ -23852,7 +23852,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							TuiOTrangBi[hcItimesClass78.位置].锁定 = false;
 							合成物品表.Clear();
 							UnlockCraftingSystem();
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							xxjhClass.RecordItemSynthesis(base.Userid, base.UserName, TuiOTrangBi[hcItimesClass78.位置].GetItemName(), num, "附魂分解", "成功", TuiOTrangBi[hcItimesClass78.位置], World.MaPhanKhu);
 							SendCraftingPrompt(num, 1, 0, TuiOTrangBi[num2]);
 						}
@@ -23869,7 +23869,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							TuiOTrangBi[hcItimesClass78.位置].锁定 = false;
 							合成物品表.Clear();
 							UnlockCraftingSystem();
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							xxjhClass.RecordItemSynthesis(base.Userid, base.UserName, TuiOTrangBi[hcItimesClass78.位置].GetItemName(), num, "附魂分解", "失败", TuiOTrangBi[hcItimesClass78.位置], World.MaPhanKhu);
 							SendCraftingPrompt(num, 0, 0, TuiOTrangBi[num2]);
 						}
@@ -23934,13 +23934,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							合成物品表.Clear();
 							UnlockCraftingSystem();
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							打开仓库中 = false;
 							SendCraftingPrompt(num, 1, 0, TuiOTrangBi[num2]);
 						}
 						catch (Exception ex48)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "合成系统 附魂分解 合成4 出错![" + base.Userid + "]-[" + base.UserName + "]" + ex48.Message);
 						}
 						break;
@@ -24054,7 +24054,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								break;
 							}
 							num47 = 6;
-							if (元宝合成开关 == 1)
+							if (GoldIngotSynthesisEnabled == 1)
 							{
 								num49 += 5.0;
 							}
@@ -24336,7 +24336,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							num47 = 22;
 							合成物品表.Clear();
 							UnlockCraftingSystem();
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							goto end_IL_18348;
 							IL_18d81:
 							num47 = 11;
@@ -24977,12 +24977,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								合成物品表.Clear();
 								UnlockCraftingSystem();
 							}
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							SendCraftingPrompt(num, 1, 0, TuiOTrangBi[num2]);
 						}
 						catch (Exception ex46)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(9, "首饰加工205出错![" + base.Userid + "]-[" + base.UserName + "]" + ex46.Message);
 						}
 						break;
@@ -25116,7 +25116,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 										SendCraftingPrompt(num, 1, 0, TuiOTrangBi[num2]);
 										合成物品表.Clear();
 										UnlockCraftingSystem();
-										元宝合成开关 = 0;
+										GoldIngotSynthesisEnabled = 0;
 									}
 									else
 									{
@@ -25147,12 +25147,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								合成物品表.Clear();
 								UnlockCraftingSystem();
 							}
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							SendCraftingPrompt(num, 1, 0, TuiOTrangBi[num2]);
 						}
 						catch
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(9, "首饰分解208出错![" + base.Userid + "]-[" + base.UserName + "]");
 						}
 						break;
@@ -25165,12 +25165,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								SendCraftingPrompt(num, 1, 0, TuiOTrangBi[value37.位置]);
 								合成物品表.Clear();
 								UnlockCraftingSystem();
-								元宝合成开关 = 0;
+								GoldIngotSynthesisEnabled = 0;
 							}
 						}
 						catch (Exception ex45)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(9, "210披风分解组合取消出错![" + base.Userid + "]-[" + base.UserName + "]" + ex45.Message);
 						}
 						break;
@@ -25567,7 +25567,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							}
 							合成物品表.Clear();
 							UnlockCraftingSystem();
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							打开仓库中 = true;
 							合成手续费 = 0;
 							goto end_IL_1c300;
@@ -25790,13 +25790,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							xemoveItem(hcItimesClass42.位置, 1);
 							合成物品表.Clear();
 							UnlockCraftingSystem();
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							SendCraftingPrompt(num, 1, 0, TuiOTrangBi[hcItimesClass40.位置]);
 							end_IL_1d5af:;
 						}
 						catch (Exception ex36)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(9, "219披风组合确认出错![" + base.Userid + "]-[" + base.UserName + "]" + ex36.Message);
 						}
 						break;
@@ -25810,11 +25810,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							}
 							合成物品表.Clear();
 							UnlockCraftingSystem();
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 						}
 						catch (Exception ex35)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "220装备提真取消出错![" + base.Userid + "]-[" + base.UserName + "]" + ex35.Message);
 						}
 						break;
@@ -26118,7 +26118,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						catch (Exception ex31)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "224装备提真确认出错![" + base.Userid + "]-[" + base.UserName + "]" + ex31.Message);
 						}
 						break;
@@ -26127,12 +26127,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							合成物品表.Clear();
 							UnlockCraftingSystem();
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							打开仓库中 = false;
 						}
 						catch (Exception ex30)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							base.Client.Dispose();
 							Form1.WriteLine(9, "转移符取消出错![" + base.Userid + "]-[" + base.UserName + "]" + ex30.Message);
 						}
@@ -26429,12 +26429,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								Buffer.BlockCopy(array, 0, array2, 10, 2);
 								UnlockCraftingSystem();
 							}
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							SendCraftingPrompt(num, 0, 0, TuiOTrangBi[num2]);
 						}
 						catch (Exception ex26)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "合成系统 强化合成 合成4 出错![" + base.Userid + "]-[" + base.UserName + "]" + ex26.Message);
 						}
 						break;
@@ -26820,13 +26820,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								Buffer.BlockCopy(array, 0, array2, 11, 2);
 								UnlockCraftingSystem();
 							}
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							SendCraftingPrompt(num, 0, 0, TuiOTrangBi[num2]);
 							return;
 						}
 						catch (Exception ex21)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "合成系统 强化合成 合成4 出错![" + base.Userid + "]-[" + base.UserName + "]" + ex21.Message);
 							return;
 						}
@@ -27102,7 +27102,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							TuiOTrangBi[hcItimesClass15.位置].锁定 = false;
 							合成物品表.Clear();
 							UnlockCraftingSystem();
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							return;
 							IL_2218a:
 							xemoveItem(hcItimesClass15.位置, 1);
@@ -27111,7 +27111,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						catch (Exception ex16)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "合成系统 合成属性 合成 出错![" + base.Userid + "]-[" + base.UserName + "]" + ex16.Message);
 							return;
 						}
@@ -27134,7 +27134,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						catch (Exception ex15)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "灵宠孵化出错![" + base.Userid + "]-[" + base.UserName + "]" + ex15.Message);
 							return;
 						}
@@ -27194,7 +27194,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								TuiOTrangBi[hcItimesClass13.位置].锁定 = false;
 								合成物品表.Clear();
 								UnlockCraftingSystem();
-								元宝合成开关 = 0;
+								GoldIngotSynthesisEnabled = 0;
 								打开仓库中 = false;
 								SendCraftingPrompt(num, 0, 0, TuiOTrangBi[num3]);
 							}
@@ -27202,7 +27202,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						catch (Exception ex14)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "合成系统 孵化场 合成 出错![" + base.Userid + "]-[" + base.UserName + "]" + ex14.Message);
 							return;
 						}
@@ -27215,12 +27215,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							}
 							合成物品表.Clear();
 							UnlockCraftingSystem();
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							打开仓库中 = false;
 						}
 						catch (Exception ex13)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "合成系统 强化合成 合成4 出错![" + base.Userid + "]-[" + base.UserName + "]" + ex13.Message);
 						}
 						break;
@@ -27250,7 +27250,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							xemoveItem(BitConverter.ToInt32(array5, 0), 1);
 							合成物品表.Clear();
 							UnlockCraftingSystem();
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							打开仓库中 = false;
 							goto end_IL_228ad;
 							IL_228e4:
@@ -27298,7 +27298,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							{
 								num22 += (double)GetLuckyTalismanBonus(BitConverter.ToInt32(hcItimesClass12.物品id, 0));
 							}
-							if (元宝合成开关 == 1)
+							if (GoldIngotSynthesisEnabled == 1)
 							{
 								num22 += 5.0;
 							}
@@ -27372,7 +27372,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						catch (Exception ex12)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "合成系统 合成属性阶段 合成 出错![" + base.Userid + "]-[" + base.UserName + "]" + ex12.Message);
 						}
 						break;
@@ -27452,7 +27452,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					case 309:
 						try
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							打开仓库中 = false;
 							合成物品表.Clear();
 							Buffer.BlockCopy(array, 0, array2, 11, 2);
@@ -27460,7 +27460,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						catch (Exception ex6)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "合成系统 再造合成石-取消 出错![" + base.Userid + "]-[" + base.UserName + "]" + ex6.Message);
 							return;
 						}
@@ -27557,7 +27557,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							合成物品表.Clear();
 							UnlockCraftingSystem();
 							打开仓库中 = false;
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							SendCraftingPrompt(num, 1, 0, TuiOTrangBi[hcItimesClass4.位置]);
 							return;
 							IL_2356e:
@@ -27668,14 +27668,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								合成物品表.Clear();
 								UnlockCraftingSystem();
 							}
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							打开仓库中 = false;
 							SendCraftingPrompt(num, 0, 0, TuiOTrangBi[num2]);
 							return;
 						}
 						catch (Exception ex3)
 						{
-							元宝合成开关 = 0;
+							GoldIngotSynthesisEnabled = 0;
 							Form1.WriteLine(1, "合成系统 披风分解取消 210 出错![" + base.Userid + "]-[" + base.UserName + "]" + ex3.Message);
 							return;
 						}
@@ -27753,7 +27753,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								合成物品表.Clear();
 								UnlockCraftingSystem();
 								打开仓库中 = false;
-								元宝合成开关 = 0;
+								GoldIngotSynthesisEnabled = 0;
 								SendCraftingPrompt(num, 1, 0, TuiOTrangBi[hcItimesClass2.位置]);
 							}
 							return;
@@ -27838,7 +27838,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						TuiOTrangBi[hcItimesClass9.位置].锁定 = false;
 						合成物品表.Clear();
 						UnlockCraftingSystem();
-						元宝合成开关 = 0;
+						GoldIngotSynthesisEnabled = 0;
 						合成手续费 = 0;
 						break;
 						IL_f1b3:
@@ -27860,7 +27860,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						SendCraftingPrompt(num, 1, 0, TuiOTrangBi[hcItimesClass124.位置]);
 						合成物品表.Clear();
 						UnlockCraftingSystem();
-						元宝合成开关 = 0;
+						GoldIngotSynthesisEnabled = 0;
 						打开仓库中 = false;
 						xxjhClass.RecordItemSynthesis(base.Userid, base.UserName, TuiOTrangBi[hcItimesClass124.位置].GetItemName(), num, "八卦回天符", "成功", TuiOTrangBi[hcItimesClass124.位置], World.MaPhanKhu);
 						break;
@@ -27868,7 +27868,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						TuiOTrangBi[hcItimesClass128.位置].锁定 = false;
 						合成物品表.Clear();
 						UnlockCraftingSystem();
-						元宝合成开关 = 0;
+						GoldIngotSynthesisEnabled = 0;
 						SendCraftingPrompt(num, 1, 0, TuiOTrangBi[hcItimesClass128.位置]);
 						break;
 						IL_bd79:
@@ -27937,7 +27937,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						TuiOTrangBi[hcItimesClass83.位置].锁定 = false;
 						合成物品表.Clear();
 						UnlockCraftingSystem();
-						元宝合成开关 = 0;
+						GoldIngotSynthesisEnabled = 0;
 						合成手续费 = 0;
 						break;
 						IL_171b4:
@@ -27991,7 +27991,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			catch (Exception ex119)
 			{
-				元宝合成开关 = 0;
+				GoldIngotSynthesisEnabled = 0;
 				Form1.WriteLine(1, "合成系统出错![" + base.Userid + "]-[" + base.UserName + "][" + num + "]" + ex119.Message);
 			}
 		}
@@ -53612,7 +53612,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			case 2:
 				if (随身仓库中)
 				{
-					元宝合成开关 = 0;
+					GoldIngotSynthesisEnabled = 0;
 					打开仓库中 = false;
 					随身仓库中 = false;
 					装备修理中 = false;
@@ -53629,7 +53629,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					合成物品表.Clear();
 				}
-				元宝合成开关 = 0;
+				GoldIngotSynthesisEnabled = 0;
 				打开仓库中 = false;
 				随身仓库中 = false;
 				装备修理中 = false;
@@ -54238,7 +54238,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						合成物品表.Clear();
 					}
-					元宝合成开关 = 0;
+					GoldIngotSynthesisEnabled = 0;
 					打开仓库中 = false;
 					UnlockCraftingSystem();
 					Buffer.BlockCopy(array, 0, array3, 18, 2);
@@ -54271,7 +54271,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						合成物品表.Clear();
 					}
-					元宝合成开关 = 0;
+					GoldIngotSynthesisEnabled = 0;
 					打开仓库中 = false;
 					UnlockCraftingSystem();
 					Buffer.BlockCopy(array, 0, array3, 18, 2);
@@ -54288,7 +54288,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						合成物品表.Clear();
 					}
-					元宝合成开关 = 0;
+					GoldIngotSynthesisEnabled = 0;
 					打开仓库中 = false;
 					UnlockCraftingSystem();
 					Buffer.BlockCopy(array, 0, array3, 18, 2);
@@ -54325,7 +54325,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						合成物品表.Clear();
 					}
-					元宝合成开关 = 0;
+					GoldIngotSynthesisEnabled = 0;
 					打开仓库中 = false;
 					UnlockCraftingSystem();
 					Buffer.BlockCopy(array, 0, array3, 18, 2);
@@ -55661,7 +55661,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
 	public void 百宝(byte[] packetData, int packetLength)
 	{
-		if (元宝合成开关 == 1)
+		if (GoldIngotSynthesisEnabled == 1)
 		{
 			return;
 		}
