@@ -2625,3 +2625,4 @@ GS trade-lock helper canonicalization I: two English implementations and eight m
 GS warehouse workflow canonicalization I: five warehouse APIs now use English implementations, 27 usages audited, Chinese wrappers preserved; packet/SQL contracts unchanged; paired builds passed.
 GS inventory item-creation overload canonicalization II: canonicalized the 14-argument divine-power overload and preserved its Chinese compatibility wrapper; overload audit and paired builds passed.
 GS bound-item API canonicalization I: three bound-item inventory/warehouse APIs now use English implementations; Chinese wrappers retain named parameters; paired builds passed.
+GS pet inventory validation helper canonicalization I: five helper implementations and nine warehouse callers now use English names; Chinese wrappers preserved; paired builds passed.

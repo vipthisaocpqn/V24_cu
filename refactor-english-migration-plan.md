@@ -5219,3 +5219,8 @@ Exit criteria:
 - Scope: canonicalized three bound-item APIs for character inventory, personal warehouse and shared warehouse.
 - Compatibility: preserved Chinese entrypoints and named parameters as `wrapper tương thích`; item binding flags, packet layouts and storage behavior remain unchanged.
 - Verification: overload/named-argument compatibility, wrapper direction/recursion, comments and paired Debug|x86 builds passed.
+### GS pet inventory validation helper canonicalization I
+
+- Scope: canonicalized five helpers for companion empty-slot lookup, stack-limit validation, pet/spirit item classification and pet-item classification; migrated nine warehouse callers.
+- Compatibility: Chinese entrypoints remain one-way `wrapper tương thích`; item IDs, quantity limits, warehouse state and packet behavior remain unchanged.
+- Verification: caller residue, wrapper recursion, overload/collision, comments and paired Debug|x86 builds passed.

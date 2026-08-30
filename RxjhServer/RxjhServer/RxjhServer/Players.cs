@@ -56091,7 +56091,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		return num;
 	}
 
-	public int 得到灵宠窝空位(int ID)
+	// Tìm vị trí trống trong kho vật phẩm của linh sủng.
+	public int GetCompanionPetEmptySlot(int ID)
 	{
 		int num = 0;
 		while (true)
@@ -56110,7 +56111,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		return num;
 	}
 
-	public bool 检测非法叠加物品(Players players_0, int int_75, int int_76)
+	// Kiểm tra vật phẩm có vượt giới hạn cộng dồn trong hành trang hay không.
+	public bool CheckIllegalItemStack(Players players_0, int int_75, int int_76)
 	{
 		if (!World.Itme.TryGetValue(int_76, out var _))
 		{
@@ -56133,7 +56135,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		return true;
 	}
 
-	public bool 检测灵宠灵兽物品(Players players_0, int int_75, int 物品编号)
+	// Kiểm tra vật phẩm thuộc nhóm linh thú hợp lệ trong hành trang.
+	public bool CheckPetSpiritItem(Players players_0, int int_75, int 物品编号)
 	{
 		if (!World.Itme.TryGetValue(物品编号, out var value))
 		{
@@ -56156,7 +56159,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		return true;
 	}
 
-	public bool 检测灵宠物品(Players players_0, int int_75, int 物品编号)
+	// Kiểm tra vật phẩm có thuộc nhóm linh sủng hay không.
+	public bool CheckPetItem(Players players_0, int int_75, int 物品编号)
 	{
 		if (!World.Itme.TryGetValue(物品编号, out var value))
 		{
@@ -56179,7 +56183,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		return true;
 	}
 
-	public bool 检测灵兽物品(Players players_0, int int_75, int 物品编号)
+	// Kiểm tra vật phẩm có thuộc nhóm linh thú hay không.
+	public bool CheckSpiritBeastItem(Players players_0, int int_75, int 物品编号)
 	{
 		if (!World.Itme.TryGetValue(物品编号, out var value))
 		{
@@ -56201,6 +56206,17 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 		return true;
 	}
+
+	// wrapper tương thích cho caller legacy tìm ô trống kho linh sủng.
+	public int 得到灵宠窝空位(int id) => GetCompanionPetEmptySlot(id);
+	// wrapper tương thích cho caller legacy kiểm tra cộng dồn vật phẩm.
+	public bool 检测非法叠加物品(Players players, int quantity, int itemId) => CheckIllegalItemStack(players, quantity, itemId);
+	// wrapper tương thích cho caller legacy kiểm tra vật phẩm linh thú.
+	public bool 检测灵宠灵兽物品(Players players, int quantity, int itemId) => CheckPetSpiritItem(players, quantity, itemId);
+	// wrapper tương thích cho caller legacy kiểm tra vật phẩm linh sủng.
+	public bool 检测灵宠物品(Players players, int quantity, int itemId) => CheckPetItem(players, quantity, itemId);
+	// wrapper tương thích cho caller legacy kiểm tra vật phẩm linh thú thuần.
+	public bool 检测灵兽物品(Players players, int quantity, int itemId) => CheckSpiritBeastItem(players, quantity, itemId);
 
 	// Xử lý packet cất hoặc lấy vật phẩm trong kho.
 	// Nghiệp vụ: tiếp nhận packet giao dịch với kho.
@@ -56306,7 +56322,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						int num11 = 0;
 						类型 = "个人存";
-						if (检测灵宠灵兽物品(this, (int)num5, (int)TuiOTrangBi[num4].Get物品ID))
+						if (CheckPetSpiritItem(this, (int)num5, (int)TuiOTrangBi[num4].Get物品ID))
 						{
 							num11 = 1;
 						}
@@ -56342,7 +56358,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							break;
 						}
 						int num9 = 0;
-						if (检测灵宠灵兽物品(this, (int)num5, (int)TuiOTrangBi[num4].Get物品ID))
+						if (CheckPetSpiritItem(this, (int)num5, (int)TuiOTrangBi[num4].Get物品ID))
 						{
 							num9 = 1;
 						}
@@ -56401,9 +56417,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						int num15 = 0;
 						类型 = "灵兽存";
-						if (!检测非法叠加物品(this, (int)num5, (int)TuiOTrangBi[num4].Get物品ID))
+						if (!CheckIllegalItemStack(this, (int)num5, (int)TuiOTrangBi[num4].Get物品ID))
 						{
-							if (检测灵兽物品(this, (int)num5, (int)TuiOTrangBi[num4].Get物品ID))
+							if (CheckSpiritBeastItem(this, (int)num5, (int)TuiOTrangBi[num4].Get物品ID))
 							{
 								num15 = 1;
 							}
@@ -56436,7 +56452,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					case 8:
 						类型 = "灵兽取";
-						if (!检测非法叠加物品(this, (int)num5, (int)灵兽仓库[num4].Get物品ID))
+						if (!CheckIllegalItemStack(this, (int)num5, (int)灵兽仓库[num4].Get物品ID))
 						{
 							int num17 = GetInventoryEmptySlot(this);
 							if (num17 != -1)
@@ -56457,9 +56473,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						int num13 = 0;
 						类型 = "灵宠存";
-						if (!检测非法叠加物品(this, (int)num5, (int)TuiOTrangBi[num4].Get物品ID))
+						if (!CheckIllegalItemStack(this, (int)num5, (int)TuiOTrangBi[num4].Get物品ID))
 						{
-							if (检测灵宠物品(this, (int)num5, (int)TuiOTrangBi[num4].Get物品ID))
+							if (CheckPetItem(this, (int)num5, (int)TuiOTrangBi[num4].Get物品ID))
 							{
 								num13 = 1;
 							}
@@ -56474,7 +56490,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						if (num13 != 0)
 						{
-							int num14 = 得到灵宠窝空位(0);
+						int num14 = GetCompanionPetEmptySlot(0);
 							if (num14 != -1)
 							{
 								仓库_装备栏减物品(num3, num4, num5, num14, 9);
@@ -56492,7 +56508,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					case 10:
 						类型 = "灵兽取";
-						if (!检测非法叠加物品(this, (int)num5, (int)灵宠仓库[num4].Get物品ID))
+						if (!CheckIllegalItemStack(this, (int)num5, (int)灵宠仓库[num4].Get物品ID))
 						{
 							int num6 = GetInventoryEmptySlot(this);
 							if (num6 != -1)
