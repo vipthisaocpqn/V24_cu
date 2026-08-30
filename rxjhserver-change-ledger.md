@@ -3447,3 +3447,5 @@ GS MissionClass quest-state local identifier migration: migrated 20 Chinese loca
 GS MissionClass local identifier migration XV: migrated 20 Chinese local alias usages in `HandlePromotionTwelve`; preserved mission values, packet offsets and packet/protocol/SQL/schema/Lua surfaces.
 
 GS combat and status local identifier migration: migrated 20+ Chinese local identifiers across attack confirmation, kung-fu lookup and status-effect packet serialization; preserved packet offsets, protocol/SQL/schema/Lua surfaces.
+
+GS status overload local identifier migration: migrated 20+ Chinese local identifiers across regular and Goddess status-effect overloads; preserved packet offsets, status values and packet/protocol/SQL/schema/Lua surfaces.

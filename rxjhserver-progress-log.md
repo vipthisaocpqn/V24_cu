@@ -3028,3 +3028,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 ### Entry 0YN - Batch BS
 - Migrated 20+ Chinese local identifiers across GS combat/status helpers.
 - Preserved packet offsets and values; local scope, overload and collision audits completed.
+
+### Entry 0YO - Batch BT
+- Migrated 20+ Chinese local identifiers across regular and Goddess status-effect overloads.
+- Preserved packet offsets and status values; overload, scope and collision audits completed.

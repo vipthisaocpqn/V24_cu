@@ -464,18 +464,18 @@ public class LoaiTrangThaiBatThuong : IDisposable
 	// Gửi hiệu ứng trạng thái không có tham số nhịp thực thi mở rộng.
 	public void ApplyStatusEffect(int statusId, int enabled, int statusAmount, int duration)
 	{
-		int 异常ID = statusId; int 开关 = enabled; int 异常数量 = statusAmount; int 时间 = duration;
+		int statusIdentifier = statusId; int enabledFlag = enabled; int statusAmountValue = statusAmount; int durationValue = duration;
 		if (World.jlMsg == 1)
 		{
 			Form1.WriteLine(0, "异常状态类-状态效果");
 		}
 		byte[] array = Converter.hexStringToByte("AA5546003527401538008C0300002C0100000900000001000000000000006016A2496016A2492600000014000000000000008C030000E80300000900000001000000000000000000000055AA");
-		Buffer.BlockCopy(BitConverter.GetBytes(异常ID), 0, array, 18, 4);
-		Buffer.BlockCopy(BitConverter.GetBytes(异常ID), 0, array, 58, 4);
-		Buffer.BlockCopy(BitConverter.GetBytes(开关), 0, array, 22, 4);
-		Buffer.BlockCopy(BitConverter.GetBytes(开关), 0, array, 62, 4);
-		Buffer.BlockCopy(BitConverter.GetBytes(时间), 0, array, 38, 4);
-		Buffer.BlockCopy(BitConverter.GetBytes(异常数量), 0, array, 42, 4);
+		Buffer.BlockCopy(BitConverter.GetBytes(statusIdentifier), 0, array, 18, 4);
+		Buffer.BlockCopy(BitConverter.GetBytes(statusIdentifier), 0, array, 58, 4);
+		Buffer.BlockCopy(BitConverter.GetBytes(enabledFlag), 0, array, 22, 4);
+		Buffer.BlockCopy(BitConverter.GetBytes(enabledFlag), 0, array, 62, 4);
+		Buffer.BlockCopy(BitConverter.GetBytes(durationValue), 0, array, 38, 4);
+		Buffer.BlockCopy(BitConverter.GetBytes(statusAmountValue), 0, array, 42, 4);
 		if (Play != null)
 		{
 			Buffer.BlockCopy(BitConverter.GetBytes(Play.ID_ToanServerCuaNhanVat), 0, array, 14, 2);
