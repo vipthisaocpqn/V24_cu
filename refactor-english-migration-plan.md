@@ -4263,3 +4263,9 @@ Exit criteria:
 - Scope: renamed the `PlayersBes` broadcast-state implementation to `BroadcastPlayerData` with an immediate Vietnamese business comment and migrated 20 direct `Players` callers.
 - Compatibility: `更新广播人物数据` remains a one-way `wrapper tương thích`; broadcast opcode `25600`, payload construction, field layout, SQL/schema and Lua/reflection surfaces remain unchanged.
 - Verification: caller count, wrapper direction, overload/collision/recursion and packet-contract audits passed; paired `Debug|x86` builds passed.
+
+### Batch GS broadcast player-state API caller migration II
+
+- Scope: migrated 20 additional direct callers in `GMGJ.cs` and `LoaiTrangThaiThem.cs` to `BroadcastPlayerData`.
+- Compatibility: `PlayersBes.更新广播人物数据` remains the one-way `wrapper tương thích`; packet opcode, serialization layout, SQL/schema, protocol strings and Lua/reflection exports remain unchanged.
+- Verification: workspace audit reports 20 English caller additions with remaining legacy calls isolated for follow-up; overload, collision, recursion and paired `Debug|x86` builds passed.

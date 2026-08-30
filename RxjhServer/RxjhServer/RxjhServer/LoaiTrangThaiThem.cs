@@ -438,7 +438,7 @@ public class LoaiTrangThaiThem : IDisposable
 						}
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
-						Play.更新广播人物数据();
+						Play.BroadcastPlayerData();
 						Dispose();
 						return;
 					case 1008002013:
@@ -1003,7 +1003,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateHealthManaSp();
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
-						Play.更新广播人物数据();
+						Play.BroadcastPlayerData();
 						Play.更新装备效果();
 						Dispose();
 						return;
@@ -1040,7 +1040,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateHealthManaSp();
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
-						Play.更新广播人物数据();
+						Play.BroadcastPlayerData();
 						Play.更新装备效果();
 						Dispose();
 						return;
@@ -1071,7 +1071,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateHealthManaSp();
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
-						Play.更新广播人物数据();
+						Play.BroadcastPlayerData();
 						Play.更新装备效果();
 						break;
 					case 1008000241:
@@ -1094,7 +1094,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateHealthManaSp();
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
-						Play.更新广播人物数据();
+						Play.BroadcastPlayerData();
 						Play.更新装备效果();
 						break;
 					case 1008000242:
@@ -1117,7 +1117,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateHealthManaSp();
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
-						Play.更新广播人物数据();
+						Play.BroadcastPlayerData();
 						Play.更新装备效果();
 						break;
 					case 1008000243:
@@ -1164,7 +1164,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.RecalculateQiGongStats();
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
-						Play.更新广播人物数据();
+						Play.BroadcastPlayerData();
 						Play.UpdateHealthManaSp();
 						Dispose();
 						return;
@@ -1195,7 +1195,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateHealthManaSp();
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
-						Play.更新广播人物数据();
+						Play.BroadcastPlayerData();
 						break;
 					case 1008000195:
 						Play.DanhSachTrangThaiThem.TryRemove(1008000195, out value);
@@ -1218,7 +1218,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateHealthManaSp();
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
-						Play.更新广播人物数据();
+						Play.BroadcastPlayerData();
 						Dispose();
 						return;
 					case 1008000197:
@@ -1263,7 +1263,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateHealthManaSp();
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
-						Play.更新广播人物数据();
+						Play.BroadcastPlayerData();
 						Play.更新装备效果();
 						break;
 					case 1008000251:
@@ -1287,7 +1287,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateHealthManaSp();
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
-						Play.更新广播人物数据();
+						Play.BroadcastPlayerData();
 						Play.更新装备效果();
 						break;
 					case 1008000252:
@@ -1324,7 +1324,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateHealthManaSp();
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
-						Play.更新广播人物数据();
+						Play.BroadcastPlayerData();
 						Play.更新装备效果();
 						Dispose();
 						return;
@@ -1397,7 +1397,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateHealthManaSp();
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
-						Play.更新广播人物数据();
+						Play.BroadcastPlayerData();
 						Play.更新装备效果();
 						break;
 					case 1008000326:
@@ -1434,7 +1434,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateHealthManaSp();
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
-						Play.更新广播人物数据();
+						Play.BroadcastPlayerData();
 						Play.更新装备效果();
 						break;
 					case 1008000304:
@@ -1462,7 +1462,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateHealthManaSp();
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
-						Play.更新广播人物数据();
+						Play.BroadcastPlayerData();
 						Play.更新装备效果();
 						break;
 					case 1008000305:
@@ -1490,7 +1490,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateHealthManaSp();
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
-						Play.更新广播人物数据();
+						Play.BroadcastPlayerData();
 						Play.更新装备效果();
 						break;
 					case 1008000306:
@@ -1518,7 +1518,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateHealthManaSp();
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
-						Play.更新广播人物数据();
+						Play.BroadcastPlayerData();
 						Play.更新装备效果();
 						break;
 					case 1008000307:
@@ -1546,7 +1546,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateHealthManaSp();
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
-						Play.更新广播人物数据();
+						Play.BroadcastPlayerData();
 						Play.更新装备效果();
 						break;
 					case 1008000389:
@@ -1612,7 +1612,7 @@ public class LoaiTrangThaiThem : IDisposable
 					case 1008001135:
 						Play.DanhSachTrangThaiThem.TryRemove(FLD_PID, out value);
 						Play.UpdatePlayerData(Play);
-						Play.更新广播人物数据();
+						Play.BroadcastPlayerData();
 						Play.CalculateCharacterEquipmentData();
 						break;
 					case 1008000569:

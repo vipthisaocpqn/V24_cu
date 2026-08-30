@@ -1186,7 +1186,7 @@ public class GMGJ : Form
 			players.UpdateExperienceAndTraining();
 			players.UpdateMoneyAndWeight();
 			players.LuuDuLieuNhanVat();
-			players.更新广播人物数据();
+			players.BroadcastPlayerData();
 			players.SendSystemMessage("您已成功修改为[" + player_Level + "级],请小退后重上!", 9, "GM提示");
 			tishi.Text = "玩家后台刷取等级修改成功";
 		}
