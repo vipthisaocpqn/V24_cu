@@ -5823,3 +5823,9 @@ Exit criteria:
 - Scope: migrated 22 direct callers for nearby-player refresh, assist-state cleanup, mentor-request acceptance and auto-play selling to documented English APIs.
 - Compatibility: preserved Chinese implementations and wrappers, request IDs, player names, auto-play behavior and all SQL/schema, protocol command, packet and Lua surfaces.
 - Verification: audited exact caller residue, wrapper direction, recursion, overload/collision risk and paired GS/LS Debug|x86 builds.
+
+### GS nearby-player refresh caller canonicalization I
+
+- Scope: migrated 20 internal `Players.cs` callers to the documented `RefreshNearbyPlayers` English API.
+- Compatibility: preserved the Chinese implementation and wrapper tương thích, nearby-player/NPC/item refresh ordering, and all SQL/schema, protocol command, packet and Lua surfaces.
+- Verification: confirmed 22 English bridge calls in total, with only the implementation and wrapper retaining the Chinese symbol; paired GS/LS Debug|x86 builds passed.

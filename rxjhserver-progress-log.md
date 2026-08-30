@@ -2741,3 +2741,4 @@ GS auto-play combat and ground-item caller canonicalization I: migrated 24 calle
 GS advanced auto-play workflow caller canonicalization I: migrated 20 map, skill-learning and chat callers to documented English APIs; paired GS/LS Debug|x86 builds passed.
 GS party workflow caller canonicalization I: migrated 20 party/UI callers to documented English APIs; preserved party state and paired GS/LS Debug|x86 builds passed.
 GS party and auto-play support caller canonicalization II: migrated 22 refresh, assist cleanup, mentor-request and auto-sell callers to documented English APIs; paired GS/LS Debug|x86 builds passed.
+GS nearby-player refresh caller canonicalization I: migrated 20 internal Players callers to RefreshNearbyPlayers; retained implementation/wrapper references and paired GS/LS Debug|x86 builds passed.

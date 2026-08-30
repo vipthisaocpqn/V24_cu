@@ -3616,7 +3616,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					移动(301f, 1755f, 15f, 101);
 					break;
 				}
-				获取复查范围玩家();
+				RefreshNearbyPlayers();
 				获取复查范围Npc();
 				获取复查范围地面物品();
 				break;
@@ -13257,7 +13257,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					读帮派数据();
 					InitializeEquippedItems();
 					移动离开当前地图(base.NhanVatToaDo_BanDo);
-					获取复查范围玩家();
+					RefreshNearbyPlayers();
 					break;
 				}
 				case 22:
@@ -13349,7 +13349,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					发送帮派消息(text3, array4, array4.Length);
 					InitializeEquippedItems();
 					移动离开当前地图(base.NhanVatToaDo_BanDo);
-					获取复查范围玩家();
+					RefreshNearbyPlayers();
 				}
 				break;
 			}
@@ -14162,7 +14162,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				移动(坐标Class2.xxjh_X, 坐标Class2.xxjh_Y, 坐标Class2.xxjh_Z, 坐标Class2.xxjh_Map);
 			}
-			获取复查范围玩家();
+			RefreshNearbyPlayers();
 			获取复查范围Npc();
 			获取复查范围地面物品();
 		}
@@ -29606,7 +29606,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		base.Player_Money -= 10000L;
 		SendSystemMessage("移动完成，收取手续费10000金币。");
 		UpdateMoneyAndWeight();
-		获取复查范围玩家();
+		RefreshNearbyPlayers();
 		获取复查范围Npc();
 		获取复查范围地面物品();
 		return "移动完成，收取手续费10000金币";
@@ -34192,7 +34192,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				num = 33;
 				获取复查范围Npc();
 				num = 34;
-				获取复查范围玩家();
+				RefreshNearbyPlayers();
 				num = 35;
 				获取复查范围地面物品();
 				num = 36;
@@ -35418,7 +35418,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				获取复查范围Npc();
 				num = 31;
 				Thread.Sleep(200);
-				获取复查范围玩家();
+				RefreshNearbyPlayers();
 				num = 32;
 				Thread.Sleep(200);
 				获取复查范围地面物品();
@@ -36276,7 +36276,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				xemoveItem(BitConverter.ToInt32(array2, 0), 1);
 				InitializeEquippedItems();
 				移动离开当前地图(base.NhanVatToaDo_BanDo);
-				获取复查范围玩家();
+				RefreshNearbyPlayers();
 				SendSystemMessage("换名成功,请重新上线。");
 				UpdatePlayerData(this);
 				BroadcastPlayerData();
@@ -39340,7 +39340,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				num = 33;
 				获取复查范围Npc();
 				num = 34;
-				获取复查范围玩家();
+				RefreshNearbyPlayers();
 				num = 35;
 				获取复查范围地面物品();
 				num = 36;
@@ -40680,7 +40680,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					base.HP_NhanVat = base.NhanVatToiDa_HP;
 					UpdateHealthManaSp();
-					获取复查范围玩家();
+					RefreshNearbyPlayers();
 					获取复查范围Npc();
 					获取复查范围地面物品();
 					base.PlayerDeath = false;
@@ -40703,7 +40703,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				base.HP_NhanVat = base.NhanVatToiDa_HP;
 				UpdateHealthManaSp();
-				获取复查范围玩家();
+				RefreshNearbyPlayers();
 				获取复查范围Npc();
 				获取复查范围地面物品();
 				break;
@@ -41667,7 +41667,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			if (!MoveAllto(World.引怪距离, 新坐标))
 			{
 				num = 16;
-				获取复查范围玩家();
+				RefreshNearbyPlayers();
 				num = 17;
 				获取复查范围Npc();
 				num = 18;
@@ -70945,7 +70945,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.Client.Send(array, array.Length);
 			}
 			num = 4;
-			获取复查范围玩家();
+			RefreshNearbyPlayers();
 			num = 5;
 			获取复查范围Npc();
 			num = 6;
@@ -71174,7 +71174,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.Client.Send(array, array.Length);
 			}
 			num = 9;
-			获取复查范围玩家();
+			RefreshNearbyPlayers();
 			num = 10;
 			获取复查范围Npc();
 			num = 11;
@@ -71438,7 +71438,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.Client.Send(array2, array2.Length);
 				}
 				num = 4;
-				获取复查范围玩家();
+				RefreshNearbyPlayers();
 				num = 5;
 				if (map == 43001)
 				{
@@ -83576,7 +83576,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					xxjhClass.JoinGuild(base.UserName, World.假人帮派数据一[1], base.Player_Level, World.MaPhanKhu, base.Player_Job);
 					读帮派数据();
 					移动离开当前地图(base.NhanVatToaDo_BanDo);
-					获取复查范围玩家();
+					RefreshNearbyPlayers();
 				}
 				num = 8;
 				if (num2 == 2 && World.假人帮派数据二[1] != "")
@@ -83585,7 +83585,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					xxjhClass.JoinGuild(base.UserName, World.假人帮派数据二[1], base.Player_Level, World.MaPhanKhu, base.Player_Job);
 					读帮派数据();
 					移动离开当前地图(base.NhanVatToaDo_BanDo);
-					获取复查范围玩家();
+					RefreshNearbyPlayers();
 				}
 				num = 10;
 				if (num2 == 3 && World.假人帮派数据三[1] != "")
@@ -83593,7 +83593,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					xxjhClass.JoinGuild(base.UserName, World.假人帮派数据三[1], base.Player_Level, World.MaPhanKhu, base.Player_Job);
 					读帮派数据();
 					移动离开当前地图(base.NhanVatToaDo_BanDo);
-					获取复查范围玩家();
+					RefreshNearbyPlayers();
 				}
 				num = 11;
 				if (num2 == 4 && World.假人帮派数据四[1] != "")
@@ -83601,7 +83601,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					xxjhClass.JoinGuild(base.UserName, World.假人帮派数据四[1], base.Player_Level, World.MaPhanKhu, base.Player_Job);
 					读帮派数据();
 					移动离开当前地图(base.NhanVatToaDo_BanDo);
-					获取复查范围玩家();
+					RefreshNearbyPlayers();
 				}
 				num = 12;
 				if (num2 == 5 && World.假人帮派数据五[1] != "")
@@ -83609,7 +83609,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					xxjhClass.JoinGuild(base.UserName, World.假人帮派数据五[1], base.Player_Level, World.MaPhanKhu, base.Player_Job);
 					读帮派数据();
 					移动离开当前地图(base.NhanVatToaDo_BanDo);
-					获取复查范围玩家();
+					RefreshNearbyPlayers();
 				}
 			}
 		}
