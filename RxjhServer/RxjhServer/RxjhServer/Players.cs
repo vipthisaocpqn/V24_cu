@@ -64131,7 +64131,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					return;
 				}
 				SuDungVatPham(num2, num3, 1);
-				武勋加减(90000, 1, "武勋丹");
+				AdjustMartialMerit(90000, 1, "武勋丹");
 				UpdateSkillsAndStatus();
 				return;
 			case 1000000299:
@@ -64146,7 +64146,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					return;
 				}
 				SuDungVatPham(num2, num3, 1);
-				武勋加减(100000, 1, "武勋丹");
+				AdjustMartialMerit(100000, 1, "武勋丹");
 				UpdateSkillsAndStatus();
 				return;
 			case 1000000295:
@@ -68265,7 +68265,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				if (base.Player_WuXun < 0)
 				{
 					xeduceItemAttributeQuantity(num3, 1);
-					武勋加减(100, 1, "重阳丹");
+					AdjustMartialMerit(100, 1, "重阳丹");
 					if (base.Player_WuXun > 0)
 					{
 						base.Player_WuXun = 0;
@@ -68344,7 +68344,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				if (base.Player_WuXun < 0)
 				{
 					SuDungVatPham(num2, num3, 1);
-					武勋加减(500, 1, "重阳丹");
+					AdjustMartialMerit(500, 1, "重阳丹");
 					if (base.Player_WuXun > 0)
 					{
 						base.Player_WuXun = 0;
@@ -68361,7 +68361,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				if (base.Player_WuXun < 0)
 				{
 					xeduceItemAttributeQuantity(num3, 1);
-					武勋加减(1000, 1, "重阳丹");
+					AdjustMartialMerit(1000, 1, "重阳丹");
 					if (base.Player_WuXun > 0)
 					{
 						base.Player_WuXun = 0;
@@ -69469,11 +69469,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		{
 			if (物品兑换.增加 == 1)
 			{
-				武勋加减(物品兑换.武勋, 1, "物品兑换");
+				AdjustMartialMerit(物品兑换.武勋, 1, "物品兑换");
 			}
 			else
 			{
-				武勋加减(物品兑换.武勋, 0, "物品兑换");
+				AdjustMartialMerit(物品兑换.武勋, 0, "物品兑换");
 			}
 			UpdateSkillsAndStatus();
 		}
@@ -71509,7 +71509,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				string[] array11 = World.VatPhamThuongKhiThangTranChienTienMa.Split(';');
 				if ((long)int.Parse(array11[0]) != 0)
 				{
-					武勋加减(int.Parse(array11[0]), 1, "活动奖励");
+				AdjustMartialMerit(int.Parse(array11[0]), 1, "活动奖励");
 					UpdateSkillsAndStatus();
 				}
 				if (int.Parse(array11[1]) != 0 && base.FLD_xXPIONT != World.帐号总元宝上限)
@@ -71564,7 +71564,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				string[] array9 = World.VatPhamThuongKhiThuaTranChienTienMa.Split(';');
 				if ((long)int.Parse(array9[0]) != 0)
 				{
-					武勋加减(int.Parse(array9[0]), 1, "活动奖励");
+				AdjustMartialMerit(int.Parse(array9[0]), 1, "活动奖励");
 					UpdateSkillsAndStatus();
 				}
 				if (int.Parse(array9[1]) != 0 && base.FLD_xXPIONT != World.帐号总元宝上限)
@@ -71619,7 +71619,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				string[] array8 = World.VatPhamThuongThangLoiThienMa.Split(';');
 				if ((long)int.Parse(array8[0]) != 0)
 				{
-					武勋加减(int.Parse(array8[0]), 1, "活动奖励");
+				AdjustMartialMerit(int.Parse(array8[0]), 1, "活动奖励");
 					UpdateSkillsAndStatus();
 				}
 				if (int.Parse(array8[1]) != 0 && base.FLD_xXPIONT != World.帐号总元宝上限)
@@ -71674,7 +71674,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				string[] array2 = World.VatPhamThuongThatBaiThienMa.Split(';');
 				if ((long)int.Parse(array2[0]) != 0)
 				{
-					武勋加减(int.Parse(array2[0]), 1, "活动奖励");
+				AdjustMartialMerit(int.Parse(array2[0]), 1, "活动奖励");
 					UpdateSkillsAndStatus();
 				}
 				if (int.Parse(array2[1]) != 0 && base.FLD_xXPIONT != World.帐号总元宝上限)
@@ -71729,7 +71729,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				string[] array4 = World.VatPhamThuongKhiHoaTranChienTienMa.Split(';');
 				if ((long)int.Parse(array4[0]) != 0)
 				{
-					武勋加减(int.Parse(array4[0]), 1, "活动奖励");
+				AdjustMartialMerit(int.Parse(array4[0]), 1, "活动奖励");
 					UpdateSkillsAndStatus();
 				}
 				if (int.Parse(array4[1]) != 0 && base.FLD_xXPIONT != World.帐号总元宝上限)
@@ -71784,7 +71784,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				string[] array10 = World.VatPhamThuongKhiThamGiaTranChienMonPhai.Split(';');
 				if ((long)int.Parse(array10[0]) != 0)
 				{
-					武勋加减(int.Parse(array10[0]), 1, "活动奖励");
+				AdjustMartialMerit(int.Parse(array10[0]), 1, "活动奖励");
 					UpdateSkillsAndStatus();
 				}
 				if (int.Parse(array10[1]) != 0 && base.FLD_xXPIONT != World.帐号总元宝上限)
@@ -71839,7 +71839,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				string[] array5 = World.VatPhamThuongKhiThangTLC.Split(';');
 				if ((long)int.Parse(array5[0]) != 0)
 				{
-					武勋加减(int.Parse(array5[0]), 1, "活动奖励");
+				AdjustMartialMerit(int.Parse(array5[0]), 1, "活动奖励");
 					UpdateSkillsAndStatus();
 				}
 				if (int.Parse(array5[1]) != 0 && base.FLD_xXPIONT != World.帐号总元宝上限)
@@ -71894,7 +71894,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				string[] array7 = World.VatPhamThuongKhiThamGiaTLC.Split(';');
 				if ((long)int.Parse(array7[0]) != 0)
 				{
-					武勋加减(int.Parse(array7[0]), 1, "活动奖励");
+				AdjustMartialMerit(int.Parse(array7[0]), 1, "活动奖励");
 					UpdateSkillsAndStatus();
 				}
 				if (int.Parse(array7[1]) != 0 && base.FLD_xXPIONT != World.帐号总元宝上限)
@@ -71949,7 +71949,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				string[] array6 = World.VatPhamThuongKhiThamGiaDaiLoanDau.Split(';');
 				if ((long)int.Parse(array6[0]) != 0)
 				{
-					武勋加减(int.Parse(array6[0]), 1, "活动奖励");
+				AdjustMartialMerit(int.Parse(array6[0]), 1, "活动奖励");
 					UpdateSkillsAndStatus();
 				}
 				if (int.Parse(array6[1]) != 0 && base.FLD_xXPIONT != World.帐号总元宝上限)
@@ -72004,7 +72004,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				string[] array3 = World.VatPhamThuongKhiThangDauVoCucHan.Split(';');
 				if ((long)int.Parse(array3[0]) != 0)
 				{
-					武勋加减(int.Parse(array3[0]), 1, "活动奖励");
+				AdjustMartialMerit(int.Parse(array3[0]), 1, "活动奖励");
 					UpdateSkillsAndStatus();
 				}
 				if (int.Parse(array3[1]) != 0 && base.FLD_xXPIONT != World.帐号总元宝上限)
@@ -72059,7 +72059,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				string[] array = World.VatPhamThuongKhiThamGiaDauVoCucHan.Split(';');
 				if ((long)int.Parse(array[0]) != 0)
 				{
-					武勋加减(int.Parse(array[0]), 1, "活动奖励");
+				AdjustMartialMerit(int.Parse(array[0]), 1, "活动奖励");
 					UpdateSkillsAndStatus();
 				}
 				if (int.Parse(array[1]) != 0 && base.FLD_xXPIONT != World.帐号总元宝上限)
@@ -75228,7 +75228,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
 	public void 增加属性(int 积分, int 武勋)
 	{
-		武勋加减(武勋, 1, "血战");
+		AdjustMartialMerit(武勋, 1, "血战");
 		AuditGoldData(积分, 1, "血战");
 		CalculateCharacterBaseData();
 		UpdateSkillsAndStatus();
@@ -78278,7 +78278,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			SendSystemMessage("今天已点赞,明天再来点赞!");
 			return;
 		}
-		武勋加减(2000, 1, "点赞");
+		AdjustMartialMerit(2000, 1, "点赞");
 		UpdateSkillsAndStatus();
 		SendEmote(200);
 		World.BroadcastRoseNotice(string.Format("玩家[" + base.UserName + "]在泫勃派,向土豪玩家[" + World.充值榜第一名 + "]点赞.获得武勋[2000]奖励.."));

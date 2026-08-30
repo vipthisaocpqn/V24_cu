@@ -2988,3 +2988,4 @@ Purpose: line-level audit trail for every meaningful planning, environment, and 
 - GS diamond-operation caller migration II: changed the final 15 runtime diamond callers to `AuditDiamondData`; preserved wrapper-only legacy API and all diamond persistence/protocol contracts.
 - GS martial-merit caller migration I: moved the implementation to English `AdjustMartialMerit` and migrated 20 callers; preserved Chinese wrapper, merit history, packet data, SQL/schema and script contracts.
 - GS martial-merit caller migration II: changed 20 additional gameplay callers to `AdjustMartialMerit`; preserved wrapper, merit logging, packets, SQL/schema, protocol and script contracts.
+- GS martial-merit caller migration III: changed 20 additional runtime callers to `AdjustMartialMerit`; preserved merit values, history logging, packet data, SQL/schema, protocol and script contracts.
