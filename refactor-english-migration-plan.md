@@ -5570,6 +5570,11 @@ Exit criteria:
 - Scope: moved six routing values (region ID, line states, real-line switch, node state, GS IP and server name) to private English storage.
 - Compatibility: retained Chinese configuration properties as explicit `wrapper tương thích`; preserved INI keys, command strings, packet/protocol, SQL/schema and Lua exports.
 - Verification: audited literal preservation, property mapping, overlap collisions, callers and paired Debug|x86 builds.
+### LoginServer infrastructure configuration backing state canonicalization I
+
+- Scope: moved seven infrastructure values (gateway/account ports, login connection limits, registration URL, buffer multiplier and encryption flag) to private English storage.
+- Compatibility: retained Chinese configuration properties as explicit `wrapper tương thích`; preserved INI keys, command strings, packet/frame layout, SQL/schema and Lua exports.
+- Verification: audited literal preservation, overlap collisions, property mapping, caller residue and paired Debug|x86 builds.
 ### GS blood guild-war and martial blood-war timer state canonicalization I
 
 - Scope: renamed preparation/battle timers and deadlines in `帮派战_血战`; renamed preparation, round, break and end timers/deadlines in `武林血战`, with Vietnamese comments beside every new English field.

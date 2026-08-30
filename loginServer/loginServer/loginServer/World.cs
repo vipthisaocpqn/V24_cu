@@ -50,9 +50,11 @@ namespace loginServer
 
 		public static Dictionary<string, RunMoreClass> RunMoreClass = new Dictionary<string, RunMoreClass>();
 
-		public static int 转发器网关服务端口 = 50200;
+		// Nghiệp vụ: lưu cổng gateway tiếp nhận kết nối điều phối.
+		private static int _gatewayPort = 50200;
 
-		public static int 帐号验证服务器端口 = 55970;
+		// Nghiệp vụ: lưu cổng xác thực tài khoản của LoginServer.
+		private static int _accountValidationPort = 55970;
 
 		public static int AtPort = 55980;
 
@@ -62,9 +64,11 @@ namespace loginServer
 		// Nghiệp vụ: lưu cổng LoginServer phụ dùng khi chuyển tuyến kết nối.
 		private static int _secondaryGameLoginPort = 1300;
 
-		public static int 游戏登陆端口最大连接数 = 100;
+		// Nghiệp vụ: giới hạn số kết nối đồng thời tới cổng đăng nhập.
+		private static int _gameLoginMaxConnections = 100;
 
-		public static int 游戏登陆端口最大连接时间数 = 1000;
+		// Nghiệp vụ: thời gian tối đa giữ kết nối đăng nhập.
+		private static int _gameLoginMaxConnectionTime = 1000;
 
 		// Nghiệp vụ: lưu mã khu vực dùng để định tuyến danh sách server.
 		private static string _regionId = "";
@@ -83,7 +87,8 @@ namespace loginServer
 		// Nghiệp vụ: lưu các dải IP bị hạn chế đăng nhập.
 		private static string _bannedIpRange = "";
 
-		public static string 注册网站地址 = "http://rxjh.xwwl.net";
+		// Nghiệp vụ: địa chỉ website đăng ký tài khoản hiển thị cho người chơi.
+		private static string _registrationWebsite = "http://rxjh.xwwl.net";
 
 		// Nghiệp vụ: lưu trạng thái hoạt động của từng line theo khu vực.
 		private static int[] _regionLineStates = new int[20];
@@ -136,14 +141,31 @@ namespace loginServer
 		// Nghiệp vụ: lưu địa chỉ IP mặc định của GS để LoginServer kết nối.
 		private static string _gameServerIp = "127.0.0.1";
 
-		public static int 缓冲区倍数 = 1000;
+		// Nghiệp vụ: hệ số cấp phát bộ đệm nhận dữ liệu mạng.
+		private static int _bufferMultiplier = 1000;
 
 		public static int aaaaaa = 1;
 
-		public static int 是否加密 = 1;
+		// Nghiệp vụ: bật mã hóa dữ liệu giữa LoginServer và dịch vụ AT.
+		private static int _encryptionEnabled = 1;
 
 		// Nghiệp vụ: lưu tên hiển thị của cụm LoginServer.
 		private static string _serverName;
+
+		// wrapper tương thích cho cổng gateway legacy.
+		public static int 转发器网关服务端口 { get => _gatewayPort; set => _gatewayPort = value; }
+		// wrapper tương thích cho cổng xác thực tài khoản legacy.
+		public static int 帐号验证服务器端口 { get => _accountValidationPort; set => _accountValidationPort = value; }
+		// wrapper tương thích cho giới hạn kết nối đăng nhập legacy.
+		public static int 游戏登陆端口最大连接数 { get => _gameLoginMaxConnections; set => _gameLoginMaxConnections = value; }
+		// wrapper tương thích cho timeout kết nối đăng nhập legacy.
+		public static int 游戏登陆端口最大连接时间数 { get => _gameLoginMaxConnectionTime; set => _gameLoginMaxConnectionTime = value; }
+		// wrapper tương thích cho website đăng ký legacy.
+		public static string 注册网站地址 { get => _registrationWebsite; set => _registrationWebsite = value; }
+		// wrapper tương thích cho hệ số bộ đệm legacy.
+		public static int 缓冲区倍数 { get => _bufferMultiplier; set => _bufferMultiplier = value; }
+		// wrapper tương thích cho cờ mã hóa legacy.
+		public static int 是否加密 { get => _encryptionEnabled; set => _encryptionEnabled = value; }
 
 		// wrapper tương thích cho mã khu vực legacy.
 		public static string 分区号 { get => _regionId; set => _regionId = value; }
@@ -228,9 +250,9 @@ namespace loginServer
 		public static int RecheckMultiLoginLimit { get => _recheckMultiLoginLimit; set => _recheckMultiLoginLimit = value; }
 
 		// Nghiệp vụ: cổng gateway tiếp nhận kết nối điều phối.
-		public static int GatewayPort { get => 转发器网关服务端口; set => 转发器网关服务端口 = value; }
+		public static int GatewayPort { get => _gatewayPort; set => _gatewayPort = value; }
 		// Nghiệp vụ: cổng xác thực tài khoản của LoginServer.
-		public static int AccountValidationPort { get => 帐号验证服务器端口; set => 帐号验证服务器端口 = value; }
+		public static int AccountValidationPort { get => _accountValidationPort; set => _accountValidationPort = value; }
 		// Nghiệp vụ: cổng kết nối máy chủ AT.
 		public static int AtServerPort { get => AtPort; set => AtPort = value; }
 		// Nghiệp vụ: cổng đăng nhập game server chính.
@@ -242,9 +264,9 @@ namespace loginServer
 		// Nghiệp vụ: phiên bản cấu hình/protocol của LoginServer.
 		public static int ConfigurationVersion { get => ver; set => ver = value; }
 		// Nghiệp vụ: giới hạn số kết nối đồng thời tới cổng đăng nhập.
-		public static int GameLoginMaxConnections { get => 游戏登陆端口最大连接数; set => 游戏登陆端口最大连接数 = value; }
+		public static int GameLoginMaxConnections { get => _gameLoginMaxConnections; set => _gameLoginMaxConnections = value; }
 		// Nghiệp vụ: thời gian tối đa duy trì kết nối đăng nhập.
-		public static int GameLoginMaxConnectionTime { get => 游戏登陆端口最大连接时间数; set => 游戏登陆端口最大连接时间数 = value; }
+		public static int GameLoginMaxConnectionTime { get => _gameLoginMaxConnectionTime; set => _gameLoginMaxConnectionTime = value; }
 		// Nghiệp vụ: mã khu vực dùng để chọn danh sách server.
 		public static string RegionId { get => _regionId; set => _regionId = value; }
 		// Nghiệp vụ: bật hoặc tắt kiểm tra IP bị cấm.
@@ -260,7 +282,7 @@ namespace loginServer
 		// Nghiệp vụ: danh sách dải IP bị hạn chế đăng nhập.
 		public static string BannedIpRange { get => _bannedIpRange; set => _bannedIpRange = value; }
 		// Nghiệp vụ: địa chỉ website đăng ký tài khoản.
-		public static string RegistrationWebsite { get => 注册网站地址; set => 注册网站地址 = value; }
+		public static string RegistrationWebsite { get => _registrationWebsite; set => _registrationWebsite = value; }
 		// Nghiệp vụ: địa chỉ IP mặc định của game server.
 		public static string GameServerIp { get => _gameServerIp; set => _gameServerIp = value; }
 		// Nghiệp vụ: khoảng thời gian tự động kết nối lại server.
@@ -289,9 +311,9 @@ namespace loginServer
 		// Nghiệp vụ: kiểm tra và làm mới danh sách tài khoản bị cấm.
 		public static void QueryBannedAccounts() => RefreshBannedAccounts();
 		// Nghiệp vụ: hệ số cấp phát bộ đệm nhận dữ liệu mạng.
-		public static int ReceiveBufferMultiplier { get => 缓冲区倍数; set => 缓冲区倍数 = value; }
+		public static int ReceiveBufferMultiplier { get => _bufferMultiplier; set => _bufferMultiplier = value; }
 		// Nghiệp vụ: bật mã hóa dữ liệu giữa LoginServer và máy chủ AT.
-		public static int EncryptionEnabled { get => 是否加密; set => 是否加密 = value; }
+		public static int EncryptionEnabled { get => _encryptionEnabled; set => _encryptionEnabled = value; }
 		// Nghiệp vụ: danh sách khu vực được phép ngoại lệ khỏi lệnh cấm.
 		public static string UnbannedRegion { get => _unblockedRegion; set => _unblockedRegion = value; }
 		// Nghiệp vụ: trạng thái line của từng khu vực server.
