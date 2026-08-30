@@ -6834,3 +6834,8 @@ Exit criteria:
 - Scope: rename 21 Chinese parameters to English canonical names in gemstone insertion, consumable use, ranking packet, ascension skill and character-data workflows.
 - Compatibility: preserve public names, overloads, callers, SQL/schema, packet payload/opcode/length/offsets, protocol strings, Lua exports, reflection and native surfaces; retain isolated legacy aliases in long bodies.
 - Verification gate: audit residue, comments, recursion, overload/collision, callers and protected surfaces; build both projects and checkpoint GitHub.
+
+## Batch GS: GS lifecycle and helper parameter normalization
+- Scope: rename 30+ parameters across player lifecycle/inventory and LoaiVatPham, NpcClass, coordinate and faction helper workflows.
+- Compatibility: preserve public Chinese names, overloads, callers, SQL/schema, packet payload/opcode/length/offsets, protocol strings, Lua exports, reflection and native surfaces.
+- Verification gate: audit residue, comments, recursion, overload/collision, callers and protected surfaces; build both projects and checkpoint GitHub.

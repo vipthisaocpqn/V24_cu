@@ -8,7 +8,7 @@ public class 势力战系统
 {
 	// wrapper tương thích cho API thời gian còn lại.
 	// Nghiệp vụ: chuyển lời gọi legacy sang method gửi thời gian còn lại chiến tranh thế lực.
-	public static void 发送势力战剩余时间(Players player, int 剩余时间) => SendFactionWarRemainingTime(player, 剩余时间);
+	public static void 发送势力战剩余时间(Players player, int remainingTime) => SendFactionWarRemainingTime(player, remainingTime);
 	// wrapper tương thích cho API loại người chơi ít tham gia.
 	public static void 发送势力战参与度低被踢出消息(Players player) => SendFactionWarLowParticipationKick(player);
 	// wrapper tương thích cho API packet thứ hạng đăng ký.
@@ -21,7 +21,7 @@ public class 势力战系统
 	// wrapper tương thích cho thông báo chiến tranh dạng 2.
 	public static void 发送势力战消息2(Players player) => SendFactionWarMessage2(player);
 	// wrapper tương thích cho thông báo kết thúc.
-	public static void 发送势力战结束消息新(Players player, int 参数势力战胜利状态) => SendFactionWarEndMessage(player, 参数势力战胜利状态);
+	public static void 发送势力战结束消息新(Players player, int factionWarVictoryState) => SendFactionWarEndMessage(player, factionWarVictoryState);
 	// wrapper tương thích cho packet đóng giao diện cũ.
 	public static void 发送势力战关闭消息旧(Players player) => SendFactionWarCloseMessage(player);
 	// wrapper tương thích cho phân tích packet Phong Vân Đại Chiến.

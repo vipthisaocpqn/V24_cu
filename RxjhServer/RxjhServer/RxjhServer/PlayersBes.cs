@@ -20555,11 +20555,10 @@ public class PlayersBes : 气功属性
 
 	public void 地面物品消失(long globalItemId)
 	{
-		long 全局ID = globalItemId;
 		try
 		{
 			using 发包类 发包类 = new 发包类();
-			发包类.Write8(全局ID);
+			发包类.Write8(globalItemId);
 			if (Client != null)
 			{
 				Client.SendPacket(发包类, 29440, ID_ToanServerCuaNhanVat);
@@ -22200,20 +22199,20 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 解除召唤(Players TOPlaye, Players Playe)
+	public void 解除召唤(Players recipient, Players owner)
 	{
 		int num = 0;
 		try
 		{
 			num = 1;
 			byte[] array = Converter.hexStringToByte("AA551600549C6300080001000000549C0001000000000000A37B55AA");
-			Buffer.BlockCopy(BitConverter.GetBytes(Playe.人物灵兽.全服ID), 0, array, 14, 2);
-			Buffer.BlockCopy(BitConverter.GetBytes(TOPlaye.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
+			Buffer.BlockCopy(BitConverter.GetBytes(owner.人物灵兽.全服ID), 0, array, 14, 2);
+			Buffer.BlockCopy(BitConverter.GetBytes(recipient.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
 			num = 2;
-			if (TOPlaye.Client != null)
+			if (recipient.Client != null)
 			{
 				num = 3;
-				TOPlaye.Client.SendMultiPacket(array, array.Length);
+				recipient.Client.SendMultiPacket(array, array.Length);
 			}
 			num = 4;
 			BroadcastDataToNearbyPlayers(array, array.Length);
@@ -22227,19 +22226,19 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 解除召唤2(Players TOPlaye, Players Playe)
+	public void 解除召唤2(Players recipient, Players owner)
 	{
 		int num = 0;
 		try
 		{
 			num = 1;
 			byte[] array = Converter.hexStringToByte("AA551600549C6300080001000000549C0001000000000000A37B55AA");
-			Buffer.BlockCopy(BitConverter.GetBytes(Playe.人物灵兽.全服ID), 0, array, 14, 2);
-			Buffer.BlockCopy(BitConverter.GetBytes(TOPlaye.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
+			Buffer.BlockCopy(BitConverter.GetBytes(owner.人物灵兽.全服ID), 0, array, 14, 2);
+			Buffer.BlockCopy(BitConverter.GetBytes(recipient.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
 			num = 2;
-			if (TOPlaye.Client != null)
+			if (recipient.Client != null)
 			{
-				TOPlaye.Client.SendMultiPacket(array, array.Length);
+				recipient.Client.SendMultiPacket(array, array.Length);
 			}
 		}
 		catch (Exception ex)
@@ -22251,22 +22250,22 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 离开当前地图(Players Playe, Players ToPlaye)
+	public void 离开当前地图(Players player, Players recipient)
 	{
 		try
 		{
 			using (发包类 发包类 = new 发包类())
 			{
 				发包类.Write4(1);
-				发包类.Write4(ToPlaye.ID_ToanServerCuaNhanVat);
-				if (Playe.Client != null)
+				发包类.Write4(recipient.ID_ToanServerCuaNhanVat);
+				if (player.Client != null)
 				{
-					Playe.Client.SendPacket(发包类, 25344, Playe.ID_ToanServerCuaNhanVat);
+					player.Client.SendPacket(发包类, 25344, player.ID_ToanServerCuaNhanVat);
 				}
 			}
-			if (ToPlaye.人物灵兽 != null)
+			if (recipient.人物灵兽 != null)
 			{
-				解除召唤2(Playe, ToPlaye);
+				解除召唤2(player, recipient);
 			}
 		}
 		catch (Exception ex)
@@ -22610,8 +22609,7 @@ public class PlayersBes : 气功属性
 
 	public LoaiVatPham 得到包裹物品(int itemId)
 	{
-		int 物品ID = itemId;
-		return GetInventoryItem(物品ID);
+		return GetInventoryItem(itemId);
 	}
 
 	// Nghiệp vụ: tìm vật phẩm trong hành nang theo ID để phục vụ sử dụng hoặc di chuyển.
@@ -22665,9 +22663,9 @@ public class PlayersBes : 气功属性
 		return -1;
 	}
 
-	public int 得到包裹空位(Players Playe)
+	public int 得到包裹空位(Players player)
 	{
-		return GetInventoryEmptySlot(Playe);
+		return GetInventoryEmptySlot(player);
 	}
 
 	// Nghiệp vụ: tìm ô trống trong 36 ô túi chính của nhân vật.
@@ -22748,9 +22746,9 @@ public class PlayersBes : 气功属性
 		return num;
 	}
 
-	public int 得到包裹物品位置(int PID)
+	public int 得到包裹物品位置(int itemId)
 	{
-		return GetInventoryItemPosition(PID);
+		return GetInventoryItemPosition(itemId);
 	}
 
 	/// <summary>
@@ -22782,11 +22780,11 @@ public class PlayersBes : 气功属性
 	/// Chức năng: duyệt Playe.TuiOTrangBi[0..35] (chỉ túi chính, không gồm 行囊 36..95), trả về index ô trống; hết chỗ trả -1.
 	/// Liên quan: GetInventoryEmptySlot (bản 96 ô), 得到背包空位 (song song, cùng phạm vi 0..35), 得到行囊空位 (phạm vi 36..95).
 	/// </summary>
-	public int Find_Package_Empty(Players Playe)
+	public int Find_Package_Empty(Players player)
     {
         for (int index = 0; index < 36; ++index)
         {
-            if (BitConverter.ToInt32(Playe.TuiOTrangBi[index].物品ID, 0) == 0)
+			if (BitConverter.ToInt32(player.TuiOTrangBi[index].物品ID, 0) == 0)
             {
                 return index;
             }
@@ -22822,8 +22820,7 @@ public class PlayersBes : 气功属性
 
 	public List<int> 得到包裹空位位置组(int requestedCount)
 	{
-		int 数量 = requestedCount;
-		return GetInventoryEmptySlotPositions(数量);
+		return GetInventoryEmptySlotPositions(requestedCount);
 	}
 
 	/// <summary>

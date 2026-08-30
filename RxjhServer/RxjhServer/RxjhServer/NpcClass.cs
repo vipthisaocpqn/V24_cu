@@ -2547,8 +2547,9 @@ public class NpcClass : IDisposable
 		}
 	}
 
-	private int 活动副本地图ID(int 档次)
+	private int 活动副本地图ID(int difficultyTier)
 	{
+		int 档次 = difficultyTier;
 		int result = 0;
 		foreach (活动副本怪物 item in World.活动副本怪物列表)
 		{
@@ -2560,8 +2561,9 @@ public class NpcClass : IDisposable
 		return result;
 	}
 
-	private int 活动副本怪物ID(int 档次)
+	private int 活动副本怪物ID(int difficultyTier)
 	{
+		int 档次 = difficultyTier;
 		int result = 0;
 		foreach (活动副本怪物 item in World.活动副本怪物列表)
 		{
@@ -2573,8 +2575,9 @@ public class NpcClass : IDisposable
 		return result;
 	}
 
-	private int 伏魔洞地图ID(int 档次)
+	private int 伏魔洞地图ID(int difficultyTier)
 	{
+		int 档次 = difficultyTier;
 		int result = 0;
 		foreach (伏魔洞怪物 item in World.伏魔洞怪物列表)
 		{
@@ -2586,8 +2589,9 @@ public class NpcClass : IDisposable
 		return result;
 	}
 
-	private int 伏魔洞怪物ID(int 档次)
+	private int 伏魔洞怪物ID(int difficultyTier)
 	{
+		int 档次 = difficultyTier;
 		int result = 0;
 		foreach (伏魔洞怪物 item in World.伏魔洞怪物列表)
 		{
@@ -2599,8 +2603,9 @@ public class NpcClass : IDisposable
 		return result;
 	}
 
-	private int 冰宫内城地图ID(int 档次)
+	private int 冰宫内城地图ID(int difficultyTier)
 	{
+		int 档次 = difficultyTier;
 		int result = 0;
 		foreach (冰宫内城怪物 item in World.冰宫内城怪物列表)
 		{
@@ -2612,8 +2617,9 @@ public class NpcClass : IDisposable
 		return result;
 	}
 
-	private int 冰宫内城怪物ID(int 档次)
+	private int 冰宫内城怪物ID(int difficultyTier)
 	{
+		int 档次 = difficultyTier;
 		int result = 0;
 		foreach (冰宫内城怪物 item in World.冰宫内城怪物列表)
 		{

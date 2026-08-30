@@ -128,3 +128,9 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Scope: introduced 21 English canonical parameter names in `PlayersBes.cs` for gemstone insertion, consumable use, ranking packet creation, ascension skill power and character-data updates.
 - Compatibility: preserved Chinese public method names, overloads, callers, SQL/schema, packet payload/opcode/length/read-write offsets, protocol strings, Lua exports, reflection names and native surfaces; legacy local aliases remain one-way within long bodies.
 - Verification: residue/compiler/protected-surface audit passed; paired GS/LoginServer `Debug|x86` builds passed.
+
+## Batch GS: GS lifecycle and helper parameter normalization
+
+- Scope: normalized 30+ parameters across `PlayersBes.cs`, `LoaiVatPham.cs`, `NpcClass.cs`, `坐标Class.cs` and `势力战系统.cs` for summon lifecycle, inventory, item attributes, dungeon tiers, map lookup and faction notifications.
+- Compatibility: preserved public Chinese method names, overloads, callers, SQL/schema, packet payload/opcode/length/read-write offsets, protocol strings, Lua exports, reflection names and native surfaces.
+- Verification: residue/compiler/protected-surface audit passed; paired GS/LoginServer `Debug|x86` builds passed.

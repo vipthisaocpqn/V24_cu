@@ -168,11 +168,11 @@ public class 坐标Class
 		return 0;
 	}
 
-	public static int 地图增加爆率(int 地图)
+	public static int 地图增加爆率(int mapId)
 	{
 		foreach (坐标Class item in World.移动)
 		{
-			if (item.xxjh_Map == 地图)
+			if (item.xxjh_Map == mapId)
 			{
 				return item.暴率;
 			}
@@ -180,11 +180,11 @@ public class 坐标Class
 		return 0;
 	}
 
-	public static string 查别墅名字(string 名字)
+	public static string 查别墅名字(string name)
 	{
 		foreach (坐标Class item in World.移动)
 		{
-			if (item.别墅名字 == 名字)
+			if (item.别墅名字 == name)
 			{
 				return item.xxjh_name;
 			}

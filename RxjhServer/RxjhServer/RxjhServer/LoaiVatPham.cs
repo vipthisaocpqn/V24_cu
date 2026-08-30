@@ -2174,8 +2174,9 @@ public class LoaiVatPham : IDisposable
 		}
 	}
 
-	private int 得到基本属性控制(int 类型, int 数量)
+	private int 得到基本属性控制(int attributeType, int quantity)
 	{
+		int 类型 = attributeType; int 数量 = quantity;
 		foreach (石头属性调整类 value in World.石头属性调整.Values)
 		{
 			if (value.类型 == 类型 && value.数量 == 数量)
@@ -2526,8 +2527,9 @@ public class LoaiVatPham : IDisposable
 		return 0;
 	}
 
-	private int 得到物品障力(ItmeClass Itme, int 强化阶段)
+	private int 得到物品障力(ItmeClass item, int enhancementStage)
 	{
+		ItmeClass Itme = item; int 强化阶段 = enhancementStage;
 		switch (FLD_xESIDE2)
 		{
 		case 1:
@@ -4090,8 +4092,9 @@ public class LoaiVatPham : IDisposable
 		}
 	}
 
-	private void 得到强化(string ysqh, int 触发属性提升)
+	private void 得到强化(string enhancementCode, int triggeredAttributeIncrease)
 	{
+		string ysqh = enhancementCode; int 触发属性提升 = triggeredAttributeIncrease;
 		try
 		{
 			if (!World.Itme.TryGetValue(BitConverter.ToInt32(物品ID, 0), out var value))
@@ -6099,5 +6102,5 @@ public class LoaiVatPham : IDisposable
 		// wrapper tương thích cho caller legacy nạp tấn công cơ bản.
 		public void 得到物品基本攻击力() => LoadBaseItemAttack();
 		// wrapper tương thích cho caller legacy tính hồi phục nội lực trang sức.
-		private int 得到首饰强化增加障力恢复量(int level, int 强化阶段) => GetAccessoryEnhancementBarrierRecovery(level, 强化阶段);
+		private int 得到首饰强化增加障力恢复量(int level, int enhancementStage) => GetAccessoryEnhancementBarrierRecovery(level, enhancementStage);
 }

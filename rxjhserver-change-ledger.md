@@ -3529,3 +3529,4 @@ Batch GO: renamed 22+ GS `World` parameters across enhancement probability, abno
 Batch GP: renamed 21+ GS party/item-attribute parameters across `World.cs` and `PlayersBes.cs`; preserved public contracts and protected packet/database/script surfaces, with isolated long-method aliases documented for follow-up. Paired builds passed.
 Batch GQ: removed 20+ Chinese alias occurrences from GS star-set and four-deity calculations; preserved public contracts and protected packet/database/script surfaces. Paired builds passed.
 Batch GR: added 21 English canonical parameter names in GS item, consumable, ranking and character-data workflows; preserved public contracts and all protected packet/database/script/native surfaces. Paired builds passed.
+Batch GS: normalized 30+ parameters across GS lifecycle/inventory and helper classes; preserved public contracts and all protected packet/database/script/native surfaces. Paired builds passed.
