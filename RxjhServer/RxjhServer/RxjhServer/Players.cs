@@ -1373,7 +1373,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						SendSystemMessage("背包没有空位了， 赶快清理下吧。", 20, "等级奖励");
 						break;
 					}
-					增加物品带绑定(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value.EquipmentSetId), num, BitConverter.GetBytes(1), new byte[60], 绑定: false);
+					AddBoundItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value.EquipmentSetId), num, BitConverter.GetBytes(1), new byte[60], false);
 					SendSystemMessage("Chuìc mýÌng baòn ðaÞ nhâòn ðýõòc môòt bôò trang biò. Mai mõÒ ra xem ði!", 20, "PhâÌn thýõÒng");
 				}
 				if (value.Ingot != 0)
@@ -1442,7 +1442,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						SendSystemMessage("背包没有空位了， 赶快清理下吧。", 20, "等级奖励");
 						break;
 					}
-					增加物品带绑定(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value.EquipmentSetId), num, BitConverter.GetBytes(1), new byte[60], 绑定: false);
+					AddBoundItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value.EquipmentSetId), num, BitConverter.GetBytes(1), new byte[60], false);
 					SendSystemMessage("Chuìc mýÌng baòn ðaÞ nhâòn ðýõòc môòt bôò trang biò. Mai mõÒ ra xem ði!", 20, "PhâÌn thýõÒng");
 				}
 				if (value.Ingot != 0)
@@ -1568,7 +1568,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						SendSystemMessage("背包没有空位了， 赶快清理下吧。", 20, "比武泡点");
 						break;
 					}
-					增加物品带绑定(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value.EquipmentSetId), num, BitConverter.GetBytes(1), new byte[60], 绑定: false);
+					AddBoundItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value.EquipmentSetId), num, BitConverter.GetBytes(1), new byte[60], false);
 					SendSystemMessage("比武第" + value.Placement + "排名,获得一件装备。快快打开看吧", 20, "比武泡点");
 				}
 				if (value.Ingot != 0)
@@ -1630,7 +1630,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						SendSystemMessage("背包没有空位了， 赶快清理下吧。", 20, "大乱斗");
 						break;
 					}
-					增加物品带绑定(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value.EquipmentSetId), num, BitConverter.GetBytes(1), new byte[60], 绑定: false);
+					AddBoundItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value.EquipmentSetId), num, BitConverter.GetBytes(1), new byte[60], false);
 					SendSystemMessage("大乱斗第" + value.Placement + "排名,获得一件装备。快快打开看吧", 20, "大乱斗");
 				}
 				if (value.Ingot != 0)
@@ -58193,7 +58193,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 	}
 
-	public void 增加物品带绑定(byte[] 物品全局ID, byte[] 物品ID, int 位置, byte[] 数量, byte[] 物品属性, bool 绑定)
+	// Tạo vật phẩm có trạng thái khóa trong hành trang và gửi dữ liệu cập nhật cho client.
+	public void AddBoundItem(byte[] 物品全局ID, byte[] 物品ID, int 位置, byte[] 数量, byte[] 物品属性, bool 绑定)
 	{
 		try
 		{
@@ -58254,7 +58255,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 	}
 
-	public void 增加物品带绑定个人仓库(byte[] 物品全局ID, byte[] 物品ID, int 位置, byte[] 数量, byte[] 物品属性, bool 绑定)
+	// wrapper tương thích cho caller legacy thêm vật phẩm có khóa.
+	public void 增加物品带绑定(byte[] 物品全局ID, byte[] 物品ID, int 位置, byte[] 数量, byte[] 物品属性, bool 绑定) => AddBoundItem(物品全局ID, 物品ID, 位置, 数量, 物品属性, 绑定);
+
+	// Tạo vật phẩm có trạng thái khóa trong kho cá nhân mà không đổi dữ liệu lưu trữ.
+	public void AddBoundItemToPersonalWarehouse(byte[] 物品全局ID, byte[] 物品ID, int 位置, byte[] 数量, byte[] 物品属性, bool 绑定)
 	{
 		try
 		{
@@ -58310,7 +58315,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 	}
 
-	public void 增加物品带绑定综合仓库(byte[] 物品全局ID, byte[] 物品ID, int 位置, byte[] 数量, byte[] 物品属性, bool 绑定)
+	// wrapper tương thích cho caller legacy thêm vật phẩm khóa vào kho cá nhân.
+	public void 增加物品带绑定个人仓库(byte[] 物品全局ID, byte[] 物品ID, int 位置, byte[] 数量, byte[] 物品属性, bool 绑定) => AddBoundItemToPersonalWarehouse(物品全局ID, 物品ID, 位置, 数量, 物品属性, 绑定);
+
+	// Tạo vật phẩm có trạng thái khóa trong kho dùng chung của tài khoản.
+	public void AddBoundItemToSharedWarehouse(byte[] 物品全局ID, byte[] 物品ID, int 位置, byte[] 数量, byte[] 物品属性, bool 绑定)
 	{
 		try
 		{
@@ -58603,6 +58612,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			Form1.WriteLine(1, "增加物品带属性出错[" + base.Userid + "][" + base.UserName + "]  位置[" + 位置 + "]  数量[" + 数量 + "]" + ex.Message);
 		}
 	}
+
+	// wrapper tương thích cho caller legacy thêm vật phẩm khóa vào kho dùng chung.
+	public void 增加物品带绑定综合仓库(byte[] 物品全局ID, byte[] 物品ID, int 位置, byte[] 数量, byte[] 物品属性, bool 绑定) => AddBoundItemToSharedWarehouse(物品全局ID, 物品ID, 位置, 数量, 物品属性, 绑定);
 
 	// wrapper tương thích cho caller legacy thêm vật phẩm kèm thuộc tính.
 	public void 增加物品带属性(int itemId, int position, int quantity, int attribute0, int attribute1, int attribute2, int attribute3, int attribute4, int primarySoul, int secondarySoul, int evolution, int isBound, int usageDays)

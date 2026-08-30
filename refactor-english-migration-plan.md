@@ -5214,3 +5214,8 @@ Exit criteria:
 - Scope: canonicalized the 14-argument `AddItemWithAttributes` overload carrying divine-power data.
 - Compatibility: retained the Chinese overload as a one-way `wrapper tương thích`; overload separation from the 13-argument API, item mapping, packet bytes and SQL remain unchanged.
 - Verification: declaration/caller, overload collision, wrapper recursion and comment audit passed; paired Debug|x86 builds passed.
+### GS bound-item API canonicalization I
+
+- Scope: canonicalized three bound-item APIs for character inventory, personal warehouse and shared warehouse.
+- Compatibility: preserved Chinese entrypoints and named parameters as `wrapper tương thích`; item binding flags, packet layouts and storage behavior remain unchanged.
+- Verification: overload/named-argument compatibility, wrapper direction/recursion, comments and paired Debug|x86 builds passed.
