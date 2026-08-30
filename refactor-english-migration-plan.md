@@ -6009,3 +6009,9 @@ Exit criteria:
 - Scope: migrated 20 callers: 18 `行走状态` callers to `UpdateCharacterMovementState` and 2 `魔法使用` callers to `ConsumeManaForSkill`.
 - Compatibility: preserved state IDs, packet byte arrays, MP expressions, Chinese implementations/wrappers and all SQL/schema, protocol, packet and Lua surfaces.
 - Verification: audited exact 20-line diff, overload separation, wrapper direction, recursion/collision risks and paired Debug|x86 builds.
+
+### GS equipment-set selection caller canonicalization II
+
+- Scope: migrated 20 additional `取套装物品ID2` callers to the documented `GetSetItemIdForProfile` English API.
+- Compatibility: preserved all five selection arguments, overload boundaries, Chinese implementation/wrapper and all SQL/schema, protocol, packet and Lua surfaces.
+- Verification: audited exact 20-call diff, argument order, recursion, overload/collision risks and paired Debug|x86 builds.

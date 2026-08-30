@@ -70054,7 +70054,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						itemId2 = GetSetItemIdForProfile(job, 79, 1, sex, zx);
 						break;
 					case 90:
-						itemId2 = ((base.Player_Job <= 7) ? 取套装物品ID2(job, 89, 1, sex, zx) : 取套装物品ID2(job, 79, 1, sex, zx));
+						itemId2 = ((base.Player_Job <= 7) ? GetSetItemIdForProfile(job, 89, 1, sex, zx) : GetSetItemIdForProfile(job, 79, 1, sex, zx));
 						break;
 					case 100:
 						itemId2 = GetSetItemIdForProfile(job, 99, 1, sex, zx);
@@ -70110,16 +70110,16 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						itemId2 = ((base.Player_Zx == 1) ? ((job != 11) ? 501019 : 500119) : ((job != 11) ? 502019 : 502119));
 						break;
 					case 1501:
-						itemId2 = 取套装物品ID2(job, 169, 2, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 169, 2, sex, zx);
 						break;
 					case 1601:
 						itemId2 = ((base.Player_Zx == 1) ? ((job != 11) ? 501021 : 500121) : ((job != 11) ? 502021 : 502121));
 						break;
 					case 1602:
-						itemId2 = 取套装物品ID2(job, 219, 2, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 219, 2, sex, zx);
 						break;
 					case 1603:
-						itemId2 = 取套装物品ID2(job, 219, 2, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 219, 2, sex, zx);
 						break;
 					}
 					break;
@@ -70127,52 +70127,52 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					switch (type)
 					{
 					case 80:
-						itemId2 = 取套装物品ID2(job, 79, 4, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 79, 4, sex, zx);
 						break;
 					case 90:
-						itemId2 = 取套装物品ID2(job, 79, 4, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 79, 4, sex, zx);
 						break;
 					case 100:
-						itemId2 = 取套装物品ID2(job, 99, 4, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 99, 4, sex, zx);
 						break;
 					case 120:
-						itemId2 = 取套装物品ID2(job, 119, 4, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 119, 4, sex, zx);
 						break;
 					case 130:
-						itemId2 = 取套装物品ID2(job, 129, 4, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 129, 4, sex, zx);
 						break;
 					case 140:
-						itemId2 = 取套装物品ID2(job, 139, 4, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 139, 4, sex, zx);
 						break;
 					case 150:
-						itemId2 = 取套装物品ID2(job, 149, 4, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 149, 4, sex, zx);
 						break;
 					case 1501:
-						itemId2 = 取套装物品ID2(job, 169, 4, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 169, 4, sex, zx);
 						break;
 					case 4150:
-						itemId2 = 取套装物品ID2(job, 169, 4, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 169, 4, sex, zx);
 						break;
 					case 4160:
-						itemId2 = 取套装物品ID2(job, 179, 4, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 179, 4, sex, zx);
 						break;
 					case 4170:
-						itemId2 = 取套装物品ID2(job, 189, 4, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 189, 4, sex, zx);
 						break;
 					case 4180:
-						itemId2 = 取套装物品ID2(job, 199, 4, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 199, 4, sex, zx);
 						break;
 					case 4190:
-						itemId2 = 取套装物品ID2(job, 209, 4, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 209, 4, sex, zx);
 						break;
 					case 1601:
-						itemId2 = 取套装物品ID2(job, 229, 4, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 229, 4, sex, zx);
 						break;
 					case 1602:
-						itemId2 = 取套装物品ID2(job, 219, 4, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 219, 4, sex, zx);
 						break;
 					case 1603:
-						itemId2 = 取套装物品ID2(job, 219, 4, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 219, 4, sex, zx);
 						break;
 					}
 					break;
