@@ -5239,3 +5239,8 @@ Exit criteria:
 - Scope: migrated five internal `SockClient` callers from `PacketServerSwitch` to canonical `PacketServerSwitchFlag` during LoginServer-to-GS hand-off.
 - Compatibility: retained `PacketServerSwitch` and Chinese backing field as compatibility surfaces; command text, field ordering and packet payload remain unchanged.
 - Verification: caller/residue, wrapper direction, protocol string and paired Debug|x86 builds passed.
+### GS item attribute state canonicalization I
+
+- Scope: canonicalized four `Itimesx` state properties as `Quantity`, `AttributeType`, `QigongAttributeType` and `AttributeQuantity`; constructor now calls the English parser directly.
+- Compatibility: Chinese properties and `属性阶段` remain one-way `wrapper tương thích`; encoded attribute bytes and parse offsets are unchanged.
+- Verification: comment, wrapper direction, collision and paired Debug|x86 builds passed.

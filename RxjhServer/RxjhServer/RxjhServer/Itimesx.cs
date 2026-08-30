@@ -4,8 +4,6 @@ namespace xxjhServer;
 
 public class Itimesx
 {
-	// wrapper tương thích cho phân tích thuộc tính stage.
-	public void 属性阶段(byte[] value) => ParseAttributeStage(value);
 	private int _quantity;
 
 	private int _attributeType;
@@ -14,7 +12,8 @@ public class Itimesx
 
 	private int _attributeQuantity;
 
-	public int 数量
+	// Nghiệp vụ: lưu số lượng thuộc tính của item trong dữ liệu hợp thành.
+	public int Quantity
 	{
 		get
 		{
@@ -26,7 +25,8 @@ public class Itimesx
 		}
 	}
 
-	public int 属性类型
+	// Nghiệp vụ: lưu loại thuộc tính chính được mã hóa trong item.
+	public int AttributeType
 	{
 		get
 		{
@@ -38,7 +38,8 @@ public class Itimesx
 		}
 	}
 
-	public int 气功属性类型
+	// Nghiệp vụ: lưu loại thuộc tính khí công được mã hóa trong item.
+	public int QigongAttributeType
 	{
 		get
 		{
@@ -50,7 +51,8 @@ public class Itimesx
 		}
 	}
 
-	public int 属性数量
+	// Nghiệp vụ: lưu giá trị số lượng của thuộc tính item.
+	public int AttributeQuantity
 	{
 		get
 		{
@@ -62,9 +64,20 @@ public class Itimesx
 		}
 	}
 
+	// wrapper tương thích cho API legacy đọc và ghi số lượng thuộc tính.
+	public int 数量 { get => Quantity; set => Quantity = value; }
+	// wrapper tương thích cho API legacy đọc và ghi loại thuộc tính.
+	public int 属性类型 { get => AttributeType; set => AttributeType = value; }
+	// wrapper tương thích cho API legacy đọc và ghi loại khí công.
+	public int 气功属性类型 { get => QigongAttributeType; set => QigongAttributeType = value; }
+	// wrapper tương thích cho API legacy đọc và ghi số lượng thuộc tính.
+	public int 属性数量 { get => AttributeQuantity; set => AttributeQuantity = value; }
+	// wrapper tương thích cho phân tích thuộc tính stage.
+	public void 属性阶段(byte[] value) => ParseAttributeStage(value);
+
 	public Itimesx(byte[] 属性)
 	{
-		属性阶段(属性);
+		ParseAttributeStage(属性);
 	}
 
 	// Phân tích byte thuộc tính stage của item hợp thành.
