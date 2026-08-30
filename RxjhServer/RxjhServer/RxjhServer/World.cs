@@ -511,6 +511,47 @@ public class World
 
     public static List<NpcClass> 十一转地图;
 
+    // Nghiệp vụ: danh sách thiết bị dùng để kiểm tra trang bị nhân vật.
+    public static ConcurrentDictionary<int, 装备检测类> EquipmentValidationList { get => 装备检测list; set => 装备检测list = value; }
+    // Nghiệp vụ: danh sách ID khí công thông thường được phép xử lý.
+    public static List<int> StandardQigongIds { get => 普通气功ID; set => 普通气功ID = value; }
+    // Nghiệp vụ: bảng xếp hạng người chơi trong event tiên ma.
+    public static ConcurrentDictionary<string, 仙魔大战top> ImmortalDemonRanking { get => 仙魔Top; set => 仙魔Top = value; }
+    // Nghiệp vụ: danh sách toàn bộ nhân vật đang kết nối.
+    public static ConcurrentDictionary<int, Players> ConnectedCharacters { get => allConnectedChars; set => allConnectedChars = value; }
+    // Nghiệp vụ: trạng thái event huyết chiến võ lâm cá nhân.
+    public static 武林血战 PersonalMartialBloodWar { get => 个人血战; set => 个人血战 = value; }
+    // Nghiệp vụ: danh sách nhân vật đang bị cấm chat.
+    public static ConcurrentDictionary<string, string> MutedPlayers { get => 禁言列表; set => 禁言列表 = value; }
+    // Nghiệp vụ: bảng cấu hình khí công thăng thiên.
+    public static ConcurrentDictionary<int, 升天气功总类> AscensionQigongList { get => 升天气功List; set => 升天气功List = value; }
+    // Nghiệp vụ: bảng cấu hình khí công phản chế.
+    public static ConcurrentDictionary<int, 反制气功总类> CounterQigongList { get => 反制气功List; set => 反制气功List = value; }
+    // Nghiệp vụ: bảng định nghĩa nhiệm vụ đang được server sử dụng.
+    public static ConcurrentDictionary<int, QuestDefinition> QuestDefinitions { get => 任务list; set => 任务list = value; }
+    // Nghiệp vụ: danh sách bang chiến theo mã định danh.
+    public static ConcurrentDictionary<int, 帮战Class> GuildWarList { get => 帮战list; set => 帮战list = value; }
+    // Nghiệp vụ: danh sách bang chiến theo tên bang.
+    public static ConcurrentDictionary<int, 帮战Class> GuildWarNameList { get => 帮战Namelist; set => 帮战Namelist = value; }
+    // Nghiệp vụ: bảng dữ liệu hôn lễ đang hoạt động.
+    public static ConcurrentDictionary<int, Wedding> WeddingList { get => 婚礼list; set => 婚礼list = value; }
+    // Nghiệp vụ: danh sách thành viên bang hội theo ID.
+    public static ConcurrentDictionary<int, 门派成员> GuildMembers { get => 门派成员list; set => 门派成员list = value; }
+    // Nghiệp vụ: bảng thuộc tính vật phẩm của cửa hàng bách bảo các.
+    public static ConcurrentDictionary<int, 百宝阁类> TreasureShopItems { get => 百宝阁属性物品类list; set => 百宝阁属性物品类list = value; }
+    // Nghiệp vụ: thông tin kết nối cơ sở dữ liệu của cửa hàng bách bảo các.
+    public static SqlConnectInfo TreasureShopDatabaseInfo { get => 百宝阁数据库连接信息; set => 百宝阁数据库连接信息 = value; }
+    // Nghiệp vụ: service xử lý cửa hàng trực tuyến bách bảo các.
+    public static INewWebShopService TreasureShopService { get => 百宝阁服务; set => 百宝阁服务 = value; }
+    // Nghiệp vụ: bảng vật phẩm phục vụ trang bị PVP.
+    public static ConcurrentDictionary<int, PVP类> PvpEquipment { get => PVP装备; set => PVP装备 = value; }
+    // Nghiệp vụ: danh sách NPC và bản đồ dành cho chuyển chức lần một.
+    public static List<NpcClass> FirstPromotionMap { get => 一转地图; set => 一转地图 = value; }
+    // Nghiệp vụ: danh sách NPC và bản đồ dành cho chuyển chức lần hai.
+    public static List<NpcClass> SecondPromotionMap { get => 二转地图; set => 二转地图 = value; }
+    // Nghiệp vụ: danh sách NPC và bản đồ dành cho chuyển chức lần ba.
+    public static List<NpcClass> ThirdPromotionMap { get => 三转地图; set => 三转地图 = value; }
+
     public static int ThoiGianKhoaVatPhamSauKhiGiaoDich;
 
     public static string 临时GM命令;

@@ -6678,6 +6678,11 @@ Exit criteria:
 - Compatibility: Chinese fields remain unchanged; configuration values, protocol literals, SQL/schema and Lua/API surfaces are preserved.
 - Verification: audited alias collision, direct field mapping and protocol boundaries; paired GS/LS Debug|x86 builds required.
 
+## Batch DR: GS world runtime data aliases
+- Scope: added 20 English canonical aliases for GS equipment validation, qigong, event ranking, chat restriction, guild-war, wedding and promotion-map runtime data.
+- Compatibility: Chinese fields remain unchanged and authoritative; collection types, references, protocol, SQL/schema and Lua/API surfaces are preserved.
+- Verification: audited alias mapping, collision and collection-type preservation; paired GS/LS Debug|x86 builds required.
+
 ## Batch DN: GS world/NPC business comment cleanup
 - Scope: removed 29 generic workflow comments from GS NpcClass and World methods/wrappers where precise Vietnamese business comments already existed.
 - Compatibility: no method bodies, Chinese compatibility names, English targets, arguments, packet/protocol, SQL/schema or Lua/API surfaces changed.

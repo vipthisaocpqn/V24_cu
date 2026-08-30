@@ -3224,3 +3224,6 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 ### Entry 110 - Batch DQ
 - Added 21 non-conflicting English aliases in GS World for lucky-award, gameplay-toggle, active-event and channel-sync configuration fields; preserved one pre-existing alias.
 - Preserved Chinese fields and configuration/protocol/data surfaces; collision and mapping audit completed before build.
+### Entry 111 - Batch DR
+- Added 20 English canonical aliases in GS World for runtime equipment, qigong, ranking, restriction, guild-war, wedding and promotion-map data.
+- Preserved Chinese fields, collection types and protocol/SQL/schema/Lua surfaces; collision audit is being verified by paired build.
