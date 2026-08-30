@@ -679,6 +679,47 @@ public class World
 
     public static string NoiDungThongBaoVIPBaySacMauXanhDuongDam;
 
+    // Nghiệp vụ: cấp độ tối thiểu để nhân vật được chuyển sinh.
+    public static int RebirthRequiredLevel { get => CapDoCanDeChuyenSinh; set => CapDoCanDeChuyenSinh = value; }
+    // Nghiệp vụ: số lần chuyển sinh trước đó dùng để tính điều kiện mới.
+    public static int PreviousRebirthCount { get => CanBaoNhieuLanChuyenSinhTruocDo; set => CanBaoNhieuLanChuyenSinhTruocDo = value; }
+    // Nghiệp vụ: số cấp độ bị giảm sau khi chuyển sinh.
+    public static int RebirthLevelReduction { get => CapDoGiamSauKhiChuyenSInh; set => CapDoGiamSauKhiChuyenSInh = value; }
+    // Nghiệp vụ: mã vật phẩm yêu cầu cho mỗi lần chuyển sinh.
+    public static string RebirthRequiredItemId { get => IDVatPhamCanDeChuyenSinh; set => IDVatPhamCanDeChuyenSinh = value; }
+    // Nghiệp vụ: lượng tiền trừ theo mỗi cấp chuyển sinh.
+    public static int RebirthCostPerLevel { get => SoCashTruDiChoMoiCapChuyenSinh; set => SoCashTruDiChoMoiCapChuyenSinh = value; }
+    // Nghiệp vụ: loại phần thưởng trao sau khi chuyển sinh.
+    public static int RebirthRewardType { get => LoaiThuongChuyenSinh; set => LoaiThuongChuyenSinh = value; }
+    // Nghiệp vụ: số lượng phần thưởng trao sau khi chuyển sinh.
+    public static int RebirthRewardQuantity { get => SoLuongThuongChuyenSinh; set => SoLuongThuongChuyenSinh = value; }
+    // Nghiệp vụ: thuộc tính nhận được sau khi chuyển sinh.
+    public static string RebirthRewardAttributes { get => ThuocTinhNhanDuocSauKhiChuyenSinh; set => ThuocTinhNhanDuocSauKhiChuyenSinh = value; }
+    // Nghiệp vụ: bật hệ thống thời tiết trong thế giới game.
+    public static int WeatherSystemEnabled { get => CongTacHeThongThoiTiet; set => CongTacHeThongThoiTiet = value; }
+    // Nghiệp vụ: bật giới hạn trọng lượng hành trang.
+    public static int UnlimitedInventoryWeight { get => KhongGioiHanTrongLuong; set => KhongGioiHanTrongLuong = value; }
+    // Nghiệp vụ: thời gian giới hạn thao tác trong hành trang.
+    public static int InventoryOperationTimeLimit { get => HanhTrangGioiHanThoiGian; set => HanhTrangGioiHanThoiGian = value; }
+    // Nghiệp vụ: bật cơ chế PK làm rơi trang bị.
+    public static int PkEquipmentDropEnabled { get => PK掉装备; set => PK掉装备 = value; }
+    // Nghiệp vụ: tỷ lệ rơi trang bị khi PK.
+    public static int PkEquipmentDropChance { get => PK掉装备几率; set => PK掉装备几率 = value; }
+    // Nghiệp vụ: điều kiện thiện ác của cơ chế rơi trang bị PK.
+    public static int PkEquipmentDropAlignment { get => PK掉装备善恶; set => PK掉装备善恶 = value; }
+    // Nghiệp vụ: bật hoặc tắt cảnh tuyết trong thế giới game.
+    public static int SnowSceneToggle { get => 开启下雪场景; set => 开启下雪场景 = value; }
+    // Nghiệp vụ: nội dung thông báo VIP màu đỏ.
+    public static string VipRedNotice { get => NoiDungThongBaoVIPBaySacMauDo; set => NoiDungThongBaoVIPBaySacMauDo = value; }
+    // Nghiệp vụ: nội dung thông báo VIP màu đỏ đậm.
+    public static string VipDarkRedNotice { get => NoiDungThongBaoVIPBaySacMauDoTham; set => NoiDungThongBaoVIPBaySacMauDoTham = value; }
+    // Nghiệp vụ: nội dung thông báo VIP màu cam.
+    public static string VipOrangeNotice { get => NoiDungThongBaoVIPBaySacMauCam; set => NoiDungThongBaoVIPBaySacMauCam = value; }
+    // Nghiệp vụ: nội dung thông báo VIP màu xanh lá.
+    public static string VipGreenNotice { get => NoiDungThongBaoVIPBaySacMauXanhLaCay; set => NoiDungThongBaoVIPBaySacMauXanhLaCay = value; }
+    // Nghiệp vụ: nội dung thông báo VIP màu xanh lam.
+    public static string VipBlueNotice { get => NoiDungThongBaoVIPBaySacMauXanhLam; set => NoiDungThongBaoVIPBaySacMauXanhLam = value; }
+
     public static string NoiDungThongBaoVIPBaySacMauTim;
 
     public static string NoiDungThongBaoVIPBaySacMauNhat;

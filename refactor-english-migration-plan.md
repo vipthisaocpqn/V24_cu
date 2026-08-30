@@ -6688,6 +6688,11 @@ Exit criteria:
 - Compatibility: Chinese fields remain unchanged; values, protocol strings, SQL/schema and Lua/API surfaces are preserved.
 - Verification: audited collision, direct field mapping and protocol boundaries; paired GS/LS Debug|x86 builds required.
 
+## Batch DT: GS rebirth and gameplay configuration aliases
+- Scope: added 21 English canonical aliases for rebirth, PK-drop, weather, inventory and VIP-notice configuration fields.
+- Compatibility: legacy field names, configuration keys, values, protocol, SQL/schema and Lua/API surfaces remain unchanged.
+- Verification: audited alias collision and direct field mapping; paired GS/LS Debug|x86 builds required.
+
 ## Batch DN: GS world/NPC business comment cleanup
 - Scope: removed 29 generic workflow comments from GS NpcClass and World methods/wrappers where precise Vietnamese business comments already existed.
 - Compatibility: no method bodies, Chinese compatibility names, English targets, arguments, packet/protocol, SQL/schema or Lua/API surfaces changed.

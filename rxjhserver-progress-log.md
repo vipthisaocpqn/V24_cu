@@ -3230,3 +3230,6 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 ### Entry 112 - Batch DS
 - Added 20 English aliases in GS World for promotion maps, event state, speed controls and server commands.
 - Preserved Chinese fields and protocol/data surfaces; collision and mapping audit completed before build.
+### Entry 113 - Batch DT
+- Added 21 English canonical aliases in GS World for rebirth, PK-drop, weather, inventory and VIP notices.
+- Preserved legacy fields, configuration keys and protocol/SQL/schema/Lua surfaces; collision audit completed before build.
