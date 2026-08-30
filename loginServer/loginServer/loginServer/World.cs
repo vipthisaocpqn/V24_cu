@@ -715,9 +715,9 @@ namespace loginServer
 
 		// wrapper tương thích cho caller legacy thông báo đổi cổng theo server.
 		// Chinese wrapper tương thích cho thông báo thay đổi cổng theo server.
-		public static void 端口更换通知(string serverid)
+		public static void 端口更换通知(string serverId)
 		{
-			NotifyPortChanged(serverid);
+			NotifyPortChanged(serverId);
 		}
 
 		// Ghi nhận yêu cầu chuyển line của người chơi tại LoginServer.
@@ -982,9 +982,9 @@ namespace loginServer
 		}
 
 		// wrapper tương thích cho caller legacy đếm người chơi online.
-		public static int 在线人数(string serverid)
+		public static int 在线人数(string serverId)
 		{
-			return CountOnlinePlayers(serverid);
+			return CountOnlinePlayers(serverId);
 		}
 
 		// Đóng kết nối LoginServer tới một game server cụ thể.
@@ -1029,9 +1029,9 @@ namespace loginServer
 		}
 
 		// wrapper tương thích cho caller legacy tra cứu game server.
-		public static SockClient 查询服务器(string serverid)
+		public static SockClient 查询服务器(string serverId)
 		{
-			return QueryServer(serverid);
+			return QueryServer(serverId);
 		}
 
 		// Tra cứu kết nối game server theo mã server.
@@ -1199,9 +1199,9 @@ namespace loginServer
 		}
 
 		// wrapper tương thích cho caller legacy thêm người dùng bị hạn chế.
-		public static void 加入限制用户(string serverid, string worldid, int type, int value)
+		public static void 加入限制用户(string serverId, string worldId, int type, int value)
 		{
-			AddRestrictedUser(serverid, worldid, type, value);
+			AddRestrictedUser(serverId, worldId, type, value);
 		}
 
 		// wrapper tương thích cho caller legacy kiểm tra lại phiên đăng nhập.

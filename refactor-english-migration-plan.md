@@ -4762,3 +4762,9 @@ Exit criteria:
 - Scope: routed state reads in `CompleteServerSwitch`, `HandleSessionTimeout`, and `HandleServerSwitchTimeout` through English aliases (`WorldId`, `AccountId`, `ConnectionState`).
 - Compatibility: Chinese state properties and timeout wrappers remain unchanged; hand-off timing, account keys, SQL/schema, protocol strings and packet contracts are unchanged.
 - Verification: audited alias direction and wrapper recursion; paired GS/LoginServer Debug|x86 builds passed.
+
+### LoginServer server-list wrapper parameter migration I
+
+- Scope: normalized four LoginServer Chinese compatibility-wrapper parameters (`serverId`, `worldId`) to English naming in online-count, server-query, port-notice and restricted-user entrypoints.
+- Compatibility: method names remain unchanged as `wrapper tương thích`; English core calls, packet payloads, command strings, SQL/schema and Lua exports are unchanged.
+- Verification: audited overload/collision/recursion and cross-server caller parity; paired Debug|x86 builds passed.
