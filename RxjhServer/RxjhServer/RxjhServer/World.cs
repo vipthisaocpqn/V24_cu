@@ -4993,7 +4993,7 @@ public class World
                 BOSS时间计时器 = null;
             }
             BOSS时间计时器 = new System.Timers.Timer(3600000.0);
-            BOSS时间计时器.Elapsed += BOSS时间结束事件;
+            BOSS时间计时器.Elapsed += HandleWorldBossTimerExpired;
             BOSS时间计时器.Enabled = true;
             BOSS时间计时器.AutoReset = false;
         }
@@ -5003,7 +5003,8 @@ public class World
         }
     }
 
-    private static void BOSS时间结束事件(object source, ElapsedEventArgs e)
+    // Xử lý hết thời gian timer để sinh BOSS ngẫu nhiên toàn server.
+    private static void HandleWorldBossTimerExpired(object source, ElapsedEventArgs e)
     {
         try
         {

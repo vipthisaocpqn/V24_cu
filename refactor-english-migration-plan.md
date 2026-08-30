@@ -4942,3 +4942,9 @@ Exit criteria:
 - Scope: canonicalized four siege timer callbacks to `HandleSiegeTimer1` through `HandleSiegeTimer4`, including restart-path registrations.
 - Compatibility: retained Chinese timer callbacks as explicit `wrapper tương thích`; diagnostic text, timer intervals, event order, command strings, packet data, SQL/schema and Lua exports are unchanged.
 - Verification: audited all timer registrations, wrapper direction, recursion, collisions and comments; paired Debug|x86 builds passed.
+
+### GS world-boss timer callback canonicalization I
+
+- Scope: redirected world-boss spawn/despawn unregister paths, player invincibility expiry registration, and global boss timer registration to English handlers.
+- Compatibility: retained the Chinese player callback as an explicit `wrapper tương thích`; diagnostic strings, timer behavior, commands, packets, SQL/schema and Lua exports are unchanged.
+- Verification: audited callback registration/unregistration, wrapper direction, recursion and collision; paired Debug|x86 builds passed.

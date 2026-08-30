@@ -40622,7 +40622,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					PlayerInvincible = true;
 				}
 				无敌时间计数器 = new System.Timers.Timer(1500.0);
-				无敌时间计数器.Elapsed += 时间结束事件1;
+				无敌时间计数器.Elapsed += HandleInvincibilityTimerExpired;
 				无敌时间计数器.Enabled = true;
 				无敌时间计数器.AutoReset = false;
 			}
@@ -40638,10 +40638,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 	}
 
-	public void 时间结束事件1(object source, ElapsedEventArgs e)
+	// Kết thúc thời gian bất tử sau khi nhân vật hồi sinh hoặc được bảo vệ.
+	public void HandleInvincibilityTimerExpired(object source, ElapsedEventArgs e)
 	{
 		PlayerInvincible = false;
 	}
+
+	// wrapper tương thích cho callback hết thời gian bất tử legacy.
+	public void 时间结束事件1(object source, ElapsedEventArgs e) => HandleInvincibilityTimerExpired(source, e);
 
 	private void 计算速度(float x, float y)
 	{

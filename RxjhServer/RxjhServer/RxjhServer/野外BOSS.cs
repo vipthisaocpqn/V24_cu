@@ -167,14 +167,14 @@ public class 野外BOSS : IDisposable
 			if (野外BOSS出现提示时钟 != null)
 			{
 				野外BOSS出现提示时钟.Stop();
-				野外BOSS出现提示时钟.Elapsed -= 时间结束事件1;
+				野外BOSS出现提示时钟.Elapsed -= HandleFieldBossSpawnTimer;
 				野外BOSS出现提示时钟.Dispose();
 				野外BOSS出现提示时钟 = null;
 			}
 			if (野外BOSS进行中时钟 != null)
 			{
 				野外BOSS进行中时钟.Stop();
-				野外BOSS进行中时钟.Elapsed -= 时间结束事件2;
+				野外BOSS进行中时钟.Elapsed -= HandleFieldBossDespawnTimer;
 				野外BOSS进行中时钟.Dispose();
 				野外BOSS进行中时钟 = null;
 			}
