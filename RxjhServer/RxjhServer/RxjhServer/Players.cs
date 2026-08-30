@@ -30690,7 +30690,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
                     //ThanNuVoCongDiemSo += 5;
                     UpdateMoneyAndWeight();
                     BroadcastPlayerData();
-                    更新装备效果to(this, this);
+                    UpdateEquipmentEffectsForPlayer(this, this);
                     UpdatePetSkillsAndStatus();
                     SendSystemMessage("Gia nhâòp thaÌnh công!", 23, "Chiình Phaìi");
                 }
@@ -30702,7 +30702,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
                     //ThanNuVoCongDiemSo += 5;
                     UpdateMoneyAndWeight();
                     BroadcastPlayerData();
-                    更新装备效果to(this, this);
+                    UpdateEquipmentEffectsForPlayer(this, this);
                     UpdatePetSkillsAndStatus();
                     SendSystemMessage("Gia nhâòp thaÌnh công!", 20, "TaÌ Phaìi");
                 }
@@ -34331,7 +34331,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				num = 58;
 				if (base.CongBoTanCongThanh == 1)
 				{
-					天魔神宫.发送攻城相关BUFF(this, 是否消失: false);
+					天魔神宫.ApplySiegeBuff(this, removeBuff: false);
 				}
 				num = 59;
 				重置地图();
@@ -35599,7 +35599,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				num = 54;
 				if (base.CongBoTanCongThanh == 1)
 				{
-					天魔神宫.发送攻城相关BUFF(this, 是否消失: false);
+					天魔神宫.ApplySiegeBuff(this, removeBuff: false);
 				}
 				num = 55;
 				CheckArtifactBattleStatusBonus();
@@ -38564,7 +38564,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		packetxeader.ReadInt8();
 		Config.PetExperienceRate = packetxeader.ReadInt8();
 		UpdatePlayerData(this);
-		更新装备效果to(this, this);
+		UpdateEquipmentEffectsForPlayer(this, this);
 		if (originalClothingEnabled != Config.OriginalClothingEnabled || vegetableWeaponEnabled != Config.VegetableWeaponEnabled || hairStyleEnabled != Config.HairStyleEnabled || martialHonorEnabled != Config.MartialHonorEnabled)
 		{
 			UpdateMartialHonorEffects();
@@ -38637,7 +38637,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		packetxeader.ReadInt8();
 		Config.PetExperienceRate = packetxeader.ReadInt8();
 		UpdatePlayerData(this);
-		更新装备效果to(this, this);
+		UpdateEquipmentEffectsForPlayer(this, this);
 		if (originalClothingEnabled != Config.OriginalClothingEnabled || vegetableWeaponEnabled != Config.VegetableWeaponEnabled || hairStyleEnabled != Config.HairStyleEnabled || martialHonorEnabled != Config.MartialHonorEnabled)
 		{
 			UpdateMartialHonorEffects();
@@ -39481,7 +39481,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				num = 58;
 				if (base.CongBoTanCongThanh == 1)
 				{
-					天魔神宫.发送攻城相关BUFF(this, 是否消失: false);
+					天魔神宫.ApplySiegeBuff(this, removeBuff: false);
 				}
 				num = 59;
 				重置地图();
@@ -43546,7 +43546,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						SendSystemMessage("自己处于安全模式中,禁止物理攻击。");
 						return;
 					}
-					if (触发新手安全区(this) || 触发新手安全区(value))
+					if (IsInNewbieSafeZone(this) || IsInNewbieSafeZone(value))
 					{
 						SendSystemMessage("地图安全区域中禁止物理攻击。");
 						return;
@@ -68793,10 +68793,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					{
 						LoaiTrangThaiThem 追加状态类50 = new LoaiTrangThaiThem(players10, 60000, num2, 0);
 						players10.DanhSachTrangThaiThem.TryAdd(追加状态类50.FLD_PID, 追加状态类50);
-						天魔神宫.发送攻城相关BUFF(players10, 1008002191, DateTime.Now.AddSeconds(60.0), 是否消失: false);
+						天魔神宫.ApplyTimedSiegeBuff(players10, 1008002191, DateTime.Now.AddSeconds(60.0), removeBuff: false);
 						追加状态类50 = new LoaiTrangThaiThem(this, 60000, 1008002191, 0);
 						DanhSachTrangThaiThem.TryAdd(追加状态类50.FLD_PID, 追加状态类50);
-						天魔神宫.发送攻城相关BUFF(this, 1008002191, DateTime.Now.AddSeconds(60.0), 是否消失: false);
+						天魔神宫.ApplyTimedSiegeBuff(this, 1008002191, DateTime.Now.AddSeconds(60.0), removeBuff: false);
 						SuDungVatPham(1, num3, 1);
 						UpdateMoneyAndWeight();
 					}
@@ -68827,7 +68827,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				LoaiTrangThaiThem 追加状态类49 = new LoaiTrangThaiThem(this, num33 * 1000, 1008002192, 0);
 				DanhSachTrangThaiThem.TryAdd(追加状态类49.FLD_PID, 追加状态类49);
-				天魔神宫.发送攻城相关BUFF(this, 1008002192, DateTime.Now.AddSeconds(num33), 是否消失: false);
+					天魔神宫.ApplyTimedSiegeBuff(this, 1008002192, DateTime.Now.AddSeconds(num33), removeBuff: false);
 				SuDungVatPham(1, num3, 1);
 				UpdateMoneyAndWeight();
 				向周围玩家发送我的攻城中图标();
@@ -71004,7 +71004,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				num = 16;
 				UpdatePlayerData(this);
-				更新装备效果to(this, this);
+				UpdateEquipmentEffectsForPlayer(this, this);
 			}
 			else
 			{
@@ -71327,7 +71327,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					break;
 				}
 			}
-			更新装备效果to(this, this);
+			UpdateEquipmentEffectsForPlayer(this, this);
 			num = 14;
 			if (!flag)
 			{
@@ -71644,7 +71644,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					移动地图计时器.AutoReset = false;
 				}
 				UpdatePlayerData(this);
-				更新装备效果to(this, this);
+				UpdateEquipmentEffectsForPlayer(this, this);
 				if (map == 101 || map == 1201)
 				{
 					UpdateHealthManaSp();
@@ -84703,6 +84703,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
     // Nghiệp vụ: gửi biến thể packet bộ trang bị theo loại set đặc biệt.
     public void SendEquipmentSetPacketVariant(int job, int sex, int type, int advancement, double globalItemId, int itemId, string itemName, int packetId, int packetPosition) => 发送套装2(job, sex, type, advancement, globalItemId, itemId, itemName, packetId, packetPosition);
+
+    // Nghiệp vụ: cập nhật hiệu ứng trang bị cho nhân vật đích sau khi trang bị thay đổi.
+    public void UpdateEquipmentEffectsForPlayer(Players targetPlayer, Players sourcePlayer) => 更新装备效果to(targetPlayer, sourcePlayer);
 
     // Nghiệp vụ: xác định nhân vật có đang ở khu vực an toàn cho người mới hay không.
     public bool IsInNewbieSafeZone(Players player) => 触发新手安全区(player);

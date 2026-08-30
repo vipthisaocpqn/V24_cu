@@ -94,7 +94,7 @@ public class 天魔神宫
 			{
 				if (value.BangChuLienMinhMonPhai == players.BangChuLienMinhMonPhai)
 				{
-					发送攻城相关BUFF(value, 是否消失: true);
+					ApplySiegeBuff(value, removeBuff: true);
 					value.CongBoTanCongThanh = 0;
 				}
 			}
@@ -120,7 +120,7 @@ public class 天魔神宫
 			{
 				if (value2.TenBangHoi == players.TenBangHoi)
 				{
-					发送攻城相关BUFF(value2, 是否消失: true);
+					ApplySiegeBuff(value2, removeBuff: true);
 					value2.CongBoTanCongThanh = 0;
 				}
 			}
@@ -249,7 +249,7 @@ public class 天魔神宫
 					{
 						value.BangChuLienMinhMonPhai = "";
 						value.CongBoTanCongThanh = 0;
-						发送攻城相关BUFF(value, 是否消失: true);
+						ApplySiegeBuff(value, removeBuff: true);
 					}
 				}
 				break;
@@ -263,7 +263,7 @@ public class 天魔神宫
 					{
 						value2.BangChuLienMinhMonPhai = "";
 						value2.CongBoTanCongThanh = 0;
-						发送攻城相关BUFF(value2, 是否消失: true);
+						ApplySiegeBuff(value2, removeBuff: true);
 					}
 				}
 				break;
@@ -296,7 +296,7 @@ public class 天魔神宫
 					{
 						value3.CongBoTanCongThanh = players.CongBoTanCongThanh;
 						value3.BangChuLienMinhMonPhai = 门派联盟申请状态2.盟主门派名字;
-						发送攻城相关BUFF(value3, 是否消失: false);
+						ApplySiegeBuff(value3, removeBuff: false);
 					}
 				}
 				break;
@@ -467,7 +467,7 @@ public class 天魔神宫
 						{
 							value.BangChuLienMinhMonPhai = players.BangChuLienMinhMonPhai;
 							value.CongBoTanCongThanh = 1;
-							发送攻城相关BUFF(value, 是否消失: false);
+							ApplySiegeBuff(value, removeBuff: false);
 						}
 					}
 					return;
@@ -480,7 +480,7 @@ public class 天魔神宫
 				{
 					value2.CongBoTanCongThanh = 1;
 					value2.BangChuLienMinhMonPhai = players.TenBangHoi;
-					发送攻城相关BUFF(value2, 是否消失: false);
+					ApplySiegeBuff(value2, removeBuff: false);
 				}
 			}
 		}

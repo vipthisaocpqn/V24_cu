@@ -6091,3 +6091,8 @@ Exit criteria:
 - Scope: added three documented English bridges and migrated 21 equipment-set callers plus 7 safe-zone callers.
 - Compatibility: preserved set type, job/sex/advancement, global/item IDs, item names, packet IDs/positions, safe-zone behavior, Chinese wrappers, SQL/schema, inter-server commands and Lua exports.
 - Verification: audited overload mapping, parameter order, wrapper direction, remaining declaration residue and packet surface; paired GS/LS Debug|x86 builds passed.
+### GS equipment-effects and siege-buff caller canonicalization I
+
+- Scope: added the documented `UpdateEquipmentEffectsForPlayer` bridge and migrated 8 equipment-effect callers plus 13 siege-buff callers through existing English overload bridges.
+- Compatibility: preserved buff IDs, expiration values, packet hex/offsets/opcodes, equipment payloads, Chinese wrappers, SQL/schema, inter-server commands and Lua exports.
+- Verification: audited overload selection, wrapper direction, legacy declaration residue, recursion and protocol surface; paired GS/LS Debug|x86 builds passed.
