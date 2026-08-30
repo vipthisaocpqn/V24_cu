@@ -3443,3 +3443,5 @@ GS MissionClass local identifier migration XIV: migrated 20 Chinese local alias 
 GS MissionClass local identifier migration XV: migrated 20 Chinese local alias usages in `HandlePromotionEleven`; preserved mission values, packet offsets and packet/protocol/SQL/schema/Lua surfaces.
 
 GS MissionClass quest-state local identifier migration: migrated 20 Chinese local identifier usages across `SetMissionStage` and `HandleConcentrationOrbSecret`; preserved quest IDs/stages and packet/protocol/SQL/schema/Lua surfaces.
+
+GS MissionClass local identifier migration XV: migrated 20 Chinese local alias usages in `HandlePromotionTwelve`; preserved mission values, packet offsets and packet/protocol/SQL/schema/Lua surfaces.
