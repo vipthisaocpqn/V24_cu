@@ -3144,6 +3144,10 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Normalized packet/item/crafting/revival/enhancement/party parameters across 21 GS Players compatibility entrypoints and added Vietnamese business comments.
 - Preserved Chinese wrapper names, English targets, argument order, packet payload/opcodes/lengths, SQL/schema and Lua/API surfaces; recursion/collision audits and paired builds passed.
 
+### Entry 0ZR - Batch CX
+- Introduced English canonical `LionRoarEntry`, migrated LoginServer shout construction/dispatch to `LineId` and `Style`, and retained the Chinese type/property wrappers.
+- Preserved shout command strings, field order and payload values; focused residual batch had 2 unmigrated properties, and paired GS/LS builds passed.
+
 ### Entry 0ZN - Batch CS
 - Normalized English parameter names across 20 GS PlayersBes combat-bonus, inventory, equipment, resource-restore and rose-ranking wrappers.
 - Preserved Chinese wrapper names, canonical targets, argument order and packet/protocol/data surfaces; paired builds passed.

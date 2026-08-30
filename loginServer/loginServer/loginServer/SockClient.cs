@@ -728,9 +728,9 @@ namespace loginServer
 							TxtId = World.LionRoarId,
 							Txt = array[3],
 							UserClientIP = array[4],
-							线Id = int.Parse(array[5]),
+									LineId = int.Parse(array[5]),
 							Map = int.Parse(array[6]),
-							样式 = int.Parse(array[7])
+									Style = int.Parse(array[7])
 						});
 						if (World.LionRoarId >= 127)
 						{

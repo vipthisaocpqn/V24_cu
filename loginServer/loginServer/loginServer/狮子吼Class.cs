@@ -1,6 +1,7 @@
 namespace loginServer
 {
-	public class 狮子吼Class
+	// Nghiệp vụ: lưu một thông báo shout được LoginServer định tuyến tới các GS.
+	public class LionRoarEntry
 	{
 		private int m_FLD_INDEX;
 
@@ -79,7 +80,8 @@ namespace loginServer
 			}
 		}
 
-		public int 线Id
+		// Nghiệp vụ: chỉ số line GS nhận thông báo shout.
+		public int LineId
 		{
 			get
 			{
@@ -91,7 +93,8 @@ namespace loginServer
 			}
 		}
 
-		public int 样式
+		// Nghiệp vụ: kiểu hiển thị của thông báo shout trên client.
+		public int Style
 		{
 			get
 			{
@@ -114,5 +117,14 @@ namespace loginServer
 				m_Map = value;
 			}
 		}
+	}
+
+	// wrapper tương thích cho type Chinese được các caller legacy khởi tạo.
+	public class 狮子吼Class : LionRoarEntry
+	{
+		// wrapper tương thích cho property line legacy.
+		public int 线Id { get => LineId; set => LineId = value; }
+		// wrapper tương thích cho property style legacy.
+		public int 样式 { get => Style; set => Style = value; }
 	}
 }

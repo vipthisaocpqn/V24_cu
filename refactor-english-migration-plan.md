@@ -6580,6 +6580,12 @@ Exit criteria:
 - Scope: normalized packet, item, crafting, revival, enhancement and party wrapper parameters across 21 GS Players compatibility entrypoints and added Vietnamese business comments.
 - Compatibility: Chinese method names, English targets, argument order, packet payload/opcodes/lengths, SQL/schema and Lua/API surfaces are unchanged.
 - Verification: audited comment placement, one-way forwarding, recursion, overload/collision and caller/protocol residue; paired GS/LS Debug|x86 builds passed.
+
+## Batch CX: LoginServer shout data model canonicalization
+- Scope: introduced `LionRoarEntry` as the English canonical data type, migrated the two remaining shout field callers to `LineId` and `Style`, and retained the Chinese type/property compatibility wrappers.
+- Compatibility: shout command strings, field order, payload values, SQL/schema and Lua/API surfaces are unchanged.
+- Exception: this is a focused residual data-model batch with 2 previously unmigrated public properties; expanding it artificially would risk unrelated protocol/data changes.
+- Verification: audited subtype construction, wrapper direction, field order and payload equality; paired GS/LS Debug|x86 builds passed.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.
