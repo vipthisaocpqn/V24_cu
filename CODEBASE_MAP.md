@@ -151,3 +151,10 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Scope: added `GetMapDropRateBonus` and `FindVillaName` as English canonical coordinate helpers and redirected GS drop/name callers.
 - Compatibility: retained `地图增加爆率` and `查别墅名字` as one-way `wrapper tương thích`; preserved map data, SQL/schema, packets, protocol, Lua, reflection and native surfaces.
 - Verification: wrapper direction, caller, collision and protected-surface audit passed; paired GS/LoginServer `Debug|x86` builds passed. This is a mapped small residue batch because no further non-wrapper implementation remained in the selected coordinate scope.
+
+## Inter-server protocol map: LoginServer <-> GS hand-off
+
+- `用户登陆`: LoginServer sends `userId|worldId|onlineState|originalServerIp|originalServerPort|silverSquareIp|silverSquarePort|originalServerIndex|originalServerId`; GS dispatches to `HandleUserLogin` without changing field order.
+- `用户换线登陆`: LoginServer sends `userId|gameServerId|characterIndex|worldId|boundAccount|originalServerIp|originalServerPort|silverSquareIp|silverSquarePort|originalServerIndex|originalServerId|newServerId|packetLoginFlag`; GS dispatches to `HandleUserServerSwitchLogin` with the existing positional mapping.
+- LoginServer session methods `NotifyPlayerServerSwitch`, `CompletePlayerServerSwitch`, `RegisterLoggedInPlayer`, `LogoutPlayer`, `DisconnectServer`, `QueryServer`, `QueryPlayer` are English canonical; Chinese methods are compatibility wrappers.
+- Protected: command strings, separators, field order, parsing indexes, packet bytes/offsets/lengths, session property names used by both sides, SQL/schema, Lua exports and reflection/native surfaces.

@@ -3533,3 +3533,4 @@ Batch GS: normalized 30+ parameters across GS lifecycle/inventory and helper cla
 Batch GT: normalized 30+ parameters across GS inventory/summon, `LoaiVatPham` and `NpcClass` helpers; preserved public contracts and all protected packet/database/script/native surfaces. Paired builds passed.
 Batch GU: renamed 8 private GS NPC/item implementations to English and updated internal callers; preserved public wrappers and all protected packet/database/script/reflection/native surfaces. Paired builds passed.
 Batch GV: added two English canonical coordinate helpers and redirected GS callers; retained Chinese one-way compatibility wrappers and protected all map/protocol/data surfaces. Paired builds passed.
+Protocol mapping checkpoint: recorded exact `用户登陆`/`用户换线登陆` field order and GS dispatch mapping; confirmed English LoginServer session/query canonical methods and preserved all protected command/state surfaces. No runtime code changed.

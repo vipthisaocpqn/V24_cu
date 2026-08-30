@@ -6820,6 +6820,10 @@ Exit criteria:
 - Compatibility: keep both existing Chinese entry points as one-way compatibility wrappers and preserve all protected surfaces.
 - Verification gate: audit comments, wrapper direction, callers, collision and protected surfaces; build both projects and checkpoint GitHub. Small-batch exception is documented because the selected scope had only two non-wrapper implementations remaining.
 
+## Protocol mapping checkpoint: LoginServer <-> GS hand-off
+- Mapped the exact field order and dispatch mapping for `用户登陆` and `用户换线登陆` between LoginServer and GS.
+- Confirmed English canonical session methods already back the Chinese wrappers on both sides; the next high-risk batch must preserve command strings, indexes, separators and state-field contracts.
+
 ## Batch GN: GS item, mail and broadcast parameter normalization
 - Scope: rename 25+ Chinese parameters in guild emblem, party/guild teleport, countdown, mail and item-description workflows in `PlayersBes.cs`.
 - Compatibility: preserve public names, overloads, callers, SQL/schema, packet payload/opcode/length/offsets, protocol strings, Lua exports and legacy APIs.
