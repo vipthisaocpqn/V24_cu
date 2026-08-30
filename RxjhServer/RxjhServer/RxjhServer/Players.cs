@@ -57413,7 +57413,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 									}
 									if (flag2)
 									{
-										players.检察元宝数据(元宝, 1, "首爆" + text2);
+										players.AuditGoldData(元宝, 1, "首爆" + text2);
 										string text3 = "玩家" + players.UserName + "，" + text2 + "爆出" + itme.物品名字 + "奖励" + 元宝 + "元宝";
 										World.conn.SendText("狮子吼|" + players.ID_ToanServerCuaNhanVat + "|" + players.UserName + "|" + text3 + "|" + players.Client.ToString() + "|" + World.IDMayChu + "|" + players.NhanVatToaDo_BanDo + "|" + num4);
 										xxjhClass.首爆记录(players.Userid, players.UserName, itme.物品.Get物品全局ID, (int)itme.物品.Get物品ID, itme.物品名字, itme.物品.FLD_MAGIC0, itme.物品.FLD_MAGIC1, itme.物品.FLD_MAGIC2, itme.物品.FLD_MAGIC3, itme.物品.FLD_MAGIC4, players.NhanVatToaDo_BanDo, (int)players.NhanVatToaDo_X, (int)players.NhanVatToaDo_Y, "首爆" + text2, World.MaPhanKhu);
@@ -62632,7 +62632,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				使用百宝time = DateTime.Now;
 				SuDungVatPham(num2, num3, 1);
-				检察元宝数据(2000, 1, "元宝卷");
+				AuditGoldData(2000, 1, "元宝卷");
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				return;
 			case 1000000607:
@@ -62643,7 +62643,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				使用百宝time = DateTime.Now;
 				SuDungVatPham(num2, num3, 1);
-				检察元宝数据(3000, 1, "元宝卷");
+				AuditGoldData(3000, 1, "元宝卷");
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				return;
 			case 999000058:
@@ -62654,7 +62654,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				使用百宝time = DateTime.Now;
 				SuDungVatPham(num2, num3, 1);
-				检察元宝数据(300, 1, "元宝卷");
+				AuditGoldData(300, 1, "元宝卷");
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				return;
 			case 999000059:
@@ -62665,7 +62665,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				使用百宝time = DateTime.Now;
 				SuDungVatPham(num2, num3, 1);
-				检察元宝数据(500, 1, "元宝卷");
+				AuditGoldData(500, 1, "元宝卷");
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				return;
 			case 999000060:
@@ -62676,7 +62676,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				使用百宝time = DateTime.Now;
 				SuDungVatPham(num2, num3, 1);
-				检察元宝数据(10, 1, "元宝卷");
+				AuditGoldData(10, 1, "元宝卷");
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				return;
 			case 999000061:
@@ -62687,7 +62687,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				使用百宝time = DateTime.Now;
 				SuDungVatPham(num2, num3, 1);
-				检察元宝数据(50, 1, "元宝卷");
+				AuditGoldData(50, 1, "元宝卷");
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				return;
 			case 999000062:
@@ -62698,7 +62698,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				使用百宝time = DateTime.Now;
 				SuDungVatPham(num2, num3, 1);
-				检察元宝数据(100, 1, "元宝卷");
+				AuditGoldData(100, 1, "元宝卷");
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				return;
 			case 999000709:
@@ -62709,7 +62709,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				使用百宝time = DateTime.Now;
 				SuDungVatPham(num2, num3, 1);
-				检察元宝数据(1000, 1, "元宝卷");
+				AuditGoldData(1000, 1, "元宝卷");
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				return;
 			case 1000000030:
@@ -62780,7 +62780,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					int num35 = random4.Next(1, 100);
 					if (num35 >= 55)
 					{
-						检察元宝数据(num35, 1, "王龙");
+					AuditGoldData(num35, 1, "王龙");
 						World.BroadcastSystemNotice("玩家[" + base.UserName + "]开启王龙的金条获得" + num35 + "元宝", 6, "公告");
 					}
 					else
@@ -69479,7 +69479,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 		if (物品兑换.元宝 != 0)
 		{
-			检察元宝数据(物品兑换.元宝, 物品兑换.增加, "兑换");
+			AuditGoldData(物品兑换.元宝, 物品兑换.增加, "兑换");
 			xxjhClass.RecordTreasureShopTransaction(base.Userid, base.UserName, 0.0, "物品兑换", 1, 物品兑换.元宝, World.MaPhanKhu);
 		}
 		if (物品兑换.积分 != 0)
@@ -70268,7 +70268,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			if (num != 0)
 			{
-				检察元宝数据(num, 1, "一键回收");
+				AuditGoldData(num, 1, "一键回收");
 				SendCharacterGlow();
 			}
 			if (num2 != 0)
@@ -71514,7 +71514,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if (int.Parse(array11[1]) != 0 && base.FLD_xXPIONT != World.帐号总元宝上限)
 				{
-					检察元宝数据(int.Parse(array11[1]), 1, "仙魔");
+				AuditGoldData(int.Parse(array11[1]), 1, "仙魔");
 				}
 				if ((long)int.Parse(array11[2]) != 0)
 				{
@@ -71569,7 +71569,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if (int.Parse(array9[1]) != 0 && base.FLD_xXPIONT != World.帐号总元宝上限)
 				{
-					检察元宝数据(int.Parse(array9[1]), 1, "仙魔");
+				AuditGoldData(int.Parse(array9[1]), 1, "仙魔");
 				}
 				if ((long)int.Parse(array9[2]) != 0)
 				{
@@ -71624,7 +71624,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if (int.Parse(array8[1]) != 0 && base.FLD_xXPIONT != World.帐号总元宝上限)
 				{
-					检察元宝数据(int.Parse(array8[1]), 1, "攻城");
+				AuditGoldData(int.Parse(array8[1]), 1, "攻城");
 				}
 				if ((long)int.Parse(array8[2]) != 0)
 				{
@@ -71679,7 +71679,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if (int.Parse(array2[1]) != 0 && base.FLD_xXPIONT != World.帐号总元宝上限)
 				{
-					检察元宝数据(int.Parse(array2[1]), 1, "攻城");
+				AuditGoldData(int.Parse(array2[1]), 1, "攻城");
 				}
 				if ((long)int.Parse(array2[2]) != 0)
 				{

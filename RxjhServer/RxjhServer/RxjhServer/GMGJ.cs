@@ -714,7 +714,7 @@ public class GMGJ : Form
 			Players players = World.FindPlayerByName(textBox1.Text);
 		if (players != null)
 		{
-			players.检察元宝数据(元宝, 1, "在线GM工具");
+			players.AuditGoldData(元宝, 1, "在线GM工具");
 			tishi.Text = "玩家后台刷取增加元宝成功";
 		}
 		else
@@ -1275,7 +1275,7 @@ public class GMGJ : Form
 			Players players = World.FindPlayerByName(textBox1.Text);
 		if (players != null)
 		{
-			players.检察元宝数据(元宝, 0, "在线GM工具2");
+			players.AuditGoldData(元宝, 0, "在线GM工具2");
 			tishi.Text = "玩家后台刷取减少元宝成功";
 		}
 		else

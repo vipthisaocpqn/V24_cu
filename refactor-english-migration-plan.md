@@ -4623,3 +4623,9 @@ Exit criteria:
 - Scope: migrated 20 additional gameplay callers to `AuditGoldData`, reducing the remaining `Players.cs` legacy caller inventory to 31.
 - Compatibility: the Chinese entry point remains a one-way `wrapper tương thích`; ScriptClass, database procedures, SQL/schema, protocol and packet surfaces are unchanged.
 - Verification: paired `Debug|x86` builds passed; comments, recursion, overloads, collisions and caller counts were audited.
+
+### GS gold-operation caller migration III
+
+- Scope: migrated 20 additional gameplay and GM callers to `AuditGoldData`; the protected script/database entry points remain unchanged.
+- Compatibility: `检察元宝数据` remains a one-way `wrapper tương thích`; gold values, operation types, source strings and persistence behavior are unchanged.
+- Verification: legacy inventory is 49 total including protected/comment/wrapper occurrences; paired builds and symbol audits passed.

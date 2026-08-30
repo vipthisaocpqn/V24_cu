@@ -1723,7 +1723,7 @@ public class xWSXB : Form
 				switch (comboBoxPlayerSXSelect.Text)
 				{
 				case "人物元宝":
-					players.检察元宝数据(int.Parse(textBoxPlayerSXValue.Text), 1, "GM工具3");
+					players.AuditGoldData(int.Parse(textBoxPlayerSXValue.Text), 1, "GM工具3");
 					break;
 				case "人物钻石":
 					players.检察钻石数据(int.Parse(textBoxPlayerSXValue.Text), 1, "GM工具3");
@@ -1826,7 +1826,7 @@ public class xWSXB : Form
 				switch (comboBoxPlayerSXSelect.Text)
 				{
 				case "人物元宝":
-					players.检察元宝数据(int.Parse(textBoxPlayerSXValue.Text), 0, "GM工具3");
+					players.AuditGoldData(int.Parse(textBoxPlayerSXValue.Text), 0, "GM工具3");
 					break;
 				case "人物钻石":
 					players.检察钻石数据(int.Parse(textBoxPlayerSXValue.Text), 0, "GM工具3");

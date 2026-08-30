@@ -579,7 +579,7 @@ public class SendItem : Form
 		Player = World.FindPlayerByName(textBox2.Text);
 			if (Player != null)
 			{
-				Player.检察元宝数据(int.Parse(textBox12.Text), 1, "GM工具");
+				Player.AuditGoldData(int.Parse(textBox12.Text), 1, "GM工具");
 				MessageBox.Show("发送成功，当前元宝:" + Player.FLD_xXPIONT + " 增加元宝: " + int.Parse(textBox12.Text));
 			}
 			else
