@@ -288,7 +288,7 @@ public class 势力战系统
 			player.PlayerDeath = false;
 			break;
 		case 9:
-			发送势力战战绩(player);
+				SendFactionWarRecord(player);
 			break;
 		case 11:
 			if (player.NhanVatToaDo_BanDo != 801)

@@ -2978,3 +2978,4 @@ Purpose: line-level audit trail for every meaningful planning, environment, and 
 - LoginServer connection lifecycle comment synchronization I: documented 5 English port/session/disconnect APIs and marked Chinese wrappers as `wrapper tương thích`; signatures and wire contracts unchanged.
 - GitHub authentication hardening I: documented canonical account `vipthisaocpqn`, credential cleanup, secret protection, and mandatory push verification; runtime source behavior unchanged.
 - GS guild-alliance caller migration I: changed 10 `天魔神宫.cs` DB API callers to English canonical methods; retained Chinese wrappers and preserved SQL/schema, protocol strings, packet data and Lua/reflection surfaces.
+- GS faction-war caller migration I: changed 12 faction-war event/score/notification callers to English canonical APIs; retained Chinese wrappers and preserved packet bytes, opcodes, lengths, protocol strings, SQL/schema and Lua/reflection surfaces.

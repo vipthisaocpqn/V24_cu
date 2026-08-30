@@ -107,7 +107,7 @@ public class EventClass : IDisposable
 						{
 							if (value.Player_Job_leve >= World.势力战参加最低转职 && value.Player_Job_leve <= World.势力战参加最高转职 && value.CoTuChoiTLCHayKhong != 1 && !value.Client.IsOfflineTraining && !value.Client.IsBot && !value.Client.IsCloudTraining)
 							{
-								势力战系统.发送势力战五分钟后开始数据包(value);
+								势力战系统.SendFactionWarFiveMinuteNotice(value);
 								if (num / 60 != 0)
 								{
 									value.SendSystemMessage("离势力大战开始及参加申请还剩下" + num / 60 + "分钟。请点此报名");
@@ -168,13 +168,13 @@ public class EventClass : IDisposable
 						{
 							if (value.NhanVatToaDo_BanDo == 801)
 							{
-								势力战系统.发送势力战战绩(value);
-								势力战系统.发送势力战快开始消息(value, num);
+							势力战系统.SendFactionWarRecord(value);
+							势力战系统.SendFactionWarStartingSoon(value, num);
 							}
 						}
 						else
 						{
-							势力战系统.发送势力战五分钟后开始数据包(value);
+						势力战系统.SendFactionWarFiveMinuteNotice(value);
 						}
 					}
 				}
@@ -192,7 +192,7 @@ public class EventClass : IDisposable
 					{
 						World.势力战邪派参战人数++;
 					}
-					势力战系统.发送势力战开始数据(value2);
+					势力战系统.SendFactionWarStartData(value2);
 					势力战系统.发送势力战自动开PK模式数据(value2);
 					value2.UpdatePlayerData(value2);
 				}
@@ -249,9 +249,9 @@ public class EventClass : IDisposable
 			{
 				if (value.NhanVatToaDo_BanDo == 801)
 				{
-					势力战系统.发送势力战人数及分数(value);
-					势力战系统.发送势力战战绩(value);
-					势力战系统.发送势力战剩余时间(value, num / 60);
+				势力战系统.SendFactionWarPlayersAndScore(value);
+				势力战系统.SendFactionWarRecord(value);
+				势力战系统.SendFactionWarRemainingTime(value, num / 60);
 					势力战系统.发送势力战自动开PK模式数据(value);
 				}
 			}
@@ -352,7 +352,7 @@ public class EventClass : IDisposable
 				{
 					continue;
 				}
-				势力战系统.发送势力战结束消息新(value2, 势力战胜利状态);
+				势力战系统.SendFactionWarEndMessage(value2, 势力战胜利状态);
 				value2.SendSystemMessage("1分钟后将传送至银币广场", 10, "提示信息");
 				if (value2.Player_Zx == 势力战胜利状态)
 				{
@@ -524,8 +524,8 @@ public class EventClass : IDisposable
 						value2.死亡移动(value2.NhanVatToaDo_X, value2.NhanVatToaDo_Y, value2.NhanVatToaDo_Z, value2.NhanVatToaDo_BanDo);
 					}
 					value2.移出势力战();
-					势力战系统.发送势力战参与度低被踢出消息(value2);
-					势力战系统.关闭势力战提示(value2);
+				势力战系统.SendFactionWarLowParticipationKick(value2);
+				势力战系统.CloseFactionWarNotice(value2);
 				}
 			}
 		}

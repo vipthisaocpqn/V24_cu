@@ -71257,7 +71257,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (World.势力战进程 == 3)
 					{
 						势力战系统.发送势力战消息2(this);
-						势力战系统.发送势力战人数及分数(this);
+						势力战系统.SendFactionWarPlayersAndScore(this);
 					}
 					if (World.势力战进程 == 1)
 					{
