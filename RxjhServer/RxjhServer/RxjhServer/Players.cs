@@ -9541,16 +9541,16 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	// Nghiệp vụ: tiếp nhận yêu cầu tặng hoa giữa hai nhân vật.
 	public void HandleCoupleFlowerRequest(int requestId, string playerName, string partnerName, int roseId) { 情侣送花请求(requestId, playerName, partnerName, roseId); }
 
-	public void 情侣送花请求(int ID, string 本人名字, string 对方名字, int 玫瑰ID)
+	public void 情侣送花请求(int requestId, string senderName, string recipientName, int roseItemId)
 	{
 		byte[] array = Converter.hexStringToByte("AA5552007600791744000300000000000000D0D5BBCA4FC3FBB5DB000000000000306FD3F1C2B66F3000000000000000000022000000000000000000000000000000000000000000000000000000000000000000B7A655AA");
 		Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
-		Buffer.BlockCopy(BitConverter.GetBytes(ID), 0, array, 10, 2);
-		byte[] bytes = Encoding.Default.GetBytes(本人名字);
-		byte[] bytes2 = Encoding.Default.GetBytes(对方名字);
-		if (玫瑰ID != 0)
+		Buffer.BlockCopy(BitConverter.GetBytes(requestId), 0, array, 10, 2);
+		byte[] bytes = Encoding.Default.GetBytes(senderName);
+		byte[] bytes2 = Encoding.Default.GetBytes(recipientName);
+		if (roseItemId != 0)
 		{
-			Buffer.BlockCopy(BitConverter.GetBytes(玫瑰ID), 0, array, 54, 4);
+			Buffer.BlockCopy(BitConverter.GetBytes(roseItemId), 0, array, 54, 4);
 		}
 		Buffer.BlockCopy(bytes, 0, array, 18, bytes.Length);
 		Buffer.BlockCopy(bytes2, 0, array, 33, bytes2.Length);
@@ -9611,12 +9611,12 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	// Nghiệp vụ: gửi yêu cầu tương tác đôi lứa tới nhân vật đích.
 	public void SendCoupleRequest(int requestId, string playerName, string partnerName) { 情侣请求(requestId, playerName, partnerName); }
 
-	public void 情侣请求(int id, string 本人名字, string 对方名字)
+	public void 情侣请求(int requestId, string senderName, string recipientName)
 	{
 		byte[] array = Converter.hexStringToByte("AA553E003F027917300001000000000000000000000000000000000000000000000000000000000000000000000000000000FFFFFFFF0000000000000000000029B955AA");
 		Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
-		byte[] bytes = Encoding.Default.GetBytes(本人名字);
-		byte[] bytes2 = Encoding.Default.GetBytes(对方名字);
+		byte[] bytes = Encoding.Default.GetBytes(senderName);
+		byte[] bytes2 = Encoding.Default.GetBytes(recipientName);
 		Buffer.BlockCopy(bytes, 0, array, 18, bytes.Length);
 		Buffer.BlockCopy(bytes2, 0, array, 33, bytes2.Length);
 		if (base.Client != null)
@@ -11883,11 +11883,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	// wrapper tương thích cho caller legacy cập nhật bonus linh sủng.
 	public void 更新灵宠宠物加成() => UpdateCompanionPetBonus();
 
-	public void 增加新宠物带时间(int 物品ID, int 位置, int 数量, int 使用天数)
+	public void 增加新宠物带时间(int itemId, int itemPosition, int quantity, int durationDays)
 	{
 		try
 		{
-			if (数量 <= 0 || !World.Itme.TryGetValue(物品ID, out var value))
+			if (quantity <= 0 || !World.Itme.TryGetValue(itemId, out var value))
 			{
 				return;
 			}
@@ -11903,29 +11903,29 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			byte[] array3 = new byte[World.数据库单个物品大小];
 			if (value.FLD_SIDE != 0)
 			{
-				LoaiVatPham 物品类2 = GetCharacterItemType(物品ID);
+				LoaiVatPham 物品类2 = GetCharacterItemType(itemId);
 				if (物品类2 != null)
 				{
-					位置 = 物品类2.物品位置;
+					itemPosition = 物品类2.物品位置;
 					value2 = BitConverter.ToInt64(物品类2.物品全局ID, 0);
-					数量 = BitConverter.ToInt32(物品类2.物品数量, 0) + 数量;
+					quantity = BitConverter.ToInt32(物品类2.物品数量, 0) + quantity;
 				}
 			}
 			else
 			{
-				数量 = 1;
+				quantity = 1;
 			}
 			Buffer.BlockCopy(BitConverter.GetBytes(value2), 0, array3, 0, 8);
-			Buffer.BlockCopy(BitConverter.GetBytes(物品ID), 0, array3, 8, 4);
-			Buffer.BlockCopy(BitConverter.GetBytes(数量), 0, array3, 12, 4);
+			Buffer.BlockCopy(BitConverter.GetBytes(itemId), 0, array3, 8, 4);
+			Buffer.BlockCopy(BitConverter.GetBytes(quantity), 0, array3, 12, 4);
 			Buffer.BlockCopy(array, 0, array3, 16, array.Length);
-			if (使用天数 > 0)
+			if (durationDays > 0)
 			{
 				DateTime value3 = new DateTime(1970, 1, 1, 8, 0, 0);
 				Buffer.BlockCopy(BitConverter.GetBytes((int)DateTime.Now.Subtract(value3).TotalSeconds), 0, array3, 28, 4);
-				Buffer.BlockCopy(BitConverter.GetBytes((int)DateTime.Now.AddDays(使用天数).Subtract(value3).TotalSeconds), 0, array3, 32, 4);
+				Buffer.BlockCopy(BitConverter.GetBytes((int)DateTime.Now.AddDays(durationDays).Subtract(value3).TotalSeconds), 0, array3, 32, 4);
 			}
-			Buffer.BlockCopy(BitConverter.GetBytes(位置), 0, array2, 40, 2);
+			Buffer.BlockCopy(BitConverter.GetBytes(itemPosition), 0, array2, 40, 2);
 			Buffer.BlockCopy(array3, 0, array2, 14, 12);
 			Buffer.BlockCopy(array3, 12, array2, 30, 4);
 			Buffer.BlockCopy(array3, 16, array2, 46, array.Length);
@@ -11938,7 +11938,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				Buffer.BlockCopy(BitConverter.GetBytes(0), 0, array3, 60, 2);
 				Buffer.BlockCopy(BitConverter.GetBytes(value.FLD_NJ), 0, array2, 90, 2);
 			}
-			TuiOTrangBi[位置].物品_byte = array3;
+			TuiOTrangBi[itemPosition].物品_byte = array3;
 			Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array2, 4, 2);
 			if (base.Client != null)
 			{
@@ -11947,7 +11947,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 		catch (Exception ex)
 		{
-			Form1.WriteLine(1, "加新宠物带时间出错 [" + base.Userid + "][" + base.UserName + "] 位置[" + 位置 + "] 数量[" + 数量 + "]" + ex.Message);
+			Form1.WriteLine(1, "加新宠物带时间出错 [" + base.Userid + "][" + base.UserName + "] 位置[" + itemPosition + "] 数量[" + quantity + "]" + ex.Message);
 		}
 	}
 
@@ -34872,10 +34872,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		假人计算移动速度(distance, out speedX, out speedY);
 	}
 
-	public void 假人计算移动速度(int lx, out float 速度, out float 速度2)
+	public void 假人计算移动速度(int movementLevel, out float speedX, out float speedY)
 	{
-		速度 = 最大移动速度;
-		速度2 = 最大移动速度;
+		speedX = 最大移动速度;
+		speedY = 最大移动速度;
 	}
 
 	// Nghiệp vụ: đăng ký định danh người dùng và địa chỉ IP phiên robot.
@@ -37001,11 +37001,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		发送春花(questId);
 	}
 
-	public void 发送春花(int 任务ID)
+	public void 发送春花(int questId)
 	{
 		long get物品ID = TrangBiDaMacTrongO[15].Get物品ID;
 		byte[] bytes = BitConverter.GetBytes(xxjhClass.GetDBItmeId());
-		switch (任务ID)
+		switch (questId)
 		{
 		case 9409:
 			Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 1), 0, TrangBiDaMacTrongO[15].物品_byte, 8, 4);
@@ -38493,9 +38493,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	}
 
 	// wrapper tương thích cho caller legacy áp dụng vật phẩm võ huân.
-	public void Set武勋物品(LoaiThuocDanhHieu 药品)
+	public void Set武勋物品(LoaiThuocDanhHieu honorItem)
 	{
-		SetMartialMeritItem(药品);
+		SetMartialMeritItem(honorItem);
 	}
 
 	// Xử lý yêu cầu kích hoạt danh hiệu Đấu Thần từ client.
@@ -39016,14 +39016,14 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public void 新SendSystemMessage(int ID1, int ID2, string 名字1, string 名字2)
+	public void 新SendSystemMessage(int messageId, int promptId, string primaryName, string secondaryName)
 	{
 		using 发包类 发包类 = new 发包类();
-		发包类.Write2(ID1);
+		发包类.Write2(messageId);
 		发包类.Write2(0);
-		发包类.Write2(ID2);
+		发包类.Write2(promptId);
 		发包类.Write2(0);
-		发包类.WriteName(名字1);
+		发包类.WriteName(primaryName);
 		发包类.Write4(0);
 		发包类.Write2(0);
 		发包类.WriteName("");

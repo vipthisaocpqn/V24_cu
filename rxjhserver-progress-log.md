@@ -3301,3 +3301,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Added 20+ English canonical bridges in GS `Players.cs` for client login, hand-off, character lifecycle, position, timed-item and automatic-combat flows; Chinese wrappers now delegate one-way to English.
 - Preserved `Core` bodies, overloads, packet payload/opcode/length/offset behavior, protocol strings, SQL/schema and Lua/reflection surfaces.
 - Verification: mapping coverage, wrapper direction, recursion/collision audit and paired GS/LoginServer Debug|x86 builds passed.
+### Entry 132 - Batch FK
+- Renamed 20 Chinese parameter identifiers to English in GS couple, companion-item, robot movement, spring-reward, martial-honor and system-message workflows.
+- Preserved CLR signatures, callers, packet constants/offsets/lengths, protocol strings and protected database/Lua/reflection surfaces.
+- Verification: `git diff --check`, parameter residue audit and paired GS/LoginServer Debug|x86 builds passed.

@@ -60,6 +60,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Added Vietnamese business comments to 20 LoginServer `SevConnClass`/`SockClient` English canonical state and connection members.
 - No declaration, wrapper body, packet framing, native call, command string or configuration key changed.
 
+## Parameter Batch FK
+
+- GS `Players` business methods now use English parameter identifiers in couple interaction, timed companion item, robot movement, spring reward, martial-honor item and system-message flows.
+- Parameter-only changes do not alter CLR signatures or protected packet/data contracts.
+
 ## Batch Policy
 
 1. Broad batches target 20 or more related methods/identifiers.

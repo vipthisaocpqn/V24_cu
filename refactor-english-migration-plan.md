@@ -6789,3 +6789,8 @@ Exit criteria:
 - Scope: added 20+ English canonical bridges for GS connection login, robot login, version/configuration, character selection/deletion/creation/rename, position, timed items and automatic combat; redirected the corresponding Chinese compatibility wrappers to English.
 - Compatibility: preserved all existing `Core` implementations, Chinese entry points, overload signatures, packet bytes/lengths/offsets, command strings, SQL/schema and Lua/reflection surfaces.
 - Verification: audited one-way delegation, recursion, overload/collision residue and protected packet literals; paired GS/LoginServer Debug|x86 builds passed.
+
+## Batch FK: GS business parameter normalization
+- Scope: renamed 20 Chinese parameter identifiers to English in couple interaction, timed companion item, robot movement, spring reward, martial-honor item and system-message methods.
+- Compatibility: preserved method signatures, callers, packet offsets/lengths/hex payloads, protocol strings, SQL/schema, Lua/reflection and wrapper surfaces.
+- Verification: audited parameter residue and wire-sensitive diff; paired GS/LoginServer Debug|x86 builds passed.
