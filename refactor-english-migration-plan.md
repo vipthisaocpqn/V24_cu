@@ -6111,3 +6111,8 @@ Exit criteria:
 - Scope: documented three legacy Chinese session-state properties: bound account, offline training state and server-switching flag.
 - Compatibility: comments only; preserved English aliases, backing fields, types, hand-off logic, socket/session behavior, inter-server commands, packet payloads, SQL/schema and Lua exports.
 - Verification: checked GS/LS state-name mapping and paired Debug|x86 builds passed.
+### GS/LS auth-session dispatch mapping audit I
+
+- Mapping: GS `ManagePacket` routes login/character/session cases through English handlers for opcodes `1`, `3`, `5`, `16`, `20`, `30`, `56`, `211/218`, `5638/8212` and `836`; LoginServer `playerS` exposes English session/thread aliases over the same backing state.
+- Compatibility: retained Chinese reflection/legacy wrappers and all command strings, packet opcodes, lengths, payload offsets, SQL/schema and Lua exports.
+- Verification: cross-checked handler signatures and wrapper direction; no safe unambiguous Chinese direct caller remained in this dispatch slice.
