@@ -718,12 +718,12 @@ namespace loginServer
 			if (errorPromptEnabledMenuItem.Checked)
 			{
 				errorPromptEnabledMenuItem.Checked = false;
-				World.是否开启票红字 = 0;
+				World.TicketRedTextEnabled = 0;
 			}
 			else
 			{
 				errorPromptEnabledMenuItem.Checked = true;
-				World.是否开启票红字 = 1;
+				World.TicketRedTextEnabled = 1;
 			}
 		}
 	}

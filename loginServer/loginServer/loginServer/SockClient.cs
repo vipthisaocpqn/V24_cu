@@ -194,7 +194,7 @@ namespace loginServer
 						num2 = BitConverter.ToInt16(array, 0);
 					}
 				}
-				else if (World.是否开启票红字 == 1)
+				else if (World.TicketRedTextEnabled == 1)
 				{
 					string @string = Encoding.Default.GetString(data);
 					Form1.WriteLine(1, "帐号验证服务器错包：" + data[0] + "      " + data[1] + "|" + @string);
@@ -203,7 +203,7 @@ namespace loginServer
 			}
 			catch (Exception ex)
 			{
-				if (World.是否开启票红字 == 1)
+				if (World.TicketRedTextEnabled == 1)
 				{
 					Form1.WriteLine(1, "帐号验证服务器出错      ProcessDataReceived：" + ex.Message);
 				}

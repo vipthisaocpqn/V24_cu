@@ -2697,3 +2697,4 @@ LoginServer connection policy backing state canonicalization I: moved six IP/reg
 LoginServer multi-login policy backing state canonicalization I: moved six multi-login/recheck policy values to English storage; preserved Chinese INI keys and paired GS/LS Debug|x86 builds passed.
 LoginServer routing configuration backing state canonicalization I: moved six region/line/node/GS routing values to English storage; preserved Chinese INI keys and paired GS/LS Debug|x86 builds passed.
 LoginServer infrastructure configuration backing state canonicalization I: moved seven gateway/validation/limit/buffer/encryption values to English storage; preserved INI keys and paired GS/LS Debug|x86 builds passed.
+LoginServer ticket red-text state canonicalization I: migrated four runtime callers to `TicketRedTextEnabled`; retained Chinese compatibility property and paired GS/LS Debug|x86 builds passed.

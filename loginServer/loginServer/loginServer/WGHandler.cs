@@ -60,7 +60,7 @@ namespace loginServer
 						num2 = BitConverter.ToInt16(array, 0);
 					}
 				}
-				else if (World.是否开启票红字 == 1)
+				else if (World.TicketRedTextEnabled == 1)
 				{
 					Form1.WriteLine(1, "错包：" + data[0] + " " + data[1]);
 				}

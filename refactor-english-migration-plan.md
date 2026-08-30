@@ -5580,3 +5580,8 @@ Exit criteria:
 - Scope: renamed preparation/battle timers and deadlines in `帮派战_血战`; renamed preparation, round, break and end timers/deadlines in `武林血战`, with Vietnamese comments beside every new English field.
 - Compatibility: retained Chinese public callback wrappers, callback names, timer intervals/order, event messages, packet/protocol, SQL/schema and Lua exports.
 - Verification: audited wrapper direction, string preservation, substring collisions, timer disposal lifecycle and paired Debug|x86 builds.
+### LoginServer ticket red-text state canonicalization I
+
+- Scope: introduced English canonical storage/property `TicketRedTextEnabled` and migrated all four LoginServer runtime callers.
+- Compatibility: retained the Chinese flag as explicit `wrapper tương thích`; preserved UI behavior, command strings, packet/protocol, SQL/schema and Lua exports.
+- Verification: audited caller residue, property mapping, wrapper direction and paired Debug|x86 builds.

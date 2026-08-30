@@ -132,7 +132,12 @@ namespace loginServer
 		// Nghiệp vụ: bật hoặc tắt node server phục vụ định tuyến.
 		private static int _nodeEnabled = 0;
 
-		public static int 是否开启票红字 = 0;
+		// Nghiệp vụ: bật hoặc tắt hiển thị chữ đỏ cho vé trong LoginServer.
+		private static int _ticketRedTextEnabled = 0;
+		// Nghiệp vụ: cung cấp trạng thái hiển thị chữ đỏ cho logic runtime.
+		public static int TicketRedTextEnabled { get => _ticketRedTextEnabled; set => _ticketRedTextEnabled = value; }
+		// wrapper tương thích cho cờ chữ đỏ legacy.
+		public static int 是否开启票红字 { get => _ticketRedTextEnabled; set => _ticketRedTextEnabled = value; }
 
 		public static Dictionary<int, string> NodeServer = new Dictionary<int, string>();
 
