@@ -12238,7 +12238,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			xxjhClass.RecordTreasureShopTransaction(base.Userid, base.UserName, 0.0, "取消帮战返还", 1, 50, World.MaPhanKhu);
 			base.Player_Money += 50000000L;
 			UpdateMoneyAndWeight();
-			xxjhClass.帮战赌注删除(base.Userid, base.UserName, num, 0);
+			xxjhClass.UpdateGuildWarBet(base.Userid, base.UserName, num, 0);
 			UpdateMoneyAndWeight();
 			Form1.WriteLine(88, "取消帮战成功  申请帮派ID:" + num + "  帮派名字:" + base.TenBangHoi + "  帮主:" + base.UserName);
 			SendGuildWarCancelPrompt(1);
@@ -12373,7 +12373,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				SendGuildWarRequestPrompt(0);
 				Form1.WriteLine(88, "申请帮战成功 申请帮派ID:" + num2 + " 帮派名字:" + base.TenBangHoi + " 帮主:" + base.UserName + " 人数:" + 帮战Class2.申请人物列表.Count);
 				AuditGoldData(World.DangKyTranChienMonPhaiCanCash, 0, "帮战");
-				xxjhClass.帮战赌注(base.Userid, base.UserName, num2, World.DangKyTranChienMonPhaiCanCash, World.MaPhanKhu);
+				xxjhClass.RecordGuildWarBet(base.Userid, base.UserName, num2, World.DangKyTranChienMonPhaiCanCash, World.MaPhanKhu);
 				{
 					foreach (Players value2 in 帮战Class2.申请人物列表.Values)
 					{
@@ -13063,7 +13063,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	{
 		byte[] array = new byte[770];
 		Buffer.BlockCopy(packetData, 18, array, 0, 770);
-		xxjhClass.申请门徽(base.Id_BangHoi, array);
+		xxjhClass.ApplyGuildEmblem(base.Id_BangHoi, array);
 		发送门徽(array, base.Id_BangHoi);
 	}
 
@@ -13080,7 +13080,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		PacketReader packetxeader = new PacketReader(packetData, packetLength, fixedSize: false);
 		packetxeader.Seek(10, SeekOrigin.Begin);
 		int id = packetxeader.ReadInt32();
-		byte[] array = xxjhClass.得到门徽(id);
+		byte[] array = xxjhClass.GetGuildEmblem(id);
 		if (array != null)
 		{
 			发送门徽(array, id);
@@ -13126,7 +13126,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						base.CapDo_NhanVat_TrongBangHoi = 5;
 						xxjhClass.AssignGuildMasterRole(players.UserName, base.UserName, base.TenBangHoi);
 					}
-					xxjhClass.帮派赋予职位(num, players.UserName);
+					xxjhClass.AssignGuildRole(num, players.UserName);
 					players.CapDo_NhanVat_TrongBangHoi = num;
 					players.QueryGuild();
 				}
@@ -57546,7 +57546,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							return;
 						}
 						World.ItmeTeM.TryRemove(num, out var _);
-						xxjhClass.掉落记录(players.Userid, players.UserName, itme.物品.Get物品全局ID, (int)itme.物品.Get物品ID, itme.物品名字, itme.物品.FLD_MAGIC0, itme.物品.FLD_MAGIC1, itme.物品.FLD_MAGIC2, itme.物品.FLD_MAGIC3, itme.物品.FLD_MAGIC4, players.NhanVatToaDo_BanDo, (int)players.NhanVatToaDo_X, (int)players.NhanVatToaDo_Y, "掉落", World.MaPhanKhu);
+						xxjhClass.RecordDrop(players.Userid, players.UserName, itme.物品.Get物品全局ID, (int)itme.物品.Get物品ID, itme.物品名字, itme.物品.FLD_MAGIC0, itme.物品.FLD_MAGIC1, itme.物品.FLD_MAGIC2, itme.物品.FLD_MAGIC3, itme.物品.FLD_MAGIC4, players.NhanVatToaDo_BanDo, (int)players.NhanVatToaDo_X, (int)players.NhanVatToaDo_Y, "掉落", World.MaPhanKhu);
 						players.捡得到物品(num3, 物品数量, itme.物品.物品全局ID, itme.物品.物品ID, itme.物品.物品属性, itme.物品来源);
 						if (World.是否开启公告掉落提示 == 1)
 						{
@@ -57611,7 +57611,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 										players.AuditGoldData(元宝, 1, "首爆" + text2);
 										string text3 = "玩家" + players.UserName + "，" + text2 + "爆出" + itme.物品名字 + "奖励" + 元宝 + "元宝";
 										World.conn.SendText("狮子吼|" + players.ID_ToanServerCuaNhanVat + "|" + players.UserName + "|" + text3 + "|" + players.Client.ToString() + "|" + World.IDMayChu + "|" + players.NhanVatToaDo_BanDo + "|" + num4);
-										xxjhClass.首爆记录(players.Userid, players.UserName, itme.物品.Get物品全局ID, (int)itme.物品.Get物品ID, itme.物品名字, itme.物品.FLD_MAGIC0, itme.物品.FLD_MAGIC1, itme.物品.FLD_MAGIC2, itme.物品.FLD_MAGIC3, itme.物品.FLD_MAGIC4, players.NhanVatToaDo_BanDo, (int)players.NhanVatToaDo_X, (int)players.NhanVatToaDo_Y, "首爆" + text2, World.MaPhanKhu);
+										xxjhClass.RecordFirstDrop(players.Userid, players.UserName, itme.物品.Get物品全局ID, (int)itme.物品.Get物品ID, itme.物品名字, itme.物品.FLD_MAGIC0, itme.物品.FLD_MAGIC1, itme.物品.FLD_MAGIC2, itme.物品.FLD_MAGIC3, itme.物品.FLD_MAGIC4, players.NhanVatToaDo_BanDo, (int)players.NhanVatToaDo_X, (int)players.NhanVatToaDo_Y, "首爆" + text2, World.MaPhanKhu);
 									}
 								}
 							}
@@ -60790,7 +60790,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						World.conn.SendText("开启宝盒|" + int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[1]) + "|" + text + "|" + World.IDMayChu);
 					}
 				}
-				xxjhClass.开盒记录(base.Userid, base.UserName, base.ID_ToanServerCuaNhanVat, open.FLD_PID, open.FLD_NAMEX, open.FLD_MAGIC1, open.FLD_MAGIC2, open.FLD_MAGIC3, open.FLD_MAGIC4, open.FLD_MAGIC5, base.NhanVatToaDo_BanDo, (int)base.NhanVatToaDo_X, (int)base.NhanVatToaDo_Y, "开盒", World.MaPhanKhu);
+				xxjhClass.RecordBoxOpening(base.Userid, base.UserName, base.ID_ToanServerCuaNhanVat, open.FLD_PID, open.FLD_NAMEX, open.FLD_MAGIC1, open.FLD_MAGIC2, open.FLD_MAGIC3, open.FLD_MAGIC4, open.FLD_MAGIC5, base.NhanVatToaDo_BanDo, (int)base.NhanVatToaDo_X, (int)base.NhanVatToaDo_Y, "开盒", World.MaPhanKhu);
 			}
 			else
 			{
@@ -65469,7 +65469,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 									World.conn.SendText("开启宝盒|" + int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[1]) + "|" + text2 + "|" + World.IDMayChu);
 								}
 							}
-							xxjhClass.开盒记录(base.Userid, base.UserName, base.ID_ToanServerCuaNhanVat, openClass2.FLD_PID, openClass2.FLD_NAMEX, openClass2.FLD_MAGIC1, openClass2.FLD_MAGIC2, openClass2.FLD_MAGIC3, openClass2.FLD_MAGIC4, openClass2.FLD_MAGIC5, base.NhanVatToaDo_BanDo, (int)base.NhanVatToaDo_X, (int)base.NhanVatToaDo_Y, "锤子", World.MaPhanKhu);
+							xxjhClass.RecordBoxOpening(base.Userid, base.UserName, base.ID_ToanServerCuaNhanVat, openClass2.FLD_PID, openClass2.FLD_NAMEX, openClass2.FLD_MAGIC1, openClass2.FLD_MAGIC2, openClass2.FLD_MAGIC3, openClass2.FLD_MAGIC4, openClass2.FLD_MAGIC5, base.NhanVatToaDo_BanDo, (int)base.NhanVatToaDo_X, (int)base.NhanVatToaDo_Y, "锤子", World.MaPhanKhu);
 						}
 					}
 					else
@@ -66599,7 +66599,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 									World.conn.SendText("开启宝盒|" + int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[1]) + "|" + text + "|" + World.IDMayChu);
 								}
 							}
-							xxjhClass.开盒记录(base.Userid, base.UserName, base.ID_ToanServerCuaNhanVat, openClass.FLD_PID, openClass.FLD_NAMEX, openClass.FLD_MAGIC1, openClass.FLD_MAGIC2, openClass.FLD_MAGIC3, openClass.FLD_MAGIC4, openClass.FLD_MAGIC5, base.NhanVatToaDo_BanDo, (int)base.NhanVatToaDo_X, (int)base.NhanVatToaDo_Y, "钥匙", World.MaPhanKhu);
+							xxjhClass.RecordBoxOpening(base.Userid, base.UserName, base.ID_ToanServerCuaNhanVat, openClass.FLD_PID, openClass.FLD_NAMEX, openClass.FLD_MAGIC1, openClass.FLD_MAGIC2, openClass.FLD_MAGIC3, openClass.FLD_MAGIC4, openClass.FLD_MAGIC5, base.NhanVatToaDo_BanDo, (int)base.NhanVatToaDo_X, (int)base.NhanVatToaDo_Y, "钥匙", World.MaPhanKhu);
 						}
 					}
 					else
@@ -68369,7 +68369,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				if (num71 != -1)
 				{
 					AddItemWithAttributes(openClass4.FLD_PIDX, num71, openClass4.FLD_NUMBEx, openClass4.FLD_MAGIC1, openClass4.FLD_MAGIC2, openClass4.FLD_MAGIC3, openClass4.FLD_MAGIC4, openClass4.FLD_MAGIC5, openClass4.FLD_觉醒, openClass4.FLD_中级附魂, openClass4.FLD_进化, openClass4.FLD_BD, openClass4.FLD_DAYS);
-					xxjhClass.开盒记录(base.Userid, base.UserName, base.ID_ToanServerCuaNhanVat, openClass4.FLD_PID, openClass4.FLD_NAMEX, openClass4.FLD_MAGIC1, openClass4.FLD_MAGIC2, openClass4.FLD_MAGIC3, openClass4.FLD_MAGIC4, openClass4.FLD_MAGIC5, base.NhanVatToaDo_BanDo, (int)base.NhanVatToaDo_X, (int)base.NhanVatToaDo_Y, "立即孵化符", World.MaPhanKhu);
+					xxjhClass.RecordBoxOpening(base.Userid, base.UserName, base.ID_ToanServerCuaNhanVat, openClass4.FLD_PID, openClass4.FLD_NAMEX, openClass4.FLD_MAGIC1, openClass4.FLD_MAGIC2, openClass4.FLD_MAGIC3, openClass4.FLD_MAGIC4, openClass4.FLD_MAGIC5, base.NhanVatToaDo_BanDo, (int)base.NhanVatToaDo_X, (int)base.NhanVatToaDo_Y, "立即孵化符", World.MaPhanKhu);
 					SuDungVatPham(num2, num3, 1);
 					SendEnhancementNews(base.UserName, 0, BitConverter.GetBytes(openClass4.FLD_PIDX), base.Player_Zx, 5);
 					xemoveItem(num70, 1);
@@ -68402,7 +68402,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							if (num65 != -1)
 							{
 								AddItemWithAttributes(openClass3.FLD_PIDX, num65, openClass3.FLD_NUMBEx, openClass3.FLD_MAGIC1, openClass3.FLD_MAGIC2, openClass3.FLD_MAGIC3, openClass3.FLD_MAGIC4, openClass3.FLD_MAGIC5, openClass3.FLD_觉醒, openClass3.FLD_中级附魂, openClass3.FLD_进化, openClass3.FLD_BD, openClass3.FLD_DAYS);
-								xxjhClass.开盒记录(base.Userid, base.UserName, base.ID_ToanServerCuaNhanVat, openClass3.FLD_PID, openClass3.FLD_NAMEX, openClass3.FLD_MAGIC1, openClass3.FLD_MAGIC2, openClass3.FLD_MAGIC3, openClass3.FLD_MAGIC4, openClass3.FLD_MAGIC5, base.NhanVatToaDo_BanDo, (int)base.NhanVatToaDo_X, (int)base.NhanVatToaDo_Y, "孵化中", World.MaPhanKhu);
+								xxjhClass.RecordBoxOpening(base.Userid, base.UserName, base.ID_ToanServerCuaNhanVat, openClass3.FLD_PID, openClass3.FLD_NAMEX, openClass3.FLD_MAGIC1, openClass3.FLD_MAGIC2, openClass3.FLD_MAGIC3, openClass3.FLD_MAGIC4, openClass3.FLD_MAGIC5, base.NhanVatToaDo_BanDo, (int)base.NhanVatToaDo_X, (int)base.NhanVatToaDo_Y, "孵化中", World.MaPhanKhu);
 								SuDungVatPham(num2, num3, 1);
 								SendEnhancementNews(base.UserName, 0, BitConverter.GetBytes(openClass3.FLD_PIDX), base.Player_Zx, 5);
 							}

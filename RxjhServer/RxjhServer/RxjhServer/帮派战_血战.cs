@@ -191,7 +191,7 @@ public class 帮派战_血战
 						{
 							value.AuditGoldData(100, 1, "血战");
 							value.Player_Money += 90000000L;
-							xxjhClass.帮战赌注删除(value.Userid, value.UserName, 帮战主方.申请帮派ID, 1);
+							xxjhClass.UpdateGuildWarBet(value.Userid, value.UserName, 帮战主方.申请帮派ID, 1);
 							value.UpdateMoneyAndWeight();
 						}
 						if (结束 == 1)
@@ -212,7 +212,7 @@ public class 帮派战_血战
 					{
 						if (value2.CapDo_NhanVat_TrongBangHoi == 6)
 						{
-							xxjhClass.帮战赌注删除(value2.Userid, value2.UserName, 帮战客方.申请帮派ID, -1);
+							xxjhClass.UpdateGuildWarBet(value2.Userid, value2.UserName, 帮战客方.申请帮派ID, -1);
 						}
 						if (结束 == 1)
 						{
@@ -235,7 +235,7 @@ public class 帮派战_血战
 					{
 						if (value3.CapDo_NhanVat_TrongBangHoi == 6)
 						{
-							xxjhClass.帮战赌注删除(value3.Userid, value3.UserName, 帮战主方.申请帮派ID, -1);
+							xxjhClass.UpdateGuildWarBet(value3.Userid, value3.UserName, 帮战主方.申请帮派ID, -1);
 						}
 						if (结束 == 1)
 						{
@@ -257,7 +257,7 @@ public class 帮派战_血战
 						{
 							value4.AuditGoldData(100, 1, "血战");
 							value4.Player_Money += 90000000L;
-							xxjhClass.帮战赌注删除(value4.Userid, value4.UserName, 帮战客方.申请帮派ID, 1);
+							xxjhClass.UpdateGuildWarBet(value4.Userid, value4.UserName, 帮战客方.申请帮派ID, 1);
 							value4.UpdateMoneyAndWeight();
 						}
 						if (结束 == 1)
@@ -283,7 +283,7 @@ public class 帮派战_血战
 						{
 							value5.AuditGoldData(50, 1, "血战");
 							value5.Player_Money += 45000000L;
-							xxjhClass.帮战赌注删除(value5.Userid, value5.UserName, 帮战主方.申请帮派ID, 0);
+							xxjhClass.UpdateGuildWarBet(value5.Userid, value5.UserName, 帮战主方.申请帮派ID, 0);
 							value5.UpdateMoneyAndWeight();
 						}
 						if (结束 == 1)
@@ -306,7 +306,7 @@ public class 帮派战_血战
 						{
 							value6.AuditGoldData(50, 1, "血战");
 							value6.Player_Money += 45000000L;
-							xxjhClass.帮战赌注删除(value6.Userid, value6.UserName, 帮战客方.申请帮派ID, 0);
+							xxjhClass.UpdateGuildWarBet(value6.Userid, value6.UserName, 帮战客方.申请帮派ID, 0);
 							value6.UpdateMoneyAndWeight();
 						}
 						if (结束 == 1)
