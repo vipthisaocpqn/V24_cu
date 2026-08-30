@@ -150,22 +150,28 @@ public class Sdk
 	public static extern IntPtr Create_HP_UdpClientListener();
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void Destroy_HP_TcpServerListener(IntPtr pListener);
+	// Nghiệp vụ: giải phóng listener TCP server native.
+	public static extern void Destroy_HP_TcpServerListener(IntPtr listenerHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void Destroy_HP_TcpClientListener(IntPtr pListener);
+	// Nghiệp vụ: giải phóng listener TCP client native.
+	public static extern void Destroy_HP_TcpClientListener(IntPtr listenerHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void Destroy_HP_TcpAgentListener(IntPtr pListener);
+	// Nghiệp vụ: giải phóng listener TCP agent native.
+	public static extern void Destroy_HP_TcpAgentListener(IntPtr listenerHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void Destroy_HP_TcpPullServerListener(IntPtr pListener);
+	// Nghiệp vụ: giải phóng listener TCP pull server native.
+	public static extern void Destroy_HP_TcpPullServerListener(IntPtr listenerHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void Destroy_HP_TcpPullClientListener(IntPtr pListener);
+	// Nghiệp vụ: giải phóng listener TCP pull client native.
+	public static extern void Destroy_HP_TcpPullClientListener(IntPtr listenerHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void Destroy_HP_TcpPullAgentListener(IntPtr pListener);
+	// Nghiệp vụ: giải phóng listener TCP pull agent native.
+	public static extern void Destroy_HP_TcpPullAgentListener(IntPtr listenerHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
 	public static extern void Destroy_HP_TcpPackServerListener(IntPtr pListener);
@@ -581,50 +587,64 @@ public class Sdk
 	public static extern bool HP_TcpClient_SendSmallFile(IntPtr clientHandle, string fileName, ref WSABUF headerBuffer, ref WSABUF tailBuffer);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_TcpClient_SetSocketBufferSize(IntPtr pClient, uint dwSocketBufferSize);
+	// Nghiệp vụ: cấu hình kích thước buffer socket TCP client.
+	public static extern void HP_TcpClient_SetSocketBufferSize(IntPtr clientHandle, uint socketBufferSize);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_TcpClient_SetKeepAliveTime(IntPtr pClient, uint dwKeepAliveTime);
+	// Nghiệp vụ: cấu hình thời gian keep-alive TCP client.
+	public static extern void HP_TcpClient_SetKeepAliveTime(IntPtr clientHandle, uint keepAliveTime);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_TcpClient_SetKeepAliveInterval(IntPtr pClient, uint dwKeepAliveInterval);
+	// Nghiệp vụ: cấu hình chu kỳ keep-alive TCP client.
+	public static extern void HP_TcpClient_SetKeepAliveInterval(IntPtr clientHandle, uint keepAliveInterval);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern uint HP_TcpClient_GetSocketBufferSize(IntPtr pClient);
+	// Nghiệp vụ: đọc kích thước buffer socket TCP client.
+	public static extern uint HP_TcpClient_GetSocketBufferSize(IntPtr clientHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern uint HP_TcpClient_GetKeepAliveTime(IntPtr pClient);
+	// Nghiệp vụ: đọc thời gian keep-alive TCP client.
+	public static extern uint HP_TcpClient_GetKeepAliveTime(IntPtr clientHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern uint HP_TcpClient_GetKeepAliveInterval(IntPtr pClient);
+	// Nghiệp vụ: đọc chu kỳ keep-alive TCP client.
+	public static extern uint HP_TcpClient_GetKeepAliveInterval(IntPtr clientHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_UdpClient_SetMaxDatagramSize(IntPtr pClient, uint dwMaxDatagramSize);
+	// Nghiệp vụ: cấu hình kích thước datagram tối đa của UDP client.
+	public static extern void HP_UdpClient_SetMaxDatagramSize(IntPtr clientHandle, uint maxDatagramSize);
 
 	[DllImport("HPSocket4C_U.dll")]
 	// Nghiệp vụ: đọc kích thước datagram tối đa của UDP client.
 	public static extern uint HP_UdpClient_GetMaxDatagramSize(IntPtr clientHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_UdpClient_SetDetectAttempts(IntPtr pClient, uint dwDetectAttempts);
+	// Nghiệp vụ: cấu hình số lần phát hiện lỗi của UDP client.
+	public static extern void HP_UdpClient_SetDetectAttempts(IntPtr clientHandle, uint detectAttempts);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_UdpClient_SetDetectInterval(IntPtr pClient, uint dwDetectInterval);
+	// Nghiệp vụ: cấu hình chu kỳ phát hiện lỗi của UDP client.
+	public static extern void HP_UdpClient_SetDetectInterval(IntPtr clientHandle, uint detectInterval);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern uint HP_UdpClient_GetDetectAttempts(IntPtr pClient);
+	// Nghiệp vụ: đọc số lần phát hiện lỗi của UDP client.
+	public static extern uint HP_UdpClient_GetDetectAttempts(IntPtr clientHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern uint HP_UdpClient_GetDetectInterval(IntPtr pClient);
+	// Nghiệp vụ: đọc chu kỳ phát hiện lỗi của UDP client.
+	public static extern uint HP_UdpClient_GetDetectInterval(IntPtr clientHandle);
 
 	[DllImport("HPSocket4C_U.dll", CharSet = CharSet.Unicode)]
-	public static extern bool HP_Agent_Start(IntPtr pAgent, string pszBindAddress, bool bAsyncConnect);
+	// Nghiệp vụ: khởi động agent native và lắng nghe địa chỉ bind.
+	public static extern bool HP_Agent_Start(IntPtr agentHandle, string bindAddress, bool asyncConnect);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Agent_Stop(IntPtr pAgent);
+	// Nghiệp vụ: dừng agent native và giải phóng hoạt động kết nối.
+	public static extern bool HP_Agent_Stop(IntPtr agentHandle);
 
 	[DllImport("HPSocket4C_U.dll", CharSet = CharSet.Unicode, SetLastError = true)]
-	public static extern bool HP_Agent_Connect(IntPtr pAgent, string pszBindAddress, ushort usPort, ref IntPtr pconnId);
+	// Nghiệp vụ: tạo kết nối agent tới server đích và trả về connection handle.
+	public static extern bool HP_Agent_Connect(IntPtr agentHandle, string bindAddress, ushort port, ref IntPtr connectionId);
 
 	[DllImport("HPSocket4C_U.dll", CharSet = CharSet.Ansi, SetLastError = true)]
 	// Nghiệp vụ: gửi buffer byte qua agent native tới kết nối server.
