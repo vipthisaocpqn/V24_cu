@@ -5374,3 +5374,8 @@ Exit criteria:
 - Scope: redirected seven additional English session aliases for account, character, logout, offline, switching and packet-switch state to English backing fields.
 - Compatibility: Chinese properties remain available over the same state; protocol command strings and hand-off payload ordering/values are unchanged.
 - Verification: alias recursion, overload/collision and paired Debug|x86 builds passed.
+### LoginServer timer state storage I
+
+- Scope: moved the two LoginServer session/hand-off timer storages to private English backing fields.
+- Compatibility: retained `npcyd` and `换线timer` as explicit `wrapper tương thích` properties; timer intervals, event handlers and lifecycle are unchanged.
+- Verification: timer mapping, recursion, collision and paired Debug|x86 builds passed.

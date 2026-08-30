@@ -7,14 +7,19 @@ namespace loginServer
 {
 	public class playerS
 	{
-		public System.Timers.Timer npcyd = new System.Timers.Timer(600000.0);
+		private System.Timers.Timer _sessionActivityTimer = new System.Timers.Timer(600000.0);
 
-		public System.Timers.Timer 换线timer = new System.Timers.Timer(15000.0);
+		private System.Timers.Timer _serverSwitchTimer = new System.Timers.Timer(15000.0);
+
+		// wrapper tương thích cho timer hoạt động phiên legacy.
+		public System.Timers.Timer npcyd { get => _sessionActivityTimer; set => _sessionActivityTimer = value; }
+		// wrapper tương thích cho timer chuyển line legacy.
+		public System.Timers.Timer 换线timer { get => _serverSwitchTimer; set => _serverSwitchTimer = value; }
 
 		// Quản lý timer timeout cho quy trình hand-off chuyển line của LoginServer.
-		public System.Timers.Timer ServerSwitchTimer { get => 换线timer; set => 换线timer = value; }
+		public System.Timers.Timer ServerSwitchTimer { get => _serverSwitchTimer; set => _serverSwitchTimer = value; }
 		// Nghiệp vụ: quản lý timer theo dõi thời gian hoạt động của phiên đăng nhập.
-		public System.Timers.Timer SessionActivityTimer { get => npcyd; set => npcyd = value; }
+		public System.Timers.Timer SessionActivityTimer { get => _sessionActivityTimer; set => _sessionActivityTimer = value; }
 
 		private string _boundAccount = string.Empty;
 

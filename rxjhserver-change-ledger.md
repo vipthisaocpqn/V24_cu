@@ -3117,3 +3117,4 @@ GS NPC death/drop workflow caller migration I: migrated internal death/drop/rewa
 GS NPC state/combat caller migration II: migrated internal state/combat callers to English APIs; preserved wrappers, virtual overloads, packet behavior, SQL/schema and Lua surfaces.
 LoginServer hand-off English property storage I: redirected 11 English session/hand-off properties to English backing fields; preserved Chinese properties, payload ordering/values, SQL/schema and Lua surfaces.
 LoginServer hand-off English property storage II: redirected seven additional English session aliases to English backing fields; preserved Chinese properties, payload ordering/values, SQL/schema and Lua surfaces.
+LoginServer timer state storage I: moved two timer storages to English backing fields; preserved `npcyd`/`换线timer` compatibility properties, timing behavior, SQL/schema and Lua surfaces.

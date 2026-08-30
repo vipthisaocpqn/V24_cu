@@ -2656,3 +2656,4 @@ GS NPC death/drop workflow caller migration I: migrated internal death/drop/rewa
 GS NPC state/combat caller migration II: migrated NPC death/removal, abnormal-status, Qin reflect and war-statue callers to English implementations; retained compatibility surfaces and paired builds passed.
 LoginServer hand-off English property storage I: redirected 11 English `playerS` properties to English backing fields; preserved Chinese compatibility properties and hand-off payload behavior; paired builds passed.
 LoginServer hand-off English property storage II: redirected seven additional English session aliases to English backing fields; preserved compatibility properties and paired builds passed.
+LoginServer timer state storage I: moved two session/hand-off timer storages to English backing fields; retained Chinese compatibility properties and paired builds passed.
