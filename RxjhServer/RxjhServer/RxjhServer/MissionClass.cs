@@ -133,28 +133,25 @@ public class MissionClass : IDisposable
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp một của linh thú.
 	public void HandlePetPromotionOne(int missionId, int operationId, int missionStageId)
 	{
-		int 任务ID = missionId;
-		int 操作ID = operationId;
-		int 任务阶段ID = missionStageId;
-		switch (操作ID)
+		switch (operationId)
 		{
 		case 1:
 			if (Play.人物灵兽 == null)
 			{
-				BuildMissionHint(任务ID, 12, 任务阶段ID);
+				BuildMissionHint(missionId, 12, missionStageId);
 			}
 			else if (Play.人物灵兽.FLD_LEVEL < 15 || Play.人物灵兽.FLD_JOB_LEVEL != 0)
 			{
-				BuildMissionHint(任务ID, 12, 任务阶段ID);
+				BuildMissionHint(missionId, 12, missionStageId);
 			}
 			else
 			{
-				BuildMissionHint(任务ID, 11, 任务阶段ID);
+				BuildMissionHint(missionId, 11, missionStageId);
 			}
 			break;
 		case 2:
 			Play.ChangePetProfession(0, 1);
-			BuildMissionHint(任务ID, 21, 1);
+			BuildMissionHint(missionId, 21, 1);
 			Play.人物灵兽.CalculateBaseStats();
 			Play.UpdatePetHealthManaSp();
 			Play.UpdatePetSkillsAndStatus();
@@ -164,17 +161,17 @@ public class MissionClass : IDisposable
 			Play.SendSystemMessage("灵兽1转成功", 10, "系统提示");
 			break;
 		case 3:
-			BuildMissionHint(任务ID, 31, 任务阶段ID);
+			BuildMissionHint(missionId, 31, missionStageId);
 			break;
 		case 4:
-			if (Play.NhiemVu.ContainsKey(任务ID))
+			if (Play.NhiemVu.ContainsKey(missionId))
 			{
-				Play.NhiemVu.TryRemove(任务ID, out var _);
+				Play.NhiemVu.TryRemove(missionId, out var _);
 			}
-			BuildMissionHint(任务ID, 41, 任务阶段ID);
+			BuildMissionHint(missionId, 41, missionStageId);
 			break;
 		case 5:
-			BuildMissionHint(任务ID, 51, 任务阶段ID);
+			BuildMissionHint(missionId, 51, missionStageId);
 			break;
 		}
 	}
@@ -183,28 +180,25 @@ public class MissionClass : IDisposable
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp hai chính phái của linh thú.
 	public void HandlePetPromotionTwoGood(int missionId, int operationId, int missionStageId)
 	{
-		int 任务ID = missionId;
-		int 操作ID = operationId;
-		int 任务阶段ID = missionStageId;
-		switch (操作ID)
+		switch (operationId)
 		{
 		case 1:
 			if (Play.人物灵兽 == null)
 			{
-				BuildMissionHint(任务ID, 12, 任务阶段ID);
+				BuildMissionHint(missionId, 12, missionStageId);
 			}
 			else if (Play.人物灵兽.FLD_LEVEL < 50 || Play.人物灵兽.FLD_JOB_LEVEL != 1)
 			{
-				BuildMissionHint(任务ID, 12, 任务阶段ID);
+				BuildMissionHint(missionId, 12, missionStageId);
 			}
 			else
 			{
-				BuildMissionHint(任务ID, 11, 任务阶段ID);
+				BuildMissionHint(missionId, 11, missionStageId);
 			}
 			break;
 		case 2:
 			Play.ChangePetProfession(1, 2);
-			BuildMissionHint(任务ID, 21, 1);
+			BuildMissionHint(missionId, 21, 1);
 			Play.人物灵兽.CalculateBaseStats();
 			Play.UpdatePetHealthManaSp();
 			Play.UpdatePetSkillsAndStatus();
@@ -214,17 +208,17 @@ public class MissionClass : IDisposable
 			Play.SendSystemMessage("灵兽2转成功", 10, "系统提示");
 			break;
 		case 3:
-			BuildMissionHint(任务ID, 31, 任务阶段ID);
+			BuildMissionHint(missionId, 31, missionStageId);
 			break;
 		case 4:
-			if (Play.NhiemVu.ContainsKey(任务ID))
+			if (Play.NhiemVu.ContainsKey(missionId))
 			{
-				Play.NhiemVu.TryRemove(任务ID, out var _);
+				Play.NhiemVu.TryRemove(missionId, out var _);
 			}
-			BuildMissionHint(任务ID, 41, 任务阶段ID);
+			BuildMissionHint(missionId, 41, missionStageId);
 			break;
 		case 5:
-			BuildMissionHint(任务ID, 51, 任务阶段ID);
+			BuildMissionHint(missionId, 51, missionStageId);
 			break;
 		}
 	}
@@ -233,28 +227,25 @@ public class MissionClass : IDisposable
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp hai tà phái của linh thú.
 	public void HandlePetPromotionTwoEvil(int missionId, int operationId, int missionStageId)
 	{
-		int 任务ID = missionId;
-		int 操作ID = operationId;
-		int 任务阶段ID = missionStageId;
-		switch (操作ID)
+		switch (operationId)
 		{
 		case 1:
 			if (Play.人物灵兽 == null)
 			{
-				BuildMissionHint(任务ID, 12, 任务阶段ID);
+				BuildMissionHint(missionId, 12, missionStageId);
 			}
 			else if (Play.人物灵兽.FLD_LEVEL < 50 || Play.人物灵兽.FLD_JOB_LEVEL != 1)
 			{
-				BuildMissionHint(任务ID, 12, 任务阶段ID);
+				BuildMissionHint(missionId, 12, missionStageId);
 			}
 			else
 			{
-				BuildMissionHint(任务ID, 11, 任务阶段ID);
+				BuildMissionHint(missionId, 11, missionStageId);
 			}
 			break;
 		case 2:
 			Play.ChangePetProfession(2, 2);
-			BuildMissionHint(任务ID, 21, 1);
+			BuildMissionHint(missionId, 21, 1);
 			Play.人物灵兽.CalculateBaseStats();
 			Play.UpdatePetHealthManaSp();
 			Play.UpdatePetSkillsAndStatus();
@@ -264,17 +255,17 @@ public class MissionClass : IDisposable
 			Play.SendSystemMessage("灵兽2转成功", 10, "系统提示");
 			break;
 		case 3:
-			BuildMissionHint(任务ID, 31, 任务阶段ID);
+			BuildMissionHint(missionId, 31, missionStageId);
 			break;
 		case 4:
-			if (Play.NhiemVu.ContainsKey(任务ID))
+			if (Play.NhiemVu.ContainsKey(missionId))
 			{
-				Play.NhiemVu.TryRemove(任务ID, out var _);
+				Play.NhiemVu.TryRemove(missionId, out var _);
 			}
-			BuildMissionHint(任务ID, 41, 任务阶段ID);
+			BuildMissionHint(missionId, 41, missionStageId);
 			break;
 		case 5:
-			BuildMissionHint(任务ID, 51, 任务阶段ID);
+			BuildMissionHint(missionId, 51, missionStageId);
 			break;
 		}
 	}

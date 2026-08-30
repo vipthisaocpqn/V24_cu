@@ -6341,6 +6341,11 @@ Exit criteria:
 - Scope: normalized 11 LoginServer legacy Chinese delegate/property wrappers with adjacent Vietnamese business/compatibility comments.
 - Compatibility: no runtime symbol, packet, protocol, SQL/schema or Lua surface changed.
 - Verification: audited wrapper direction, recursion, overloads and comment adjacency.
+
+## Batch BB: MissionClass local identifier migration
+- Scope: migrated the first 20 Chinese local identifier usages in English pet-mission handlers to `missionId`, `operationId` and `missionStageId`.
+- Compatibility: preserved public wrappers, mission values, packet/protocol, SQL/schema and Lua surfaces.
+- Verification: audited local scope, value flow and collision safety.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.

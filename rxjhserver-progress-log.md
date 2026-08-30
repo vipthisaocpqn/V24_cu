@@ -2956,3 +2956,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 ### Entry 0XV - Batch BA
 - Normalized adjacent Vietnamese comments for 11 LoginServer Chinese compatibility wrappers.
 - Runtime behavior and protocol/data surfaces unchanged; wrapper direction and recursion audited.
+
+### Entry 0XW - Batch BB
+- Migrated 20 Chinese local identifier usages in `MissionClass` pet-mission handlers to English identifiers.
+- Preserved mission IDs, operation IDs, stage IDs and all packet/protocol behavior; local scope audit completed.
