@@ -4871,6 +4871,12 @@ Exit criteria:
 - Compatibility: Chinese backing fields remain unchanged; state values, cleanup order, command strings, packet payloads, SQL/schema and Lua exports are unchanged.
 - Verification: audited alias direction, callers, recursion, overload/collision and comments; paired Debug|x86 builds passed.
 
+### GS connection running-state identifier migration I
+
+- Scope: renamed private backing field `m_xunning` to `isRunning` across 8 lifecycle/send references in GS `NetState`.
+- Compatibility: public legacy property `xunning` and English `IsRunning` alias remain unchanged; socket state behavior, packet/protocol, SQL/schema and Lua exports are unchanged.
+- Verification: audited all references, property direction, recursion/collision and comments; paired Debug|x86 builds passed.
+
 ### GS disconnect timer identifier migration I
 
 - Scope: renamed the private `自动断开` timer field and all 20 lifecycle references to `automaticDisconnectTimer`.

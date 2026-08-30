@@ -46,7 +46,7 @@ public class NetState : IDisposable
 
 	public ByteQueue m_Buffer;
 
-	private bool m_xunning;
+	private bool isRunning;
 
 	private System.Timers.Timer automaticDisconnectTimer;
 
@@ -130,11 +130,11 @@ public class NetState : IDisposable
 	{
 		get
 		{
-			return m_xunning;
+			return isRunning;
 		}
 		set
 		{
-			m_xunning = value;
+			isRunning = value;
 		}
 	}
 
@@ -207,7 +207,7 @@ public class NetState : IDisposable
 			IsBot = false;
 			IsCloudTraining = false;
 			m_Buffer = new ByteQueue();
-			m_xunning = false;
+			isRunning = false;
 			if (!InList(CInfo.WorldId))
 			{
 				World.list.TryAdd(CInfo.WorldId, this);
@@ -261,7 +261,7 @@ public class NetState : IDisposable
 	{
 		if (Player != null)
 		{
-			m_xunning = true;
+			isRunning = true;
 			RefreshClientConnectionMetadata();
 		}
 	}
@@ -378,7 +378,7 @@ public class NetState : IDisposable
 	// Nghiệp vụ: gửi buffer packet thường qua kết nối mạng.
 	public void Send(byte[] packetData, int packetLength)
 	{
-		if (!m_xunning)
+		if (!isRunning)
 		{
 			return;
 		}
@@ -614,7 +614,7 @@ public class NetState : IDisposable
 			IsOfflineTraining = false;
 			IsBot = false;
 			IsCloudTraining = false;
-			m_xunning = false;
+			isRunning = false;
 			if (m_Buffer != null)
 			{
 				m_Buffer.Dispose();
@@ -704,7 +704,7 @@ public class NetState : IDisposable
 			IsOfflineTraining = false;
 			IsBot = false;
 			IsCloudTraining = false;
-			m_xunning = false;
+			isRunning = false;
 			num = 4;
 			if (m_Buffer != null)
 			{
