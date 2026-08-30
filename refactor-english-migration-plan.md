@@ -6617,6 +6617,11 @@ Exit criteria:
 - Scope: normalized managed parameter names and added Vietnamese business comments across 20 Sdk agent disconnect, policy, connection-extra, state, period, address and pending-data declarations.
 - Compatibility: DllImport entrypoint names, ABI/types/order, `ref` semantics, connection handles, packet/protocol, SQL/schema and Lua/API surfaces are unchanged.
 - Verification: audited positional call-sites, overload/collision safety, handle forwarding and native declaration parity; paired GS/LS Debug|x86 builds passed.
+
+## Batch DE: LoginServer TCP/UDP transport parameter normalization
+- Scope: normalized managed parameter names and added Vietnamese business comments across 20 Sdk TCP server and UDP server/client transport declarations.
+- Compatibility: native entrypoint names, ABI/types/order, datagram sizes, keep-alive/detect settings, buffers, packet/protocol, SQL/schema and Lua/API surfaces are unchanged.
+- Verification: audited declaration parity, positional call-sites, overload/collision safety and transport parameter forwarding; paired GS/LS Debug|x86 builds passed.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.

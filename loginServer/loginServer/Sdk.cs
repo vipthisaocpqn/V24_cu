@@ -409,61 +409,80 @@ public class Sdk
 	public static extern bool HP_Server_IsMarkSilence(IntPtr pServer);
 
 	[DllImport("HPSocket4C_U.dll", CharSet = CharSet.Unicode, SetLastError = true)]
-	public static extern bool HP_TcpServer_SendSmallFile(IntPtr pServer, IntPtr connId, string lpszFileName, ref WSABUF pHead, ref WSABUF pTail);
+	// Nghiệp vụ: gửi file nhỏ qua TCP server native tới một connection.
+	public static extern bool HP_TcpServer_SendSmallFile(IntPtr serverHandle, IntPtr connectionId, string fileName, ref WSABUF headerBuffer, ref WSABUF tailBuffer);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_TcpServer_SetAcceptSocketCount(IntPtr pServer, uint dwAcceptSocketCount);
+	// Nghiệp vụ: cấu hình số socket chấp nhận đồng thời của TCP server.
+	public static extern void HP_TcpServer_SetAcceptSocketCount(IntPtr serverHandle, uint acceptSocketCount);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_TcpServer_SetSocketBufferSize(IntPtr pServer, uint dwSocketBufferSize);
+	// Nghiệp vụ: cấu hình kích thước buffer socket TCP server.
+	public static extern void HP_TcpServer_SetSocketBufferSize(IntPtr serverHandle, uint socketBufferSize);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_TcpServer_SetSocketListenQueue(IntPtr pServer, uint dwSocketListenQueue);
+	// Nghiệp vụ: cấu hình độ dài hàng đợi listen của TCP server.
+	public static extern void HP_TcpServer_SetSocketListenQueue(IntPtr serverHandle, uint socketListenQueue);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_TcpServer_SetKeepAliveTime(IntPtr pServer, uint dwKeepAliveTime);
+	// Nghiệp vụ: cấu hình thời gian keep-alive TCP server.
+	public static extern void HP_TcpServer_SetKeepAliveTime(IntPtr serverHandle, uint keepAliveTime);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_TcpServer_SetKeepAliveInterval(IntPtr pServer, uint dwKeepAliveInterval);
+	// Nghiệp vụ: cấu hình chu kỳ keep-alive TCP server.
+	public static extern void HP_TcpServer_SetKeepAliveInterval(IntPtr serverHandle, uint keepAliveInterval);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern uint HP_TcpServer_GetAcceptSocketCount(IntPtr pServer);
+	// Nghiệp vụ: đọc số socket chấp nhận của TCP server.
+	public static extern uint HP_TcpServer_GetAcceptSocketCount(IntPtr serverHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern uint HP_TcpServer_GetSocketBufferSize(IntPtr pServer);
+	// Nghiệp vụ: đọc kích thước buffer socket TCP server.
+	public static extern uint HP_TcpServer_GetSocketBufferSize(IntPtr serverHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern uint HP_TcpServer_GetSocketListenQueue(IntPtr pServer);
+	// Nghiệp vụ: đọc độ dài hàng đợi listen TCP server.
+	public static extern uint HP_TcpServer_GetSocketListenQueue(IntPtr serverHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern uint HP_TcpServer_GetKeepAliveTime(IntPtr pServer);
+	// Nghiệp vụ: đọc thời gian keep-alive TCP server.
+	public static extern uint HP_TcpServer_GetKeepAliveTime(IntPtr serverHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern uint HP_TcpServer_GetKeepAliveInterval(IntPtr pServer);
+	// Nghiệp vụ: đọc chu kỳ keep-alive TCP server.
+	public static extern uint HP_TcpServer_GetKeepAliveInterval(IntPtr serverHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_UdpServer_SetMaxDatagramSize(IntPtr pServer, uint dwMaxDatagramSize);
+	// Nghiệp vụ: cấu hình kích thước datagram tối đa của UDP server.
+	public static extern void HP_UdpServer_SetMaxDatagramSize(IntPtr serverHandle, uint maxDatagramSize);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern uint HP_UdpServer_GetMaxDatagramSize(IntPtr pServer);
+	// Nghiệp vụ: đọc kích thước datagram tối đa của UDP server.
+	public static extern uint HP_UdpServer_GetMaxDatagramSize(IntPtr serverHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_UdpServer_SetPostReceiveCount(IntPtr pServer, uint dwPostReceiveCount);
+	// Nghiệp vụ: cấu hình số lần post receive của UDP server.
+	public static extern void HP_UdpServer_SetPostReceiveCount(IntPtr serverHandle, uint postReceiveCount);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern uint HP_UdpServer_GetPostReceiveCount(IntPtr pServer);
+	// Nghiệp vụ: đọc số lần post receive của UDP server.
+	public static extern uint HP_UdpServer_GetPostReceiveCount(IntPtr serverHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_UdpServer_SetDetectAttempts(IntPtr pServer, uint dwMaxDatagramSize);
+	// Nghiệp vụ: cấu hình số lần phát hiện lỗi datagram UDP server.
+	public static extern void HP_UdpServer_SetDetectAttempts(IntPtr serverHandle, uint detectAttempts);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_UdpServer_SetDetectInterval(IntPtr pServer, uint dwMaxDatagramSize);
+	// Nghiệp vụ: cấu hình chu kỳ phát hiện lỗi datagram UDP server.
+	public static extern void HP_UdpServer_SetDetectInterval(IntPtr serverHandle, uint detectInterval);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern uint HP_UdpServer_GetDetectAttempts(IntPtr pServer);
+	// Nghiệp vụ: đọc số lần phát hiện lỗi datagram UDP server.
+	public static extern uint HP_UdpServer_GetDetectAttempts(IntPtr serverHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern uint HP_UdpServer_GetDetectInterval(IntPtr pServer);
+	// Nghiệp vụ: đọc chu kỳ phát hiện lỗi datagram UDP server.
+	public static extern uint HP_UdpServer_GetDetectInterval(IntPtr serverHandle);
 
 	[DllImport("HPSocket4C_U.dll", CharSet = CharSet.Unicode)]
 	// Nghiệp vụ: khởi động client native và kết nối tới server đích.
@@ -583,7 +602,8 @@ public class Sdk
 	public static extern void HP_UdpClient_SetMaxDatagramSize(IntPtr pClient, uint dwMaxDatagramSize);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern uint HP_UdpClient_GetMaxDatagramSize(IntPtr pClient);
+	// Nghiệp vụ: đọc kích thước datagram tối đa của UDP client.
+	public static extern uint HP_UdpClient_GetMaxDatagramSize(IntPtr clientHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
 	public static extern void HP_UdpClient_SetDetectAttempts(IntPtr pClient, uint dwDetectAttempts);
