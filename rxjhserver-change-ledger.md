@@ -3087,3 +3087,4 @@ GS warehouse workflow canonicalization I: canonicalized five warehouse operation
 GS inventory item-creation overload canonicalization II: canonicalized the 14-argument AddItemWithAttributes overload; preserved overload signature, item packet mapping, SQL and Chinese wrapper.
 GS bound-item API canonicalization I: canonicalized three bound-item inventory/warehouse methods; preserved named arguments, binding flags, packet layouts and SQL/storage behavior.
 GS pet inventory validation helper canonicalization I: canonicalized five pet/stack validation helpers and migrated nine callers; preserved item IDs, quantity rules, warehouse state and packet contracts.
+GS warehouse equipment transfer canonicalization I: canonicalized two warehouse transfer methods; preserved legacy named parameters, money/item checks, packet layout and SQL behavior.

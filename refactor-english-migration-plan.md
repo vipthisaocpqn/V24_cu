@@ -5224,3 +5224,8 @@ Exit criteria:
 - Scope: canonicalized five helpers for companion empty-slot lookup, stack-limit validation, pet/spirit item classification and pet-item classification; migrated nine warehouse callers.
 - Compatibility: Chinese entrypoints remain one-way `wrapper tương thích`; item IDs, quantity limits, warehouse state and packet behavior remain unchanged.
 - Verification: caller residue, wrapper recursion, overload/collision, comments and paired Debug|x86 builds passed.
+### GS warehouse equipment transfer canonicalization I
+
+- Scope: canonicalized `AddItemFromWarehouse` and `RemoveItemFromWarehouse` implementations for warehouse-to-inventory and inventory-to-warehouse transfers.
+- Compatibility: Chinese entrypoints remain `wrapper tương thích` with legacy parameter names; item quantities, money checks, warehouse state, packet layout and SQL behavior remain unchanged.
+- Verification: declaration/overload and wrapper audit passed; paired Debug|x86 builds passed. Remaining legacy callers are tracked for controlled migration.

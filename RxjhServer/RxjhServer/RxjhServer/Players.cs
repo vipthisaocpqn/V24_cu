@@ -56615,7 +56615,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 	}
 
-	public void 仓库_装备栏加物品(int 物品ID, int 位置, long 数量, int 包位置, int 仓库类型, int 费用)
+	// Lấy vật phẩm từ kho vào hành trang hoặc ô trang bị, đồng thời cập nhật phí và trọng lượng.
+	public void AddItemFromWarehouse(int 物品ID, int 位置, long 数量, int 包位置, int 仓库类型, int 费用)
 	{
 		try
 		{
@@ -56904,7 +56905,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		return number.ToString("N0", numberFormatInfo);
 	}
 
-	public void 仓库_装备栏减物品(int 物品ID, int 位置, long 数量, int 仓库位置, int 仓库类型)
+	// wrapper tương thích cho caller legacy lấy vật phẩm từ kho.
+	public void 仓库_装备栏加物品(int itemId, int position, long quantity, int packagePosition, int warehouseType, int fee) => AddItemFromWarehouse(itemId, position, quantity, packagePosition, warehouseType, fee);
+
+	// Xóa vật phẩm khỏi hành trang hoặc kho theo số lượng và loại kho.
+	public void RemoveItemFromWarehouse(int 物品ID, int 位置, long 数量, int 仓库位置, int 仓库类型)
 	{
 		try
 		{
@@ -57086,6 +57091,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 		UpdateMoneyAndWeight();
 	}
+
+	// wrapper tương thích cho caller legacy trả vật phẩm về kho.
+	public void 仓库_装备栏减物品(int itemId, int position, long quantity, int warehousePosition, int warehouseType) => RemoveItemFromWarehouse(itemId, position, quantity, warehousePosition, warehouseType);
 
 	// Nạp dữ liệu kho cá nhân của nhân vật.
 	// Nghiệp vụ: khởi tạo kho cá nhân của nhân vật.
