@@ -6794,3 +6794,8 @@ Exit criteria:
 - Scope: renamed 20 Chinese parameter identifiers to English in couple interaction, timed companion item, robot movement, spring reward, martial-honor item and system-message methods.
 - Compatibility: preserved method signatures, callers, packet offsets/lengths/hex payloads, protocol strings, SQL/schema, Lua/reflection and wrapper surfaces.
 - Verification: audited parameter residue and wire-sensitive diff; paired GS/LoginServer Debug|x86 builds passed.
+
+## Batch GK: GS/LS hand-off state local normalization
+- Scope: renamed 20 Chinese GS locals in `CompleteConnectionLogin` and `HandleServerSwitchAccountLogin` to English names aligned with LoginServer hand-off properties.
+- Compatibility: preserved CLR method signatures, GS/LS field order, status strings, SQL parameter names, packet constants, offsets, lengths, protocol commands and wrappers.
+- Verification: audited old-local residue and protected diff; paired GS/LoginServer Debug|x86 builds passed.

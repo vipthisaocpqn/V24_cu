@@ -3305,3 +3305,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Renamed 20 Chinese parameter identifiers to English in GS couple, companion-item, robot movement, spring-reward, martial-honor and system-message workflows.
 - Preserved CLR signatures, callers, packet constants/offsets/lengths, protocol strings and protected database/Lua/reflection surfaces.
 - Verification: `git diff --check`, parameter residue audit and paired GS/LoginServer Debug|x86 builds passed.
+### Entry 133 - Batch GK
+- Renamed 20 Chinese GS hand-off locals to English in `CompleteConnectionLogin` and `HandleServerSwitchAccountLogin`, aligned with LoginServer session properties.
+- Preserved method signatures, field ordering, status/protocol strings, SQL parameter names and packet constants/offsets/lengths.
+- Verification: old-local residue audit, protected diff audit and paired GS/LoginServer Debug|x86 builds passed.

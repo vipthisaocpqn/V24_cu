@@ -34888,12 +34888,12 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	// Nghiệp vụ: hoàn tất đăng nhập nhân vật từ kết nối LoginServer.
 	public void CompleteConnectionLogin(string id, string onlineState, string originalServerIp, string originalPort, string silverCoinIp, string silverCoinPort, string originalServerIndex, string originalServerId)
 	{
-		string aa = onlineState; string 原服务器IP = originalServerIp; string 原端口 = originalPort; string 银币IP = silverCoinIp; string 银币端口 = silverCoinPort; string 原服务器序号 = originalServerIndex; string 原服务器ID = originalServerId;
+		string onlineStatus = onlineState; string sourceServerIp = originalServerIp; string sourceServerPort = originalPort; string silverSquareIp = silverCoinIp; string silverSquarePort = silverCoinPort; string sourceServerIndex = originalServerIndex; string sourceServerId = originalServerId;
 		int num = 0;
 		try
 		{
 			base.Client.IsOnline = true;
-			if (aa == "在线" || aa == null)
+			if (onlineStatus == "在线" || onlineStatus == null)
 			{
 				foreach (NetState value in World.list.Values)
 				{
@@ -34970,17 +34970,17 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					return;
 				}
 			}
-			base.SoThuTu_MayChuGoc = int.Parse(原服务器序号);
-			string text = "3变量值" + 原服务器序号;
-			base.IP_MayChuGoc = 原服务器IP;
-			string text2 = "4变量值" + 原服务器IP;
-			base.Port_MayChuGoc = int.Parse(原端口);
-			string text3 = "5变量值" + 原端口;
-			base.ID_MayChuGoc = int.Parse(原服务器ID);
-			base.IP_MayChuQuangTruongBac = 银币IP;
-			string text4 = "7变量值" + 银币IP;
-			base.Port_MayChuQuangTruongBac = int.Parse(银币端口);
-			string text5 = "8变量值" + 银币端口;
+			base.SoThuTu_MayChuGoc = int.Parse(sourceServerIndex);
+			string text = "3变量值" + sourceServerIndex;
+			base.IP_MayChuGoc = sourceServerIp;
+			string text2 = "4变量值" + sourceServerIp;
+			base.Port_MayChuGoc = int.Parse(sourceServerPort);
+			string text3 = "5变量值" + sourceServerPort;
+			base.ID_MayChuGoc = int.Parse(sourceServerId);
+			base.IP_MayChuQuangTruongBac = silverSquareIp;
+			string text4 = "7变量值" + silverSquareIp;
+			base.Port_MayChuQuangTruongBac = int.Parse(silverSquarePort);
+			string text5 = "8变量值" + silverSquarePort;
 			num = 3;
 			StringBuilder stringBuilder = new StringBuilder();
 			stringBuilder.Append("AA553200C40402002C0000000000010000000000000001000000050000000000000000C3E0010000000000000000000000002020202055AA");
@@ -35031,11 +35031,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	// Nghiệp vụ: xử lý đăng nhập tài khoản khi hand-off sang server mới.
 	public void HandleServerSwitchAccountLogin(string id, int serverId, int characterIndex, int worldId, string boundAccount, string originalServerIp, string originalServerPort, string silverSquareIp, string silverSquarePort, string originalServerIndex, string originalServerId, string newServerId, string packetLoginFlag)
 	{
-		int 服务器ID = serverId; int 人物序号 = characterIndex; int WorldID = worldId; string 绑定帐号 = boundAccount; string 原服务器IP = originalServerIp; string 原服务器端口 = originalServerPort; string 银币广场IP = silverSquareIp; string 银币广场端口 = silverSquarePort; string 原服务器序号 = originalServerIndex; string 原服务器ID = originalServerId; string 新服务器ID = newServerId; string 封包登陆 = packetLoginFlag;
+		int targetServerId = serverId; int characterIndexValue = characterIndex; int worldIdentifier = worldId; string boundAccountValue = boundAccount; string sourceServerIp = originalServerIp; string sourceServerPort = originalServerPort; string silverSquareIpValue = silverSquareIp; string silverSquarePortValue = silverSquarePort; string sourceServerIndex = originalServerIndex; string sourceServerId = originalServerId; string targetServerIdValue = newServerId; string packetLoginFlagValue = packetLoginFlag;
 		string text = "";
 		try
 		{
-			base.Client.BoundAccount = 绑定帐号;
+			base.Client.BoundAccount = boundAccountValue;
 			base.Client.IsVersionVerified = true;
 			if (World.ChoPhepTuDanhAFK == 1)
 			{
@@ -35050,7 +35050,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				base.Client.Dispose();
 				return;
 			}
-			if (封包登陆 != "1")
+			if (packetLoginFlagValue != "1")
 			{
 				if (base.Client == null)
 				{
@@ -35073,12 +35073,12 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 			}
 			text = "2";
-			base.SoThuTu_MayChuGoc = int.Parse(原服务器序号);
-			text = "3      变量值" + 原服务器序号;
-			base.IP_MayChuGoc = 原服务器IP;
+			base.SoThuTu_MayChuGoc = int.Parse(sourceServerIndex);
+			text = "3      变量值" + sourceServerIndex;
+			base.IP_MayChuGoc = sourceServerIp;
 			try
 			{
-				base.Port_MayChuGoc = int.Parse(原服务器端口);
+				base.Port_MayChuGoc = int.Parse(sourceServerPort);
 			}
 			catch (Exception)
 			{
@@ -35086,23 +35086,23 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			try
 			{
-				base.ID_MayChuGoc = int.Parse(新服务器ID);
+				base.ID_MayChuGoc = int.Parse(targetServerIdValue);
 			}
 			catch (Exception)
 			{
 				base.ID_MayChuGoc = World.IDMayChu;
 			}
-			text = "5变量值" + 新服务器ID;
-			base.IP_MayChuQuangTruongBac = 银币广场IP;
+			text = "5变量值" + targetServerIdValue;
+			base.IP_MayChuQuangTruongBac = silverSquareIpValue;
 			try
 			{
-				base.Port_MayChuQuangTruongBac = int.Parse(银币广场端口);
+				base.Port_MayChuQuangTruongBac = int.Parse(silverSquarePortValue);
 			}
 			catch (Exception)
 			{
 				base.Port_MayChuQuangTruongBac = World.CongMayChuTroChoi;
 			}
-			text = "6变量值" + 银币广场端口;
+			text = "6变量值" + silverSquarePortValue;
 			base.Userid = id;
 			base.FLD_ID_QuangBa = (int)dataTable.Rows[0]["ID"];
 			base.Password = dataTable.Rows[0]["FLD_PASSWOxD"].ToString();
@@ -35154,7 +35154,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			DataTable dBToDataTable = DBA.GetDBToDataTable("select  FLD_NAME,FLD_X,FLD_Y,FLD_MENOW  from  [TBL_XWWL_Char]  where  FLD_ID=@Userid  and  FLD_INDEX=@index", new SqlParameter[2]
 			{
 				SqlDBA.MakeInParam("@Userid", SqlDbType.VarChar, 30, id),
-				SqlDBA.MakeInParam("@index", SqlDbType.Int, 0, 人物序号)
+				SqlDBA.MakeInParam("@index", SqlDbType.Int, 0, characterIndexValue)
 			});
 			if (dBToDataTable != null)
 			{

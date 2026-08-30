@@ -65,6 +65,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - GS `Players` business methods now use English parameter identifiers in couple interaction, timed companion item, robot movement, spring reward, martial-honor item and system-message flows.
 - Parameter-only changes do not alter CLR signatures or protected packet/data contracts.
 
+## Parameter Batch GK
+
+- GS `Players.CompleteConnectionLogin` and `HandleServerSwitchAccountLogin` now use English local identifiers for online state, source/target server routing, character index, linked account, silver-square endpoints and packet-login state.
+- The LoginServer counterpart already uses English `OriginalServer*`, `SilverSquareServer*`, `BoundAccount` and `PacketServerSwitchFlag` properties; both sides now align at the hand-off state boundary.
+
 ## Batch Policy
 
 1. Broad batches target 20 or more related methods/identifiers.
