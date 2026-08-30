@@ -192,29 +192,29 @@ public class xxjhClass
 	// Ghi log vật phẩm bị rơi để phục vụ lịch sử và kiểm tra vật phẩm.
 	public static void RecordDrop(string userId, string userName, long globalId, int itemId, string itemName, int magic0, int magic1, int magic2, int magic3, int magic4, int mapId, int x, int y, string type, string regionId)
 	{
-		string UserId = userId, UserName = userName, 物品名 = itemName, 分区 = regionId;
-		long 全局ID = globalId;
-		int 物品ID = itemId, FLD_MAGIC0 = magic0, FLD_MAGIC1 = magic1, FLD_MAGIC2 = magic2, FLD_MAGIC3 = magic3, FLD_MAGIC4 = magic4, FLD_MAP = mapId;
+		string dropUserId = userId, dropUserName = userName, dropItemName = itemName, regionCode = regionId;
+		long dropGlobalId = globalId;
+		int dropItemId = itemId, magicValue0 = magic0, magicValue1 = magic1, magicValue2 = magic2, magicValue3 = magic3, magicValue4 = magic4, dropMapId = mapId;
 		if (World.LichSuxoiDo == 1)
 		{
 			string sql = "INSExT  INTO  掉落记录  (FLD_ID,FLD_NAME,FLD_QJID,FLD_PID,FLD_INAME,FLD_MAGIC0,FLD_MAGIC1,FLD_MAGIC2,FLD_MAGIC3,FLD_MAGIC4,FLD_MAP,FLD_X,FLD_Y,FLD_TYPE, 分区) VALUES (@UserId,@UserName,@qjid,@pid,@iname,@magic0,@magic1,@magic2,@magic3,@magic4,@map,@x,@y,@type, @fq)";
 			SqlParameter[] prams = new SqlParameter[15]
 			{
-				SqlDBA.MakeInParam("@UserId", SqlDbType.VarChar, 30, UserId),
-				SqlDBA.MakeInParam("@UserName", SqlDbType.VarChar, 30, UserName),
-				SqlDBA.MakeInParam("@qjid", SqlDbType.Int, 4, 全局ID),
-				SqlDBA.MakeInParam("@pid", SqlDbType.Int, 4, 物品ID),
-				SqlDBA.MakeInParam("@iname", SqlDbType.VarChar, 30, (物品名 == string.Empty) ? 物品名 : "自己扔出去"),
-				SqlDBA.MakeInParam("@magic0", SqlDbType.Int, 4, FLD_MAGIC0),
-				SqlDBA.MakeInParam("@magic1", SqlDbType.Int, 4, FLD_MAGIC1),
-				SqlDBA.MakeInParam("@magic2", SqlDbType.Int, 4, FLD_MAGIC2),
-				SqlDBA.MakeInParam("@magic3", SqlDbType.Int, 4, FLD_MAGIC3),
-				SqlDBA.MakeInParam("@magic4", SqlDbType.Int, 4, FLD_MAGIC4),
-				SqlDBA.MakeInParam("@map", SqlDbType.Int, 4, FLD_MAP),
+				SqlDBA.MakeInParam("@UserId", SqlDbType.VarChar, 30, dropUserId),
+				SqlDBA.MakeInParam("@UserName", SqlDbType.VarChar, 30, dropUserName),
+				SqlDBA.MakeInParam("@qjid", SqlDbType.Int, 4, dropGlobalId),
+				SqlDBA.MakeInParam("@pid", SqlDbType.Int, 4, dropItemId),
+				SqlDBA.MakeInParam("@iname", SqlDbType.VarChar, 30, (dropItemName == string.Empty) ? dropItemName : "自己扔出去"),
+				SqlDBA.MakeInParam("@magic0", SqlDbType.Int, 4, magicValue0),
+				SqlDBA.MakeInParam("@magic1", SqlDbType.Int, 4, magicValue1),
+				SqlDBA.MakeInParam("@magic2", SqlDbType.Int, 4, magicValue2),
+				SqlDBA.MakeInParam("@magic3", SqlDbType.Int, 4, magicValue3),
+				SqlDBA.MakeInParam("@magic4", SqlDbType.Int, 4, magicValue4),
+				SqlDBA.MakeInParam("@map", SqlDbType.Int, 4, dropMapId),
 				SqlDBA.MakeInParam("@x", SqlDbType.Int, 4, x),
 				SqlDBA.MakeInParam("@y", SqlDbType.Int, 4, y),
 				SqlDBA.MakeInParam("@type", SqlDbType.VarChar, 30, type),
-				SqlDBA.MakeInParam("@fq", SqlDbType.VarChar, 30, 分区)
+				SqlDBA.MakeInParam("@fq", SqlDbType.VarChar, 30, regionCode)
 			};
 			World.SqlPool.Enqueue(new DbPoolClass
 			{

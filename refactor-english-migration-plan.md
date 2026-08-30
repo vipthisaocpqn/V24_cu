@@ -5141,3 +5141,8 @@ Exit criteria:
 - Scope: normalized four warehouse-loader local region variables to English `regionCode`.
 - Compatibility: SQL keys/literals, schema, protocol, packet and Lua exports remain unchanged.
 - Verification: local-variable audit, diff check and paired Debug|x86 builds passed.
+### GS drop-history local-variable canonicalization I
+
+- Scope: normalized 12 local variables in the English `RecordDrop` implementation.
+- Compatibility: preserved drop log text, SQL table/columns/placeholders, schema, protocol, packet and Lua exports.
+- Verification: variable audit, diff check and paired Debug|x86 builds passed.

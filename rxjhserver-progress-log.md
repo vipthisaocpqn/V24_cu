@@ -2607,3 +2607,4 @@ GS guild emblem/master API canonicalization II: normalized emblem variables, mig
 GS faction honor local-variable canonicalization I: normalized seven local variables to English; SQL and compatibility surfaces preserved, paired builds passed.
 GS honor ranking API canonicalization I: two APIs now use English implementations with Chinese wrappers and English local variables; paired builds passed.
 GS DB warehouse local-variable canonicalization I: normalized four local region variables to English; contracts preserved and paired builds passed.
+GS drop-history local-variable canonicalization I: normalized 12 RecordDrop locals to English; drop log contract preserved and paired builds passed.
