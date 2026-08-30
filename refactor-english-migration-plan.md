@@ -5384,3 +5384,8 @@ Exit criteria:
 - Scope: migrated 15 internal timer disposal callers from `npcyd` to `SessionActivityTimer` across `Form1`, `World` and `userlist`.
 - Compatibility: retained `npcyd` as a `wrapper tương thích` property over the same English timer storage; timer lifecycle and session behavior are unchanged.
 - Verification: caller residue, property mapping, recursion/collision and paired Debug|x86 builds passed.
+### GS player combat/session state English aliases I
+
+- Scope: added 20 English properties for player shop, notification, combat-skill, event, trade and robot-target state.
+- Compatibility: preserved the original Chinese public fields and their storage; no packet/reflection fields, protocol commands, SQL/schema or Lua exports were changed.
+- Verification: property collision/recursion audit and paired Debug|x86 builds passed.

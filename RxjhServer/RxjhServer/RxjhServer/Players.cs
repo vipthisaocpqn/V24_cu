@@ -337,6 +337,47 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
 	public DateTime CDK系统time = DateTime.Now;
 
+	// Nghiệp vụ: cờ chuyển đổi giao diện cửa hàng bách bảo.
+	public int TreasureStoreSwitchEnabled { get => 百宝阁切换开关; set => 百宝阁切换开关 = value; }
+	// Nghiệp vụ: thời điểm gửi hiệu ứng sư tử hống của nhân vật.
+	public DateTime LionRoarTime { get => 狮子吼time; set => 狮子吼time = value; }
+	// Nghiệp vụ: thời điểm gửi tin nhắn để giới hạn tần suất thông báo.
+	public DateTime MessageSendTime { get => 发送消息time; set => 发送消息time = value; }
+	// Nghiệp vụ: mã võ công dùng trong đòn đánh người chơi.
+	public int PlayerAttackSkillId { get => Pk武功ID; set => Pk武功ID = value; }
+	// Nghiệp vụ: thời điểm mở rương gần nhất của nhân vật.
+	public DateTime LastBoxOpenTime { get => 开箱时间; set => 开箱时间 = value; }
+	// Nghiệp vụ: thời điểm thao tác cửa hàng cá nhân gần nhất.
+	public DateTime PersonalShopTime { get => 个人商店时间; set => 个人商店时间 = value; }
+	// Nghiệp vụ: thời điểm khóa bảo vệ khi nhân vật vừa online.
+	public DateTime CharacterOnlineLockTime { get => 人物上线锁定时间; set => 人物上线锁定时间 = value; }
+	// Nghiệp vụ: số lần thắng trò kéo búa bao.
+	public int RockPaperScissorsWinCount { get => 石头剪子布赢次数; set => 石头剪子布赢次数 = value; }
+	// Nghiệp vụ: bản đồ sự kiện hôn lễ của nhân vật.
+	public int WeddingMapId { get => 婚礼地图; set => 婚礼地图 = value; }
+	// Nghiệp vụ: vé vào bản đồ hôn lễ.
+	public int WeddingEntryTicket { get => 婚礼入场券; set => 婚礼入场券 = value; }
+	// Nghiệp vụ: chế độ hoạt động của sự kiện hôn lễ.
+	public int WeddingMode { get => 婚礼模式; set => 婚礼模式 = value; }
+	// Nghiệp vụ: thời điểm sử dụng vật phẩm Đại Thổ gần nhất.
+	public DateTime LastEarthItemUseTime { get => 使用大土time; set => 使用大土time = value; }
+	// Nghiệp vụ: thời điểm sử dụng vật phẩm bách bảo gần nhất.
+	public DateTime LastTreasureItemUseTime { get => 使用百宝time; set => 使用百宝time = value; }
+	// Nghiệp vụ: thời điểm sử dụng cửa hàng gần nhất.
+	public DateTime LastShopUseTime { get => 使用商店time; set => 使用商店time = value; }
+	// Nghiệp vụ: thời điểm đặt vật phẩm vào giao dịch.
+	public DateTime TradeItemPlacementTime { get => 交易放物品time; set => 交易放物品time = value; }
+	// Nghiệp vụ: thời điểm hoàn tất giao dịch.
+	public DateTime TradeCompletionTime { get => 交易完成time; set => 交易完成time = value; }
+	// Nghiệp vụ: thời điểm sử dụng thẻ thu hồi một phím gần nhất.
+	public DateTime LastOneKeyRecoveryCardTime { get => 一键回收卡time; set => 一键回收卡time = value; }
+	// Nghiệp vụ: cờ bật cơ chế tổng hợp nguyên bảo.
+	public int GoldIngotSynthesisEnabled { get => 元宝合成开关; set => 元宝合成开关 = value; }
+	// Nghiệp vụ: tọa độ X mục tiêu hiện tại của nhân vật giả.
+	public float RobotTargetX { get => 假人本次目标X; set => 假人本次目标X = value; }
+	// Nghiệp vụ: tọa độ Y mục tiêu hiện tại của nhân vật giả.
+	public float RobotTargetY { get => 假人本次目标Y; set => 假人本次目标Y = value; }
+
 	bool ICompetitionPlayer.ExtremeArenaIsDeath => base.HP_NhanVat <= 0;
 
 	/// <summary>

@@ -2658,3 +2658,4 @@ LoginServer hand-off English property storage I: redirected 11 English `playerS`
 LoginServer hand-off English property storage II: redirected seven additional English session aliases to English backing fields; preserved compatibility properties and paired builds passed.
 LoginServer timer state storage I: moved two session/hand-off timer storages to English backing fields; retained Chinese compatibility properties and paired builds passed.
 LoginServer session timer caller migration I: migrated 15 internal `npcyd` disposal callers to `SessionActivityTimer`; retained compatibility property and paired builds passed.
+GS player combat/session state English aliases I: added 20 English state properties over unchanged Chinese storage; preserved packet/reflection surfaces and paired builds passed.
