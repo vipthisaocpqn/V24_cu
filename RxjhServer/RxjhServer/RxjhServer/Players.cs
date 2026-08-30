@@ -40662,21 +40662,21 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						if (packetData[30] == 1)
 						{
-							死亡移动(-760f, 470f, 15f, 42001);
+							MoveAfterDeath(-760f, 470f, 15f, 42001);
 						}
 						else
 						{
-							死亡移动(-100f, 470f, 15f, 42001);
+							MoveAfterDeath(-100f, 470f, 15f, 42001);
 						}
 						守城城主是否在守城雕像附近();
 					}
 					else if (packetData[30] == 0)
 					{
-						死亡移动(-430f, -480f, 15f, 42001);
+						MoveAfterDeath(-430f, -480f, 15f, 42001);
 					}
 					else
 					{
-						死亡移动(133f, 468f, 15f, 42001);
+						MoveAfterDeath(133f, 468f, 15f, 42001);
 					}
 					base.HP_NhanVat = base.NhanVatToiDa_HP;
 					UpdateHealthManaSp();
@@ -40692,14 +40692,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					if (item.xxjh_Map == base.NhanVatToaDo_BanDo)
 					{
-						死亡移动(item.xxjh_X, item.xxjh_Y, item.xxjh_Z, item.xxjh_Map);
+						MoveAfterDeath(item.xxjh_X, item.xxjh_Y, item.xxjh_Z, item.xxjh_Map);
 						flag = true;
 						break;
 					}
 				}
 				if (!flag)
 				{
-					死亡移动(529f, 1528f, 15f, 101);
+					MoveAfterDeath(529f, 1528f, 15f, 101);
 				}
 				base.HP_NhanVat = base.NhanVatToiDa_HP;
 				UpdateHealthManaSp();
@@ -40720,7 +40720,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						if (BitConverter.ToInt32(TuiOTrangBi[i].物品ID, 0) == 1000001504 && BitConverter.ToInt32(TuiOTrangBi[i].物品数量, 0) >= 100)
 						{
 							xemoveItem(i, 100);
-							死亡移动(base.NhanVatToaDo_X, base.NhanVatToaDo_Y, base.NhanVatToaDo_Z, base.NhanVatToaDo_BanDo);
+							MoveAfterDeath(base.NhanVatToaDo_X, base.NhanVatToaDo_Y, base.NhanVatToaDo_Z, base.NhanVatToaDo_BanDo);
 							base.HP_NhanVat = base.NhanVatToiDa_HP;
 							UpdateHealthManaSp();
 							base.PlayerDeath = false;
@@ -40734,7 +40734,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				else
 				{
-					死亡移动(base.NhanVatToaDo_X, base.NhanVatToaDo_Y, base.NhanVatToaDo_Z, base.NhanVatToaDo_BanDo);
+						MoveAfterDeath(base.NhanVatToaDo_X, base.NhanVatToaDo_Y, base.NhanVatToaDo_Z, base.NhanVatToaDo_BanDo);
 					base.HP_NhanVat = base.NhanVatToiDa_HP;
 					UpdateHealthManaSp();
 					base.PlayerDeath = false;
@@ -41113,7 +41113,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			if (World.攻城 != null && base.BangChuLienMinhMonPhai != World.天魔神宫占领者 && World.天魔神宫大门是否死亡 != 1 && World.天魔神宫东门是否死亡 != 1 && 检查玩家是否在攻城战战区域内(this))
 			{
-				死亡移动(-450f, -450f, 15f, 42001);
+				MoveAfterDeath(-450f, -450f, 15f, 42001);
 			}
 			if (World.开启实时坐标检测 == 1)
 			{
@@ -72611,15 +72611,15 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			case 1:
 				if (base.PheTrongDaiChienChinhTa == "仙族")
 				{
-					死亡移动(-100f, 150f, 15f, 41001);
+			MoveAfterDeath(-100f, 150f, 15f, 41001);
 				}
 				else
 				{
-					死亡移动(-100f, -250f, 15f, 41001);
+			MoveAfterDeath(-100f, -250f, 15f, 41001);
 				}
 				break;
 			case 2:
-				死亡移动(-100f, -50f, 15f, 41001);
+		MoveAfterDeath(-100f, -50f, 15f, 41001);
 				break;
 			}
 			base.HP_NhanVat = base.NhanVatToiDa_HP;
@@ -83669,7 +83669,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
 	void ICompetitionPlayer.ExtremeArenaxeviveInPlace()
 	{
-		死亡移动(base.NhanVatToaDo_X, base.NhanVatToaDo_Y, base.NhanVatToaDo_Z, base.NhanVatToaDo_BanDo);
+	MoveAfterDeath(base.NhanVatToaDo_X, base.NhanVatToaDo_Y, base.NhanVatToaDo_Z, base.NhanVatToaDo_BanDo);
 		base.HP_NhanVat = base.NhanVatToiDa_HP;
 		UpdateHealthManaSp();
 		base.PlayerDeath = false;
@@ -83677,7 +83677,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
 	void ICompetitionPlayer.ExtremeArenaCentralxevive()
 	{
-		死亡移动(120f, 0f, 15f, 45001);
+	MoveAfterDeath(120f, 0f, 15f, 45001);
 		base.HP_NhanVat = base.NhanVatToiDa_HP;
 		UpdateHealthManaSp();
 		base.PlayerDeath = false;

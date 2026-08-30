@@ -170,7 +170,7 @@ public class 大乱斗系统 : IDisposable
 			if (value.NhanVatToaDo_BanDo == 2351)
 			{
 				value.移动(170f, 1805f, 15f, 101);
-				value.切换PK模式(0);
+				value.SetPvpMode(0);
 			}
 		}
 		if (World.大乱斗Top != null)

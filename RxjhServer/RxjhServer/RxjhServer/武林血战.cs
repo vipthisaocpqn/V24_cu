@@ -174,7 +174,7 @@ public class 武林血战 : IDisposable
 					if (value3.NhanVatToaDo_BanDo == 8001)
 					{
 						value3.SendSystemMessage("第一回合开始", 22, "武林血战");
-						value3.切换PK模式(2);
+						value3.SetPvpMode(2);
 					}
 				}
 				World.武林血战进程 = 2;
@@ -288,7 +288,7 @@ public class 武林血战 : IDisposable
 				if (value.NhanVatToaDo_BanDo == 8001)
 				{
 					value.SendSystemMessage("第二回合开始", 22, "武林血战");
-					value.切换PK模式(2);
+					value.SetPvpMode(2);
 				}
 			}
 			_roundBreakTimer1.Enabled = false;
@@ -536,7 +536,7 @@ public class 武林血战 : IDisposable
 					value.HP_NhanVat = value.NhanVatToiDa_MP;
 					value.UpdateHealthManaSp();
 					value.移动(-75f, 15f, 15f, 1201);
-					value.切换PK模式(0);
+					value.SetPvpMode(0);
 				}
 			}
 			_battleEndTimer.Enabled = false;
@@ -603,7 +603,7 @@ public class 武林血战 : IDisposable
 					value.UpdateHealthManaSp();
 					value.移动(-75f, 15f, 15f, 1201);
 					value.SoNguoiBiGietTrongVoLam = 0;
-					value.切换PK模式(0);
+					value.SetPvpMode(0);
 				}
 			}
 			World.个人血战 = null;

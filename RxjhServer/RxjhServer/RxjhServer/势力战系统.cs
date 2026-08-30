@@ -265,21 +265,21 @@ public class 势力战系统
 			case 1:
 				if (player.Player_Zx == 1)
 				{
-					player.死亡移动(545f, 0f, 15f, 801);
+					player.MoveAfterDeath(545f, 0f, 15f, 801);
 				}
 				else
 				{
-					player.死亡移动(-565f, 0f, 15f, 801);
+					player.MoveAfterDeath(-565f, 0f, 15f, 801);
 				}
 				break;
 			case 2:
 				if (player.Player_Zx == 1)
 				{
-					player.死亡移动(158f, 0f, 15f, 801);
+					player.MoveAfterDeath(158f, 0f, 15f, 801);
 				}
 				else
 				{
-					player.死亡移动(-158f, 0f, 15f, 801);
+					player.MoveAfterDeath(-158f, 0f, 15f, 801);
 				}
 				break;
 			}

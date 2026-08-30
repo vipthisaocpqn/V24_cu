@@ -5680,6 +5680,12 @@ Exit criteria:
 - Scope: migrated 25+ callers in `Connect`, immortal-war, guild-war, PVP, party, hunt and status-effect flows to English methods; preserved status overload selection and event values.
 - Compatibility: retained Chinese protocol command strings and compatibility wrappers; preserved packet payload/opcodes, SQL/schema, DB columns and Lua exports.
 - Verification: audited comments, recursion, overloads, collisions and caller residue; GS/LoginServer Debug|x86 builds passed.
+
+### GS combat respawn caller canonicalization I
+
+- Scope: migrated more than 20 remaining combat/event callers from Chinese PK-mode and death-movement methods to English canonical methods across faction war, arena, battle royale, martial-blood and player respawn flows.
+- Compatibility: retained Chinese implementations/wrappers and all PK values, map coordinates, status IDs, packet payloads, SQL/schema and Lua exports.
+- Verification: audited method definition residue, wrapper direction, overloads, collisions and paired Debug|x86 builds.
 ### LoginServer ticket red-text state canonicalization I
 
 - Scope: introduced English canonical storage/property `TicketRedTextEnabled` and migrated all four LoginServer runtime callers.
