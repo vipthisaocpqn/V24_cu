@@ -2462,7 +2462,7 @@ MoveCharacter(415f, 1528f, 15f, 101);
 					进元宝个人商店(data, length);
 					break;
 				case 12580:
-					if (!装备修理中)
+					if (!IsRepairingEquipment)
 					{
 						装备修理(data, length);
 					}
@@ -16509,7 +16509,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				ModifyPacket(packetData, packetLength);
 				打开仓库中 = true;
-				装备修理中 = true;
+				IsRepairingEquipment = true;
 				byte[] array2 = Converter.hexStringToByte("AA557A000302510075003F010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFF0000000000000000000000000000000055AA");
 				Buffer.BlockCopy(BitConverter.GetBytes(0L), 0, array2, 98, 8);
 				if (packetLength > 29)
@@ -41000,7 +41000,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				PKDeath = false;
 				PlayerInvincible = false;
 				StopAutoAttack();
-				打坐 = false;
+				IsMeditating = false;
 				MovingTargetX = BitConverter.ToSingle(array, 0);
 				MovingTargetY = BitConverter.ToSingle(array2, 0);
 				byte[] array5 = new byte[packetLength];
@@ -41101,7 +41101,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			PKDeath = false;
 			PlayerInvincible = false;
 			StopAutoAttack();
-			打坐 = false;
+			IsMeditating = false;
 			MovingTargetX = BitConverter.ToSingle(array, 0);
 			MovingTargetY = BitConverter.ToSingle(array2, 0);
 			byte[] array7 = new byte[packetLength];
@@ -52058,11 +52058,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					int num13 = (int)DateTime.Now.Subtract(meditationRecoveryTime).TotalMilliseconds;
 					if (num13 < 3000)
 					{
-						打坐 = false;
+						IsMeditating = false;
 					}
 					else
 					{
-						打坐 = true;
+						IsMeditating = true;
 					}
 					meditationRecoveryTime = DateTime.Now;
 				}
@@ -52083,7 +52083,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
 	public void 清除怒气()
 	{
-		打坐 = false;
+		IsMeditating = false;
 		if (PrivateState(700014))
 		{
 			LoaiTrangThaiThem 追加状态类2 = DanhSachTrangThaiThem[700014];
@@ -52114,13 +52114,13 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				num = (int)(TrangThaiBatThuongCuaThanNu[47].FLD_NUM * (1.0 + base.神女妙手回春));
 			}
-			num = ((!打坐) ? (num + 5) : (num + 30));
+						num = ((!IsMeditating) ? (num + 5) : (num + 30));
 			base.HP_NhanVat += num;
 			if (base.HP_NhanVat > base.NhanVatToiDa_HP)
 			{
 				base.HP_NhanVat = base.NhanVatToiDa_HP;
 			}
-			if (!打坐)
+					if (!IsMeditating)
 			{
 				base.NhanVat_MP += 5;
 			}
@@ -52200,12 +52200,12 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				Form1.WriteLine(6, "非法复制_交易[" + Playe.GiaoDich.交易人.Userid + "]-[" + Playe.GiaoDich.交易人.UserName + "]开店交易");
 				return;
 			}
-			if (!Playe.打开仓库中)
+			if (!Playe.IsWarehouseOpen)
 			{
 				Form1.WriteLine(6, "交易成功BUG![" + Playe.Userid + "]-[" + Playe.UserName + "]");
 				return;
 			}
-			if (!Playe.GiaoDich.TradePartner.打开仓库中)
+			if (!Playe.GiaoDich.TradePartner.IsWarehouseOpen)
 			{
 				Form1.WriteLine(6, "交易成功BUG![" + Playe.GiaoDich.交易人.Userid + "]-[" + Playe.GiaoDich.交易人.UserName + "]");
 				return;
@@ -52805,7 +52805,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						GiaoDich.TradePartner.GiaoDich.OfferedItems.Clear();
 						GiaoDich.交易人.UpdateMoneyAndWeight();
 						打开仓库中 = false;
-						GiaoDich.交易人.打开仓库中 = false;
+						GiaoDich.TradePartner.IsWarehouseOpen = false;
 						GiaoDich.关闭交易();
 						交易人.CalculateCharacterBaseData3();
 						交易人.UpdateHealthManaSp();
@@ -52826,7 +52826,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						GiaoDich.TradePartner.GiaoDich.OfferedItems.Clear();
 					GiaoDich.交易人.UpdateMoneyAndWeight();
 					打开仓库中 = false;
-					GiaoDich.交易人.打开仓库中 = false;
+					GiaoDich.TradePartner.IsWarehouseOpen = false;
 					GiaoDich.关闭交易();
 				}
 			}
@@ -52963,7 +52963,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			GiaoDich.IsTrading = true;
 			GiaoDich.TradePartner.GiaoDich.IsTrading = true;
 			打开仓库中 = true;
-			GiaoDich.交易人.打开仓库中 = true;
+			GiaoDich.TradePartner.IsWarehouseOpen = true;
 			byte[] bytes3 = Encoding.Default.GetBytes(base.UserName);
 			byte[] array2 = new byte[15];
 			Buffer.BlockCopy(bytes3, 0, array2, 0, bytes3.Length);
@@ -53671,7 +53671,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				if (商店ID_ == 0)
 				{
 					打开仓库中 = false;
-					装备修理中 = false;
+						IsRepairingEquipment = false;
 					UnlockCraftingSystem();
 					Buffer.BlockCopy(array, 0, array3, 18, 2);
 					Buffer.BlockCopy(BitConverter.GetBytes(2), 0, array3, 10, 2);
@@ -53690,7 +53690,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					if (商店ID_ != 7 && 商店ID_ != 8)
 					{
-						装备修理中 = true;
+						IsRepairingEquipment = true;
 					}
 					打开仓库中 = true;
 					Buffer.BlockCopy(array, 0, array3, 18, 2);
@@ -53700,12 +53700,12 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				break;
 			case 2:
-				if (随身仓库中)
+				if (IsPortableWarehouseOpen)
 				{
 					GoldIngotSynthesisEnabled = 0;
 					打开仓库中 = false;
-					随身仓库中 = false;
-					装备修理中 = false;
+					IsPortableWarehouseOpen = false;
+					IsRepairingEquipment = false;
 					UnlockCraftingSystem();
 					if (合成物品表 != null)
 					{
@@ -53721,8 +53721,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				GoldIngotSynthesisEnabled = 0;
 				打开仓库中 = false;
-				随身仓库中 = false;
-				装备修理中 = false;
+				IsPortableWarehouseOpen = false;
+				IsRepairingEquipment = false;
 				UnlockCraftingSystem();
 				Buffer.BlockCopy(array, 0, array3, 18, 2);
 				Buffer.BlockCopy(array2, 0, array3, 10, 2);
@@ -53818,7 +53818,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					Buffer.BlockCopy(BitConverter.GetBytes(2), 0, array3, 14, 2);
 					break;
 				}
-				if (随身仓库中)
+				if (IsPortableWarehouseOpen)
 				{
 					打开仓库中 = false;
 				}
@@ -56373,7 +56373,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				return;
 			}
-			if (!打开仓库中 && !随身仓库中)
+			if (!IsWarehouseOpen && !IsPortableWarehouseOpen)
 			{
 				Form1.WriteLine(6, "封包直接仓库存取BUG![" + base.Userid + "]-[" + base.UserName + "]");
 			}
@@ -58906,7 +58906,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		switch (num)
 		{
 		case 0:
-			if (!打开仓库中)
+			if (!IsWarehouseOpen)
 			{
 				操作装备栏已装备物品(num, num2, num3, num4, num5);
 			}
@@ -60511,7 +60511,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						break;
 					}
 					SendSystemMessage("打开随身仓库");
-					随身仓库中 = true;
+					IsPortableWarehouseOpen = true;
 			OpenShop(1, 5, 0);
 					break;
 				default:

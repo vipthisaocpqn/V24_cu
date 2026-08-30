@@ -19,6 +19,13 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 - Summary: migrated additional executable callers for partner completion, offered-item validation/cleanup, and two-sided trade state synchronization.
 - Verification: GS and LoginServer `Debug|x86` both build with exit code 0; `git diff --check` reports no whitespace errors.
 
+### Entry 0XZ - Batch AG
+
+- Status: verification in progress
+- Topic: GS character state callers
+- Summary: migrated more than 20 executable callers for warehouse, portable warehouse, equipment repair, and meditation state aliases.
+- Safety: Chinese compatibility fields retained; protocol commands, packet fields, SQL/schema identifiers, and user-facing text preserved.
+
 ### Entry 001
 
 - Status: completed

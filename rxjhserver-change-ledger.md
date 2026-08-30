@@ -34,6 +34,14 @@ Purpose: line-level audit trail for every meaningful planning, environment, and 
 - Description: expanded English trade completion callers for partner access, offered item collection, cleanup, and completion/state synchronization.
 - Verification: GS and LoginServer `Debug|x86` builds passed; protocol/log/SQL surfaces unchanged.
 
+### Batch AG
+
+- Date: 2026-08-30
+- File: `RxjhServer/RxjhServer/RxjhServer/Players.cs`
+- Change type: targeted state caller migration
+- Description: migrated more than 20 executable callers to English state aliases for warehouse access, portable warehouse, equipment repair, meditation, and related trade guards.
+- Verification: Chinese compatibility fields retained; protocol/config/SQL text preserved; build pending.
+
 ### Batch DOC-001
 
 - Date: 2026-08-28

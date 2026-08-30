@@ -28,6 +28,11 @@ Refactor the `loginServer` and `RxjhServer` source code to use English identifie
 - Continued migrating executable trade-completion callers in `Players.cs` to `TradePartner` and `OfferedItems`, including validation, cleanup, partner completion, and state synchronization.
 - Build gate passed for GS and LoginServer after this incremental batch; protocol, packet, SQL/schema, and log text remain unchanged.
 
+## Batch AG: GS character state caller migration
+
+- Migrated more than 20 executable `Players.cs` callers from legacy Chinese warehouse, portable-warehouse, equipment-repair, and meditation state names to existing English aliases.
+- Chinese members remain compatibility surfaces; visible meditation text and protocol/config/database identifiers were not changed.
+
 - The workspace contains later source changes outside the earlier rename batches; because neither source tree is a Git repository, those changes are treated as authoritative working state and are not reverted.
 - All six runtime databases are online in the local SQL Server instance.
 - Login Server `Debug|x86` builds with 2 existing warnings and 0 errors.
