@@ -34810,7 +34810,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	public static void SetUserId(string id, string ip, string userName)
 	{
 		string 名字 = userName;
-		xxjhClass.更新登陆IP(id, ip, 名字);
+				xxjhClass.UpdateLoginIp(id, ip, 名字);
 	}
 
 	// Nghiệp vụ: hoàn tất đăng nhập nhân vật từ kết nối LoginServer.

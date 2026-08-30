@@ -149,7 +149,8 @@ public class xxjhClass
 	// wrapper tương thích cho API Chinese cập nhật thông tin chiếm giữ công thành.
 	public static int 更新天魔神宫信息(string occupyingGuild, string occupationDate, int gateStrengthLevel, string regionId) => UpdateSiegeTempleOccupation(occupyingGuild, occupationDate, gateStrengthLevel, regionId);
 
-	public static void 更新登陆IP(string userId, string ip, string characterName)
+	// Nghiệp vụ: cập nhật IP đăng nhập của tài khoản và nhân vật trong hệ thống xác thực.
+	public static void UpdateLoginIp(string userId, string ip, string characterName)
 	{
 		SqlDBA.xunProc(new SqlConnection(DBA.getstrConnection("rxjhaccount")), "XWWL_UPDATE_ACCOUNT_ZOGINIP", new SqlParameter[2]
 		{
@@ -157,6 +158,9 @@ public class xxjhClass
 			SqlDBA.MakeInParam("@ip", SqlDbType.VarChar, 30, ip)
 		}, characterName);
 	}
+
+	// wrapper tương thích cho API Chinese cập nhật IP đăng nhập.
+	public static void 更新登陆IP(string userId, string ip, string characterName) => UpdateLoginIp(userId, ip, characterName);
 
 	public static int GetUserIP(string ip)
 	{
