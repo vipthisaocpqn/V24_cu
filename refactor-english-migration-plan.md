@@ -5394,3 +5394,8 @@ Exit criteria:
 - Scope: migrated the robot shopping target workflow to `RobotTargetX` and `RobotTargetY` for target initialization, distance calculation and movement dispatch.
 - Compatibility: retained the original Chinese fields and English alias mapping; robot coordinates, movement timing and packet behavior are unchanged.
 - Verification: caller residue, type mapping, alias recursion/collision and paired Debug|x86 builds passed.
+### GS player time/trade caller migration I
+
+- Scope: migrated internal callers for message/lion cooldowns, PK skill, box timing, personal shop timing and trade placement/completion to English properties.
+- Compatibility: Chinese fields remain the same storage and initialization path; gameplay timing, trade behavior, packet state, SQL/schema and Lua exports are unchanged.
+- Verification: caller residue, type/overload, alias recursion/collision and paired Debug|x86 builds passed.

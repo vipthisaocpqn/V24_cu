@@ -2660,3 +2660,4 @@ LoginServer timer state storage I: moved two session/hand-off timer storages to 
 LoginServer session timer caller migration I: migrated 15 internal `npcyd` disposal callers to `SessionActivityTimer`; retained compatibility property and paired builds passed.
 GS player combat/session state English aliases I: added 20 English state properties over unchanged Chinese storage; preserved packet/reflection surfaces and paired builds passed.
 GS robot target caller migration I: migrated robot target initialization/distance/movement callers to `RobotTargetX` and `RobotTargetY`; preserved coordinates and packet behavior; paired builds passed.
+GS player time/trade caller migration I: migrated cooldown, PK skill, box, shop and trade time callers to English properties; preserved state behavior and paired builds passed.

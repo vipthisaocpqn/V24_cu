@@ -1739,7 +1739,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				检查限时物品();
 			}
-			if (进店中ID != 0 && (int)个人商店时间.Subtract(DateTime.Now).TotalSeconds <= 0)
+			if (进店中ID != 0 && (int)PersonalShopTime.Subtract(DateTime.Now).TotalSeconds <= 0)
 			{
 				LeaveStore(进店中ID);
 			}
@@ -29050,7 +29050,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				SendSystemMessage("你已被系统禁言。");
 				return;
 			}
-			if (DateTime.Now.Subtract(发送消息time).TotalSeconds < 2.0)
+			if (DateTime.Now.Subtract(MessageSendTime).TotalSeconds < 2.0)
 			{
 				SendSystemMessage("发送消息太快，请慢点说");
 				switch (msgType)
@@ -29094,7 +29094,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				return;
 			}
-			发送消息time = DateTime.Now;
+			MessageSendTime = DateTime.Now;
 			byte[] array = Converter.hexStringToByte("AA55A50000006600970000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055AA");
 			array[10] = (byte)msgType;
 			string text = name;
@@ -29172,7 +29172,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			case 14:
 			{
-				if (DateTime.Now.Subtract(狮子吼time).TotalSeconds < 2.0)
+				if (DateTime.Now.Subtract(LionRoarTime).TotalSeconds < 2.0)
 				{
 					SendSystemMessage("狮子吼每2秒可使用一回。");
 					int num12 = 0;
@@ -29191,7 +29191,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					break;
 				}
-				狮子吼time = DateTime.Now;
+				LionRoarTime = DateTime.Now;
 				int num15 = 1;
 				bool flag2 = false;
 				for (int n = 0; n < TuiOTrangBi.Length; n++)
@@ -29242,7 +29242,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			case 204:
 			{
-				if (DateTime.Now.Subtract(狮子吼time).TotalSeconds < 2.0)
+				if (DateTime.Now.Subtract(LionRoarTime).TotalSeconds < 2.0)
 				{
 					SendSystemMessage("狮子吼每2秒可使用一回。");
 					int num8 = 0;
@@ -29261,7 +29261,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					break;
 				}
-				狮子吼time = DateTime.Now;
+				LionRoarTime = DateTime.Now;
 				Form1.WriteLine(1, "说话出错!-1");
 				int num11 = 1;
 				bool flag = false;
@@ -29347,12 +29347,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 		try
 		{
-			if (DateTime.Now.Subtract(发送消息time).TotalSeconds < 3.0)
+			if (DateTime.Now.Subtract(MessageSendTime).TotalSeconds < 3.0)
 			{
 				SendSystemMessage("发送消息太快，请慢点说", 9, "系统提示");
 				return;
 			}
-			发送消息time = DateTime.Now;
+			MessageSendTime = DateTime.Now;
 			byte[] array = Converter.hexStringToByte("AA55A50000006600970000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055AA");
 			array[10] = (byte)msgType;
 			string text = name;
@@ -33062,7 +33062,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			if (Playe.个人商店.进入人 == null)
 			{
 				Playe.个人商店.个人商店是否使用中 = true;
-				个人商店时间 = DateTime.Now.AddMinutes(3.0);
+				PersonalShopTime = DateTime.Now.AddMinutes(3.0);
 			}
 			DangVaoCuaHang = true;
 			进店中ID = Playe.ID_ToanServerCuaNhanVat;
@@ -42200,7 +42200,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			movementTimestamp = DateTime.Now;
 			num = 1;
 			int num2 = (int)DateTime.Now.Subtract(Pktime).TotalMilliseconds;
-			if (World.外挂PK时间 > 0 && 人物ID < 10000 && 武功ID == Pk武功ID)
+			if (World.外挂PK时间 > 0 && 人物ID < 10000 && 武功ID == PlayerAttackSkillId)
 			{
 				if (num2 < World.外挂PK时间)
 				{
@@ -42213,7 +42213,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					return;
 				}
 			}
-			Pk武功ID = 武功ID;
+			PlayerAttackSkillId = 武功ID;
 			if (人物灵兽 != null && 人物灵兽.骑 == 1 && 人物灵兽.宠物以装备[4].Get物品ID != 601100001 && 人物灵兽.宠物以装备[4].Get物品ID != 601100002 && 人物灵兽.宠物以装备[4].Get物品ID != 601100003 && 人物灵兽.宠物以装备[4].Get物品ID != 601100004 && 人物灵兽.宠物以装备[4].Get物品ID != 601100005 && 人物灵兽.宠物以装备[4].Get物品ID != 601100006 && 人物灵兽.宠物以装备[4].Get物品ID != 601100007 && 人物灵兽.宠物以装备[4].Get物品ID != 601100008)
 			{
 				发送激活技能数据(武功ID, 10);
@@ -52333,12 +52333,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 		try
 		{
-			if ((int)DateTime.Now.Subtract(交易放物品time).TotalSeconds < World.ThoiGianGiuVatPhamTrongGiaoDich)
+			if ((int)DateTime.Now.Subtract(TradeItemPlacementTime).TotalSeconds < World.ThoiGianGiuVatPhamTrongGiaoDich)
 			{
 				SendSystemMessage("请稍等！交易放东西间隔:" + World.ThoiGianGiuVatPhamTrongGiaoDich + "秒！！");
 				return;
 			}
-			交易放物品time = DateTime.Now;
+			TradeItemPlacementTime = DateTime.Now;
 			ModifyPacket(packetData, length);
 			byte[] dst = new byte[World.数据库单个物品大小];
 			byte[] array = new byte[8];
@@ -52653,7 +52653,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	{
 		try
 		{
-			if ((int)DateTime.Now.Subtract(交易完成time).TotalSeconds < World.ThoiGianGiuVatPhamTrongGiaoDich)
+			if ((int)DateTime.Now.Subtract(TradeCompletionTime).TotalSeconds < World.ThoiGianGiuVatPhamTrongGiaoDich)
 			{
 				SendSystemMessage("请稍等！交易间隔:" + World.ThoiGianGiuVatPhamTrongGiaoDich + "秒！！");
 				return;
@@ -52663,7 +52663,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				SendSystemMessage("异常IP登陆已锁定.");
 				return;
 			}
-			交易完成time = DateTime.Now;
+			TradeCompletionTime = DateTime.Now;
 			if (DangThoat || GiaoDich.交易接受)
 			{
 				return;
@@ -60563,11 +60563,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	{
 		try
 		{
-			if ((int)DateTime.Now.Subtract(开箱时间).TotalMilliseconds < 300)
+			if ((int)DateTime.Now.Subtract(LastBoxOpenTime).TotalMilliseconds < 300)
 			{
 				return;
 			}
-			开箱时间 = DateTime.Now;
+			LastBoxOpenTime = DateTime.Now;
 			int num = FindBoxInventoryEmptySlot(this);
 			int num2 = data[11];
 			byte[] array = new byte[4];
