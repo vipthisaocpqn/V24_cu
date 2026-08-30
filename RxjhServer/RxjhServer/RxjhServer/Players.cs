@@ -54684,64 +54684,64 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				MoveCharacter(-17f, -8f, 15f, 2341);
 				break;
 			case 32:
-				移动(-17f, -8f, 15f, 2351);
+				MoveCharacter(-17f, -8f, 15f, 2351);
 				break;
 			case 38:
-				移动(1900f, -820f, 15f, 5001);
+				MoveCharacter(1900f, -820f, 15f, 5001);
 				break;
 			case 45:
-				移动(0f, 300f, 15f, 20001);
+				MoveCharacter(0f, 300f, 15f, 20001);
 				break;
 			case 57:
-				移动(-279f, 516f, 15f, 5401);
+				MoveCharacter(-279f, 516f, 15f, 5401);
 				break;
 			case 62:
-				移动(-1f, -221f, 15f, 23001);
+				MoveCharacter(-1f, -221f, 15f, 23001);
 				break;
 			case 63:
-				移动(500f, 1575f, 15f, 101);
+				MoveCharacter(500f, 1575f, 15f, 101);
 				break;
 			case 65:
-				移动(0f, -10f, 15f, 23100);
+				MoveCharacter(0f, -10f, 15f, 23100);
 				break;
 			case 66:
-				移动(0f, -10f, 15f, 23001);
+				MoveCharacter(0f, -10f, 15f, 23001);
 				break;
 			case 67:
-				移动(0f, -10f, 15f, 23200);
+				MoveCharacter(0f, -10f, 15f, 23200);
 				break;
 			case 68:
-				移动(0f, -10f, 15f, 23100);
+				MoveCharacter(0f, -10f, 15f, 23100);
 				break;
 			case 69:
-				移动(0f, -10f, 15f, 23300);
+				MoveCharacter(0f, -10f, 15f, 23300);
 				break;
 			case 70:
-				移动(0f, -10f, 15f, 23200);
+				MoveCharacter(0f, -10f, 15f, 23200);
 				break;
 			case 71:
-				移动(0f, -10f, 15f, 23400);
+				MoveCharacter(0f, -10f, 15f, 23400);
 				break;
 			case 72:
-				移动(0f, -10f, 15f, 23300);
+				MoveCharacter(0f, -10f, 15f, 23300);
 				break;
 			case 73:
-				移动(0f, -10f, 15f, 23500);
+				MoveCharacter(0f, -10f, 15f, 23500);
 				break;
 			case 74:
-				移动(0f, -10f, 15f, 23400);
+				MoveCharacter(0f, -10f, 15f, 23400);
 				break;
 			case 75:
-				移动(0f, -10f, 15f, 23600);
+				MoveCharacter(0f, -10f, 15f, 23600);
 				break;
 			case 76:
-				移动(0f, -10f, 15f, 23500);
+				MoveCharacter(0f, -10f, 15f, 23500);
 				break;
 			case 77:
-				移动(0f, -10f, 15f, 23700);
+				MoveCharacter(0f, -10f, 15f, 23700);
 				break;
 			case 78:
-				移动(0f, -10f, 15f, 23600);
+				MoveCharacter(0f, -10f, 15f, 23600);
 				break;
 			case 79:
 				移动(0f, -10f, 15f, 23800);
