@@ -504,7 +504,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		开箱提示 = 1;
 		开箱保底 = 0;
 		掉落提示 = 1;
-		最终致命一击 = 0;
+		FinalCriticalStrike = 0;
 		AttributeSealAmount = 0.0;
 		自动吃药开关 = 0;
 		自动轻功开关 = 0;
@@ -30772,11 +30772,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			if (base.zastcoginip.Remove(7) == base.lastloginip.Remove(7))
 			{
-				SendSystemMessage("您当前的安全码为:[" + 游戏安全码 + "]！", 3, "系统提示");
+				SendSystemMessage("您当前的安全码为:[" + GameSecurityCode + "]！", 3, "系统提示");
 			}
 			else if (dBToDataTable2.Rows[0]["FLD_CAxD"].ToString() == array[1].Trim())
 			{
-				SendSystemMessage("您当前的安全码为:[" + 游戏安全码 + "]！", 3, "系统提示");
+				SendSystemMessage("您当前的安全码为:[" + GameSecurityCode + "]！", 3, "系统提示");
 			}
 			else
 			{
@@ -30791,17 +30791,17 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				if (array[1].Trim().Length < 6)
 				{
-					SendSystemMessage("游戏安全码码不能小于6位,请重新输入!修改安全码 命令!", 6, "系统提示");
+					SendSystemMessage("GameSecurityCode码不能小于6位,请重新输入!修改安全码 命令!", 6, "系统提示");
 					return true;
 				}
 				if (array[1].Trim().Length > 9)
 				{
-					SendSystemMessage("游戏安全码码不能大于9位，请重新输入!修改安全码 命令！", 6, "系统提示");
+					SendSystemMessage("GameSecurityCode码不能大于9位，请重新输入!修改安全码 命令！", 6, "系统提示");
 					return true;
 				}
 				if (!Regex.IsMatch(array[1].Trim(), "^[A-Za-z0-9]+$"))
 				{
-					SendSystemMessage("游戏安全码码必须是由大于6位且小于9位的字母和数字组成，请重新输入!修改安全码 命令！~", 6, "系统提示");
+					SendSystemMessage("GameSecurityCode码必须是由大于6位且小于9位的字母和数字组成，请重新输入!修改安全码 命令！~", 6, "系统提示");
 					return true;
 				}
 					xxjhClass.SaveAccountSecurityCode(base.Userid, array[1].Trim());
@@ -33238,23 +33238,23 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			if (text.Length < 6)
 			{
 				flag = true;
-				SendSystemMessage("游戏安全码不能小于6位。", 50, "系统提示");
+				SendSystemMessage("GameSecurityCode不能小于6位。", 50, "系统提示");
 			}
 			if (text.Length > 9)
 			{
 				flag = true;
-				SendSystemMessage("游戏安全码不能大于9位。", 50, "系统提示");
+				SendSystemMessage("GameSecurityCode不能大于9位。", 50, "系统提示");
 			}
 			if (!Regex.IsMatch(text, "^[A-Za-z0-9]+$"))
 			{
 				flag = true;
-				SendSystemMessage("游戏安全码必须是由大于6位且小于9位的字母和数字组成。", 50, "系统提示");
+				SendSystemMessage("GameSecurityCode必须是由大于6位且小于9位的字母和数字组成。", 50, "系统提示");
 			}
 			if (flag)
 			{
 				HandleSecurityCodeError(IDThaoTacMaAnToan);
 			}
-			else if (游戏安全码 == text)
+			else if (GameSecurityCode == text)
 			{
 				if (!MaAnToanCoVuotQuaXacThucHayKhong)
 				{
@@ -34716,7 +34716,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			float num = RobotTargetX - base.NhanVatToaDo_X;
 			float num2 = RobotTargetY - base.NhanVatToaDo_Y;
 			double num3 = Math.Atan2(RobotTargetY - base.NhanVatToaDo_Y, RobotTargetX - base.NhanVatToaDo_X) * 380.0 / Math.PI;
-			当前移动距离 = (float)Math.Sqrt(num * num + num2 * num2);
+			CurrentMovementDistance = (float)Math.Sqrt(num * num + num2 * num2);
 			float 速度 = 0.4811111f;
 			float 速度2 = 0.48f;
 			int lx = 0;
@@ -34725,7 +34725,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				lx = 1;
 			}
 			CalculateRobotMovementSpeed(lx, out 速度, out 速度2);
-			if (当前移动距离 == 0.0)
+			if (CurrentMovementDistance == 0.0)
 			{
 				x = RobotTargetX;
 				y = RobotTargetY;
@@ -34733,14 +34733,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			else
 			{
-				num *= 速度 / (float)当前移动距离;
-				num2 *= 速度2 / (float)当前移动距离;
+				num *= 速度 / (float)CurrentMovementDistance;
+				num2 *= 速度2 / (float)CurrentMovementDistance;
 				x = base.NhanVatToaDo_X + num;
 				y = base.NhanVatToaDo_Y + num2;
-				距离 = (int)当前移动距离;
+				距离 = (int)CurrentMovementDistance;
 			}
-			MoveRobot(x, y, (int)当前移动距离);
-			if (当前移动距离 <= (double)速度)
+			MoveRobot(x, y, (int)CurrentMovementDistance);
+			if (CurrentMovementDistance <= (double)速度)
 			{
 				if (行走状态id == 4)
 				{
@@ -34748,7 +34748,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				x = RobotTargetX;
 				y = RobotTargetY;
-				当前移动距离 = 0.0;
+				CurrentMovementDistance = 0.0;
 				if (AutoCoordinateTimer != null)
 				{
 					AutoCoordinateTimer.Enabled = false;
@@ -34874,7 +34874,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			base.Player_Sex = int.Parse(dBToDataTable.Rows[0]["FLD_SEX"].ToString());
 			base.lastloginip = dBToDataTable.Rows[0]["FLD_LASTLOGINIP"].ToString();
 			base.zastcoginip = dBToDataTable.Rows[0]["FLD_xEGIP"].ToString();
-			游戏安全码 = dBToDataTable.Rows[0]["FLD_SAFEWOxD"].ToString();
+			GameSecurityCode = dBToDataTable.Rows[0]["FLD_SAFEWOxD"].ToString();
 			base.FLD_SPxEADExID = dBToDataTable.Rows[0]["FLD_SPxEADExID"].ToString();
 			base.FLD_ZJF = (int)dBToDataTable.Rows[0]["FLD_ZJF"];
 			base.FLD_SPxEADEx_LEVEL = (int)dBToDataTable.Rows[0]["FLD_SPxEADEx_LEVEL"];
@@ -35048,7 +35048,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			base.Player_Sex = int.Parse(dataTable.Rows[0]["FLD_SEX"].ToString());
 			base.lastloginip = dataTable.Rows[0]["FLD_LASTLOGINIP"].ToString();
 			base.zastcoginip = dataTable.Rows[0]["FLD_xEGIP"].ToString();
-			游戏安全码 = dataTable.Rows[0]["FLD_SAFEWOxD"].ToString();
+			GameSecurityCode = dataTable.Rows[0]["FLD_SAFEWOxD"].ToString();
 			base.FLD_SPxEADExID = dataTable.Rows[0]["FLD_SPxEADExID"].ToString();
 			base.FLD_ZJF = (int)dataTable.Rows[0]["FLD_ZJF"];
 			base.FLD_SPxEADEx_LEVEL = (int)dataTable.Rows[0]["FLD_SPxEADEx_LEVEL"];
@@ -39643,13 +39643,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					MaAnToanCoVuotQuaXacThucHayKhong = true;
 					IDTrangThaiKhoaAnToan = 2;
 					InitializeQiGong();
-					SendSystemMessage(string.Concat(new object[3] { "Ðãng nhâòp cuÌng daÒi IP, maÞ baÒo mâòt : [", 游戏安全码, "]" }), 6, "Hêò thôìng");
+					SendSystemMessage(string.Concat(new object[3] { "Ðãng nhâòp cuÌng daÒi IP, maÞ baÒo mâòt : [", GameSecurityCode, "]" }), 6, "Hêò thôìng");
 				}
 			}
 			else if (base.zastcoginip.Remove(7) != base.lastloginip.Remove(7))
 			{
 				DatabaseBiKhoaDoHack = true;
-				string sql = "你的登陆IP发生异常账号验证码:" + (游戏安全码 = VerificationCodeGenerator.Generate(6)) + " 点击百宝阁红色锁图标解锁。";
+				string sql = "你的登陆IP发生异常账号验证码:" + (GameSecurityCode = VerificationCodeGenerator.Generate(6)) + " 点击百宝阁红色锁图标解锁。";
 				Connsend.Send(sql, "账号锁定", "异地登陆", base.FLD_QQ);
 				IDTrangThaiKhoaAnToan = 1;
 				InitializeQiGong();
@@ -40869,17 +40869,17 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		{
 			float num = MovingTargetX - base.NhanVatToaDo_X;
 			float num2 = MovingTargetY - base.NhanVatToaDo_Y;
-			当前移动距离 = (float)Math.Sqrt(num * num + num2 * num2);
+			CurrentMovementDistance = (float)Math.Sqrt(num * num + num2 * num2);
 			float num3 = 计算移动速度();
-			if (当前移动距离 == 0.0)
+			if (CurrentMovementDistance == 0.0)
 			{
 				float_5 = MovingTargetX;
 				float_6 = MovingTargetY;
 			}
 			else
 			{
-				num *= num3 / (float)当前移动距离;
-				num2 *= num3 / (float)当前移动距离;
+				num *= num3 / (float)CurrentMovementDistance;
+				num2 *= num3 / (float)CurrentMovementDistance;
 				float_5 = base.NhanVatToaDo_X + num;
 				float_6 = base.NhanVatToaDo_Y + num2;
 			}

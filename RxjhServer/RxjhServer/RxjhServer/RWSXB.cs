@@ -548,7 +548,7 @@ public class xWSXB : Form
 			textBox21.Text = players.NapTichLuy.ToString();
 			textBox14.Text = xxjhClass.GetUserIpadds(players.zastcoginip).ToString();
 			textBox15.Text = xxjhClass.GetUserIpadds(players.lastloginip).ToString();
-			textBox22.Text = players.游戏安全码.ToString();
+			textBox22.Text = players.GameSecurityCode.ToString();
 		}
 	}
 
@@ -1644,7 +1644,7 @@ public class xWSXB : Form
 	/// 【buttonPlayerEdit_Click】— Nút "sửa nhân vật": ghi toàn bộ dữ liệu từ form vào nhân vật online.
 	/// Chức năng: QueryCashShopCurrency trước để có số dư mới; gán từ textbox: ngân/đá (LuuDuLieuCash), level, nghề cấp,
 	/// kinh nghiệm, 武勋, 历练, bản đồ, chính tà, tiền, điểm vũ công thăng thiên, 神女, chuyển sinh (+3 chỉ số cộng thêm),
-	/// tỉ lệ chí mạng, giết/chết, tiền 2 kho, TitlePoints/玫瑰, 固定伤害, tỉ lệ cường hóa, nạp tích lũy, 游戏安全码 (lưu riêng
+	/// tỉ lệ chí mạng, giết/chết, tiền 2 kho, TitlePoints/玫瑰, 固定伤害, tỉ lệ cường hóa, nạp tích lũy, GameSecurityCode (lưu riêng
 	/// qua xxjhClass.保存安全码数据 nếu đổi); sau đó LuuDuLieuNhanVat + cập nhật client (UpdateMoneyAndWeight,
 	/// UpdateExperienceAndTraining, UpdateSkillsAndStatus, 更新人物数据, UpdateHealthManaSp).
 	/// Liên quan: 查看玩家信息 (đọc/ghi cùng bộ textbox), Players.LuuDuLieuNhanVat, xxjhClass.保存安全码数据.
@@ -1684,11 +1684,11 @@ public class xWSXB : Form
 				players.FixedDamage = int.Parse(textBox19.Text);
 				players.GMTool_XacSuat_CuongHoa_HopThanh = double.Parse(textBox20.Text);
 				players.NapTichLuy = int.Parse(textBox21.Text);
-				if (players.游戏安全码 != textBox22.Text)
+				if (players.GameSecurityCode != textBox22.Text)
 				{
 					xxjhClass.SaveAccountSecurityCode(players.Userid, textBox22.Text.Trim());
 				}
-				players.游戏安全码 = textBox22.Text;
+				players.GameSecurityCode = textBox22.Text;
 				players.LuuDuLieuNhanVat();
 				players.UpdateMoneyAndWeight();
 				players.UpdateExperienceAndTraining();

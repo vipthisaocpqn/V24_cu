@@ -1290,7 +1290,7 @@ public class NpcClass : IDisposable
 						}
 					}
 					num = 14;
-					if (value.中级附魂_移星 != 0 && (double)xNG.Next(1, 100) <= (double)value.中级附魂_移星)
+					if (value.MidSoulStarShift != 0 && (double)xNG.Next(1, 100) <= (double)value.MidSoulStarShift)
 					{
 						num3 = 0;
 					}
@@ -1322,7 +1322,7 @@ public class NpcClass : IDisposable
 							num3 = 0;
 						}
 					}
-					if (value.中级附魂_护体 != 0 && xNG.Next(1, 100) <= value.中级附魂_护体)
+					if (value.MidSoulProtection != 0 && xNG.Next(1, 100) <= value.MidSoulProtection)
 					{
 						value.显示大字(value.ID_ToanServerCuaNhanVat, 406);
 						value.NhanVat_MP += num3;
@@ -1353,7 +1353,7 @@ public class NpcClass : IDisposable
 							}
 							num = 16;
 						}
-						if (value.中级附魂_混元 != 0 && xNG.Next(1, 100) <= value.中级附魂_混元)
+						if (value.MidSoulHarmony != 0 && xNG.Next(1, 100) <= value.MidSoulHarmony)
 						{
 							num6 = (int)((double)num6 * 0.5);
 						}
@@ -1381,7 +1381,7 @@ public class NpcClass : IDisposable
 						{
 							if ((double)xNG.Next(1, 110) <= value.刺_三花聚顶)
 							{
-								value.刺_连消带打数量 = (double)num6 * value.刺_连消带打;
+								value.ChainStrikeAmount = (double)num6 * value.刺_连消带打;
 								num6 = 0;
 							}
 							if ((double)xNG.Next(1, 110) <= value.刺_升天一气功_夜魔缠身)
@@ -3219,7 +3219,7 @@ public class NpcClass : IDisposable
 							{
 								num13 *= num20;
 							}
-							if (value3.中级附魂_奇缘 != 0 && (double)xNG.Next(1, 100) <= (double)value3.中级附魂_奇缘)
+							if (value3.MidSoulDestiny != 0 && (double)xNG.Next(1, 100) <= (double)value3.MidSoulDestiny)
 							{
 								num12 *= 2.0;
 								value3.显示大字(value3.ID_ToanServerCuaNhanVat, 403);
@@ -3424,7 +3424,7 @@ public class NpcClass : IDisposable
 				{
 					num27 *= num32;
 				}
-				if (player.中级附魂_奇缘 != 0 && (double)xNG.Next(1, 100) <= (double)player.中级附魂_奇缘)
+				if (player.MidSoulDestiny != 0 && (double)xNG.Next(1, 100) <= (double)player.MidSoulDestiny)
 				{
 					num26 *= 2.0;
 					player.显示大字(player.ID_ToanServerCuaNhanVat, 403);

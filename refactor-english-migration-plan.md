@@ -5640,6 +5640,11 @@ Exit criteria:
 - Scope: migrated callers for 20 trade/store/combat/session state properties to the existing English canonical accessors.
 - Compatibility: preserved Chinese backing fields and accessors; preserved group, inventory, timer, item, packet and Lua behavior.
 - Verification: audited caller residue, substring collisions (`组队id`, `玫瑰称号积分`, `是否开启打坐打怪`), overloads and paired Debug|x86 builds.
+### GS PlayersBes movement/effect state caller canonicalization I
+
+- Scope: migrated callers for 19 movement, combat-effect, soul-enhancement and defense state properties to existing English canonical accessors.
+- Compatibility: preserved Chinese backing fields/accessors and gameplay values; preserved packet, SQL/schema and Lua surfaces.
+- Verification: audited caller residue, substring collisions, overloads and paired Debug|x86 builds.
 ### LoginServer ticket red-text state canonicalization I
 
 - Scope: introduced English canonical storage/property `TicketRedTextEnabled` and migrated all four LoginServer runtime callers.
