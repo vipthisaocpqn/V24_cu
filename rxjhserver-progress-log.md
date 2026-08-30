@@ -3249,3 +3249,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Audited remaining Chinese parameters in GS/LS connection, authentication, character and hand-off surfaces; no safe LoginServer batch of 20+ English public methods was found without touching protocol/data types.
 - Preserved Chinese API, packet payload/opcode/length/read-write state, SQL/schema and Lua/reflection surfaces; avoided unrelated dirty files.
 - Verification: GS and LoginServer Debug|x86 builds passed with exit code 0.
+### Entry 119 - Batch DZ
+- Replaced 24 generic GS World comments with Vietnamese business comments for reward, event, configuration and legacy-wrapper methods.
+- Preserved implementation, parameters, Chinese compatibility names, protocol/data, SQL/schema and Lua/reflection surfaces; audit found no generic comment remaining in the batch.
+- Verification: `git diff --check` passed; GS and LoginServer Debug|x86 builds passed with exit code 0.

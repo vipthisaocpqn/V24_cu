@@ -3507,3 +3507,4 @@ Batch DV: documented 20 existing GS World English canonical aliases for gameplay
 Batch DW: documented 20 existing GS World English canonical aliases for progression, quests, events and experience thresholds; no implementation or compatibility surface changed.
 Batch DX: documented 22 existing GS World English canonical aliases for experience, timed-PK and offline-hunt configuration; no implementation or compatibility surface changed.
 Batch DY: audited GS/LS connection/authentication/character/hand-off parameter residue; no safe 20+ method batch was changed, and no protocol/data type was renamed. GS and LoginServer Debug|x86 builds passed.
+Batch DZ: normalized 24 GS World business comments around English canonical methods and Chinese compatibility wrappers; no implementation, packet/protocol, SQL/schema or Lua/API surface changed. Comment, wrapper-direction and paired-build audits passed.

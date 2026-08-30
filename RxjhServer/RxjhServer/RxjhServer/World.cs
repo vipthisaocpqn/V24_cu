@@ -7058,7 +7058,7 @@ public class World
     }
 
     // Nạp bảng phần thưởng hoạt động đại loạn đấu.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+    // Nghiệp vụ: nạp bảng phần thưởng hoạt động đại loạn đấu.
     public void InitializeBattleRoyaleRewardData()
     {
         DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  大乱斗奖励", "PublicDb");
@@ -7722,7 +7722,7 @@ public class World
     }
 
     // Nạp danh sách mã đổi thưởng hợp lệ.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+    // Nghiệp vụ: nạp danh sách mã đổi thưởng hợp lệ.
     public static void InitializeRedemptionCodeData()
     {
         DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  兑换记录 ", "GameLog");
@@ -7760,7 +7760,7 @@ public class World
     }
 
     // Nạp danh sách mã đổi thưởng bổ sung.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+    // Nghiệp vụ: nạp danh sách mã đổi thưởng bổ sung.
     public void InitializeAdditionalRedemptionCodeData()
     {
         DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  兑换记录 ", "GameLog");
@@ -10924,7 +10924,7 @@ public class World
     // wrapper tương thích cho caller legacy khởi động thi đấu tính điểm.
     public void 开启比武泡点() => StartTournamentPointEvent();
     // wrapper tương thích cho caller legacy khởi động đại loạn đấu.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+    // Nghiệp vụ: chuyển lời gọi legacy sang bộ khởi động hoạt động đại loạn đấu.
     public void 开启大乱斗() => StartBattleRoyaleEvent();
     // wrapper tương thích cho caller legacy khởi động chiến tranh thế lực.
     public void 开启势力战() => StartFactionBattleEvent();
@@ -10935,7 +10935,7 @@ public class World
     // wrapper tương thích cho caller legacy khởi động công thành chiến.
     public void 开启攻城战() => StartSiegeWarEvent();
     // wrapper tương thích cho caller legacy khởi động mưa lì xì.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+    // Nghiệp vụ: chuyển lời gọi legacy sang bộ khởi động mưa lì xì.
     public void 开启红包雨() => StartRedEnvelopeRainEvent();
     // wrapper tương thích cho caller legacy khởi động hoạt động xác suất tuần.
     public void 概率周活动() => StartWeeklyChanceEvent();
@@ -10952,17 +10952,17 @@ public class World
     // wrapper tương thích cho caller legacy chạy hệ thống BOSS ngẫu nhiên.
     public static void 随机BOSS系统() => xunRandomBossSystem();
     // wrapper tương thích cho caller legacy phát thưởng phụ bản.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+    // Nghiệp vụ: chuyển lời gọi legacy sang bộ trao thưởng phụ bản thảo phạt.
     public static void 讨伐发奖励() => GrantExpeditionRewards();
     // wrapper tương thích cho caller legacy cập nhật ranking.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+    // Nghiệp vụ: chuyển lời gọi legacy sang bộ làm mới toàn bộ bảng xếp hạng.
     public static void 更新所有排行数据() => RefreshAllRankingData();
     // wrapper tương thích cho caller legacy trao danh hiệu Đại Võ Thánh.
     public static void 发送全服大武圣称号获得消息(string name, int zx) => BroadcastGrandMartialTitleAward(name, zx);
     // wrapper tương thích cho caller legacy trao danh hiệu võ huân.
     public static void 发送全服武勋称号获得消息(string name, int zx) => BroadcastMartialMeritTitleAward(name, zx);
     // wrapper tương thích cho caller legacy tính kết quả cược.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+    // Nghiệp vụ: chuyển lời gọi legacy sang bộ tính kết quả cược.
     public static int 计算玩家下注结果(int score1, int score2, int matchCode) => CalculatePlayerBetResult(score1, score2, matchCode);
     // wrapper tương thích cho caller legacy xóa quái vật event.
     public static void 删除指定地图指定类型怪物(int mapId, int monsterSystemId) => xemoveEventMonstersByMapAndType(mapId, monsterSystemId);
@@ -10971,15 +10971,15 @@ public class World
     // wrapper tương thích cho caller legacy xử lý quái vật phụ bản boss.
     public void boss活动副本怪物() => ProcessBossActivityInstanceMonsters();
     // wrapper tương thích cho caller legacy nạp dữ liệu tẩy luyện trang bị.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+    // Nghiệp vụ: chuyển lời gọi legacy sang bộ nạp dữ liệu tẩy luyện trang bị.
     public void 加载装备洗髓() => LoadEquipmentRerollData();
     // wrapper tương thích cho caller legacy nạp dữ liệu trang bị rơi đầu tiên.
     public void 加载装备首爆() => LoadFirstDropEquipmentData();
     // wrapper tương thích cho caller legacy nạp vùng an toàn.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+    // Nghiệp vụ: chuyển lời gọi legacy sang bộ nạp vùng an toàn.
     public void 安全地图区域() => LoadSafeMapRegions();
     // wrapper tương thích cho caller legacy nạp danh hiệu tích lũy.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+    // Nghiệp vụ: chuyển lời gọi legacy sang bộ nạp danh hiệu tích lũy nạp tiền.
     public void 加载累计充值称号() => LoadCumulativeRechargeTitles();
     // wrapper tương thích cho caller legacy nạp lượt chiến trường thế lực.
     public static void 加载势力战场次() => LoadFactionBattleRounds();
@@ -10988,7 +10988,7 @@ public class World
     // wrapper tương thích cho caller legacy kiểm tra cấu hình database.
     public static bool 检查数据库配置() => ValidateDatabaseConfiguration();
     // wrapper tương thích cho caller legacy nạp dữ liệu thu hồi item.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+    // Nghiệp vụ: chuyển lời gọi legacy sang bộ nạp dữ liệu thu hồi item.
     public void 加载物品回收() => LoadItemRecoveryData();
     // wrapper tương thích cho caller legacy nạp vũ khí hero.
     public void 加载英雄职业武器() => LoadHeroClassWeaponData();
@@ -11049,29 +11049,29 @@ public class World
     // Nghiệp vụ: nạp cấu hình bản đồ vượt ải.
     public void LoadChallengeMapConfiguration() => InitializeChallengeMapData();
     // Nghiệp vụ: nạp phần thưởng theo cấp nhân vật.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+    // Nghiệp vụ: nạp phần thưởng theo cấp nhân vật cho hoạt động chính.
     public void LoadLevelRewards() => InitializeLevelRewardData();
     // Nghiệp vụ: nạp phần thưởng cấp độ dành cho robot.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+    // Nghiệp vụ: nạp phần thưởng cấp độ dành riêng cho robot hoặc nhân vật giả.
     public void LoadRobotLevelRewards() => InitializeRobotLevelRewardData();
     // Nạp phần thưởng tích điểm thi đấu.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+    // Nghiệp vụ: nạp phần thưởng tích điểm từ hoạt động thi đấu.
     public void LoadTournamentPointRewards() => InitializeTournamentPointRewardData();
     // Chinese wrapper tương thích cho cấu hình khu an toàn.
     public void Set安全区() => InitializeSafeZoneData();
     // Chinese wrapper tương thích cho cấu hình bản đồ vượt ải.
     public void Set冲关地图() => InitializeChallengeMapData();
     // Chinese wrapper tương thích cho bảng phần thưởng theo cấp.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+    // Nghiệp vụ: chuyển lời gọi legacy sang bộ nạp phần thưởng theo cấp.
     public void Set等级奖励() => InitializeLevelRewardData();
     // Chinese wrapper tương thích cho phần thưởng robot.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+    // Nghiệp vụ: chuyển lời gọi legacy sang bộ nạp phần thưởng cho robot.
     public void Set假人等级奖励() => InitializeRobotLevelRewardData();
     // Chinese wrapper tương thích cho phần thưởng tích điểm thi đấu.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+    // Nghiệp vụ: chuyển lời gọi legacy sang bộ nạp phần thưởng tích điểm thi đấu.
     public void Set比武泡点奖励() => InitializeTournamentPointRewardData();
     // Nạp phần thưởng hoạt động đại loạn đấu.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+    // Nghiệp vụ: nạp phần thưởng của hoạt động đại loạn đấu.
     public void LoadBattleRoyaleRewards() => InitializeBattleRoyaleRewardData();
     // Nạp bảng thuộc tính đá cường hóa.
     public void LoadStoneAttributeConfiguration() => InitializeStoneAttributeData();
@@ -11082,7 +11082,7 @@ public class World
     // Nạp cấu hình đổi thần khí.
     public void LoadArtifactExchangeConfiguration() => InitializeArtifactExchangeData();
     // Chinese wrapper tương thích cho phần thưởng đại loạn đấu.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+    // Nghiệp vụ: chuyển lời gọi legacy sang bộ nạp phần thưởng đại loạn đấu.
     public void Set大乱斗奖励() => InitializeBattleRoyaleRewardData();
     // Chinese wrapper tương thích cho thuộc tính đá cường hóa.
     public void Set石头属性() => InitializeStoneAttributeData();
@@ -11101,10 +11101,10 @@ public class World
     // Nạp cấu hình di chuyển khu biệt thự.
     public static void LoadVillaMovementConfiguration() => InitializeVillaMovementData();
     // Nạp danh sách mã đổi thưởng.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+    // Nghiệp vụ: nạp danh sách mã đổi thưởng từ dữ liệu máy chủ.
     public static void LoadRedemptionCodes() => InitializeRedemptionCodeData();
     // Nạp cấu hình mã đổi thưởng bổ sung.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+    // Nghiệp vụ: nạp các mã đổi thưởng bổ sung cho hệ thống quà tặng.
     public void LoadAdditionalRedemptionCodes() => InitializeAdditionalRedemptionCodeData();
     // Nạp công thức chế tạo vật phẩm.
     public void LoadCraftingItemConfiguration() => InitializeCraftingItemData();
@@ -11125,10 +11125,10 @@ public class World
     // Chinese wrapper tương thích cho dữ liệu di chuyển khu biệt thự.
     public static void Set别墅移动() => InitializeVillaMovementData();
     // Chinese wrapper tương thích cho mã đổi thưởng.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+    // Nghiệp vụ: chuyển lời gọi legacy sang bộ nạp mã đổi thưởng.
     public static void Set兑换码() => InitializeRedemptionCodeData();
     // Chinese wrapper tương thích cho mã đổi thưởng bổ sung.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+    // Nghiệp vụ: chuyển lời gọi legacy sang bộ nạp mã đổi thưởng bổ sung.
     public void Set兑换码1() => InitializeAdditionalRedemptionCodeData();
     // Chinese wrapper tương thích cho dữ liệu chế tạo vật phẩm.
     public void Set制作物品() => InitializeCraftingItemData();

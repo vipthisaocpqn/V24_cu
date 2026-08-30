@@ -6723,3 +6723,8 @@ Exit criteria:
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.
 - Compatibility: retained `交易人` as a `wrapper tương thích`; preserved partner references, trade state, packet/protocol, SQL/schema and Lua surfaces.
 - Verification: audited nested trade receiver resolution, null/lifecycle behavior and wrapper direction; paired GS/LS Debug|x86 builds passed.
+
+## Batch DZ: GS World business comment normalization
+- Scope: replaced 24 generic comments around English canonical world/event/reward/configuration methods and their Chinese compatibility wrappers with Vietnamese business descriptions.
+- Compatibility: no method body, parameter, configuration key, packet/protocol, SQL/schema or Lua/API surface changed; wrapper direction remains one-way to English canonical methods.
+- Verification: checked comment placement, wrapper markers, recursion/collision residue and `git diff --check`; paired GS/LS Debug|x86 builds passed.
