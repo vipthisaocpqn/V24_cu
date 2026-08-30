@@ -5369,3 +5369,8 @@ Exit criteria:
 - Scope: redirected 11 English `playerS` hand-off/session properties to their existing English backing fields instead of routing through Chinese properties.
 - Compatibility: Chinese properties remain available as wrappers over the same storage; protocol command strings, hand-off field ordering, payload values, SQL/schema and Lua exports are unchanged.
 - Verification: property mapping, alias recursion, collision and paired Debug|x86 builds passed.
+### LoginServer hand-off English property storage II
+
+- Scope: redirected seven additional English session aliases for account, character, logout, offline, switching and packet-switch state to English backing fields.
+- Compatibility: Chinese properties remain available over the same state; protocol command strings and hand-off payload ordering/values are unchanged.
+- Verification: alias recursion, overload/collision and paired Debug|x86 builds passed.

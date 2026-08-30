@@ -216,15 +216,15 @@ namespace loginServer
 
 		// Nghiệp vụ: English aliases cho state phiên, giữ field legacy làm backing state.
 		// Nghiệp vụ: trạng thái packet yêu cầu chuyển server của phiên người chơi.
-		public int PacketServerSwitch { get => 封包换线; set => 封包换线 = value; }
+		public int PacketServerSwitch { get => _封包换线; set => _封包换线 = value; }
 		// Nghiệp vụ: tên nhân vật/tài khoản dùng trong các bước hand-off.
-		public string UserName { get => UserNmae; set => UserNmae = value; }
+		public string UserName { get => userName; set => userName = value; }
 		// Nghiệp vụ: định danh tài khoản dùng xuyên suốt phiên LoginServer.
-		public string AccountId { get => UserId; set => UserId = value; }
+		public string AccountId { get => userId; set => userId = value; }
 		// Nghiệp vụ: thời điểm bắt đầu phiên để tính timeout hoạt động.
 		public DateTime SessionStartTime { get => time; set => time = value; }
 		// Nghiệp vụ: xác định phiên đã đăng xuất hoặc đóng hay chưa.
-		public bool IsLoggedOut { get => LoginOut; set => LoginOut = value; }
+		public bool IsLoggedOut { get => _loginout; set => _loginout = value; }
 		// Nghiệp vụ: trạng thái luyện công offline của người chơi.
 		public string OfflineTraining { get => _offlineTraining; set => _offlineTraining = value; }
 		// Nghiệp vụ: cờ phiên đang thực hiện chuyển server.
@@ -740,11 +740,11 @@ namespace loginServer
 		// Nghiệp vụ: liên kết tài khoản gốc với nhân vật đang hand-off.
 		public string BoundAccount { get => _boundAccount; set => _boundAccount = value; }
 		// Nghiệp vụ: lưu trạng thái treo máy/offline của phiên người chơi.
-		public string OfflineMode { get => 离线挂机; set => 离线挂机 = value; }
+		public string OfflineMode { get => _offlineTraining; set => _offlineTraining = value; }
 		// Nghiệp vụ: lưu trạng thái đang chuyển server của phiên hand-off.
-		public int ServerSwitchState { get => 换线中; set => 换线中 = value; }
+		public int ServerSwitchState { get => _isServerSwitching; set => _isServerSwitching = value; }
 		// Nghiệp vụ: lưu cờ packet chuyển server theo hợp đồng giao tiếp hiện hữu.
-		public int PacketServerSwitchFlag { get => 封包换线; set => 封包换线 = value; }
+		public int PacketServerSwitchFlag { get => _封包换线; set => _封包换线 = value; }
 
 		// wrapper tương thích cho caller legacy bắt đầu chuyển line.
 		// wrapper tương thích cho API bắt đầu chuyển line legacy.
