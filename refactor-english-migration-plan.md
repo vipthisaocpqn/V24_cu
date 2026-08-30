@@ -5595,6 +5595,11 @@ Exit criteria:
 - Scope: renamed preparation/battle timers and deadlines in `帮派战_血战`; renamed preparation, round, break and end timers/deadlines in `武林血战`, with Vietnamese comments beside every new English field.
 - Compatibility: retained Chinese public callback wrappers, callback names, timer intervals/order, event messages, packet/protocol, SQL/schema and Lua exports.
 - Verification: audited wrapper direction, string preservation, substring collisions, timer disposal lifecycle and paired Debug|x86 builds.
+### GS Players crafting cost state canonicalization I
+
+- Scope: renamed internal crafting fee and Wuhuang currency state to `_craftFee` and `_craftCurrency`, migrating all crafting and upgrade callers.
+- Compatibility: preserved crafting packet methods, item IDs, currency semantics, SQL/schema and Lua exports.
+- Verification: audited exact-symbol residue, caller mapping, substring collisions, money/currency deduction paths and paired Debug|x86 builds.
 ### LoginServer ticket red-text state canonicalization I
 
 - Scope: introduced English canonical storage/property `TicketRedTextEnabled` and migrated all four LoginServer runtime callers.

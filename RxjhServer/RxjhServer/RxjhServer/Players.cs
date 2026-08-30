@@ -222,9 +222,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
 	public int 元宝合成开关;
 
-	private int 合成手续费;
+	// Nghiệp vụ: lưu phí tiền mặt cần trừ khi chế tạo hoặc nâng cấp vật phẩm.
+	private int _craftFee;
 
-	private int 合成武皇通币;
+	// Nghiệp vụ: lưu số Võ Hoàng thông币 cần trừ khi nâng cấp trang bị PVP.
+	private int _craftCurrency;
 
 	private float previousCoordinateX;
 
@@ -16852,15 +16854,15 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							合成物品表.Clear();
 							UnlockCraftingSystem();
 							GoldIngotSynthesisEnabled = 0;
-							合成手续费 = 0;
-							合成武皇通币 = 0;
+							_craftFee = 0;
+							_craftCurrency = 0;
 							goto end_IL_1239;
 							IL_1f13:
 							HcItimesClass hcItimesClass115;
 							TuiOTrangBi[hcItimesClass115.位置].锁定 = false;
 							ItmeClass value68;
 							xxjhClass.RecordItemSynthesis(base.Userid, base.UserName, value68.ItmeNAME, num, "强化", "成功", TuiOTrangBi[hcItimesClass115.位置], World.MaPhanKhu);
-							SendCraftingPrompt(num, 1, 合成手续费, TuiOTrangBi[hcItimesClass115.位置]);
+							SendCraftingPrompt(num, 1, _craftFee, TuiOTrangBi[hcItimesClass115.位置]);
 							goto IL_260c;
 							IL_21e7:
 							int num81;
@@ -16929,7 +16931,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								合成物品表.Clear();
 								return;
 							}
-							if (合成武皇通币 > 0 && 合成武皇通币 > base.Player_Whtb)
+							if (_craftCurrency > 0 && _craftCurrency > base.Player_Whtb)
 							{
 								SendSystemMessage("PVP装备需要武皇通币不够，无法强化");
 								SendCraftingPrompt(num, 4, 0, TuiOTrangBi[hcItimesClass114.位置]);
@@ -17013,26 +17015,26 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 									return;
 								}
 							}
-							if (合成手续费 > 0)
+							if (_craftFee > 0)
 							{
-								if (base.Player_Money < 合成手续费)
+								if (base.Player_Money < _craftFee)
 								{
 									SendCraftingPrompt(11, 4, 0, TuiOTrangBi[hcItimesClass115.位置]);
 									合成物品表.Clear();
 									return;
 								}
-								base.Player_Money -= 合成手续费;
+								base.Player_Money -= _craftFee;
 								UpdateMoneyAndWeight();
 							}
-							if (合成武皇通币 > 0)
+							if (_craftCurrency > 0)
 							{
-								if (base.Player_Whtb < 合成武皇通币)
+								if (base.Player_Whtb < _craftCurrency)
 								{
 									SendCraftingPrompt(21, 4, 0, TuiOTrangBi[hcItimesClass115.位置]);
 									合成物品表.Clear();
 									return;
 								}
-								base.Player_Whtb -= 合成武皇通币;
+								base.Player_Whtb -= _craftCurrency;
 								UpdateSkillsAndStatus();
 							}
 							double num82 = xNG.Next(1, 100);
@@ -17114,7 +17116,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							}
 							if (flag9)
 							{
-								SendCraftingPrompt(num, 0, 合成手续费, TuiOTrangBi[hcItimesClass115.位置]);
+								SendCraftingPrompt(num, 0, _craftFee, TuiOTrangBi[hcItimesClass115.位置]);
 								xemoveItem(hcItimesClass115.位置, 1);
 								AddItem(hcItimesClass115.物品全局ID, hcItimesClass115.物品id, hcItimesClass115.位置, hcItimesClass115.物品数量, new byte[60]);
 								SendSystemMessage("英雄职业武器强化失败,武器保留.强化合成属性清空");
@@ -17298,7 +17300,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							AddItem(hcItimesClass115.物品全局ID, hcItimesClass115.物品id, hcItimesClass115.位置, hcItimesClass115.物品数量, hcItimesClass115.物品属性);
 							goto IL_1f13;
 							IL_25a7:
-							SendCraftingPrompt(num, 0, 合成手续费, TuiOTrangBi[hcItimesClass115.位置]);
+							SendCraftingPrompt(num, 0, _craftFee, TuiOTrangBi[hcItimesClass115.位置]);
 							xxjhClass.RecordItemSynthesis(base.Userid, base.UserName, value68.ItmeNAME, num, "强化", "失败", TuiOTrangBi[hcItimesClass115.位置], World.MaPhanKhu);
 							xemoveItem(hcItimesClass115.位置, 1);
 							goto IL_260c;
@@ -17350,22 +17352,22 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								}
 								if (TuiOTrangBi[num2].FLD_强化数量 < 15)
 								{
-									int 钱数2 = (合成手续费 = CalculateCraftingEnhancementCost(value61, num2, num));
+									int 钱数2 = (_craftFee = CalculateCraftingEnhancementCost(value61, num2, num));
 									int num75 = CalculateWuhuangCoinEnhancementCost(value61, num2, num);
 									if (value61.FLD_NJ == 1000)
 									{
-										合成武皇通币 = num75;
+										_craftCurrency = num75;
 									}
 									else
 									{
-										合成武皇通币 = 0;
+										_craftCurrency = 0;
 									}
 									HcItimesClass hcItimesClass106 = new HcItimesClass();
 									hcItimesClass106.位置 = num2;
 									hcItimesClass106.物品 = TuiOTrangBi[num2].物品_byte;
 									TuiOTrangBi[num2].锁定 = true;
 									合成物品表.TryAdd(1, hcItimesClass106);
-									SendCraftingWuhuangCoinRequirement(num, 1, 钱数2, 合成武皇通币, TuiOTrangBi[num2]);
+									SendCraftingWuhuangCoinRequirement(num, 1, 钱数2, _craftCurrency, TuiOTrangBi[num2]);
 								}
 								else
 								{
@@ -17670,26 +17672,26 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 									合成物品表.Clear();
 									return;
 								}
-								if (合成手续费 > 0)
+								if (_craftFee > 0)
 								{
-									if (base.Player_Money < 合成手续费)
+									if (base.Player_Money < _craftFee)
 									{
 										SendCraftingPrompt(11, 4, 0, TuiOTrangBi[hcItimesClass147.位置]);
 										合成物品表.Clear();
 										return;
 									}
-									base.Player_Money -= 合成手续费;
+									base.Player_Money -= _craftFee;
 									UpdateMoneyAndWeight();
 								}
-								if (合成武皇通币 > 0)
+								if (_craftCurrency > 0)
 								{
-									if (base.Player_Whtb < 合成武皇通币)
+									if (base.Player_Whtb < _craftCurrency)
 									{
 										SendCraftingPrompt(21, 4, 0, TuiOTrangBi[hcItimesClass147.位置]);
 										合成物品表.Clear();
 										return;
 									}
-									base.Player_Whtb -= 合成武皇通币;
+									base.Player_Whtb -= _craftCurrency;
 									UpdateSkillsAndStatus();
 								}
 								double num102 = xNG.Next(1, 80);
@@ -17794,12 +17796,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 										hcItimesClass147.ConfigureAttributes();
 									}
 									xxjhClass.RecordItemSynthesis(base.Userid, base.UserName, value104.ItmeNAME, num, "合成", "成功", TuiOTrangBi[hcItimesClass147.位置], World.MaPhanKhu);
-									SendCraftingPrompt(num, 1, 合成手续费, TuiOTrangBi[hcItimesClass147.位置]);
+									SendCraftingPrompt(num, 1, _craftFee, TuiOTrangBi[hcItimesClass147.位置]);
 								}
 								else
 								{
 									xxjhClass.RecordItemSynthesis(base.Userid, base.UserName, value104.ItmeNAME, num, "合成", "失败", TuiOTrangBi[hcItimesClass147.位置], World.MaPhanKhu);
-									SendCraftingPrompt(num, 0, 合成手续费, TuiOTrangBi[hcItimesClass147.位置]);
+									SendCraftingPrompt(num, 0, _craftFee, TuiOTrangBi[hcItimesClass147.位置]);
 								}
 								xemoveItem(hcItimesClass148.位置, 1);
 								if (hcItimesClass149 != null)
@@ -17855,8 +17857,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							合成物品表.Clear();
 							UnlockCraftingSystem();
 							GoldIngotSynthesisEnabled = 0;
-							合成手续费 = 0;
-							合成武皇通币 = 0;
+							_craftFee = 0;
+							_craftCurrency = 0;
 							end_IL_2f8a:;
 						}
 						catch (Exception ex96)
@@ -17900,22 +17902,22 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								}
 								else if (!合成物品表.ContainsKey(1))
 								{
-									int 钱数4 = (合成手续费 = CalculateCraftingEnhancementCost(value103, num2, num));
+									int 钱数4 = (_craftFee = CalculateCraftingEnhancementCost(value103, num2, num));
 									int num101 = CalculateWuhuangCoinEnhancementCost(value103, num2, num);
 									if (value103.FLD_NJ == 1000)
 									{
-										合成武皇通币 = num101;
+										_craftCurrency = num101;
 									}
 									else
 									{
-										合成武皇通币 = 0;
+										_craftCurrency = 0;
 									}
 									HcItimesClass hcItimesClass146 = new HcItimesClass();
 									hcItimesClass146.位置 = num2;
 									hcItimesClass146.物品 = TuiOTrangBi[num2].物品_byte;
 									TuiOTrangBi[num2].锁定 = true;
 									合成物品表.TryAdd(1, hcItimesClass146);
-									SendCraftingWuhuangCoinRequirement(num, 1, 钱数4, 合成武皇通币, TuiOTrangBi[num2]);
+									SendCraftingWuhuangCoinRequirement(num, 1, 钱数4, _craftCurrency, TuiOTrangBi[num2]);
 								}
 							}
 							else
@@ -18716,7 +18718,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							TuiOTrangBi[hcItimesClass100.位置].锁定 = false;
 							ItmeClass value60;
 							xxjhClass.RecordItemSynthesis(base.Userid, base.UserName, value60.ItmeNAME, num, TuiOTrangBi[BitConverter.ToInt32(array17, 0)].GetItemName(), "成功", TuiOTrangBi[hcItimesClass100.位置], World.MaPhanKhu);
-							SendCraftingPrompt(num, 1, 合成手续费, TuiOTrangBi[hcItimesClass100.位置]);
+							SendCraftingPrompt(num, 1, _craftFee, TuiOTrangBi[hcItimesClass100.位置]);
 							goto IL_8fd5;
 							IL_8fd5:
 							HcItimesClass hcItimesClass101;
@@ -18736,13 +18738,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							{
 								xemoveItem(hcItimesClass104.位置, 1);
 							}
-							base.Player_Money -= 合成手续费;
+							base.Player_Money -= _craftFee;
 							UpdateMoneyAndWeight();
 							合成物品表.Clear();
 							UnlockCraftingSystem();
 							GoldIngotSynthesisEnabled = 0;
 							打开仓库中 = false;
-							合成手续费 = 0;
+							_craftFee = 0;
 							goto end_IL_60d4;
 							IL_847e:
 							xemoveItem(hcItimesClass100.位置, 1);
@@ -19123,7 +19125,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 										return;
 									}
 								}
-								if (合成手续费 > 0 && base.Player_Money < 合成手续费)
+								if (_craftFee > 0 && base.Player_Money < _craftFee)
 								{
 									SendCraftingPrompt(11, 4, 0, TuiOTrangBi[hcItimesClass100.位置]);
 									合成物品表.Clear();
@@ -19608,7 +19610,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 									AddItem(hcItimesClass100.物品全局ID, hcItimesClass100.物品id, hcItimesClass100.位置, hcItimesClass100.物品数量, hcItimesClass100.物品属性);
 									break;
 								}
-								SendCraftingPrompt(num, 0, 合成手续费, TuiOTrangBi[hcItimesClass100.位置]);
+								SendCraftingPrompt(num, 0, _craftFee, TuiOTrangBi[hcItimesClass100.位置]);
 								xemoveItem(BitConverter.ToInt32(array17, 0), 1);
 								goto IL_8fd5;
 							}
@@ -19860,7 +19862,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								SendCraftingPrompt(num, 5, 0, TuiOTrangBi[num2]);
 								break;
 							}
-							int 钱数3 = (合成手续费 = CalculateCraftingEnhancementCost(value94, num2, num));
+							int 钱数3 = (_craftFee = CalculateCraftingEnhancementCost(value94, num2, num));
 							HcItimesClass hcItimesClass137 = new HcItimesClass();
 							hcItimesClass137.位置 = num2;
 							hcItimesClass137.物品 = TuiOTrangBi[num2].物品_byte;
@@ -20816,13 +20818,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								{
 									goto IL_d1c5;
 								}
-								if (合成手续费 <= 0)
+								if (_craftFee <= 0)
 								{
 									goto IL_d2e1;
 								}
-								if (base.Player_Money >= 合成手续费)
+								if (base.Player_Money >= _craftFee)
 								{
-									base.Player_Money -= 合成手续费;
+									base.Player_Money -= _craftFee;
 									UpdateMoneyAndWeight();
 									goto IL_d2e1;
 								}
@@ -20860,15 +20862,15 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							}
 							goto end_IL_cf52;
 							IL_d2e1:
-							if (合成武皇通币 > 0)
+							if (_craftCurrency > 0)
 							{
-								if (base.Player_Whtb < 合成武皇通币)
+								if (base.Player_Whtb < _craftCurrency)
 								{
 									SendCraftingPrompt(21, 4, 0, TuiOTrangBi[hcItimesClass153.位置]);
 									合成物品表.Clear();
 									return;
 								}
-								base.Player_Whtb -= 合成武皇通币;
+								base.Player_Whtb -= _craftCurrency;
 								UpdateSkillsAndStatus();
 							}
 							if (hcItimesClass153.强化数量 > 0)
@@ -20895,8 +20897,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							合成物品表.Clear();
 							UnlockCraftingSystem();
 							GoldIngotSynthesisEnabled = 0;
-							合成手续费 = 0;
-							合成武皇通币 = 0;
+							_craftFee = 0;
+							_craftCurrency = 0;
 							goto end_IL_cf52;
 							IL_d1c5:
 							string[] array33 = new string[5] { "合成系统 WGF BUG11[", null, null, null, null };
@@ -21529,15 +21531,15 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 										合成物品表.Clear();
 										break;
 									}
-									if (合成手续费 > 0)
+									if (_craftFee > 0)
 									{
-										if (base.Player_Money < 合成手续费)
+										if (base.Player_Money < _craftFee)
 										{
 											SendCraftingPrompt(11, 4, 0, TuiOTrangBi[hcItimesClass88.位置]);
 											合成物品表.Clear();
 											break;
 										}
-										base.Player_Money -= 合成手续费;
+										base.Player_Money -= _craftFee;
 										UpdateMoneyAndWeight();
 									}
 									double num67 = 0.0;
@@ -21723,15 +21725,15 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								}
 								if (World.Itme.TryGetValue(BitConverter.ToInt32(hcItimesClass92.物品id, 0), out var value56))
 								{
-									if (合成手续费 > 0)
+									if (_craftFee > 0)
 									{
-										if (base.Player_Money < 合成手续费)
+										if (base.Player_Money < _craftFee)
 										{
 											SendCraftingPrompt(11, 4, 0, TuiOTrangBi[hcItimesClass92.位置]);
 											合成物品表.Clear();
 											break;
 										}
-										base.Player_Money -= 合成手续费;
+										base.Player_Money -= _craftFee;
 										UpdateMoneyAndWeight();
 									}
 									double num65 = 0.0;
@@ -21937,15 +21939,15 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								}
 								if (World.Itme.TryGetValue(BitConverter.ToInt32(hcItimesClass89.物品id, 0), out var value55))
 								{
-									if (合成手续费 > 0)
+									if (_craftFee > 0)
 									{
-										if (base.Player_Money < 合成手续费)
+										if (base.Player_Money < _craftFee)
 										{
 											SendCraftingPrompt(11, 4, 0, TuiOTrangBi[hcItimesClass89.位置]);
 											合成物品表.Clear();
 											break;
 										}
-										base.Player_Money -= 合成手续费;
+										base.Player_Money -= _craftFee;
 										UpdateMoneyAndWeight();
 									}
 									double num63 = 0.0;
@@ -22148,15 +22150,15 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 									}
 									if (World.Itme.TryGetValue(BitConverter.ToInt32(hcItimesClass85.物品id, 0), out var value54))
 									{
-										if (合成手续费 > 0)
+										if (_craftFee > 0)
 										{
-											if (base.Player_Money < 合成手续费)
+											if (base.Player_Money < _craftFee)
 											{
 												SendCraftingPrompt(11, 4, 0, TuiOTrangBi[hcItimesClass85.位置]);
 												合成物品表.Clear();
 												break;
 											}
-											base.Player_Money -= 合成手续费;
+											base.Player_Money -= _craftFee;
 											UpdateMoneyAndWeight();
 										}
 										double num61 = 0.0;
@@ -22308,7 +22310,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								合成物品表.Clear();
 								UnlockCraftingSystem();
 								GoldIngotSynthesisEnabled = 0;
-								合成手续费 = 0;
+								_craftFee = 0;
 								打开仓库中 = false;
 								break;
 								IL_10e3d:
@@ -22316,7 +22318,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								合成物品表.Clear();
 								UnlockCraftingSystem();
 								GoldIngotSynthesisEnabled = 0;
-								合成手续费 = 0;
+								_craftFee = 0;
 								打开仓库中 = false;
 								break;
 								IL_11a76:
@@ -22324,7 +22326,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								合成物品表.Clear();
 								UnlockCraftingSystem();
 								GoldIngotSynthesisEnabled = 0;
-								合成手续费 = 0;
+								_craftFee = 0;
 								打开仓库中 = false;
 								break;
 								IL_101b1:
@@ -22336,7 +22338,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								合成物品表.Clear();
 								UnlockCraftingSystem();
 								GoldIngotSynthesisEnabled = 0;
-								合成手续费 = 0;
+								_craftFee = 0;
 								打开仓库中 = false;
 								break;
 								IL_124f0:
@@ -22468,7 +22470,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 										{
 											钱数 = 10000000;
 										}
-										合成手续费 = 钱数;
+										_craftFee = 钱数;
 										HcItimesClass hcItimesClass81 = new HcItimesClass();
 										hcItimesClass81.位置 = num2;
 										hcItimesClass81.物品 = TuiOTrangBi[num2].物品_byte;
@@ -23577,7 +23579,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								num57 = 首饰升级取首饰(value53.FLD_xESIDE2, value53.FLD_PID, 0);
 								if (num57 == 0)
 								{
-									SendCraftingPrompt(num, 19, 合成手续费, TuiOTrangBi[hcItimesClass83.位置]);
+									SendCraftingPrompt(num, 19, _craftFee, TuiOTrangBi[hcItimesClass83.位置]);
 									xxjhClass.RecordItemSynthesis(base.Userid, base.UserName, value53.ItmeNAME, num, "首饰升级", "失败", TuiOTrangBi[hcItimesClass83.位置], World.MaPhanKhu);
 									合成物品表.Clear();
 									break;
@@ -23722,7 +23724,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								num88 = 首饰升级取首饰(value87.FLD_xESIDE2, value87.FLD_PID, 1);
 								if (num88 == 0)
 								{
-									SendCraftingPrompt(num, 29, 合成手续费, TuiOTrangBi[hcItimesClass9.位置]);
+									SendCraftingPrompt(num, 29, _craftFee, TuiOTrangBi[hcItimesClass9.位置]);
 									合成物品表.Clear();
 									break;
 								}
@@ -23744,7 +23746,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							num20 = 首饰升级取首饰(value87.FLD_xESIDE2, value87.FLD_PID, 1);
 							if (num20 == 0)
 							{
-								SendCraftingPrompt(num, 29, 合成手续费, TuiOTrangBi[hcItimesClass9.位置]);
+								SendCraftingPrompt(num, 29, _craftFee, TuiOTrangBi[hcItimesClass9.位置]);
 								合成物品表.Clear();
 								break;
 							}
@@ -25606,8 +25608,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							}
 							goto IL_1d0cb;
 							IL_1c345:
-							合成手续费 = 500000;
-							base.Player_Money -= 合成手续费;
+							_craftFee = 500000;
+							base.Player_Money -= _craftFee;
 							UpdateMoneyAndWeight();
 							hcItimesClass44 = null;
 							hcItimesClass45 = null;
@@ -25647,12 +25649,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							UnlockCraftingSystem();
 							GoldIngotSynthesisEnabled = 0;
 							打开仓库中 = true;
-							合成手续费 = 0;
+							_craftFee = 0;
 							goto end_IL_1c300;
 							IL_1ced8:
 							TuiOTrangBi[hcItimesClass44.位置].锁定 = false;
 							xxjhClass.RecordItemSynthesis(base.Userid, base.UserName, value32.ItmeNAME, num, "披风强化", "成功", TuiOTrangBi[hcItimesClass44.位置], World.MaPhanKhu);
-							SendCraftingPrompt(num, 1, 合成手续费, TuiOTrangBi[hcItimesClass44.位置]);
+							SendCraftingPrompt(num, 1, _craftFee, TuiOTrangBi[hcItimesClass44.位置]);
 							goto IL_1d130;
 							IL_1d05f:
 							xemoveItem(hcItimesClass44.位置, 1);
@@ -25660,7 +25662,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							goto IL_1d0b2;
 							IL_1d0cb:
 							xxjhClass.RecordItemSynthesis(base.Userid, base.UserName, value32.ItmeNAME, num, "披风强化", "失败", TuiOTrangBi[hcItimesClass44.位置], World.MaPhanKhu);
-							SendCraftingPrompt(num, 65513, 合成手续费, TuiOTrangBi[hcItimesClass44.位置]);
+							SendCraftingPrompt(num, 65513, _craftFee, TuiOTrangBi[hcItimesClass44.位置]);
 							goto IL_1d130;
 							end_IL_1c300:;
 						}
@@ -26090,14 +26092,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								AuditDiamondData(World.装备提真数量, 0, "提真");
 									break;
 								}
-								合成手续费 = 2000000;
-								if (合成手续费 <= 0)
+								_craftFee = 2000000;
+								if (_craftFee <= 0)
 								{
 									goto IL_1e7f4;
 								}
-								if (base.Player_Money >= 合成手续费)
+								if (base.Player_Money >= _craftFee)
 								{
-									base.Player_Money -= 合成手续费;
+									base.Player_Money -= _craftFee;
 									UpdateMoneyAndWeight();
 									goto IL_1e7f4;
 								}
@@ -26122,7 +26124,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							TuiOTrangBi[hcItimesClass35.位置].锁定 = false;
 							合成物品表.Clear();
 							UnlockCraftingSystem();
-							合成手续费 = 0;
+							_craftFee = 0;
 							goto end_IL_1e3a7;
 							IL_1e7f4:
 							double num34 = xNG.Next(1, 100);
@@ -26168,12 +26170,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 									物品ID = BitConverter.GetBytes(BitConverter.ToInt32(hcItimesClass35.物品id, 0) + 1);
 								}
 								xxjhClass.RecordItemSynthesis(base.Userid, base.UserName, value24.ItmeNAME, num, "装备升真", "成功", TuiOTrangBi[hcItimesClass35.位置], World.MaPhanKhu);
-								SendCraftingPrompt(num, 1, 合成手续费, TuiOTrangBi[hcItimesClass35.位置]);
+								SendCraftingPrompt(num, 1, _craftFee, TuiOTrangBi[hcItimesClass35.位置]);
 							}
 							else
 							{
 								xxjhClass.RecordItemSynthesis(base.Userid, base.UserName, value24.ItmeNAME, num, "装备升真", "失败", TuiOTrangBi[hcItimesClass35.位置], World.MaPhanKhu);
-								SendCraftingPrompt(num, 0, 合成手续费, TuiOTrangBi[hcItimesClass35.位置]);
+								SendCraftingPrompt(num, 0, _craftFee, TuiOTrangBi[hcItimesClass35.位置]);
 							}
 							xemoveItem(hcItimesClass36.位置, 1);
 							if (hcItimesClass37 != null)
@@ -26456,7 +26458,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								UnlockCraftingSystem();
 								打开仓库中 = false;
 								ChuyenCuongHoa = false;
-								合成手续费 = 0;
+								_craftFee = 0;
 								return;
 							}
 							if (num30 >= num31 && flag)
@@ -26489,7 +26491,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							UnlockCraftingSystem();
 							打开仓库中 = false;
 							ChuyenCuongHoa = false;
-							合成手续费 = 0;
+							_craftFee = 0;
 						}
 						catch (Exception ex27)
 						{
@@ -27910,14 +27912,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							xemoveItem(hcItimesClass80.位置, 1);
 						}
-						SendCraftingPrompt(num, 21, 合成手续费, TuiOTrangBi[hcItimesClass9.位置]);
+						SendCraftingPrompt(num, 21, _craftFee, TuiOTrangBi[hcItimesClass9.位置]);
 						goto IL_17601;
 						IL_17601:
 						TuiOTrangBi[hcItimesClass9.位置].锁定 = false;
 						合成物品表.Clear();
 						UnlockCraftingSystem();
 						GoldIngotSynthesisEnabled = 0;
-						合成手续费 = 0;
+						_craftFee = 0;
 						break;
 						IL_f1b3:
 						SendCraftingPrompt(num, 0, 0, TuiOTrangBi[num69]);
@@ -27976,7 +27978,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							xemoveItem(hcItimesClass84.位置, 1);
 						}
 						xxjhClass.RecordItemSynthesis(base.Userid, base.UserName, value53.ItmeNAME, num, "首饰升级", "成功", TuiOTrangBi[hcItimesClass83.位置], World.MaPhanKhu);
-						SendCraftingPrompt(num, 11, 合成手续费, TuiOTrangBi[hcItimesClass83.位置]);
+						SendCraftingPrompt(num, 11, _craftFee, TuiOTrangBi[hcItimesClass83.位置]);
 						goto IL_16b88;
 						IL_16983:
 						if (BitConverter.ToInt32(TuiOTrangBi[hcItimesClass83.位置].物品ID, 0) != 0)
@@ -28009,14 +28011,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							xemoveItem(hcItimesClass84.位置, 1);
 						}
-						SendCraftingPrompt(num, 10, 合成手续费, TuiOTrangBi[hcItimesClass83.位置]);
+						SendCraftingPrompt(num, 10, _craftFee, TuiOTrangBi[hcItimesClass83.位置]);
 						goto IL_16b88;
 						IL_16b88:
 						TuiOTrangBi[hcItimesClass83.位置].锁定 = false;
 						合成物品表.Clear();
 						UnlockCraftingSystem();
 						GoldIngotSynthesisEnabled = 0;
-						合成手续费 = 0;
+						_craftFee = 0;
 						break;
 						IL_171b4:
 						value88 = xNG.Next(2, 5);
@@ -28053,7 +28055,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							xemoveItem(hcItimesClass80.位置, 1);
 						}
-						SendCraftingPrompt(num, 21, 合成手续费, TuiOTrangBi[hcItimesClass9.位置]);
+						SendCraftingPrompt(num, 21, _craftFee, TuiOTrangBi[hcItimesClass9.位置]);
 						goto IL_17601;
 					}
 				}
