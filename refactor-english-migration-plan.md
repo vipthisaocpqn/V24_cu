@@ -5495,3 +5495,8 @@ Exit criteria:
 - Scope: renamed EventClass preparation/battle deadlines, five timer backing fields and event NPC list to English; migrated all lifecycle callers.
 - Compatibility: retained Chinese event callback wrappers and public state fields, preserving intervals, callback order, event messages, SQL/log strings, packet/protocol and Lua exports.
 - Verification: audited English backing state, Chinese residue, disposal lifecycle, callback overloads and paired Debug|x86 builds.
+### GS Boss event timer state canonicalization I
+
+- Scope: renamed three Nanlin Zhongli event timer backing fields and the countdown deadline to English; migrated all lifecycle callers.
+- Compatibility: retained Chinese callback wrappers, timer intervals/order, event messages, packet/protocol, SQL/schema and Lua exports.
+- Verification: audited old-name residue, timer disposal lifecycle, callback overloads and paired Debug|x86 builds.

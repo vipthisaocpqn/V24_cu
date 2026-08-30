@@ -5,13 +5,13 @@ namespace xxjhServer;
 
 public class BossClass : IDisposable
 {
-	private System.Timers.Timer 南林钟离开始时间公告时间间隔;
+	private System.Timers.Timer _nanlinCountdownTimer;
 
-	private System.Timers.Timer 南林钟离开始时间间隔;
+	private System.Timers.Timer _nanlinStartTimer;
 
-	private System.Timers.Timer 南林钟离结束时间间隔;
+	private System.Timers.Timer _nanlinEndTimer;
 
-	private DateTime 南林钟离开始倒计时间;
+	private DateTime _nanlinDeadline;
 
 	private float x = 0f;
 
@@ -19,15 +19,15 @@ public class BossClass : IDisposable
 
 	public BossClass()
 	{
-		南林钟离开始倒计时间 = DateTime.Now.AddMinutes(5.0);
-		南林钟离开始时间公告时间间隔 = new System.Timers.Timer(60000.0);
-		南林钟离开始时间公告时间间隔.Elapsed += BroadcastNanlinZhongliCountdown;
-		南林钟离开始时间公告时间间隔.Enabled = true;
-		南林钟离开始时间公告时间间隔.AutoReset = true;
+		_nanlinDeadline = DateTime.Now.AddMinutes(5.0);
+		_nanlinCountdownTimer = new System.Timers.Timer(60000.0);
+		_nanlinCountdownTimer.Elapsed += BroadcastNanlinZhongliCountdown;
+		_nanlinCountdownTimer.Enabled = true;
+		_nanlinCountdownTimer.AutoReset = true;
 		BroadcastNanlinZhongliCountdown(null, null);
-		南林钟离开始时间间隔 = new System.Timers.Timer(300000.0);
-		南林钟离开始时间间隔.Elapsed += StartNanlinZhongliEvent;
-		南林钟离开始时间间隔.Enabled = true;
+		_nanlinStartTimer = new System.Timers.Timer(300000.0);
+		_nanlinStartTimer.Elapsed += StartNanlinZhongliEvent;
+		_nanlinStartTimer.Enabled = true;
 	}
 
 	// Phát thông báo đếm ngược trước khi sự kiện Nam Lâm Chung Ly bắt đầu.
@@ -35,7 +35,7 @@ public class BossClass : IDisposable
 	{
 		try
 		{
-			int num = (int)南林钟离开始倒计时间.Subtract(DateTime.Now).TotalSeconds;
+			int num = (int)_nanlinDeadline.Subtract(DateTime.Now).TotalSeconds;
 			if (num == 0 || num <= 60)
 			{
 				return;
@@ -62,15 +62,15 @@ public class BossClass : IDisposable
 	// Khởi tạo boss và trạng thái chiến đấu của sự kiện Nam Lâm Chung Ly.
 	public void StartNanlinZhongliEvent(object y1, ElapsedEventArgs y2)
 	{
-		南林钟离开始时间公告时间间隔.Enabled = false;
-		南林钟离开始时间公告时间间隔.Close();
-		南林钟离开始时间公告时间间隔.Dispose();
-		南林钟离开始时间间隔.Enabled = false;
-		南林钟离开始时间间隔.Close();
-		南林钟离开始时间间隔.Dispose();
-		南林钟离结束时间间隔 = new System.Timers.Timer((double)World.南林钟离总时间 * 60000.0);
-		南林钟离结束时间间隔.Elapsed += EndNanlinZhongliEvent;
-		南林钟离结束时间间隔.Enabled = true;
+		_nanlinCountdownTimer.Enabled = false;
+		_nanlinCountdownTimer.Close();
+		_nanlinCountdownTimer.Dispose();
+		_nanlinStartTimer.Enabled = false;
+		_nanlinStartTimer.Close();
+		_nanlinStartTimer.Dispose();
+		_nanlinEndTimer = new System.Timers.Timer((double)World.南林钟离总时间 * 60000.0);
+		_nanlinEndTimer.Elapsed += EndNanlinZhongliEvent;
+		_nanlinEndTimer.Enabled = true;
 		switch (xNG.Next(1, 24))
 		{
 		case 1:
@@ -184,31 +184,31 @@ public class BossClass : IDisposable
 	// Kết thúc timer và giải phóng tài nguyên sự kiện Nam Lâm Chung Ly.
 	public void EndNanlinZhongliEvent(object y1, ElapsedEventArgs y2)
 	{
-		南林钟离结束时间间隔.Enabled = false;
-		南林钟离结束时间间隔.Close();
-		南林钟离结束时间间隔.Dispose();
+		_nanlinEndTimer.Enabled = false;
+		_nanlinEndTimer.Close();
+		_nanlinEndTimer.Dispose();
 		Dispose();
 	}
 
 	public void Dispose()
 	{
-		if (南林钟离开始时间公告时间间隔 != null)
+		if (_nanlinCountdownTimer != null)
 		{
-			南林钟离开始时间公告时间间隔.Enabled = false;
-			南林钟离开始时间公告时间间隔.Close();
-			南林钟离开始时间公告时间间隔.Dispose();
+			_nanlinCountdownTimer.Enabled = false;
+			_nanlinCountdownTimer.Close();
+			_nanlinCountdownTimer.Dispose();
 		}
-		if (南林钟离开始时间间隔 != null)
+		if (_nanlinStartTimer != null)
 		{
-			南林钟离开始时间间隔.Enabled = false;
-			南林钟离开始时间间隔.Close();
-			南林钟离开始时间间隔.Dispose();
+			_nanlinStartTimer.Enabled = false;
+			_nanlinStartTimer.Close();
+			_nanlinStartTimer.Dispose();
 		}
-		if (南林钟离结束时间间隔 != null)
+		if (_nanlinEndTimer != null)
 		{
-			南林钟离结束时间间隔.Enabled = false;
-			南林钟离结束时间间隔.Close();
-			南林钟离结束时间间隔.Dispose();
+			_nanlinEndTimer.Enabled = false;
+			_nanlinEndTimer.Close();
+			_nanlinEndTimer.Dispose();
 		}
 		World.南林钟离 = null;
 	}

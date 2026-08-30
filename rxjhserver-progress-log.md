@@ -2680,3 +2680,4 @@ GS drop and faction-war caller migration I: moved runtime drop and faction-war s
 GS PVP and event callback wrapper documentation I: documented 20 PVP/event/drop compatibility callbacks; preserved timer behavior and paired builds passed.
 GS PVP timer state canonicalization I: renamed six private timer backing fields and participant constructor parameters to English; retained Chinese callbacks and paired builds passed.
 GS faction-war event state canonicalization I: renamed EventClass deadlines, timers and NPC list to English backing state; preserved callback behavior and paired builds passed.
+GS Boss event timer state canonicalization I: renamed three Nanlin Zhongli timers and countdown deadline to English; retained Chinese callbacks and paired builds passed.

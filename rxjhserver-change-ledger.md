@@ -3141,3 +3141,4 @@ GS drop and faction-war caller migration I: migrated drop counters/eligibility a
 GS PVP and event callback wrapper documentation I: documented 20 PVP/event/drop callbacks as compatibility wrappers; preserved timer order, packet/protocol, SQL/schema and Lua surfaces.
 GS PVP timer state canonicalization I: migrated six PVP timer backing fields and constructor parameters to English; preserved Chinese callback wrappers, timer order, packet/protocol, SQL/schema and Lua surfaces.
 GS faction-war event state canonicalization I: migrated EventClass deadline/timer/NPC-list backing state to English; preserved Chinese callbacks, event timing, SQL/log strings, packet/protocol and Lua surfaces.
+GS Boss event timer state canonicalization I: migrated three Nanlin Zhongli timer fields and countdown deadline to English; preserved Chinese callbacks, timer order, packet/protocol, SQL/schema and Lua surfaces.
