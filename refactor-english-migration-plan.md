@@ -4468,6 +4468,12 @@ Exit criteria:
 - Compatibility: both Chinese APIs remain one-way `wrapper tương thích`; skill indices, state updates, SQL/schema, packet/protocol and Lua/reflection surfaces are unchanged.
 - Verification: signature/overload, recursion, collision and caller audits passed after fixing one compiler-detected missing parenthesis; paired builds pass with zero errors.
 
+### GS skill-training caller migration II
+
+- Scope: migrated 10 additional qualified skill-training call pairs, bringing the current English caller migration to 30 call pairs.
+- Compatibility: `学习武功书` and `检查修炼条件` remain one-way `wrapper tương thích`; skill indices, state updates, packet/protocol, SQL/schema and Lua/reflection surfaces are unchanged.
+- Verification: remaining legacy-call inventory was re-counted, overload/recursion/collision checks passed, and paired builds returned zero errors.
+
 ### LoginServer connection lifecycle comment synchronization I
 
 - Scope: synchronized Vietnamese business comments for 5 English connection/session methods in `loginServer.World`: port notification overloads, player server switch, logout and server disconnect.
