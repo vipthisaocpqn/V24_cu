@@ -4611,3 +4611,9 @@ Exit criteria:
 - Scope: migrated 6 remaining `Players.cs` faction-war packet/close callers to English APIs.
 - Compatibility: Chinese methods remain one-way `wrapper tương thích`; packet arguments, lengths, opcodes and protocol behavior are unchanged.
 - Verification: wrapper-only legacy inventory and paired builds are required before the next batch.
+
+### GS gold-operation caller migration I
+
+- Scope: canonicalized `PlayersBes.AuditGoldData(...)` and migrated 20 gameplay callers from `检察元宝数据(...)`.
+- Compatibility: `检察元宝数据(...)` remains a one-way `wrapper tương thích`; script/reflection caller `ScriptClass` and all stored-procedure/database contracts remain protected.
+- Verification: parameter order, gold-operation branches, recursion, overloads, collisions, caller inventory and paired builds are mandatory gates.

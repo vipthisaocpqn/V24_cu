@@ -19403,25 +19403,26 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 检察元宝数据(int 元宝, int 类型, string 来源)
+	// Nghiệp vụ: kiểm tra, áp dụng và lưu giao dịch nguyên bảo của người chơi.
+	public void AuditGoldData(int gold, int type, string source)
 	{
 		while (元宝数据保存中)
 		{
 			Thread.Sleep(100);
 		}
 		元宝数据保存中 = true;
-		if (元宝 < 0)
+		if (gold < 0)
 		{
 			封号(720, Userid, "元宝操作出现负数");
 			return;
 		}
-		if (元宝 > 0)
+		if (gold > 0)
 		{
 			if (World.元宝检测 == 1)
 			{
-				if (元宝 >= World.单次交易元宝数量上限)
+				if (gold >= World.单次交易元宝数量上限)
 				{
-					Form1.WriteLine(77, "元宝交易数量超出系统允许上限[" + Userid + "]-[" + UserName + "][交易数量：" + 元宝 + "][系统允许上限数量：" + World.单次交易元宝数量上限 + "]");
+					Form1.WriteLine(77, "元宝交易数量超出系统允许上限[" + Userid + "]-[" + UserName + "][交易数量：" + gold + "][系统允许上限数量：" + World.单次交易元宝数量上限 + "]");
 					switch (World.元宝检测操作)
 					{
 					case 1:
@@ -19451,23 +19452,23 @@ public class PlayersBes : 气功属性
 					}
 				}
 			}
-			if (类型 == 0)
+			if (type == 0)
 			{
-				FLD_xXPIONT -= 元宝;
+				FLD_xXPIONT -= gold;
 				if (FLD_xXPIONT < 0)
 				{
 					FLD_xXPIONT = 0;
 					封号(720, Userid, "元宝为负数");
 				}
-				SendSystemMessage("ÐaÞ duÌng " + 元宝 + " @Cash [" + DateTime.Now.ToString() + "].", 22, 来源 ?? "");
-				xxjhClass.元宝记录(Userid, UserName, "减少", 来源, "元宝", 元宝, World.MaPhanKhu);
-				元宝消费存档(元宝, 1);
+				SendSystemMessage("ÐaÞ duÌng " + gold + " @Cash [" + DateTime.Now.ToString() + "].", 22, source ?? "");
+				xxjhClass.元宝记录(Userid, UserName, "减少", source, "元宝", gold, World.MaPhanKhu);
+				SaveGoldConsumption(gold, 1);
 			}
 			else
 			{
-				FLD_xXPIONT += 元宝;
-				SendSystemMessage("Nhâòn ðýõòc " + 元宝 + " @Cash [" + DateTime.Now.ToString() + "].", 22, 来源 ?? "");
-				xxjhClass.元宝记录(Userid, UserName, "增加", 来源, "元宝", 元宝, World.MaPhanKhu);
+				FLD_xXPIONT += gold;
+				SendSystemMessage("Nhâòn ðýõòc " + gold + " @Cash [" + DateTime.Now.ToString() + "].", 22, source ?? "");
+				xxjhClass.元宝记录(Userid, UserName, "增加", source, "元宝", gold, World.MaPhanKhu);
 			}
 		}
 		LuuDuLieuCash();
@@ -25294,8 +25295,8 @@ public class PlayersBes : 气功属性
 	public void CalculateStarSetAttributes(int pieceCount) => 计算星套装追加属性(pieceCount);
 	// Nghiệp vụ: gửi icon thay đổi lực chiến PVP.
 	public void SendPvpPowerChangeIcon(int enabled, int amount) => 发送PVP战斗力减少图标(enabled, amount);
-	// Nghiệp vụ: kiểm tra và lưu dữ liệu nguyên bảo phát sinh.
-	public void AuditGoldData(int gold, int type, string source) => 检察元宝数据(gold, type, source);
+	// wrapper tương thích cho API Chinese kiểm tra dữ liệu nguyên bảo.
+	public void 检察元宝数据(int gold, int type, string source) => AuditGoldData(gold, type, source);
 	// Nghiệp vụ: ghi nhận dữ liệu nguyên bảo hoàn trả.
 	public void RecordGoldRebate(int gold, string source) => 返利元宝数据(gold, source);
 	// Nghiệp vụ: kiểm tra và lưu dữ liệu kim cương phát sinh.
