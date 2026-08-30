@@ -4299,3 +4299,9 @@ Exit criteria:
 - Scope: migrated 26 additional direct callers in `Players.cs` and `Wedding.cs` to `BroadcastPlayerData`; the only remaining Chinese occurrence is the compatibility wrapper declaration.
 - Compatibility: `更新广播人物数据` remains a one-way `wrapper tương thích`; opcode 25600, packet serialization, SQL/schema, server protocol strings and Lua/reflection exports remain unchanged.
 - Verification: legacy caller count is now wrapper-only; receiver/type, overload, substring-collision and recursion audits passed; GS and LoginServer `Debug|x86` builds passed with zero errors.
+
+### Batch GS skill-model private field migration I
+
+- Scope: renamed 9 private `LoaiVoCong` backing fields for skill damage, targets, type, level caps, mana, experience, skill points and training level; public data properties and their external names remain unchanged.
+- Compatibility: no packet, protocol command, SQL/schema, Lua export or reflection-facing public name was changed.
+- Verification: old private identifiers have zero references; class ownership and property accessors were checked; paired `Debug|x86` builds passed with zero errors. This is a focused variable batch, not a 20-method caller batch.

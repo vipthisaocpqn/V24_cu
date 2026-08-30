@@ -10,7 +10,8 @@ public class LoaiVoCong : IDisposable
 
 	private string _FLD_NAME;
 
-	private string _FLD_每级危害;
+	// Nghiệp vụ: lưu mức nguy hại tăng thêm theo từng cấp võ công.
+	private string _FLD_DamagePerLevel;
 
 	private int _FLD_ZX;
 
@@ -32,9 +33,11 @@ public class LoaiVoCong : IDisposable
 
 	private int _FLD_INDEX;
 
-	private int _FLD_攻击数量;
+	// Nghiệp vụ: lưu số lượng mục tiêu mà võ công có thể tấn công.
+	private int _FLD_AttackTargetCount;
 
-	private int _FLD_武功类型;
+	// Nghiệp vụ: lưu loại võ công để chọn quy tắc xử lý tương ứng.
+	private int _FLD_SkillType;
 
 	private int _FLD_TIME;
 
@@ -44,17 +47,23 @@ public class LoaiVoCong : IDisposable
 
 	private int _FLD_CDTIME2;
 
-	private int _FLD_武功最高级别;
+	// Nghiệp vụ: lưu cấp tối đa người chơi có thể học của võ công.
+	private int _FLD_MaxSkillLevel;
 
-	private int _FLD_每级加MP;
+	// Nghiệp vụ: lưu lượng MP cộng thêm theo từng cấp võ công.
+	private int _FLD_ManaPerLevel;
 
-	private int _FLD_每级加历练;
+	// Nghiệp vụ: lưu lượng lịch luyện cộng thêm theo từng cấp võ công.
+	private int _FLD_ExperiencePerLevel;
 
-	private int _FLD_每级加危害;
+	// Nghiệp vụ: lưu lượng nguy hại cộng thêm theo từng cấp võ công.
+	private int _FLD_DamageBonusPerLevel;
 
-	private int _FLD_每级武功点数;
+	// Nghiệp vụ: lưu số điểm võ công nhận được theo từng cấp.
+	private int _FLD_SkillPointsPerLevel;
 
-	private int _FLD_每级加修炼等级;
+	// Nghiệp vụ: lưu cấp tu luyện cộng thêm theo từng cấp võ công.
+	private int _FLD_TrainingLevelPerSkillLevel;
 
 	public int 武功_等级
 	{
@@ -96,11 +105,11 @@ public class LoaiVoCong : IDisposable
 	{
 		get
 		{
-			return _FLD_每级危害;
+			return _FLD_DamagePerLevel;
 		}
 		set
 		{
-			_FLD_每级危害 = value;
+			_FLD_DamagePerLevel = value;
 		}
 	}
 
@@ -216,11 +225,11 @@ public class LoaiVoCong : IDisposable
 	{
 		get
 		{
-			return _FLD_攻击数量;
+			return _FLD_AttackTargetCount;
 		}
 		set
 		{
-			_FLD_攻击数量 = value;
+			_FLD_AttackTargetCount = value;
 		}
 	}
 
@@ -228,11 +237,11 @@ public class LoaiVoCong : IDisposable
 	{
 		get
 		{
-			return _FLD_武功类型;
+			return _FLD_SkillType;
 		}
 		set
 		{
-			_FLD_武功类型 = value;
+			_FLD_SkillType = value;
 		}
 	}
 
@@ -288,11 +297,11 @@ public class LoaiVoCong : IDisposable
 	{
 		get
 		{
-			return _FLD_武功最高级别;
+			return _FLD_MaxSkillLevel;
 		}
 		set
 		{
-			_FLD_武功最高级别 = value;
+			_FLD_MaxSkillLevel = value;
 		}
 	}
 
@@ -300,11 +309,11 @@ public class LoaiVoCong : IDisposable
 	{
 		get
 		{
-			return _FLD_每级加MP;
+			return _FLD_ManaPerLevel;
 		}
 		set
 		{
-			_FLD_每级加MP = value;
+			_FLD_ManaPerLevel = value;
 		}
 	}
 
@@ -312,11 +321,11 @@ public class LoaiVoCong : IDisposable
 	{
 		get
 		{
-			return _FLD_每级加历练;
+			return _FLD_ExperiencePerLevel;
 		}
 		set
 		{
-			_FLD_每级加历练 = value;
+			_FLD_ExperiencePerLevel = value;
 		}
 	}
 
@@ -324,11 +333,11 @@ public class LoaiVoCong : IDisposable
 	{
 		get
 		{
-			return _FLD_每级加危害;
+			return _FLD_DamageBonusPerLevel;
 		}
 		set
 		{
-			_FLD_每级加危害 = value;
+			_FLD_DamageBonusPerLevel = value;
 		}
 	}
 
@@ -336,11 +345,11 @@ public class LoaiVoCong : IDisposable
 	{
 		get
 		{
-			return _FLD_每级武功点数;
+			return _FLD_SkillPointsPerLevel;
 		}
 		set
 		{
-			_FLD_每级武功点数 = value;
+			_FLD_SkillPointsPerLevel = value;
 		}
 	}
 
@@ -348,11 +357,11 @@ public class LoaiVoCong : IDisposable
 	{
 		get
 		{
-			return _FLD_每级加修炼等级;
+			return _FLD_TrainingLevelPerSkillLevel;
 		}
 		set
 		{
-			_FLD_每级加修炼等级 = value;
+			_FLD_TrainingLevelPerSkillLevel = value;
 		}
 	}
 
