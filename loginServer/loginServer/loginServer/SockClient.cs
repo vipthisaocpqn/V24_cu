@@ -887,15 +887,15 @@ namespace loginServer
 		public void Sendd(string message) => SendText(message);
 
 		// Đóng gói và gửi payload LS-GS với header độ dài hiện hữu.
-		public unsafe void SendFramedPacket(byte[] toSendBuff, int len)
+		public unsafe void SendFramedPacket(byte[] packetData, int packetLength)
 		{
 			try
 			{
-				byte[] array = new byte[len + 6];
+				byte[] array = new byte[packetLength + 6];
 				array[0] = 204;
 				array[1] = 153;
-				Buffer.BlockCopy(BitConverter.GetBytes(len), 0, array, 2, 4);
-				Buffer.BlockCopy(toSendBuff, 0, array, 6, len);
+				Buffer.BlockCopy(BitConverter.GetBytes(packetLength), 0, array, 2, 4);
+				Buffer.BlockCopy(packetData, 0, array, 6, packetLength);
 				fixed (byte* ptr = array)
 				{
 					ServerInfo.ListenerServer.Send(ServerInfo.NativeConnectionId, (IntPtr)ptr, array.Length);

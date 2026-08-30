@@ -3010,3 +3010,4 @@ Purpose: line-level audit trail for every meaningful planning, environment, and 
 \n+- GS client version-state caller migration I: changed one internal version-gate read from `版本验证` to `IsVersionVerified`; kept the legacy field and changed no timeout, packet, protocol, SQL/schema or Lua surface.
 \n+- GS client disconnect callback migration I: renamed private callback `自动断开事件` to `HandleAutomaticDisconnect` and updated only the timer delegate; logs, timing, packet/protocol/SQL/schema/Lua surfaces unchanged.
 \n+- GS packet sender canonicalization I: introduced private English cores for `Send多包`/`Send单包`, redirected English APIs to them, and retained Chinese wrappers; packet bytes, framing, offsets, lengths and encryption unchanged.
+\n+- LoginServer framed sender parameter migration I: renamed only `SendFramedPacket` parameters to English names; retained Chinese wrapper `发送` and unchanged CC99 header/payload/length/socket behavior.

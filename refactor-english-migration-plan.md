@@ -4792,3 +4792,9 @@ Exit criteria:
 - Scope: made `SendMultiPacketCore` and `SendSinglePacketCore` the English canonical implementations; public `SendMultiPacket`/`SendSinglePacket` now call them directly.
 - Compatibility: `Send多包` and `Send单包` remain explicit one-way `wrapper tương thích`; packet framing, offsets, lengths, encryption and opcodes are unchanged.
 - Verification: audited recursion, overloads, caller direction, comments and packet diff; paired Debug|x86 builds passed.
+
+### LoginServer framed sender parameter migration I
+
+- Scope: normalized `SendFramedPacket` parameters from `toSendBuff/len` to `packetData/packetLength` for parity with GS sender APIs.
+- Compatibility: `发送` remains an explicit `wrapper tương thích`; CC99 header bytes, payload offsets, length encoding, socket call, commands, SQL/schema and Lua exports are unchanged.
+- Verification: audited caller direction, wrapper recursion, parameter collisions and frame-byte invariance; paired Debug|x86 builds passed.
