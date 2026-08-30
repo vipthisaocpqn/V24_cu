@@ -887,7 +887,7 @@ public class Connect
 			{
 				if (players.Client.IsBot || players.Client.IsOfflineTraining || players.Client.IsCloudTraining)
 				{
-					players.Client.DisposedOffline();
+					players.Client.DisposeOfflineSession();
 					if (players.Client.IsBot) World.假人数量 = Math.Max(0, World.假人数量 - 1);
 					if (players.Client.IsOfflineTraining) World.离线数量 = Math.Max(0, World.离线数量 - 1);
 					if (players.Client.IsCloudTraining) World.SoLuongTreoMayTrenDamMay = Math.Max(0, World.SoLuongTreoMayTrenDamMay - 1);
@@ -925,7 +925,7 @@ public class Connect
 			players.Client.ToString();
 			if (players.Client.IsBot)
 			{
-				players.Client.DisposedOffline();
+				players.Client.DisposeOfflineSession();
 				World.假人数量--;
 				if (World.假人数量 < 0)
 				{
@@ -935,7 +935,7 @@ public class Connect
 			}
 			if (players.Client.IsCloudTraining)
 			{
-				players.Client.DisposedOffline();
+				players.Client.DisposeOfflineSession();
 				World.SoLuongTreoMayTrenDamMay--;
 				if (World.SoLuongTreoMayTrenDamMay < 0)
 				{
@@ -944,7 +944,7 @@ public class Connect
 			}
 			if (players.Client.IsOfflineTraining)
 			{
-				players.Client.DisposedOffline();
+				players.Client.DisposeOfflineSession();
 				World.离线数量--;
 				if (World.离线数量 < 0)
 				{

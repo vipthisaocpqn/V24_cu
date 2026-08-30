@@ -33852,7 +33852,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						World.假人数量 = 0;
 					}
 					xxjhClass.SetAccountOnlineStatus(players.Userid, 0);
-					players.Client.DisposedOffline();
+					players.Client.DisposeOfflineSession();
 				}
 				if (players.Client.IsCloudTraining)
 				{
@@ -33861,7 +33861,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						World.SoLuongTreoMayTrenDamMay = 0;
 					}
-					players.Client.DisposedOffline();
+					players.Client.DisposeOfflineSession();
 				}
 				if (players.Client.IsOfflineTraining)
 				{
@@ -33870,7 +33870,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						World.离线数量 = 0;
 					}
-					players.Client.DisposedOffline();
+					players.Client.DisposeOfflineSession();
 				}
 				else
 				{
@@ -34792,7 +34792,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			num = 7;
 			if (非法注入(id.ToString()) == -1)
 			{
-				base.Client.DisposedOffline();
+				base.Client.DisposeOfflineSession();
 			}
 		}
 		catch (Exception ex)
@@ -34982,7 +34982,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			text = "10";
 			if (非法注入(base.Userid) == -1)
 			{
-				base.Client.DisposedOffline();
+				base.Client.DisposeOfflineSession();
 			}
 		}
 		catch (Exception ex4)
@@ -41542,7 +41542,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			if (base.Client.IsCloudTraining && DaNickKhiTreoMayTrenCloud)
 			{
 				World.SoLuongTreoMayTrenDamMay--;
-				base.Client.DisposedOffline();
+				base.Client.DisposeOfflineSession();
 				Form1.WriteLine(1, "[" + base.UserName + "]退出云挂机...");
 			}
 		}

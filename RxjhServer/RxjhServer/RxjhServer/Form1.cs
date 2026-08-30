@@ -1835,7 +1835,7 @@ public class Form1 : Form
                 {
                     item.ThongBaoHeThong("Hệ Thống dừng dịch vụ đăng nhập tiến hành bảo trì máy chủ....", 7, DateTime.Now.ToString("HH:mm"));
                     item.Client.Dispose();
-                    item.Client.DisposedOffline();
+                    item.Client.DisposeOfflineSession();
                 }
             }
             catch (Exception ex)

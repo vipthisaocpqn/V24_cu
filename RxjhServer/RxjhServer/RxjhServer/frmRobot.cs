@@ -1292,7 +1292,7 @@ public class frmRobot : Form
 			if (value.CheDoOfflineAutoDanhQuai == 1)
 			{
 				value.CheDoOfflineAutoDanhQuai = 0;
-				value.Client.DisposedOffline();
+				value.Client.DisposeOfflineSession();
 				//World.假人数量--;
 				//if (World.假人数量 < 0)
 				//{
@@ -1352,7 +1352,7 @@ public class frmRobot : Form
 					World.离线数量 = 0;
 				}
 				xxjhClass.SetAccountOnlineStatus(value.Userid, 0);
-				value.Client.DisposedOffline();
+				value.Client.DisposeOfflineSession();
 			}
 		}
 		InitData();
@@ -1382,7 +1382,7 @@ public class frmRobot : Form
 				//	World.假人数量 = 0;
 				//}
 				xxjhClass.SetAccountOnlineStatus(value.Userid, 0);
-				value.Client.DisposedOffline();
+				value.Client.DisposeOfflineSession();
 			}
 		}
 		InitData();
@@ -1418,7 +1418,7 @@ public class frmRobot : Form
 				//	World.离线数量 = 0;
 				//}
 				xxjhClass.SetAccountOnlineStatus(value.Userid, 0);
-				value.Client.DisposedOffline();
+				value.Client.DisposeOfflineSession();
 			}
 		}
 		InitData();
