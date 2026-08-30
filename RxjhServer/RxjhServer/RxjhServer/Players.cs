@@ -4679,14 +4679,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			if (BitConverter.ToInt16(KhiCong[气功位置].气功_byte, 0) == 255)
 			{
 				KhiCong[气功位置] = new LoaiKhiCong(new byte[2]);
-				KhiCong[气功位置].气功ID = 得到气功ID(气功位置, base.Player_Job);
+				KhiCong[气功位置].气功ID = GetQiGongId(气功位置, base.Player_Job);
 				UpdateSkillsAndStatus();
 			}
 		}
 		else
 		{
 			KhiCong[气功位置] = new LoaiKhiCong(new byte[2]);
-			KhiCong[气功位置].气功ID = 得到气功ID(气功位置, base.Player_Job);
+			KhiCong[气功位置].气功ID = GetQiGongId(气功位置, base.Player_Job);
 			UpdateSkillsAndStatus();
 		}
 	}
@@ -7018,7 +7018,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (BitConverter.ToInt16(KhiCong[6].气功_byte, 0) == 255)
 					{
 						KhiCong[6] = new LoaiKhiCong(new byte[2]);
-						KhiCong[6].气功ID = 得到气功ID(6, base.Player_Job);
+						KhiCong[6].气功ID = GetQiGongId(6, base.Player_Job);
 						KhiCong[6].气功量 = 0;
 					}
 					InitializeQiGong();
@@ -7030,7 +7030,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (BitConverter.ToInt16(KhiCong[6].气功_byte, 0) == 255)
 					{
 						KhiCong[6] = new LoaiKhiCong(new byte[2]);
-						KhiCong[6].气功ID = 得到气功ID(6, base.Player_Job);
+						KhiCong[6].气功ID = GetQiGongId(6, base.Player_Job);
 						KhiCong[6].气功量 = 0;
 					}
 					base.Player_Money += 2000000L;
@@ -7042,7 +7042,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (BitConverter.ToInt16(KhiCong[7].气功_byte, 0) == 255)
 					{
 						KhiCong[7] = new LoaiKhiCong(new byte[2]);
-						KhiCong[7].气功ID = 得到气功ID(7, base.Player_Job);
+						KhiCong[7].气功ID = GetQiGongId(7, base.Player_Job);
 						KhiCong[7].气功量 = 0;
 					}
 					base.Player_Money += 3000000L;
@@ -7054,7 +7054,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (BitConverter.ToInt16(KhiCong[7].气功_byte, 0) == 255)
 					{
 						KhiCong[7] = new LoaiKhiCong(new byte[2]);
-						KhiCong[7].气功ID = 得到气功ID(7, base.Player_Job);
+						KhiCong[7].气功ID = GetQiGongId(7, base.Player_Job);
 						KhiCong[7].气功量 = 0;
 					}
 					base.Player_Money += 3000000L;
@@ -7066,7 +7066,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (BitConverter.ToInt16(KhiCong[5].气功_byte, 0) == 255)
 					{
 						KhiCong[5] = new LoaiKhiCong(new byte[2]);
-						KhiCong[5].气功ID = 得到气功ID(5, base.Player_Job);
+						KhiCong[5].气功ID = GetQiGongId(5, base.Player_Job);
 						KhiCong[5].气功量 = 0;
 					}
 					InitializeQiGong();
@@ -7076,7 +7076,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (BitConverter.ToInt16(KhiCong[9].气功_byte, 0) == 255)
 					{
 						KhiCong[9] = new LoaiKhiCong(new byte[2]);
-						KhiCong[9].气功ID = 得到气功ID(9, base.Player_Job);
+						KhiCong[9].气功ID = GetQiGongId(9, base.Player_Job);
 						KhiCong[9].气功量 = 0;
 					}
 					InitializeQiGong();
@@ -7087,7 +7087,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (BitConverter.ToInt16(KhiCong[8].气功_byte, 0) == 255)
 					{
 						KhiCong[8] = new LoaiKhiCong(new byte[2]);
-						KhiCong[8].气功ID = 得到气功ID(8, base.Player_Job);
+						KhiCong[8].气功ID = GetQiGongId(8, base.Player_Job);
 						KhiCong[8].气功量 = 0;
 					}
 					InitializeQiGong();
@@ -7098,7 +7098,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (BitConverter.ToInt16(KhiCong[8].气功_byte, 0) == 255)
 					{
 						KhiCong[8] = new LoaiKhiCong(new byte[2]);
-						KhiCong[8].气功ID = 得到气功ID(8, base.Player_Job);
+						KhiCong[8].气功ID = GetQiGongId(8, base.Player_Job);
 						KhiCong[8].气功量 = 0;
 					}
 					InitializeQiGong();
@@ -7171,7 +7171,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (BitConverter.ToInt16(KhiCong[10].气功_byte, 0) == 255)
 					{
 						KhiCong[10] = new LoaiKhiCong(new byte[2]);
-						KhiCong[10].气功ID = 得到气功ID(10, base.Player_Job);
+						KhiCong[10].气功ID = GetQiGongId(10, base.Player_Job);
 						KhiCong[10].气功量 = 0;
 					}
 					InitializeQiGong();
@@ -73209,7 +73209,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		{
 			for (int i = 0; i < 12; i++)
 			{
-				Buffer.BlockCopy(BitConverter.GetBytes(得到气功ID(i, base.Player_Job)), 0, array, 10 + i * 4, 2);
+				Buffer.BlockCopy(BitConverter.GetBytes(GetQiGongId(i, base.Player_Job)), 0, array, 10 + i * 4, 2);
 				Buffer.BlockCopy(BitConverter.GetBytes(KhiCong[i].气功ID), 0, array, 12 + i * 4, 2);
 			}
 		}

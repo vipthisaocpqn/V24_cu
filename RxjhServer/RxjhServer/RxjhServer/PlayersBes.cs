@@ -9030,7 +9030,8 @@ public class PlayersBes : 气功属性
 	// wrapper tương thích cho API tính lại khí công legacy.
 	public void 更新气功() => RecalculateQiGongStats();
 
-	public int 得到气功ID(int i, int job)
+	// Nghiệp vụ: tra cứu ID khí công theo nghề và vị trí trong bảng cấu hình.
+	public int GetQiGongId(int i, int job)
 	{
 		int result = 0;
 		foreach (气功加成属性 value in World.气功加成.Values)
@@ -9482,7 +9483,7 @@ public class PlayersBes : 气功属性
 				case 0:
 					if (Player_Level >= 1)
 					{
-						KhiCong[num10].气功ID = 得到气功ID(num10, Player_Job);
+						KhiCong[num10].气功ID = GetQiGongId(num10, Player_Job);
 						if (KhiCong[num10].气功量 == 255)
 						{
 							KhiCong[num10].气功量 = 0;
@@ -9492,7 +9493,7 @@ public class PlayersBes : 气功属性
 				case 1:
 					if (Player_Level >= 1)
 					{
-						KhiCong[num10].气功ID = 得到气功ID(num10, Player_Job);
+						KhiCong[num10].气功ID = GetQiGongId(num10, Player_Job);
 						if (KhiCong[num10].气功量 == 255)
 						{
 							KhiCong[num10].气功量 = 0;
@@ -9502,7 +9503,7 @@ public class PlayersBes : 气功属性
 				case 2:
 					if (Player_Level >= 1)
 					{
-						KhiCong[num10].气功ID = 得到气功ID(num10, Player_Job);
+						KhiCong[num10].气功ID = GetQiGongId(num10, Player_Job);
 						if (KhiCong[num10].气功量 == 255)
 						{
 							KhiCong[num10].气功量 = 0;
@@ -9512,7 +9513,7 @@ public class PlayersBes : 气功属性
 				case 3:
 					if (Player_Level >= 1)
 					{
-						KhiCong[num10].气功ID = 得到气功ID(num10, Player_Job);
+						KhiCong[num10].气功ID = GetQiGongId(num10, Player_Job);
 						if (KhiCong[num10].气功量 == 255)
 						{
 							KhiCong[num10].气功量 = 0;
@@ -9522,7 +9523,7 @@ public class PlayersBes : 气功属性
 				case 4:
 					if (Player_Level >= 1)
 					{
-						KhiCong[num10].气功ID = 得到气功ID(num10, Player_Job);
+						KhiCong[num10].气功ID = GetQiGongId(num10, Player_Job);
 						if (KhiCong[num10].气功量 == 255)
 						{
 							KhiCong[num10].气功量 = 0;
@@ -9532,7 +9533,7 @@ public class PlayersBes : 气功属性
 				case 5:
 					if (Player_Level >= 10 && Player_Job_leve >= 1)
 					{
-						KhiCong[num10].气功ID = 得到气功ID(num10, Player_Job);
+						KhiCong[num10].气功ID = GetQiGongId(num10, Player_Job);
 						if (KhiCong[num10].气功量 == 255)
 						{
 							KhiCong[num10].气功量 = 0;
@@ -9542,7 +9543,7 @@ public class PlayersBes : 气功属性
 				case 6:
 					if (Player_Level >= 10 && Player_Job_leve >= 1)
 					{
-						KhiCong[num10].气功ID = 得到气功ID(num10, Player_Job);
+						KhiCong[num10].气功ID = GetQiGongId(num10, Player_Job);
 						if (KhiCong[num10].气功量 == 255)
 						{
 							KhiCong[num10].气功量 = 0;
@@ -9552,7 +9553,7 @@ public class PlayersBes : 气功属性
 				case 7:
 					if (Player_Level >= 35 && Player_Job_leve >= 2)
 					{
-						KhiCong[num10].气功ID = 得到气功ID(num10, Player_Job);
+						KhiCong[num10].气功ID = GetQiGongId(num10, Player_Job);
 						if (KhiCong[num10].气功量 == 255)
 						{
 							KhiCong[num10].气功量 = 0;
@@ -9562,7 +9563,7 @@ public class PlayersBes : 气功属性
 				case 8:
 					if (Player_Level >= 60 && Player_Job_leve >= 3)
 					{
-						KhiCong[num10].气功ID = 得到气功ID(num10, Player_Job);
+						KhiCong[num10].气功ID = GetQiGongId(num10, Player_Job);
 						if (KhiCong[num10].气功量 == 255)
 						{
 							KhiCong[num10].气功量 = 0;
@@ -9572,7 +9573,7 @@ public class PlayersBes : 气功属性
 				case 9:
 					if (Player_Level >= 80 && Player_Job_leve >= 4)
 					{
-						KhiCong[num10].气功ID = 得到气功ID(num10, Player_Job);
+						KhiCong[num10].气功ID = GetQiGongId(num10, Player_Job);
 						if (KhiCong[num10].气功量 == 255)
 						{
 							KhiCong[num10].气功量 = 0;
@@ -9582,7 +9583,7 @@ public class PlayersBes : 气功属性
 				case 10:
 					if (Player_Level >= 90 && Player_Job_leve >= 4)
 					{
-						KhiCong[num10].气功ID = 得到气功ID(num10, Player_Job);
+						KhiCong[num10].气功ID = GetQiGongId(num10, Player_Job);
 						if (KhiCong[num10].气功量 == 255)
 						{
 							KhiCong[num10].气功量 = 0;
@@ -9592,7 +9593,7 @@ public class PlayersBes : 气功属性
 				case 11:
 					if (Player_Level >= 100 && Player_Job_leve >= 5)
 					{
-						KhiCong[num10].气功ID = 得到气功ID(num10, Player_Job);
+						KhiCong[num10].气功ID = GetQiGongId(num10, Player_Job);
 						if (KhiCong[num10].气功量 == 255)
 						{
 							KhiCong[num10].气功量 = 0;
@@ -9602,7 +9603,7 @@ public class PlayersBes : 气功属性
 				default:
 					if (num10 < 12)
 					{
-						KhiCong[num10].气功ID = 得到气功ID(num10, Player_Job);
+						KhiCong[num10].气功ID = GetQiGongId(num10, Player_Job);
 					}
 					break;
 				}
@@ -25246,7 +25247,8 @@ public class PlayersBes : 气功属性
 	// Nghiệp vụ: lấy giá trị tăng của một khí công cụ thể.
 	public double GetSingleQiGongBonus(int id) => 得到单项气功增加值(id);
 	// Nghiệp vụ: tra cứu ID khí công theo nghề và vị trí.
-	public int GetQiGongId(int index, int job) => 得到气功ID(index, job);
+	// wrapper tương thích cho API Chinese tra cứu ID khí công.
+	public int 得到气功ID(int index, int job) => GetQiGongId(index, job);
 	// Nghiệp vụ: kiểm tra item có phải trang bị PVP hợp lệ không.
 	public bool IsPvpEquipment(int pid, int level) => 判断PVP装备(pid, level);
 	// Nghiệp vụ: kiểm tra trang bị tùy biến theo ID và võ huân.

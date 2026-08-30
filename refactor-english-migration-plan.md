@@ -4689,3 +4689,8 @@ Exit criteria:
 - Scope: canonicalized `SendMoneyPrompt(...)` and `SendPickupItemPrompt(...)`, migrated 30 runtime callers across rewards, NPC currency, item flows and ground-item pickup.
 - Compatibility: Chinese methods remain one-way `wrapper tương thích`; unrelated `扔捡物品提示(...)` remains protected after collision audit.
 - Verification: paired GS/LoginServer Debug|x86 builds passed; packet byte/offset/opcode contracts were audited unchanged.
+\n+### GS qi-gong lookup caller migration I
+
+- Scope: canonicalized `GetQiGongId(...)` and migrated 25 gameplay callers in `PlayersBes.cs` and `Players.cs`.
+- Compatibility: `得到气功ID(...)` remains a one-way `wrapper tương thích`; the unrelated private `World.得到气功ID(...)` overload was preserved after collision audit.
+- Verification: paired GS/LoginServer Debug|x86 builds passed; return values, caller arguments and packet write layout were unchanged.
