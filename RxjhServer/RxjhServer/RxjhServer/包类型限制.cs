@@ -14,7 +14,7 @@ public class 包类型限制
 		{
 			if (World.KhoangThoiGianXuLyGiuaCacGoiDuLieuCungLoai > 0)
 			{
-				if (player.上次收到的包.TryGetValue(num, out var value))
+				if (player.LastReceivedPacketLimits.TryGetValue(num, out var value))
 				{
 					if (DateTime.Now.Subtract(value.上次包时间).TotalMilliseconds < (double)World.KhoangThoiGianXuLyGiuaCacGoiDuLieuCungLoai)
 					{
@@ -27,7 +27,7 @@ public class 包类型限制
 					value = new 包类型限制();
 					value.包类型 = num;
 					value.上次包时间 = DateTime.Now;
-					player.上次收到的包.TryAdd(num, value);
+				player.LastReceivedPacketLimits.TryAdd(num, value);
 				}
 			}
 		}

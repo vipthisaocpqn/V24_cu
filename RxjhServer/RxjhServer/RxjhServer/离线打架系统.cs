@@ -47,7 +47,7 @@ public class 离线打架系统
 			double num5 = (int)Math.Sqrt((double)num3 * (double)num3 + (double)num4 * (double)num4);
 			if ((int)num5 > World.离线挂机打怪范围)
 			{
-				player.离线打架攻击人物 = 0;
+				player.OfflineCombatTargetPlayerId = 0;
 				player.内挂移动包(player, player.ToaDoKhiTreoMayTuDong_X, player.ToaDoKhiTreoMayTuDong_Y, (float)num5);
 			}
 			else if ((long)player.HP_NhanVat <= 0L || player.PlayerDeath)
@@ -62,8 +62,8 @@ public class 离线打架系统
 				player.内挂吃药(player);
 				player.AutoChuyenNghe(player);
 				打架地图读取(player);
-				player.离线打架攻击人物 = 获取自动攻击NPC目标(player, player.ToaDoKhiTreoMayTuDong_X, player.ToaDoKhiTreoMayTuDong_Y);
-				if (player.离线打架攻击人物 < 10000)
+				player.OfflineCombatTargetPlayerId = 获取自动攻击NPC目标(player, player.ToaDoKhiTreoMayTuDong_X, player.ToaDoKhiTreoMayTuDong_Y);
+				if (player.OfflineCombatTargetPlayerId < 10000)
 				{
 					player.内挂攻击包(player);
 				}

@@ -5090,7 +5090,7 @@ public class World
     {
         foreach (Players value in allConnectedChars.Values)
         {
-            if (!value.Client.IsOfflineTraining && value.开箱提示 == 1)
+            if (!value.Client.IsOfflineTraining && value.BoxOpenNotificationEnabled == 1)
             {
                 value.SendSystemMessage(message, type, name);
             }

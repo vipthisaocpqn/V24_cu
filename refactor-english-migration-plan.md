@@ -5454,3 +5454,8 @@ Exit criteria:
 - Scope: migrated the external robot control caller in `frmRobot` from `是否人物离线挂机` to `IsOfflineTrainingCharacter`.
 - Compatibility: retained the Chinese field and English alias over identical storage; offline-training state and protocol behavior are unchanged.
 - Verification: external caller residue audit passed; no additional safe callers exist in the selected combat-state group.
+### GS item and instance state caller migration I
+
+- Scope: migrated expedition party/revive state, offline training/combat targets, packet-limit lookup and box-notification callers to English properties.
+- Compatibility: retained Chinese public storage and English aliases; packet offsets, lengths, values, protocol commands, SQL/schema and Lua exports are unchanged.
+- Verification: audited Chinese residue, alias direction, substring collisions and overload boundaries; paired Debug|x86 builds passed.

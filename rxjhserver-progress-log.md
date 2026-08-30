@@ -2672,3 +2672,4 @@ GS synthesis state caller migration I: migrated 131 synthesis/revival state refe
 GS player combat state English aliases II: added 20 English properties for movement/attack/session state over unchanged Chinese storage; packet/reflection surfaces preserved and paired builds passed.
 GS player combat caller migration I: migrated internal callers to English combat/session properties; corrected `怒气` substring collision with `清除怒气`; paired builds passed.
 GS offline training caller migration I: migrated the `frmRobot` caller to `IsOfflineTrainingCharacter`; preserved state behavior and compatibility storage.
+GS item and instance state caller migration I: migrated expedition party/revive, offline target, packet-limit and box-notification callers to English aliases; preserved packet layout and paired builds passed.

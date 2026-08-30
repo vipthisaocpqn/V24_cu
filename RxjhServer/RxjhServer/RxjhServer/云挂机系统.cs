@@ -59,7 +59,7 @@ public class 云挂机系统
 			double num5 = (int)Math.Sqrt((double)num3 * (double)num3 + (double)num4 * (double)num4);
 			if ((int)num5 > World.离线挂机打怪范围)
 			{
-				player.离线挂机当前攻击怪物 = 0;
+				player.OfflineTrainingTargetMonsterId = 0;
 				player.内挂移动包(player, player.ToaDoKhiTreoMayTuDong_X, player.ToaDoKhiTreoMayTuDong_Y, (float)num5);
 				return;
 			}
@@ -147,10 +147,10 @@ public class 云挂机系统
 				player.魔法攻击(武功ID2, player.ID_ToanServerCuaNhanVat);
 				return;
 			}
-			player.离线挂机当前攻击怪物 = player.内挂自动攻击NPC目标(player, player.ToaDoKhiTreoMayTuDong_X, player.ToaDoKhiTreoMayTuDong_Y);
-			if (player.离线挂机当前攻击怪物 > 10000)
+			player.OfflineTrainingTargetMonsterId = player.内挂自动攻击NPC目标(player, player.ToaDoKhiTreoMayTuDong_X, player.ToaDoKhiTreoMayTuDong_Y);
+			if (player.OfflineTrainingTargetMonsterId > 10000)
 			{
-				NpcClass npc = MapClass.GetNpc(player.NhanVatToaDo_BanDo, player.离线挂机当前攻击怪物);
+				NpcClass npc = MapClass.GetNpc(player.NhanVatToaDo_BanDo, player.OfflineTrainingTargetMonsterId);
 				if (npc != null && !npc.NPC死亡 && npc.xxjh_HP > 0)
 				{
 					float num6 = player.NhanVatToaDo_X - npc.xxjh_X;

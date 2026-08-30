@@ -3133,3 +3133,4 @@ GS synthesis state caller migration I: migrated 131 internal synthesis/revival s
 GS player combat state English aliases II: added 20 English properties over unchanged combat/session storage; preserved Chinese fields, packet/reflection behavior, SQL/schema and Lua surfaces.
 GS player combat caller migration I: migrated internal combat/session callers to English properties; preserved Chinese fields, method `清除怒气`, packet/reflection behavior, SQL/schema and Lua surfaces.
 GS offline training caller migration I: migrated the external robot control caller to `IsOfflineTrainingCharacter`; preserved Chinese storage, state behavior, protocol, SQL/schema and Lua surfaces.
+GS item and instance state caller migration I: migrated expedition party/revive, offline training/combat targets, packet-limit and box-notification callers; preserved Chinese storage, packet offsets/lengths, protocol, SQL/schema and Lua surfaces.

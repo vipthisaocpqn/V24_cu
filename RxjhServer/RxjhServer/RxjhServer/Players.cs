@@ -323,6 +323,43 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
 	public ConcurrentDictionary<int, 包类型限制> 上次收到的包;
 
+	// Nghiệp vụ: cờ bật cửa hàng quy đổi nguyên bảo và vàng.
+	public int GoldCurrencyShopEnabled { get => 元宝金币商店开关; set => 元宝金币商店开关 = value; }
+	// Nghiệp vụ: cờ hiển thị thông báo vật phẩm rơi.
+	public int DropNotificationEnabled { get => 掉落提示; set => 掉落提示 = value; }
+	// Nghiệp vụ: cờ hiển thị thông báo mở rương.
+	public int BoxOpenNotificationEnabled { get => 开箱提示; set => 开箱提示 = value; }
+	// Nghiệp vụ: ID đội phụ bản truy nã của nhân vật.
+	public int DungeonPartyId { get => 讨伐队队伍ID; set => 讨伐队队伍ID = value; }
+	// Nghiệp vụ: số lần hồi sinh còn lại trong phụ bản.
+	public int DungeonReviveRemainingCount { get => 副本复活剩余次数; set => 副本复活剩余次数 = value; }
+	// Nghiệp vụ: ID quái hiện tại của chế độ offline training.
+	public int OfflineTrainingTargetMonsterId { get => 离线挂机当前攻击怪物; set => 离线挂机当前攻击怪物 = value; }
+	// Nghiệp vụ: ID nhân vật mục tiêu trong chế độ offline PK.
+	public int OfflineCombatTargetPlayerId { get => 离线打架攻击人物; set => 离线打架攻击人物 = value; }
+	// Nghiệp vụ: số lần bảo đảm phần thưởng khi mở rương.
+	public int BoxPityCount { get => 开箱保底; set => 开箱保底 = value; }
+	// Nghiệp vụ: giá trị ngẫu nhiên dùng cho áo choàng.
+	public long RandomCloakValue { get => 随机披风; set => 随机披风 = value; }
+	// Nghiệp vụ: cờ kích hoạt áo choàng biến hóa.
+	public bool TransformCloakEnabled { get => 百变披风; set => 百变披风 = value; }
+	// Nghiệp vụ: ID mục tiêu tấn công gần nhất.
+	public int LastAttackTargetId { get => 上次攻击目标; set => 上次攻击目标 = value; }
+	// Nghiệp vụ: bảng giới hạn packet gần nhất nhận từ client.
+	public ConcurrentDictionary<int, 包类型限制> LastReceivedPacketLimits { get => 上次收到的包; set => 上次收到的包 = value; }
+	// Nghiệp vụ: thời điểm đăng nhập gần nhất của nhân vật.
+	public DateTime LoginTime { get => loginTime; set => loginTime = value; }
+	// Nghiệp vụ: thời điểm bắt đầu hand-off sang server khác.
+	public DateTime ServerSwitchLoginTime { get => serverSwitchLoginTime; set => serverSwitchLoginTime = value; }
+	// Nghiệp vụ: thời điểm truy cập kho gần nhất.
+	public DateTime WarehouseAccessTime { get => warehouseAccessTime; set => warehouseAccessTime = value; }
+	// Nghiệp vụ: thời điểm chế tạo vật phẩm gần nhất.
+	public DateTime CraftingTime { get => craftingTime; set => craftingTime = value; }
+	// Nghiệp vụ: thời điểm hoàn tất giao dịch gần nhất.
+	public DateTime TradeCompletionTimestamp { get => tradeCompletionTime; set => tradeCompletionTime = value; }
+	// Nghiệp vụ: thời điểm rút vật phẩm khỏi kho gần nhất.
+	public DateTime WarehouseWithdrawTime { get => warehouseWithdrawTime; set => warehouseWithdrawTime = value; }
+
 	private DateTime loginTime;
 
 	private DateTime serverSwitchLoginTime;
@@ -1221,7 +1258,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				障力恢复时间计数器 = null;
 			}
 			base.CheDoPKCuaNhanVat = 0;
-			if (讨伐队队伍ID != 0)
+			if (DungeonPartyId != 0)
 			{
 				讨伐战队伍类.退出讨伐队(this, null, 0);
 			}
@@ -83099,13 +83136,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	{
 		byte[] array = Converter.hexStringToByte("AA5522002C0109001C002F2973C500000000D5D573C5000070415A1707C52F290000AA00000055AA");
 		Buffer.BlockCopy(BitConverter.GetBytes(player.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
-		if (player.离线挂机当前攻击怪物 != 0)
+		if (player.OfflineTrainingTargetMonsterId != 0)
 		{
-			Buffer.BlockCopy(BitConverter.GetBytes(player.离线挂机当前攻击怪物), 0, array, 10, 2);
+			Buffer.BlockCopy(BitConverter.GetBytes(player.OfflineTrainingTargetMonsterId), 0, array, 10, 2);
 		}
-		if (player.离线打架攻击人物 != 0)
+		if (player.OfflineCombatTargetPlayerId != 0)
 		{
-			Buffer.BlockCopy(BitConverter.GetBytes(player.离线打架攻击人物), 0, array, 10, 2);
+			Buffer.BlockCopy(BitConverter.GetBytes(player.OfflineCombatTargetPlayerId), 0, array, 10, 2);
 		}
 		if (player.IDVoCongTroThu != 0)
 		{

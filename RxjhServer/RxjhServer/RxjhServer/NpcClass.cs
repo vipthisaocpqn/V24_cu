@@ -4866,7 +4866,7 @@ public class NpcClass : IDisposable
 			List<Players> list = new List<Players>();
 			foreach (Players value in World.allConnectedChars.Values)
 			{
-				if (value.NhanVatToaDo_BanDo == 43001 && World.是否讨伐副本危险区域(value) && !value.PlayerDeath && value.副本复活剩余次数 > 0)
+				if (value.NhanVatToaDo_BanDo == 43001 && World.是否讨伐副本危险区域(value) && !value.PlayerDeath && value.DungeonReviveRemainingCount > 0)
 				{
 					list.Add(value);
 				}
@@ -4897,7 +4897,7 @@ public class NpcClass : IDisposable
 		{
 			foreach (Players value2 in World.allConnectedChars.Values)
 			{
-				if (!查找范围玩家(100, value2) && World.是否讨伐副本危险区域(value2) && value2.副本复活剩余次数 > 0)
+				if (!查找范围玩家(100, value2) && World.是否讨伐副本危险区域(value2) && value2.DungeonReviveRemainingCount > 0)
 				{
 					value2.HP_NhanVat = 0;
 					value2.HandleCharacterDeath(FLD_INDEX);
@@ -4912,7 +4912,7 @@ public class NpcClass : IDisposable
 		{
 			foreach (Players value3 in World.allConnectedChars.Values)
 			{
-				if (查找范围玩家(100, value3) && value3.副本复活剩余次数 > 0)
+				if (查找范围玩家(100, value3) && value3.DungeonReviveRemainingCount > 0)
 				{
 					value3.HP_NhanVat = 0;
 					value3.HandleCharacterDeath(FLD_INDEX);
@@ -4927,7 +4927,7 @@ public class NpcClass : IDisposable
 		{
 			foreach (Players value4 in World.allConnectedChars.Values)
 			{
-				if (查找范围玩家(80, value4) && value4.副本复活剩余次数 > 0)
+				if (查找范围玩家(80, value4) && value4.DungeonReviveRemainingCount > 0)
 				{
 					value4.HP_NhanVat = 0;
 					value4.HandleCharacterDeath(FLD_INDEX);
@@ -4946,7 +4946,7 @@ public class NpcClass : IDisposable
 			{
 				foreach (Players value5 in World.allConnectedChars.Values)
 				{
-					if (World.是否讨伐副本危险区域(value5) && !value5.PlayerDeath && value5.副本复活剩余次数 > 0)
+					if (World.是否讨伐副本危险区域(value5) && !value5.PlayerDeath && value5.DungeonReviveRemainingCount > 0)
 					{
 						value5.HP_NhanVat = 0;
 						value5.HandleCharacterDeath(FLD_INDEX);

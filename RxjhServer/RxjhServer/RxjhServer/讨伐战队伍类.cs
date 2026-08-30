@@ -184,7 +184,7 @@ public class 讨伐战队伍类
 			}
 			else
 			{
-				if (player.讨伐队队伍ID == 0 || 讨伐战系统.ExpeditionOccupier != player.讨伐队队伍ID || GetExpeditionTeamInfo(player.讨伐队队伍ID) == null || player.NhanVatToaDo_BanDo == 43001)
+				if (player.DungeonPartyId == 0 || 讨伐战系统.ExpeditionOccupier != player.DungeonPartyId || GetExpeditionTeamInfo(player.DungeonPartyId) == null || player.NhanVatToaDo_BanDo == 43001)
 				{
 					return;
 				}
@@ -235,11 +235,11 @@ public class 讨伐战队伍类
 		try
 		{
 			bool flag = true;
-			if (player.讨伐队队伍ID == 0)
+			if (player.DungeonPartyId == 0)
 			{
 				return;
 			}
-			讨伐战队伍类 讨伐战队伍类2 = GetExpeditionTeamInfo(player.讨伐队队伍ID);
+			讨伐战队伍类 讨伐战队伍类2 = GetExpeditionTeamInfo(player.DungeonPartyId);
 			if (讨伐战队伍类2 == null || 讨伐战队伍类2.队长 != player)
 			{
 				return;
@@ -265,7 +265,7 @@ public class 讨伐战队伍类
 				if (flag)
 				{
 					World.讨伐队伍名 = 讨伐战队伍类2.队长.UserName;
-					讨伐战系统.ExpeditionOccupier = player.讨伐队队伍ID;
+					讨伐战系统.ExpeditionOccupier = player.DungeonPartyId;
 					World.讨伐战副本 = new 讨伐战系统();
 					{
 						foreach (Players value2 in 讨伐战队伍类2.队员列表.Values)
@@ -309,11 +309,11 @@ public class 讨伐战队伍类
 	{
 		try
 		{
-			if (player.讨伐队队伍ID == 0)
+			if (player.DungeonPartyId == 0)
 			{
 				return;
 			}
-			讨伐战队伍类 讨伐战队伍类2 = GetExpeditionTeamInfo(player.讨伐队队伍ID);
+			讨伐战队伍类 讨伐战队伍类2 = GetExpeditionTeamInfo(player.DungeonPartyId);
 			if (讨伐战队伍类2 == null || 讨伐战队伍类2.队长 != player)
 			{
 				return;
@@ -337,11 +337,11 @@ public class 讨伐战队伍类
 	{
 		try
 		{
-			if (player.讨伐队队伍ID == 0)
+			if (player.DungeonPartyId == 0)
 			{
 				return;
 			}
-			讨伐战队伍类 讨伐战队伍类2 = GetExpeditionTeamInfo(player.讨伐队队伍ID);
+			讨伐战队伍类 讨伐战队伍类2 = GetExpeditionTeamInfo(player.DungeonPartyId);
 			if (讨伐战队伍类2 == null || 讨伐战队伍类2.队长 != player || 讨伐战队伍类2.队员列表.Count <= 1)
 			{
 				return;
@@ -355,7 +355,7 @@ public class 讨伐战队伍类
 				if (players != null)
 				{
 					讨伐战队伍类2.队长 = players;
-					UpdateExpeditionMemberInfo(player.讨伐队队伍ID);
+					UpdateExpeditionMemberInfo(player.DungeonPartyId);
 				}
 			}
 		}
@@ -370,11 +370,11 @@ public class 讨伐战队伍类
 	{
 		try
 		{
-			if (player.讨伐队队伍ID == 0)
+			if (player.DungeonPartyId == 0)
 			{
 				return;
 			}
-			讨伐战队伍类 讨伐战队伍类2 = GetExpeditionTeamInfo(player.讨伐队队伍ID);
+			讨伐战队伍类 讨伐战队伍类2 = GetExpeditionTeamInfo(player.DungeonPartyId);
 			if (讨伐战队伍类2 == null || 讨伐战队伍类2.队长 != player)
 			{
 				return;
@@ -390,8 +390,8 @@ public class 讨伐战队伍类
 			if (players != null)
 			{
 				讨伐战队伍类2.队员列表.TryRemove(players.ID_ToanServerCuaNhanVat, out var _);
-				UpdateExpeditionMemberInfo(players.讨伐队队伍ID);
-				players.讨伐队队伍ID = 0;
+				UpdateExpeditionMemberInfo(players.DungeonPartyId);
+				players.DungeonPartyId = 0;
 				byte[] array2 = Converter.hexStringToByte("AA55AA0011020105A400080029000000000000000000000000000000000000000000000000000000000000000000000000000A00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055AA");
 				Buffer.BlockCopy(BitConverter.GetBytes(players.ID_ToanServerCuaNhanVat), 0, array2, 4, 2);
 				Buffer.BlockCopy(BitConverter.GetBytes(讨伐战队伍类2.队伍ID), 0, array2, 50, 2);
@@ -493,11 +493,11 @@ public class 讨伐战队伍类
 	{
 		try
 		{
-			if (player.讨伐队队伍ID == 0)
+			if (player.DungeonPartyId == 0)
 			{
 				return;
 			}
-			讨伐战队伍类 讨伐战队伍类2 = 得到讨伐队伍信息(player.讨伐队队伍ID);
+			讨伐战队伍类 讨伐战队伍类2 = 得到讨伐队伍信息(player.DungeonPartyId);
 			if (讨伐战队伍类2 == null)
 			{
 				return;
@@ -511,8 +511,8 @@ public class 讨伐战队伍类
 					Players players = (讨伐战队伍类2.队长 = enumerator.Current);
 				}
 			}
-			UpdateExpeditionMemberInfo(player.讨伐队队伍ID);
-			player.讨伐队队伍ID = 0;
+			UpdateExpeditionMemberInfo(player.DungeonPartyId);
+			player.DungeonPartyId = 0;
 			if (讨伐战队伍类2.队员列表.Count < 1)
 			{
 				World.讨伐队伍.TryRemove(讨伐战队伍类2.队伍ID, out var _);
@@ -544,7 +544,7 @@ public class 讨伐战队伍类
 		{
 			int num = data[26];
 			int num2 = data[34];
-			if (player.讨伐队队伍ID == 0 && player.SoLanConLaiCuaPhoBan != 0)
+			if (player.DungeonPartyId == 0 && player.SoLanConLaiCuaPhoBan != 0)
 			{
 				讨伐战队伍类 讨伐战队伍类2 = new 讨伐战队伍类();
 				讨伐战队伍类2.队长 = player;
@@ -552,8 +552,8 @@ public class 讨伐战队伍类
 				讨伐战队伍类2.队伍等级 = num;
 				讨伐战队伍类2.队伍转职 = num2;
 				CreateExpeditionTeam(讨伐战队伍类2);
-				player.讨伐队队伍ID = 讨伐战队伍类2.队伍ID;
-				UpdateExpeditionMemberInfo(player.讨伐队队伍ID);
+				player.DungeonPartyId = 讨伐战队伍类2.队伍ID;
+				UpdateExpeditionMemberInfo(player.DungeonPartyId);
 				byte[] array = Converter.hexStringToByte("AA55AA0075050105A40008001E000100010001000000000000008C0000000000000009000000000000000B000000000000001400000000000000320000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000AA00000066B4A66DE614000000000000AA00000006F5A66DE61400001E00000055AA");
 				Buffer.BlockCopy(BitConverter.GetBytes(player.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
 				Buffer.BlockCopy(BitConverter.GetBytes(讨伐战队伍类2.队伍等级), 0, array, 26, 2);
@@ -703,12 +703,12 @@ public class 讨伐战队伍类
 		try
 		{
 			int num = data[42];
-			if (player.讨伐队队伍ID == 0)
+			if (player.DungeonPartyId == 0)
 			{
 				讨伐战队伍类 讨伐战队伍类2 = GetExpeditionTeamInfo(num);
 				if (讨伐战队伍类2 != null)
 				{
-					player.讨伐队队伍ID = num;
+					player.DungeonPartyId = num;
 					讨伐战队伍类2.队员列表.TryAdd(player.ID_ToanServerCuaNhanVat, player);
 					UpdateExpeditionMemberInfo(num);
 				}
@@ -725,16 +725,16 @@ public class 讨伐战队伍类
 	{
 		try
 		{
-			if (player.讨伐队队伍ID == 0)
+			if (player.DungeonPartyId == 0)
 			{
 				return;
 			}
-			讨伐战队伍类 讨伐战队伍类2 = GetExpeditionTeamInfo(player.讨伐队队伍ID);
+			讨伐战队伍类 讨伐战队伍类2 = GetExpeditionTeamInfo(player.DungeonPartyId);
 			if (讨伐战队伍类2 != null)
 			{
 				讨伐战队伍类2.队员列表.TryRemove(player.ID_ToanServerCuaNhanVat, out var _);
-				UpdateExpeditionMemberInfo(player.讨伐队队伍ID);
-				player.讨伐队队伍ID = 0;
+				UpdateExpeditionMemberInfo(player.DungeonPartyId);
+				player.DungeonPartyId = 0;
 				if (讨伐战队伍类2.队员列表.Count < 1)
 				{
 					World.讨伐队伍.TryRemove(讨伐战队伍类2.队伍ID, out var _);
