@@ -4786,3 +4786,9 @@ Exit criteria:
 - Scope: renamed the private version-timeout callback `自动断开事件` to `HandleAutomaticDisconnect` and updated its timer delegate registration.
 - Compatibility: no public Chinese API was removed; timer duration, authentication condition, logs, packet/protocol, SQL/schema and Lua surfaces are unchanged.
 - Verification: confirmed the callback has a Vietnamese business comment and one-way registration; paired Debug|x86 builds passed.
+
+### GS packet sender canonicalization I
+
+- Scope: made `SendMultiPacketCore` and `SendSinglePacketCore` the English canonical implementations; public `SendMultiPacket`/`SendSinglePacket` now call them directly.
+- Compatibility: `Send多包` and `Send单包` remain explicit one-way `wrapper tương thích`; packet framing, offsets, lengths, encryption and opcodes are unchanged.
+- Verification: audited recursion, overloads, caller direction, comments and packet diff; paired Debug|x86 builds passed.

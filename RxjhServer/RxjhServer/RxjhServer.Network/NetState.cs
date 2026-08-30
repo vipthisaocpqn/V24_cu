@@ -298,16 +298,19 @@ public class NetState : IDisposable
 	public void SendPak(发包类 packet, int operationId, int worldId) => SendPacket(packet, operationId, worldId);
 
 	// Nghiệp vụ: gửi một packet nhiều phần qua lớp mã hóa của kết nối client.
-	public void SendMultiPacket(byte[] packetData, int packetLength) => Send多包(packetData, packetLength);
+	public void SendMultiPacket(byte[] packetData, int packetLength) => SendMultiPacketCore(packetData, packetLength);
 
-	// wrapper tương thích: giữ API Chinese gửi packet nhiều phần.
-	public void Send多包(byte[] packetData, int packetLength)
+	// Nghiệp vụ: chuẩn bị phần dữ liệu packet nhiều phần trước khi đóng khung gửi client.
+	private void SendMultiPacketCore(byte[] packetData, int packetLength)
 	{
 		int num = BitConverter.ToInt16(packetData, 8);
 		byte[] array = new byte[num + 6];
 		Buffer.BlockCopy(packetData, 4, array, 0, array.Length);
 		SendMultiPacketEncrypted(array, array.Length, 1);
 	}
+
+	// wrapper tương thích: giữ API Chinese gửi packet nhiều phần.
+	public void Send多包(byte[] packetData, int packetLength) => SendMultiPacketCore(packetData, packetLength);
 
 	// Nghiệp vụ: đóng khung và mã hóa dữ liệu packet nhiều phần trước khi gửi.
 	private void SendMultiPacketEncrypted(byte[] packetData, int packetLength, int encryptionMode)
@@ -348,15 +351,18 @@ public class NetState : IDisposable
 	public void Send单包封装发送(byte[] packetData, int packetLength) => SendSinglePacketFramed(packetData, packetLength);
 
 	// Nghiệp vụ: gửi packet đơn sau khi trích xuất phần dữ liệu cần đóng gói.
-	public void SendSinglePacket(byte[] packetData, int packetLength) => Send单包(packetData, packetLength);
+	public void SendSinglePacket(byte[] packetData, int packetLength) => SendSinglePacketCore(packetData, packetLength);
 
-	// wrapper tương thích: giữ API Chinese gửi packet đơn.
-	public void Send单包(byte[] packetData, int packetLength)
+	// Nghiệp vụ: chuẩn bị phần dữ liệu packet đơn trước khi đóng khung gửi client.
+	private void SendSinglePacketCore(byte[] packetData, int packetLength)
 	{
 		byte[] array = new byte[BitConverter.ToInt16(packetData, 9) + 7];
 		Buffer.BlockCopy(packetData, 5, array, 0, array.Length);
 		SendSinglePacketFramed(array, array.Length);
 	}
+
+	// wrapper tương thích: giữ API Chinese gửi packet đơn.
+	public void Send单包(byte[] packetData, int packetLength) => SendSinglePacketCore(packetData, packetLength);
 
 	// Nghiệp vụ: gửi nguyên packet theo định dạng client phiên bản V22.
 	public void SendFullPacket_V22(byte[] fullPacket)
