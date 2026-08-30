@@ -7398,7 +7398,8 @@ public class PlayersBes : 气功属性
 	/// (InitializePersonalWarehouse / InitializeSharedWarehouse / InitializeEquippedItems).
 	/// Liên quan: 检查物品系统 (kiểm tra hạn dùng + vật phẩm phi pháp), xxjhClass.复制记录, Connsend.Send.
 	/// </summary>
-	public void 检查复制删除(Players play, string 位置, ref LoaiVatPham 物品)
+	// Nghiệp vụ: kiểm tra và loại bỏ vật phẩm trùng dữ liệu trong các kho/trang bị.
+	public void ValidateAndRemoveDuplicatedItem(Players play, string 位置, ref LoaiVatPham 物品)
 	{
 		switch (位置)
 		{
@@ -7478,7 +7479,8 @@ public class PlayersBes : 气功属性
 	/// sau đó nếu bật World.查非法物品 thì tiếp tục rà vật phẩm phi pháp.
 	/// Liên quan: 检查复制删除, World.查非法物品, LoaiVatPham.CalculateItemAttributes.
 	/// </summary>
-	public void 检查物品系统(string 位置, ref LoaiVatPham 物品)
+	// Nghiệp vụ: kiểm tra tính hợp lệ của vật phẩm trước khi đồng bộ hoặc sử dụng.
+	public void ValidateInventoryItem(string 位置, ref LoaiVatPham 物品)
 	{
 		DateTime value = new DateTime(1970, 1, 1, 8, 0, 0);
 		if (物品.FLD_JSSJ > 物品.FLD_KSSJ && DateTime.Now.Subtract(value).TotalSeconds > (double)物品.FLD_JSSJ)
@@ -7531,7 +7533,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public bool 检查物品时间系统(ref LoaiVatPham 物品)
+	// Nghiệp vụ: kiểm tra thời hạn vật phẩm và cập nhật trạng thái hết hạn.
+	public bool ValidateItemExpiration(ref LoaiVatPham 物品)
 	{
 		bool result = false;
 		DateTime value = new DateTime(1970, 1, 1, 8, 0, 0);
@@ -18566,7 +18569,7 @@ public class PlayersBes : 气功属性
 					}
 					else
 					{
-						检查物品系统("凝神珠包裹", ref TuiNgocTinhThan[i]);
+						ValidateInventoryItem("凝神珠包裹", ref TuiNgocTinhThan[i]);
 					}
 					发包类.Write(TuiNgocTinhThan[i].GetByte(), 0, World.发包单个物品大小);
 				}
@@ -18670,7 +18673,7 @@ public class PlayersBes : 气功属性
 				}
 				else
 				{
-					检查物品系统("行囊包裹", ref TuiBaLo[i]);
+					ValidateInventoryItem("行囊包裹", ref TuiBaLo[i]);
 				}
 				发包类.Write(TuiBaLo[i].GetByte(), 0, World.发包单个物品大小);
 			}
@@ -18700,7 +18703,7 @@ public class PlayersBes : 气功属性
 				}
 				else
 				{
-					检查物品系统("杂货行囊包裹", ref TuiBaLoHangTapHoa[i]);
+					ValidateInventoryItem("杂货行囊包裹", ref TuiBaLoHangTapHoa[i]);
 				}
 				发包类.Write(TuiBaLoHangTapHoa[i].GetByte(), 0, World.发包单个物品大小);
 			}
@@ -18728,7 +18731,7 @@ public class PlayersBes : 气功属性
 			}
 			else
 			{
-				检查物品系统("灵兽装备栏包裹", ref 人物灵兽.宠物装备栏[i]);
+				ValidateInventoryItem("灵兽装备栏包裹", ref 人物灵兽.宠物装备栏[i]);
 			}
 			发包类.Write(人物灵兽.宠物装备栏[i].GetByte(), 0, World.发包单个物品大小);
 		}
@@ -18755,7 +18758,7 @@ public class PlayersBes : 气功属性
 			}
 			else
 			{
-				检查物品系统("装备栏包裹", ref TuiOTrangBi[i]);
+				ValidateInventoryItem("装备栏包裹", ref TuiOTrangBi[i]);
 			}
 			if (TuiOTrangBi[i].IntermediateSoulAttachment <= 22 && TuiOTrangBi[i].IntermediateSoulAttachment >= 21 && TuiOTrangBi[i].AwakeningState > 0)
 			{
@@ -18835,7 +18838,7 @@ public class PlayersBes : 气功属性
 				}
 				else
 				{
-					检查物品系统("人物穿戴装备", ref TrangBiDaMacTrongO[i]);
+					ValidateInventoryItem("人物穿戴装备", ref TrangBiDaMacTrongO[i]);
 				}
 				if (TrangBiDaMacTrongO[i].IntermediateSoulAttachment <= 22 && TrangBiDaMacTrongO[i].IntermediateSoulAttachment >= 21 && TrangBiDaMacTrongO[i].AwakeningState > 0)
 				{
@@ -18851,7 +18854,7 @@ public class PlayersBes : 气功属性
 				}
 				else
 				{
-					检查物品系统("辅助穿戴装备", ref TrangBiOHoTro[j]);
+					ValidateInventoryItem("辅助穿戴装备", ref TrangBiOHoTro[j]);
 				}
 				Buffer.BlockCopy(TrangBiOHoTro[j].GetByte(), 0, array, 154 + (15 + j) * World.发包单个物品大小, World.发包单个物品大小);
 			}
@@ -18896,7 +18899,7 @@ public class PlayersBes : 气功属性
 				}
 				else
 				{
-					检查物品系统("宝珠穿戴装备", ref TrangBiONgoc[num]);
+					ValidateInventoryItem("宝珠穿戴装备", ref TrangBiONgoc[num]);
 				}
 				Buffer.BlockCopy(TrangBiONgoc[num].GetByte(), 0, array, 154 + (34 + k) * World.发包单个物品大小, World.发包单个物品大小);
 			}
@@ -25257,11 +25260,11 @@ public class PlayersBes : 气功属性
 	// Nghiệp vụ: khóa tài khoản bằng lệnh quản trị truyền vào.
 	public void BanAccountByCommand(Players player, string command) => 口令封号(player, command);
 	// Nghiệp vụ: kiểm tra và dọn item bị nhân bản khỏi nhân vật.
-	public void ValidateAndRemoveDuplicatedItem(Players player, string slot, ref LoaiVatPham item) => 检查复制删除(player, slot, ref item);
+	public void 检查复制删除(Players player, string slot, ref LoaiVatPham item) => ValidateAndRemoveDuplicatedItem(player, slot, ref item);
 	// Nghiệp vụ: kiểm tra item trong hệ thống inventory.
-	public void ValidateInventoryItem(string slot, ref LoaiVatPham item) => 检查物品系统(slot, ref item);
+	public void 检查物品系统(string slot, ref LoaiVatPham item) => ValidateInventoryItem(slot, ref item);
 	// Nghiệp vụ: kiểm tra thời hạn sử dụng của item.
-	public bool ValidateItemExpiration(ref LoaiVatPham item) => 检查物品时间系统(ref item);
+	public bool 检查物品时间系统(ref LoaiVatPham item) => ValidateItemExpiration(ref item);
 	// Nghiệp vụ: kiểm tra item theo bộ quy tắc trang bị.
 	public bool ValidateItemSystem(LoaiVatPham item, 装备检测类 inspection) => 检查物品系统2(item, inspection);
 	// Nghiệp vụ: lưu bản ghi nhận gói nạp tiền theo cấp.

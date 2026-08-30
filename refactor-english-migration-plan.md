@@ -4335,3 +4335,9 @@ Exit criteria:
 - Scope: renamed three implementations to `InitializeBagInventory`, `InitializeGoodsBag` and `UpdatePetEquipmentBag`, and migrated 20 direct callers across login, item, trade and inventory refresh flows.
 - Compatibility: the three Chinese APIs remain one-way `wrapper tương thích`; packet opcodes 28928, 15621 and 40448, layouts, item data, SQL/schema and Lua/reflection surfaces remain unchanged.
 - Verification: Chinese occurrences are wrapper-only, caller/receiver, overload, collision and recursion audits passed, and paired `Debug|x86` builds passed with zero errors.
+
+### Batch GS inventory-validation caller migration I
+
+- Scope: renamed three implementations to `ValidateAndRemoveDuplicatedItem`, `ValidateInventoryItem` and `ValidateItemExpiration`, and migrated 22 callers across equipment, pet, bag and warehouse validation flows.
+- Compatibility: the Chinese APIs remain one-way `wrapper tương thích`; validation behavior, item payloads, anti-duplication logging, SQL/schema, protocol and Lua/reflection surfaces remain unchanged.
+- Verification: 22 English callers confirmed, wrappers are the only Chinese method occurrences, parameter/body behavior was preserved, and paired `Debug|x86` builds passed with zero errors.

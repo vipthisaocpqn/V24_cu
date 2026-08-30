@@ -52157,7 +52157,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					int 物品数量 = value2.物品数量;
 					string 物品属性 = 物品2.FLD_MAGIC0 + "-" + 物品2.FLD_MAGIC1 + "-" + 物品2.FLD_MAGIC2 + "-" + 物品2.FLD_MAGIC3 + "-" + 物品2.FLD_MAGIC4 + "初" + 物品2.AwakeningState + "中" + 物品2.IntermediateSoulAttachment + "进" + 物品2.EvolutionLevel;
 					xxjhClass.物品记录(userid, userName, userid2, userName2, 全局ID, 物品ID, text, 物品数量, 物品属性, 0.0, "交易物品", World.MaPhanKhu);
-					Playe.GiaoDich.交易人.检查物品系统("交易物品", ref 物品2);
+					Playe.GiaoDich.交易人.ValidateInventoryItem("交易物品", ref 物品2);
 					if (IsPet(BitConverter.ToInt32(物品2.物品ID, 0)))
 					{
 						DBA.ExeSqlCommand(string.Format("UPDATE TBL_XWWL_Cw SET ZrName='{1}',FLD_ZCD={2} WHExE ItmeId={0}", BitConverter.ToInt64(物品2.物品全局ID, 0), Playe.GiaoDich.交易人.UserName, 0));
@@ -57467,7 +57467,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					if (concurrentDictionary.TryGetValue(BitConverter.ToInt64(value2.TrangBiDaMacTrongO[i].物品全局ID, 0), out value))
 					{
-						value2.检查复制删除(value2, "个人穿戴", ref value2.TrangBiDaMacTrongO[i]);
+						value2.ValidateAndRemoveDuplicatedItem(value2, "个人穿戴", ref value2.TrangBiDaMacTrongO[i]);
 					}
 					else
 					{
@@ -57478,7 +57478,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					if (concurrentDictionary.TryGetValue(BitConverter.ToInt64(value2.TrangBiOHoTro[j].物品全局ID, 0), out value))
 					{
-						value2.检查复制删除(value2, "辅助穿戴", ref value2.TrangBiOHoTro[j]);
+						value2.ValidateAndRemoveDuplicatedItem(value2, "辅助穿戴", ref value2.TrangBiOHoTro[j]);
 					}
 					else
 					{
@@ -57489,7 +57489,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					if (concurrentDictionary.TryGetValue(BitConverter.ToInt64(value2.TrangBiONgoc[k].物品全局ID, 0), out value))
 					{
-						value2.检查复制删除(value2, "宝珠穿戴", ref value2.TrangBiONgoc[k]);
+						value2.ValidateAndRemoveDuplicatedItem(value2, "宝珠穿戴", ref value2.TrangBiONgoc[k]);
 					}
 					else
 					{
@@ -57500,7 +57500,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					if (concurrentDictionary.TryGetValue(BitConverter.ToInt64(value2.TuiOTrangBi[l].物品全局ID, 0), out value))
 					{
-						value2.检查复制删除(value2, "个人背包", ref value2.TuiOTrangBi[l]);
+						value2.ValidateAndRemoveDuplicatedItem(value2, "个人背包", ref value2.TuiOTrangBi[l]);
 					}
 					else
 					{
@@ -57511,7 +57511,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					if (concurrentDictionary.TryGetValue(BitConverter.ToInt64(value2.KhoLuuxieng[m].物品全局ID, 0), out value))
 					{
-						value2.检查复制删除(value2, "个人仓库", ref value2.KhoLuuxieng[m]);
+						value2.ValidateAndRemoveDuplicatedItem(value2, "个人仓库", ref value2.KhoLuuxieng[m]);
 					}
 					else
 					{
@@ -57522,7 +57522,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					if (concurrentDictionary.TryGetValue(BitConverter.ToInt64(value2.KhoLuuChung[n].物品全局ID, 0), out value))
 					{
-						value2.检查复制删除(value2, "综合仓库", ref value2.KhoLuuChung[n]);
+						value2.ValidateAndRemoveDuplicatedItem(value2, "综合仓库", ref value2.KhoLuuChung[n]);
 					}
 					else
 					{
@@ -57545,7 +57545,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			bool flag = false;
 			for (int i = 0; i < TuiOTrangBi.Length; i++)
 			{
-				if (TuiOTrangBi[i].Get物品ID != 0L && 检查物品时间系统(ref TuiOTrangBi[i]))
+				if (TuiOTrangBi[i].Get物品ID != 0L && ValidateItemExpiration(ref TuiOTrangBi[i]))
 				{
 					flag = true;
 				}
@@ -57553,7 +57553,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			bool flag2 = false;
 			for (int j = 0; j < TrangBiDaMacTrongO.Length; j++)
 			{
-				if (TrangBiDaMacTrongO[j].Get物品ID != 0L && 检查物品时间系统(ref TrangBiDaMacTrongO[j]))
+				if (TrangBiDaMacTrongO[j].Get物品ID != 0L && ValidateItemExpiration(ref TrangBiDaMacTrongO[j]))
 				{
 					flag2 = true;
 				}
@@ -57564,14 +57564,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				for (int k = 0; k < 人物灵兽.宠物装备栏.Length; k++)
 				{
-					if (人物灵兽.宠物装备栏[k].Get物品ID != 0L && 检查物品时间系统(ref 人物灵兽.宠物装备栏[k]))
+					if (人物灵兽.宠物装备栏[k].Get物品ID != 0L && ValidateItemExpiration(ref 人物灵兽.宠物装备栏[k]))
 					{
 						flag3 = true;
 					}
 				}
 				for (int l = 0; l < 人物灵兽.宠物以装备.Length; l++)
 				{
-					if (人物灵兽.宠物以装备[l].Get物品ID != 0L && 检查物品时间系统(ref 人物灵兽.宠物以装备[l]))
+					if (人物灵兽.宠物以装备[l].Get物品ID != 0L && ValidateItemExpiration(ref 人物灵兽.宠物以装备[l]))
 					{
 						flag4 = true;
 					}
@@ -57580,7 +57580,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			bool flag5 = false;
 			for (int m = 0; m < BaLoAoChoang.Length; m++)
 			{
-				if (BaLoAoChoang[m].Get物品ID != 0L && 检查物品时间系统(ref BaLoAoChoang[m]))
+				if (BaLoAoChoang[m].Get物品ID != 0L && ValidateItemExpiration(ref BaLoAoChoang[m]))
 				{
 					flag5 = true;
 				}
@@ -57588,7 +57588,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			bool flag6 = false;
 			for (int n = 0; n < TrangBiOHoTro.Length; n++)
 			{
-				if (TrangBiOHoTro[n].Get物品ID != 0L && 检查物品时间系统(ref TrangBiOHoTro[n]))
+				if (TrangBiOHoTro[n].Get物品ID != 0L && ValidateItemExpiration(ref TrangBiOHoTro[n]))
 				{
 					flag6 = true;
 				}
@@ -57596,7 +57596,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			bool flag7 = false;
 			for (int num = 0; num < TrangBiONgoc.Length; num++)
 			{
-				if (TrangBiONgoc[num].Get物品ID != 0L && 检查物品时间系统(ref TrangBiONgoc[num]))
+				if (TrangBiONgoc[num].Get物品ID != 0L && ValidateItemExpiration(ref TrangBiONgoc[num]))
 				{
 					flag7 = true;
 				}
