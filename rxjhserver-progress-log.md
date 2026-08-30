@@ -2811,3 +2811,4 @@ GS personal shop entering-player caller canonicalization I: migrated 21 lifecycl
 GS entered shop ID caller canonicalization I: migrated 20 lifecycle callers to `EnteredShopId`; preserved IDs and paired builds passed.
 GS entered shop ID caller cleanup II: migrated 13 remaining LeaveStore ID callers to `EnteredShopId`; paired builds passed.
 GS entered-shop and inside-shop state cleanup III: migrated 8 remaining ID callers and added the documented `IsInsidePersonalShop` alias; paired builds passed.
+GS inside personal shop state caller canonicalization I: migrated 20 state callers to `IsInsidePersonalShop`; preserved lifecycle semantics and paired builds passed.

@@ -1172,7 +1172,7 @@ MoveCharacter(415f, 1528f, 15f, 101);
 					}
 				}
 				num = 5;
-				if (DangVaoCuaHang && EnteredShopId != 0)
+				if (IsInsidePersonalShop && EnteredShopId != 0)
 				{
 					Players players2 = 得到人物数据(EnteredShopId);
 					if (players2 != null && players2.个人商店 != null)
@@ -3190,7 +3190,7 @@ MoveCharacter(415f, 1528f, 15f, 101);
 	public void HandleWarehouseShop(byte[] packetData, int length)
 	{
 		
-		if (base.HP_NhanVat <= 0 || base.PlayerDeath || DangThoat || GiaoDich.DangGiaoDich || IsWarehouseOpen || DangVaoCuaHang || 个人商店 != null)
+		if (base.HP_NhanVat <= 0 || base.PlayerDeath || DangThoat || GiaoDich.DangGiaoDich || IsWarehouseOpen || IsInsidePersonalShop || 个人商店 != null)
 		{
 			return;
 		}
@@ -7769,7 +7769,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			个人商店显示包(4, base.ID_ToanServerCuaNhanVat, null);
 			if (个人商店.EnteringPlayer != null)
 			{
-				个人商店.EnteringPlayer.DangVaoCuaHang = false;
+				个人商店.EnteringPlayer.IsInsidePersonalShop = false;
 				个人商店.EnteringPlayer.打开仓库中 = false;
 				个人商店.EnteringPlayer.EnteredShopId = 0;
 				个人商店.EnteringPlayer.进元宝个人商店功能包(3, 3, base.ID_ToanServerCuaNhanVat, 个人商店.EnteringPlayer.ID_ToanServerCuaNhanVat, null, null);
@@ -7782,7 +7782,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 		else
 		{
-			if (!DangVaoCuaHang || EnteredShopId == 0)
+			if (!IsInsidePersonalShop || EnteredShopId == 0)
 			{
 				return;
 			}
@@ -7830,7 +7830,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 				players2.个人商店.IsPersonalShopInUse = true;
 					players2.个人商店.EnteringPlayer = this;
-					DangVaoCuaHang = true;
+					IsInsidePersonalShop = true;
 					EnteredShopId = num;
 					打开仓库中 = true;
 					进元宝个人商店功能包(1, 1, players2.ID_ToanServerCuaNhanVat, 0, players2.个人商店.ShopNameBytes, players2.个人商店.ShopItems);
@@ -8036,7 +8036,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
 	private void 元宝个人商店出店(int 人物ID)
 	{
-		DangVaoCuaHang = false;
+		IsInsidePersonalShop = false;
 		打开仓库中 = false;
 			EnteredShopId = 0;
 		进元宝个人商店功能包(3, 3, 人物ID, base.ID_ToanServerCuaNhanVat, null, null);
@@ -8748,7 +8748,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				Players players8 = World.FindPlayerByName(text);
 				if (players8 != null)
 				{
-						if (players8.个人商店 != null || players8.DangVaoCuaHang || players8.IsWarehouseOpen)
+						if (players8.个人商店 != null || players8.IsInsidePersonalShop || players8.IsWarehouseOpen)
 					{
 						break;
 					}
@@ -28645,7 +28645,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					SendPartyData(base.UserName, 2, 2, 0, 1);
 					return;
 				}
-				if (DangVaoCuaHang)
+				if (IsInsidePersonalShop)
 				{
 					num = 6;
 					SendPartyData(base.UserName, 2, 13, 0, 1);
@@ -28683,7 +28683,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						SendPartyData(base.UserName, 2, 2, 0, 1);
 						return;
 					}
-					if (players.DangVaoCuaHang)
+					if (players.IsInsidePersonalShop)
 					{
 						num = 14;
 						SendPartyData(base.UserName, 2, 13, 0, 1);
@@ -31705,7 +31705,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 		if (array.Length >= 1 && array[0] == "!ngoaituyen")
 		{
-			if (DangVaoCuaHang)
+			if (IsInsidePersonalShop)
 			{
 				ThongBaoHeThong("Không thể sử dụng chế độ treo máy ngoại tuyến khi cửa hàng đang mở", 50, "Hệ thống");
 				return true;
@@ -31810,7 +31810,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 		if (array.Length >= 1 && array[0] == "!treomaychuahoatdong")
 		{
-			if (!DangVaoCuaHang)
+			if (!IsInsidePersonalShop)
 			{
                 AutoMedicineEnabled = 1;
                 自动轻功开关 = 1;
@@ -31840,7 +31840,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		{
 			if (CheDoAutoTreoMayCloud == 1)
 			{
-				if (!DangVaoCuaHang)
+				if (!IsInsidePersonalShop)
 				{
 					CheDoDanhQuaiTuDong = 1;
 					ToaDoKhiTreoMayTuDong_X = (int)base.NhanVatToaDo_X;
@@ -32844,7 +32844,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		int num = 0;
 		try
 		{
-			if (DangThoat || DangVaoCuaHang)
+			if (DangThoat || IsInsidePersonalShop)
 			{
 				return;
 			}
@@ -32888,7 +32888,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 			case 1:
 			{
-				if (打开仓库中 || DangVaoCuaHang)
+				if (打开仓库中 || IsInsidePersonalShop)
 				{
 					break;
 				}
@@ -33148,7 +33148,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				Playe.个人商店.IsPersonalShopInUse = true;
 				PersonalShopTime = DateTime.Now.AddMinutes(3.0);
 			}
-			DangVaoCuaHang = true;
+			IsInsidePersonalShop = true;
 			EnteredShopId = Playe.ID_ToanServerCuaNhanVat;
 			IsWarehouseOpen = true;
 			using (发包类 发包类 = new 发包类())
@@ -33473,7 +33473,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 			case 1:
 			{
-				if (打开仓库中 || DangVaoCuaHang)
+				if (打开仓库中 || IsInsidePersonalShop)
 				{
 					break;
 				}
@@ -33829,7 +33829,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						players.Client.Send(array6, array6.Length);
 					}
 					players.BroadcastDataToNearbyPlayers(array6, array6.Length);
-					DangVaoCuaHang = false;
+					IsInsidePersonalShop = false;
 					EnteredShopId = 0;
 					打开仓库中 = false;
 				}
@@ -33876,7 +33876,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				byte[] array2 = Converter.hexStringToByte("AA5514000000CF000600030319000000000000000000000055AA");
 				Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array2, 12, 2);
 				Buffer.BlockCopy(BitConverter.GetBytes(个人商店.EnteringPlayer.ID_ToanServerCuaNhanVat), 0, array2, 4, 2);
-				个人商店.EnteringPlayer.DangVaoCuaHang = false;
+				个人商店.EnteringPlayer.IsInsidePersonalShop = false;
 				num = 3;
 				个人商店.EnteringPlayer.打开仓库中 = false;
 				num = 4;
@@ -33933,7 +33933,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		{
 			base.Client.Send(array, array.Length);
 		}
-		DangVaoCuaHang = false;
+		IsInsidePersonalShop = false;
 		打开仓库中 = false;
 		EnteredShopId = 0;
 		Players players = 得到人物数据(人物ID);
@@ -40983,7 +40983,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				Buffer.BlockCopy(packetData, 26, array3, 0, 4);
 				Buffer.BlockCopy(packetData, 30, dst2, 0, 4);
 				Buffer.BlockCopy(packetData, 34, array4, 0, 4);
-				if (个人商店 != null || base.PlayerDeath || base.HP_NhanVat <= 0 || DangThoat || GiaoDich.DangGiaoDich || DangVaoCuaHang || TrangThaiBatThuong.ContainsKey(4) || TrangThaiBatThuong.ContainsKey(27))
+				if (个人商店 != null || base.PlayerDeath || base.HP_NhanVat <= 0 || DangThoat || GiaoDich.DangGiaoDich || IsInsidePersonalShop || TrangThaiBatThuong.ContainsKey(4) || TrangThaiBatThuong.ContainsKey(27))
 				{
 					return;
 				}
