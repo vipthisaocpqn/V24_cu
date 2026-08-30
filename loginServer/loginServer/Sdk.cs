@@ -627,67 +627,88 @@ public class Sdk
 	public static extern bool HP_Agent_SendPackets(IntPtr agentHandle, IntPtr connectionId, WSABUF[] buffers, int bufferCount);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Agent_Disconnect(IntPtr pAgent, IntPtr connId, bool bForce);
+	// Nghiệp vụ: ngắt một kết nối đang được agent quản lý.
+	public static extern bool HP_Agent_Disconnect(IntPtr agentHandle, IntPtr connectionId, bool forceDisconnect);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Agent_DisconnectLongConnections(IntPtr pAgent, uint dwPeriod, bool bForce);
+	// Nghiệp vụ: ngắt các kết nối agent tồn tại quá thời gian quy định.
+	public static extern bool HP_Agent_DisconnectLongConnections(IntPtr agentHandle, uint period, bool forceDisconnect);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Agent_DisconnectSilenceConnections(IntPtr pAgent, uint dwPeriod, bool bForce);
+	// Nghiệp vụ: ngắt các kết nối agent không hoạt động.
+	public static extern bool HP_Agent_DisconnectSilenceConnections(IntPtr agentHandle, uint period, bool forceDisconnect);
 
 	[DllImport("HPSocket4C_U.dll", CharSet = CharSet.Unicode, SetLastError = true)]
-	public static extern bool HP_TcpAgent_SendSmallFile(IntPtr pAgent, IntPtr connId, string lpszFileName, ref WSABUF pHead, ref WSABUF pTail);
+	// Nghiệp vụ: gửi file nhỏ qua TCP agent native.
+	public static extern bool HP_TcpAgent_SendSmallFile(IntPtr agentHandle, IntPtr connectionId, string fileName, ref WSABUF headerBuffer, ref WSABUF tailBuffer);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Agent_SetSendPolicy(IntPtr pAgent, SendPolicy enSendPolicy);
+	// Nghiệp vụ: cấu hình chính sách gửi dữ liệu của agent.
+	public static extern void HP_Agent_SetSendPolicy(IntPtr agentHandle, SendPolicy sendPolicy);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern SendPolicy HP_Agent_GetSendPolicy(IntPtr pAgent);
+	// Nghiệp vụ: đọc chính sách gửi dữ liệu của agent.
+	public static extern SendPolicy HP_Agent_GetSendPolicy(IntPtr agentHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Agent_SetConnectionExtra(IntPtr pAgent, IntPtr connId, IntPtr pExtra);
+	// Nghiệp vụ: gắn dữ liệu phụ vào kết nối agent.
+	public static extern bool HP_Agent_SetConnectionExtra(IntPtr agentHandle, IntPtr connectionId, IntPtr extraData);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Agent_GetConnectionExtra(IntPtr pAgent, IntPtr connId, ref IntPtr pExtra);
+	// Nghiệp vụ: đọc dữ liệu phụ của kết nối agent.
+	public static extern bool HP_Agent_GetConnectionExtra(IntPtr agentHandle, IntPtr connectionId, ref IntPtr extraData);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Agent_IsSecure(IntPtr pAgent);
+	// Nghiệp vụ: kiểm tra agent có kết nối bảo mật hay không.
+	public static extern bool HP_Agent_IsSecure(IntPtr agentHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Agent_HasStarted(IntPtr pAgent);
+	// Nghiệp vụ: kiểm tra agent native đã khởi động hay chưa.
+	public static extern bool HP_Agent_HasStarted(IntPtr agentHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern ServiceState HP_Agent_GetState(IntPtr pAgent);
+	// Nghiệp vụ: đọc trạng thái vòng đời của agent native.
+	public static extern ServiceState HP_Agent_GetState(IntPtr agentHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern uint HP_Agent_GetConnectionCount(IntPtr pAgent);
+	// Nghiệp vụ: đếm số kết nối agent hiện tại.
+	public static extern uint HP_Agent_GetConnectionCount(IntPtr agentHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Agent_GetAllConnectionIDs(IntPtr pAgent, IntPtr[] pIDs, ref uint pdwCount);
+	// Nghiệp vụ: lấy danh sách định danh kết nối agent.
+	public static extern bool HP_Agent_GetAllConnectionIDs(IntPtr agentHandle, IntPtr[] connectionIds, ref uint connectionCount);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Agent_GetConnectPeriod(IntPtr pAgent, IntPtr connId, ref uint pdwPeriod);
+	// Nghiệp vụ: lấy thời gian tồn tại của một kết nối agent.
+	public static extern bool HP_Agent_GetConnectPeriod(IntPtr agentHandle, IntPtr connectionId, ref uint connectionPeriod);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Agent_GetSilencePeriod(IntPtr pAgent, IntPtr connId, ref uint pdwPeriod);
+	// Nghiệp vụ: lấy thời gian không hoạt động của một kết nối agent.
+	public static extern bool HP_Agent_GetSilencePeriod(IntPtr agentHandle, IntPtr connectionId, ref uint silencePeriod);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Agent_GetLocalAddress(IntPtr pAgent, IntPtr connId, [MarshalAs(UnmanagedType.LPWStr)] StringBuilder lpszAddress, ref int piAddressLen, ref ushort pusPort);
+	// Nghiệp vụ: đọc địa chỉ local và cổng của kết nối agent.
+	public static extern bool HP_Agent_GetLocalAddress(IntPtr agentHandle, IntPtr connectionId, [MarshalAs(UnmanagedType.LPWStr)] StringBuilder address, ref int addressLength, ref ushort port);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Agent_GetRemoteAddress(IntPtr pAgent, IntPtr connId, [MarshalAs(UnmanagedType.LPWStr)] StringBuilder lpszAddress, ref int piAddressLen, ref ushort pusPort);
+	// Nghiệp vụ: đọc địa chỉ remote và cổng của kết nối agent.
+	public static extern bool HP_Agent_GetRemoteAddress(IntPtr agentHandle, IntPtr connectionId, [MarshalAs(UnmanagedType.LPWStr)] StringBuilder address, ref int addressLength, ref ushort port);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Agent_GetRemoteHost(IntPtr pAgent, IntPtr dwConnID, [MarshalAs(UnmanagedType.LPWStr)] StringBuilder lpszAddress, ref int piHostLen, ref ushort pusPort);
+	// Nghiệp vụ: đọc host remote và cổng đích của kết nối agent.
+	public static extern bool HP_Agent_GetRemoteHost(IntPtr agentHandle, IntPtr connectionId, [MarshalAs(UnmanagedType.LPWStr)] StringBuilder host, ref int hostLength, ref ushort port);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern SocketError HP_Agent_GetLastError(IntPtr pAgent);
+	// Nghiệp vụ: lấy mã lỗi cuối của agent native.
+	public static extern SocketError HP_Agent_GetLastError(IntPtr agentHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern IntPtr HP_Agent_GetLastErrorDesc(IntPtr pAgent);
+	// Nghiệp vụ: lấy mô tả lỗi cuối của agent native.
+	public static extern IntPtr HP_Agent_GetLastErrorDesc(IntPtr agentHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Agent_GetPendingDataLength(IntPtr pAgent, IntPtr connId, ref int piPending);
+	// Nghiệp vụ: lấy độ dài dữ liệu đang chờ trên kết nối agent.
+	public static extern bool HP_Agent_GetPendingDataLength(IntPtr agentHandle, IntPtr connectionId, ref int pendingLength);
 
 	[DllImport("HPSocket4C_U.dll")]
 	public static extern void HP_Agent_SetFreeSocketObjLockTime(IntPtr pAgent, uint dwFreeSocketObjLockTime);
