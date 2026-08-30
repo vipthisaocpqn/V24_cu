@@ -4847,6 +4847,12 @@ Exit criteria:
 - Compatibility: `DisposedOffline` remains a one-way `wrapper tương thích`; 29 remaining legacy references are intentionally preserved for the next bounded batch; cleanup order, flags, commands, packet, SQL/schema and Lua exports are unchanged.
 - Verification: caller count, recursion, overload/collision and comment audits passed; paired Debug|x86 builds passed.
 
+### GS offline cleanup caller migration II
+
+- Scope: migrated 20 `UserList` administrative/session cleanup callers from `DisposedOffline` to `DisposeOfflineSession`.
+- Compatibility: legacy `DisposedOffline` wrapper remains for 7 remaining `UserList` calls and other modules; cleanup order, flags, commands, packet, SQL/schema and Lua exports are unchanged.
+- Verification: audited caller counts, wrapper direction, recursion, overload/collision and comments; paired Debug|x86 builds passed.
+
 ### GS/LoginServer receive-dispatch transport audit I
 
 - Scope: audited 20 receive/dispatch/login/logout/hand-off methods across `SockClient` and `Connect`; normalized GS `SendText`/`发送` transport parameters to `message`.

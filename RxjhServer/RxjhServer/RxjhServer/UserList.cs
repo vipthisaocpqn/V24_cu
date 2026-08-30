@@ -479,7 +479,7 @@ public class UserList : Form
 		{
 			players.CheDoOfflineAutoDanhQuai = 0;
 			xxjhClass.SetAccountOnlineStatus(players.Userid, 0);
-			players.Client.DisposedOffline();
+			players.Client.DisposeOfflineSession();
 			World.离线数量--;
 			if (World.离线数量 < 0)
 			{
@@ -496,7 +496,7 @@ public class UserList : Form
 				World.假人数量 = 0;
 			}
 			xxjhClass.SetAccountOnlineStatus(players.Userid, 0);
-			players.Client.DisposedOffline();
+			players.Client.DisposeOfflineSession();
 		}
 		if (players.Client.IsCloudTraining)
 		{
@@ -505,7 +505,7 @@ public class UserList : Form
 			{
 				World.SoLuongTreoMayTrenDamMay = 0;
 			}
-			players.Client.DisposedOffline();
+			players.Client.DisposeOfflineSession();
 		}
 		else
 		{
@@ -527,7 +527,7 @@ public class UserList : Form
 		}
 		if (players.Client.IsOfflineTraining)
 		{
-			players.Client.DisposedOffline();
+			players.Client.DisposeOfflineSession();
 			World.离线数量--;
 			if (World.离线数量 < 0)
 			{
@@ -542,7 +542,7 @@ public class UserList : Form
 			{
 				World.假人数量 = 0;
 			}
-			players.Client.DisposedOffline();
+			players.Client.DisposeOfflineSession();
 			xxjhClass.SetAccountOnlineStatus(players.Userid, 0);
 		}
 		if (players.Client.IsCloudTraining)
@@ -552,7 +552,7 @@ public class UserList : Form
 			{
 				World.SoLuongTreoMayTrenDamMay = 0;
 			}
-			players.Client.DisposedOffline();
+			players.Client.DisposeOfflineSession();
 		}
 		else
 		{
@@ -594,7 +594,7 @@ public class UserList : Form
 				World.假人数量 = 0;
 			}
 			xxjhClass.SetAccountOnlineStatus(players.Userid, 0);
-			players.Client.DisposedOffline();
+			players.Client.DisposeOfflineSession();
 		}
 		if (players.Client.IsCloudTraining)
 		{
@@ -603,7 +603,7 @@ public class UserList : Form
 			{
 				World.SoLuongTreoMayTrenDamMay = 0;
 			}
-			players.Client.DisposedOffline();
+			players.Client.DisposeOfflineSession();
 		}
 		else if (players.Client != null)
 		{
@@ -684,7 +684,7 @@ public class UserList : Form
 				World.假人数量 = 0;
 			}
 			xxjhClass.SetAccountOnlineStatus(players.Userid, 0);
-			players.Client.DisposedOffline();
+			players.Client.DisposeOfflineSession();
 		}
 		if (players.Client.IsCloudTraining)
 		{
@@ -693,7 +693,7 @@ public class UserList : Form
 			{
 				World.SoLuongTreoMayTrenDamMay = 0;
 			}
-			players.Client.DisposedOffline();
+			players.Client.DisposeOfflineSession();
 		}
 		else if (players.Client != null)
 		{
@@ -735,7 +735,7 @@ public class UserList : Form
 				World.假人数量 = 0;
 			}
 			xxjhClass.SetAccountOnlineStatus(players.Userid, 0);
-			players.Client.DisposedOffline();
+			players.Client.DisposeOfflineSession();
 		}
 		if (players.Client.IsCloudTraining)
 		{
@@ -744,7 +744,7 @@ public class UserList : Form
 			{
 				World.SoLuongTreoMayTrenDamMay = 0;
 			}
-			players.Client.DisposedOffline();
+			players.Client.DisposeOfflineSession();
 		}
 		else if (players.Client != null)
 		{
@@ -786,7 +786,7 @@ public class UserList : Form
 				World.假人数量 = 0;
 			}
 			xxjhClass.SetAccountOnlineStatus(players.Userid, 0);
-			players.Client.DisposedOffline();
+			players.Client.DisposeOfflineSession();
 		}
 		if (players.Client.IsCloudTraining)
 		{
@@ -795,7 +795,7 @@ public class UserList : Form
 			{
 				World.SoLuongTreoMayTrenDamMay = 0;
 			}
-			players.Client.DisposedOffline();
+			players.Client.DisposeOfflineSession();
 		}
 		else if (players.Client != null)
 		{
@@ -837,7 +837,7 @@ public class UserList : Form
 				World.假人数量 = 0;
 			}
 			xxjhClass.SetAccountOnlineStatus(players.Userid, 0);
-			players.Client.DisposedOffline();
+			players.Client.DisposeOfflineSession();
 		}
 		if (players.Client.IsCloudTraining)
 		{
@@ -846,7 +846,7 @@ public class UserList : Form
 			{
 				World.SoLuongTreoMayTrenDamMay = 0;
 			}
-			players.Client.DisposedOffline();
+			players.Client.DisposeOfflineSession();
 		}
 		else if (players.Client != null)
 		{
@@ -888,7 +888,7 @@ public class UserList : Form
 				World.假人数量 = 0;
 			}
 			xxjhClass.SetAccountOnlineStatus(players.Userid, 0);
-			players.Client.DisposedOffline();
+			players.Client.DisposeOfflineSession();
 		}
 		if (players.Client.IsCloudTraining)
 		{
@@ -897,7 +897,7 @@ public class UserList : Form
 			{
 				World.SoLuongTreoMayTrenDamMay = 0;
 			}
-			players.Client.DisposedOffline();
+			players.Client.DisposeOfflineSession();
 		}
 		else if (players.Client != null)
 		{
@@ -939,7 +939,7 @@ public class UserList : Form
 				World.假人数量 = 0;
 			}
 			xxjhClass.SetAccountOnlineStatus(players.Userid, 0);
-			players.Client.DisposedOffline();
+			players.Client.DisposeOfflineSession();
 		}
 		if (players.Client.IsCloudTraining)
 		{
@@ -948,7 +948,7 @@ public class UserList : Form
 			{
 				World.SoLuongTreoMayTrenDamMay = 0;
 			}
-			players.Client.DisposedOffline();
+			players.Client.DisposeOfflineSession();
 		}
 		else if (players.Client != null)
 		{
