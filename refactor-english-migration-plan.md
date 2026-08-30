@@ -5645,6 +5645,11 @@ Exit criteria:
 - Scope: migrated callers for 19 movement, combat-effect, soul-enhancement and defense state properties to existing English canonical accessors.
 - Compatibility: preserved Chinese backing fields/accessors and gameplay values; preserved packet, SQL/schema and Lua surfaces.
 - Verification: audited caller residue, substring collisions, overloads and paired Debug|x86 builds.
+### GS PlayersBes inventory/QiGong/PVP method caller canonicalization I
+
+- Scope: migrated callers for 15 related inventory, QiGong, equipment and PVP methods to English canonical methods.
+- Compatibility: preserved Chinese forwarding methods; preserved inventory slot semantics, effect calculations, PVP values and packet/SQL/Lua surfaces.
+- Verification: audited overloads, substring collisions, caller residue and paired Debug|x86 builds.
 ### LoginServer ticket red-text state canonicalization I
 
 - Scope: introduced English canonical storage/property `TicketRedTextEnabled` and migrated all four LoginServer runtime callers.

@@ -1437,7 +1437,7 @@ public class ScriptClass
 	/// 【得到包裹空位位置】(lấy vị trí ô trống túi) — wrapper tương thích của GetInventoryEmptySlotPosition.
 	/// Liên quan: GetInventoryEmptySlotPosition (Lua: GetPackage).
 	/// </summary>
-	public int 得到包裹空位位置(int userWorldId)
+	public int GetPackageEmptyPosition(int userWorldId)
 	{
 		return GetInventoryEmptySlotPosition(userWorldId);
 	}
@@ -1474,7 +1474,7 @@ public class ScriptClass
 	/// 【得到包裹空位数】(đếm ô trống túi) — wrapper tương thích của GetInventoryEmptySlotCount.
 	/// Liên quan: GetInventoryEmptySlotCount (Lua: GetPackagenum).
 	/// </summary>
-	public int 得到包裹空位数(int userWorldId)
+	public int GetPackageEmptySlotCount(int userWorldId)
 	{
 		return GetInventoryEmptySlotCount(userWorldId);
 	}
@@ -1511,7 +1511,7 @@ public class ScriptClass
 	/// 【得到包裹空位位置组】(nhóm vị trí ô trống túi) — wrapper tương thích của GetInventoryEmptySlotPositions.
 	/// Liên quan: GetInventoryEmptySlotPositions (Lua: GetPackages).
 	/// </summary>
-	public List<int> 得到包裹空位位置组(int userWorldId, int quantity)
+	public List<int> GetPackageEmptyPositionGroup(int userWorldId, int quantity)
 	{
 		return GetInventoryEmptySlotPositions(userWorldId, quantity);
 	}

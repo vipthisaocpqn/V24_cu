@@ -39725,7 +39725,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 			}
 			num = 4;
-			if (充值前十名字(this))
+			if (IsTopTenRechargeName(this))
 			{
 				base.NapTop10ThemChienLuc = 5;
 				if (World.ThongBaoDaiGiaDangNhap == 1)
@@ -39875,7 +39875,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 			}
 			num = 4;
-			if (充值前十名字(this))
+			if (IsTopTenRechargeName(this))
 			{
 				base.NapTop10ThemChienLuc = 5;
 				if (World.ThongBaoDaiGiaDangNhap == 1)
@@ -43627,8 +43627,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				double num27 = value.反气功_黑花集中_神女;
 				double num28 = value.反气功_尸毒爆发_神女;
 				double num29 = value.反气功_致残;
-				int num30 = 计算武器四神相克(TrangBiDaMacTrongO[3].FLD_FJ_四神之力, value.TrangBiDaMacTrongO[0].FLD_FJ_四神之力);
-				int num31 = 计算衣服四神相克(TrangBiDaMacTrongO[0].FLD_FJ_四神之力, value.TrangBiDaMacTrongO[3].FLD_FJ_四神之力);
+				int num30 = CalculateWeaponFourDeityCounter(TrangBiDaMacTrongO[3].FLD_FJ_四神之力, value.TrangBiDaMacTrongO[0].FLD_FJ_四神之力);
+				int num31 = CalculateArmorFourDeityCounter(TrangBiDaMacTrongO[0].FLD_FJ_四神之力, value.TrangBiDaMacTrongO[3].FLD_FJ_四神之力);
 				double num32 = value.FLD_NhanVatCoBan_PhongThu;
 				double num33 = base.FLD_NhanVatCoBan_TanCong;
 				int num34 = 0;
@@ -45644,8 +45644,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			double num30 = value2.反气功_黑花集中_神女;
 			double num31 = value2.反气功_尸毒爆发_神女;
 			double num32 = value2.反气功_致残;
-			int num33 = 计算武器四神相克(TrangBiDaMacTrongO[3].FLD_FJ_四神之力, value2.TrangBiDaMacTrongO[0].FLD_FJ_四神之力);
-			int num34 = 计算衣服四神相克(TrangBiDaMacTrongO[0].FLD_FJ_四神之力, value2.TrangBiDaMacTrongO[3].FLD_FJ_四神之力);
+			int num33 = CalculateWeaponFourDeityCounter(TrangBiDaMacTrongO[3].FLD_FJ_四神之力, value2.TrangBiDaMacTrongO[0].FLD_FJ_四神之力);
+			int num34 = CalculateArmorFourDeityCounter(TrangBiDaMacTrongO[0].FLD_FJ_四神之力, value2.TrangBiDaMacTrongO[3].FLD_FJ_四神之力);
 			double num35 = value2.FLD_NhanVatCoBan_PhongThu;
 			double num36 = base.FLD_NhanVatCoBan_TanCong;
 			int num37 = 0;
@@ -49758,7 +49758,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				return;
 			}
 			num = 4;
-			if (自己.NhanCongTrangHangNgay > 自己.计算每日武勋量(自己.Player_Job_leve))
+			if (自己.NhanCongTrangHangNgay > 自己.CalculateDailyMartialMerit(自己.Player_Job_leve))
 			{
 				自己.SendSystemMessage("您今日杀人武勋已满,无法获得武勋!");
 				return;

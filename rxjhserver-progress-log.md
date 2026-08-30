@@ -2712,3 +2712,4 @@ GS siege and faction-war state canonicalization I follow-up: migrated remaining 
 GS robot connection factory canonicalization I: migrated robot NetState creation caller to `CreateRobotConnection`; preserved Chinese compatibility wrapper and startup behavior; paired builds passed.
 GS PlayersBes runtime-state caller canonicalization I: migrated 20 trade/store/combat/session state caller groups to English canonical accessors; fixed substring collisions; paired GS/LS builds passed.
 GS PlayersBes movement/effect state caller canonicalization I: migrated 19 movement/combat-effect/soul/defense state caller groups to English canonical accessors; paired GS/LS builds passed.
+GS PlayersBes inventory/QiGong/PVP method caller canonicalization I: migrated 15 related callers to English canonical methods; paired GS/LS builds passed.

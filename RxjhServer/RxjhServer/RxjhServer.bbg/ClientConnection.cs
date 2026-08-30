@@ -112,7 +112,7 @@ public class ClientConnection : SockClienT
 					else
 					{
 						players2.查百宝阁元宝数();
-						str = players2.FLD_xXPIONT + "," + players2.FLD_xXPIONTX + "," + players2.得到包裹空位数() + "," + players2.ID_KhuVucNhanVat;
+						str = players2.FLD_xXPIONT + "," + players2.FLD_xXPIONTX + "," + players2.GetPackageEmptySlotCount() + "," + players2.ID_KhuVucNhanVat;
 					}
 					goto IL_0382;
 				}

@@ -2800,7 +2800,7 @@ public class World
         ProcessServerShoutQueue();
     }
 
-    private int 得到气功ID(int i, int Player_Job)
+    private int GetQiGongId(int i, int Player_Job)
     {
         int result = 0;
         foreach (气功加成属性 value in 气功加成.Values)
@@ -6734,7 +6734,7 @@ public class World
         {
             for (int k = 1; k < 14; k++)
             {
-                普通气功ID.Add(得到气功ID(j, k));
+                普通气功ID.Add(GetQiGongId(j, k));
             }
         }
         普通气功ID.Sort();
