@@ -5096,3 +5096,8 @@ Exit criteria:
 - Scope: migrated the remaining DB item-name caller from the Chinese compatibility method to `GetItemName`.
 - Compatibility: item byte layout, packet data, SQL parameters and Chinese wrapper remain unchanged.
 - Verification: diff check and paired Debug|x86 builds passed.
+### GS DB history parameter canonicalization I
+
+- Scope: normalized Chinese parameter names in the English `RecordCurrencyChange` and `RecordHonorChange` implementations.
+- Compatibility: SQL column names, SQL literals, wrappers, schema, protocol, packet and Lua exports are unchanged.
+- Verification: parameter/caller audit, diff check and paired Debug|x86 builds passed.

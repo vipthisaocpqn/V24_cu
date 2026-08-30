@@ -682,20 +682,20 @@ public class xxjhClass
 	}
 
 	// Ghi lịch sử thay đổi tiền tệ của tài khoản vào GameLog.
-	public static void RecordCurrencyChange(string 账号, string 名字, string 类型, string 来源, string 币种, int 数量, string 分区)
+	public static void RecordCurrencyChange(string accountId, string characterName, string transactionType, string source, string currencyType, int amount, string regionId)
 	{
 		if (World.LichSuCash == 1)
 		{
-			DBA.ExeSqlCommand($"INSExT  INTO  元宝记录  (账号,名字,类型,来源,币种,数量,分区)  VALUES  ('{账号}','{名字}','{类型}','{来源}','{币种}',{数量},'{分区}')", "GameLog");
+			DBA.ExeSqlCommand($"INSExT  INTO  元宝记录  (账号,名字,类型,来源,币种,数量,分区)  VALUES  ('{accountId}','{characterName}','{transactionType}','{source}','{currencyType}',{amount},'{regionId}')", "GameLog");
 		}
 	}
 
 	// Ghi lịch sử thay đổi võ huân của tài khoản vào GameLog.
-	public static void RecordHonorChange(string 账号, string 名字, string 类型, string 来源, string 币种, int 数量, string 分区)
+	public static void RecordHonorChange(string accountId, string characterName, string transactionType, string source, string currencyType, int amount, string regionId)
 	{
 		if (World.LichSuVoCong == 1)
 		{
-			DBA.ExeSqlCommand($"INSExT  INTO  武勋记录  (账号,名字,类型,来源,币种,数量,分区)  VALUES  ('{账号}','{名字}','{类型}','{来源}','{币种}',{数量},'{分区}')", "GameLog");
+			DBA.ExeSqlCommand($"INSExT  INTO  武勋记录  (账号,名字,类型,来源,币种,数量,分区)  VALUES  ('{accountId}','{characterName}','{transactionType}','{source}','{currencyType}',{amount},'{regionId}')", "GameLog");
 		}
 	}
 
