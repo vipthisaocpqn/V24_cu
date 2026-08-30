@@ -4413,3 +4413,9 @@ Exit criteria:
 - Scope: moved the title-item expiration implementation behind `ExpireTitleItemsCore`; the English entrypoint now calls core directly, while World already calls `ExpireTitleItems`.
 - Compatibility: `称号物品结束()` remains a one-way `wrapper tương thích`; title effects, packet behavior, item formulas, SQL/schema and Lua/reflection surfaces remain unchanged.
 - Verification: call graph, wrapper direction, recursion and collision audits passed; paired `Debug|x86` builds passed with zero errors.
+
+### GS English packet-handler direct dispatch migration I
+
+- Scope: changed 9 English handlers to call their existing English task/crafting/pet targets directly, removing unnecessary runtime hops through Chinese wrappers.
+- Compatibility: Chinese dispatcher wrappers, packet signatures, payloads, opcodes, protocol strings, SQL/schema and Lua/reflection surfaces remain unchanged.
+- Verification: target mapping, overload, recursion and substring collision audits passed; paired `Debug|x86` builds passed with zero errors.

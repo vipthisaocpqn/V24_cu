@@ -4702,7 +4702,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
 	// Wrapper English điều phối hệ thống nhiệm vụ.
 	// Nghiệp vụ: tiếp nhận packet điều khiển hệ thống nhiệm vụ.
-	public void HandleQuestSystem(byte[] packetData, int packetLength) { 任务系统(packetData, packetLength); }
+	public void HandleQuestSystem(byte[] packetData, int packetLength) { HandleTaskSystem(packetData, packetLength); }
 
 	// Nghiệp vụ: xử lý lõi hệ thống task và cập nhật tiến độ.
 	public void HandleTaskSystem(byte[] packetData, int packetLength)
@@ -5555,7 +5555,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
 	// Wrapper English xử lý chuyển tuyến trong nhiệm vụ.
 	// Nghiệp vụ: tiếp nhận yêu cầu chuyển line trong luồng nhiệm vụ.
-	public void HandleQuestServerSwitch(int questId, int operationId, int questStageId, int serverNumber) { 任务换线(questId, operationId, questStageId, serverNumber); }
+	public void HandleQuestServerSwitch(int questId, int operationId, int questStageId, int serverNumber) { HandleTaskServerSwitch(questId, operationId, questStageId, serverNumber); }
 
 	// Nghiệp vụ: xử lý chuyển line trong luồng task của nhân vật.
 	public void HandleTaskServerSwitch(int taskId, int num2, int taskStageId, int serverIndex)
@@ -10488,7 +10488,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	}
 
 	// Nghiệp vụ: tiếp nhận packet học kỹ năng chế tạo.
-	public void HandleLearnCraftingSkill(byte[] packetData, int packetLength) { 学习制作技能(packetData, packetLength); }
+	public void HandleLearnCraftingSkill(byte[] packetData, int packetLength) { LearnCraftingSkill(packetData, packetLength); }
 
 	// Nghiệp vụ: xử lý lõi học và cập nhật kỹ năng chế tạo.
 	public void LearnCraftingSkill(byte[] packetData, int packetLength)
@@ -11055,7 +11055,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
 	// Wrapper tương thích: xóa danh sách trạng thái linh thú bằng API Chinese cũ.
 	// Nghiệp vụ: tiếp nhận yêu cầu xóa danh sách trạng thái linh thú.
-	public void ClearPetStatusList() { 清空灵兽状态列表(); }
+	public void ClearPetStatusList() { ClearSpiritBeastStatusList(); }
 
 	// Nghiệp vụ: xóa lõi toàn bộ trạng thái linh thú của nhân vật.
 	public void ClearSpiritBeastStatusList()
@@ -11128,7 +11128,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 	}
 
-	public void ClearPetStatus() { 清空灵兽状态(); }
+	public void ClearPetStatus() { ClearSpiritBeastStatus(); }
 
 	public void ClearSpiritBeastStatus()
 	{
@@ -11178,7 +11178,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	}
 
 	// Wrapper tương thích: chuyển tiếp packet biến hình linh thú.
-	public void HandlePetTransformation(byte[] packetData, int packetLength) { 灵兽变身(packetData, packetLength); }
+	public void HandlePetTransformation(byte[] packetData, int packetLength) { HandleSpiritBeastTransformation(packetData, packetLength); }
 
 	public void HandleSpiritBeastTransformation(byte[] packetData, int packetLength)
 	{
@@ -11225,7 +11225,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	}
 
 	// Wrapper tương thích: chuyển tiếp packet hành động thú cưng.
-	public void HandlePetActionPacket(byte[] packetData, int packetLength) { 宠物动作包(packetData, packetLength); }
+	public void HandlePetActionPacket(byte[] packetData, int packetLength) { HandlePetActionPacketLegacy(packetData, packetLength); }
 
 	public void HandlePetActionPacketLegacy(byte[] packetData, int packetLength)
 	{
@@ -11236,7 +11236,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	}
 
 	// Wrapper tương thích: chuyển tiếp packet triệu hồi thú cưng.
-	public void HandleSummonPet(byte[] packetData, int packetLength) { 召唤宠物(packetData, packetLength); }
+	public void HandleSummonPet(byte[] packetData, int packetLength) { HandlePetSummonPacket(packetData, packetLength); }
 
 	public void HandlePetSummonPacket(byte[] packetData, int packetLength)
 	{
@@ -11426,7 +11426,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	}
 
 	// Wrapper tương thích: chuyển tiếp packet đặt tên thú cưng.
-	public void HandlePetNamingPacket(byte[] packetData, int packetLength) { 宠物起名包(packetData, packetLength); }
+	public void HandlePetNamingPacket(byte[] packetData, int packetLength) { HandlePetNamingPacketLegacy(packetData, packetLength); }
 
 	public void HandlePetNamingPacketLegacy(byte[] packetData, int packetLength)
 	{
