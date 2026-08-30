@@ -109,18 +109,19 @@ namespace loginServer
 		}
 
 	// Gửi payload nhị phân tới client AT.
-	public virtual void Sendbyte(byte[] toSendBuff, int len)
+	// Nghiệp vụ: đóng khung và gửi payload nhị phân xác nhận qua kênh AT.
+	public virtual void SendBinaryPayload(byte[] packetData, int packetLength)
 		{
 			try
 			{
-				byte[] array = new byte[len + 6];
+				byte[] array = new byte[packetLength + 6];
 				array[0] = 170;
 				array[1] = 102;
-				Buffer.BlockCopy(BitConverter.GetBytes(len), 0, array, 2, 4);
-				Buffer.BlockCopy(toSendBuff, 0, array, 6, len);
+				Buffer.BlockCopy(BitConverter.GetBytes(packetLength), 0, array, 2, 4);
+				Buffer.BlockCopy(packetData, 0, array, 6, packetLength);
 				if (clientSocket != null)
 				{
-					clientSocket.BeginSend(array, 0, len + 6, SocketFlags.None, OnSended2, this);
+					clientSocket.BeginSend(array, 0, packetLength + 6, SocketFlags.None, OnSended2, this);
 				}
 			}
 			catch (SocketException ex)
@@ -128,6 +129,9 @@ namespace loginServer
 				Form1.WriteLine(1, "AT帐号服务器 发送攻击确认包出错：" + ex.Message);
 			}
 		}
+
+	// wrapper tương thích cho API legacy gửi payload nhị phân AT.
+	public virtual void Sendbyte(byte[] packetData, int packetLength) => SendBinaryPayload(packetData, packetLength);
 
 	// Hoàn tất callback gửi payload AT thứ hai.
 	// Nghiệp vụ: xử lý hoàn tất gửi packet AT biến thể thứ hai.

@@ -27,7 +27,7 @@ namespace loginServer
 			{
 				byte[] databyte = ((ThreadParameter)parameter).Databyte;
 				Thread.Sleep(BitConverter.ToInt16(databyte, 18));
-				Sendbyte(databyte, 36);
+				SendBinaryPayload(databyte, 36);
 			}
 			catch (Exception)
 			{
@@ -45,7 +45,7 @@ namespace loginServer
 			{
 				byte[] databyte = ((ThreadParameter)parameter).Databyte;
 				Thread.Sleep(BitConverter.ToInt16(databyte, 18));
-				Sendbyte(databyte, 36);
+				SendBinaryPayload(databyte, 36);
 			}
 			catch (Exception)
 			{
@@ -63,7 +63,7 @@ namespace loginServer
 			{
 				byte[] databyte = ((ThreadParameter)parameter).Databyte;
 				Thread.Sleep(BitConverter.ToInt16(databyte, 18));
-				Sendbyte(databyte, 36);
+				SendBinaryPayload(databyte, 36);
 			}
 			catch (Exception)
 			{
@@ -81,7 +81,7 @@ namespace loginServer
 			{
 				byte[] databyte = ((ThreadParameter)parameter).Databyte;
 				Thread.Sleep(BitConverter.ToInt16(databyte, 18));
-				Sendbyte(databyte, 36);
+				SendBinaryPayload(databyte, 36);
 			}
 			catch (Exception)
 			{
@@ -99,7 +99,7 @@ namespace loginServer
 			{
 				byte[] databyte = ((ThreadParameter)parameter).Databyte;
 				Thread.Sleep(BitConverter.ToInt16(databyte, 18));
-				Sendbyte(databyte, 36);
+				SendBinaryPayload(databyte, 36);
 			}
 			catch (Exception)
 			{
@@ -117,7 +117,7 @@ namespace loginServer
 			{
 				byte[] databyte = ((ThreadParameter)parameter).Databyte;
 				Thread.Sleep(BitConverter.ToInt16(databyte, 18));
-				Sendbyte(databyte, 36);
+				SendBinaryPayload(databyte, 36);
 			}
 			catch (Exception)
 			{
@@ -135,7 +135,7 @@ namespace loginServer
 			{
 				byte[] databyte = ((ThreadParameter)parameter).Databyte;
 				Thread.Sleep(BitConverter.ToInt16(databyte, 18));
-				Sendbyte(databyte, 36);
+				SendBinaryPayload(databyte, 36);
 			}
 			catch (Exception)
 			{
@@ -153,7 +153,7 @@ namespace loginServer
 			{
 				byte[] databyte = ((ThreadParameter)parameter).Databyte;
 				Thread.Sleep(BitConverter.ToInt16(databyte, 18));
-				Sendbyte(databyte, 36);
+				SendBinaryPayload(databyte, 36);
 			}
 			catch (Exception)
 			{
@@ -171,7 +171,7 @@ namespace loginServer
 			{
 				byte[] databyte = ((ThreadParameter)parameter).Databyte;
 				Thread.Sleep(BitConverter.ToInt16(databyte, 18));
-				Sendbyte(databyte, 36);
+				SendBinaryPayload(databyte, 36);
 			}
 			catch (Exception)
 			{
@@ -199,7 +199,7 @@ namespace loginServer
 						return;
 					}
 				}
-				Sendbyte(databyte, 36);
+				SendBinaryPayload(databyte, 36);
 			}
 			catch (Exception)
 			{
