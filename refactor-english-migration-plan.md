@@ -5066,3 +5066,9 @@ Exit criteria:
 - Scope: inverted six mail/relationship/character-name APIs so English contains the implementation and GS callers use English names.
 - Compatibility: Chinese entrypoints are explicit one-way `wrapper tương thích`; SQL, schema, protocol commands, packet payloads/opcodes/lengths and Lua exports are unchanged.
 - Verification: audited caller residue, wrapper direction/recursion, overload/collision risk and Vietnamese comments; paired Debug|x86 builds passed.
+
+### GS DB honor update canonicalization I
+
+- Scope: inverted four honor-update APIs to English implementations and migrated five GS callers.
+- Compatibility: Chinese methods are one-way `wrapper tương thích`; SQL/stored procedures, schema, protocol, packet layout and Lua exports are unchanged.
+- Verification: no Chinese caller residue for the group; comments, recursion, overload/collision and paired Debug|x86 builds passed.

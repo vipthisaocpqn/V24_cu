@@ -31444,7 +31444,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				DataTable dataTable3 = xxjhClass.GetCharacterNames(dataTable2.Rows[0]["G_Master"].ToString());
 						if (dataTable3 != null)
 						{
-							xxjhClass.更新门派荣誉(dataTable2.Rows[0]["G_Master"].ToString(), dataTable2.Rows[0]["G_Name"].ToString(), (int)dataTable3.Rows[0]["FLD_ZX"], (int)dataTable3.Rows[0]["FLD_LEVEL"], (int)dataTable3.Rows[0]["FLD_JOB"], (int)dataTable3.Rows[0]["FLD_JOB_LEVEL"], num9 + num8, base.ID_KhuVucNhanVat);
+							xxjhClass.UpdateFactionHonor(dataTable2.Rows[0]["G_Master"].ToString(), dataTable2.Rows[0]["G_Name"].ToString(), (int)dataTable3.Rows[0]["FLD_ZX"], (int)dataTable3.Rows[0]["FLD_LEVEL"], (int)dataTable3.Rows[0]["FLD_JOB"], (int)dataTable3.Rows[0]["FLD_JOB_LEVEL"], num9 + num8, base.ID_KhuVucNhanVat);
 							SendSystemMessage("你为本门派获得  " + num8 + "贡献点数", 9, "系统提示");
 							dataTable3.Dispose();
 						}
@@ -49072,7 +49072,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				if (dataTable != null)
 				{
 					int num = (int)dataTable.Rows[0]["FLD_xY"];
-					xxjhClass.更新讨伐荣誉(base.UserName, base.TenBangHoi, base.Player_Zx, base.Player_Level, base.Player_Job, base.Player_Job_leve, num + 攻击力, base.ID_KhuVucNhanVat);
+					xxjhClass.UpdateSubjugationHonor(base.UserName, base.TenBangHoi, base.Player_Zx, base.Player_Level, base.Player_Job, base.Player_Job_leve, num + 攻击力, base.ID_KhuVucNhanVat);
 					dataTable.Dispose();
 				}
 				else
@@ -55756,7 +55756,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						if (dataTable != null)
 						{
 							int num4 = (int)dataTable.Rows[0]["FLD_xY"];
-							xxjhClass.更新武林荣誉(base.UserName, base.TenBangHoi, base.Player_Zx, base.Player_Level, base.Player_Job, base.Player_Job_leve, num4 + num2, base.ID_KhuVucNhanVat);
+							xxjhClass.UpdateMartialHonor(base.UserName, base.TenBangHoi, base.Player_Zx, base.Player_Level, base.Player_Job, base.Player_Job_leve, num4 + num2, base.ID_KhuVucNhanVat);
 							dataTable.Dispose();
 						}
 						else

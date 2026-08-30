@@ -360,7 +360,7 @@ public class EventClass : IDisposable
 					if (dataTable != null)
 					{
 						int num = (int)dataTable.Rows[0]["FLD_xY"];
-						xxjhClass.更新势力荣誉(value2.UserName, value2.TenBangHoi, value2.Player_Zx, value2.Player_Level, value2.Player_Job, value2.Player_Job_leve, num + value.玩家杀怪分数 + value.玩家杀人分数, value2.ID_KhuVucNhanVat);
+						xxjhClass.UpdateFactionPowerHonor(value2.UserName, value2.TenBangHoi, value2.Player_Zx, value2.Player_Level, value2.Player_Job, value2.Player_Job_leve, num + value.玩家杀怪分数 + value.玩家杀人分数, value2.ID_KhuVucNhanVat);
 					}
 					else
 					{
@@ -375,7 +375,7 @@ public class EventClass : IDisposable
 					if (dataTable2 != null)
 					{
 						int num2 = (int)dataTable2.Rows[0]["FLD_xY"];
-						xxjhClass.更新势力荣誉(value2.UserName, value2.TenBangHoi, value2.Player_Zx, value2.Player_Level, value2.Player_Job, value2.Player_Job_leve, num2 + value.玩家杀怪分数 + value.玩家杀人分数, value2.ID_KhuVucNhanVat);
+						xxjhClass.UpdateFactionPowerHonor(value2.UserName, value2.TenBangHoi, value2.Player_Zx, value2.Player_Level, value2.Player_Job, value2.Player_Job_leve, num2 + value.玩家杀怪分数 + value.玩家杀人分数, value2.ID_KhuVucNhanVat);
 					}
 					else
 					{

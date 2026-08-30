@@ -2593,3 +2593,4 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 GS DB guild query and daily-task API canonicalization I: renamed seven implementations to English canonical names, retained one-way `wrapper tương thích`, preserved SQL/schema/protocol/packet contracts, and paired GS/LoginServer Debug|x86 builds passed.
 GS DB honor/mail English facade batch I: added 17 commented English entrypoints for honor, mail, marital and character-name operations; preserved Chinese implementations and all persistence/protocol surfaces; paired builds passed.
 GS DB mail/relationship canonicalization II: inverted six APIs to English implementations, migrated all active GS callers, retained Chinese `wrapper tương thích`, and paired builds passed.
+GS DB honor update canonicalization I: four APIs now use English implementations, five callers migrated, Chinese wrappers preserved, and paired Debug|x86 builds passed.

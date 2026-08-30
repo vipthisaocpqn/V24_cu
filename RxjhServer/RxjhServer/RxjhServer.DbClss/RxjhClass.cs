@@ -1437,7 +1437,8 @@ public class xxjhClass
 		return -1;
 	}
 
-	public static void 更新门派荣誉(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId)
+	// Nghiệp vụ: cập nhật điểm danh dự môn phái của nhân vật.
+	public static void UpdateFactionHonor(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId)
 	{
 		string 人物名 = characterName, 帮派名 = guildName, 分区 = regionId;
 		int 势力 = faction, 等级 = level, 职业 = job, 转职 = jobLevel, 荣誉 = honor;
@@ -1469,7 +1470,8 @@ public class xxjhClass
 		}
 	}
 
-	public static void 更新武林荣誉(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId)
+	// Nghiệp vụ: cập nhật điểm danh dự võ lâm của nhân vật.
+	public static void UpdateMartialHonor(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId)
 	{
 		string string_0 = characterName, string_1 = guildName, string_2 = regionId;
 		int int_0 = faction, int_1 = level, int_2 = job, int_3 = jobLevel, int_4 = honor;
@@ -1501,7 +1503,8 @@ public class xxjhClass
 		}
 	}
 
-	public static void 更新势力荣誉(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId)
+	// Nghiệp vụ: cập nhật điểm danh dự thế lực của nhân vật.
+	public static void UpdateFactionPowerHonor(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId)
 	{
 		string string_0 = characterName, string_1 = guildName, string_2 = regionId;
 		int int_0 = faction, int_1 = level, int_2 = job, int_3 = jobLevel, int_4 = honor;
@@ -1533,7 +1536,8 @@ public class xxjhClass
 		}
 	}
 
-	public static void 更新讨伐荣誉(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId)
+	// Nghiệp vụ: cập nhật điểm danh dự truy nã của nhân vật.
+	public static void UpdateSubjugationHonor(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId)
 	{
 		string string_0 = characterName, string_1 = guildName, string_2 = regionId;
 		int int_0 = faction, int_1 = level, int_2 = job, int_3 = jobLevel, int_4 = honor;
@@ -2109,13 +2113,17 @@ public class xxjhClass
 	public static 寄存物品类 得到寄售物品(int globalItemId) => GetConsignedItem(globalItemId);
 
 	// Nghiệp vụ: cập nhật điểm danh dự môn phái của nhân vật.
-	public static void UpdateFactionHonor(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId) => 更新门派荣誉(characterName, guildName, faction, level, job, jobLevel, honor, regionId);
+	// wrapper tương thích cho API Chinese cập nhật danh dự môn phái.
+	public static void 更新门派荣誉(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId) => UpdateFactionHonor(characterName, guildName, faction, level, job, jobLevel, honor, regionId);
 	// Nghiệp vụ: cập nhật danh dự võ lâm của nhân vật.
-	public static void UpdateMartialHonor(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId) => 更新武林荣誉(characterName, guildName, faction, level, job, jobLevel, honor, regionId);
+	// wrapper tương thích cho API Chinese cập nhật danh dự võ lâm.
+	public static void 更新武林荣誉(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId) => UpdateMartialHonor(characterName, guildName, faction, level, job, jobLevel, honor, regionId);
 	// Nghiệp vụ: cập nhật danh dự thế lực của nhân vật.
-	public static void UpdateFactionPowerHonor(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId) => 更新势力荣誉(characterName, guildName, faction, level, job, jobLevel, honor, regionId);
+	// wrapper tương thích cho API Chinese cập nhật danh dự thế lực.
+	public static void 更新势力荣誉(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId) => UpdateFactionPowerHonor(characterName, guildName, faction, level, job, jobLevel, honor, regionId);
 	// Nghiệp vụ: cập nhật danh dự truy nã của nhân vật.
-	public static void UpdateSubjugationHonor(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId) => 更新讨伐荣誉(characterName, guildName, faction, level, job, jobLevel, honor, regionId);
+	// wrapper tương thích cho API Chinese cập nhật danh dự truy nã.
+	public static void 更新讨伐荣誉(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId) => UpdateSubjugationHonor(characterName, guildName, faction, level, job, jobLevel, honor, regionId);
 	// Nghiệp vụ: tải danh sách thư trong hộp thư nhân vật.
 	// wrapper tương thích cho API Chinese đọc danh sách thư.
 	public static DataTable 得到传书列表(string playerName) => GetMailList(playerName);

@@ -3054,3 +3054,4 @@ Purpose: line-level audit trail for every meaningful planning, environment, and 
 GS DB guild query and daily-task API canonicalization I: renamed seven DB APIs, preserved SQL/schema/protocol/packet contracts, and retained Chinese `wrapper tương thích` entrypoints.
 GS DB honor/mail English facade batch I: added 17 English facade methods with Vietnamese business comments; no SQL/schema/protocol/packet/Lua changes, and caller migration plus wrapper inversion remains queued.
 GS DB mail/relationship canonicalization II: English implementations now own six mail/relationship/character-name APIs; callers migrated and SQL/schema/protocol/packet/Lua surfaces preserved.
+GS DB honor update canonicalization I: migrated four honor-update APIs and five callers to English; preserved SQL/schema/protocol/packet/Lua surfaces and one-way Chinese wrappers.
