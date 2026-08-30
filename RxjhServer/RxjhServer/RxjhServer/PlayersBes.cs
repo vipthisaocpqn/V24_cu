@@ -22321,6 +22321,9 @@ public class PlayersBes : 气功属性
 		}
 	}
 
+	// Nghiệp vụ: gửi thông báo chữ lớn tới client và người chơi lân cận.
+	public void DisplayLargeText(int targetCharacterId, int messageId) => 显示大字(targetCharacterId, messageId);
+
 	// wrapper tương thích cho API Chinese gửi đếm ngược hoạt động.
 	public void 发送其他活动开始倒计时(int seconds) => SendOtherActivityCountdown(seconds);
 

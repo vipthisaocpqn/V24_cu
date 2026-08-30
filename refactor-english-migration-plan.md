@@ -5740,6 +5740,12 @@ Exit criteria:
 - Scope: migrated 13 remaining movement callers and 7 level-up notification callers to `MoveCharacter` and `UpgradeLevelPrompt`.
 - Compatibility: retained the Chinese implementations and preserved coordinates, map IDs, level-up packet layout, SQL/schema, protocol commands and Lua exports.
 - Verification: audited caller counts, English bridge comment, recursion, overload/collision risks and paired Debug|x86 builds.
+
+### GS large-text notification caller canonicalization I
+
+- Scope: added the Vietnamese-documented `DisplayLargeText` English bridge and migrated 20 direct callers in `NpcClass` and `Players`.
+- Compatibility: preserved `显示大字` implementation, opcode `35072`, `Write4` order and payload; no SQL/schema, protocol command or Lua export changes.
+- Verification: confirmed 20 English callers, 73 remaining Chinese callers, one-way bridge direction and paired Debug|x86 builds.
 ### LoginServer ticket red-text state canonicalization I
 
 - Scope: introduced English canonical storage/property `TicketRedTextEnabled` and migrated all four LoginServer runtime callers.

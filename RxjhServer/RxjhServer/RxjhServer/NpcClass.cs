@@ -1261,7 +1261,7 @@ public class NpcClass : IDisposable
 						{
 							num5 += num5 * ((double)value.TrangBiDaMacTrongO[0].AttributeStageCount * 0.005 * 2.0);
 							value.TangThuocTinhTrangPhuc = 2;
-							value.显示大字(value.ID_ToanServerCuaNhanVat, 1010);
+							value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 1010);
 						}
 					}
 					num = 13;
@@ -1296,35 +1296,35 @@ public class NpcClass : IDisposable
 					}
 					if (value.Player_Job == 3 && (double)xNG.Next(1, 100) <= value.枪_转攻为守)
 					{
-						value.显示大字(value.ID_ToanServerCuaNhanVat, 130);
+						value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 130);
 						num5 += (double)value.FLD_TanCong / 2.0;
 					}
 					if (value.Player_Job == 12 && (double)xNG.Next(1, 100) <= value.卢_转攻为守)
 					{
-						value.显示大字(value.ID_ToanServerCuaNhanVat, 130);
+						value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 130);
 						num5 += (double)value.FLD_TanCong / 2.0;
 					}
 					if (value.Player_Job == 10)
 					{
 						if ((double)xNG.Next(1, 100) <= value.拳师_转攻为守)
 						{
-							value.显示大字(value.ID_ToanServerCuaNhanVat, 130);
+							value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 130);
 							num5 += (double)value.FLD_TanCong / 2.0;
 						}
 						if (num4 == 29 && (double)xNG.Next(1, 100) <= value.拳师_金刚不坏)
 						{
-							value.显示大字(value.ID_ToanServerCuaNhanVat, 554);
+							value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 554);
 							num3 = (int)((double)num3 * 0.1);
 						}
 						if ((double)xNG.Next(1, 100) <= value.升天五式_不死之躯)
 						{
-							value.显示大字(value.ID_ToanServerCuaNhanVat, 1021);
+							value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 1021);
 							num3 = 0;
 						}
 					}
 					if (value.MidSoulProtection != 0 && xNG.Next(1, 100) <= value.MidSoulProtection)
 					{
-						value.显示大字(value.ID_ToanServerCuaNhanVat, 406);
+						value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 406);
 						value.NhanVat_MP += num3;
 						value.UpdateHealthManaSp();
 						num3 = 0;
@@ -1366,7 +1366,7 @@ public class NpcClass : IDisposable
 							double num7 = num6;
 							if ((double)xNG.Next(1, 110) <= value.剑_升天一气功_护身罡气)
 							{
-								value.显示大字(value.ID_ToanServerCuaNhanVat, 25);
+								value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 25);
 								num6 = (int)(num7 * 0.5);
 							}
 						}
@@ -1387,12 +1387,12 @@ public class NpcClass : IDisposable
 							if ((double)xNG.Next(1, 110) <= value.刺_升天一气功_夜魔缠身)
 							{
 								num6 = (int)((double)num6 * 0.7);
-								value.显示大字(value.ID_ToanServerCuaNhanVat, 370);
+								value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 370);
 							}
 							if ((double)xNG.Next(1, 100) <= value.刺_升天二气功_顺水推舟)
 							{
 								value.加血((int)((double)num6 * 0.2));
-								value.显示大字(value.ID_ToanServerCuaNhanVat, 371);
+								value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 371);
 							}
 							num = 17;
 						}
@@ -1401,12 +1401,12 @@ public class NpcClass : IDisposable
 							double num8 = num6;
 							if ((double)xNG.Next(1, 100) <= value.谭_护身罡气)
 							{
-								value.显示大字(value.ID_ToanServerCuaNhanVat, 25);
+								value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 25);
 								num6 = (int)(num8 * 0.5);
 							}
 							if ((double)xNG.Next(1, 110) <= value.谭_升天三气功_以柔克刚 + value.升天五式_惊涛骇浪)
 							{
-								value.显示大字(value.ID_ToanServerCuaNhanVat, 700);
+								value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 700);
 								num6 = (int)(num8 * (1.0 - value.谭_升天三气功_以柔克刚 * 0.01));
 								if (xNG.Next(1, 6) >= 2 && !value.GetAddState(1008001198))
 								{
@@ -1459,7 +1459,7 @@ public class NpcClass : IDisposable
 								{
 									if (value.Player_Job == 7)
 									{
-										value.显示大字(value.ID_ToanServerCuaNhanVat, 391);
+										value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 391);
 									}
 									else
 									{
@@ -1496,7 +1496,7 @@ public class NpcClass : IDisposable
 							if ((double)xNG.Next(1, 100) <= value.剑_升天三气功_火凤临朝 && value.HP_NhanVat <= 0)
 							{
 								value.HP_NhanVat = 10;
-								value.显示大字(value.ID_ToanServerCuaNhanVat, 322);
+								value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 322);
 							}
 							if ((double)num10 <= num5)
 							{
@@ -1596,7 +1596,7 @@ public class NpcClass : IDisposable
 							if ((double)xNG.Next(1, 100) <= value.谭_升天三气功_火凤临朝 && value.HP_NhanVat <= 0)
 							{
 								value.HP_NhanVat = 10;
-								value.显示大字(value.ID_ToanServerCuaNhanVat, 322);
+								value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 322);
 							}
 							if ((double)num10 <= num5)
 							{
@@ -1647,7 +1647,7 @@ public class NpcClass : IDisposable
 							if (value.梅_障力恢复 > 0.0 && value.NhanVat_AP * 2 < value.NhanVatToiDa_AP && (double)xNG.Next(1, 100) <= value.梅_障力恢复)
 							{
 								value.NhanVat_AP = value.NhanVatToiDa_AP;
-								value.显示大字(value.ID_ToanServerCuaNhanVat, 801);
+								value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 801);
 							}
 							if (value.梅_愤怒爆发 > 0.0 && xNG.Next(1, 100) <= 40 && value.怒点 < 3)
 							{
@@ -3222,7 +3222,7 @@ public class NpcClass : IDisposable
 							if (value3.MidSoulDestiny != 0 && (double)xNG.Next(1, 100) <= (double)value3.MidSoulDestiny)
 							{
 								num12 *= 2.0;
-								value3.显示大字(value3.ID_ToanServerCuaNhanVat, 403);
+										value3.DisplayLargeText(value3.ID_ToanServerCuaNhanVat, 403);
 							}
 							if (value3.Player_Level <= World.CapKinhNghiemTuyChinh)
 							{
@@ -3427,7 +3427,7 @@ public class NpcClass : IDisposable
 				if (player.MidSoulDestiny != 0 && (double)xNG.Next(1, 100) <= (double)player.MidSoulDestiny)
 				{
 					num26 *= 2.0;
-					player.显示大字(player.ID_ToanServerCuaNhanVat, 403);
+					player.DisplayLargeText(player.ID_ToanServerCuaNhanVat, 403);
 				}
 				if (player.Player_Level <= World.CapKinhNghiemTuyChinh)
 				{

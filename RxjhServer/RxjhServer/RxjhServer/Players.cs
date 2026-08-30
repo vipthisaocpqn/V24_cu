@@ -8935,7 +8935,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					players2.UpdateCoupleSystem(2, base.UserName, players2.KhacChuTrenNhan, players2.DemNguocHuyQuanHe, DateTime.Now);
 					SendCouplePrompt(num3, text, text2);
 					players2.SendCouplePrompt(num3, text2, text);
-					players2.显示大字(base.ID_ToanServerCuaNhanVat, 403);
+					players2.DisplayLargeText(base.ID_ToanServerCuaNhanVat, 403);
 					显示大字(players2.ID_ToanServerCuaNhanVat, 403);
 					SaveCharacterDataStoredProcedure();
 					players2.SaveCharacterDataStoredProcedure();
@@ -43697,7 +43697,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					if (value.Player_Job == 3 && (double)xNG.Next(1, 100) <= value.枪_转攻为守)
 					{
-						value.显示大字(value.ID_ToanServerCuaNhanVat, 130);
+						value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 130);
 						num35 += (double)value.FLD_TanCong * value.枪_转攻为守 * 0.005;
 					}
 					if (value.Player_Job == 10 && (double)xNG.Next(1, 100) <= value.拳师_转攻为守)
