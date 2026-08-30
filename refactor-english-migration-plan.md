@@ -6003,3 +6003,9 @@ Exit criteria:
 - Scope: documented 20 English implementation methods across attack processing, authentication, server selection, session hand-off and announcements.
 - Compatibility: retained all Chinese entrypoints as `wrapper tương thích`; changed no logic, SQL/schema, inter-server command, packet payload/opcode or Lua export.
 - Verification: audited English-to-Chinese wrapper direction, method comments, overload/collision risks and paired Debug|x86 builds.
+
+### GS movement-state and skill-resource caller canonicalization I
+
+- Scope: migrated 20 callers: 18 `行走状态` callers to `UpdateCharacterMovementState` and 2 `魔法使用` callers to `ConsumeManaForSkill`.
+- Compatibility: preserved state IDs, packet byte arrays, MP expressions, Chinese implementations/wrappers and all SQL/schema, protocol, packet and Lua surfaces.
+- Verification: audited exact 20-line diff, overload separation, wrapper direction, recursion/collision risks and paired Debug|x86 builds.

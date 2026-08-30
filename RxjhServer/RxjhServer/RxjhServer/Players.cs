@@ -45605,7 +45605,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					魔法不足提示();
 					return;
 				}
-				魔法使用(base.CongLucVoCong_VoChong_MP);
+				ConsumeManaForSkill(base.CongLucVoCong_VoChong_MP);
 			}
 			else
 			{
@@ -47537,7 +47537,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				else
 				{
-					魔法使用(value3.FLD_MP);
+					ConsumeManaForSkill(value3.FLD_MP);
 					SendPlayerAttackData(this, 人物ID, 武功ID, 1, 126, base.HP_NhanVat, 0, 0);
 					UpdateHealthManaSp();
 				}
@@ -71096,7 +71096,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						DanhSachTrangThaiThem.TryAdd(1001202, new LoaiTrangThaiThem(this, 300000, 1001202, 0));
 						行走状态id = 9;
 						ApplyStatusEffect(BitConverter.GetBytes(1001202), 1, 300000);
-						行走状态(BitConverter.GetBytes(1001202), 9);
+						UpdateCharacterMovementState(BitConverter.GetBytes(1001202), 9);
 						num = 23;
 						UpdateMovementSpeed();
 					}
@@ -71227,7 +71227,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						DanhSachTrangThaiThem.TryAdd(601101, new LoaiTrangThaiThem(this, 300000, 601101, 0));
 						行走状态id = 2;
 						ApplyStatusEffect(BitConverter.GetBytes(601101), 1, 300000);
-						行走状态(BitConverter.GetBytes(601101), 2);
+						UpdateCharacterMovementState(BitConverter.GetBytes(601101), 2);
 						num = 9;
 						UpdateMovementSpeed();
 					}
@@ -71239,7 +71239,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						DanhSachTrangThaiThem.TryAdd(601102, new LoaiTrangThaiThem(this, 300000, 601102, 0));
 						行走状态id = 3;
 						ApplyStatusEffect(BitConverter.GetBytes(601102), 1, 300000);
-						行走状态(BitConverter.GetBytes(601102), 3);
+						UpdateCharacterMovementState(BitConverter.GetBytes(601102), 3);
 						num = 10;
 						UpdateMovementSpeed();
 					}
@@ -71251,7 +71251,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						DanhSachTrangThaiThem.TryAdd(601103, new LoaiTrangThaiThem(this, 300000, 601103, 0));
 						行走状态id = 5;
 						ApplyStatusEffect(BitConverter.GetBytes(601103), 1, 300000);
-						行走状态(BitConverter.GetBytes(601103), 5);
+						UpdateCharacterMovementState(BitConverter.GetBytes(601103), 5);
 						num = 11;
 						UpdateMovementSpeed();
 					}
@@ -71267,7 +71267,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						DanhSachTrangThaiThem.TryAdd(1001101, new LoaiTrangThaiThem(this, 300000, 1001101, 0));
 						行走状态id = 6;
 						ApplyStatusEffect(BitConverter.GetBytes(1001101), 1, 300000);
-						行走状态(BitConverter.GetBytes(1001101), 6);
+						UpdateCharacterMovementState(BitConverter.GetBytes(1001101), 6);
 						UpdateMovementSpeed();
 					}
 					break;
@@ -71282,7 +71282,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						DanhSachTrangThaiThem.TryAdd(1001102, new LoaiTrangThaiThem(this, 300000, 1001102, 0));
 						行走状态id = 7;
 						ApplyStatusEffect(BitConverter.GetBytes(1001102), 1, 300000);
-						行走状态(BitConverter.GetBytes(1001102), 7);
+						UpdateCharacterMovementState(BitConverter.GetBytes(1001102), 7);
 						UpdateMovementSpeed();
 					}
 					break;
@@ -71297,7 +71297,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						DanhSachTrangThaiThem.TryAdd(1001201, new LoaiTrangThaiThem(this, 300000, 1001201, 0));
 						行走状态id = 8;
 						ApplyStatusEffect(BitConverter.GetBytes(1001201), 1, 300000);
-						行走状态(BitConverter.GetBytes(1001201), 8);
+						UpdateCharacterMovementState(BitConverter.GetBytes(1001201), 8);
 						UpdateMovementSpeed();
 					}
 					break;
@@ -71312,7 +71312,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						DanhSachTrangThaiThem.TryAdd(1001202, new LoaiTrangThaiThem(this, 300000, 1001202, 0));
 						行走状态id = 9;
 						ApplyStatusEffect(BitConverter.GetBytes(1001202), 1, 300000);
-						行走状态(BitConverter.GetBytes(1001202), 9);
+						UpdateCharacterMovementState(BitConverter.GetBytes(1001202), 9);
 						UpdateMovementSpeed();
 					}
 					break;
@@ -71528,7 +71528,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							DanhSachTrangThaiThem.TryAdd(601101, new LoaiTrangThaiThem(this, 300000, 601101, 0));
 							行走状态id = 2;
 							ApplyStatusEffect(BitConverter.GetBytes(601101), 1, 300000);
-							行走状态(BitConverter.GetBytes(601101), 2);
+							UpdateCharacterMovementState(BitConverter.GetBytes(601101), 2);
 							num = 9;
 							UpdateMovementSpeed();
 						}
@@ -71540,7 +71540,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							DanhSachTrangThaiThem.TryAdd(601102, new LoaiTrangThaiThem(this, 300000, 601102, 0));
 							行走状态id = 3;
 							ApplyStatusEffect(BitConverter.GetBytes(601102), 1, 300000);
-							行走状态(BitConverter.GetBytes(601102), 3);
+							UpdateCharacterMovementState(BitConverter.GetBytes(601102), 3);
 							num = 10;
 							UpdateMovementSpeed();
 						}
@@ -71552,7 +71552,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							DanhSachTrangThaiThem.TryAdd(601103, new LoaiTrangThaiThem(this, 300000, 601103, 0));
 							行走状态id = 5;
 							ApplyStatusEffect(BitConverter.GetBytes(601103), 1, 300000);
-							行走状态(BitConverter.GetBytes(601103), 5);
+							UpdateCharacterMovementState(BitConverter.GetBytes(601103), 5);
 							num = 11;
 							UpdateMovementSpeed();
 						}
@@ -71568,7 +71568,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							DanhSachTrangThaiThem.TryAdd(1001101, new LoaiTrangThaiThem(this, 300000, 1001101, 0));
 							行走状态id = 6;
 							ApplyStatusEffect(BitConverter.GetBytes(1001101), 1, 300000);
-							行走状态(BitConverter.GetBytes(1001101), 6);
+							UpdateCharacterMovementState(BitConverter.GetBytes(1001101), 6);
 							UpdateMovementSpeed();
 						}
 						break;
@@ -71583,7 +71583,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							DanhSachTrangThaiThem.TryAdd(1001102, new LoaiTrangThaiThem(this, 300000, 1001102, 0));
 							行走状态id = 7;
 							ApplyStatusEffect(BitConverter.GetBytes(1001102), 1, 300000);
-							行走状态(BitConverter.GetBytes(1001102), 7);
+							UpdateCharacterMovementState(BitConverter.GetBytes(1001102), 7);
 							UpdateMovementSpeed();
 						}
 						break;
@@ -71598,7 +71598,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							DanhSachTrangThaiThem.TryAdd(1001201, new LoaiTrangThaiThem(this, 300000, 1001201, 0));
 							行走状态id = 8;
 							ApplyStatusEffect(BitConverter.GetBytes(1001201), 1, 300000);
-							行走状态(BitConverter.GetBytes(1001201), 8);
+							UpdateCharacterMovementState(BitConverter.GetBytes(1001201), 8);
 							UpdateMovementSpeed();
 						}
 						break;
@@ -71613,7 +71613,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							DanhSachTrangThaiThem.TryAdd(1001202, new LoaiTrangThaiThem(this, 300000, 1001202, 0));
 							行走状态id = 9;
 							ApplyStatusEffect(BitConverter.GetBytes(1001202), 1, 300000);
-							行走状态(BitConverter.GetBytes(1001202), 9);
+							UpdateCharacterMovementState(BitConverter.GetBytes(1001202), 9);
 							UpdateMovementSpeed();
 						}
 						break;
@@ -83304,7 +83304,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			DanhSachTrangThaiThem.TryAdd(601101, value);
 			ApplyStatusEffect(BitConverter.GetBytes(601101), 1, 300000);
 			行走状态id = 2;
-			行走状态(BitConverter.GetBytes(601101), 2);
+				UpdateCharacterMovementState(BitConverter.GetBytes(601101), 2);
 		}
 		else if (base.Player_Level >= 60 && base.Player_Level < 100)
 		{
@@ -83327,7 +83327,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			DanhSachTrangThaiThem.TryAdd(601102, value2);
 			ApplyStatusEffect(BitConverter.GetBytes(601102), 1, 300000);
 			行走状态id = 3;
-			行走状态(BitConverter.GetBytes(601102), 3);
+				UpdateCharacterMovementState(BitConverter.GetBytes(601102), 3);
 		}
 		else if (base.Player_Level >= 100)
 		{
@@ -83350,7 +83350,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			DanhSachTrangThaiThem.TryAdd(601103, value3);
 			ApplyStatusEffect(BitConverter.GetBytes(601103), 1, 300000);
 			行走状态id = 5;
-			行走状态(BitConverter.GetBytes(601103), 5);
+				UpdateCharacterMovementState(BitConverter.GetBytes(601103), 5);
 		}
 	}
 
