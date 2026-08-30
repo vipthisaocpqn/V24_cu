@@ -33,13 +33,13 @@ public class 离线打架系统
 				player.ApplyCharacterPotionEffect(1000000104);
 				player.UpdateHealthManaSp();
 			}
-			long num = player.内挂获取自动拾取物品(player);
+			long num = player.FindAutoPickupItem(player);
 			if (num != 0L && World.ItmeTeM.ContainsKey(num))
 			{
 				int num2 = player.GetInventoryEmptySlot(player);
 				if (player.CheDoOfflinePvP != 0 || num2 == -1)
 				{
-					player.内挂拾取物品包(player, num);
+				player.SendAutoPickupPacket(player, num);
 				}
 			}
 			float num3 = player.NhanVatToaDo_X - (float)player.ToaDoKhiTreoMayTuDong_X;
@@ -59,13 +59,13 @@ public class 离线打架系统
 			}
 			else if (player.CheDoOfflinePvP == 1)
 			{
-				player.内挂吃药(player);
+				player.ApplyAutoPlayMedicine(player);
 				player.AutoChuyenNghe(player);
 				打架地图读取(player);
 				player.OfflineCombatTargetPlayerId = 获取自动攻击NPC目标(player, player.ToaDoKhiTreoMayTuDong_X, player.ToaDoKhiTreoMayTuDong_Y);
 				if (player.OfflineCombatTargetPlayerId < 10000)
 				{
-					player.内挂攻击包(player);
+					player.SendAutoAttackPacket(player);
 				}
 			}
 		}

@@ -46,13 +46,13 @@ public class 离线挂机系统
 				player.ApplyCharacterPotionEffect(1000000104);
 				player.UpdateHealthManaSp();
 			}
-			long num = player.内挂获取自动拾取物品(player);
+			long num = player.FindAutoPickupItem(player);
 			if (num != 0L && World.ItmeTeM.ContainsKey(num))
 			{
 				int num2 = player.GetInventoryEmptySlot(player);
 				if (player.CheDoOfflineAutoDanhQuai != 0 || num2 == -1)
 				{
-					player.内挂拾取物品包(player, num);
+				player.SendAutoPickupPacket(player, num);
 				}
 				else
 				{
@@ -78,7 +78,7 @@ public class 离线挂机系统
 			}
 			if (player.CheDoOfflineAutoDanhQuai == 1)
 			{
-				player.内挂吃药(player);
+				player.ApplyAutoPlayMedicine(player);
 				player.内挂移动(player);
 				player.内挂加气动点(player);
 			}
@@ -164,7 +164,7 @@ public class 离线挂机系统
 					double num8 = (int)Math.Sqrt((double)num6 * (double)num6 + (double)num7 * (double)num7);
 					if ((int)num8 <= 30)
 					{
-						player.内挂攻击包(player);
+						player.SendAutoAttackPacket(player);
 					}
 					else
 					{
@@ -174,7 +174,7 @@ public class 离线挂机系统
 			}
 			else
 			{
-				player.内挂攻击包(player);
+				player.SendAutoAttackPacket(player);
 			}
 		}
 		catch (Exception ex)

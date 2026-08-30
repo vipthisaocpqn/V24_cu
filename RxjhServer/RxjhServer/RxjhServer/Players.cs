@@ -57978,7 +57978,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if (World.ItmeTeM.TryGetValue(BitConverter.ToInt64(array2, 0), out value2))
 				{
-					地面物品类2.获取范围玩家发送地面增加物品数据包();
+					地面物品类2.SendGroundItemSpawnPacket();
 				}
 			}
 			else
@@ -58004,7 +58004,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					if (World.ItmeTeM.TryGetValue(BitConverter.ToInt64(array2, 0), out value3))
 					{
-						地面物品类3.获取范围玩家发送地面增加物品数据包();
+						地面物品类3.SendGroundItemSpawnPacket();
 					}
 				}
 				catch (Exception ex)
@@ -75836,7 +75836,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					if (World.ItmeTeM.ContainsKey(get物品全局ID))
 					{
-						地面物品类2.获取范围玩家发送地面增加物品数据包();
+						地面物品类2.SendGroundItemSpawnPacket();
 					}
 					return array;
 				}
@@ -84590,6 +84590,18 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
     // Nghiệp vụ: gửi packet di chuyển của hệ thống nội quải theo tọa độ và khoảng cách.
     public void SendAutoPlayMovementPacket(Players player, float x, float y, float distance) => 内挂移动包(player, x, y, distance);
+
+    // Nghiệp vụ: tự động dùng các thuốc và vật phẩm hỗ trợ trong chế độ nội quải.
+    public void ApplyAutoPlayMedicine(Players player) => 内挂吃药(player);
+
+    // Nghiệp vụ: tìm vật phẩm mặt đất phù hợp để hệ thống tự động nhặt.
+    public long FindAutoPickupItem(Players player) => 内挂获取自动拾取物品(player);
+
+    // Nghiệp vụ: tạo và gửi packet nhặt vật phẩm trong chế độ nội quải.
+    public void SendAutoPickupPacket(Players player, long groundItemId) => 内挂拾取物品包(player, groundItemId);
+
+    // Nghiệp vụ: tạo và gửi packet tấn công tự động theo mục tiêu hiện tại.
+    public void SendAutoAttackPacket(Players player) => 内挂攻击包(player);
 
     public void MoveCharacter(float x, float y, float z, int map) => 移动(x, y, z, map);
     // Nghiệp vụ: nạp dữ liệu chiến tranh môn phái vào trạng thái nhân vật.

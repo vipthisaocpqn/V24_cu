@@ -3808,7 +3808,7 @@ public class NpcClass : IDisposable
 				{
 					if (World.ItmeTeM.TryGetValue(dBItmeId, out value2))
 					{
-						地面物品类2.获取范围玩家发送地面增加物品数据包();
+						地面物品类2.SendGroundItemSpawnPacket();
 					}
 					result = array;
 				}

@@ -37,13 +37,13 @@ public class 江湖小助手系统
 				player.ApplyCharacterPotionEffect(1000000104);
 				player.UpdateHealthManaSp();
 			}
-			long num = player.内挂获取自动拾取物品(player);
+			long num = player.FindAutoPickupItem(player);
 			if (num != 0L && World.ItmeTeM.ContainsKey(num))
 			{
 				int num2 = player.GetInventoryEmptySlot(player);
 				if (player.CheDoAuToDanhQuaiTroThu != 0 || num2 == -1)
 				{
-					player.内挂拾取物品包(player, num);
+				player.SendAutoPickupPacket(player, num);
 				}
 			}
 			float num3 = player.NhanVatToaDo_X - (float)player.ToaDoKhiTreoMayTuDong_X;
@@ -57,7 +57,7 @@ public class 江湖小助手系统
 			}
 			if (player.CheDoAuToDanhQuaiTroThu == 1)
 			{
-				player.内挂吃药(player);
+				player.ApplyAutoPlayMedicine(player);
 			}
 			player.OfflineTrainingTargetMonsterId = 获取自动攻击NPC目标(player, player.ToaDoKhiTreoMayTuDong_X, player.ToaDoKhiTreoMayTuDong_Y);
 			if (player.OfflineTrainingTargetMonsterId > 10000)
@@ -70,7 +70,7 @@ public class 江湖小助手系统
 					double num8 = (int)Math.Sqrt((double)num6 * (double)num6 + (double)num7 * (double)num7);
 					if ((int)num8 <= 30)
 					{
-						player.内挂攻击包(player);
+						player.SendAutoAttackPacket(player);
 					}
 					else
 					{
@@ -80,7 +80,7 @@ public class 江湖小助手系统
 			}
 			else
 			{
-				player.内挂攻击包(player);
+				player.SendAutoAttackPacket(player);
 			}
 		}
 		catch (Exception ex)
