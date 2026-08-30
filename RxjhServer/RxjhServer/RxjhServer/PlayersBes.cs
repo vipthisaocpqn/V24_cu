@@ -21057,15 +21057,15 @@ public class PlayersBes : 气功属性
 			}
 			发包类.Write(0);
 			发包类.Write(0);
-			if (Play.HasBlazingSunStatus() && Play.HasViperOutStatus() && Play.检查哀鸿遍野状态() && 检查致残状态())
+			if (Play.HasBlazingSunStatus() && Play.HasViperOutStatus() && Play.HasSorrowStatus() && 检查致残状态())
 			{
 				发包类.Write(71);
 			}
-			else if (Play.HasViperOutStatus() && Play.检查哀鸿遍野状态() && 检查致残状态())
+			else if (Play.HasViperOutStatus() && Play.HasSorrowStatus() && 检查致残状态())
 			{
 				发包类.Write(69);
 			}
-			else if (Play.HasBlazingSunStatus() && Play.HasViperOutStatus() && Play.检查哀鸿遍野状态())
+			else if (Play.HasBlazingSunStatus() && Play.HasViperOutStatus() && Play.HasSorrowStatus())
 			{
 				发包类.Write(7);
 			}
@@ -21073,7 +21073,7 @@ public class PlayersBes : 气功属性
 			{
 				发包类.Write(66);
 			}
-			else if (Play.检查哀鸿遍野状态() && 检查致残状态())
+			else if (Play.HasSorrowStatus() && 检查致残状态())
 			{
 				发包类.Write(68);
 			}
@@ -21085,11 +21085,11 @@ public class PlayersBes : 气功属性
 			{
 				发包类.Write(3);
 			}
-			else if (Play.HasBlazingSunStatus() && Play.检查哀鸿遍野状态())
+			else if (Play.HasBlazingSunStatus() && Play.HasSorrowStatus())
 			{
 				发包类.Write(5);
 			}
-			else if (Play.HasViperOutStatus() && Play.检查哀鸿遍野状态())
+			else if (Play.HasViperOutStatus() && Play.HasSorrowStatus())
 			{
 				发包类.Write(6);
 			}
@@ -21105,7 +21105,7 @@ public class PlayersBes : 气功属性
 			{
 				发包类.Write(2);
 			}
-			else if (Play.检查哀鸿遍野状态())
+			else if (Play.HasSorrowStatus())
 			{
 				发包类.Write(4);
 			}
@@ -21682,12 +21682,14 @@ public class PlayersBes : 气功属性
 		return GetAddState(1008001172);
 	}
 
-	public bool 检查哀鸿遍野状态()
+	// Nghiệp vụ: kiểm tra hiệu ứng Sầu Hồng đang tác động lên nhân vật.
+	public bool HasSorrowStatus()
 	{
 		return GetAddState(1008001176);
 	}
 
-	public bool 检查满月狂风状态()
+	// Nghiệp vụ: kiểm tra hiệu ứng Bão Trăng Tròn và trạng thái nổ thịnh nộ.
+	public bool HasFullMoonStormStatus()
 	{
 		if (!GetAddState(1008001171))
 		{
@@ -21718,7 +21720,8 @@ public class PlayersBes : 气功属性
 		return GetAddState(1008001694);
 	}
 
-	public bool 检查长虹贯天状态()
+	// Nghiệp vụ: kiểm tra hiệu ứng Xuyên Vòm Cầu Vồng đang tác động lên nhân vật.
+	public bool HasRainbowPiercingSkyStatus()
 	{
 		return GetAddState(1008001173);
 	}
@@ -25207,9 +25210,11 @@ public class PlayersBes : 气功属性
 	// Nghiệp vụ: kiểm tra các trạng thái hiệu ứng đang áp dụng trên nhân vật.
 	public bool HasRedMoonStormStatus() => 检查红月狂风状态();
 	// Nghiệp vụ: kiểm tra hiệu ứng Sầu Hồng đang tác động lên nhân vật.
-	public bool HasSorrowStatus() => 检查哀鸿遍野状态();
+	// wrapper tương thích cho API Chinese kiểm tra hiệu ứng Sầu Hồng.
+	public bool 检查哀鸿遍野状态() => HasSorrowStatus();
 	// Nghiệp vụ: kiểm tra hiệu ứng Bão Trăng Tròn đang tác động lên nhân vật.
-	public bool HasFullMoonStormStatus() => 检查满月狂风状态();
+	// wrapper tương thích cho API Chinese kiểm tra hiệu ứng Bão Trăng Tròn.
+	public bool 检查满月狂风状态() => HasFullMoonStormStatus();
 	// Nghiệp vụ: kiểm tra hiệu ứng Rắn Độc Xuất Động đang tác động lên nhân vật.
 	// wrapper tương thích cho API Chinese kiểm tra hiệu ứng Rắn Độc Xuất Động.
 	public bool 检查毒蛇出洞状态() => HasViperOutStatus();
@@ -25221,7 +25226,8 @@ public class PlayersBes : 气功属性
 	// Nghiệp vụ: kiểm tra hiệu ứng bão nhật thực đang tác động lên nhân vật.
 	public bool HasEclipseStormStatus() => 检查即月狂风状态();
 	// Nghiệp vụ: kiểm tra hiệu ứng Xuyên Vòm Cầu Vồng đang tác động lên nhân vật.
-	public bool HasRainbowPiercingSkyStatus() => 检查长虹贯天状态();
+	// wrapper tương thích cho API Chinese kiểm tra hiệu ứng Xuyên Vòm Cầu Vồng.
+	public bool 检查长虹贯天状态() => HasRainbowPiercingSkyStatus();
 	// Nghiệp vụ: kiểm tra hiệu ứng hợp âm đang tác động lên nhân vật.
 	// wrapper tương thích cho API Chinese kiểm tra hiệu ứng hợp âm.
 	public bool 检查和弦状态() => HasChordStatus();

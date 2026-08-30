@@ -46325,7 +46325,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 				}
 			}
-			if (!value2.检查毒蛇出洞状态())
+			if (!value2.HasViperOutStatus())
 			{
 				if (value2.Player_Job == 2)
 				{
@@ -48452,7 +48452,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					显示大字(base.ID_ToanServerCuaNhanVat, 343);
 					foreach (Players value16 in value8.组队列表.Values)
 					{
-						if (value16.HP_NhanVat > 0 && !value16.PlayerDeath && !value16.Client.IsOfflineTraining && IsPlayerWithinRange(World.PhamViHoTroNhomHoacDoi, value16) && !value16.检查满月狂风状态() && !value16.ConThinhNo)
+						if (value16.HP_NhanVat > 0 && !value16.PlayerDeath && !value16.Client.IsOfflineTraining && IsPlayerWithinRange(World.PhamViHoTroNhomHoacDoi, value16) && !value16.HasFullMoonStormStatus() && !value16.ConThinhNo)
 						{
 							value16.ConThinhNo = true;
 							LoaiTrangThaiThem value9 = new LoaiTrangThaiThem(value16, 5000, 1008001171, 0);
@@ -48505,7 +48505,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							continue;
 						}
-						if (!value17.检查哀鸿遍野状态())
+						if (!value17.HasSorrowStatus())
 						{
 							value17.FLD_Them_AiHongPhienDan_HP_Max -= 0.15;
 							LoaiTrangThaiThem value10 = new LoaiTrangThaiThem(value17, 10000, 1008001176, 0);
@@ -48550,7 +48550,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						continue;
 					}
-					if (!value18.检查长虹贯天状态())
+					if (!value18.HasRainbowPiercingSkyStatus())
 					{
 						LoaiTrangThaiThem value11 = new LoaiTrangThaiThem(value18, 5000, 1008001173, 0);
 						value18.DanhSachTrangThaiThem.TryAdd(1008001173, value11);
@@ -48768,7 +48768,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							foreach (Players value17 in value8.组队列表.Values)
 							{
-						if (value17.HP_NhanVat > 0 && !value17.PlayerDeath && !value17.Client.IsOfflineTraining && 查找范围玩家(300, value17) && !value17.检查满月狂风状态() && !value17.ConThinhNo)
+						if (value17.HP_NhanVat > 0 && !value17.PlayerDeath && !value17.Client.IsOfflineTraining && 查找范围玩家(300, value17) && !value17.HasFullMoonStormStatus() && !value17.ConThinhNo)
 								{
 									if (value17.DanhSachTrangThaiThem != null && value17.GetAddState(1008001171))
 									{
@@ -48828,7 +48828,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 									{
 										continue;
 									}
-									if (!value18.检查长虹贯天状态())
+									if (!value18.HasRainbowPiercingSkyStatus())
 									{
 										LoaiTrangThaiThem value11 = new LoaiTrangThaiThem(value18, 5000, 1008001173, 0);
 										value18.DanhSachTrangThaiThem.TryAdd(1008001173, value11);
@@ -48843,7 +48843,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								}
 							}
 						}
-						else if (!Playe.检查长虹贯天状态())
+						else if (!Playe.HasRainbowPiercingSkyStatus())
 						{
 							LoaiTrangThaiThem value12 = new LoaiTrangThaiThem(Playe, 5000, 1008001173, 0);
 							Playe.DanhSachTrangThaiThem.TryAdd(1008001173, value12);
@@ -73282,7 +73282,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							num = 900403;
 							break;
 						}
-						if (num != 0 && !检查和弦状态())
+						if (num != 0 && !HasChordStatus())
 						{
 							switch (num)
 							{
@@ -73323,7 +73323,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							num = 900402;
 							break;
 						}
-						if (num != 0 && !检查和弦状态())
+						if (num != 0 && !HasChordStatus())
 						{
 							switch (num)
 							{
@@ -73373,7 +73373,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							num = LienHoanNgoc[5];
 							break;
 						}
-						if (num != 0 && !检查和弦状态())
+						if (num != 0 && !HasChordStatus())
 						{
 							switch (num)
 							{

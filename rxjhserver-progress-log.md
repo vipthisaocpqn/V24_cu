@@ -2537,3 +2537,4 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 \n+- GS PVP equipment and martial-pill limit caller migration I: canonicalized `IsPvpEquipment` and `CalculateDailyMartialPillLimit`, migrated 24 runtime callers, retained Chinese wrappers, audited collisions and passed paired Debug|x86 builds.
 \n+- GS effect-status caller migration I: canonicalized `HasViperOutStatus`, `HasBlazingSunStatus`, and `HasChordStatus`, migrated 20 combat callers, retained Chinese wrappers, and passed paired Debug|x86 builds.
 \n+- GS effect-status caller migration II: migrated 26 additional combat callers to the English status APIs, retained Chinese wrappers for remaining legacy branches, and passed paired Debug|x86 builds.
+\n+- GS effect-status caller migration III: canonicalized three additional status APIs, migrated 17 callers, completed the prior legacy status callers, retained one-way Chinese wrappers, and passed paired Debug|x86 builds.
