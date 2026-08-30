@@ -48,7 +48,7 @@ public class NetState : IDisposable
 
 	private bool m_xunning;
 
-	private System.Timers.Timer 自动断开;
+	private System.Timers.Timer automaticDisconnectTimer;
 
 	private bool _假人;
 
@@ -219,10 +219,10 @@ public class NetState : IDisposable
 			}
 			m_ep = new PacketEncrypt();
 			Player = new Players(this);
-			自动断开 = new System.Timers.Timer(World.版本验证时间);
-			自动断开.Elapsed += HandleAutomaticDisconnect;
-			自动断开.AutoReset = true;
-			自动断开.Enabled = true;
+			automaticDisconnectTimer = new System.Timers.Timer(World.版本验证时间);
+			automaticDisconnectTimer.Elapsed += HandleAutomaticDisconnect;
+			automaticDisconnectTimer.AutoReset = true;
+			automaticDisconnectTimer.Enabled = true;
 			Form1.WriteLine(3, "连接 连接ID[" + CInfo.ConnId.ToInt32() + "]-全服ID[" + CInfo.WorldId + "]-IP地址[" + CInfo.IpAddress + ":" + CInfo.Port + "]");
 		}
 		catch (Exception ex)
@@ -247,12 +247,12 @@ public class NetState : IDisposable
 			Form1.WriteLine(1, CInfo.WorldId + " 自动断开事件 " + ToString());
 			Dispose(flush: true);
 		}
-		if (自动断开 != null)
+		if (automaticDisconnectTimer != null)
 		{
-			自动断开.Enabled = false;
-			自动断开.Close();
-			自动断开.Dispose();
-			自动断开 = null;
+			automaticDisconnectTimer.Enabled = false;
+			automaticDisconnectTimer.Close();
+			automaticDisconnectTimer.Dispose();
+			automaticDisconnectTimer = null;
 		}
 	}
 
@@ -621,16 +621,16 @@ public class NetState : IDisposable
 				m_Buffer = null;
 			}
 			num2 = 3;
-			if (自动断开 != null)
+			if (automaticDisconnectTimer != null)
 			{
 				num2 = 4;
-				自动断开.Enabled = false;
+				automaticDisconnectTimer.Enabled = false;
 				num2 = 5;
-				自动断开.Close();
+				automaticDisconnectTimer.Close();
 				num2 = 6;
-				自动断开.Dispose();
+				automaticDisconnectTimer.Dispose();
 				num2 = 7;
-				自动断开 = null;
+				automaticDisconnectTimer = null;
 				num2 = 8;
 			}
 			NotifyLoginServerLogout();
@@ -712,12 +712,12 @@ public class NetState : IDisposable
 				m_Buffer = null;
 			}
 			num = 5;
-			if (自动断开 != null)
+			if (automaticDisconnectTimer != null)
 			{
-				自动断开.Enabled = false;
-				自动断开.Close();
-				自动断开.Dispose();
-				自动断开 = null;
+				automaticDisconnectTimer.Enabled = false;
+				automaticDisconnectTimer.Close();
+				automaticDisconnectTimer.Dispose();
+				automaticDisconnectTimer = null;
 			}
 			num = 6;
 			if (IsOnline)

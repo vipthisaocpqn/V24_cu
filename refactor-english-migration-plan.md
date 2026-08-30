@@ -4871,6 +4871,12 @@ Exit criteria:
 - Compatibility: Chinese backing fields remain unchanged; state values, cleanup order, command strings, packet payloads, SQL/schema and Lua exports are unchanged.
 - Verification: audited alias direction, callers, recursion, overload/collision and comments; paired Debug|x86 builds passed.
 
+### GS disconnect timer identifier migration I
+
+- Scope: renamed the private `自动断开` timer field and all 20 lifecycle references to `automaticDisconnectTimer`.
+- Compatibility: the Chinese log text remains unchanged; timer duration/event, disposal order, packet/protocol, SQL/schema and Lua exports are unchanged.
+- Verification: audited all references, callback registration, recursion/collision and runtime-surface invariance; paired Debug|x86 builds passed.
+
 ### GS/LoginServer receive-dispatch transport audit I
 
 - Scope: audited 20 receive/dispatch/login/logout/hand-off methods across `SockClient` and `Connect`; normalized GS `SendText`/`发送` transport parameters to `message`.
