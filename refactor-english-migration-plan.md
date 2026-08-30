@@ -4877,6 +4877,12 @@ Exit criteria:
 - Compatibility: public legacy property `xunning` and English `IsRunning` alias remain unchanged; socket state behavior, packet/protocol, SQL/schema and Lua exports are unchanged.
 - Verification: audited all references, property direction, recursion/collision and comments; paired Debug|x86 builds passed.
 
+### GS activity-time state alias migration I
+
+- Scope: added the English `LastActivityTime` state alias and routed GS connection initialization through it.
+- Compatibility: legacy field `Ljtime` remains the backing field; timeout timing, packet/protocol, SQL/schema and Lua exports are unchanged.
+- Verification: audited alias direction, caller usage, recursion/collision and Vietnamese business comment; paired Debug|x86 builds passed.
+
 ### GS disconnect timer identifier migration I
 
 - Scope: renamed the private `自动断开` timer field and all 20 lifecycle references to `automaticDisconnectTimer`.

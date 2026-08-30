@@ -16,6 +16,8 @@ public class NetState : IDisposable
 	public DateTime LoginStartTime { get => 登陆sj; set => 登陆sj = value; }
 
 	public DateTime Ljtime = DateTime.Now;
+	// Nghiệp vụ: thời điểm hoạt động gần nhất dùng cho kiểm soát timeout kết nối GS.
+	public DateTime LastActivityTime { get => Ljtime; set => Ljtime = value; }
 
 	public bool 在线;
 	// Nghiệp vụ: xác định kết nối client đang được ghi nhận online.
@@ -202,7 +204,7 @@ public class NetState : IDisposable
 		try
 		{
 			CInfo = Ci;
-			Ljtime = DateTime.Now;
+			LastActivityTime = DateTime.Now;
 			IsOfflineTraining = false;
 			IsBot = false;
 			IsCloudTraining = false;
