@@ -4811,6 +4811,12 @@ Exit criteria:
 - Compatibility: `delWorldIdd` remains a one-way `wrapper tương thích`; `IDout`, logout entrypoints, packet decode bytes, socket cleanup, commands, SQL/schema and Lua exports are unchanged.
 - Verification: audited caller direction, recursion, visibility, comments and legacy-name collisions; paired Debug|x86 builds passed.
 
+### GS logout notification canonicalization I
+
+- Scope: made `NotifyLoginServerLogout` the English canonical logout-notification method and redirected internal GS disconnect paths to it.
+- Compatibility: `IDout` remains an explicit `wrapper tương thích`; Listener callback `logout`, command `用户登出`, packet framing, SQL/schema and Lua exports are unchanged.
+- Verification: audited caller direction, wrapper recursion, callback overloads, comments and protocol-string invariance; paired Debug|x86 builds passed.
+
 ### GS/LoginServer receive-dispatch transport audit I
 
 - Scope: audited 20 receive/dispatch/login/logout/hand-off methods across `SockClient` and `Connect`; normalized GS `SendText`/`发送` transport parameters to `message`.

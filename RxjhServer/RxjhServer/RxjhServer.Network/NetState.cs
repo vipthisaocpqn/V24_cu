@@ -526,7 +526,8 @@ public class NetState : IDisposable
 		}
 	}
 
-	public void IDout()
+	// Nghiệp vụ: thông báo LoginServer rằng phiên client đã đăng xuất khỏi GS.
+	public void NotifyLoginServerLogout()
 	{
 		try
 		{
@@ -540,6 +541,9 @@ public class NetState : IDisposable
 			Form1.WriteLine(1, "IDout()出错" + CInfo.WorldId + "|" + ToString() + " " + ex.Message);
 		}
 	}
+
+	// wrapper tương thích cho API legacy thông báo đăng xuất.
+	public void IDout() => NotifyLoginServerLogout();
 
 	public void Dispose()
 	{
@@ -616,7 +620,7 @@ public class NetState : IDisposable
 				自动断开 = null;
 				num2 = 8;
 			}
-			IDout();
+			NotifyLoginServerLogout();
 			num2 = 9;
 			if (Player != null)
 			{
@@ -704,7 +708,7 @@ public class NetState : IDisposable
 			num = 6;
 			if (在线)
 			{
-				IDout();
+				NotifyLoginServerLogout();
 				num = 7;
 			}
 			num = 8;

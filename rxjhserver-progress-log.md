@@ -2554,3 +2554,4 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 \n+- GS/LoginServer receive-dispatch transport audit I: audited 20 related receive/dispatch methods and normalized GS `SendText`/`发送` parameters to `message`, preserving all command/frame contracts; initial compiler reference was corrected and paired builds passed.
 \n+- GS raw packet sender parameter migration I: normalized GS `NetState.Send` to `packetData`/`packetLength`, preserved framing and all callers; paired builds passed after correcting the diagnostic reference.
 \n+- GS receive/disconnect callback canonicalization I: renamed two private callbacks and routed world cleanup through `RemoveWorldRegistration`, retaining `delWorldIdd` wrapper; paired builds passed.
+\n+- GS logout notification canonicalization I: introduced English `NotifyLoginServerLogout`, redirected two internal callers, retained `IDout` wrapper and preserved `用户登出` protocol behavior; paired builds passed.
