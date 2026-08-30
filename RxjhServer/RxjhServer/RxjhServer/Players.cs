@@ -764,19 +764,19 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			查坐标.AutoReset = true;
 			查坐标.Enabled = true;
 			AutoRecoveryTimer = new System.Timers.Timer(3000.0);
-			AutoRecoveryTimer.Elapsed += 内功恢复;
+			AutoRecoveryTimer.Elapsed += HandleInternalPowerRecoveryTimer;
 			AutoRecoveryTimer.Enabled = true;
 			AutoRecoveryTimer.AutoReset = true;
 			AutoCoordinateTimer = new System.Timers.Timer(World.实时移动时间);
-			AutoCoordinateTimer.Elapsed += 自动坐标_Elapsed;
+			AutoCoordinateTimer.Elapsed += HandleAutomaticCoordinateTimer;
 			AutoCoordinateTimer.Enabled = false;
 			AutoCoordinateTimer.AutoReset = true;
 			AutoAttackTimer = new System.Timers.Timer(1000.0);
-			AutoAttackTimer.Elapsed += 自动攻击_Elapsed;
+			AutoAttackTimer.Elapsed += HandleAutomaticAttackTimer;
 			AutoAttackTimer.Enabled = false;
 			AutoAttackTimer.AutoReset = true;
 			攻击器 = new System.Timers.Timer(100.0);
-			攻击器.Elapsed += 攻击延迟_Elapsed;
+			攻击器.Elapsed += HandleAttackDelayTimer;
 			攻击器.AutoReset = true;
 			攻击器.Enabled = true;
 			if (base.CoHayKhongNguoiGia == 0)
@@ -39646,7 +39646,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					障力恢复时间计数器.Dispose();
 				}
 				障力恢复时间计数器 = new System.Timers.Timer(1000.0);
-				障力恢复时间计数器.Elapsed += 障力恢复;
+				障力恢复时间计数器.Elapsed += HandleBarrierPowerRecoveryTimer;
 				障力恢复时间计数器.Enabled = true;
 				障力恢复时间计数器.AutoReset = true;
 			}
@@ -39796,7 +39796,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					障力恢复时间计数器.Dispose();
 				}
 				障力恢复时间计数器 = new System.Timers.Timer(1000.0);
-				障力恢复时间计数器.Elapsed += 障力恢复;
+				障力恢复时间计数器.Elapsed += HandleBarrierPowerRecoveryTimer;
 				障力恢复时间计数器.Enabled = true;
 				障力恢复时间计数器.AutoReset = true;
 			}
@@ -40713,7 +40713,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 	}
 
-	private void 自动坐标_Elapsed(object sender, ElapsedEventArgs e)
+	// Cập nhật tọa độ tự động của nhân vật theo timer di chuyển.
+	private void HandleAutomaticCoordinateTimer(object sender, ElapsedEventArgs e)
 	{
 		try
 		{
@@ -49511,7 +49512,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 	}
 
-	private void 攻击延迟_Elapsed(object source, ElapsedEventArgs e)
+	// Xử lý callback trì hoãn để xác nhận đòn tấn công của nhân vật.
+	private void HandleAttackDelayTimer(object source, ElapsedEventArgs e)
 	{
 		try
 		{
@@ -51073,7 +51075,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 	}
 
-	private void 自动攻击_Elapsed(object sender, ElapsedEventArgs e)
+	// Xử lý lượt tấn công tự động của nhân vật theo timer chiến đấu.
+	private void HandleAutomaticAttackTimer(object sender, ElapsedEventArgs e)
 	{
 		if (World.jlMsg == 1)
 		{
@@ -51952,7 +51955,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 	}
 
-	public void 内功恢复(object sender, ElapsedEventArgs e)
+	// Hồi phục HP và MP định kỳ cho nhân vật theo trạng thái thiền định.
+	public void HandleInternalPowerRecoveryTimer(object sender, ElapsedEventArgs e)
 	{
 		if (base.HP_NhanVat <= 0)
 		{
@@ -51991,7 +51995,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 	}
 
-	public void 障力恢复(object source, ElapsedEventArgs e)
+	// wrapper tương thích cho callback hồi phục nội công legacy.
+	public void 内功恢复(object sender, ElapsedEventArgs e) => HandleInternalPowerRecoveryTimer(sender, e);
+
+	// Hồi phục điểm chướng lực định kỳ cho nhân vật.
+	public void HandleBarrierPowerRecoveryTimer(object source, ElapsedEventArgs e)
 	{
 		if (base.HP_NhanVat <= 0)
 		{
@@ -52017,6 +52025,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			UpdateHealthManaSp();
 		}
 	}
+
+	// wrapper tương thích cho callback hồi phục chướng lực legacy.
+	public void 障力恢复(object source, ElapsedEventArgs e) => HandleBarrierPowerRecoveryTimer(source, e);
 
 	// Hoàn tất giao dịch giữa hai người chơi và phân phối vật phẩm.
 	// Nghiệp vụ: hoàn tất giao dịch giữa hai người chơi.
@@ -70916,7 +70927,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				num = 24;
 				KichHoatSuKienDiChuyenBanDo = true;
 				移动地图计时器 = new System.Timers.Timer(90000.0);
-				移动地图计时器.Elapsed += 移动结束事件;
+				移动地图计时器.Elapsed += HandleMapMovementTimerCompleted;
 				移动地图计时器.Enabled = true;
 				移动地图计时器.AutoReset = false;
 			}
@@ -71132,7 +71143,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				KichHoatSuKienDiChuyenBanDo = true;
 				移动地图计时器 = new System.Timers.Timer(90000.0);
-				移动地图计时器.Elapsed += 移动结束事件;
+				移动地图计时器.Elapsed += HandleMapMovementTimerCompleted;
 				移动地图计时器.Enabled = true;
 				移动地图计时器.AutoReset = false;
 			}
@@ -71431,7 +71442,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					KichHoatSuKienDiChuyenBanDo = true;
 					移动地图计时器 = new System.Timers.Timer(90000.0);
-					移动地图计时器.Elapsed += 移动结束事件;
+					移动地图计时器.Elapsed += HandleMapMovementTimerCompleted;
 					移动地图计时器.Enabled = true;
 					移动地图计时器.AutoReset = false;
 				}
@@ -71453,7 +71464,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 	}
 
-	public void 移动结束事件(object source, ElapsedEventArgs e)
+	// Kết thúc timer chuyển bản đồ và giải phóng trạng thái di chuyển.
+	public void HandleMapMovementTimerCompleted(object source, ElapsedEventArgs e)
 	{
 		try
 		{
@@ -71470,6 +71482,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		{
 		}
 	}
+
+	// wrapper tương thích cho callback hoàn tất chuyển bản đồ legacy.
+	public void 移动结束事件(object source, ElapsedEventArgs e) => HandleMapMovementTimerCompleted(source, e);
 
 	public void Npc传送(byte[] packetData, int length)
 	{

@@ -4966,3 +4966,9 @@ Exit criteria:
 - Scope: canonicalized the three public lucky-player timer callbacks and all timer registrations to English names.
 - Compatibility: retained Chinese callbacks as explicit `wrapper tương thích`; reward timing, selection, messages, commands, packet data, SQL/schema and Lua exports are unchanged.
 - Verification: audited registrations, wrapper direction, recursion, overload/collision risk and Vietnamese business comments; paired Debug|x86 builds passed.
+
+### GS Players combat timer callback canonicalization I
+
+- Scope: canonicalized six `Players` timer handlers for internal-power recovery, barrier-power recovery, coordinates, attack delay, automatic attack and map-movement completion; redirected eight active registrations.
+- Compatibility: retained the three public Chinese callback names as explicit `wrapper tương thích`; timer intervals, combat/resource behavior, commands, packet data, SQL/schema and Lua exports are unchanged.
+- Verification: audited all registrations and wrappers, comments, recursion, overloads and substring collisions; paired Debug|x86 builds passed.
