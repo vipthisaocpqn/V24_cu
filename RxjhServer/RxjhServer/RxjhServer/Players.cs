@@ -44723,7 +44723,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					if ((double)num18 <= base.弓_致命绝杀)
 					{
-						num10 *= 得到气功加成值(4, 11, 2);
+						num10 *= GetQiGongBonus(4, 11, 2);
 						显示大字(base.ID_ToanServerCuaNhanVat, 140);
 						KichHoatTuyetChieuChiMangCungThu = true;
 					}
@@ -44736,11 +44736,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			else if (base.Player_Job == 5)
 			{
-				num10 *= 1.0 + base.医_长攻击力 * 得到气功加成值(5, 5, 1);
+				num10 *= 1.0 + base.医_长攻击力 * GetQiGongBonus(5, 5, 1);
 				if ((double)xNG.Next(1, 100) <= base.真武绝击)
 				{
 					显示大字(base.ID_ToanServerCuaNhanVat, 17);
-					num10 *= 得到气功加成值(5, 7, 2);
+					num10 *= GetQiGongBonus(5, 7, 2);
 				}
 				double num19 = 0.0;
 				if (base.医_无中生有 - base.医_狂意护体 > 0.0)
@@ -44952,12 +44952,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				if ((double)xNG.Next(1, 100) <= base.真武绝击)
 				{
 					显示大字(base.ID_ToanServerCuaNhanVat, 17);
-					num10 *= 得到气功加成值(8, 8, 2);
+					num10 *= GetQiGongBonus(8, 8, 2);
 				}
 				if ((double)xNG.Next(1, 100) <= base.暗影绝杀 + num29)
 				{
 					显示大字(base.ID_ToanServerCuaNhanVat, 18);
-					num10 *= 得到气功加成值(8, 11, 2);
+					num10 *= GetQiGongBonus(8, 11, 2);
 				}
 				if ((double)xNG.Next(1, 110) <= base.韩_升天一气功_行风弄舞 + num29)
 				{
@@ -44985,7 +44985,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if ((double)xNG.Next(1, 100) < base.谭_怒海狂澜)
 				{
-					num10 *= 得到气功加成值(9, 10, 2);
+				num10 *= GetQiGongBonus(9, 10, 2);
 					显示大字(base.ID_ToanServerCuaNhanVat, 82);
 				}
 			}
@@ -45017,9 +45017,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			else if (base.Player_Job == 11)
 			{
-				if ((double)xNG.Next(1, 100) <= base.梅_玄武强击 * 得到气功加成值(base.Player_Job, 6, 1))
+				if ((double)xNG.Next(1, 100) <= base.梅_玄武强击 * GetQiGongBonus(base.Player_Job, 6, 1))
 				{
-					num10 *= 1.0 + base.梅_玄武强击 * 得到气功加成值(base.Player_Job, 6, 2);
+					num10 *= 1.0 + base.梅_玄武强击 * GetQiGongBonus(base.Player_Job, 6, 2);
 				}
 				if ((double)xNG.Next(1, 100) <= base.梅_升天一气功_玄武雷电)
 				{
@@ -45048,7 +45048,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				if ((double)num32 <= base.真武绝击)
 				{
 					显示大字(base.ID_ToanServerCuaNhanVat, 17);
-					num10 *= 得到气功加成值(12, 6, 2);
+				num10 *= GetQiGongBonus(12, 6, 2);
 				}
 			}
 			else if (base.Player_Job == 13)
@@ -45069,7 +45069,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if (base.神女真武绝击 >= (double)xNG.Next(1, 100))
 				{
-					num10 *= 得到气功加成值(13, 10, 2);
+				num10 *= GetQiGongBonus(13, 10, 2);
 					显示大字(base.ID_ToanServerCuaNhanVat, 17);
 				}
 				if (base.神女蛊毒解除 >= (double)xNG.Next(1, 100))
@@ -45545,13 +45545,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if ((double)xNG.Next(1, 110) <= base.破甲几率 - num9)
 					{
 						显示大字(base.ID_ToanServerCuaNhanVat, 16);
-						num38 *= 得到气功加成值(1, 5, 2);
+						num38 *= GetQiGongBonus(1, 5, 2);
 					}
 				}
 				else if (base.Player_Job == 8 && (double)xNG.Next(1, 110) <= base.破甲几率 - num21)
 				{
 					显示大字(base.ID_ToanServerCuaNhanVat, 16);
-					num38 *= 得到气功加成值(8, 7, 2);
+						num38 *= GetQiGongBonus(8, 7, 2);
 				}
 			}
 			if (!value2.HasViperOutStatus())
@@ -45734,18 +45734,18 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						else
 						{
-							num48 *= 得到气功加成值(1, 7, 2);
+							num48 *= GetQiGongBonus(1, 7, 2);
 						}
 					}
 					if ((double)xNG.Next(1, 100) <= base.暗影绝杀)
 					{
 						显示大字(base.ID_ToanServerCuaNhanVat, 18);
-						num48 *= 得到气功加成值(1, 9, 2);
+						num48 *= GetQiGongBonus(1, 9, 2);
 					}
 					if ((double)xNG.Next(1, 120) <= base.刀_梵音破镜 + base.升天五式_龙魂附体)
 					{
 						显示大字(base.ID_ToanServerCuaNhanVat, 312);
-						double num49 = 得到气功加成值(1, 10, 2);
+						double num49 = GetQiGongBonus(1, 10, 2);
 						if (base.刀_升天三气功_火龙之火 > 0.0)
 						{
 							num49 += num49 * base.刀_升天三气功_火龙之火;
@@ -45757,7 +45757,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					if ((double)xNG.Next(1, 110) <= base.剑_怒海狂澜)
 					{
-						num48 *= 得到气功加成值(2, 7, 2);
+						num48 *= GetQiGongBonus(2, 7, 2);
 						显示大字(base.ID_ToanServerCuaNhanVat, 82);
 					}
 					if (value.FLD_武功类型 == 3 && base.CapDoTanCongCuaVoCongVoChong >= 5 && SoLanNeChieu_ThienDiaDongTho >= 1)
@@ -45853,7 +45853,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						if ((double)num55 <= base.弓_致命绝杀)
 						{
-							num48 *= 得到气功加成值(4, 11, 2);
+							num48 *= GetQiGongBonus(4, 11, 2);
 							显示大字(base.ID_ToanServerCuaNhanVat, 140);
 							KichHoatTuyetChieuChiMangCungThu = true;
 						}
@@ -45871,7 +45871,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				else if (base.Player_Job == 5)
 				{
-					num48 *= 1.0 + base.医_长攻击力 * 得到气功加成值(5, 5, 2);
+					num48 *= 1.0 + base.医_长攻击力 * GetQiGongBonus(5, 5, 2);
 					if ((double)xNG.Next(1, 100) <= base.真武绝击)
 					{
 						显示大字(base.ID_ToanServerCuaNhanVat, 17);
@@ -45882,7 +45882,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						else
 						{
-							num48 *= 得到气功加成值(5, 7, 2);
+							num48 *= GetQiGongBonus(5, 7, 2);
 						}
 					}
 					double num56 = 0.0;
@@ -46111,7 +46111,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						else
 						{
-							num48 *= 得到气功加成值(8, 8, 2);
+						num48 *= GetQiGongBonus(8, 8, 2);
 						}
 					}
 					if ((double)xNG.Next(1, 100) <= base.暗影绝杀)

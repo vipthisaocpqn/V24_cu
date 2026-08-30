@@ -4729,3 +4729,8 @@ Exit criteria:
 - Scope: migrated 20 additional combat callers from `得到气功加成值(...)` to `GetQiGongBonus(...)`.
 - Compatibility: Chinese bonus API remains a one-way `wrapper tương thích`; all formulas, coefficients, lookup tables, packet writes, SQL/schema, protocol and Lua surfaces are unchanged.
 - Verification: comment, recursion, overload/collision and caller audits passed; paired Debug|x86 builds passed.
+\n+### GS qi-gong bonus caller migration III
+
+- Scope: migrated 20 additional combat callers from `得到气功加成值(...)` to `GetQiGongBonus(...)` across nghề and skill damage branches.
+- Compatibility: Chinese bonus wrapper remains one-way `wrapper tương thích`; formulas, coefficients, lookup tables, packet writes, SQL/schema, protocol and Lua surfaces are unchanged.
+- Verification: comment, recursion, overload/collision and caller audits passed; paired Debug|x86 builds passed.
