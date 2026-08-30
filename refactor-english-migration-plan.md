@@ -5264,3 +5264,8 @@ Exit criteria:
 - Scope: added 10 documented English properties to `EventTopClass` and canonicalized `Guildxanking.Rebirth` while correcting the legacy `xebirth` typo.
 - Compatibility: Chinese data fields and the `xebirth`/Chinese ranking aliases remain available; record layout and persistence mapping are unchanged.
 - Verification: comment, collision, alias direction and paired Debug|x86 builds passed.
+### GS guild model type canonicalization I
+
+- Scope: canonicalized the English type names `GuildRanking` and `GuildBattleRecord`.
+- Compatibility: retained `Guildxanking`, `GuildBattlexecord` and Chinese subclasses as compatibility types; field layout and persistence mapping are unchanged.
+- Verification: type collision, inheritance compatibility and paired Debug|x86 builds passed.

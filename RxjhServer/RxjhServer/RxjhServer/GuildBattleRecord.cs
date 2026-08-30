@@ -2,7 +2,8 @@ using System;
 
 namespace xxjhServer;
 
-public class GuildBattlexecord
+// Nghiệp vụ: model lưu kết quả trận chiến bang hội.
+public class GuildBattleRecord
 {
     public int ID;
 
@@ -13,8 +14,13 @@ public class GuildBattlexecord
     public DateTime Time;
 }
 
+// Alias for backward compatibility with the historical typo.
+public class GuildBattlexecord : GuildBattleRecord
+{
+}
+
 // Alias for backward compatibility
-public class 门派战绩 : GuildBattlexecord
+public class 门派战绩 : GuildBattleRecord
 {
     public string 战胜门派
     {

@@ -1,6 +1,7 @@
 namespace xxjhServer;
 
-public class Guildxanking
+// Nghiệp vụ: model dữ liệu xếp hạng bang hội và nhân vật.
+public class GuildRanking
 {
     private int _alignment;
 
@@ -83,8 +84,13 @@ public class Guildxanking
     }
 }
 
+// Alias for backward compatibility with the historical typo.
+public class Guildxanking : GuildRanking
+{
+}
+
 // Alias for backward compatibility
-public class 门派排名 : Guildxanking
+public class 门派排名 : GuildRanking
 {
     public string 门派帮派名
     {

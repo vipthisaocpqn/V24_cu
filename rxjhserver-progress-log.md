@@ -2634,3 +2634,4 @@ GS configuration API canonicalization I: canonicalized 11 feature flags through 
 GS lottery reward state canonicalization I: canonicalized four reward-state properties and retained Chinese wrappers; lottery selection and reward behavior unchanged; paired builds passed.
 GS crafting item state API canonicalization I: added 16 documented English canonical properties in `HcItimesClass`; retained Chinese/FLD compatibility surfaces and preserved item-byte contracts; paired builds passed.
 GS ranking and event model API canonicalization I: added 10 English event-record properties and canonicalized `Rebirth` with legacy typo alias; record layout and compatibility mappings preserved; paired builds passed.
+GS guild model type canonicalization I: canonicalized `GuildRanking` and `GuildBattleRecord`; retained typo and Chinese compatibility types; inheritance and field layout preserved; paired builds passed.

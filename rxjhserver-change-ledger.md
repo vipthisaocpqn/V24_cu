@@ -3095,3 +3095,4 @@ GS configuration API canonicalization I: canonicalized 11 configuration properti
 GS lottery reward state canonicalization I: canonicalized four reward-state properties and retained Chinese wrappers; preserved lottery values, SQL/schema, protocol and Lua surfaces.
 GS crafting item state API canonicalization I: added 16 English item-state properties with Vietnamese business comments; preserved Chinese properties, FLD fields, item bytes, SQL/schema, protocol and Lua surfaces.
 GS ranking and event model API canonicalization I: added 10 English `EventTopClass` properties and corrected `Guildxanking.Rebirth`; preserved Chinese fields, aliases, record layout, SQL/schema, protocol and Lua surfaces.
+GS guild model type canonicalization I: canonicalized `GuildRanking` and `GuildBattleRecord`, retaining typo/Chinese compatibility types; preserved inheritance, field layout, SQL/schema, protocol and Lua surfaces.
