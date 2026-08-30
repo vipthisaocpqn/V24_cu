@@ -84599,29 +84599,49 @@ MoveCharacter(1022f, -695f, 15f, 30100);
     public void 修改帮派公告(byte[] d, int n) => HandleGuildAnnouncementPacket(d, n);
     public void 查帮派() => QueryGuildData();
     public static void 发送查帮派数据(Players player, int fame, int wins, int losses, long property, string announcement, DataTable guildTable) => SendGuildQueryData(player, fame, wins, losses, property, announcement, guildTable);
-    public void 染发(byte[] d, int n) => HandleHairColorPacket(d, n);
-    public void 美发(byte[] d, int n) => HandleHairstylePacket(d, n);
-    public void 删除土灵符(byte[] d, int n) => HandleEarthTalismanDelete(d, n);
-    public void 保存土灵符(byte[] d, int n) => HandleEarthTalismanSave(d, n);
+    // wrapper tương thích: xử lý packet đổi màu tóc của nhân vật.
+    public void 染发(byte[] packetData, int packetLength) => HandleHairColorPacket(packetData, packetLength);
+    // wrapper tương thích: xử lý packet thay đổi kiểu tóc của nhân vật.
+    public void 美发(byte[] packetData, int packetLength) => HandleHairstylePacket(packetData, packetLength);
+    // wrapper tương thích: xóa bùa Thổ Linh theo yêu cầu packet của client.
+    public void 删除土灵符(byte[] packetData, int packetLength) => HandleEarthTalismanDelete(packetData, packetLength);
+    // wrapper tương thích: lưu bùa Thổ Linh theo dữ liệu packet của client.
+    public void 保存土灵符(byte[] packetData, int packetLength) => HandleEarthTalismanSave(packetData, packetLength);
+    // wrapper tương thích: gửi dữ liệu bùa Thổ Linh đã lưu cho nhân vật.
     public void 发送保存土灵符数据(byte[] nameData, byte[] idData, 坐标Class position) => SendSavedEarthTalismanDataInternal(nameData, idData, position);
+    // wrapper tương thích: gửi dữ liệu bùa Thổ Linh hiện tại cho client.
     public void 发送土灵符数据() => SendEarthTalismanDataInternal();
-    public void 经验惩罚恢复(byte[] d, int n) => HandleExperiencePenaltyRecoveryLegacy(d, n);
-    public void 使用土灵符(byte[] d, int n) => HandleEarthTalismanUse(d, n);
-    public void 打开符(byte[] d, int n) => HandleTalismanOpenPacket(d, n);
-    public int 获取背包物品位置(int id) => FindInventoryItemPosition(id);
+    // wrapper tương thích: khôi phục trạng thái sau hình phạt kinh nghiệm từ packet.
+    public void 经验惩罚恢复(byte[] packetData, int packetLength) => HandleExperiencePenaltyRecoveryLegacy(packetData, packetLength);
+    // wrapper tương thích: xử lý yêu cầu sử dụng bùa Thổ Linh từ client.
+    public void 使用土灵符(byte[] packetData, int packetLength) => HandleEarthTalismanUse(packetData, packetLength);
+    // wrapper tương thích: mở giao diện bùa theo packet yêu cầu của client.
+    public void 打开符(byte[] packetData, int packetLength) => HandleTalismanOpenPacket(packetData, packetLength);
+    // wrapper tương thích: tìm vị trí vật phẩm trong túi theo mã vật phẩm.
+    public int 获取背包物品位置(int itemId) => FindInventoryItemPosition(itemId);
+    // wrapper tương thích: mở khóa hệ thống chế tạo cho nhân vật.
     public void 合成系统解锁() => UnlockCraftingSystemLegacy();
-    public void 元宝合成(byte[] d, int n) => HandlePremiumCraftingPacket(d, n);
+    // wrapper tương thích: xử lý packet chế tạo bằng nguyên bảo.
+    public void 元宝合成(byte[] packetData, int packetLength) => HandlePremiumCraftingPacket(packetData, packetLength);
 // Nghiệp vụ: Xử lý packet lựa chọn hồi sinh của client.
-    public void 死亡复活(byte[] d, int n) => HandleDeathRevivePacket(d, n);
-    public void 发送快报(string characterName, int stage, byte[] playerIdData, int faction, int type) => SendEnhancementNewsInternal(characterName, stage, playerIdData, faction, type);
-    public int 计算合成强化费用(ItmeClass item, int position, int operationId) => CalculateCraftingEnhancementCostInternal(item, position, operationId);
-    public int 计算武皇币强化费用(ItmeClass item, int position, int operationId) => CalculateWuhuangEnhancementCostInternal(item, position, operationId);
+    // wrapper tương thích: xử lý packet hồi sinh sau khi nhân vật chết.
+    public void 死亡复活(byte[] packetData, int packetLength) => HandleDeathRevivePacket(packetData, packetLength);
+    // wrapper tương thích: gửi tin nhanh về kết quả cường hóa vật phẩm.
+    public void 发送快报(string characterName, int stage, byte[] playerIdData, int faction, int newsType) => SendEnhancementNewsInternal(characterName, stage, playerIdData, faction, newsType);
+    // wrapper tương thích: tính chi phí cường hóa vật phẩm chế tạo.
+    public int 计算合成强化费用(ItmeClass item, int itemPosition, int operationId) => CalculateCraftingEnhancementCostInternal(item, itemPosition, operationId);
+    // wrapper tương thích: tính chi phí cường hóa bằng tiền Võ Hoàng.
+    public int 计算武皇币强化费用(ItmeClass item, int itemPosition, int operationId) => CalculateWuhuangEnhancementCostInternal(item, itemPosition, operationId);
 
     // Wrapper tương thích: giữ API Chinese cũ cho packet dịch chuyển bang hội.
     public void 帮派传送(byte[] packetData, int packetLength) => HandleGuildTeleportPacket(packetData, packetLength);
+    // wrapper tương thích: xử lý packet dịch chuyển tổ đội.
     public void 组队传送(byte[] packetData, int packetLength) => HandlePartyTeleportPacket(packetData, packetLength);
+    // wrapper tương thích: xử lý packet rời tổ đội.
     public void 退出组队(byte[] packetData, int packetLength) => HandlePartyLeavePacket(packetData, packetLength);
+    // wrapper tương thích: xử lý các thao tác quản lý của đội trưởng.
     public void 队长管理(byte[] packetData, int packetLength) => HandlePartyLeaderManagement(packetData, packetLength);
+    // wrapper tương thích: hiển thị danh sách thành viên tổ đội cho nhân vật.
     public void 显示队员() => DisplayPartyMembers();
     public void 委任队长提示(Players sourcePlayer, Players targetPlayer) => SendPartyLeaderTransferPrompt(sourcePlayer, targetPlayer);
     // wrapper tương thích cho API thông báo giải tán tổ đội legacy.

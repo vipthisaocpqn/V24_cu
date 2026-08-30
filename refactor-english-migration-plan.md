@@ -6575,6 +6575,11 @@ Exit criteria:
 - Scope: normalized English parameter names across 20 PlayersBes combat-bonus, inventory, equipment, resource-restore and rose-ranking wrappers.
 - Compatibility: Chinese method names, English canonical targets, argument order, packet/protocol values, SQL/schema and Lua/API surfaces are unchanged.
 - Verification: audited one-way forwarding, recursion, overload/collision safety, caller residue and paired GS/LS Debug|x86 builds.
+
+## Batch CW: GS Players legacy wrapper parameter and comment normalization
+- Scope: normalized packet, item, crafting, revival, enhancement and party wrapper parameters across 21 GS Players compatibility entrypoints and added Vietnamese business comments.
+- Compatibility: Chinese method names, English targets, argument order, packet payload/opcodes/lengths, SQL/schema and Lua/API surfaces are unchanged.
+- Verification: audited comment placement, one-way forwarding, recursion, overload/collision and caller/protocol residue; paired GS/LS Debug|x86 builds passed.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.
