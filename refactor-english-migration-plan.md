@@ -5704,6 +5704,12 @@ Exit criteria:
 - Scope: changed `ICompetitionPlayer` and `INewWebShopUser` contracts to English for system messages, movement, quest items and cash-shop currency; migrated Extreme Arena and web-shop callers.
 - Compatibility: retained Chinese class methods as compatibility entry points where required; preserved competition text, item IDs, coordinates, packet payloads/opcodes, SQL/schema and Lua exports.
 - Verification: audited interface implementation, overloads, wrapper direction, recursion, caller residue and paired Debug|x86 builds.
+
+### GS configuration packet state canonicalization I
+
+- Scope: migrated 40+ configuration property/local accesses in both LoginServer hand-off packet application paths from Chinese names to existing English `ConfigClass` properties.
+- Compatibility: preserved every `ReadInt8` order, value comparison and state transition; did not alter packet payload/opcodes, SQL/schema, DB names or Lua exports.
+- Verification: audited Chinese residue, local-variable collisions, read/write ordering and paired Debug|x86 builds.
 ### LoginServer ticket red-text state canonicalization I
 
 - Scope: introduced English canonical storage/property `TicketRedTextEnabled` and migrated all four LoginServer runtime callers.

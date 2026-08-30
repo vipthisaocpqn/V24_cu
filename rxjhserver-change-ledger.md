@@ -3183,3 +3183,4 @@ GS combat respawn caller canonicalization I: migrated 20+ combat/event PK-mode a
 GS runtime reward/loader/skill caller canonicalization I: migrated runtime reward, loader and promotion-skill callers to English methods; preserved Chinese compatibility and protocol/data surfaces.
 GS PlayersBes residual caller cleanup I: migrated 9 verified PVP power, star-set and QiGong callers; preserved Chinese compatibility and packet/SQL/Lua surfaces.
 GS competition/web-shop interface canonicalization I: aligned `ICompetitionPlayer` and `INewWebShopUser` English methods and callers; preserved Chinese compatibility, item IDs, coordinates and packet/SQL/Lua surfaces.
+GS configuration packet state canonicalization I: migrated 40+ configuration state accesses in both hand-off packet paths; preserved ReadInt8 order, packet layout, SQL/schema and Lua surfaces.

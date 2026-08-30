@@ -38442,13 +38442,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			switch (World.斗神称号激活方式)
 			{
 			default:
-				Config.武勋开关 = 0;
+				Config.MartialHonorEnabled = 0;
 				SendSystemMessage("未开启面板激活斗神称号功能，请联系游戏管理员。");
 				return;
 			case 1:
 				if (base.Player_ExpErience < World.斗神称号需要数量)
 				{
-					Config.武勋开关 = 0;
+					Config.MartialHonorEnabled = 0;
 					SendSystemMessage("激活斗神称号失败,当前历练值小于" + World.斗神称号需要数量);
 					return;
 				}
@@ -38457,7 +38457,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			case 2:
 				if (base.Player_WuXun < World.斗神称号需要数量)
 				{
-					Config.武勋开关 = 0;
+					Config.MartialHonorEnabled = 0;
 					SendSystemMessage("激活斗神称号失败,当前武勋值小于" + World.斗神称号需要数量);
 					return;
 				}
@@ -38466,7 +38466,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			case 3:
 				if (base.Player_Money < World.斗神称号需要数量)
 				{
-					Config.武勋开关 = 0;
+					Config.MartialHonorEnabled = 0;
 					SendSystemMessage("激活斗神称号失败,当前游戏币小于" + World.斗神称号需要数量);
 					return;
 				}
@@ -38477,7 +38477,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			ThuocThemQuaiVatTanCong = 150;
 			ThuocThemPhongThu = 200;
 			FLD_Thuoc_Them_KhiCong = 2;
-			Config.武勋开关 = 90;
+			Config.MartialHonorEnabled = 90;
 			UpdateExperienceAndTraining();
 			xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, 1008001479, "激活斗神称号", 1, World.MaPhanKhu);
 			UpdateMartialHonorEffects();
@@ -38511,17 +38511,17 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		ModifyPacket(packetData, packetLength);
 		PacketReader packetxeader = new PacketReader(packetData, packetLength, fixedSize: false);
 		packetxeader.Seek(10, SeekOrigin.Begin);
-		Config.组队 = packetxeader.ReadInt8();
-		Config.交易 = packetxeader.ReadInt8();
-		Config.传音 = packetxeader.ReadInt8();
+		Config.PartyEnabled = packetxeader.ReadInt8();
+		Config.TradingEnabled = packetxeader.ReadInt8();
+		Config.VoiceMessageEnabled = packetxeader.ReadInt8();
 		packetxeader.ReadInt8();
-		int 原著衣服 = Config.原著衣服;
-		Config.原著衣服 = packetxeader.ReadInt8();
-		Config.查装备 = packetxeader.ReadInt8();
-		int 头发开关 = Config.头发开关;
-		Config.头发开关 = packetxeader.ReadInt8();
-		int 武勋开关 = Config.武勋开关;
-		Config.武勋开关 = packetxeader.ReadInt8();
+		int originalClothingEnabled = Config.OriginalClothingEnabled;
+		Config.OriginalClothingEnabled = packetxeader.ReadInt8();
+		Config.EquipmentLookupEnabled = packetxeader.ReadInt8();
+		int hairStyleEnabled = Config.HairStyleEnabled;
+		Config.HairStyleEnabled = packetxeader.ReadInt8();
+		int martialHonorEnabled = Config.MartialHonorEnabled;
+		Config.MartialHonorEnabled = packetxeader.ReadInt8();
 		double num = World.Wxlever[8].武勋点;
 		double num2 = World.Wxlever[9].武勋点;
 		if (base.GiaiDoanVoCong < 8 && base.Player_Zx != 0)
@@ -38529,7 +38529,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			num += 50000.0;
 			num2 += 150000.0;
 		}
-		if (base.得到称号药品类型 == 0 && Config.武勋开关 == 2 && (double)base.Player_WuXun >= num && base.GiaiDoanVoCong == 7 && base.Player_Zx != 0)
+		if (base.得到称号药品类型 == 0 && Config.MartialHonorEnabled == 2 && (double)base.Player_WuXun >= num && base.GiaiDoanVoCong == 7 && base.Player_Zx != 0)
 		{
 			base.GiaiDoanVoCong = 8;
 			AdjustMartialMerit(50000, 0, "激活八阶段");
@@ -38543,7 +38543,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			World.BroadcastMartialMeritTitleAward(base.UserName, base.Player_Zx);
 		}
-		else if (base.得到称号药品类型 == 0 && Config.武勋开关 == 3 && (double)base.Player_WuXun >= num2 && base.GiaiDoanVoCong == 7 && base.Player_Zx != 0)
+		else if (base.得到称号药品类型 == 0 && Config.MartialHonorEnabled == 3 && (double)base.Player_WuXun >= num2 && base.GiaiDoanVoCong == 7 && base.Player_Zx != 0)
 		{
 			base.GiaiDoanVoCong = 9;
 			AdjustMartialMerit(150000, 0, "激活九阶段");
@@ -38557,15 +38557,15 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			World.BroadcastGrandMartialTitleAward(base.UserName, base.Player_Zx);
 		}
-		Config.搜索开关 = packetxeader.ReadInt8();
-		Config.告白开关 = packetxeader.ReadInt8();
-		int 蔬菜武器开关 = Config.蔬菜武器开关;
-		Config.蔬菜武器开关 = packetxeader.ReadInt8();
+		Config.SearchEnabled = packetxeader.ReadInt8();
+		Config.ConfessionEnabled = packetxeader.ReadInt8();
+		int vegetableWeaponEnabled = Config.VegetableWeaponEnabled;
+		Config.VegetableWeaponEnabled = packetxeader.ReadInt8();
 		packetxeader.ReadInt8();
-		Config.宠物经验 = packetxeader.ReadInt8();
+		Config.PetExperienceRate = packetxeader.ReadInt8();
 		UpdatePlayerData(this);
 		更新装备效果to(this, this);
-		if (原著衣服 != Config.原著衣服 || 蔬菜武器开关 != Config.蔬菜武器开关 || 头发开关 != Config.头发开关 || 武勋开关 != Config.武勋开关)
+		if (originalClothingEnabled != Config.OriginalClothingEnabled || vegetableWeaponEnabled != Config.VegetableWeaponEnabled || hairStyleEnabled != Config.HairStyleEnabled || martialHonorEnabled != Config.MartialHonorEnabled)
 		{
 			UpdateMartialHonorEffects();
 		}
@@ -38584,17 +38584,17 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		ModifyPacket(packetData, packetLength);
 		PacketReader packetxeader = new PacketReader(packetData, packetLength, fixedSize: false);
 		packetxeader.Seek(10, SeekOrigin.Begin);
-		Config.组队 = packetxeader.ReadInt8();
-		Config.交易 = packetxeader.ReadInt8();
-		Config.传音 = packetxeader.ReadInt8();
+		Config.PartyEnabled = packetxeader.ReadInt8();
+		Config.TradingEnabled = packetxeader.ReadInt8();
+		Config.VoiceMessageEnabled = packetxeader.ReadInt8();
 		packetxeader.ReadInt8();
-		int 原著衣服 = Config.原著衣服;
-		Config.原著衣服 = packetxeader.ReadInt8();
-		Config.查装备 = packetxeader.ReadInt8();
-		int 头发开关 = Config.头发开关;
-		Config.头发开关 = packetxeader.ReadInt8();
-		int 武勋开关 = Config.武勋开关;
-		Config.武勋开关 = packetxeader.ReadInt8();
+		int originalClothingEnabled = Config.OriginalClothingEnabled;
+		Config.OriginalClothingEnabled = packetxeader.ReadInt8();
+		Config.EquipmentLookupEnabled = packetxeader.ReadInt8();
+		int hairStyleEnabled = Config.HairStyleEnabled;
+		Config.HairStyleEnabled = packetxeader.ReadInt8();
+		int martialHonorEnabled = Config.MartialHonorEnabled;
+		Config.MartialHonorEnabled = packetxeader.ReadInt8();
 		double num = World.Wxlever[8].武勋点;
 		double num2 = World.Wxlever[9].武勋点;
 		if (base.GiaiDoanVoCong < 8 && base.Player_Zx != 0)
@@ -38602,7 +38602,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			num += 50000.0;
 			num2 += 150000.0;
 		}
-		if (base.得到称号药品类型 == 0 && Config.武勋开关 == 2 && (double)base.Player_WuXun >= num && base.GiaiDoanVoCong == 7 && base.Player_Zx != 0)
+		if (base.得到称号药品类型 == 0 && Config.MartialHonorEnabled == 2 && (double)base.Player_WuXun >= num && base.GiaiDoanVoCong == 7 && base.Player_Zx != 0)
 		{
 			base.GiaiDoanVoCong = 8;
 			AdjustMartialMerit(50000, 0, "激活八阶段");
@@ -38616,7 +38616,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			World.BroadcastMartialMeritTitleAward(base.UserName, base.Player_Zx);
 		}
-		else if (base.得到称号药品类型 == 0 && Config.武勋开关 == 3 && (double)base.Player_WuXun >= num2 && base.GiaiDoanVoCong == 7 && base.Player_Zx != 0)
+		else if (base.得到称号药品类型 == 0 && Config.MartialHonorEnabled == 3 && (double)base.Player_WuXun >= num2 && base.GiaiDoanVoCong == 7 && base.Player_Zx != 0)
 		{
 			base.GiaiDoanVoCong = 9;
 			AdjustMartialMerit(150000, 0, "激活九阶段");
@@ -38630,15 +38630,15 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			World.BroadcastGrandMartialTitleAward(base.UserName, base.Player_Zx);
 		}
-		Config.搜索开关 = packetxeader.ReadInt8();
-		Config.告白开关 = packetxeader.ReadInt8();
-		int 蔬菜武器开关 = Config.蔬菜武器开关;
-		Config.蔬菜武器开关 = packetxeader.ReadInt8();
+		Config.SearchEnabled = packetxeader.ReadInt8();
+		Config.ConfessionEnabled = packetxeader.ReadInt8();
+		int vegetableWeaponEnabled = Config.VegetableWeaponEnabled;
+		Config.VegetableWeaponEnabled = packetxeader.ReadInt8();
 		packetxeader.ReadInt8();
-		Config.宠物经验 = packetxeader.ReadInt8();
+		Config.PetExperienceRate = packetxeader.ReadInt8();
 		UpdatePlayerData(this);
 		更新装备效果to(this, this);
-		if (原著衣服 != Config.原著衣服 || 蔬菜武器开关 != Config.蔬菜武器开关 || 头发开关 != Config.头发开关 || 武勋开关 != Config.武勋开关)
+		if (originalClothingEnabled != Config.OriginalClothingEnabled || vegetableWeaponEnabled != Config.VegetableWeaponEnabled || hairStyleEnabled != Config.HairStyleEnabled || martialHonorEnabled != Config.MartialHonorEnabled)
 		{
 			UpdateMartialHonorEffects();
 		}

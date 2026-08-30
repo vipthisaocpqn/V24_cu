@@ -2722,3 +2722,4 @@ GS combat respawn caller canonicalization I: migrated 20+ remaining PK-mode and 
 GS runtime reward/loader/skill caller canonicalization I: migrated remaining runtime callers for event reward, loaders and promotion skills; paired GS/LS builds passed.
 GS PlayersBes residual caller cleanup I: migrated 9 verified PVP/star-set/QiGong callers as a follow-up; paired GS/LS Debug|x86 builds passed.
 GS competition/web-shop interface canonicalization I: aligned English contracts and migrated Extreme Arena/web-shop callers; paired GS/LS Debug|x86 builds passed.
+GS configuration packet state canonicalization I: migrated 40+ configuration property/local accesses in both hand-off packet paths; paired GS/LS Debug|x86 builds passed.
