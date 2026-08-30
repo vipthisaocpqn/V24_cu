@@ -9203,11 +9203,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							xemoveItem(物品类4.物品位置, 1);
 						}
-						婚礼入场券 = 1000000333;
-						婚礼地图 = 地图3;
-						婚礼模式 = num9;
-						移动(0f, 280f, 15f, 婚礼地图);
-						players6.移动(0f, 280f, 15f, 婚礼地图);
+						WeddingEntryTicket = 1000000333;
+						WeddingMapId = 地图3;
+						WeddingMode = num9;
+						移动(0f, 280f, 15f, WeddingMapId);
+						players6.移动(0f, 280f, 15f, WeddingMapId);
 						eventPreparationDeadline = DateTime.Now.AddMinutes(1.0);
 						预备申请仪式计时器 = new System.Timers.Timer(30000.0);
 						预备申请仪式计时器.Elapsed += HandleWeddingPreparationTimerExpired;
@@ -9256,11 +9256,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							xemoveItem(物品类2.物品位置, 1);
 						}
-						婚礼入场券 = 1000000334;
-						婚礼地图 = 地图;
-						婚礼模式 = num5;
-						移动(73f, -50f, 15f, 婚礼地图);
-						players3.移动(73f, -50f, 15f, 婚礼地图);
+						WeddingEntryTicket = 1000000334;
+						WeddingMapId = 地图;
+						WeddingMode = num5;
+						移动(73f, -50f, 15f, WeddingMapId);
+						players3.移动(73f, -50f, 15f, WeddingMapId);
 						eventPreparationDeadline = DateTime.Now.AddMinutes(3.0);
 						预备申请仪式计时器 = new System.Timers.Timer(30000.0);
 						预备申请仪式计时器.Elapsed += HandleWeddingPreparationTimerExpired;
@@ -9309,11 +9309,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							xemoveItem(物品类3.物品位置, 1);
 						}
-						婚礼入场券 = 1000000335;
-						婚礼地图 = 地图2;
-						婚礼模式 = num7;
-						移动(-59f, 53f, 15f, 婚礼地图);
-						players4.移动(-48f, -104f, 15f, 婚礼地图);
+						WeddingEntryTicket = 1000000335;
+						WeddingMapId = 地图2;
+						WeddingMode = num7;
+						移动(-59f, 53f, 15f, WeddingMapId);
+						players4.移动(-48f, -104f, 15f, WeddingMapId);
 						eventPreparationDeadline = DateTime.Now.AddMinutes(3.0);
 						预备申请仪式计时器 = new System.Timers.Timer(30000.0);
 						预备申请仪式计时器.Elapsed += HandleWeddingPreparationTimerExpired;
@@ -9336,27 +9336,27 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			case 17:
 			{
-				if (!CanApplyForCeremony(婚礼地图, 婚礼入场券))
+				if (!CanApplyForCeremony(WeddingMapId, WeddingEntryTicket))
 				{
 					break;
 				}
 				Players players5 = 得到人物数据(base.FLD_DoiTuongTinhNhan);
 				if (players5 != null)
 				{
-					if (!World.婚礼list.ContainsKey(婚礼地图))
+					if (!World.婚礼list.ContainsKey(WeddingMapId))
 					{
-						Wedding value = new Wedding(this, players5, 婚礼地图, 婚礼模式);
-						World.婚礼list.TryAdd(婚礼地图, value);
+						Wedding value = new Wedding(this, players5, WeddingMapId, WeddingMode);
+						World.婚礼list.TryAdd(WeddingMapId, value);
 					}
-					if (婚礼地图 == 9001)
+					if (WeddingMapId == 9001)
 					{
 						World.华婚殿是否在使用中 = true;
 					}
-					else if (婚礼地图 == 9101)
+					else if (WeddingMapId == 9101)
 					{
 						World.龙赡殿是否在使用中 = true;
 					}
-					else if (婚礼地图 == 9201)
+					else if (WeddingMapId == 9201)
 					{
 						World.圣礼殿是否在使用中 = true;
 					}
@@ -9726,14 +9726,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				return;
 			}
-			if (婚礼地图 == 9101)
+			if (WeddingMapId == 9101)
 			{
 				if (!World.龙赡殿是否在使用中)
 				{
 					foreach (Players value in World.allConnectedChars.Values)
 					{
 						int num = xNG.Next(1, 30);
-						if (value.NhanVatToaDo_BanDo == 婚礼地图)
+						if (value.NhanVatToaDo_BanDo == WeddingMapId)
 						{
 							int num2 = xNG.Next(1, 30);
 							value.移动(num, num2, 15f, 101);
@@ -9741,14 +9741,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 				}
 			}
-			else if (婚礼地图 == 9001)
+			else if (WeddingMapId == 9001)
 			{
 				if (!World.华婚殿是否在使用中)
 				{
 					foreach (Players value2 in World.allConnectedChars.Values)
 					{
 						int num3 = xNG.Next(1, 30);
-						if (value2.NhanVatToaDo_BanDo == 婚礼地图)
+						if (value2.NhanVatToaDo_BanDo == WeddingMapId)
 						{
 							int num4 = xNG.Next(1, 30);
 							value2.移动(num3, num4, 15f, 101);
@@ -9756,12 +9756,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 				}
 			}
-			else if (婚礼地图 == 9201 && !World.圣礼殿是否在使用中)
+			else if (WeddingMapId == 9201 && !World.圣礼殿是否在使用中)
 			{
 				foreach (Players value3 in World.allConnectedChars.Values)
 				{
 					int num5 = xNG.Next(1, 30);
-					if (value3.NhanVatToaDo_BanDo == 婚礼地图)
+					if (value3.NhanVatToaDo_BanDo == WeddingMapId)
 					{
 						int num6 = xNG.Next(1, 30);
 						value3.移动(num5, num6, 15f, 101);

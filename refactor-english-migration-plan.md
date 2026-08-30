@@ -5399,3 +5399,8 @@ Exit criteria:
 - Scope: migrated internal callers for message/lion cooldowns, PK skill, box timing, personal shop timing and trade placement/completion to English properties.
 - Compatibility: Chinese fields remain the same storage and initialization path; gameplay timing, trade behavior, packet state, SQL/schema and Lua exports are unchanged.
 - Verification: caller residue, type/overload, alias recursion/collision and paired Debug|x86 builds passed.
+### GS wedding state caller migration I
+
+- Scope: migrated wedding map, ticket and mode callers to `WeddingMapId`, `WeddingEntryTicket` and `WeddingMode` across ceremony entry, application and preparation timeout flows.
+- Compatibility: Chinese fields remain unchanged storage; map IDs, ticket IDs, mode values, movement and packet behavior are preserved.
+- Verification: caller residue, type/overload, alias recursion/collision and paired Debug|x86 builds passed.
