@@ -71,7 +71,7 @@ public class EvePVPClass : IDisposable
 				{
 					if (value.NhanVatToaDo_BanDo == 2301)
 					{
-						value.发送其他活动开始倒计时(kssjint);
+						value.SendOtherActivityCountdown(kssjint);
 					}
 					value.SendSystemMessage("<" + PlayerA.UserName + "> 和 [" + PlayerB.UserName + "]即将在高级竞技场较量,系统将在" + kssjint + "秒后计分。", 2, "PVP战报");
 					value.SendSystemMessage("玩家可以输入指令<!押注 单>或者[!押注 双]下注.本次下注数量为" + World.SoLuongCuocMaNguoiChoiDuocPhep + "元宝", 13, "系统公告");
@@ -121,7 +121,7 @@ public class EvePVPClass : IDisposable
 			{
 				if (value.NhanVatToaDo_BanDo == 2301)
 				{
-					value.发送其他活动开始倒计时(num);
+						value.SendOtherActivityCountdown(num);
 				}
 				value.SendSystemMessage(PlayerA.UserName + "-><" + PlayerA.PVPScore + "> VS " + PlayerB.UserName + "->[" + PlayerB.PVPScore + "] 比赛结束倒计时" + World.Eve90时间 + "秒！", 13, "比赛实况");
 			}

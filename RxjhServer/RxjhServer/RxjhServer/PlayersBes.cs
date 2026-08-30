@@ -22275,12 +22275,13 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 发送其他活动开始倒计时(int kssjint)
+	// Nghiệp vụ: gửi packet đếm ngược trước khi hoạt động liên server bắt đầu.
+	public void SendOtherActivityCountdown(int seconds)
 	{
 		try
 		{
 			byte[] array = Converter.hexStringToByte("AA552E000F2713222000090001000B000000010000000C0000002101000000000000000000000000000000000000000002EE55AA");
-			Buffer.BlockCopy(BitConverter.GetBytes(kssjint), 0, array, 26, 2);
+			Buffer.BlockCopy(BitConverter.GetBytes(seconds), 0, array, 26, 2);
 			Buffer.BlockCopy(BitConverter.GetBytes(ID_ToanServerCuaNhanVat), 0, array, 4, 2);
 			if (Client != null)
 			{
@@ -22292,6 +22293,9 @@ public class PlayersBes : 气功属性
 			Form1.WriteLine(1, "发送活动倒计时出错");
 		}
 	}
+
+	// wrapper tương thích cho API Chinese gửi đếm ngược hoạt động.
+	public void 发送其他活动开始倒计时(int seconds) => SendOtherActivityCountdown(seconds);
 
 	public void 发送仙魔大战开始倒计时(int kssjint)
 	{

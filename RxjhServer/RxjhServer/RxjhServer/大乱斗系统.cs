@@ -56,7 +56,7 @@ public class 大乱斗系统 : IDisposable
 			{
 				if (value.NhanVatToaDo_BanDo != 2351)
 				{
-					value.发送其他活动开始倒计时(num);
+					value.SendOtherActivityCountdown(num);
 					value.SendSystemMessage("请速去泫勃派西大宝找神秘商人NPC进入大乱斗", 10, "系统提示");
 					value.SendSystemMessage("请速去泫勃派西大宝找神秘商人NPC进入大乱斗", 3, "系统提示");
 					value.SendSystemMessage("请速去泫勃派西大宝找神秘商人NPC进入大乱斗", 7, "系统提示");
@@ -96,7 +96,7 @@ public class 大乱斗系统 : IDisposable
 			{
 				if (value.NhanVatToaDo_BanDo == 2351)
 				{
-					value.发送其他活动开始倒计时(num);
+					value.SendOtherActivityCountdown(num);
 				}
 			}
 			if (kssjint1 > 0)

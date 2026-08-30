@@ -50,7 +50,7 @@ public class 世界BOSS : IDisposable
 			int num = (kssjint = (int)kssj.Subtract(DateTime.Now).TotalSeconds);
 			foreach (Players value in World.allConnectedChars.Values)
 			{
-				value.发送其他活动开始倒计时(kssjint);
+				value.SendOtherActivityCountdown(kssjint);
 			}
 		World.BroadcastSystemNotice("距离[世界BOSS]入侵,还剩下[" + kssjint + "]秒，出现在[" + 坐标Class.GetMapName(World.世界BOSS出现地图) + "]..", 6, "公告");
 			if (kssjint <= 0)

@@ -52,7 +52,7 @@ public class 红包雨系统 : IDisposable
 			int num = (kssjint = (int)kssj.Subtract(DateTime.Now).TotalSeconds);
 			foreach (Players value in World.allConnectedChars.Values)
 			{
-				value.发送其他活动开始倒计时(kssjint);
+				value.SendOtherActivityCountdown(kssjint);
 			}
 			if (kssjint > 0)
 			{
@@ -95,7 +95,7 @@ public class 红包雨系统 : IDisposable
 			int num = (kssjint1 = (int)kssj1.Subtract(DateTime.Now).TotalSeconds);
 			foreach (Players value in World.allConnectedChars.Values)
 			{
-				value.发送其他活动开始倒计时(num);
+				value.SendOtherActivityCountdown(num);
 			}
 			if (kssjint1 > 0)
 			{

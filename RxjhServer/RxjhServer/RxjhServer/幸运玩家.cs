@@ -62,7 +62,7 @@ public class 幸运玩家 : IDisposable
 			}
 			foreach (Players value in World.allConnectedChars.Values)
 			{
-				value.发送其他活动开始倒计时(num);
+				value.SendOtherActivityCountdown(num);
 				value.ThongBaoHeThong("Còn lại đến khi mở thưởng may mắn: " + num + " Giây. Xin chú ý!!", 10, "Hệ Thống");
 			}
 		}

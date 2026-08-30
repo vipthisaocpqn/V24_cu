@@ -2533,12 +2533,12 @@ public class NpcClass : IDisposable
 			if (xxjh_Map == 活动副本地图ID(1) && FLD_PID == 活动副本怪物ID(1) && player.NhanVatToaDo_BanDo == 活动副本地图ID(1))
 			{
 				player.ThoiGianHoatDongCuaDungeon = DateTime.Now.AddMinutes(1.0);
-				player.发送其他活动开始倒计时((int)player.ThoiGianHoatDongCuaDungeon.Subtract(DateTime.Now).TotalSeconds);
+				player.SendOtherActivityCountdown((int)player.ThoiGianHoatDongCuaDungeon.Subtract(DateTime.Now).TotalSeconds);
 			}
 			if (xxjh_Map == 活动副本地图ID(2) && FLD_PID == 活动副本怪物ID(2) && player.NhanVatToaDo_BanDo == 活动副本地图ID(2))
 			{
 				player.ThoiGianHoatDongCuaDungeon = DateTime.Now.AddMinutes(1.0);
-				player.发送其他活动开始倒计时((int)player.ThoiGianHoatDongCuaDungeon.Subtract(DateTime.Now).TotalSeconds);
+				player.SendOtherActivityCountdown((int)player.ThoiGianHoatDongCuaDungeon.Subtract(DateTime.Now).TotalSeconds);
 			}
 		}
 		catch (Exception ex)

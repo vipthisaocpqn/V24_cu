@@ -55,7 +55,7 @@ public class 比武泡点系统 : IDisposable
 			{
 				if (value.NhanVatToaDo_BanDo != 101 || !value.检查玩家是否在挂机双倍区域(value))
 				{
-					value.发送其他活动开始倒计时(num);
+					value.SendOtherActivityCountdown(num);
 					value.SendSystemMessage("要参加比武泡点的请速去泫勃派南门擂台", 10, "系统提示");
 					value.SendSystemMessage("要参加比武泡点的请速去泫勃派南门擂台", 3, "系统提示");
 					value.SendSystemMessage("要参加比武泡点的请速去泫勃派南门擂台", 7, "系统提示");
@@ -94,7 +94,7 @@ public class 比武泡点系统 : IDisposable
 			{
 				if (value.NhanVatToaDo_BanDo == 101 && value.检查玩家是否在挂机双倍区域(value))
 				{
-					value.发送其他活动开始倒计时(num);
+					value.SendOtherActivityCountdown(num);
 				}
 			}
 			if (kssjint1 > 0)

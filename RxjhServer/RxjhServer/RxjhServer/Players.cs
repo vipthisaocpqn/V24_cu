@@ -53105,7 +53105,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					num = 57;
 					ThoiGianHoatDongCuaDungeon = DateTime.Now.AddMinutes(30.0);
-					发送其他活动开始倒计时((int)ThoiGianHoatDongCuaDungeon.Subtract(DateTime.Now).TotalSeconds);
+				SendOtherActivityCountdown((int)ThoiGianHoatDongCuaDungeon.Subtract(DateTime.Now).TotalSeconds);
 					foreach (活动副本怪物 item in World.活动副本怪物列表)
 					{
 						if (item.ID == 1)
@@ -54367,7 +54367,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					num = 156;
 					ThoiGianHoatDongCuaDungeon = DateTime.Now.AddMinutes(30.0);
-					发送其他活动开始倒计时((int)ThoiGianHoatDongCuaDungeon.Subtract(DateTime.Now).TotalSeconds);
+				SendOtherActivityCountdown((int)ThoiGianHoatDongCuaDungeon.Subtract(DateTime.Now).TotalSeconds);
 					foreach (活动副本怪物 item3 in World.活动副本怪物列表)
 					{
 						if (item3.ID == 2)

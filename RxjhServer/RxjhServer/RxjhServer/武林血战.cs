@@ -116,7 +116,7 @@ public class 武林血战 : IDisposable
 				if (value.NhanVatToaDo_BanDo == 8001)
 				{
 					value.SoNguoiBiGietTrongVoLam = 0;
-					value.发送其他活动开始倒计时(num);
+					value.SendOtherActivityCountdown(num);
 				}
 				else if (value.Player_Job_leve >= 3)
 				{

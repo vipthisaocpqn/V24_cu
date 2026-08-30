@@ -71,7 +71,7 @@ public class 异口同声 : IDisposable
 			int kssjint = (int_0 = (int)dateTime_0.Subtract(DateTime.Now).TotalSeconds);
 			foreach (Players value in World.allConnectedChars.Values)
 			{
-				value.发送其他活动开始倒计时(kssjint);
+				value.SendOtherActivityCountdown(kssjint);
 				value.异口同声将出现消息();
 			}
 			if (int_0 <= 0)

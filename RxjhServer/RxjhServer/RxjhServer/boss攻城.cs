@@ -45,7 +45,7 @@ public class boss攻城 : IDisposable
 			{
 				foreach (Players value in World.allConnectedChars.Values)
 				{
-					value.发送其他活动开始倒计时(num);
+					value.SendOtherActivityCountdown(num);
 					value.SendSystemMessage("离BOSS大军入侵[" + 坐标Class.GetMapName(World.BOSS攻城地图编号) + "]还剩下" + num / 60 + "分钟.请各位大侠做好迎战准备", 6, "公告");
 				}
 				return;
@@ -104,7 +104,7 @@ public class boss攻城 : IDisposable
 				{
 					foreach (Players value2 in World.allConnectedChars.Values)
 					{
-						value2.发送其他活动开始倒计时(num2);
+						value2.SendOtherActivityCountdown(num2);
 						value2.SendSystemMessage("怪物们的攻势异常凶猛,各位侠士加油!再坚持" + num2 / 60 + "分钟!", 6, "公告");
 					}
 					return;

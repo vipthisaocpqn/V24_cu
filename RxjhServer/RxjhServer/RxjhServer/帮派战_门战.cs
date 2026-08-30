@@ -82,7 +82,7 @@ public class 帮派战_门战
 			}
 			foreach (Players value in World.allConnectedChars.Values)
 			{
-				value.发送其他活动开始倒计时(num);
+				value.SendOtherActivityCountdown(num);
 				value.SendSystemMessage("离门战申请还剩下" + (num + 59) / 60 + "分钟。请帮主召集帮派成员从[韦大宝]移动[银币广场]->[上官清]处申请", 50, "系统提示");
 			}
 			if (num > 0)

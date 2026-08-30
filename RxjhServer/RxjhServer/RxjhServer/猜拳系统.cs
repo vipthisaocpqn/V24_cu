@@ -44,7 +44,7 @@ public class 猜拳系统 : IDisposable
 			int num = (kssjint = (int)kssj.Subtract(DateTime.Now).TotalSeconds);
 			foreach (Players value in World.allConnectedChars.Values)
 			{
-				value.发送其他活动开始倒计时(kssjint);
+				value.SendOtherActivityCountdown(kssjint);
 				value.SendSystemMessage("距离猜拳开奖还剩下[" + kssjint + "]秒，亲们准备好了吗？", 10, "猜拳");
 				value.SendSystemMessage("购买命令 !猜拳 石头 元宝数", 7, "猜拳");
 				value.SendSystemMessage("买1赔" + World.HeSoNhanCashCuaOanTuTi + ",赌一赌吉普变路虎,搏一搏单车变摩托.", 3, "猜拳");

@@ -69,7 +69,7 @@ public class 冰宫内城副本 : IDisposable
 			int num = (kssjint = (int)kssj.Subtract(DateTime.Now).TotalSeconds);
 			foreach (Players value in 参加队伍.组队列表.Values)
 			{
-				value.发送其他活动开始倒计时(kssjint);
+					value.SendOtherActivityCountdown(kssjint);
 			}
 			if (kssjint > 0)
 			{
@@ -136,7 +136,7 @@ public class 冰宫内城副本 : IDisposable
 			{
 				if (value.NhanVatToaDo_BanDo == 5201)
 				{
-					value.发送其他活动开始倒计时(bossgcsjint);
+					value.SendOtherActivityCountdown(bossgcsjint);
 				}
 			}
 			if (bossgcsjint <= 0)
@@ -191,7 +191,7 @@ public class 冰宫内城副本 : IDisposable
 			if (value2.NhanVatToaDo_BanDo == 5201)
 			{
 				value2.移动(-1979f, 2133f, 15f, 5001);
-				value2.发送其他活动开始倒计时(5);
+					value2.SendOtherActivityCountdown(5);
 			}
 		}
 		World.BroadcastSystemNotice("冰宫内城副本已结束.其他队伍可以继续参加！", 6, "公告");

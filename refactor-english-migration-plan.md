@@ -4677,3 +4677,9 @@ Exit criteria:
 - Scope: canonicalized `BanAccountByCommand` and migrated the final 4 runtime `BanAccount` validation callers.
 - Compatibility: `封号` and `口令封号` remain one-way `wrapper tương thích`; the unrelated `UserList.封号(string,int)` overload remains intentionally unchanged after collision audit.
 - Verification: paired builds passed; SQL updates, lock values, reasons and client disconnect behavior are unchanged.
+
+### GS activity-countdown caller migration I
+
+- Scope: canonicalized `SendOtherActivityCountdown` and migrated all 26 traced event/dungeon/boss/PvP countdown callers.
+- Compatibility: `发送其他活动开始倒计时` remains a one-way `wrapper tương thích`; packet bytes, opcode, length, countdown offset and client protocol are unchanged.
+- Verification: paired builds passed; legacy caller inventory is wrapper-only.
