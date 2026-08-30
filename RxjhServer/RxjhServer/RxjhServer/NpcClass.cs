@@ -1004,8 +1004,8 @@ public class NpcClass : IDisposable
 				if (value2.Client != null)
 				{
 					num = 2;
-					UpdateNpcDeathData(value2);
-					UpdateNpcRemovalData(value2);
+					更新NPC死亡数据(value2);
+					更新NPC删除数据(value2);
 					if (value2.NpcList.ContainsKey(FLD_INDEX))
 					{
 						value2.NpcList.TryRemove(FLD_INDEX, out var _);
