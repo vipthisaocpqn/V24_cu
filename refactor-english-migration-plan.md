@@ -4671,3 +4671,9 @@ Exit criteria:
 - Scope: canonicalized `BanAccount(...)` and migrated 20 runtime ban callers across item validation, currency validation, login validation, packet integrity and character validation.
 - Compatibility: `封号(...)` remains a one-way `wrapper tương thích`; the SQL update, lock duration, reason fields and client disconnect behavior are unchanged.
 - Verification: paired builds passed; wrapper direction, recursion, overloads, collisions and caller inventory were audited.
+
+### GS account-ban caller migration II
+
+- Scope: canonicalized `BanAccountByCommand` and migrated the final 4 runtime `BanAccount` validation callers.
+- Compatibility: `封号` and `口令封号` remain one-way `wrapper tương thích`; the unrelated `UserList.封号(string,int)` overload remains intentionally unchanged after collision audit.
+- Verification: paired builds passed; SQL updates, lock values, reasons and client disconnect behavior are unchanged.

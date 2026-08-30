@@ -2990,3 +2990,4 @@ Purpose: line-level audit trail for every meaningful planning, environment, and 
 - GS martial-merit caller migration II: changed 20 additional gameplay callers to `AdjustMartialMerit`; preserved wrapper, merit logging, packets, SQL/schema, protocol and script contracts.
 - GS martial-merit caller migration III: changed 20 additional runtime callers to `AdjustMartialMerit`; preserved merit values, history logging, packet data, SQL/schema, protocol and script contracts.
 - GS account-ban caller migration I: moved the implementation to English `BanAccount` and migrated 20 runtime callers; preserved SQL update fields, lock duration/reason, client disconnect, packets and protocol contracts.
+- GS account-ban caller migration II: moved command-based banning to English `BanAccountByCommand` and migrated 4 validation callers; preserved both Chinese wrappers, the UI overload, SQL lock behavior and disconnect contracts.

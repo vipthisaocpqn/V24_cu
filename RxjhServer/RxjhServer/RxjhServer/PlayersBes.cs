@@ -7383,12 +7383,13 @@ public class PlayersBes : 气功属性
 	/// (nếu còn). Dùng khi phát hiện vi phạm qua lệnh GM/quản trị.
 	/// Liên quan: 封号 (bản có tham số thời gian), DBA.ExeSqlCommand.
 	/// </summary>
-	public void 口令封号(Players players_0, string string_4)
+	// Nghiệp vụ: khóa tài khoản theo lệnh quản trị và ngắt kết nối nhân vật vi phạm.
+	public void BanAccountByCommand(Players player, string command)
 	{
-		DBA.ExeSqlCommand("UPDATE TBL_ACCOUNT SET FLD_ZT=720 WHExE FLD_ID='" + players_0.Userid + "',FLD_NAME='" + string_4 + "'", "rxjhaccount");
-		if (players_0.Client != null)
+		DBA.ExeSqlCommand("UPDATE TBL_ACCOUNT SET FLD_ZT=720 WHExE FLD_ID='" + player.Userid + "',FLD_NAME='" + command + "'", "rxjhaccount");
+		if (player.Client != null)
 		{
-			players_0.Client.Dispose();
+			player.Client.Dispose();
 		}
 	}
 
@@ -25272,8 +25273,8 @@ public class PlayersBes : 气功属性
 	public void SendCountdownPrompt(int seconds) => 倒计时提示(seconds);
 	// wrapper tương thích cho API Chinese khóa tài khoản.
 	public void 封号(int duration, string account, string reason) => BanAccount(duration, account, reason);
-	// Nghiệp vụ: khóa tài khoản bằng lệnh quản trị truyền vào.
-	public void BanAccountByCommand(Players player, string command) => 口令封号(player, command);
+	// wrapper tương thích cho API Chinese khóa tài khoản bằng lệnh.
+	public void 口令封号(Players player, string command) => BanAccountByCommand(player, command);
 	// Nghiệp vụ: kiểm tra và dọn item bị nhân bản khỏi nhân vật.
 	public void 检查复制删除(Players player, string slot, ref LoaiVatPham item) => ValidateAndRemoveDuplicatedItem(player, slot, ref item);
 	// Nghiệp vụ: kiểm tra item trong hệ thống inventory.

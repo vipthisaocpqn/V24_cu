@@ -39069,7 +39069,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			num = 2;
 			if (characterLoggedIn)
 			{
-				封号(720, base.Userid, "非法修改封包封号_人物登陆2");
+					BanAccount(720, base.Userid, "非法修改封包封号_人物登陆2");
 				return;
 			}
 			characterLoggedIn = true;
@@ -39601,7 +39601,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			num = 5;
 			if (base.Player_Job < 1 || base.Player_Job > 13)
 			{
-				封号(720, base.Userid, "非法人物职业_人物登陆3");
+				BanAccount(720, base.Userid, "非法人物职业_人物登陆3");
 				return;
 			}
 			num = 6;
@@ -39751,7 +39751,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			num = 5;
 			if (base.Player_Job < 1 || base.Player_Job > 13)
 			{
-				封号(720, base.Userid, "非法人物职业_人物登陆3");
+				BanAccount(720, base.Userid, "非法人物职业_人物登陆3");
 				return;
 			}
 			num = 6;
@@ -40681,7 +40681,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			break;
 		case 3:
-			封号(720, base.Userid, "移动超出最大速度");
+			BanAccount(720, base.Userid, "移动超出最大速度");
 			break;
 		}
 	}
