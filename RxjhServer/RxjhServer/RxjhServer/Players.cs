@@ -66637,7 +66637,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				状态效果(array, 1, 7200000);
 				xeduceItemAttributeQuantity(num3, 1);
 				UpdateSkillsAndStatus();
-				更新广播人物数据();
+			BroadcastPlayerData();
 				UpdatePlayerData(this);
 				更新装备效果();
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
@@ -66660,7 +66660,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				状态效果(array, 1, 86400000);
 				xeduceItemAttributeQuantity(num3, 1);
 				UpdateSkillsAndStatus();
-				更新广播人物数据();
+			BroadcastPlayerData();
 				UpdatePlayerData(this);
 				更新装备效果();
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
@@ -66687,7 +66687,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.2;
 				UpdateSkillsAndStatus();
 				UpdatePlayerData(this);
-				更新广播人物数据();
+			BroadcastPlayerData();
 				状态效果(array, 1, 3600000);
 				xeduceItemAttributeQuantity(num3, 1);
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
@@ -67201,7 +67201,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				状态效果(array, 1, 7200000);
 				xeduceItemAttributeQuantity(num3, 1);
 				UpdateSkillsAndStatus();
-				更新广播人物数据();
+			BroadcastPlayerData();
 				UpdatePlayerData(this);
 				更新装备效果();
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
@@ -67224,7 +67224,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				状态效果(array, 1, 86400000);
 				xeduceItemAttributeQuantity(num3, 1);
 				UpdateSkillsAndStatus();
-				更新广播人物数据();
+			BroadcastPlayerData();
 				UpdatePlayerData(this);
 				更新装备效果();
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
@@ -67247,7 +67247,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				状态效果(array, 1, 7200000);
 				xeduceItemAttributeQuantity(num3, 1);
 				UpdateSkillsAndStatus();
-				更新广播人物数据();
+			BroadcastPlayerData();
 				UpdatePlayerData(this);
 				更新装备效果();
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
@@ -67270,7 +67270,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				状态效果(array, 1, 86400000);
 				xeduceItemAttributeQuantity(num3, 1);
 				UpdateSkillsAndStatus();
-				更新广播人物数据();
+			BroadcastPlayerData();
 				UpdatePlayerData(this);
 				更新装备效果();
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
@@ -67309,7 +67309,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				状态效果(array, 1, 7200000);
 				xeduceItemAttributeQuantity(num3, 1);
 				UpdateSkillsAndStatus();
-				更新广播人物数据();
+			BroadcastPlayerData();
 				UpdatePlayerData(this);
 				更新装备效果();
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
@@ -67333,7 +67333,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				状态效果(array, 1, 86400000);
 				xeduceItemAttributeQuantity(num3, 1);
 				UpdateSkillsAndStatus();
-				更新广播人物数据();
+			BroadcastPlayerData();
 				UpdatePlayerData(this);
 				更新装备效果();
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
@@ -67499,7 +67499,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					状态效果(BitConverter.GetBytes(追加状态类18.FLD_PID), 1, 900000);
 					addFLD_追加百分比_攻击(0.1);
 					UpdateSkillsAndStatus();
-					更新广播人物数据();
+			BroadcastPlayerData();
 					UpdatePlayerData(this);
 					抽签桶(1008000204);
 					break;
@@ -67516,7 +67516,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.NhanVatThemToiDa_HP += 500;
 					更新HP_MP_SP();
 					UpdateSkillsAndStatus();
-					更新广播人物数据();
+							BroadcastPlayerData();
 					UpdatePlayerData(this);
 					抽签桶(1008000204);
 					break;
@@ -67533,7 +67533,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.NhanVatThemToiDa_MP += 500;
 					更新HP_MP_SP();
 					UpdateSkillsAndStatus();
-					更新广播人物数据();
+							BroadcastPlayerData();
 					UpdatePlayerData(this);
 					抽签桶(1008000204);
 					break;
@@ -67553,7 +67553,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					状态效果(BitConverter.GetBytes(追加状态类22.FLD_PID), 1, 900000);
 					addFLD_追加百分比_防御(0.1);
 					UpdateSkillsAndStatus();
-					更新广播人物数据();
+							BroadcastPlayerData();
 					UpdatePlayerData(this);
 					抽签桶(1008000204);
 					break;
@@ -67569,7 +67569,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					状态效果(BitConverter.GetBytes(追加状态类23.FLD_PID), 1, 900000);
 					addFLD_追加百分比_攻击(0.05);
 					UpdateSkillsAndStatus();
-					更新广播人物数据();
+							BroadcastPlayerData();
 					UpdatePlayerData(this);
 					抽签桶(1008000204);
 					break;
@@ -67585,7 +67585,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					状态效果(BitConverter.GetBytes(追加状态类20.FLD_PID), 1, 900000);
 					addFLD_追加百分比_防御(0.05);
 					UpdateSkillsAndStatus();
-					更新广播人物数据();
+							BroadcastPlayerData();
 					UpdatePlayerData(this);
 					抽签桶(1008000204);
 					break;
@@ -67601,7 +67601,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					状态效果(BitConverter.GetBytes(追加状态类17.FLD_PID), 1, 900000);
 					base.FLD_NhanVat_ThemPhanTram_NeTranh += 0.05;
 					UpdateSkillsAndStatus();
-					更新广播人物数据();
+							BroadcastPlayerData();
 					UpdatePlayerData(this);
 					抽签桶(1008000204);
 					break;
@@ -67627,7 +67627,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					xeduceItemAttributeQuantity(num3, 1);
 					更新HP_MP_SP();
 					UpdateSkillsAndStatus();
-					更新广播人物数据();
+							BroadcastPlayerData();
 					UpdatePlayerData(this);
 					更新装备效果();
 				}
@@ -67652,7 +67652,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					xeduceItemAttributeQuantity(num3, 1);
 					更新HP_MP_SP();
 					UpdateSkillsAndStatus();
-					更新广播人物数据();
+							BroadcastPlayerData();
 					UpdatePlayerData(this);
 					更新装备效果();
 				}
@@ -69024,7 +69024,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				状态效果(array, 1, 43200000);
 				xeduceItemAttributeQuantity(num3, 1);
 				UpdateSkillsAndStatus();
-				更新广播人物数据();
+				BroadcastPlayerData();
 				UpdatePlayerData(this);
 				更新装备效果();
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
@@ -69068,7 +69068,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					状态效果(array, 1, 7200000);
 					xeduceItemAttributeQuantity(num3, 1);
 					UpdateSkillsAndStatus();
-					更新广播人物数据();
+					BroadcastPlayerData();
 					UpdatePlayerData(this);
 					更新装备效果();
 					xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
@@ -71222,7 +71222,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				获取复查范围地面物品();
 				num = 7;
 				SendServerTime();
-				更新广播人物数据();
+				BroadcastPlayerData();
 				打开仓库中 = false;
 				if (map == 801)
 				{
@@ -73368,7 +73368,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 					}
 					UpdatePlayerData(this);
-					更新广播人物数据();
+					BroadcastPlayerData();
 				}
 				else if (!GetAddState(700014) && base.Player_Job != 13)
 				{
@@ -73424,7 +73424,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					状态效果(BitConverter.GetBytes(700014), 1, num2);
 					UpdatePlayerData(this);
-					更新广播人物数据();
+					BroadcastPlayerData();
 					UpdateSkillsAndStatus();
 				}
 				if (base.Player_Job == 13)
@@ -82992,7 +82992,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						UpdatePetWeight();
 						更新灵兽初始话装备篮包裹();
 						UpdatePlayerData(this);
-						更新广播人物数据();
+						BroadcastPlayerData();
 						SendPetData(num2, 人物灵兽);
 					}
 				}
@@ -83276,7 +83276,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			更新人物数据(this);
 			BroadcastPlayerData();
 			players2.更新人物数据(players2);
-			players2.更新广播人物数据();
+			players2.BroadcastPlayerData();
 			保存人物数据存储过程();
 			players2.保存人物数据存储过程();
 			int num2 = random.Next(1, 30);

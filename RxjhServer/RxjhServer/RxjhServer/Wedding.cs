@@ -602,7 +602,7 @@ public class Wedding : IDisposable
 				新郎.更新人物数据(新郎);
 				新娘.更新人物数据(新娘);
 				新娘.BroadcastPlayerData();
-				新郎.更新广播人物数据();
+				新郎.BroadcastPlayerData();
 				提问新娘计时器.Enabled = false;
 				提问新娘计时器.Close();
 				提问新娘计时器.Dispose();
