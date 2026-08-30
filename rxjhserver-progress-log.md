@@ -2795,3 +2795,4 @@ GS/LS auth-session dispatch mapping audit I: confirmed login/character/hand-off 
 GS NPC range and world calendar caller canonicalization I: migrated 20 callers to English implementations; preserved thresholds/calendar behavior and paired builds passed.
 GS packet item/shop handler canonicalization I: added English canonical handlers for assistant, drop, pickup, and shop overloads; migrated direct dispatch and hand-off callers while preserving packet behavior. Build and wrapper audit pending.
 GS automatic medicine caller canonicalization I: migrated 37 callers to `UseAutomaticMedicine`, retained the Chinese compatibility wrapper, and preserved all item IDs and behavior; paired builds passed.
+GS combat attack overload canonicalization I: added English canonical implementations for both player attack overloads and migrated internal combat callers; Chinese wrappers preserved and paired builds passed.

@@ -42110,7 +42110,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public void 攻击(byte[] data, int length)
+	// Nghiệp vụ: giải mã packet tấn công từ client và điều phối xử lý chiến đấu.
+	public void HandlePlayerAttackPacket(byte[] data, int length)
 	{
 		int num = 0;
 		try
@@ -42257,7 +42258,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				SoQuaiDaGietHienTai = BitConverter.ToInt32(array7, 0);
 				num = 7;
 			}
-			攻击(num3, num4, array4, array6, array5);
+			HandlePlayerSkillAttackCore(num3, num4, array4, array6, array5);
 			num = 8;
 		}
 		catch (Exception ex)
@@ -42269,7 +42270,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public void 攻击(int 武功ID, int 人物ID, byte[] xxjh__X, byte[] xxjh__Y, byte[] xxjh__Z)
+	// Nghiệp vụ: xử lý đòn đánh kỹ năng lên mục tiêu người chơi theo tọa độ packet.
+	public void HandlePlayerSkillAttackCore(int 武功ID, int 人物ID, byte[] xxjh__X, byte[] xxjh__Y, byte[] xxjh__Z)
 	{
 		int num = 0;
 		try
@@ -42345,7 +42347,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				num = 4;
 				SoLanXacNhanTanCongLienTuc = 1;
-				魔法攻击(武功ID, 人物ID);
+				HandleMonsterSkillAttack(武功ID, 人物ID);
 				Pktime = DateTime.Now;
 			}
 			else if (num2 > 500)
@@ -42353,7 +42355,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				AttackConfirmationCount = 0;
 				SoLanXacNhanTanCongLienTuc = 1;
 				num = 5;
-				物理攻击(人物ID);
+				HandleMonsterAttack(人物ID);
 				Pktime = DateTime.Now;
 			}
 		}
@@ -51065,7 +51067,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						{
 							StopAutoAttack();
 							num = 23;
-							魔法攻击(攻击类2.武功ID, 人物ID);
+						HandleMonsterSkillAttack(攻击类2.武功ID, 人物ID);
 						}
 						else
 						{
@@ -51130,7 +51132,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						if (武功连击记数器 > 0)
 						{
 							StopAutoAttack();
-							魔法攻击(攻击类2.武功ID, 人物ID);
+						HandleMonsterSkillAttack(攻击类2.武功ID, 人物ID);
 						}
 						else
 						{
@@ -51185,7 +51187,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							num = 39;
 							StopAutoAttack();
 							num = 40;
-							魔法攻击(攻击类2.武功ID, 人物ID);
+						HandleMonsterSkillAttack(攻击类2.武功ID, 人物ID);
 						}
 						else
 						{
@@ -51221,7 +51223,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				if (!base.PlayerDeath && base.HP_NhanVat > 0)
 				{
-					物理攻击(PhysicalAttackTargetId);
+						HandleMonsterAttack(PhysicalAttackTargetId);
 				}
 				StopAutoAttack();
 			}
@@ -83191,7 +83193,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		Buffer.BlockCopy(BitConverter.GetBytes(player.NhanVatToaDo_X), 0, array, 18, 4);
 		Buffer.BlockCopy(BitConverter.GetBytes(player.NhanVatToaDo_Z), 0, array, 22, 4);
 		Buffer.BlockCopy(BitConverter.GetBytes(player.NhanVatToaDo_Y), 0, array, 26, 4);
-		player.攻击(array, array.Length);
+		player.HandlePlayerAttack(array, array.Length);
 	}
 
 	public void 内挂自动召宠()
@@ -84627,10 +84629,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
     public long FindAutoPickupItem(Players player) => 内挂获取自动拾取物品(player);
 
     // Nghiệp vụ: xử lý packet tấn công từ client và cập nhật kết quả chiến đấu.
-    public void HandlePlayerAttack(byte[] packetData, int packetLength) => 攻击(packetData, packetLength);
+    public void HandlePlayerAttack(byte[] packetData, int packetLength) => HandlePlayerAttackPacket(packetData, packetLength);
 
     // Nghiệp vụ: xử lý đòn đánh kỹ năng lên một nhân vật mục tiêu.
-    public void HandlePlayerSkillAttack(int skillId, int targetPlayerId, byte[] x, byte[] y, byte[] z) => 攻击(skillId, targetPlayerId, x, y, z);
+    public void HandlePlayerSkillAttack(int skillId, int targetPlayerId, byte[] x, byte[] y, byte[] z) => HandlePlayerSkillAttackCore(skillId, targetPlayerId, x, y, z);
 
     // Nghiệp vụ: tìm nhân vật trong phạm vi để phục vụ chọn mục tiêu và broadcast.
     public bool IsPlayerInRange(int distance, Players player) => 查找范围玩家(distance, player);
@@ -84643,6 +84645,12 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
     // Nghiệp vụ: phát sinh đòn đánh kỹ năng lên quái vật theo mã kỹ năng và mục tiêu.
     public void HandleMonsterSkillAttack(int skillId, int targetId) => 魔法攻击(skillId, targetId);
+
+    // wrapper tương thích cho API xử lý packet tấn công người chơi legacy.
+    public void 攻击(byte[] data, int length) => HandlePlayerAttackPacket(data, length);
+
+    // wrapper tương thích cho API xử lý đòn đánh kỹ năng người chơi legacy.
+    public void 攻击(int skillId, int targetPlayerId, byte[] x, byte[] y, byte[] z) => HandlePlayerSkillAttackCore(skillId, targetPlayerId, x, y, z);
 
     // wrapper tương thích cho API sử dụng thuốc tự động legacy.
     public void 自动吃药(Players player, int itemId) => UseAutomaticMedicine(player, itemId);

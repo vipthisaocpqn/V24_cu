@@ -6131,3 +6131,8 @@ Exit criteria:
 - Scope: renamed the GS automatic medicine implementation to `UseAutomaticMedicine` and migrated 37 fixed-item callers, including the auto-play bridge.
 - Compatibility: retained `自动吃药` as a one-way `wrapper tương thích`; preserved item IDs, inventory logic, packet/protocol strings, SQL/schema and Lua surfaces.
 - Verification: audit caller residue, wrapper direction/recursion, overload and collision risks; paired GS/LS Debug|x86 builds passed.
+### GS combat attack overload canonicalization I
+
+- Scope: canonicalized player packet and skill attack overloads to `HandlePlayerAttackPacket` and `HandlePlayerSkillAttackCore`; migrated internal player/monster combat callers without changing arguments or packet bytes.
+- Compatibility: retained both Chinese `攻击` overloads as one-way `wrapper tương thích`; preserved attack routing, opcodes, payload offsets, SQL/schema, protocol strings and Lua exports.
+- Verification: audited overload resolution, wrapper direction/recursion, substring collisions and caller residue; paired GS/LS Debug|x86 builds passed.
