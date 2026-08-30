@@ -3433,3 +3433,5 @@ GS MissionClass local identifier migration IX: migrated 20 Chinese local alias u
 GS MissionClass local identifier migration X: migrated 20 Chinese local alias usages in `HandlePromotionSix`; preserved mission values, packet offsets and packet/protocol/SQL/schema/Lua surfaces.
 
 GS MissionClass local identifier migration XI: migrated 20 Chinese local alias usages in `HandlePromotionSeven`; preserved mission values, packet offsets and packet/protocol/SQL/schema/Lua surfaces.
+
+GS MissionClass local identifier migration XII: migrated 20 Chinese local alias usages in `HandlePromotionEight`; preserved mission values, packet offsets and packet/protocol/SQL/schema/Lua surfaces.
