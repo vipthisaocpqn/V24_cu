@@ -4704,3 +4704,8 @@ Exit criteria:
 - Scope: canonicalized `HasViperOutStatus`, `HasBlazingSunStatus`, and `HasChordStatus`; migrated 20 combat/status callers.
 - Compatibility: Chinese status methods remain one-way `wrapper tương thích`; effect IDs, state collections, combat conditions, packet/protocol and persistence surfaces are unchanged.
 - Verification: audited Vietnamese comments, wrapper direction, recursion, overload/collision and caller inventory; paired Debug|x86 builds passed.
+\n+### GS effect-status caller migration II
+
+- Scope: migrated 26 additional combat/status callers to `HasViperOutStatus`, `HasBlazingSunStatus`, and `HasChordStatus`.
+- Compatibility: Chinese wrappers remain one-way and now protect only the remaining legacy branches; effect IDs, combat predicates, packet/protocol, SQL/schema and Lua surfaces are unchanged.
+- Verification: caller inventory, recursion, overload/collision and Vietnamese method comments audited; paired Debug|x86 builds passed.

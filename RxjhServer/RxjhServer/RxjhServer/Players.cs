@@ -44885,7 +44885,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			else if (base.Player_Job == 7)
 			{
 				num = 6;
-				if (!检查和弦状态())
+				if (!HasChordStatus())
 				{
 					if ((double)xNG.Next(1, 100) < base.琴师_梅花三弄)
 					{
@@ -45600,7 +45600,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			if (base.Player_Job == 11)
 			{
-				if (!检查毒蛇出洞状态())
+				if (!HasViperOutStatus())
 				{
 					if (base.梅_玄武危化 > 0.0)
 					{
@@ -45676,7 +45676,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 			}
 			double num45 = (double)value2.FLD_NhanVatVoCong_PhongThu * World.武功防降低百分比;
-			if (!检查毒蛇出洞状态() && base.Player_Job == 2)
+			if (!HasViperOutStatus() && base.Player_Job == 2)
 			{
 				double num46 = base.剑_无坚不摧 + base.剑_乘胜追击;
 				double num47 = xNG.Next(1, 100);
@@ -45697,7 +45697,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					num45 *= 0.5 - base.剑_乘胜追击 * 0.01;
 				}
 			}
-			if (!检查毒蛇出洞状态() && base.Player_Job == 13 && (double)xNG.Next(1, 130) <= base.神女万毒不侵)
+			if (!HasViperOutStatus() && base.Player_Job == 13 && (double)xNG.Next(1, 130) <= base.神女万毒不侵)
 			{
 				显示大字(value2.ID_ToanServerCuaNhanVat, 1023);
 				num38 *= 0.8;
@@ -45709,7 +45709,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				num45 -= num45 * 0.05;
 			}
 			double num48 = (num36 - num38) * 1.5 + (double)num39 * (1.0 + base.FLD_TrangBi_PhanTramSucTanCongCuaVoCong + base.FLD_NhanVat_PhanTramSucTanCongVoCong + base.FLD_NhanVat_KhiCong_PhanTramSucTanCongVoCong + PhanTramTanCongVoCongCuaVuKhi + base.FLD_TrangBi_PhanTramSucTanCongCuaVoCong_Ngoc + base.FLD_Pet_Them_CongLucVoCong) - num45 * World.武功防增加百分比 + (double)(base.FLD_NhanVatCoBan_ChinhXac / 4) - (double)(value2.FLD_NhanVatCoBan_NeTranh / 4) + (double)(base.NhanVat_Them_PVP_ChienLuc * 20);
-			if (!检查毒蛇出洞状态() && value2.强化防具追加百分比 < xNG.Next(1, 100))
+			if (!HasViperOutStatus() && value2.强化防具追加百分比 < xNG.Next(1, 100))
 			{
 				if (xNG.Next(1, 1000) <= value2.NhanVatVoCongNeTranh - base.NhanVatVoCongChinhXac)
 				{
@@ -45831,7 +45831,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					if (value.FLD_TYPE == 4)
 					{
-						if (value2.检查烈日炎炎状态() && BitConverter.ToInt32(value2.TrangBiDaMacTrongO[0].物品ID, 0) != 0)
+						if (value2.HasBlazingSunStatus() && BitConverter.ToInt32(value2.TrangBiDaMacTrongO[0].物品ID, 0) != 0)
 						{
 						num38 -= (double)value2.TrangBiDaMacTrongO[0].ItemDefense;
 						}
@@ -46002,7 +46002,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if (base.Player_Job == 7)
 				{
-					if (!检查和弦状态())
+			if (!HasChordStatus())
 					{
 						if ((double)xNG.Next(1, 100) < base.琴师_梅花三弄)
 						{
@@ -46577,7 +46577,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					num76 *= 1.2;
 					显示大字(base.ID_ToanServerCuaNhanVat, 404);
 				}
-				if (!检查毒蛇出洞状态())
+			if (!HasViperOutStatus())
 				{
 					if (base.Player_Job == 2)
 					{
@@ -47995,7 +47995,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 		case 501701:
 			魔法使用(value3.FLD_MP);
-			if (value4.检查烈日炎炎状态())
+			if (value4.HasBlazingSunStatus())
 			{
 				value4.DanhSachTrangThaiThem[1008001169].ClearAdditionalStatus();
 			}
@@ -48019,7 +48019,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		case 901501:
 		{
 			魔法使用(value3.FLD_MP);
-			if (value4.检查毒蛇出洞状态())
+			if (value4.HasViperOutStatus())
 			{
 				value4.DanhSachTrangThaiThem[1008001170].ClearAdditionalStatus();
 			}
@@ -48038,7 +48038,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 		case 6001201:
 			魔法使用(value3.FLD_MP);
-			if (value4.检查烈日炎炎状态())
+			if (value4.HasBlazingSunStatus())
 			{
 				value4.DanhSachTrangThaiThem[1008001169].ClearAdditionalStatus();
 			}
@@ -48305,7 +48305,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 				}
 			}
-			if (检查毒蛇出洞状态())
+			if (HasViperOutStatus())
 			{
 				return;
 			}
@@ -48369,7 +48369,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					Playe.显示大字(Playe.ID_ToanServerCuaNhanVat, 571);
 				}
-				else if (!Playe.检查烈日炎炎状态())
+			else if (!Playe.HasBlazingSunStatus())
 				{
 					LoaiTrangThaiThem value5 = new LoaiTrangThaiThem(Playe, 5000, 1008001169, 0);
 					Playe.DanhSachTrangThaiThem.TryAdd(1008001169, value5);
@@ -48423,7 +48423,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 				}
 			}
-			if ((double)num2 < base.升天四式_毒蛇出洞 && !Playe.检查毒蛇出洞状态())
+			if ((double)num2 < base.升天四式_毒蛇出洞 && !Playe.HasViperOutStatus())
 			{
 				显示大字(base.ID_ToanServerCuaNhanVat, 314);
 				if ((double)xNG.Next(1, 100) <= Playe.神女抗击身法)
@@ -48658,7 +48658,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 					}
 				}
-				if (Playe.检查毒蛇出洞状态())
+					if (Playe.HasViperOutStatus())
 				{
 					return;
 				}
@@ -50170,7 +50170,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				World.极限比武台服务.OnAttackSuccess(this, 攻击力);
 			}
 			value.HP_NhanVat -= 攻击力;
-			if (!value.检查毒蛇出洞状态())
+			if (!value.HasViperOutStatus())
 			{
 				if (value.Player_Job == 1)
 				{

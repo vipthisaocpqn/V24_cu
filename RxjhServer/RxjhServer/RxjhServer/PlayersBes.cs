@@ -21057,19 +21057,19 @@ public class PlayersBes : 气功属性
 			}
 			发包类.Write(0);
 			发包类.Write(0);
-			if (Play.检查烈日炎炎状态() && Play.检查毒蛇出洞状态() && Play.检查哀鸿遍野状态() && 检查致残状态())
+			if (Play.HasBlazingSunStatus() && Play.HasViperOutStatus() && Play.检查哀鸿遍野状态() && 检查致残状态())
 			{
 				发包类.Write(71);
 			}
-			else if (Play.检查毒蛇出洞状态() && Play.检查哀鸿遍野状态() && 检查致残状态())
+			else if (Play.HasViperOutStatus() && Play.检查哀鸿遍野状态() && 检查致残状态())
 			{
 				发包类.Write(69);
 			}
-			else if (Play.检查烈日炎炎状态() && Play.检查毒蛇出洞状态() && Play.检查哀鸿遍野状态())
+			else if (Play.HasBlazingSunStatus() && Play.HasViperOutStatus() && Play.检查哀鸿遍野状态())
 			{
 				发包类.Write(7);
 			}
-			else if (Play.检查毒蛇出洞状态() && 检查致残状态())
+			else if (Play.HasViperOutStatus() && 检查致残状态())
 			{
 				发包类.Write(66);
 			}
@@ -21077,19 +21077,19 @@ public class PlayersBes : 气功属性
 			{
 				发包类.Write(68);
 			}
-			else if (Play.检查烈日炎炎状态() && 检查致残状态())
+			else if (Play.HasBlazingSunStatus() && 检查致残状态())
 			{
 				发包类.Write(65);
 			}
-			else if (Play.检查烈日炎炎状态() && Play.检查毒蛇出洞状态())
+			else if (Play.HasBlazingSunStatus() && Play.HasViperOutStatus())
 			{
 				发包类.Write(3);
 			}
-			else if (Play.检查烈日炎炎状态() && Play.检查哀鸿遍野状态())
+			else if (Play.HasBlazingSunStatus() && Play.检查哀鸿遍野状态())
 			{
 				发包类.Write(5);
 			}
-			else if (Play.检查毒蛇出洞状态() && Play.检查哀鸿遍野状态())
+			else if (Play.HasViperOutStatus() && Play.检查哀鸿遍野状态())
 			{
 				发包类.Write(6);
 			}
@@ -21097,11 +21097,11 @@ public class PlayersBes : 气功属性
 			{
 				发包类.Write(64);
 			}
-			else if (Play.检查烈日炎炎状态())
+			else if (Play.HasBlazingSunStatus())
 			{
 				发包类.Write(1);
 			}
-			else if (Play.检查毒蛇出洞状态())
+			else if (Play.HasViperOutStatus())
 			{
 				发包类.Write(2);
 			}
