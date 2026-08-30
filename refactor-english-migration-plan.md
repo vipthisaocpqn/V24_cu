@@ -5279,3 +5279,8 @@ Exit criteria:
 - Scope: migrated 10 internal abnormal-status callers to `ApplyStatusEffect`, `StartBleedingPlayerEffect`, `StartBleedingMonsterEffect` and `StartManaDrainEffect` across status and player combat flows.
 - Compatibility: retained the two Chinese `状态效果` overloads and bleeding/mana wrappers; status durations, effect IDs and combat behavior remain unchanged.
 - Verification: overload, caller residue, wrapper direction and paired Debug|x86 builds passed.
+### GS status lifecycle caller migration I
+
+- Scope: migrated six typed status cleanup callers in `Players.cs` and `RWSXB.cs` to `ClearExpiredStatus`, `ClearNewStatus` and `ClearAdditionalStatus`.
+- Compatibility: retained timer/event Chinese methods for framework and legacy dispatch; status IDs, disposal order and gameplay behavior remain unchanged.
+- Verification: typed caller audit, overload/collision review and paired Debug|x86 builds passed.

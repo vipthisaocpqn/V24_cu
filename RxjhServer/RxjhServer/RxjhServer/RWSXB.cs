@@ -1322,7 +1322,7 @@ public class xWSXB : Form
 				{
 					if (value.FLD_PID != 1008001043 && value.FLD_PID != 1008001042)
 					{
-						value.时间结束事件();
+						value.ClearAdditionalStatus();
 					}
 				}
 			}

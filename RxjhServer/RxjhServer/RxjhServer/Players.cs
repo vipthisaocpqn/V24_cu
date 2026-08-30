@@ -1175,7 +1175,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			foreach (LoaiTrangThaiBatThuong value2 in TrangThaiBatThuong.Values)
 			{
 				TrangThaiBatThuong.TryRemove(value2.FLD_PID, out var _);
-				value2.时间结束事件();
+				value2.ClearExpiredStatus();
 				value2.Dispose();
 			}
 		}
@@ -1210,7 +1210,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			foreach (LoaiTrangThaiThemMoi value2 in DanhSachTrangThaiThemMoi.Values)
 			{
 				DanhSachTrangThaiThemMoi.TryRemove(value2.FLD_PID, out var _);
-				value2.时间结束事件();
+				value2.ClearNewStatus();
 				value2.Dispose();
 			}
 		}
@@ -1246,7 +1246,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				LoaiTrangThaiThem 追加状态类2 = (LoaiTrangThaiThem)queue.Dequeue();
 				DanhSachTrangThaiThem.TryRemove(追加状态类2.FLD_PID, out var _);
-				追加状态类2.时间结束事件();
+				追加状态类2.ClearAdditionalStatus();
 				追加状态类2.Dispose();
 			}
 		}
@@ -30605,7 +30605,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
                 {
                     if (value11.FLD_PID != 1008001038 && value11.FLD_PID != 1000000891 && value11.FLD_PID != 1000000892 && value11.FLD_PID != 1000000893 && value11.FLD_PID != 1008001043 && value11.FLD_PID != 1008001042 && value11.FLD_PID != 1008002430 && value11.FLD_PID != 1008002431 && value11.FLD_PID != 1008002432 && value11.FLD_PID != 1008002433)
                     {
-                        value11.时间结束事件();
+						value11.ClearAdditionalStatus();
                     }
                 }
             }
@@ -30613,7 +30613,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
             {
                 foreach (LoaiTrangThaiThemMoi value12 in DanhSachTrangThaiThemMoi.Values)
                 {
-                    value12.时间结束事件();
+					value12.ClearNewStatus();
                 }
             }
             BroadcastPlayerData();
