@@ -4817,6 +4817,12 @@ Exit criteria:
 - Compatibility: `IDout` remains an explicit `wrapper tương thích`; Listener callback `logout`, command `用户登出`, packet framing, SQL/schema and Lua exports are unchanged.
 - Verification: audited caller direction, wrapper recursion, callback overloads, comments and protocol-string invariance; paired Debug|x86 builds passed.
 
+### GS bot-offline mode canonicalization I
+
+- Scope: made `EnableBotOfflineMode` the English canonical implementation for the bot-offline transition and migrated two internal callers.
+- Compatibility: `离线挂机` remains a one-way `wrapper tương thích`; the distinct `Offline` training path, bot flag, socket disconnect, logs, commands, SQL/schema and Lua exports are unchanged.
+- Verification: audited semantic distinction between offline training and bot mode, callers, recursion and comments; paired Debug|x86 builds passed.
+
 ### GS/LoginServer receive-dispatch transport audit I
 
 - Scope: audited 20 receive/dispatch/login/logout/hand-off methods across `SockClient` and `Connect`; normalized GS `SendText`/`发送` transport parameters to `message`.

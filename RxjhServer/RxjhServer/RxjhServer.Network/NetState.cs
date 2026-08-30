@@ -563,7 +563,8 @@ public class NetState : IDisposable
 		}
 	}
 
-	public void 离线挂机()
+	// Nghiệp vụ: ngắt socket và chuyển phiên sang chế độ bot offline của GS.
+	public void EnableBotOfflineMode()
 	{
 		if (CInfo.Server.Disconnect(CInfo.ConnId))
 		{
@@ -575,6 +576,9 @@ public class NetState : IDisposable
 			Form1.WriteLine(3, CInfo.WorldId + " 离线假人错误 " + ToString());
 		}
 	}
+
+	// wrapper tương thích cho API Chinese bật chế độ bot offline legacy.
+	public void 离线挂机() => EnableBotOfflineMode();
 
 	public void TreoMatTrenDamMayKhiOffline()
 	{

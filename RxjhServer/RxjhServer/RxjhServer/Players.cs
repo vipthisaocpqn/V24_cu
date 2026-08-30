@@ -31689,7 +31689,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				LuuDuLieuCash();
 				LuuDuLieuNhanVat();
 				World.假人数量++;
-				base.Client.离线挂机();
+				base.Client.EnableBotOfflineMode();
 				Form1.WriteLine(3, "Tọa độ X tự động đánh quái của người chơi :" + ToaDoKhiTreoMayTuDong_X + " Tọa độ Y khi treo máy :" + ToaDoKhiTreoMayTuDong_Y);
 				return true;
 			}

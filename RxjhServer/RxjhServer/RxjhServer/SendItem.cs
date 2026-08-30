@@ -2717,7 +2717,7 @@ public class SendItem : Form
 			Player.LuuDuLieuCash();
 			Player.LuuDuLieuNhanVat();
 			World.假人数量++;
-			Player.Client.离线挂机();
+			Player.Client.EnableBotOfflineMode();
 			Form1.WriteLine(3, "Tọa độ X tự động đánh quái của người chơi :" + Player.ToaDoKhiTreoMayTuDong_X + " Tọa độ Y khi treo máy :" + Player.ToaDoKhiTreoMayTuDong_Y);
 		}
 		else
