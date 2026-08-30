@@ -5178,3 +5178,8 @@ Exit criteria:
 - Compatibility: Chinese entrypoints remain one-way `wrapper tương thích`; SQL identifiers, packet hex/payload and runtime protocol strings remain unchanged.
 - Verification: English method comments, wrapper direction/recursion, overload/collision and caller residue audited; paired Debug|x86 builds passed.
 - Note: parameter names remain unchanged where the implementation body is legacy-heavy; variable-only normalization is tracked separately to avoid unsafe blind replacement.
+### GS crafting packet handler canonicalization II (in progress)
+
+- Scope: moved the craft-action packet implementation to `HandleCraftAction` and retained `制作系统动作` as a one-way `wrapper tương thích`.
+- Contract: packet offsets, hex payload, opcode, lengths and user-facing protocol strings are unchanged.
+- Verification: GS and LoginServer Debug|x86 builds pass; remaining disassembly/creation handlers stay pending for the same batch.

@@ -3077,3 +3077,4 @@ GS item/pet-equipment API canonicalization I: canonicalized two APIs and migrate
 GS item-lock caller migration I: migrated seven direct callers from the Chinese API to the English canonical implementation; preserved SQL and compatibility wrapper.
 GS equipment attribute workflow canonicalization I: canonicalized ten PlayersBes methods and migrated internal callers; preserved Chinese wrappers, SQL, packet payload/opcodes and Lua surfaces.
 GS equipment workflow verification I: retained legacy parameter identifiers intentionally where body-wide variable migration was not yet audited; no protocol or persistence strings changed.
+GS crafting packet handler canonicalization II: moved the craft-action implementation to English and kept the Chinese wrapper; no packet opcode, payload, offset or SQL changes.

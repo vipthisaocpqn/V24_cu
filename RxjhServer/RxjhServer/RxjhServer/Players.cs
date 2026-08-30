@@ -10001,11 +10001,6 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	// Xử lý thao tác chế tạo từ packet client.
 	public void HandleCraftAction(byte[] packetData, int packetLength)
 	{
-		制作系统动作(packetData, packetLength);
-	}
-
-	public void 制作系统动作(byte[] packetData, int packetLength)
-	{
 		try
 		{
 			byte[] array = new byte[4];
@@ -10025,6 +10020,10 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			Form1.WriteLine(1, "制作系统动作出错：" + ex);
 		}
 	}
+
+
+	// wrapper tương thích cho caller legacy xử lý thao tác chế tạo.
+	public void 制作系统动作(byte[] packetData, int packetLength) => HandleCraftAction(packetData, packetLength);
 
 	// Kiểm tra điều kiện phân giải vật phẩm chế tạo.
 	public void ValidateCraftDisassembly(byte[] packetData, int length)

@@ -2616,3 +2616,4 @@ GS item/pet-equipment API canonicalization I: two English implementations added,
 GS item-lock caller migration I: migrated seven remaining GS callers to `GetItemLastTradeTime`; Chinese wrapper remains only for compatibility; paired Debug|x86 builds passed.
 GS equipment attribute workflow canonicalization I: inverted ten PlayersBes methods to English implementations, retained Chinese wrappers, migrated internal callers, preserved packet/SQL contracts; paired builds passed.
 GS equipment workflow verification I: corrected legacy parameter-scope references after compiler audit; final GS/LS Debug|x86 builds passed and all targeted callers resolve to English APIs.
+GS crafting packet handler canonicalization II: canonicalized `HandleCraftAction`, retained the Chinese compatibility wrapper, preserved packet bytes and paired builds passed; batch remains in progress for related handlers.
