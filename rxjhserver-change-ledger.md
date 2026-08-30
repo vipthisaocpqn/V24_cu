@@ -125,6 +125,14 @@ Purpose: line-level audit trail for every meaningful planning, environment, and 
 - Description: migrated 20 gameplay call sites from `显示大字` to English `DisplayLargeText`.
 - Verification: Chinese compatibility wrapper retained; opcode/payload/nearby broadcast unchanged; residue audit completed; GS and LoginServer builds passed.
 
+### Batch AR
+
+- Date: 2026-08-30
+- File: `RxjhServer/RxjhServer/RxjhServer/Players.cs`
+- Change type: caller migration
+- Description: migrated 20 skill-flow call sites from `发送激活技能数据` to English `SendActivatedSkillData`.
+- Verification: two Chinese occurrences remain as definition/wrapper only; skill fields and packet payload unchanged; GS and LoginServer builds passed.
+
 ### Batch DOC-001
 
 - Date: 2026-08-28

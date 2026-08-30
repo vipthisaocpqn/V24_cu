@@ -90,6 +90,11 @@ Refactor the `loginServer` and `RxjhServer` source code to use English identifie
 - Migrated 20 GS gameplay call sites from the Chinese `显示大字` wrapper to English `DisplayLargeText`.
 - Retained the Chinese wrapper for compatibility; packet operation `35072`, payload fields, and broadcast behavior were unchanged.
 
+## Batch AR: activated-skill caller migration
+
+- Migrated 20 GS skill-flow callers from `发送激活技能数据` to `SendActivatedSkillData`.
+- Retained the Chinese packet wrapper; skill ID/state fields and packet payload construction were unchanged.
+
 - The workspace contains later source changes outside the earlier rename batches; because neither source tree is a Git repository, those changes are treated as authoritative working state and are not reverted.
 - All six runtime databases are online in the local SQL Server instance.
 - Login Server `Debug|x86` builds with 2 existing warnings and 0 errors.

@@ -96,6 +96,13 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 - Summary: migrated 20 GS gameplay call sites to the English `DisplayLargeText` core.
 - Audit: Chinese compatibility wrapper retained; operation 35072 payload and nearby broadcast behavior unchanged; GS and LoginServer builds passed with exit code 0.
 
+### Entry 0XL - Batch AR
+
+- Status: completed
+- Topic: activated-skill caller migration
+- Summary: migrated 20 GS skill-flow callers to `SendActivatedSkillData`.
+- Audit: two remaining Chinese calls are the intentional compatibility/API surface; skill IDs, state values, packet payload, and protocol behavior unchanged; GS and LoginServer builds passed.
+
 ### Entry 001
 
 - Status: completed

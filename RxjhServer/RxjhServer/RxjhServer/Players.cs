@@ -42293,29 +42293,29 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				if (num2 < World.外挂PK时间)
 				{
-					发送激活技能数据(武功ID, 0);
+					SendActivatedSkillData(武功ID, 0);
 					return;
 				}
 				if (num2 < World.外挂PK时间 / 3)
 				{
-					发送激活技能数据(武功ID, 0);
+					SendActivatedSkillData(武功ID, 0);
 					return;
 				}
 			}
 			PlayerAttackSkillId = 武功ID;
 			if (人物灵兽 != null && 人物灵兽.骑 == 1 && 人物灵兽.宠物以装备[4].Get物品ID != 601100001 && 人物灵兽.宠物以装备[4].Get物品ID != 601100002 && 人物灵兽.宠物以装备[4].Get物品ID != 601100003 && 人物灵兽.宠物以装备[4].Get物品ID != 601100004 && 人物灵兽.宠物以装备[4].Get物品ID != 601100005 && 人物灵兽.宠物以装备[4].Get物品ID != 601100006 && 人物灵兽.宠物以装备[4].Get物品ID != 601100007 && 人物灵兽.宠物以装备[4].Get物品ID != 601100008)
 			{
-				发送激活技能数据(武功ID, 10);
+				SendActivatedSkillData(武功ID, 10);
 				return;
 			}
 			if (TrangThaiBatThuong != null && GetAbnormalState(8))
 			{
-				发送激活技能数据(武功ID, 11);
+				SendActivatedSkillData(武功ID, 11);
 				return;
 			}
 			if (base.NhanVatToaDo_BanDo == 9001 || base.NhanVatToaDo_BanDo == 9101 || base.NhanVatToaDo_BanDo == 9201)
 			{
-				发送激活技能数据(武功ID, 11);
+				SendActivatedSkillData(武功ID, 11);
 				return;
 			}
 			PKDeath = false;
@@ -42411,7 +42411,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			if ((base.Player_Job == 4 || base.Player_Job == 11) && BitConverter.ToInt32(TrangBiDaMacTrongO[12].物品数量, 0) == 0 && TrangBiDaMacTrongO[3].Get物品ID != 0)
 			{
-				发送激活技能数据(武功ID, 6);
+				SendActivatedSkillData(武功ID, 6);
 				InitializeEquippedItems();
 				return false;
 			}
@@ -42964,7 +42964,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						int num19 = value2.FLD_MP + (VoCongMoi[3, value2.FLD_INDEX].武功_等级 - 1) * VoCongMoi[3, value2.FLD_INDEX].FLD_每级加MP;
 						if (base.NhanVat_MP < num19)
 						{
-							发送激活技能数据(value2.FLD_PID, 2);
+							SendActivatedSkillData(value2.FLD_PID, 2);
 							return;
 						}
 						num20 = value2.FLD_AT + (VoCongMoi[3, value2.FLD_INDEX].武功_等级 - 1) * value2.FLD_每级加危害;
@@ -42974,7 +42974,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					{
 						if (base.NhanVat_MP < value2.FLD_MP)
 						{
-							发送激活技能数据(value2.FLD_PID, 2);
+							SendActivatedSkillData(value2.FLD_PID, 2);
 							return;
 						}
 						num20 = value2.FLD_AT;
@@ -43456,7 +43456,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			else if ((base.Player_Job == 4 || base.Player_Job == 11) && BitConverter.ToInt32(TrangBiDaMacTrongO[12].物品数量, 0) == 0 && TrangBiDaMacTrongO[3].Get物品ID != 0)
 			{
-				发送激活技能数据(base.ID_KyNangDangKichHoat, 6);
+				SendActivatedSkillData(base.ID_KyNangDangKichHoat, 6);
 				InitializeEquippedItems();
 			}
 			else if (base.Player_WuXun <= 10000)
@@ -43955,7 +43955,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							int num56 = value2.FLD_MP + (VoCongMoi[3, value2.FLD_INDEX].武功_等级 - 1) * VoCongMoi[3, value2.FLD_INDEX].FLD_每级加MP;
 							if (base.NhanVat_MP < num56)
 							{
-								发送激活技能数据(value2.FLD_PID, 2);
+							SendActivatedSkillData(value2.FLD_PID, 2);
 								return;
 							}
 							num57 = value2.FLD_AT + (VoCongMoi[3, value2.FLD_INDEX].武功_等级 - 1) * value2.FLD_每级加危害;
@@ -43965,7 +43965,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						{
 							if (base.NhanVat_MP < value2.FLD_MP)
 							{
-								发送激活技能数据(value2.FLD_PID, 2);
+							SendActivatedSkillData(value2.FLD_PID, 2);
 								return;
 							}
 							num57 = value2.FLD_AT;
@@ -45374,12 +45374,12 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			if (BitConverter.ToInt32(TrangBiDaMacTrongO[3].物品ID, 0) == 0)
 			{
-				发送激活技能数据(武功ID, 6);
+				SendActivatedSkillData(武功ID, 6);
 				return;
 			}
 			if ((base.Player_Job == 4 || base.Player_Job == 11) && BitConverter.ToInt32(TrangBiDaMacTrongO[12].物品数量, 0) == 0)
 			{
-				发送激活技能数据(武功ID, 6);
+				SendActivatedSkillData(武功ID, 6);
 				InitializeEquippedItems();
 				return;
 			}
@@ -46820,7 +46820,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		if (base.NhanVat_MP < value3.FLD_MP)
 		{
 			ShowInsufficientManaPrompt();
-			发送激活技能数据(value3.FLD_PID, 2);
+			SendActivatedSkillData(value3.FLD_PID, 2);
 			return;
 		}
 		switch (武功ID)
@@ -47544,7 +47544,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				if (base.NhanVat_MP < value3.FLD_MP)
 				{
 				ShowInsufficientManaPrompt();
-					发送激活技能数据(value3.FLD_PID, 2);
+					SendActivatedSkillData(value3.FLD_PID, 2);
 				}
 				else
 				{
@@ -51426,17 +51426,17 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			int num = BitConverter.ToInt32(array, 0);
 			if (TrangThaiBatThuong != null && TrangThaiBatThuong.ContainsKey(8))
 			{
-				发送激活技能数据(num, 11);
+				SendActivatedSkillData(num, 11);
 				return;
 			}
 			if (base.NhanVatToaDo_BanDo == 9001 || base.NhanVatToaDo_BanDo == 9101 || base.NhanVatToaDo_BanDo == 9201)
 			{
-				发送激活技能数据(num, 11);
+				SendActivatedSkillData(num, 11);
 				return;
 			}
 			if (人物灵兽 != null && 人物灵兽.骑 == 1)
 			{
-				发送激活技能数据(num, 10);
+				SendActivatedSkillData(num, 10);
 				return;
 			}
 			if (World.TBL_KONGFU.TryGetValue(num, out var value))
@@ -51602,7 +51602,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					{
 						base.ID_KyNangDangKichHoat = value.FLD_PID;
 					}
-					发送激活技能数据(value.FLD_PID, num2);
+				SendActivatedSkillData(value.FLD_PID, num2);
 					if (num2 != 1)
 					{
 						base.ID_KyNangDangKichHoat = 0;
@@ -51810,7 +51810,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					{
 						base.ID_KyNangDangKichHoat = value.FLD_PID;
 					}
-					发送激活技能数据(value.FLD_PID, num8);
+				SendActivatedSkillData(value.FLD_PID, num8);
 					if (num8 != 1)
 					{
 						base.ID_KyNangDangKichHoat = 0;
