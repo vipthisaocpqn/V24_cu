@@ -228,7 +228,7 @@ public class EventClass : IDisposable
 				item2 = World.AddNpc(15494, -190f, 10f, 801, 0, 0, isOneTimeMonster: false, 10);
 				list_0.Add(item2);
 			}
-			势力战进行中结束时间 = DateTime.Now.AddMinutes(World.ThoiGianChienDauTheLucChien);
+			FactionWarEndTime = DateTime.Now.AddMinutes(World.ThoiGianChienDauTheLucChien);
 			timer_2 = new System.Timers.Timer(10000.0);
 			timer_2.Elapsed += EndFactionWarTimer2;
 			timer_2.Enabled = true;
@@ -249,7 +249,7 @@ public class EventClass : IDisposable
 		}
 		try
 		{
-			int num = (int)势力战进行中结束时间.Subtract(DateTime.Now).TotalSeconds;
+			int num = (int)FactionWarEndTime.Subtract(DateTime.Now).TotalSeconds;
 			foreach (Players value in World.allConnectedChars.Values)
 			{
 				if (value.NhanVatToaDo_BanDo == 801)
@@ -319,9 +319,9 @@ public class EventClass : IDisposable
 		try
 		{
 			string empty = string.Empty;
-			if (World.势力战类型 == 1 && 势力战胜利状态 != 0)
+			if (World.势力战类型 == 1 && FactionWarVictoryState != 0)
 			{
-				if (势力战胜利状态 == 1)
+				if (FactionWarVictoryState == 1)
 				{
 					势力战胜利状态 = 1;
 					empty = "势力战结束正派胜利";
@@ -334,7 +334,7 @@ public class EventClass : IDisposable
 			}
 			else if (World.势力战正分数 > World.势力战邪分数)
 			{
-				势力战胜利状态 = 1;
+				FactionWarVictoryState = 1;
 				empty = "势力战结束正派胜利";
 			}
 			else if (World.势力战正分数 == World.势力战邪分数)
@@ -344,7 +344,7 @@ public class EventClass : IDisposable
 			}
 			else
 			{
-				势力战胜利状态 = 2;
+				FactionWarVictoryState = 2;
 				empty = "势力战结束邪派胜利";
 			}
 			if (empty != string.Empty)
@@ -357,7 +357,7 @@ public class EventClass : IDisposable
 				{
 					continue;
 				}
-				势力战系统.SendFactionWarEndMessage(value2, 势力战胜利状态);
+			势力战系统.SendFactionWarEndMessage(value2, FactionWarVictoryState);
 				value2.SendSystemMessage("1分钟后将传送至银币广场", 10, "提示信息");
 				if (value2.Player_Zx == 势力战胜利状态)
 				{

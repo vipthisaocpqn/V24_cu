@@ -5474,3 +5474,8 @@ Exit criteria:
 - Scope: added 14 English drop-configuration properties plus 8 faction-war/PVP event state properties over unchanged Chinese storage.
 - Compatibility: preserved drop values, timers, event state, packet/protocol behavior, SQL/schema and Lua exports.
 - Verification: audited property backing direction, recursion/collision, initialization and paired Debug|x86 builds.
+### GS drop and faction-war caller migration I
+
+- Scope: migrated runtime callers for drop quantity/member/guaranteed-drop state and faction-war end/victory state to English properties.
+- Compatibility: retained Chinese declarations and SQL column names; drop selection, counters, event timing, packet/protocol, SQL/schema and Lua exports are unchanged.
+- Verification: audited declaration/alias residue, SQL-string boundaries, state direction and paired Debug|x86 builds.

@@ -377,7 +377,7 @@ public class DropClass
 			}
 			foreach (DropClass drop_G in World.Drop_GS)
 			{
-				if (drop_G.是否必掉 == 1 && 地图 == drop_G.MAPID && 怪物 == drop_G.NPCPID)
+				if (drop_G.GuaranteedDrop == 1 && 地图 == drop_G.MAPID && 怪物 == drop_G.NPCPID)
 				{
 					result = true;
 					break;
@@ -399,7 +399,7 @@ public class DropClass
 		{
 			foreach (DropClass drop_G in World.Drop_GS)
 			{
-				if (drop_G.是否必掉 == 1 && 地图2 == drop_G.MAPID && 怪物2 == drop_G.NPCPID)
+				if (drop_G.GuaranteedDrop == 1 && 地图2 == drop_G.MAPID && 怪物2 == drop_G.NPCPID)
 				{
 					return new DropClass
 					{
@@ -426,7 +426,7 @@ public class DropClass
 			}
 			foreach (DropClass item in World.BossDrop)
 			{
-				if (item.是否必掉 == 1 && mapId == item.MAPID && monsterId == item.NPCPID)
+				if (item.GuaranteedDrop == 1 && mapId == item.MAPID && monsterId == item.NPCPID)
 				{
 					result = true;
 					break;
@@ -448,7 +448,7 @@ public class DropClass
 		{
 			foreach (DropClass item in World.BossDrop)
 			{
-				if (item.是否必掉 == 1 && 地图2 == item.MAPID && 怪物2 == item.NPCPID)
+				if (item.GuaranteedDrop == 1 && 地图2 == item.MAPID && 怪物2 == item.NPCPID)
 				{
 					return new DropClass
 					{
@@ -477,7 +477,7 @@ public class DropClass
 				{
 					continue;
 				}
-				if (item.会员掉落 == 1)
+				if (item.MemberDropEnabled == 1)
 				{
 					if (play.检查金符())
 					{
@@ -485,7 +485,7 @@ public class DropClass
 						num += item.FLD_PP;
 					}
 				}
-				else if (item.会员掉落 == 2)
+				else if (item.MemberDropEnabled == 2)
 				{
 					if (play.FLD_VIP == 1)
 					{
@@ -540,7 +540,7 @@ public class DropClass
 				{
 					continue;
 				}
-				if (drop_G.会员掉落 == 1)
+				if (drop_G.MemberDropEnabled == 1)
 				{
 					if (play.检查金符())
 					{
@@ -548,7 +548,7 @@ public class DropClass
 						num += drop_G.FLD_PP;
 					}
 				}
-				else if (drop_G.会员掉落 == 2)
+				else if (drop_G.MemberDropEnabled == 2)
 				{
 					if (play.FLD_VIP == 1)
 					{
@@ -599,7 +599,7 @@ public class DropClass
 				{
 					continue;
 				}
-				if (item.会员掉落 == 1)
+				if (item.MemberDropEnabled == 1)
 				{
 					if (play.检查金符())
 					{
@@ -607,7 +607,7 @@ public class DropClass
 						num += item.FLD_PP;
 					}
 				}
-				else if (item.会员掉落 == 2)
+				else if (item.MemberDropEnabled == 2)
 				{
 					if (play.FLD_VIP == 1)
 					{
@@ -634,13 +634,13 @@ public class DropClass
 				{
 					continue;
 				}
-				if (item2.数量控制 == 1)
+				if (item2.QuantityControl == 1)
 				{
-					if (item2.当前数量 >= item2.最大数量)
+					if (item2.CurrentQuantity >= item2.MaximumQuantity)
 					{
 						return null;
 					}
-					item2.当前数量++;
+					item2.CurrentQuantity++;
 					xxjhClass.SaveNormalDropRate(item2);
 					return item2;
 				}

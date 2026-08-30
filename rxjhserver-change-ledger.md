@@ -3137,3 +3137,4 @@ GS item and instance state caller migration I: migrated expedition party/revive,
 GS compatibility wrapper documentation batch I: documented 21 Chinese wrappers for party/quest/training/equipment/honor APIs; preserved English delegate direction, packet/protocol, SQL/schema and Lua surfaces.
 GS compatibility wrapper documentation batch II: documented 21 Chinese wrappers for party/mentor/PVP/guild-war APIs; preserved English delegate direction, packet/protocol, SQL/schema and Lua surfaces.
 GS drop and event state English aliases I: added 22 English state aliases for drop configuration and faction-war/PVP timing; preserved Chinese storage, packet/protocol, SQL/schema and Lua surfaces.
+GS drop and faction-war caller migration I: migrated drop counters/eligibility and faction-war timer/victory callers; preserved Chinese storage, SQL column strings, packet/protocol and Lua surfaces.

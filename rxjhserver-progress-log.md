@@ -2676,3 +2676,4 @@ GS item and instance state caller migration I: migrated expedition party/revive,
 GS compatibility wrapper documentation batch I: added required Vietnamese business comments identifying 21 existing Chinese compatibility wrappers; logic and paired builds remained unchanged.
 GS compatibility wrapper documentation batch II: documented 21 party, mentor, PVP and guild-war wrappers with required Vietnamese business comments; paired builds passed.
 GS drop and event state English aliases I: added 22 Vietnamese-documented English properties for DropClass, EventClass and EvePVPClass over unchanged storage; paired builds passed.
+GS drop and faction-war caller migration I: moved runtime drop and faction-war state callers to English properties; preserved SQL column names and paired builds passed.

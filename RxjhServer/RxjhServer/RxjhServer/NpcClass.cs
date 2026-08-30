@@ -2493,7 +2493,7 @@ public class NpcClass : IDisposable
 					if (World.势力战类型 == 1)
 					{
 						World.eve.势力战胜利状态 = 2;
-						World.eve.势力战进行中结束时间 = DateTime.Now;
+						World.eve.FactionWarEndTime = DateTime.Now;
 					}
 					return;
 				}
@@ -2512,7 +2512,7 @@ public class NpcClass : IDisposable
 					if (World.势力战类型 == 1)
 					{
 						World.eve.势力战胜利状态 = 1;
-						World.eve.势力战进行中结束时间 = DateTime.Now.AddMinutes(1.0);
+						World.eve.FactionWarEndTime = DateTime.Now.AddMinutes(1.0);
 					}
 					return;
 				}
