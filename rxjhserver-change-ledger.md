@@ -117,6 +117,14 @@ Purpose: line-level audit trail for every meaningful planning, environment, and 
 - Description: verified English broadcast callers use the synchronized virtual path; Chinese broadcast surfaces remain compatibility/diagnostic entries.
 - Verification: separate NPC overload preserved; packet/protocol/data surfaces unchanged; GS and LoginServer builds passed.
 
+### Batch AQ
+
+- Date: 2026-08-30
+- File: `RxjhServer/RxjhServer/RxjhServer/Players.cs`
+- Change type: caller migration
+- Description: migrated 20 gameplay call sites from `显示大字` to English `DisplayLargeText`.
+- Verification: Chinese compatibility wrapper retained; opcode/payload/nearby broadcast unchanged; residue audit completed; GS and LoginServer builds passed.
+
 ### Batch DOC-001
 
 - Date: 2026-08-28

@@ -85,6 +85,11 @@ Refactor the `loginServer` and `RxjhServer` source code to use English identifie
 - Kept existing English `BroadcastDataToNearbyPlayers` callers on the English virtual path after base/override synchronization.
 - Audited remaining Chinese broadcast names as compatibility/diagnostic surfaces, including the separate NPC overload; no packet or protocol identifiers were changed.
 
+## Batch AQ: DisplayLargeText caller migration
+
+- Migrated 20 GS gameplay call sites from the Chinese `显示大字` wrapper to English `DisplayLargeText`.
+- Retained the Chinese wrapper for compatibility; packet operation `35072`, payload fields, and broadcast behavior were unchanged.
+
 - The workspace contains later source changes outside the earlier rename batches; because neither source tree is a Git repository, those changes are treated as authoritative working state and are not reverted.
 - All six runtime databases are online in the local SQL Server instance.
 - Login Server `Debug|x86` builds with 2 existing warnings and 0 errors.

@@ -89,6 +89,13 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 - Summary: verified English broadcast callers resolve through the synchronized virtual path and Chinese names remain compatibility/diagnostic surfaces.
 - Audit: separate NPC overload preserved; no packet/protocol changes; GS and LoginServer builds passed.
 
+### Entry 0XK - Batch AQ
+
+- Status: completed
+- Topic: DisplayLargeText caller migration
+- Summary: migrated 20 GS gameplay call sites to the English `DisplayLargeText` core.
+- Audit: Chinese compatibility wrapper retained; operation 35072 payload and nearby broadcast behavior unchanged; GS and LoginServer builds passed with exit code 0.
+
 ### Entry 001
 
 - Status: completed
