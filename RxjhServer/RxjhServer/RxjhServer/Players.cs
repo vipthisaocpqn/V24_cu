@@ -43528,11 +43528,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				num = 8;
 				if (value.NhanVatToaDo_BanDo != 2301 && base.NhanVatToaDo_BanDo != 2301 && base.NhanVatToaDo_BanDo != 7301 && value.NhanVatToaDo_BanDo != 7301 && value.NhanVatToaDo_BanDo != 41001 && base.NhanVatToaDo_BanDo != 41001 && value.NhanVatToaDo_BanDo != 801 && base.NhanVatToaDo_BanDo != 801 && value.NhanVatToaDo_BanDo != 42001 && base.NhanVatToaDo_BanDo != 42001)
 				{
-					if (value.检查玩家是否在挂机双倍区域(this) && value.DanhSachTrangThaiThem.ContainsKey(900000619) && !value.TrangThaiBatThuong.ContainsKey(28))
+					if (value.IsInOfflineDoubleExperienceArea(this) && value.DanhSachTrangThaiThem.ContainsKey(900000619) && !value.TrangThaiBatThuong.ContainsKey(28))
 					{
 						value.CheDoAnToan = 0;
 					}
-					else if (!value.检查玩家是否在挂机双倍区域(this) && value.DanhSachTrangThaiThem.ContainsKey(900000619) && !value.TrangThaiBatThuong.ContainsKey(28))
+					else if (!value.IsInOfflineDoubleExperienceArea(this) && value.DanhSachTrangThaiThem.ContainsKey(900000619) && !value.TrangThaiBatThuong.ContainsKey(28))
 					{
 						value.CheDoAnToan = 1;
 					}
@@ -45553,11 +45553,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			if (value2.NhanVatToaDo_BanDo != 2301 && base.NhanVatToaDo_BanDo != 2301 && base.NhanVatToaDo_BanDo != 7301 && value2.NhanVatToaDo_BanDo != 7301 && value2.NhanVatToaDo_BanDo != 41001 && base.NhanVatToaDo_BanDo != 41001 && value2.NhanVatToaDo_BanDo != 801 && base.NhanVatToaDo_BanDo != 801 && value2.NhanVatToaDo_BanDo != 42001 && base.NhanVatToaDo_BanDo != 42001)
 			{
-				if (value2.检查玩家是否在挂机双倍区域(this) && value2.DanhSachTrangThaiThem.ContainsKey(900000619) && !value2.TrangThaiBatThuong.ContainsKey(28))
+				if (value2.IsInOfflineDoubleExperienceArea(this) && value2.DanhSachTrangThaiThem.ContainsKey(900000619) && !value2.TrangThaiBatThuong.ContainsKey(28))
 				{
 					value2.CheDoAnToan = 0;
 				}
-				else if (!value2.检查玩家是否在挂机双倍区域(this) && value2.DanhSachTrangThaiThem.ContainsKey(900000619) && !value2.TrangThaiBatThuong.ContainsKey(28))
+				else if (!value2.IsInOfflineDoubleExperienceArea(this) && value2.DanhSachTrangThaiThem.ContainsKey(900000619) && !value2.TrangThaiBatThuong.ContainsKey(28))
 				{
 					value2.CheDoAnToan = 1;
 				}
@@ -49766,7 +49766,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			int num2 = 1;
 			int num3 = 1;
 			num = 5;
-			if (自己.检查玩家是否在挂机双倍区域(自己) && World.开启双倍扣武勋 != null)
+			if (自己.IsInOfflineDoubleExperienceArea(自己) && World.开启双倍扣武勋 != null)
 			{
 				num3 = World.HeSoTruVoHuanGapDoi;
 			}
@@ -50780,7 +50780,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							if (检查玩家是否在挂机双倍区域(this))
 							{
-								if (value.检查玩家是否在挂机双倍区域(value))
+								if (value.IsInOfflineDoubleExperienceArea(value))
 								{
 									if (World.比武泡点Top.TryGetValue(base.UserName, out var value8))
 									{
@@ -84576,6 +84576,15 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
     // Nghiệp vụ: kiểm tra nhân vật có đang ở khu vực đối luyện PVP hay không.
     public bool IsInPvpTrainingArea(Players player) => 检查玩家是否在对练区内(player);
     // Nghiệp vụ: di chuyển nhân vật tới tọa độ đích trong bản đồ event.
+    // Nghiệp vụ: kiểm tra nhân vật có đang ở vùng được hưởng nhân đôi khi offline hay không.
+    public bool IsInOfflineDoubleExperienceArea(Players player) => 检查玩家是否在挂机双倍区域(player);
+
+    // Nghiệp vụ: áp dụng hiệu ứng sử dụng thuốc hồi phục cho nhân vật.
+    public void ApplyCharacterPotionEffect(int itemId) => 吃药效果(itemId);
+
+    // Nghiệp vụ: gửi packet di chuyển của hệ thống nội quải theo tọa độ và khoảng cách.
+    public void SendAutoPlayMovementPacket(Players player, float x, float y, float distance) => 内挂移动包(player, x, y, distance);
+
     public void MoveCharacter(float x, float y, float z, int map) => 移动(x, y, z, map);
     // Nghiệp vụ: nạp dữ liệu chiến tranh môn phái vào trạng thái nhân vật.
     public void LoadGuildBattleDataForPlayer() => 加载门战数据();

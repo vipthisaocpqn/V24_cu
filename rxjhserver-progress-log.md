@@ -2735,3 +2735,4 @@ GS large-text notification caller canonicalization IV: migrated 21 additional `æ
 GS large-text notification caller canonicalization V: migrated the final 10 callers; all 93 direct callers now use `DisplayLargeText`, with paired GS/LS Debug|x86 builds passed.
 GS health, mana and gold-talisman caller canonicalization I: migrated 23 callers to documented English APIs; preserved gameplay rules and paired GS/LS Debug|x86 builds passed.
 GS item-with-attributes overload caller canonicalization I: migrated 21 callers to English `AddItemWithAttributes`; preserved both overload signatures and paired GS/LS Debug|x86 builds passed.
+GS offline status and auto-play caller canonicalization I: migrated 21 callers to documented English APIs; preserved potion IDs, movement values and paired GS/LS Debug|x86 builds passed.

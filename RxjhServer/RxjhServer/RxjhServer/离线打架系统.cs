@@ -24,13 +24,13 @@ public class 离线打架系统
 			{
 				int sl = player.NhanVatToiDa_HP - player.HP_NhanVat;
 				player.RestoreCharacterHealth(sl);
-				player.吃药效果(1000000102);
+				player.ApplyCharacterPotionEffect(1000000102);
 				player.UpdateHealthManaSp();
 			}
 			if (player.NhanVat_MP <= (int)((double)player.NhanVatToiDa_MP * 0.95) && (long)player.NhanVat_MP > 0L)
 			{
 				player.RestoreCharacterMana(20000);
-				player.吃药效果(1000000104);
+				player.ApplyCharacterPotionEffect(1000000104);
 				player.UpdateHealthManaSp();
 			}
 			long num = player.内挂获取自动拾取物品(player);
@@ -48,7 +48,7 @@ public class 离线打架系统
 			if ((int)num5 > World.离线挂机打怪范围)
 			{
 				player.OfflineCombatTargetPlayerId = 0;
-				player.内挂移动包(player, player.ToaDoKhiTreoMayTuDong_X, player.ToaDoKhiTreoMayTuDong_Y, (float)num5);
+				player.SendAutoPlayMovementPacket(player, player.ToaDoKhiTreoMayTuDong_X, player.ToaDoKhiTreoMayTuDong_Y, (float)num5);
 			}
 			else if ((long)player.HP_NhanVat <= 0L || player.PlayerDeath)
 			{
