@@ -547,17 +547,22 @@ public class EventClass : IDisposable
 
 	// wrapper tương thích cho timer 0 của chiến tranh thế lực.
 	// wrapper tương thích cho callback timer 0 chiến tranh thế lực legacy.
-	public void 时间0结束事件(object sender, ElapsedEventArgs e) => EndFactionWarTimer0(sender, e);
+	// wrapper tương thích: kết thúc timer giai đoạn 0 của chiến phe.
+	public void 时间0结束事件(object timerSource, ElapsedEventArgs timerEvent) => EndFactionWarTimer0(timerSource, timerEvent);
 	// wrapper tương thích cho timer 1 của chiến tranh thế lực.
 	// wrapper tương thích cho callback timer 1 chiến tranh thế lực legacy.
-	public void 时间1结束事件(object sender, ElapsedEventArgs e) => EndFactionWarTimer1(sender, e);
+	// wrapper tương thích: kết thúc timer giai đoạn 1 của chiến phe.
+	public void 时间1结束事件(object timerSource, ElapsedEventArgs timerEvent) => EndFactionWarTimer1(timerSource, timerEvent);
 	// wrapper tương thích cho timer 2 của chiến tranh thế lực.
 	// wrapper tương thích cho callback timer 2 chiến tranh thế lực legacy.
-	public void 时间2结束事件(object sender, ElapsedEventArgs e) => EndFactionWarTimer2(sender, e);
+	// wrapper tương thích: kết thúc timer giai đoạn 2 của chiến phe.
+	public void 时间2结束事件(object timerSource, ElapsedEventArgs timerEvent) => EndFactionWarTimer2(timerSource, timerEvent);
 	// wrapper tương thích cho timer 3 của chiến tranh thế lực.
 	// wrapper tương thích cho callback timer 3 chiến tranh thế lực legacy.
-	public void 时间3结束事件(object sender, ElapsedEventArgs e) => EndFactionWarTimer3(sender, e);
+	// wrapper tương thích: kết thúc timer giai đoạn 3 của chiến phe.
+	public void 时间3结束事件(object timerSource, ElapsedEventArgs timerEvent) => EndFactionWarTimer3(timerSource, timerEvent);
 	// wrapper tương thích cho timer 4 của chiến tranh thế lực.
 	// wrapper tương thích cho callback timer 4 chiến tranh thế lực legacy.
-	public void 时间4结束事件(object sender, ElapsedEventArgs e) => EndFactionWarTimer4(sender, e);
+	// wrapper tương thích: kết thúc timer giai đoạn 4 của chiến phe.
+	public void 时间4结束事件(object timerSource, ElapsedEventArgs timerEvent) => EndFactionWarTimer4(timerSource, timerEvent);
 }

@@ -3111,4 +3111,8 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 ### Entry 0ZI - Batch CM
 - Normalized English parameter names across 20 GS NpcClass combat, broadcast, range-check and drop compatibility wrappers.
 - Preserved Chinese wrapper names, canonical targets and packet/protocol/data surfaces; named-argument residue was corrected and paired builds passed.
+
+### Entry 0ZJ - Batch CN
+- Normalized timer parameter names and Vietnamese business comments across 20 GS faction-war, PvP, status and wedding compatibility callbacks.
+- Preserved Chinese callback names, English targets, delegate order and timer behavior; paired builds passed.
 - Preserved drop/event values and protocol/data surfaces; caller residue and collision audits completed.

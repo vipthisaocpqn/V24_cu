@@ -495,11 +495,13 @@ public class LoaiTrangThaiBatThuong : IDisposable
 	}
 
 	// wrapper tương thích cho callback hết hạn hiệu ứng.
-	public void 时间结束事件1(object source, ElapsedEventArgs e) => HandleStatusExpiration(source, e);
+	// wrapper tương thích: xử lý timer hết hạn trạng thái bất thường.
+	public void 时间结束事件1(object timerSource, ElapsedEventArgs timerEvent) => HandleStatusExpiration(timerSource, timerEvent);
 	// wrapper tương thích cho dọn trạng thái đã hết hạn.
 	public void 时间结束事件() => ClearExpiredStatus();
 	// wrapper tương thích cho nhịp giảm MP định kỳ.
-	public void yczt_Elapsed蓝(object sender, ElapsedEventArgs e) => HandleManaDrainTick(sender, e);
+	// wrapper tương thích: xử lý tick trừ nội lực theo timer trạng thái.
+	public void yczt_Elapsed蓝(object timerSource, ElapsedEventArgs timerEvent) => HandleManaDrainTick(timerSource, timerEvent);
 	// wrapper tương thích cho áp dụng status có chu kỳ.
 	public void 状态效果(int statusId, int enabled, int statusAmount, int duration, int tickInterval) => ApplyStatusEffect(statusId, enabled, statusAmount, duration, tickInterval);
 	// wrapper tương thích cho áp dụng status cơ bản.

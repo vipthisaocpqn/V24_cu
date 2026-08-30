@@ -254,7 +254,8 @@ public class LoaiTrangThaiBatThuongCuaThanNu : IDisposable
 	}
 
 	// wrapper tương thích cho timer hết hạn trạng thái Thần Nữ.
-	public void 神女时间结束事件(object source, ElapsedEventArgs e) => HandleGoddessStatusExpiration(source, e);
+	// wrapper tương thích: xử lý timer hết hạn trạng thái thần nữ.
+	public void 神女时间结束事件(object timerSource, ElapsedEventArgs timerEvent) => HandleGoddessStatusExpiration(timerSource, timerEvent);
 	// wrapper tương thích cho dọn trạng thái Thần Nữ.
 	public void 时间结束事件() => ClearGoddessStatus();
 	// wrapper tương thích cho hiệu ứng trạng thái Thần Nữ.

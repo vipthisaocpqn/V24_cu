@@ -1015,13 +1015,17 @@ public class Wedding : IDisposable
 	// Chinese wrapper tương thích cho kiểm tra trạng thái online.
 	public bool 是否在线() => IsOnline();
 	// Chinese wrapper tương thích cho kết thúc toàn bộ lễ cưới.
-	public void 整场时间结束事件(object source, ElapsedEventArgs e) => EndWedding(source, e);
+	// wrapper tương thích: kết thúc toàn bộ thời gian nghi lễ cưới.
+	public void 整场时间结束事件(object timerSource, ElapsedEventArgs timerEvent) => EndWedding(timerSource, timerEvent);
 	// Chinese wrapper tương thích cho timer chuẩn bị lễ cưới.
-	public void 准备时间结束事件(object source, ElapsedEventArgs e) => HandlePreparationTimeout(source, e);
+	// wrapper tương thích: xử lý hết thời gian chuẩn bị nghi lễ.
+	public void 准备时间结束事件(object timerSource, ElapsedEventArgs timerEvent) => HandlePreparationTimeout(timerSource, timerEvent);
 	// Chinese wrapper tương thích cho timer bắt đầu lễ cưới.
-	public void 开始时间结束事件(object source, ElapsedEventArgs e) => HandleStartTimeout(source, e);
+	// wrapper tương thích: xử lý hết thời gian bắt đầu nghi lễ.
+	public void 开始时间结束事件(object timerSource, ElapsedEventArgs timerEvent) => HandleStartTimeout(timerSource, timerEvent);
 	// Chinese wrapper tương thích cho timer cô dâu tiến vào.
-	public void _bride入场时间结束事件(object source, ElapsedEventArgs e) => HandleBrideEntranceTimeout(source, e);
+	// wrapper tương thích: xử lý hết thời gian cô dâu tiến lễ.
+	public void _bride入场时间结束事件(object timerSource, ElapsedEventArgs timerEvent) => HandleBrideEntranceTimeout(timerSource, timerEvent);
 	// Chinese wrapper tương thích cho timer phát biểu.
 	public void 致辞时间结束事件(object source, ElapsedEventArgs e) => HandleSpeechTimeout(source, e);
 	// Chinese wrapper tương thích cho timer hỏi chú rể.

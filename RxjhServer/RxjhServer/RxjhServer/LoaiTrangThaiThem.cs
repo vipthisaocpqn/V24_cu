@@ -1980,9 +1980,11 @@ public class LoaiTrangThaiThem : IDisposable
 	}
 
 	// wrapper tương thích cho timer 2 của trạng thái bổ sung.
-	public void 时间结束事件2(object source, ElapsedEventArgs e) => HandleAdditionalStatusTimer2(source, e);
+	// wrapper tương thích: xử lý timer trạng thái cộng thêm số 2.
+	public void 时间结束事件2(object timerSource, ElapsedEventArgs timerEvent) => HandleAdditionalStatusTimer2(timerSource, timerEvent);
 	// wrapper tương thích cho timer 3 của trạng thái bổ sung.
-	public void 时间结束事件3(object source, ElapsedEventArgs e) => HandleAdditionalStatusTimer3(source, e);
+	// wrapper tương thích: xử lý timer trạng thái cộng thêm số 3.
+	public void 时间结束事件3(object timerSource, ElapsedEventArgs timerEvent) => HandleAdditionalStatusTimer3(timerSource, timerEvent);
 	// wrapper tương thích cho dọn trạng thái bổ sung.
 	public void 时间结束事件() => ClearAdditionalStatus();
 }
