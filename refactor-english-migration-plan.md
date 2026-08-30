@@ -5414,6 +5414,11 @@ Exit criteria:
 - Scope: added 12 English aliases for wedding preparation, ceremony phases, guest thanks and end timers, and migrated internal timer operations to them.
 - Compatibility: preserved Chinese timer fields and event callbacks; intervals, lifecycle, map state, packet behavior, SQL/schema and Lua exports are unchanged.
 - Verification: readonly assignment collision was corrected to retain the original field initialization; final type/recursion/collision audit and paired builds passed.
+### GS Wedding event state canonicalization II
+
+- Scope: canonicalized private venue, preparation deadline, preparation stage value and ceremony start-time references to English state properties.
+- Compatibility: preserved original private storage and all event timing, log text, map state, packet behavior, SQL/schema and Lua surfaces.
+- Verification: readonly initialization boundaries and property recursion/type checks passed with paired Debug|x86 builds.
 ### GS shop cooldown caller migration I
 
 - Scope: migrated nine internal shop and treasure-store cooldown callers to `LastShopUseTime` and `LastTreasureItemUseTime`.

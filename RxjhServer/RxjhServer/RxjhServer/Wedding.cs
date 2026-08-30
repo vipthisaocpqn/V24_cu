@@ -20,6 +20,17 @@ public class Wedding : IDisposable
 
 	private int kssjint;
 
+	// Nghiệp vụ: tên địa điểm lễ cưới dùng cho log và thông báo vận hành.
+	private string VenueName => 婚宴厅名;
+	// Nghiệp vụ: thời điểm bắt đầu phiên cưới để tính thời lượng chuẩn bị.
+	private DateTime CeremonyStartTime { get => kssj; }
+	// Nghiệp vụ: thời điểm kết thúc giai đoạn chuẩn bị nghi lễ.
+	private DateTime PreparationDeadline { get => kssjgj; set => kssjgj = value; }
+	// Nghiệp vụ: lưu giá trị đếm ngược hiện tại của giai đoạn chuẩn bị.
+	private int PreparationStageValue { get => kssjint; set => kssjint = value; }
+	// Nghiệp vụ: thời điểm kết thúc toàn bộ phiên cưới.
+	private DateTime CeremonyEndTime { get => 整场结束时间; }
+
 	public int FLD_MAP;
 
 	public int 婚礼模式;
@@ -163,7 +174,7 @@ public class Wedding : IDisposable
 			{
 				World.婚礼list.TryRemove(FLD_MAP, out value2);
 			}
-			Form1.WriteLine(1, "[" + 婚宴厅名 + "]婚礼全部结束[" + 新郎.UserName + "][ " + 新娘.UserName + "]");
+			Form1.WriteLine(1, "[" + VenueName + "]婚礼全部结束[" + 新郎.UserName + "][ " + 新娘.UserName + "]");
 			Dispose();
 		}
 		catch
@@ -269,14 +280,14 @@ public class Wedding : IDisposable
 	{
 		try
 		{
-			int num = (int)kssj.Subtract(DateTime.Now).TotalSeconds;
+			int num = (int)CeremonyStartTime.Subtract(DateTime.Now).TotalSeconds;
 			if (num <= 0)
 			{
 				CeremonyStage = 1;
 			}
-			kssjint = num;
-			World.BroadcastSystemNotice((num + 59) / 60 + "分钟后," + 新郎.UserName + "和" + 新娘.UserName + "将举行隆重婚礼仪式。参加可用命令 !移动 " + 婚宴厅名, 6, "公告");
-			if (kssjint > 0)
+			PreparationStageValue = num;
+			World.BroadcastSystemNotice((num + 59) / 60 + "分钟后," + 新郎.UserName + "和" + 新娘.UserName + "将举行隆重婚礼仪式。参加可用命令 !移动 " + VenueName, 6, "公告");
+			if (PreparationStageValue > 0)
 			{
 				return;
 			}
@@ -343,7 +354,7 @@ public class Wedding : IDisposable
 	{
 		try
 		{
-			if ((int)kssjgj.Subtract(DateTime.Now).TotalSeconds > 0)
+			if ((int)PreparationDeadline.Subtract(DateTime.Now).TotalSeconds > 0)
 			{
 				return;
 			}
@@ -397,7 +408,7 @@ public class Wedding : IDisposable
 	{
 		try
 		{
-			if ((int)kssjgj.Subtract(DateTime.Now).TotalSeconds > 0)
+			if ((int)PreparationDeadline.Subtract(DateTime.Now).TotalSeconds > 0)
 			{
 				return;
 			}
@@ -442,7 +453,7 @@ public class Wedding : IDisposable
 	{
 		try
 		{
-			if ((int)kssjgj.Subtract(DateTime.Now).TotalSeconds > 0)
+			if ((int)PreparationDeadline.Subtract(DateTime.Now).TotalSeconds > 0)
 			{
 				return;
 			}
@@ -540,7 +551,7 @@ public class Wedding : IDisposable
 			}
 			else
 			{
-				if ((int)kssjgj.Subtract(DateTime.Now).TotalSeconds > 0)
+				if ((int)PreparationDeadline.Subtract(DateTime.Now).TotalSeconds > 0)
 				{
 					return;
 				}
@@ -666,7 +677,7 @@ public class Wedding : IDisposable
 			}
 			else
 			{
-				if ((int)kssjgj.Subtract(DateTime.Now).TotalSeconds > 0)
+				if ((int)PreparationDeadline.Subtract(DateTime.Now).TotalSeconds > 0)
 				{
 					return;
 				}
@@ -721,7 +732,7 @@ public class Wedding : IDisposable
 	{
 		try
 		{
-			if ((int)kssjgj.Subtract(DateTime.Now).TotalSeconds > 0)
+			if ((int)PreparationDeadline.Subtract(DateTime.Now).TotalSeconds > 0)
 			{
 				return;
 			}
@@ -766,7 +777,7 @@ public class Wedding : IDisposable
 	{
 		try
 		{
-			if ((int)kssjgj.Subtract(DateTime.Now).TotalSeconds > 0)
+			if ((int)PreparationDeadline.Subtract(DateTime.Now).TotalSeconds > 0)
 			{
 				return;
 			}
@@ -811,7 +822,7 @@ public class Wedding : IDisposable
 	{
 		try
 		{
-			if ((int)kssjgj.Subtract(DateTime.Now).TotalSeconds > 0)
+			if ((int)PreparationDeadline.Subtract(DateTime.Now).TotalSeconds > 0)
 			{
 				return;
 			}
@@ -862,7 +873,7 @@ public class Wedding : IDisposable
 	{
 		try
 		{
-			if ((int)kssjgj.Subtract(DateTime.Now).TotalSeconds > 0)
+			if ((int)PreparationDeadline.Subtract(DateTime.Now).TotalSeconds > 0)
 			{
 				return;
 			}
@@ -896,7 +907,7 @@ public class Wedding : IDisposable
 	{
 		try
 		{
-			if ((int)kssjgj.Subtract(DateTime.Now).TotalSeconds <= 0)
+			if ((int)PreparationDeadline.Subtract(DateTime.Now).TotalSeconds <= 0)
 			{
 				CeremonyStage = 11;
 				CeremonyEndTimer2.Enabled = false;
