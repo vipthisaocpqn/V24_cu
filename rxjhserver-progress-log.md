@@ -2689,3 +2689,4 @@ GS blood guild-war and martial blood-war timer state canonicalization I: renamed
 GS Wedding timer state canonicalization I: renamed 12 internal ceremony timer fields to English, preserved Chinese callbacks/messages and existing English properties; paired GS/LS Debug|x86 builds passed.
 GS siege-war and field-boss state canonicalization I: renamed siege deadlines/start state and field-boss times/timers/monster collection; preserved Chinese APIs and paired GS/LS Debug|x86 builds passed.
 GS NetState connection-mode backing state canonicalization I: renamed four GS connection-mode/account backing fields to English; preserved Chinese properties, LoginServer commands and paired GS/LS Debug|x86 builds passed.
+GS NetState authentication and hand-off state canonicalization I: moved five GS connection state values to private English storage; retained Chinese compatibility properties and paired GS/LS Debug|x86 builds passed.

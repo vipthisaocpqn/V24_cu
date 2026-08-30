@@ -5535,6 +5535,11 @@ Exit criteria:
 - Scope: renamed four internal `NetState` backing fields for offline training, bot, cloud training and bound account to English; migrated their property accessors without changing connection behavior.
 - Compatibility: retained Chinese properties and LoginServer command strings, packet/protocol layout, SQL/schema and Lua exports.
 - Verification: audited property-to-field mapping, wrapper direction, recursion, caller residue and paired Debug|x86 builds.
+### GS NetState authentication and hand-off state canonicalization I
+
+- Scope: moved five connection state values (login start time, online, authenticated, server switching and version verified) to private English storage and migrated English canonical properties to use it.
+- Compatibility: retained Chinese public property names as explicit `wrapper tương thích`; preserved LoginServer commands, packet/protocol layout, SQL/schema and Lua exports.
+- Verification: audited wrapper direction, recursion, property callers, reflection-sensitive protocol surfaces and paired Debug|x86 builds.
 ### GS blood guild-war and martial blood-war timer state canonicalization I
 
 - Scope: renamed preparation/battle timers and deadlines in `帮派战_血战`; renamed preparation, round, break and end timers/deadlines in `武林血战`, with Vietnamese comments beside every new English field.

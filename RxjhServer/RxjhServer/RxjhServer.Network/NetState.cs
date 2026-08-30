@@ -11,36 +11,46 @@ public class NetState : IDisposable
 
 	public byte[] g_cur_key = new byte[8] { 54, 50, 51, 203, 80, 71, 40, 233 };
 
-	public DateTime 登陆sj = DateTime.Now;
+	private DateTime _loginStartTime = DateTime.Now;
+	// wrapper tương thích cho thời điểm bắt đầu đăng nhập legacy.
+	public DateTime 登陆sj { get => _loginStartTime; set => _loginStartTime = value; }
 	// Nghiệp vụ: thời điểm client bắt đầu quy trình đăng nhập để kiểm soát timeout.
-	public DateTime LoginStartTime { get => 登陆sj; set => 登陆sj = value; }
+	public DateTime LoginStartTime { get => _loginStartTime; set => _loginStartTime = value; }
 
 	public DateTime Ljtime = DateTime.Now;
 	// Nghiệp vụ: thời điểm hoạt động gần nhất dùng cho kiểm soát timeout kết nối GS.
 	public DateTime LastActivityTime { get => Ljtime; set => Ljtime = value; }
 
-	public bool 在线;
+	private bool _isOnline;
+	// wrapper tương thích cho cờ online legacy.
+	public bool 在线 { get => _isOnline; set => _isOnline = value; }
 	// Nghiệp vụ: xác định kết nối client đang được ghi nhận online.
-	public bool IsOnline { get => 在线; set => 在线 = value; }
+	public bool IsOnline { get => _isOnline; set => _isOnline = value; }
 
-	public bool 登陆;
+	private bool _isAuthenticated;
+	// wrapper tương thích cho cờ xác thực đăng nhập legacy.
+	public bool 登陆 { get => _isAuthenticated; set => _isAuthenticated = value; }
 	// Nghiệp vụ: xác định client đã hoàn tất xác thực đăng nhập.
-	public bool IsAuthenticated { get => 登陆; set => 登陆 = value; }
+	public bool IsAuthenticated { get => _isAuthenticated; set => _isAuthenticated = value; }
 
-	public bool 换线中;
+	private bool _isServerSwitching;
+	// wrapper tương thích cho cờ chuyển server legacy.
+	public bool 换线中 { get => _isServerSwitching; set => _isServerSwitching = value; }
 
 	// Nghiệp vụ: xác định kết nối client đang ở trạng thái hand-off chuyển server.
 	public bool IsServerSwitching
 	{
-		get => 换线中;
-		set => 换线中 = value;
+		get => _isServerSwitching;
+		set => _isServerSwitching = value;
 	}
 
 	private ClientInfo CInfo;
 
-	public bool 版本验证;
+	private bool _isVersionVerified;
+	// wrapper tương thích cho cờ xác thực phiên bản legacy.
+	public bool 版本验证 { get => _isVersionVerified; set => _isVersionVerified = value; }
 	// Nghiệp vụ: xác định client đã vượt qua bước kiểm tra phiên bản.
-	public bool IsVersionVerified { get => 版本验证; set => 版本验证 = value; }
+	public bool IsVersionVerified { get => _isVersionVerified; set => _isVersionVerified = value; }
 
 	private Players _Player;
 
