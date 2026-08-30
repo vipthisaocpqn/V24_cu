@@ -276,6 +276,7 @@ namespace loginServer
 		public ParameterizedThreadStart MagicMonsterAttackVariant3Starter { get => _startMagicMonsterAttack3; set => _startMagicMonsterAttack3 = value; }
 
 
+		// wrapper tương thích cho tài khoản liên kết phiên legacy.
 		public string 绑定账号
 		{
 			get
@@ -288,6 +289,7 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích cho trạng thái luyện công offline legacy.
 		public string 离线挂机
 		{
 			get
@@ -300,6 +302,7 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích cho cờ hand-off chuyển server legacy.
 		public int 换线中
 		{
 			get

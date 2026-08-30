@@ -2790,3 +2790,4 @@ GS equipment-set and newbie-safe-zone canonicalization I: migrated 28 callers th
 GS equipment-effects and siege-buff caller canonicalization I: migrated 21 callers through correct overload bridges; preserved packet values and paired builds passed.
 GS wedding session-state caller canonicalization I: migrated 25 callers to `ClearWalkingState`/`IsOnline`; preserved wedding state behavior and paired builds passed.
 LoginServer attack-thread compatibility comment audit I: normalized wrapper comments for 18 legacy attack-thread properties; no runtime symbols changed and paired builds passed.
+LoginServer hand-off state wrapper comment audit I: documented three Chinese session-state wrappers with required compatibility wording; no runtime symbols changed and paired builds passed.

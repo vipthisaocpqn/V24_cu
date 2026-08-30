@@ -6106,3 +6106,8 @@ Exit criteria:
 - Scope: normalized required `wrapper tương thích` comments for 18 legacy Chinese attack-thread properties covering physical/magic player and monster workers and variants.
 - Compatibility: changed comments only; preserved English aliases, backing fields, thread/delegate types, socket/session behavior, inter-server commands, packet payloads, SQL/schema and Lua exports.
 - Verification: audited English-to-backing-field pairing and wrapper direction; paired GS/LS Debug|x86 builds passed.
+### LoginServer hand-off state wrapper comment audit I
+
+- Scope: documented three legacy Chinese session-state properties: bound account, offline training state and server-switching flag.
+- Compatibility: comments only; preserved English aliases, backing fields, types, hand-off logic, socket/session behavior, inter-server commands, packet payloads, SQL/schema and Lua exports.
+- Verification: checked GS/LS state-name mapping and paired Debug|x86 builds passed.
