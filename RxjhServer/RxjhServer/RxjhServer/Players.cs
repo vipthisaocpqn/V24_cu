@@ -46945,7 +46945,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							value63.DanhSachTrangThaiThem[401301].ClearAdditionalStatus();
 						}
-						魔法使用(value3.FLD_MP);
+						ConsumeManaForSkill(value3.FLD_MP);
 						LoaiTrangThaiThem value59 = new LoaiTrangThaiThem(value63, 180000 + (int)base.弓_回流真气, 武功ID, 0);
 						value63.DanhSachTrangThaiThem.TryAdd(武功ID, value59);
 						value63.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, 180000 + (int)base.弓_回流真气);
@@ -46961,7 +46961,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					value4.DanhSachTrangThaiThem[401301].ClearAdditionalStatus();
 				}
-				魔法使用(value3.FLD_MP);
+				ConsumeManaForSkill(value3.FLD_MP);
 				LoaiTrangThaiThem value60 = new LoaiTrangThaiThem(value4, 180000 + (int)base.弓_回流真气, 武功ID, 0);
 				value4.DanhSachTrangThaiThem.TryAdd(武功ID, value60);
 				value4.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, 180000 + (int)base.弓_回流真气);
@@ -46988,7 +46988,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							value64.DanhSachTrangThaiThem[401302].ClearAdditionalStatus();
 						}
-						魔法使用(value3.FLD_MP);
+						ConsumeManaForSkill(value3.FLD_MP);
 						LoaiTrangThaiThem value35 = new LoaiTrangThaiThem(value64, 180000 + (int)base.弓_回流真气, 武功ID, 0);
 						value64.DanhSachTrangThaiThem.TryAdd(武功ID, value35);
 						value64.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, 180000 + (int)base.弓_回流真气);
@@ -47004,7 +47004,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					value4.DanhSachTrangThaiThem[401302].ClearAdditionalStatus();
 				}
-				魔法使用(value3.FLD_MP);
+				ConsumeManaForSkill(value3.FLD_MP);
 				LoaiTrangThaiThem value36 = new LoaiTrangThaiThem(value4, 180000 + (int)base.弓_回流真气, 武功ID, 0);
 				value4.DanhSachTrangThaiThem.TryAdd(武功ID, value36);
 				value4.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, 180000 + (int)base.弓_回流真气);
@@ -47061,7 +47061,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							value65.DanhSachTrangThaiThem[401202].ClearAdditionalStatus();
 						}
-						魔法使用(value3.FLD_MP);
+						ConsumeManaForSkill(value3.FLD_MP);
 						LoaiTrangThaiThem value50 = new LoaiTrangThaiThem(value65, 18000 + (int)base.弓_回流真气, 武功ID, 0);
 						value65.DanhSachTrangThaiThem.TryAdd(武功ID, value50);
 						value65.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, 180000 + (int)base.弓_回流真气);
@@ -47079,7 +47079,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					value4.DanhSachTrangThaiThem[401202].ClearAdditionalStatus();
 				}
-				魔法使用(value3.FLD_MP);
+				ConsumeManaForSkill(value3.FLD_MP);
 				LoaiTrangThaiThem value51 = new LoaiTrangThaiThem(value4, 18000 + (int)base.弓_回流真气, 武功ID, 0);
 				value4.DanhSachTrangThaiThem.TryAdd(武功ID, value51);
 				value4.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, 180000 + (int)base.弓_回流真气);
@@ -47108,7 +47108,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							value66.DanhSachTrangThaiThem[401203].ClearAdditionalStatus();
 						}
-						魔法使用(value3.FLD_MP);
+						ConsumeManaForSkill(value3.FLD_MP);
 						LoaiTrangThaiThem value14 = new LoaiTrangThaiThem(value66, 180000 + (int)base.弓_回流真气, 武功ID, 0);
 						value66.DanhSachTrangThaiThem.TryAdd(武功ID, value14);
 						value66.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, 180000 + (int)base.弓_回流真气);
@@ -47126,7 +47126,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					value4.DanhSachTrangThaiThem[401203].ClearAdditionalStatus();
 				}
-				魔法使用(value3.FLD_MP);
+				ConsumeManaForSkill(value3.FLD_MP);
 				LoaiTrangThaiThem value15 = new LoaiTrangThaiThem(value4, 180000 + (int)base.弓_回流真气, 武功ID, 0);
 				value4.DanhSachTrangThaiThem.TryAdd(武功ID, value15);
 				value4.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, 180000 + (int)base.弓_回流真气);
@@ -47523,7 +47523,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			value4.CalculateCharacterEquipmentData();
 			value4.UpdateSkillsAndStatus();
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			UpdateHealthManaSp();
 			break;
 		}
@@ -47558,7 +47558,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		case 4006101:
 			if (base.ID_ToanServerCuaNhanVat == 人物ID)
 			{
-				魔法使用(value3.FLD_MP);
+				ConsumeManaForSkill(value3.FLD_MP);
 				SendPlayerAttackData(this, 人物ID, 武功ID, 1, 126, base.HP_NhanVat, 0, 0);
 				if (base.NhanVat_AP < base.NhanVatToiDa_AP)
 				{
@@ -47568,7 +47568,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			break;
 		case 6002101:
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			if (人物ID == base.ID_ToanServerCuaNhanVat)
 			{
 				SendSystemMessage("只能对别人施放");
@@ -47606,7 +47606,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			break;
 		case 6002102:
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			if (人物ID == base.ID_ToanServerCuaNhanVat)
 			{
 				SendSystemMessage("只能对别人施放");
@@ -79394,19 +79394,19 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				if (players.UserName == base.UserName)
 				{
 					num = 17;
-					发送组队数据(base.UserName, 2, 13, 0, 1);
+				SendPartyData(base.UserName, 2, 13, 0, 1);
 					return;
 				}
 				if (players.Config.PartyEnabled == 0)
 				{
 					num = 18;
-					发送组队数据(base.UserName, 2, 13, 0, 1);
+				SendPartyData(base.UserName, 2, 13, 0, 1);
 					return;
 				}
 				if (组队id == 0 && Math.Abs(base.Player_Level - players.Player_Level) > World.GioiHanCapKhiToDoi)
 				{
 					num = 19;
-					发送组队数据(base.UserName, 2, 6, 0, 1);
+				SendPartyData(base.UserName, 2, 6, 0, 1);
 					SendSystemMessage("等级相差" + World.GioiHanCapKhiToDoi + "级以上不能组队。");
 					return;
 				}
@@ -79429,14 +79429,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (value.离线队长.ID_ToanServerCuaNhanVat != base.ID_ToanServerCuaNhanVat)
 					{
 						num = 24;
-						发送组队数据(base.UserName, 2, 5, 0, 1);
+					SendPartyData(base.UserName, 2, 5, 0, 1);
 					}
 					else
 					{
 						if (Math.Abs(value.队伍级别 - players.Player_Level) > World.GioiHanCapKhiToDoi)
 						{
 							num = 25;
-							发送组队数据(base.UserName, 2, 6, 0, 1);
+						SendPartyData(base.UserName, 2, 6, 0, 1);
 							SendSystemMessage("当前队伍级别为" + value.队伍级别 + "级。", 50, "系统提示");
 							return;
 						}
@@ -79468,14 +79468,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				else
 				{
-					players.发送组队数据(base.UserName, 1, 1, value.道具分配规则, 0);
-					发送组队数据(base.UserName, 1, 1, value.道具分配规则, 1);
+					players.SendPartyData(base.UserName, 1, 1, value.道具分配规则, 0);
+					SendPartyData(base.UserName, 1, 1, value.道具分配规则, 1);
 				}
 			}
 			else
 			{
 				num = 28;
-				发送组队数据(base.UserName, 2, 13, 0, 1);
+				SendPartyData(base.UserName, 2, 13, 0, 1);
 			}
 		}
 		catch (Exception ex)

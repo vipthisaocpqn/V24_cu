@@ -5895,3 +5895,9 @@ Exit criteria:
 - Scope: migrated 20 additional callers: 15 movement-speed updates to `UpdateMovementSpeed` and 5 party packets to `SendPartyData`.
 - Compatibility: preserved movement/effect state, party packet arguments and ordering, Chinese implementations/wrappers, and all SQL/schema, protocol, packet and Lua surfaces.
 - Verification: audited exact 20-line diff, signatures, wrapper direction, recursion, overload/collision risks and paired Debug|x86 builds.
+
+### GS party and skill-mana caller canonicalization II
+
+- Scope: migrated 20 residual callers: 8 party packet calls to `SendPartyData` and 12 skill-MP calls to `ConsumeManaForSkill`.
+- Compatibility: preserved party arguments, MP values, processing order, Chinese implementations/wrappers, and all SQL/schema, protocol, packet and Lua surfaces.
+- Verification: audited exact 20-line diff, signatures, overload/collision risks, wrapper direction, recursion and paired Debug|x86 builds.

@@ -2753,3 +2753,4 @@ GS combat-state safety caller canonicalization I: added IsPoisonBlockedInSafeZon
 GS party packet caller canonicalization I: migrated 20 callers to SendPartyData; preserved party packet values and paired GS/LS Debug|x86 builds passed.
 GS movement-speed state caller canonicalization I: added UpdateMovementSpeed and migrated 20 callers; preserved state calculation and paired GS/LS Debug|x86 builds passed.
 GS movement-speed and party-state caller canonicalization II: migrated 20 additional callers (15 speed, 5 party); paired GS/LS Debug|x86 builds passed.
+GS party and skill-mana caller canonicalization II: migrated 20 residual callers (8 party, 12 skill-MP); paired GS/LS Debug|x86 builds passed.
