@@ -2582,3 +2582,4 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 \n+- GS DB drop/loot history API canonicalization I: completed; five implementations use English names with compatibility wrappers, safe callers were migrated, and paired Debug|x86 builds passed.
 \n+- GS DB account data API canonicalization II: completed; five account-data implementations now have English canonical names with Chinese wrappers, and paired Debug|x86 builds passed.
 \n+- GS DB shop/warehouse history API canonicalization I: completed; two transaction-history implementations use English names with Chinese wrappers, and paired Debug|x86 builds passed.
+\n+- GS DB currency/honor/login history API canonicalization I: completed; three implementations use English names with one-way Chinese wrappers, and paired Debug|x86 builds passed.

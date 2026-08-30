@@ -4996,3 +4996,9 @@ Exit criteria:
 - Scope: canonicalized the two DB transaction-history methods for shop and warehouse records.
 - Compatibility: retained Chinese APIs as explicit `wrapper tương thích`; SQL/table/column names, parameters, commands, packet data, schema and Lua exports are unchanged.
 - Verification: audited signatures, wrapper direction/recursion, overload/collision risk and SQL-literal invariance; paired Debug|x86 builds passed.
+
+### GS DB currency/honor/login history API canonicalization I
+
+- Scope: canonicalized three DB history methods for currency changes, honor changes and login records.
+- Compatibility: retained Chinese APIs as explicit `wrapper tương thích`; SQL/table/column names, parameters, commands, packet data, schema and Lua exports are unchanged.
+- Verification: audited signatures, wrapper direction/recursion, overload/collision risk and SQL-literal invariance; paired Debug|x86 builds passed.

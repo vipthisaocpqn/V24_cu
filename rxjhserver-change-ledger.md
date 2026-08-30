@@ -3043,3 +3043,4 @@ Purpose: line-level audit trail for every meaningful planning, environment, and 
 \n+- GS DB drop/loot history API canonicalization I: renamed five DB methods and migrated safe callers; retained Chinese wrappers and changed no SQL/schema, protocol or packet surface.
 \n+- GS DB account data API canonicalization II: renamed five account-data DB methods and retained one-way Chinese wrappers; stored procedures, SQL/schema, protocol and packet surfaces unchanged.
 \n+- GS DB shop/warehouse history API canonicalization I: renamed two DB transaction-history methods and retained one-way Chinese wrappers; SQL/schema, protocol and packet surfaces unchanged.
+\n+- GS DB currency/honor/login history API canonicalization I: renamed three DB history methods, retained Chinese wrappers, and changed no SQL/schema, protocol or packet surface.

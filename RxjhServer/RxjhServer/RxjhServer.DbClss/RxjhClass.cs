@@ -681,7 +681,8 @@ public class xxjhClass
 		RecordTreasureShopTransaction(userId, userName, itemId, transactionType, itemQuantity, goldAmount, regionId);
 	}
 
-	public static void 元宝记录(string 账号, string 名字, string 类型, string 来源, string 币种, int 数量, string 分区)
+	// Ghi lịch sử thay đổi tiền tệ của tài khoản vào GameLog.
+	public static void RecordCurrencyChange(string 账号, string 名字, string 类型, string 来源, string 币种, int 数量, string 分区)
 	{
 		if (World.LichSuCash == 1)
 		{
@@ -689,13 +690,19 @@ public class xxjhClass
 		}
 	}
 
-	public static void 武勋记录(string 账号, string 名字, string 类型, string 来源, string 币种, int 数量, string 分区)
+	// Ghi lịch sử thay đổi võ huân của tài khoản vào GameLog.
+	public static void RecordHonorChange(string 账号, string 名字, string 类型, string 来源, string 币种, int 数量, string 分区)
 	{
 		if (World.LichSuVoCong == 1)
 		{
 			DBA.ExeSqlCommand($"INSExT  INTO  武勋记录  (账号,名字,类型,来源,币种,数量,分区)  VALUES  ('{账号}','{名字}','{类型}','{来源}','{币种}',{数量},'{分区}')", "GameLog");
 		}
 	}
+
+	// wrapper tương thích cho API Chinese ghi lịch sử tiền tệ.
+	public static void 元宝记录(string 账号, string 名字, string 类型, string 来源, string 币种, int 数量, string 分区) => RecordCurrencyChange(账号, 名字, 类型, 来源, 币种, 数量, 分区);
+	// wrapper tương thích cho API Chinese ghi lịch sử võ huân.
+	public static void 武勋记录(string 账号, string 名字, string 类型, string 来源, string 币种, int 数量, string 分区) => RecordHonorChange(账号, 名字, 类型, 来源, 币种, 数量, 分区);
 
 	public static void 写入充值排名(int id, string 账号, string 名称, string 排名, int 地图, int 坐标X, int 坐标Y, int 额度, string 分区)
 	{
@@ -707,7 +714,8 @@ public class xxjhClass
 		DBA.ExeSqlCommand(string.Format("UPDATE [充值排名] SET 账号 = '{1}',名称 = '{2}',额度 = {3} ,分区信息 = '{4}' WHExE 全局id = {0}", id, 账号, 名称, 额度, 分区));
 	}
 
-	public static void 登陆记录(string UserId, string UserName, string UserIp, string 类型, string 分区)
+	// Ghi lịch sử đăng nhập của tài khoản và địa chỉ IP vào GameLog.
+	public static void RecordLoginHistory(string UserId, string UserName, string UserIp, string 类型, string 分区)
 	{
 		if (World.LichSuDangNhap == 1)
 		{
@@ -729,6 +737,9 @@ public class xxjhClass
 			});
 		}
 	}
+
+	// wrapper tương thích cho API Chinese ghi lịch sử đăng nhập.
+	public static void 登陆记录(string UserId, string UserName, string UserIp, string 类型, string 分区) => RecordLoginHistory(UserId, UserName, UserIp, 类型, 分区);
 
 	public static void 物品记录(string UserId, string UserName, string ToUserId, string ToUserName, double 全局ID, int 物品ID, string 物品名, int 物品数量, string 物品属性, double 钱数, string 类型, string 分区)
 	{
