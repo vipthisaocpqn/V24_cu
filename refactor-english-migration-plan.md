@@ -5758,6 +5758,12 @@ Exit criteria:
 - Scope: migrated 22 additional `显示大字` callers in the player combat/event workflow to `DisplayLargeText`.
 - Compatibility: preserved opcode `35072`, message IDs, `Write4` order and payload; no SQL/schema, protocol command or Lua export changes.
 - Verification: confirmed 62 English callers, 31 remaining Chinese callers, one-way bridge direction and paired Debug|x86 builds.
+
+### GS large-text notification caller canonicalization IV
+
+- Scope: migrated 21 additional player combat/event callers from `显示大字` to `DisplayLargeText`.
+- Compatibility: preserved opcode `35072`, message IDs, `Write4` order and payload; no SQL/schema, protocol command or Lua export changes.
+- Verification: confirmed 83 English callers, 10 remaining Chinese callers, bridge direction and paired Debug|x86 builds.
 ### LoginServer ticket red-text state canonicalization I
 
 - Scope: introduced English canonical storage/property `TicketRedTextEnabled` and migrated all four LoginServer runtime callers.

@@ -46890,7 +46890,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								}
 								if ((double)new Random().Next(1, 100) < num18 && !value62.DanhSachTrangThaiThem.ContainsKey(700350))
 								{
-									value62.显示大字(value62.ID_ToanServerCuaNhanVat, 350);
+									value62.DisplayLargeText(value62.ID_ToanServerCuaNhanVat, 350);
 									value62.ApplyStatusEffect(BitConverter.GetBytes(700350), 1, 363000);
 									LoaiTrangThaiThem value30 = new LoaiTrangThaiThem(value62, 363000, 700350, 0);
 									value62.TangThemHoThe = num17;
@@ -47576,12 +47576,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			if ((double)xNG.Next(1, 100) <= value4.神女抗击身法)
 			{
-				value4.显示大字(value4.ID_ToanServerCuaNhanVat, 582);
+				value4.DisplayLargeText(value4.ID_ToanServerCuaNhanVat, 582);
 				break;
 			}
 			if ((double)xNG.Next(1, 100) <= value4.剑百毒不侵)
 			{
-				value4.显示大字(value4.ID_ToanServerCuaNhanVat, 571);
+				value4.DisplayLargeText(value4.ID_ToanServerCuaNhanVat, 571);
 				break;
 			}
 			if ((double)xNG.Next(1, 100) <= 60.0 + base.神女黑花集中)
@@ -47614,12 +47614,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			if ((double)xNG.Next(1, 100) <= value4.神女抗击身法)
 			{
-				value4.显示大字(value4.ID_ToanServerCuaNhanVat, 582);
+				value4.DisplayLargeText(value4.ID_ToanServerCuaNhanVat, 582);
 				break;
 			}
 			if ((double)xNG.Next(1, 100) <= value4.剑百毒不侵)
 			{
-				value4.显示大字(value4.ID_ToanServerCuaNhanVat, 571);
+				value4.DisplayLargeText(value4.ID_ToanServerCuaNhanVat, 571);
 				break;
 			}
 			if ((double)xNG.Next(1, 100) <= 60.0 + base.神女黑花集中)
@@ -47799,12 +47799,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			if ((double)xNG.Next(1, 100) <= value4.神女抗击身法)
 			{
-				value4.显示大字(value4.ID_ToanServerCuaNhanVat, 582);
+				value4.DisplayLargeText(value4.ID_ToanServerCuaNhanVat, 582);
 				break;
 			}
 			if ((double)xNG.Next(1, 100) <= value4.剑百毒不侵)
 			{
-				value4.显示大字(value4.ID_ToanServerCuaNhanVat, 571);
+				value4.DisplayLargeText(value4.ID_ToanServerCuaNhanVat, 571);
 				break;
 			}
 			if ((double)xNG.Next(1, 100) <= 60.0 + base.神女黑花集中)
@@ -47840,12 +47840,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			if ((double)xNG.Next(1, 100) <= value4.神女抗击身法)
 			{
-				value4.显示大字(value4.ID_ToanServerCuaNhanVat, 582);
+				value4.DisplayLargeText(value4.ID_ToanServerCuaNhanVat, 582);
 				break;
 			}
 			if ((double)xNG.Next(1, 100) <= value4.剑百毒不侵)
 			{
-				value4.显示大字(value4.ID_ToanServerCuaNhanVat, 571);
+				value4.DisplayLargeText(value4.ID_ToanServerCuaNhanVat, 571);
 				break;
 			}
 			if ((double)xNG.Next(1, 100) <= 60.0 + base.神女黑花集中)
@@ -47932,12 +47932,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			if ((double)xNG.Next(1, 100) <= value4.神女抗击身法)
 			{
-				value4.显示大字(value4.ID_ToanServerCuaNhanVat, 582);
+				value4.DisplayLargeText(value4.ID_ToanServerCuaNhanVat, 582);
 				break;
 			}
 			if ((double)xNG.Next(1, 100) <= value4.剑百毒不侵)
 			{
-				value4.显示大字(value4.ID_ToanServerCuaNhanVat, 571);
+				value4.DisplayLargeText(value4.ID_ToanServerCuaNhanVat, 571);
 				break;
 			}
 			if ((double)xNG.Next(1, 100) <= 60.0 + base.神女黑花集中)
@@ -47974,12 +47974,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			if ((double)xNG.Next(1, 100) <= value4.神女抗击身法)
 			{
-				value4.显示大字(value4.ID_ToanServerCuaNhanVat, 582);
+				value4.DisplayLargeText(value4.ID_ToanServerCuaNhanVat, 582);
 				break;
 			}
 			if ((double)xNG.Next(1, 100) <= value4.剑百毒不侵)
 			{
-				value4.显示大字(value4.ID_ToanServerCuaNhanVat, 571);
+				value4.DisplayLargeText(value4.ID_ToanServerCuaNhanVat, 571);
 				break;
 			}
 			if ((double)xNG.Next(1, 100) <= 60.0 + base.神女黑花集中)
@@ -48012,12 +48012,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			if ((double)xNG.Next(1, 100) <= value4.神女抗击身法)
 			{
-				value4.显示大字(value4.ID_ToanServerCuaNhanVat, 582);
+				value4.DisplayLargeText(value4.ID_ToanServerCuaNhanVat, 582);
 				break;
 			}
 			if ((double)xNG.Next(1, 100) <= value4.剑百毒不侵)
 			{
-				value4.显示大字(value4.ID_ToanServerCuaNhanVat, 571);
+				value4.DisplayLargeText(value4.ID_ToanServerCuaNhanVat, 571);
 				break;
 			}
 			if ((double)xNG.Next(1, 100) <= 60.0 + base.神女黑花集中)
@@ -48151,7 +48151,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				value4.ApplyStatusEffect(BitConverter.GetBytes(1008001174), 1, (int)num13);
 				value4.NhanVatThemToiDa_HP += 1000;
 				value4.UpdateHealthManaSp();
-				value4.显示大字(人物ID, 354);
+				value4.DisplayLargeText(人物ID, 354);
 				显示大字(人物ID, 354);
 			}
 			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
@@ -48194,7 +48194,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				value4.ApplyStatusEffect(BitConverter.GetBytes(1008001174), 1, (int)num);
 				value4.NhanVatThemToiDa_HP += 1000;
 				value4.UpdateHealthManaSp();
-				value4.显示大字(人物ID, 614);
+				value4.DisplayLargeText(人物ID, 614);
 				显示大字(人物ID, 614);
 			}
 			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
@@ -48503,11 +48503,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				显示大字(base.ID_ToanServerCuaNhanVat, 344);
 				if ((double)xNG.Next(1, 100) <= Playe.神女抗击身法)
 				{
-					Playe.显示大字(Playe.ID_ToanServerCuaNhanVat, 582);
+					Playe.DisplayLargeText(Playe.ID_ToanServerCuaNhanVat, 582);
 				}
 				else if ((double)xNG.Next(1, 100) <= Playe.剑百毒不侵)
 				{
-					Playe.显示大字(Playe.ID_ToanServerCuaNhanVat, 571);
+					Playe.DisplayLargeText(Playe.ID_ToanServerCuaNhanVat, 571);
 				}
 			else if (!Playe.HasBlazingSunStatus())
 				{
@@ -48568,11 +48568,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				显示大字(base.ID_ToanServerCuaNhanVat, 314);
 				if ((double)xNG.Next(1, 100) <= Playe.神女抗击身法)
 				{
-					Playe.显示大字(Playe.ID_ToanServerCuaNhanVat, 582);
+					Playe.DisplayLargeText(Playe.ID_ToanServerCuaNhanVat, 582);
 				}
 				else if ((double)xNG.Next(1, 100) <= Playe.剑百毒不侵)
 				{
-					Playe.显示大字(Playe.ID_ToanServerCuaNhanVat, 571);
+					Playe.DisplayLargeText(Playe.ID_ToanServerCuaNhanVat, 571);
 				}
 				else
 				{
