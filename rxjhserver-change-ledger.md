@@ -3163,3 +3163,4 @@ LoginServer player hand-off packet state canonicalization I: migrated hand-off p
 GS Players potion cooldown state canonicalization I: migrated potion-use cooldown storage and callers to English; preserved item IDs, gameplay timing, packet/protocol, SQL/schema and Lua surfaces.
 GS Players skill-list state canonicalization I: migrated two internal skill-list fields and callers to English; preserved combat behavior, packet/protocol, SQL/schema and Lua surfaces.
 GS Players crafting cost state canonicalization I: migrated crafting fee and Wuhuang currency state and callers to English; preserved item IDs, currency deductions, packet/protocol, SQL/schema and Lua surfaces.
+GS/LoginServer login-IP API alignment corrective fix: migrated the GS stored-procedure caller to English `UpdateLoginIp`; preserved Chinese wrapper, procedure name, SQL and arguments.

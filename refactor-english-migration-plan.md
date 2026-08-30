@@ -5600,6 +5600,11 @@ Exit criteria:
 - Scope: renamed internal crafting fee and Wuhuang currency state to `_craftFee` and `_craftCurrency`, migrating all crafting and upgrade callers.
 - Compatibility: preserved crafting packet methods, item IDs, currency semantics, SQL/schema and Lua exports.
 - Verification: audited exact-symbol residue, caller mapping, substring collisions, money/currency deduction paths and paired Debug|x86 builds.
+### GS/LoginServer login-IP API alignment corrective fix
+
+- Scope: moved the GS login-IP stored-procedure call to English `UpdateLoginIp` and retained the Chinese `wrapper tương thích`.
+- Compatibility: preserved stored procedure name, SQL behavior and login-IP arguments.
+- Verification: audited caller direction and paired GS/LS Debug|x86 builds.
 ### LoginServer ticket red-text state canonicalization I
 
 - Scope: introduced English canonical storage/property `TicketRedTextEnabled` and migrated all four LoginServer runtime callers.
