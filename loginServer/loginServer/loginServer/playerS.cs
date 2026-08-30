@@ -669,12 +669,12 @@ namespace loginServer
 		public void CompleteServerSwitch()
 		{
 			IsServerSwitching = 0;
-			if (RxjhClass.IsEquals(WorldID, "0"))
+			if (RxjhClass.IsEquals(WorldId, "0"))
 			{
-				RxjhClass.SetUserIdONLINE(UserId);
+				RxjhClass.SetUserIdONLINE(AccountId);
 				lock (World.Players)
 				{
-					World.Players.Remove(UserId);
+					World.Players.Remove(AccountId);
 				}
 			}
 			if (ServerSwitchTimer != null)
@@ -691,10 +691,10 @@ namespace loginServer
 		// Nghiệp vụ: xử lý timeout phiên đăng nhập và giải phóng trạng thái chờ.
 		public void HandleSessionTimeout(object source, ElapsedEventArgs e)
 		{
-			if (conn == 1)
+			if (ConnectionState == 1)
 			{
-				RxjhClass.SetUserIdONLINE(UserId);
-				World.Players.Remove(UserId);
+				RxjhClass.SetUserIdONLINE(AccountId);
+				World.Players.Remove(AccountId);
 			}
 			npcyd.Close();
 			npcyd.Dispose();
@@ -707,10 +707,10 @@ namespace loginServer
 		{
 			if (IsServerSwitching == 1)
 			{
-				RxjhClass.SetUserIdONLINE(UserId);
+				RxjhClass.SetUserIdONLINE(AccountId);
 				lock (World.Players)
 				{
-					World.Players.Remove(UserId);
+					World.Players.Remove(AccountId);
 				}
 			}
 			if (ServerSwitchTimer != null)

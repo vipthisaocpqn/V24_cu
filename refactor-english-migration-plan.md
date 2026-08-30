@@ -4756,3 +4756,9 @@ Exit criteria:
 - Scope: audited 20 related connection, login, hand-off, kick and broadcast methods across GS `Connect` and LoginServer command surfaces; migrated the GS packet dispatcher to `ApplyCharacterConfigurationCore` and normalized kick-handler locals.
 - Compatibility: Chinese command entrypoints remain one-way `wrapper tương thích`; LoginServer command strings, SQL/schema, packet payload/opcodes/lengths and Lua exports are unchanged.
 - Verification: checked caller direction, wrapper recursion, overloads, substring collisions and cross-server name parity; paired Debug|x86 builds are required before commit.
+
+### LoginServer hand-off state caller migration I
+
+- Scope: routed state reads in `CompleteServerSwitch`, `HandleSessionTimeout`, and `HandleServerSwitchTimeout` through English aliases (`WorldId`, `AccountId`, `ConnectionState`).
+- Compatibility: Chinese state properties and timeout wrappers remain unchanged; hand-off timing, account keys, SQL/schema, protocol strings and packet contracts are unchanged.
+- Verification: audited alias direction and wrapper recursion; paired GS/LoginServer Debug|x86 builds passed.
