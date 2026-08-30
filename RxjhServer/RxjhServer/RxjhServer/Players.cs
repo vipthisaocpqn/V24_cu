@@ -11680,10 +11680,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 	}
 
-	// Nghiệp vụ: cập nhật bonus của linh sủng vào chỉ số nhân vật.
-	public void UpdateCompanionPetBonus() { 更新灵宠宠物加成(); }
-
-	public void 更新灵宠宠物加成()
+	// Cập nhật bonus của linh sủng vào chỉ số nhân vật.
+	public void UpdateCompanionPetBonus()
 	{
 		if (人物灵兽.武功新[1, 3] != null)
 		{
@@ -11698,6 +11696,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			人物灵兽.FLD_追加百分比_命中 += 0.1;
 		}
 	}
+
+	// wrapper tương thích cho caller legacy cập nhật bonus linh sủng.
+	public void 更新灵宠宠物加成() => UpdateCompanionPetBonus();
 
 	public void 增加新宠物带时间(int 物品ID, int 位置, int 数量, int 使用天数)
 	{
@@ -11923,12 +11924,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
 	// Tính tổng công kích và sinh lực của nhóm đối với mục tiêu NPC.
 	// Nghiệp vụ: tính tổng công kích/HP của nhóm khi linh thú tham chiến.
-	public int CalculatePartyTotalAttackHealth(NpcClass npcTemp, int partyId)
+	// wrapper tương thích cho caller legacy tính tổng công kích/sinh lực nhóm.
+	public int 计算队伍总攻击血量(NpcClass npcTemp, int partyId)
 	{
-		return 计算队伍总攻击血量(npcTemp, partyId);
+		return CalculatePartyTotalAttackHealth(npcTemp, partyId);
 	}
 
-	public int 计算队伍总攻击血量(NpcClass npcTemp, int 组队ID)
+	// Tính tổng công kích và sinh lực của nhóm đối với mục tiêu NPC.
+	public int CalculatePartyTotalAttackHealth(NpcClass npcTemp, int 组队ID)
 	{
 		int num = 0;
 		try
@@ -11967,12 +11970,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
 	// Tính chỉ số công kích và sinh lực cá nhân đối với mục tiêu NPC.
 	// Nghiệp vụ: tính công kích/HP cá nhân từ trạng thái linh thú.
-	public int CalculatePersonalAttackHealth(NpcClass npcTemp)
+	// wrapper tương thích cho caller legacy tính công kích/sinh lực cá nhân.
+	public int 计算个人攻击血量(NpcClass npcTemp)
 	{
-		return 计算个人攻击血量(npcTemp);
+		return CalculatePersonalAttackHealth(npcTemp);
 	}
 
-	public int 计算个人攻击血量(NpcClass npcTemp)
+	// Tính chỉ số công kích và sinh lực cá nhân đối với mục tiêu NPC.
+	public int CalculatePersonalAttackHealth(NpcClass npcTemp)
 	{
 		int num = 0;
 		int result = 0;

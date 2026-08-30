@@ -2618,3 +2618,4 @@ GS equipment attribute workflow canonicalization I: inverted ten PlayersBes meth
 GS equipment workflow verification I: corrected legacy parameter-scope references after compiler audit; final GS/LS Debug|x86 builds passed and all targeted callers resolve to English APIs.
 GS crafting packet handler canonicalization II: canonicalized `HandleCraftAction`, retained the Chinese compatibility wrapper, preserved packet bytes and paired builds passed; batch remains in progress for related handlers.
 GS crafting packet handler canonicalization II completed: four additional disassembly/creation methods now use English implementations; Chinese wrappers and packet contracts preserved; paired builds passed.
+GS pet combat API canonicalization I: three pet/combat methods now use English implementations and Chinese compatibility wrappers; callers resolve to English; paired builds passed.

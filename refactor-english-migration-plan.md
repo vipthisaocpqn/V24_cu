@@ -5184,3 +5184,8 @@ Exit criteria:
 - Contract: packet offsets, hex payload, opcode, lengths and user-facing protocol strings are unchanged.
 - Verification: GS and LoginServer Debug|x86 builds pass; remaining disassembly/creation handlers stay pending for the same batch.
 - Completed: canonicalized the related disassembly validation/processing and crafted-item validation/creation methods; Chinese entrypoints are compatibility wrappers only.
+### GS pet combat API canonicalization I
+
+- Scope: canonicalized companion bonus and party/personal attack-health calculations into three English implementations; retained Chinese wrappers.
+- Compatibility: no combat packet, SQL, schema or inter-server protocol surface changed.
+- Verification: comments, wrapper direction/recursion, overload/collision and caller audit passed; paired Debug|x86 builds passed.
