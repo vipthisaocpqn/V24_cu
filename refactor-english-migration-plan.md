@@ -5545,6 +5545,11 @@ Exit criteria:
 - Scope: renamed three internal `SockClient` backing fields for server ID, running state and disposal state to English; preserved the existing English connection properties and packet methods.
 - Compatibility: preserved Chinese legacy methods/properties, inter-server command strings, frame/payload layout, SQL/schema and Lua exports.
 - Verification: audited property-to-field mapping, lifecycle callers, wrapper direction, overloads and paired Debug|x86 builds.
+### LoginServer World shout queue state canonicalization I
+
+- Scope: moved shout queue, shout sequence ID and shout queue limit storage to private English fields; retained English canonical properties for runtime callers.
+- Compatibility: retained Chinese names as explicit `wrapper tương thích`; preserved announcement commands, packet/protocol, SQL/schema and Lua exports.
+- Verification: audited property mapping, caller residue, wrapper direction, recursion and paired Debug|x86 builds.
 ### GS blood guild-war and martial blood-war timer state canonicalization I
 
 - Scope: renamed preparation/battle timers and deadlines in `帮派战_血战`; renamed preparation, round, break and end timers/deadlines in `武林血战`, with Vietnamese comments beside every new English field.

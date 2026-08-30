@@ -23,11 +23,14 @@ namespace loginServer
 
 		public static Queue Connect = Queue.Synchronized(new Queue());
 
-		public static Queue 狮子吼List = Queue.Synchronized(new Queue());
+		// Nghiệp vụ: lưu hàng đợi thông báo shout cần phát qua LoginServer.
+		private static Queue _lionRoarQueue = Queue.Synchronized(new Queue());
 
-		public static int 狮子吼ID = 0;
+		// Nghiệp vụ: sinh mã tuần tự cho thông báo shout.
+		private static int _lionRoarId = 0;
 
-		public static int 狮子吼最大数 = 100;
+		// Nghiệp vụ: giới hạn số thông báo shout được xử lý trong hàng đợi.
+		private static int _lionRoarMaxCount = 100;
 
 		public static Dictionary<string, DbClass> Db = new Dictionary<string, DbClass>();
 
@@ -119,11 +122,18 @@ namespace loginServer
 
 		public static string 服务器名;
 
+		// wrapper tương thích cho hàng đợi shout legacy.
+		public static Queue 狮子吼List { get => _lionRoarQueue; set => _lionRoarQueue = value; }
+		// wrapper tương thích cho mã shout legacy.
+		public static int 狮子吼ID { get => _lionRoarId; set => _lionRoarId = value; }
+		// wrapper tương thích cho giới hạn shout legacy.
+		public static int 狮子吼最大数 { get => _lionRoarMaxCount; set => _lionRoarMaxCount = value; }
+
 		// Nghiệp vụ: hàng đợi và mã định danh thông báo server shout.
-		public static Queue LionRoarQueue { get => 狮子吼List; set => 狮子吼List = value; }
-		public static int LionRoarId { get => 狮子吼ID; set => 狮子吼ID = value; }
+		public static Queue LionRoarQueue { get => _lionRoarQueue; set => _lionRoarQueue = value; }
+		public static int LionRoarId { get => _lionRoarId; set => _lionRoarId = value; }
 		// Nghiệp vụ: số lượng shout tối đa được phép trong phiên.
-		public static int LionRoarMaxCount { get => 狮子吼最大数; set => 狮子吼最大数 = value; }
+		public static int LionRoarMaxCount { get => _lionRoarMaxCount; set => _lionRoarMaxCount = value; }
 		// Nghiệp vụ: trạng thái và thông tin tuyến LoginServer.
 		public static string RegionLineId { get => 分区号; set => 分区号 = value; }
 		public static int IpBlockMode { get => 封IP; set => 封IP = value; }
@@ -155,7 +165,7 @@ namespace loginServer
 		// Nghiệp vụ: cổng đăng nhập game server phụ.
 		public static int SecondaryGameLoginPort { get => 游戏登陆服务器端口1; set => 游戏登陆服务器端口1 = value; }
 		// Nghiệp vụ: giới hạn số thông báo kiểu hét được phát trong hệ thống.
-		public static int LionRoarLimit { get => 狮子吼最大数; set => 狮子吼最大数 = value; }
+		public static int LionRoarLimit { get => _lionRoarMaxCount; set => _lionRoarMaxCount = value; }
 		// Nghiệp vụ: phiên bản cấu hình/protocol của LoginServer.
 		public static int ConfigurationVersion { get => ver; set => ver = value; }
 		// Nghiệp vụ: giới hạn số kết nối đồng thời tới cổng đăng nhập.
