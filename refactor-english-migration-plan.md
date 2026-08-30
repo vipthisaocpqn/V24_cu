@@ -5610,6 +5610,11 @@ Exit criteria:
 - Scope: migrated GS callers to English canonical DB APIs across guild emblem, drop, first-drop, box-opening, guild-war bet and role/mail paths; batch audit covered 20 related DB APIs.
 - Compatibility: retained Chinese DB methods as `wrapper tương thích`; preserved SQL/table/column names, stored procedures, parameters and Lua surfaces.
 - Verification: audited caller residue, wrapper direction, overloads, substring collisions and paired Debug|x86 builds.
+### GS Extreme Arena ranking model canonicalization I
+
+- Scope: added English canonical ranking properties and migrated arena ranking initializers and packet readers across 10 fields.
+- Compatibility: retained Chinese ranking properties as `wrapper tương thích`; preserved property types, packet order, widths, opcodes and Lua surfaces.
+- Verification: audited interface implementation, initializer mapping, substring collision (`GuildNameID`), property residue and paired Debug|x86 builds.
 ### LoginServer ticket red-text state canonicalization I
 
 - Scope: introduced English canonical storage/property `TicketRedTextEnabled` and migrated all four LoginServer runtime callers.

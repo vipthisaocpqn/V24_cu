@@ -382,23 +382,23 @@ internal class ExtremeArenaPacketFactory
 		using PacketDataWriteStream packetDataWriteStream = new PacketDataWriteStream();
 		for (int i = 0; i < rankings.Count; i++)
 		{
-			packetDataWriteStream.WriteString(rankings[i].称号, 15);
-			packetDataWriteStream.Write4(rankings[i].门派ID);
-			packetDataWriteStream.WriteString(rankings[i].门派, 15);
+			packetDataWriteStream.WriteString(rankings[i].Title, 15);
+			packetDataWriteStream.Write4(rankings[i].GuildId);
+			packetDataWriteStream.WriteString(rankings[i].GuildName, 15);
 			packetDataWriteStream.Write1(0);
 			packetDataWriteStream.Write1(0);
 			packetDataWriteStream.Write1(0);
-			packetDataWriteStream.Write1(rankings[i].势力);
+			packetDataWriteStream.Write1(rankings[i].Faction);
 			packetDataWriteStream.Write1(49);
-			packetDataWriteStream.Write1(rankings[i].转职);
-			packetDataWriteStream.Write1(rankings[i].职业);
+			packetDataWriteStream.Write1(rankings[i].AdvancementLevel);
+			packetDataWriteStream.Write1(rankings[i].Profession);
 			packetDataWriteStream.Write1(1);
 			packetDataWriteStream.Write1(222);
 			packetDataWriteStream.Write1(243);
 			packetDataWriteStream.Write1(1);
 			packetDataWriteStream.WriteString("", 9);
 			packetDataWriteStream.Write1(1);
-			packetDataWriteStream.Write1(rankings[i].性别);
+			packetDataWriteStream.Write1(rankings[i].Gender);
 			packetDataWriteStream.WriteString("", 16);
 			packetDataWriteStream.Write8(200303078L);
 			packetDataWriteStream.Write8(200503078L);
@@ -407,7 +407,7 @@ internal class ExtremeArenaPacketFactory
 			packetDataWriteStream.Write8(200200368L);
 			packetDataWriteStream.WriteString("", 24);
 			packetDataWriteStream.Write1(14);
-			packetDataWriteStream.Write4((rankings[i].性别 == 1) ? 16903191 : 26903191);
+			packetDataWriteStream.Write4((rankings[i].Gender == 1) ? 16903191 : 26903191);
 			packetDataWriteStream.WriteString("", 41);
 			packetDataWriteStream.Write1(8);
 			packetDataWriteStream.Write1(25);
@@ -416,7 +416,7 @@ internal class ExtremeArenaPacketFactory
 			packetDataWriteStream.Write4(8);
 			packetDataWriteStream.Write4(8);
 			packetDataWriteStream.WriteString("", 70);
-			packetDataWriteStream.Write4(rankings[i].排名);
+			packetDataWriteStream.Write4(rankings[i].Rank);
 			packetDataWriteStream.WriteString("", 83);
 		}
 		return GenerateFullPacket(packetDataWriteStream.GetPacketData(790, guid));
@@ -434,14 +434,14 @@ internal class ExtremeArenaPacketFactory
 		packetDataWriteStream.Write4(1);
 		for (int i = 0; i < rankings.Count; i++)
 		{
-			packetDataWriteStream.WriteString(rankings[i].称号, 15);
-			packetDataWriteStream.WriteString(rankings[i].门派, 15);
-			packetDataWriteStream.Write2(rankings[i].职业);
-			packetDataWriteStream.Write2(rankings[i].转职);
-			packetDataWriteStream.Write2(rankings[i].势力);
-			packetDataWriteStream.Write4(rankings[i].等级);
-			packetDataWriteStream.Write8(rankings[i].点数);
-			packetDataWriteStream.Write4(rankings[i].排名);
+			packetDataWriteStream.WriteString(rankings[i].Title, 15);
+			packetDataWriteStream.WriteString(rankings[i].GuildName, 15);
+			packetDataWriteStream.Write2(rankings[i].Profession);
+			packetDataWriteStream.Write2(rankings[i].AdvancementLevel);
+			packetDataWriteStream.Write2(rankings[i].Faction);
+			packetDataWriteStream.Write4(rankings[i].Level);
+			packetDataWriteStream.Write8(rankings[i].Points);
+			packetDataWriteStream.Write4(rankings[i].Rank);
 			packetDataWriteStream.Write4(0);
 		}
 		return GenerateFullPacket(packetDataWriteStream.GetPacketData(346, guid));

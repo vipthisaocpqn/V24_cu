@@ -2704,3 +2704,4 @@ GS Players skill-list state canonicalization I: migrated two internal skill list
 GS Players crafting cost state canonicalization I: migrated crafting fee and Wuhuang currency state plus all remaining callers to English; paired GS/LS Debug|x86 builds passed.
 GS/LoginServer login-IP API alignment corrective fix: GS now calls English `UpdateLoginIp`; Chinese compatibility wrapper and stored procedure preserved; paired builds passed.
 GS DB audit-log API caller canonicalization I: migrated 17 GS DB caller lines to English canonical APIs across 20 related APIs; Chinese wrappers and SQL surfaces preserved; paired builds passed.
+GS Extreme Arena ranking model canonicalization I: migrated ranking initializers and packet readers to 10 English canonical properties; Chinese compatibility accessors and packet layout preserved; paired builds passed.

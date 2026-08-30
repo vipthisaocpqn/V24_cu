@@ -897,16 +897,16 @@ internal class ExtremeArena : ICompetitionServeice
 				int 排名 = i + 1;
 				list2.Add(new ExtremeArenaxanking
 				{
-					排名 = 排名,
-					势力 = list[i].Player_Zx,
-					称号 = list[i].UserName,
-					等级 = list[i].Player_Level,
-					门派 = ((list[i].Id_BangHoi != 0) ? list[i].TenBangHoi : ""),
-					职业 = list[i].Player_Job,
-					点数 = list[i].ExtremeArenaPoints,
-					门派ID = list[i].Id_BangHoi,
-					转职 = list[i].Player_Job_leve,
-					性别 = list[i].Player_Sex
+					Rank = 排名,
+					Faction = list[i].Player_Zx,
+					Title = list[i].UserName,
+					Level = list[i].Player_Level,
+					GuildName = ((list[i].Id_BangHoi != 0) ? list[i].TenBangHoi : ""),
+					Profession = list[i].Player_Job,
+					Points = list[i].ExtremeArenaPoints,
+					GuildId = list[i].Id_BangHoi,
+					AdvancementLevel = list[i].Player_Job_leve,
+					Gender = list[i].Player_Sex
 				});
 			}
 			player.SendFullPacket(ExtremeArenaPacketFactory.SpTopThreeRankingPodium(player.ID_ToanServerCuaNhanVat, list2));
@@ -940,16 +940,16 @@ internal class ExtremeArena : ICompetitionServeice
 				{
 					list2.Add(new ExtremeArenaxanking
 					{
-						排名 = num,
-						势力 = list[i].Player_Zx,
-						称号 = list[i].UserName,
-						等级 = list[i].Player_Level,
-						门派 = ((list[i].Id_BangHoi != 0) ? list[i].TenBangHoi : ""),
-						职业 = list[i].Player_Job,
-						点数 = list[i].ExtremeArenaPoints,
-						门派ID = list[i].Id_BangHoi,
-						转职 = list[i].Player_Job_leve,
-						性别 = list[i].Player_Sex
+						Rank = num,
+						Faction = list[i].Player_Zx,
+						Title = list[i].UserName,
+						Level = list[i].Player_Level,
+						GuildName = ((list[i].Id_BangHoi != 0) ? list[i].TenBangHoi : ""),
+						Profession = list[i].Player_Job,
+						Points = list[i].ExtremeArenaPoints,
+						GuildId = list[i].Id_BangHoi,
+						AdvancementLevel = list[i].Player_Job_leve,
+						Gender = list[i].Player_Sex
 					});
 				}
 			}
