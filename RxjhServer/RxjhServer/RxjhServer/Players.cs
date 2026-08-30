@@ -3577,7 +3577,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 				}
 				UpdatePlayerData(this);
-				更新装备效果();
+				RecalculateEquipmentEffects();
 				CalculateCharacterEquipmentData();
 				UpdateSkillsAndStatus();
 				更新HP_MP_SP();
@@ -12460,7 +12460,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				CalculateCharacterEquipmentData();
 							BroadcastPlayerData();
 							UpdatePlayerData(this);
-				更新装备效果();
+				RecalculateEquipmentEffects();
 			}
 			else if (itmeDES.Contains("200级") && itmeDES2.Contains("200级") && itmeDES3.Contains("200级") && itmeDES4.Contains("200级") && itmeDES5.Contains("200级") && itmeDES6.Contains("200级") && itmeDES7.Contains("200级") && itmeDES8.Contains("200级") && itmeDES9.Contains("200级") && itmeDES10.Contains("200级") && itmeDES11.Contains("200级"))
 			{
@@ -12488,7 +12488,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				CalculateCharacterEquipmentData();
 							BroadcastPlayerData();
 							UpdatePlayerData(this);
-				更新装备效果();
+				RecalculateEquipmentEffects();
 			}
 			else if (DanhSachTrangThaiThem != null)
 			{
@@ -12719,7 +12719,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				int index = new Random().Next(0, list.Count);
 				随机披风 = list[index].FLD_PID;
 				SendSystemMessage("[" + ItmeClass.GetItemName((int)随机披风) + "]款式", 10, "百变披风");
-				更新装备效果();
+				RecalculateEquipmentEffects();
 			}
 		}
 		catch (Exception ex)
@@ -13591,7 +13591,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				UpdateSkillsAndStatus();
 				BroadcastPlayerData();
 							UpdatePlayerData(this);
-				更新装备效果();
+				RecalculateEquipmentEffects();
 			}
 		}
 		catch (Exception ex)
@@ -36440,7 +36440,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				更新HP_MP_SP();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
-				更新装备效果();
+				RecalculateEquipmentEffects();
 			}
 			else if (base.Player_Job_leve == 10)
 			{
@@ -36450,7 +36450,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				更新HP_MP_SP();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
-				更新装备效果();
+				RecalculateEquipmentEffects();
 			}
 			else if (base.Player_Job_leve == 11)
 			{
@@ -36460,7 +36460,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				更新HP_MP_SP();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
-				更新装备效果();
+				RecalculateEquipmentEffects();
 			}
 			else if (base.Player_Job_leve == 12)
 			{
@@ -36470,7 +36470,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				更新HP_MP_SP();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
-				更新装备效果();
+				RecalculateEquipmentEffects();
 			}
 			else
 			{
@@ -36480,7 +36480,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				更新HP_MP_SP();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
-				更新装备效果();
+				RecalculateEquipmentEffects();
 			}
 		}
 		else if (base.Player_Job == 9)
@@ -36493,7 +36493,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				更新HP_MP_SP();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
-				更新装备效果();
+				RecalculateEquipmentEffects();
 			}
 			else if (base.Player_Job_leve == 10)
 			{
@@ -36503,7 +36503,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				更新HP_MP_SP();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
-				更新装备效果();
+				RecalculateEquipmentEffects();
 			}
 			else if (base.Player_Job_leve == 11)
 			{
@@ -36513,7 +36513,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				更新HP_MP_SP();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
-				更新装备效果();
+				RecalculateEquipmentEffects();
 			}
 			else if (base.Player_Job_leve == 12)
 			{
@@ -36523,7 +36523,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				更新HP_MP_SP();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
-				更新装备效果();
+				RecalculateEquipmentEffects();
 			}
 			else
 			{
@@ -36533,7 +36533,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				更新HP_MP_SP();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
-				更新装备效果();
+				RecalculateEquipmentEffects();
 			}
 		}
 		else if (base.Player_Job == 11)
@@ -36546,7 +36546,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				更新HP_MP_SP();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
-				更新装备效果();
+				RecalculateEquipmentEffects();
 			}
 			else if (base.Player_Job_leve == 10)
 			{
@@ -36556,7 +36556,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				更新HP_MP_SP();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
-				更新装备效果();
+				RecalculateEquipmentEffects();
 			}
 			else if (base.Player_Job_leve == 11)
 			{
@@ -36566,7 +36566,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				更新HP_MP_SP();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
-				更新装备效果();
+				RecalculateEquipmentEffects();
 			}
 			else if (base.Player_Job_leve == 12)
 			{
@@ -36576,7 +36576,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				更新HP_MP_SP();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
-				更新装备效果();
+				RecalculateEquipmentEffects();
 			}
 			else
 			{
@@ -36586,7 +36586,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				更新HP_MP_SP();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
-				更新装备效果();
+				RecalculateEquipmentEffects();
 			}
 		}
 		else if (base.Player_Job == 12)
@@ -36599,7 +36599,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				更新HP_MP_SP();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
-				更新装备效果();
+				RecalculateEquipmentEffects();
 			}
 			else if (base.Player_Job_leve == 10)
 			{
@@ -36609,7 +36609,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				更新HP_MP_SP();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
-				更新装备效果();
+				RecalculateEquipmentEffects();
 			}
 			else if (base.Player_Job_leve == 11)
 			{
@@ -36619,7 +36619,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				更新HP_MP_SP();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
-				更新装备效果();
+				RecalculateEquipmentEffects();
 			}
 			else if (base.Player_Job_leve == 12)
 			{
@@ -36629,7 +36629,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				更新HP_MP_SP();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
-				更新装备效果();
+				RecalculateEquipmentEffects();
 			}
 			else
 			{
@@ -36639,7 +36639,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				更新HP_MP_SP();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
-				更新装备效果();
+				RecalculateEquipmentEffects();
 			}
 		}
 		else if (base.Player_Job == 13)
@@ -36652,7 +36652,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				更新HP_MP_SP();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
-				更新装备效果();
+				RecalculateEquipmentEffects();
 			}
 			else if (base.Player_Job_leve == 10)
 			{
@@ -36662,7 +36662,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				更新HP_MP_SP();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
-				更新装备效果();
+				RecalculateEquipmentEffects();
 			}
 			else if (base.Player_Job_leve == 11)
 			{
@@ -36672,7 +36672,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				更新HP_MP_SP();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
-				更新装备效果();
+				RecalculateEquipmentEffects();
 			}
 			else if (base.Player_Job_leve == 12)
 			{
@@ -36682,7 +36682,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				更新HP_MP_SP();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
-				更新装备效果();
+				RecalculateEquipmentEffects();
 			}
 			else
 			{
@@ -36692,7 +36692,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				更新HP_MP_SP();
 				UpdateMoneyAndWeight();
 				UpdateSkillsAndStatus();
-				更新装备效果();
+				RecalculateEquipmentEffects();
 			}
 		}
 		if (flag)
@@ -36779,7 +36779,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			更新HP_MP_SP();
 			UpdateMoneyAndWeight();
 			UpdateSkillsAndStatus();
-			更新装备效果();
+			RecalculateEquipmentEffects();
 			break;
 		case 9410:
 			Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 1), 0, TrangBiDaMacTrongO[15].物品_byte, 8, 4);
@@ -36788,7 +36788,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			更新HP_MP_SP();
 			UpdateMoneyAndWeight();
 			UpdateSkillsAndStatus();
-			更新装备效果();
+			RecalculateEquipmentEffects();
 			break;
 		}
 		InitializeEquippedItems();
@@ -36836,7 +36836,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			Buffer.BlockCopy(BitConverter.GetBytes(num), 0, TrangBiDaMacTrongO[0].物品_byte, 8, 4);
 			Buffer.BlockCopy(bytes, 0, TrangBiDaMacTrongO[0].物品_byte, 0, 8);
 			CalculateCharacterEquipmentData();
-			更新装备效果();
+			RecalculateEquipmentEffects();
 		}
 		InitializeEquippedItems();
 	}
@@ -37005,7 +37005,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 		}
 		CalculateCharacterEquipmentData();
-		更新装备效果();
+		RecalculateEquipmentEffects();
 		InitializeEquippedItems();
 	}
 
@@ -37301,7 +37301,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 		}
 		CalculateCharacterEquipmentData();
-		更新装备效果();
+		RecalculateEquipmentEffects();
 		InitializeEquippedItems();
 	}
 
@@ -37366,7 +37366,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			更新HP_MP_SP();
 			UpdateMoneyAndWeight();
 			UpdateSkillsAndStatus();
-			更新装备效果();
+			RecalculateEquipmentEffects();
 			break;
 		case 9418:
 			Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 1), 0, TrangBiDaMacTrongO[15].物品_byte, 8, 4);
@@ -37375,7 +37375,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			更新HP_MP_SP();
 			UpdateMoneyAndWeight();
 			UpdateSkillsAndStatus();
-			更新装备效果();
+			RecalculateEquipmentEffects();
 			break;
 		case 9419:
 			Buffer.BlockCopy(BitConverter.GetBytes(get物品ID + 1), 0, TrangBiDaMacTrongO[15].物品_byte, 8, 4);
@@ -37384,7 +37384,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			更新HP_MP_SP();
 			UpdateMoneyAndWeight();
 			UpdateSkillsAndStatus();
-			更新装备效果();
+			RecalculateEquipmentEffects();
 			break;
 		}
 		InitializeEquippedItems();
@@ -57610,7 +57610,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				InitializeEquippedItems();
 				UpdatePlayerData(this);
 				BroadcastPlayerData();
-				更新装备效果();
+				RecalculateEquipmentEffects();
 				CalculateCharacterEquipmentData();
 				UpdateSkillsAndStatus();
 				UpdateMoneyAndWeight();
@@ -58894,7 +58894,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				UpdatePlayerData(this);
 				BroadcastPlayerData();
-				更新装备效果();
+				RecalculateEquipmentEffects();
 				CalculateCharacterEquipmentData();
 				UpdateSkillsAndStatus();
 				UpdateMoneyAndWeight();
@@ -58967,7 +58967,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				UpdatePlayerData(this);
 				BroadcastPlayerData();
-				更新装备效果();
+				RecalculateEquipmentEffects();
 				CalculateCharacterEquipmentData();
 				UpdateSkillsAndStatus();
 				UpdateMoneyAndWeight();
@@ -59014,7 +59014,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				UpdatePlayerData(this);
 				BroadcastPlayerData();
-				更新装备效果();
+				RecalculateEquipmentEffects();
 				CalculateCharacterEquipmentData();
 				UpdateSkillsAndStatus();
 				UpdateMoneyAndWeight();
@@ -59095,7 +59095,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			UpdatePlayerData(this);
 			BroadcastPlayerData();
-			更新装备效果();
+			RecalculateEquipmentEffects();
 			CalculateCharacterEquipmentData();
 			UpdateSkillsAndStatus();
 			UpdateMoneyAndWeight();
@@ -59150,7 +59150,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			UpdatePlayerData(this);
 			BroadcastPlayerData();
-			更新装备效果();
+			RecalculateEquipmentEffects();
 			CalculateCharacterEquipmentData();
 			UpdateSkillsAndStatus();
 			UpdateMoneyAndWeight();
@@ -59181,7 +59181,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			UpdatePlayerData(this);
 			BroadcastPlayerData();
-			更新装备效果();
+			RecalculateEquipmentEffects();
 			CalculateCharacterEquipmentData();
 			UpdateSkillsAndStatus();
 			UpdateMoneyAndWeight();
@@ -59452,7 +59452,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			UpdatePlayerData(this);
 			BroadcastPlayerData();
-			更新装备效果();
+			RecalculateEquipmentEffects();
 			CalculateCharacterEquipmentData();
 			UpdateSkillsAndStatus();
 			UpdateMoneyAndWeight();
@@ -59490,7 +59490,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			UpdatePlayerData(this);
 			BroadcastPlayerData();
-			更新装备效果();
+			RecalculateEquipmentEffects();
 			CalculateCharacterEquipmentData();
 			UpdateSkillsAndStatus();
 			UpdateMoneyAndWeight();
@@ -59536,7 +59536,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			UpdatePlayerData(this);
 			BroadcastPlayerData();
-			更新装备效果();
+			RecalculateEquipmentEffects();
 			CalculateCharacterEquipmentData();
 			UpdateSkillsAndStatus();
 			UpdateMoneyAndWeight();
@@ -59622,7 +59622,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			UpdatePlayerData(this);
 			BroadcastPlayerData();
-			更新装备效果();
+			RecalculateEquipmentEffects();
 			CalculateCharacterEquipmentData();
 			UpdateSkillsAndStatus();
 			UpdateMoneyAndWeight();
@@ -59666,7 +59666,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			UpdatePlayerData(this);
 			BroadcastPlayerData();
-			更新装备效果();
+			RecalculateEquipmentEffects();
 			CalculateCharacterEquipmentData();
 			UpdateSkillsAndStatus();
 			UpdateMoneyAndWeight();
@@ -59715,7 +59715,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			UpdatePlayerData(this);
 			BroadcastPlayerData();
-			更新装备效果();
+			RecalculateEquipmentEffects();
 			CalculateCharacterEquipmentData();
 			UpdateSkillsAndStatus();
 			UpdateMoneyAndWeight();
@@ -60176,7 +60176,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						TuiOTrangBi[i].物品_byte = TrangBiDaMacTrongO[num3].物品_byte;
 						TrangBiDaMacTrongO[num3].物品_byte = new byte[World.数据库单个物品大小];
 						更换装备位置(num2, num3, 1, i, TuiOTrangBi[i].物品_byte, 1);
-						更新装备效果();
+						RecalculateEquipmentEffects();
 						CalculateCharacterEquipmentData();
 						UpdateSkillsAndStatus();
 						UpdateMoneyAndWeight();
@@ -60232,7 +60232,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							TuiOTrangBi[num3].物品_byte = new byte[World.数据库单个物品大小];
 							更换装备位置(num2, num3, 0, num5, TrangBiDaMacTrongO[num5].物品_byte, 1);
 							CalculateCharacterEquipmentData();
-							更新装备效果();
+							RecalculateEquipmentEffects();
 							UpdateSkillsAndStatus();
 							UpdateMoneyAndWeight();
 							更新HP_MP_SP();
@@ -62057,7 +62057,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		UpdateSkillsAndStatus();
 		BroadcastPlayerData();
 		UpdatePlayerData(this);
-		更新装备效果();
+		RecalculateEquipmentEffects();
 	}
 
 	public void 天云岳美容效果(int 物品id)
@@ -62094,7 +62094,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		UpdateSkillsAndStatus();
 		BroadcastPlayerData();
 		UpdatePlayerData(this);
-		更新装备效果();
+		RecalculateEquipmentEffects();
 	}
 
 	public void 远程商店(int 商店ID)
@@ -65141,7 +65141,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				更新HP_MP_SP();
 		BroadcastPlayerData();
 				UpdatePlayerData(this);
-				更新装备效果();
+				RecalculateEquipmentEffects();
 				break;
 			}
 			case 1000000861:
@@ -66505,7 +66505,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				UpdateSkillsAndStatus();
 		BroadcastPlayerData();
 				UpdatePlayerData(this);
-				更新装备效果();
+				RecalculateEquipmentEffects();
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				return;
 			}
@@ -66527,7 +66527,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				UpdateSkillsAndStatus();
 		BroadcastPlayerData();
 				UpdatePlayerData(this);
-				更新装备效果();
+				RecalculateEquipmentEffects();
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				return;
 			}
@@ -66549,7 +66549,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				UpdateSkillsAndStatus();
 		BroadcastPlayerData();
 				UpdatePlayerData(this);
-				更新装备效果();
+				RecalculateEquipmentEffects();
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				return;
 			}
@@ -66639,7 +66639,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				UpdateSkillsAndStatus();
 			BroadcastPlayerData();
 				UpdatePlayerData(this);
-				更新装备效果();
+				RecalculateEquipmentEffects();
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				return;
 			}
@@ -66662,7 +66662,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				UpdateSkillsAndStatus();
 			BroadcastPlayerData();
 				UpdatePlayerData(this);
-				更新装备效果();
+				RecalculateEquipmentEffects();
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				return;
 			}
@@ -67203,7 +67203,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				UpdateSkillsAndStatus();
 			BroadcastPlayerData();
 				UpdatePlayerData(this);
-				更新装备效果();
+				RecalculateEquipmentEffects();
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				return;
 			}
@@ -67226,7 +67226,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				UpdateSkillsAndStatus();
 			BroadcastPlayerData();
 				UpdatePlayerData(this);
-				更新装备效果();
+				RecalculateEquipmentEffects();
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				return;
 			}
@@ -67249,7 +67249,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				UpdateSkillsAndStatus();
 			BroadcastPlayerData();
 				UpdatePlayerData(this);
-				更新装备效果();
+				RecalculateEquipmentEffects();
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				return;
 			}
@@ -67272,7 +67272,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				UpdateSkillsAndStatus();
 			BroadcastPlayerData();
 				UpdatePlayerData(this);
-				更新装备效果();
+				RecalculateEquipmentEffects();
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				return;
 			}
@@ -67311,7 +67311,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				UpdateSkillsAndStatus();
 			BroadcastPlayerData();
 				UpdatePlayerData(this);
-				更新装备效果();
+				RecalculateEquipmentEffects();
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				break;
 			}
@@ -67335,7 +67335,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				UpdateSkillsAndStatus();
 			BroadcastPlayerData();
 				UpdatePlayerData(this);
-				更新装备效果();
+				RecalculateEquipmentEffects();
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				break;
 			}
@@ -67629,7 +67629,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					UpdateSkillsAndStatus();
 							BroadcastPlayerData();
 					UpdatePlayerData(this);
-					更新装备效果();
+					RecalculateEquipmentEffects();
 				}
 				else
 				{
@@ -67654,7 +67654,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					UpdateSkillsAndStatus();
 							BroadcastPlayerData();
 					UpdatePlayerData(this);
-					更新装备效果();
+					RecalculateEquipmentEffects();
 				}
 				else
 				{
@@ -68778,7 +68778,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				SuDungVatPham(1, num3, 1);
 				UpdateSkillsAndStatus();
 				UpdatePlayerData(this);
-				更新装备效果();
+				RecalculateEquipmentEffects();
 				break;
 			}
 			case 1100004:
@@ -69026,7 +69026,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				UpdateSkillsAndStatus();
 				BroadcastPlayerData();
 				UpdatePlayerData(this);
-				更新装备效果();
+				RecalculateEquipmentEffects();
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				return;
 			}
@@ -69070,7 +69070,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					UpdateSkillsAndStatus();
 					BroadcastPlayerData();
 					UpdatePlayerData(this);
-					更新装备效果();
+					RecalculateEquipmentEffects();
 					xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 					return;
 				}
@@ -71234,7 +71234,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (World.势力战进程 == 1)
 					{
 						UpdatePlayerData(this);
-						更新装备效果();
+						RecalculateEquipmentEffects();
 					}
 				}
 				if (map == 41001)
@@ -71246,7 +71246,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (World.仙魔大战进程 == 1)
 					{
 						UpdatePlayerData(this);
-						更新装备效果();
+						RecalculateEquipmentEffects();
 					}
 				}
 				previousCoordinateX = x;
@@ -74859,7 +74859,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 	}
 
-	public void 更新装备效果()
+	// Nghiệp vụ: tính lại hiệu ứng trang bị và phát trạng thái mới tới client/lân cận.
+	public void RecalculateEquipmentEffects()
 	{
 		using 发包类 发包类 = new 发包类();
 		for (int i = 0; i < 40; i++)
@@ -74963,6 +74964,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 		BroadcastDataToNearbyPlayers(发包类, 30208, base.ID_ToanServerCuaNhanVat);
 	}
+
+	// wrapper tương thích cho API cập nhật hiệu ứng trang bị legacy.
+	public void 更新装备效果() => RecalculateEquipmentEffects();
 
 	public void 更新装备效果to(Players toPlay, Players thisPlay)
 	{

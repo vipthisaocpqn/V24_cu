@@ -1234,7 +1234,7 @@ public class xWSXB : Form
 				}
 				players.UpdatePlayerData(players);
 			players.BroadcastPlayerData();
-				players.更新装备效果();
+				players.RecalculateEquipmentEffects();
 				players.CalculateCharacterEquipmentData();
 				players.UpdateSkillsAndStatus();
 				players.UpdateMoneyAndWeight();
@@ -1334,7 +1334,7 @@ public class xWSXB : Form
 			players.更新人物数据(players);
 			players.BroadcastPlayerData();
 			players.RecalculateQiGongStats();
-			players.更新装备效果();
+			players.RecalculateEquipmentEffects();
 			players.CalculateCharacterEquipmentData();
 			players.UpdateSkillsAndStatus();
 			players.UpdateMoneyAndWeight();
@@ -1364,7 +1364,7 @@ public class xWSXB : Form
 				players.LuuDuLieuNhanVat();
 				players.UpdatePlayerData(players);
 			players.BroadcastPlayerData();
-				players.更新装备效果();
+				players.RecalculateEquipmentEffects();
 				players.CalculateCharacterEquipmentData();
 				players.UpdateSkillsAndStatus();
 				players.UpdateMoneyAndWeight();
@@ -1397,7 +1397,7 @@ public class xWSXB : Form
 				players.LuuDuLieuNhanVat();
 				players.UpdatePlayerData(players);
 			players.BroadcastPlayerData();
-				players.更新装备效果();
+				players.RecalculateEquipmentEffects();
 				players.CalculateCharacterEquipmentData();
 				players.UpdateSkillsAndStatus();
 				players.UpdateMoneyAndWeight();
@@ -1428,7 +1428,7 @@ public class xWSXB : Form
 				players.LuuDuLieuNhanVat();
 				players.UpdatePlayerData(players);
 			players.BroadcastPlayerData();
-				players.更新装备效果();
+				players.RecalculateEquipmentEffects();
 				players.CalculateCharacterEquipmentData();
 				players.UpdateSkillsAndStatus();
 				players.UpdateMoneyAndWeight();

@@ -17403,7 +17403,7 @@ public class PlayersBes : 气功属性
 			players.UpdateSkillsAndStatus();
 			players.更新人物数据(players);
 			players.BroadcastPlayerData();
-			players.更新装备效果();
+			players.RecalculateEquipmentEffects();
 		}
 	}
 

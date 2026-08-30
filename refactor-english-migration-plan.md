@@ -4348,6 +4348,12 @@ Exit criteria:
 - Compatibility: `初始化气功` and `更新武勋效果` remain one-way `wrapper tương thích`; packet opcodes 27648, item/stat formulas, SQL/schema, protocol and Lua/reflection surfaces remain unchanged.
 - Verification: old caller audit is wrapper-only, comments describe both methods' business purpose, overload/collision/recursion checks passed, and paired `Debug|x86` builds passed with zero errors.
 
+### Batch GS equipment-effect caller migration I
+
+- Scope: renamed the `Players` implementation to `RecalculateEquipmentEffects` and migrated 100 direct callers across item, status, trade, inventory and character-state flows.
+- Compatibility: `更新装备效果` remains a one-way `wrapper tương thích`; opcode 30208, equipment calculations, broadcast layout, SQL/schema, protocol and Lua/reflection surfaces remain unchanged.
+- Verification: all runtime callers are English and the Chinese occurrence is wrapper-only; the similarly named `更新装备效果to` overload was left unchanged after collision audit, and paired `Debug|x86` builds passed with zero errors.
+
 ### Batch GS character-and-warehouse persistence migration I
 
 - Scope: renamed 9 persistence implementations for mentor/student, pet warehouse, spirit-beast warehouse, personal/shared warehouse, membership, online timestamp/status and guild data; migrated 14 direct callers.

@@ -1004,7 +1004,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
 						Play.BroadcastPlayerData();
-						Play.更新装备效果();
+						Play.RecalculateEquipmentEffects();
 						Dispose();
 						return;
 					case 1008000232:
@@ -1041,7 +1041,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
 						Play.BroadcastPlayerData();
-						Play.更新装备效果();
+						Play.RecalculateEquipmentEffects();
 						Dispose();
 						return;
 					case 1008000239:
@@ -1072,7 +1072,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
 						Play.BroadcastPlayerData();
-						Play.更新装备效果();
+						Play.RecalculateEquipmentEffects();
 						break;
 					case 1008000241:
 						Play.FLD_NhanVat_Them_KinhNghiemTheoPhanTram -= 0.05;
@@ -1095,7 +1095,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
 						Play.BroadcastPlayerData();
-						Play.更新装备效果();
+						Play.RecalculateEquipmentEffects();
 						break;
 					case 1008000242:
 						Play.FLD_NhanVat_Them_KinhNghiemTheoPhanTram -= 0.05;
@@ -1118,7 +1118,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
 						Play.BroadcastPlayerData();
-						Play.更新装备效果();
+						Play.RecalculateEquipmentEffects();
 						break;
 					case 1008000243:
 						Play.delFLD_追加百分比_攻击(0.2);
@@ -1264,7 +1264,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
 						Play.BroadcastPlayerData();
-						Play.更新装备效果();
+						Play.RecalculateEquipmentEffects();
 						break;
 					case 1008000251:
 						Play.FLD_NhanVat_Them_KinhNghiemTheoPhanTram -= 0.05;
@@ -1288,7 +1288,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
 						Play.BroadcastPlayerData();
-						Play.更新装备效果();
+						Play.RecalculateEquipmentEffects();
 						break;
 					case 1008000252:
 						Play.DanhSachTrangThaiThem.TryRemove(1008000252, out value);
@@ -1325,7 +1325,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
 						Play.BroadcastPlayerData();
-						Play.更新装备效果();
+						Play.RecalculateEquipmentEffects();
 						Dispose();
 						return;
 					case 1008000362:
@@ -1398,7 +1398,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
 						Play.BroadcastPlayerData();
-						Play.更新装备效果();
+						Play.RecalculateEquipmentEffects();
 						break;
 					case 1008000326:
 						Play.FLD_NhanVat_Them_KinhNghiemTheoPhanTram -= 0.1;
@@ -1435,7 +1435,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
 						Play.BroadcastPlayerData();
-						Play.更新装备效果();
+						Play.RecalculateEquipmentEffects();
 						break;
 					case 1008000304:
 						Play.FLD_NhanVat_Them_KinhNghiemTheoPhanTram -= 0.05;
@@ -1463,7 +1463,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
 						Play.BroadcastPlayerData();
-						Play.更新装备效果();
+						Play.RecalculateEquipmentEffects();
 						break;
 					case 1008000305:
 						Play.FLD_NhanVat_Them_KinhNghiemTheoPhanTram -= 0.05;
@@ -1491,7 +1491,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
 						Play.BroadcastPlayerData();
-						Play.更新装备效果();
+						Play.RecalculateEquipmentEffects();
 						break;
 					case 1008000306:
 						Play.FLD_NhanVat_Them_KinhNghiemTheoPhanTram -= 0.1;
@@ -1519,7 +1519,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
 						Play.BroadcastPlayerData();
-						Play.更新装备效果();
+						Play.RecalculateEquipmentEffects();
 						break;
 					case 1008000307:
 						Play.FLD_NhanVat_Them_KinhNghiemTheoPhanTram -= 0.1;
@@ -1547,7 +1547,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
 						Play.BroadcastPlayerData();
-						Play.更新装备效果();
+						Play.RecalculateEquipmentEffects();
 						break;
 					case 1008000389:
 						Play.FLD_NhanVat_Them_KinhNghiemTheoPhanTram -= 1.5;
@@ -1596,7 +1596,7 @@ public class LoaiTrangThaiThem : IDisposable
 							Play.UpdateSkillsAndStatus();
 							Play.UpdatePlayerData(Play);
 							Play.BroadcastPlayerData();
-							Play.更新装备效果();
+							Play.RecalculateEquipmentEffects();
 						}
 						break;
 					case 1008001022:
@@ -1625,7 +1625,7 @@ public class LoaiTrangThaiThem : IDisposable
 						{
 							Play.BroadcastPlayerData();
 							Play.UpdatePlayerData(Play);
-							Play.更新装备效果();
+							Play.RecalculateEquipmentEffects();
 						}
 						break;
 					case 1008001169:
@@ -1889,7 +1889,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateSkillsAndStatus();
 						Play.更新人物数据(Play);
 						Play.BroadcastPlayerData();
-						Play.更新装备效果();
+						Play.RecalculateEquipmentEffects();
 						break;
 					case 1008002385:
 						Play.FLD_NhanVat_Them_TanCong -= 100;
@@ -1932,7 +1932,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateSkillsAndStatus();
 						Play.更新人物数据(Play);
 						Play.BroadcastPlayerData();
-						Play.更新装备效果();
+						Play.RecalculateEquipmentEffects();
 						break;
 					}
 					num = 9;

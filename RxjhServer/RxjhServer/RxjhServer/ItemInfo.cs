@@ -502,7 +502,7 @@ namespace xxjhServer
                         break;
                 }
                 Player.InitializeQiGong();
-                Player.更新装备效果();
+                Player.RecalculateEquipmentEffects();
                 Player.InitializeEquipmentBag();
                 Player.UpdateMoneyAndWeight();
                 this.Close();
