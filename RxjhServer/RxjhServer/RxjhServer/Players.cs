@@ -1805,7 +1805,7 @@ MoveCharacter(415f, 1528f, 15f, 101);
 		{
 			if (自动吃药开关 == 1)
 			{
-				内挂自动吃药(this);
+				RunAutoPlayMedicine(this);
 			}
 			if (自动轻功开关 == 1)
 			{
@@ -83360,79 +83360,79 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	{
 		if (!player.DanhSachTrangThaiThem.ContainsKey(1007000007) && !player.DanhSachTrangThaiThem.ContainsKey(1007000005) && player.GetInventoryItemPosition(1008000055) != -1)
 		{
-			自动吃药(player, 1008000055);
+			UseAutoPlayMedicine(player, 1008000055);
 		}
 		if (!player.DanhSachTrangThaiThem.ContainsKey(1007000005) && !player.DanhSachTrangThaiThem.ContainsKey(1007000007) && player.GetInventoryItemPosition(1007000007) != -1)
 		{
-			自动吃药(player, 1007000007);
+			UseAutoPlayMedicine(player, 1007000007);
 		}
 		if (!player.DanhSachTrangThaiThem.ContainsKey(1008000569) && player.GetInventoryItemPosition(1008000569) != -1)
 		{
-			自动吃药(player, 1008000569);
+			UseAutoPlayMedicine(player, 1008000569);
 		}
 		if (!player.DanhSachTrangThaiThem.ContainsKey(1008001478) && player.GetInventoryItemPosition(1008001479) != -1)
 		{
-			自动吃药(player, 1008001478);
+			UseAutoPlayMedicine(player, 1008001478);
 		}
 		if (!player.DanhSachTrangThaiThem.ContainsKey(1008000248) && player.GetInventoryItemPosition(1008000248) != -1)
 		{
-			自动吃药(player, 1008000248);
+			UseAutoPlayMedicine(player, 1008000248);
 		}
 		if (!player.DanhSachTrangThaiThem.ContainsKey(1008000188) && player.GetInventoryItemPosition(1008000188) != -1)
 		{
-			自动吃药(player, 1008000188);
+			UseAutoPlayMedicine(player, 1008000188);
 		}
 		if (!player.DanhSachTrangThaiThem.ContainsKey(1007000005) && player.DanhSachTrangThaiThemMoi.Count <= 0 && player.GetInventoryItemPosition(1008000256) != -1)
 		{
-			自动吃药(player, 1008000256);
+			UseAutoPlayMedicine(player, 1008000256);
 		}
 		if (!player.DanhSachTrangThaiThem.ContainsKey(1000000050) && player.GetInventoryItemPosition(1000000050) != -1)
 		{
-			自动吃药(player, 1000000050);
+			UseAutoPlayMedicine(player, 1000000050);
 		}
 		if (!player.DanhSachTrangThaiThem.ContainsKey(1007000005) && player.DanhSachTrangThaiThemMoi.Count <= 0 && !player.DanhSachTrangThaiThem.ContainsKey(1008001814) && player.GetInventoryItemPosition(1008001814) != -1)
 		{
-			自动吃药(player, 1008001814);
+			UseAutoPlayMedicine(player, 1008001814);
 		}
 		if (!player.DanhSachTrangThaiThem.ContainsKey(1008000232) && player.GetInventoryItemPosition(1008000232) != -1)
 		{
-			自动吃药(player, 1008000232);
+			UseAutoPlayMedicine(player, 1008000232);
 		}
 		if (!player.DanhSachTrangThaiThem.ContainsKey(1007000005) && player.DanhSachTrangThaiThemMoi.Count <= 0 && player.GetInventoryItemPosition(1008000185) != -1)
 		{
-			自动吃药(player, 1008000185);
+			UseAutoPlayMedicine(player, 1008000185);
 		}
 		if (player.ThuocTheoThoiGian.ContainsKey(1008000195) && player.GetInventoryItemPosition(1008000195) != -1)
 		{
-			自动吃药(player, 1008000195);
+			UseAutoPlayMedicine(player, 1008000195);
 		}
 		if (!player.DanhSachTrangThaiThem.ContainsKey(1007000005) && player.DanhSachTrangThaiThemMoi.Count <= 0 && player.GetInventoryItemPosition(1008000197) != -1)
 		{
-			自动吃药(player, 1008000197);
+			UseAutoPlayMedicine(player, 1008000197);
 		}
 		if (!player.DanhSachTrangThaiThem.ContainsKey(1008000243) && player.GetInventoryItemPosition(1008000243) != -1)
 		{
-			自动吃药(player, 1008000243);
+			UseAutoPlayMedicine(player, 1008000243);
 		}
 		if (!player.DanhSachTrangThaiThem.ContainsKey(1007000005) && player.DanhSachTrangThaiThemMoi.Count <= 0 && player.GetInventoryItemPosition(1008000213) != -1)
 		{
-			自动吃药(player, 1008000213);
+			UseAutoPlayMedicine(player, 1008000213);
 		}
 		if (!player.DanhSachTrangThaiThem.ContainsKey(1007000005) && player.DanhSachTrangThaiThemMoi.Count <= 0 && player.GetInventoryItemPosition(1008000212) != -1)
 		{
-			自动吃药(player, 1008000212);
+			UseAutoPlayMedicine(player, 1008000212);
 		}
 		if (!player.DanhSachTrangThaiThem.ContainsKey(1008000363) && !player.DanhSachTrangThaiThem.ContainsKey(1008000362) && player.GetInventoryItemPosition(1008000363) != -1)
 		{
-			自动吃药(player, 1008000363);
+			UseAutoPlayMedicine(player, 1008000363);
 		}
 		if (!player.DanhSachTrangThaiThem.ContainsKey(1008000362) && !player.DanhSachTrangThaiThem.ContainsKey(1008000363) && player.TrangBiDaMacTrongO[11].Get物品ID != 0L && player.GetInventoryItemPosition(1008000362) != -1)
 		{
-			自动吃药(player, 1008000362);
+			UseAutoPlayMedicine(player, 1008000362);
 		}
 		if (!player.DanhSachTrangThaiThem.ContainsKey(1008001134) && !player.ThuocTheoThoiGian.ContainsKey(1008001136) && player.GetInventoryItemPosition(1008001134) != -1 && player.TrangBiDaMacTrongO[11].Get物品ID != 0)
 		{
-			自动吃药(player, 1008001134);
+			UseAutoPlayMedicine(player, 1008001134);
 		}
 	}
 

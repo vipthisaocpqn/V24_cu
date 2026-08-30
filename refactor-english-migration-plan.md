@@ -6056,3 +6056,8 @@ Exit criteria:
 - Scope: added 8 documented English bridges for auto-play medicine/equipment, player and monster combat, movement-range lookup, and related client combat entry points.
 - Compatibility: preserved Chinese implementations, overload signatures, packet handling, combat values, SQL/schema, inter-server protocol strings, and Lua exports.
 - Verification: bridge direction and recursion audit passed; GS and LoginServer Debug|x86 builds passed. Legacy caller migration remains the next controlled sub-batch because the auto-play group contains dense overloads and more than 200 call sites.
+### GS auto-play medicine caller canonicalization I
+
+- Scope: migrated 20 direct auto-play medicine callers to `UseAutoPlayMedicine`/`RunAutoPlayMedicine` while preserving the legacy implementation and overload behavior.
+- Compatibility: retained item IDs, status checks, inventory semantics, packet payloads/opcodes, SQL/schema, inter-server commands and Lua exports.
+- Verification: audited exact call-site diff, wrapper direction, recursion and overload boundaries; GS and LoginServer Debug|x86 builds passed. Remaining auto-play callers are queued for subsequent controlled batches.
