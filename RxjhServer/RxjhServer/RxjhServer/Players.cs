@@ -46254,7 +46254,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 					if ((double)xNG.Next(1, 100) <= base.真武绝击)
 					{
-						显示大字(base.ID_ToanServerCuaNhanVat, 17);
+						DisplayLargeText(base.ID_ToanServerCuaNhanVat, 17);
 						if ((double)xNG.Next(1, 100) <= value2.韩飞官真气还原)
 						{
 							num48 *= 1.0;
@@ -46315,7 +46315,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					{
 						触发天地回流 = false;
 						num48 *= 1.45;
-						显示大字(base.ID_ToanServerCuaNhanVat, 407);
+						DisplayLargeText(base.ID_ToanServerCuaNhanVat, 407);
 					}
 				}
 				else if (base.Player_Job == 10)
@@ -46339,7 +46339,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 					else if ((double)xNG.Next(1, 100) <= base.拳师_会心一击 - num24)
 					{
-						显示大字(base.ID_ToanServerCuaNhanVat, 557);
+						DisplayLargeText(base.ID_ToanServerCuaNhanVat, 557);
 						num48 *= 1.0 + base.拳师_会心一击威力 / 2.0;
 					}
 					num48 *= 1.0 + base.拳师_磨杵成针;
@@ -46353,24 +46353,24 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					if ((value2.Player_Job == 2 || value2.Player_Job == 9) && base.梅_嫉妒的化身 > 0.0 && (double)xNG.Next(1, 100) <= base.梅_嫉妒的化身)
 					{
 					num48 *= 1.0 + GetQiGongBonus(base.Player_Job, 9, 2);
-						显示大字(base.ID_ToanServerCuaNhanVat, 808);
+						DisplayLargeText(base.ID_ToanServerCuaNhanVat, 808);
 					}
 					if ((double)xNG.Next(1, 100) <= base.梅_升天一气功_玄武雷电 - num27)
 					{
 						num48 *= 1.4;
-						显示大字(base.ID_ToanServerCuaNhanVat, 803);
+						DisplayLargeText(base.ID_ToanServerCuaNhanVat, 803);
 					}
 					if (base.NhanVatToaDo_BanDo != 7301 && (double)xNG.Next(1, 100) <= base.梅_升天二气功_玄武诅咒)
 					{
 						num48 += (double)base.NhanVatToiDa_HP * 0.2;
-						显示大字(base.ID_ToanServerCuaNhanVat, 806);
+						DisplayLargeText(base.ID_ToanServerCuaNhanVat, 806);
 					}
 				}
 				else if (base.Player_Job == 12)
 				{
 					if ((double)xNG.Next(1, 100) <= base.真武绝击)
 					{
-						显示大字(base.ID_ToanServerCuaNhanVat, 17);
+						DisplayLargeText(base.ID_ToanServerCuaNhanVat, 17);
 						if ((double)xNG.Next(1, 100) <= value2.韩飞官真气还原)
 						{
 							num48 *= 1.0;
@@ -46385,24 +46385,24 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					if (base.流星漫天 > 0.0 && base.流星漫天 + base.升天五式_破空坠星 - num28 >= (double)xNG.Next(1, 100))
 					{
 						double num71 = xNG.Next(1, 100);
-						显示大字(base.ID_ToanServerCuaNhanVat, 1005);
+						DisplayLargeText(base.ID_ToanServerCuaNhanVat, 1005);
 						if (base.弱点攻破 >= num71)
 						{
 							KichHoatLuuTinhManThien = true;
 							if (base.卢_破血狂风 > 0.0 && base.卢_破血狂风 >= num70)
 							{
 								num48 *= GetQiGongBonus(12, 10, 2) + 1.0;
-								显示大字(base.ID_ToanServerCuaNhanVat, 1012);
+							DisplayLargeText(base.ID_ToanServerCuaNhanVat, 1012);
 							}
 							else
 							{
 								num48 *= GetQiGongBonus(12, 10, 2);
 							}
-							显示大字(base.ID_ToanServerCuaNhanVat, 1009);
+							DisplayLargeText(base.ID_ToanServerCuaNhanVat, 1009);
 						}
 						else if (base.技冠群雄 >= (double)xNG.Next(1, 100))
 						{
-							显示大字(base.ID_ToanServerCuaNhanVat, 1013);
+							DisplayLargeText(base.ID_ToanServerCuaNhanVat, 1013);
 							num48 *= 2.0;
 						}
 					}
@@ -46413,17 +46413,17 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					int num72 = xNG.Next(1, 100);
 					if (base.神女杀星义虎 >= (double)xNG.Next(1, 100))
 					{
-						显示大字(base.ID_ToanServerCuaNhanVat, 1027);
+						DisplayLargeText(base.ID_ToanServerCuaNhanVat, 1027);
 						num48 *= 1.15 + base.神女杀星义气;
 					}
 					else if ((double)num72 <= base.神女杀星义杀)
 					{
-						显示大字(base.ID_ToanServerCuaNhanVat, 1026);
+						DisplayLargeText(base.ID_ToanServerCuaNhanVat, 1026);
 						num48 *= 1.35 + base.神女杀星义气;
 					}
 					if (base.神女真武绝击 >= (double)xNG.Next(1, 100))
 					{
-						显示大字(base.ID_ToanServerCuaNhanVat, 17);
+						DisplayLargeText(base.ID_ToanServerCuaNhanVat, 17);
 						if ((double)xNG.Next(1, 100) <= value2.韩飞官真气还原)
 						{
 							num48 *= 1.0;
@@ -46437,7 +46437,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					if (base.神女蛊毒解除 >= (double)xNG.Next(1, 100))
 					{
 						num48 *= 1.1;
-						显示大字(base.ID_ToanServerCuaNhanVat, 1025);
+						DisplayLargeText(base.ID_ToanServerCuaNhanVat, 1025);
 					}
 					if (base.神女愤怒调节 > 0.0 && base.神女愤怒调节 > (double)xNG.Next(1, 100))
 					{
@@ -46449,14 +46449,14 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						{
 							value2.清除怒气();
 						}
-						显示大字(base.ID_ToanServerCuaNhanVat, 1024);
+						DisplayLargeText(base.ID_ToanServerCuaNhanVat, 1024);
 						value2.UpdateHealthManaSp();
 					}
 				}
 				int num73 = xNG.Next(1, 125);
 				if (base.升天五式_致残 > 0.0 && base.升天五式_致残 + num32 > (double)num73 && !value2.HasCrippledStatus())
 				{
-					显示大字(人物ID, 1014);
+					DisplayLargeText(人物ID, 1014);
 					if ((double)xNG.Next(1, 100) <= value2.神女抗击身法)
 					{
 						value2.DisplayLargeText(value2.ID_ToanServerCuaNhanVat, 582);
@@ -46502,7 +46502,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						}
 						if (base.Player_Job == 10 && (double)xNG.Next(1, 100) <= base.拳_升天二气功_电光石火 - num25)
 						{
-							显示大字(base.ID_ToanServerCuaNhanVat, 562);
+					DisplayLargeText(base.ID_ToanServerCuaNhanVat, 562);
 							if (!value2.GetAbnormalState(4))
 							{
 								LoaiTrangThaiBatThuong value15 = new LoaiTrangThaiBatThuong(value2, 3000, 4, 0.0);
@@ -46726,7 +46726,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				if (中级附魂_愤怒 != 0 && xNG.Next(1, 100) <= 中级附魂_愤怒)
 				{
 					num76 *= 1.2;
-					显示大字(base.ID_ToanServerCuaNhanVat, 404);
+						DisplayLargeText(base.ID_ToanServerCuaNhanVat, 404);
 				}
 			if (!HasViperOutStatus())
 				{
@@ -46734,7 +46734,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					{
 						if ((double)xNG.Next(1, 110) <= base.剑_冲冠一怒 && !ConThinhNo)
 						{
-							显示大字(base.ID_ToanServerCuaNhanVat, 29);
+							DisplayLargeText(base.ID_ToanServerCuaNhanVat, 29);
 							base.NhanVat_SP += (int)((double)base.NhanVat_SP * base.剑_冲冠一怒 * 0.005);
 						}
 						if ((double)xNG.Next(1, 100) <= base.剑_移花接木)
