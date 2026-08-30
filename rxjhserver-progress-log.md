@@ -2548,3 +2548,4 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 \n+- LoginServer server-list wrapper parameter migration I: normalized four wrapper parameters to English `serverId`/`worldId`, preserved wrapper names and server-list/command contracts; paired builds passed.
 \n+- LoginServer connection-state identifier migration I: renamed backing identifiers and world-routing parameters in three connection classes, preserved public compatibility APIs and wire behavior; paired builds pending verification.
 \n+- GS client version-state caller migration I: routed the internal disconnect check through `IsVersionVerified`, retained the Chinese backing field and preserved version packet/timing behavior; paired builds pending verification.
+\n+- GS client disconnect callback migration I: renamed the private version-timeout callback to `HandleAutomaticDisconnect`, preserved timer behavior and all wire/persistence contracts; paired builds pending verification.

@@ -4780,3 +4780,9 @@ Exit criteria:
 - Scope: routed the GS network-state version gate through `IsVersionVerified` instead of the legacy Chinese field at the internal disconnect check.
 - Compatibility: the Chinese backing field remains for compatibility; version timeout value, packet/opcode handling, protocol commands, SQL/schema and Lua exports are unchanged.
 - Verification: audited alias direction and version-gate callers; paired Debug|x86 builds passed.
+
+### GS client disconnect callback migration I
+
+- Scope: renamed the private version-timeout callback `自动断开事件` to `HandleAutomaticDisconnect` and updated its timer delegate registration.
+- Compatibility: no public Chinese API was removed; timer duration, authentication condition, logs, packet/protocol, SQL/schema and Lua surfaces are unchanged.
+- Verification: confirmed the callback has a Vietnamese business comment and one-way registration; paired Debug|x86 builds passed.

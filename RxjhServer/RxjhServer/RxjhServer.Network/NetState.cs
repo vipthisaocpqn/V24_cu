@@ -216,7 +216,7 @@ public class NetState : IDisposable
 			m_ep = new PacketEncrypt();
 			Player = new Players(this);
 			自动断开 = new System.Timers.Timer(World.版本验证时间);
-			自动断开.Elapsed += 自动断开事件;
+			自动断开.Elapsed += HandleAutomaticDisconnect;
 			自动断开.AutoReset = true;
 			自动断开.Enabled = true;
 			Form1.WriteLine(3, "连接 连接ID[" + CInfo.ConnId.ToInt32() + "]-全服ID[" + CInfo.WorldId + "]-IP地址[" + CInfo.IpAddress + ":" + CInfo.Port + "]");
@@ -235,7 +235,8 @@ public class NetState : IDisposable
 		return World.list.TryGetValue(key, out value);
 	}
 
-	private void 自动断开事件(object source, ElapsedEventArgs e)
+	// Nghiệp vụ: tự động đóng kết nối client khi quá thời gian xác thực phiên bản.
+	private void HandleAutomaticDisconnect(object source, ElapsedEventArgs e)
 	{
 		if (!IsVersionVerified)
 		{

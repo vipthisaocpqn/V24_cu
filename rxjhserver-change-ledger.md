@@ -3008,3 +3008,4 @@ Purpose: line-level audit trail for every meaningful planning, environment, and 
 \n+- LoginServer server-list wrapper parameter migration I: renamed local wrapper parameters in four Chinese entrypoints to `serverId`/`worldId`; wrapper names, core calls, packet/protocol/SQL/schema/Lua surfaces unchanged.
 \n+- LoginServer connection-state identifier migration I: renamed private `userid` fields and `worldid` parameters to `userId`/`worldId` in `KillClass`, `SevConnClass` and `NetState`; public APIs, wrappers and routing behavior unchanged.
 \n+- GS client version-state caller migration I: changed one internal version-gate read from `版本验证` to `IsVersionVerified`; kept the legacy field and changed no timeout, packet, protocol, SQL/schema or Lua surface.
+\n+- GS client disconnect callback migration I: renamed private callback `自动断开事件` to `HandleAutomaticDisconnect` and updated only the timer delegate; logs, timing, packet/protocol/SQL/schema/Lua surfaces unchanged.
