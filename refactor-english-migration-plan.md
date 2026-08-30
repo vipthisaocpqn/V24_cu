@@ -5907,3 +5907,9 @@ Exit criteria:
 - Scope: added the Vietnamese-documented `SendSpiritOrbPacket` bridge and migrated 20 callers of the two-argument spirit-orb packet API.
 - Compatibility: preserved orb IDs, experience values, packet construction/order, Chinese implementation and wrapper compatibility; no SQL/schema, protocol command, opcode or Lua changes.
 - Verification: audited argument mapping, caller count, recursion, overload/collision risks and paired Debug|x86 builds.
+
+### GS mentor-prompt caller canonicalization I
+
+- Scope: added the Vietnamese-documented `SendMentorPrompt(int,string)` bridge and migrated 20 callers.
+- Compatibility: preserved mentor prompt IDs, displayed names, message flow, Chinese implementation and wrapper compatibility; no SQL/schema, protocol command, packet payload/opcode or Lua changes.
+- Verification: audited signature mapping, caller count, recursion, overload/collision risks and paired Debug|x86 builds.

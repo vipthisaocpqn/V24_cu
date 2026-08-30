@@ -76870,7 +76870,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				if (DuLieuSuPhu.TID != -1)
 				{
-					师徒提示(21, text);
+					SendMentorPrompt(21, text);
 				}
 				bool flag2 = false;
 				for (int k = 0; k < 3; k++)
@@ -76883,12 +76883,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if (!flag2)
 				{
-					师徒提示(21, text);
+					SendMentorPrompt(21, text);
 					break;
 				}
 				if (base.Player_Job_leve < 2)
 				{
-					师徒提示(11, text);
+					SendMentorPrompt(11, text);
 					break;
 				}
 				Players players2 = World.FindPlayerByName(text);
@@ -76896,12 +76896,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					if (DuLieuSuPhu.TID != -1)
 					{
-						师徒提示(22, text);
+						SendMentorPrompt(22, text);
 						break;
 					}
 					if (players2.Player_Job_leve < 1)
 					{
-						师徒提示(12, text);
+						SendMentorPrompt(12, text);
 						break;
 					}
 					if (players2.Player_Level < World.CapDoCanThietDeNhanSuPhu)
@@ -76911,27 +76911,27 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					if (base.Player_Level - players2.Player_Level < 20)
 					{
-						师徒提示(13, text);
+						SendMentorPrompt(13, text);
 						break;
 					}
 					if (players2.Player_Zx != 0 && base.Player_Zx != players2.Player_Zx)
 					{
-						师徒提示(14, text);
+						SendMentorPrompt(14, text);
 						break;
 					}
 					if (!查找范围玩家(40, players2))
 					{
-						师徒提示(15, text);
+						SendMentorPrompt(15, text);
 						break;
 					}
 					base.FLD_SuDoTamThoi = text;
 					players2.FLD_SuDoTamThoi = base.UserName;
-					师徒提示(257, text);
-					players2.师徒提示(257, base.UserName);
+					SendMentorPrompt(257, text);
+					players2.SendMentorPrompt(257, base.UserName);
 				}
 				else
 				{
-					师徒提示(41, text);
+					SendMentorPrompt(41, text);
 				}
 				break;
 			}
@@ -76939,12 +76939,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				if (DuLieuSuPhu.TID != -1)
 				{
-					师徒提示(22, text);
+					SendMentorPrompt(22, text);
 					break;
 				}
 				if (base.Player_Job_leve < 1)
 				{
-					师徒提示(12, text);
+					SendMentorPrompt(12, text);
 					break;
 				}
 				if (base.Player_Level < World.CapDoCanThietDeNhanSuPhu)
@@ -76957,7 +76957,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					if (players.DuLieuSuPhu.TID != -1)
 					{
-						师徒提示(21, text);
+						SendMentorPrompt(21, text);
 						break;
 					}
 					bool flag = false;
@@ -76971,32 +76971,32 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					if (!flag)
 					{
-						师徒提示(21, text);
+					SendMentorPrompt(21, text);
 						break;
 					}
 					if (players.Player_Job_leve < 2)
 					{
-						师徒提示(11, text);
+					SendMentorPrompt(11, text);
 						break;
 					}
 					if (players.Player_Level - base.Player_Level < 20)
 					{
-						师徒提示(13, text);
+						SendMentorPrompt(13, text);
 						break;
 					}
 					if (base.Player_Zx != 0 && base.Player_Zx != players.Player_Zx)
 					{
-						师徒提示(14, text);
+						SendMentorPrompt(14, text);
 						break;
 					}
 					if (!查找范围玩家(40, players))
 					{
-						师徒提示(15, text);
+						SendMentorPrompt(15, text);
 						break;
 					}
 					base.FLD_SuDoTamThoi = text;
 					players.FLD_SuDoTamThoi = base.UserName;
-					师徒提示(513, text);
+					SendMentorPrompt(513, text);
 					players.师徒提示(513, base.UserName);
 				}
 				else
@@ -84665,6 +84665,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
     // Nghiệp vụ: gửi packet cập nhật tinh thần châu và kinh nghiệm tương ứng cho nhân vật.
     public void SendSpiritOrbPacket(int orbId, double experience) => 精神宝珠包(orbId, experience);
+
+    // Nghiệp vụ: gửi thông báo trạng thái sư đồ theo mã prompt và tên đối phương.
+    public void SendMentorPrompt(int promptId, string otherName) => 师徒提示(promptId, otherName);
 
     public void MoveCharacter(float x, float y, float z, int map) => 移动(x, y, z, map);
     // Nghiệp vụ: nạp dữ liệu chiến tranh môn phái vào trạng thái nhân vật.
