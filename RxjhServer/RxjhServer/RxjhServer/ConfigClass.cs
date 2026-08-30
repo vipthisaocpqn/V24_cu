@@ -26,6 +26,7 @@ public class ConfigClass
 
 	private int _vegetableWeaponEnabled;
 
+	// wrapper tương thích cho cấu hình tổ đội legacy.
 	public int 组队
 	{
 		get
@@ -38,6 +39,7 @@ public class ConfigClass
 		}
 	}
 
+	// wrapper tương thích cho cấu hình giao dịch legacy.
 	public int 交易
 	{
 		get
@@ -50,6 +52,7 @@ public class ConfigClass
 		}
 	}
 
+	// wrapper tương thích cho cấu hình truyền âm legacy.
 	public int 传音
 	{
 		get
@@ -62,6 +65,7 @@ public class ConfigClass
 		}
 	}
 
+	// wrapper tương thích cho cấu hình trang phục nguyên bản legacy.
 	public int 原著衣服
 	{
 		get
@@ -74,6 +78,7 @@ public class ConfigClass
 		}
 	}
 
+	// wrapper tương thích cho cấu hình tra cứu trang bị legacy.
 	public int 查装备
 	{
 		get
@@ -86,6 +91,7 @@ public class ConfigClass
 		}
 	}
 
+	// wrapper tương thích cho hệ số kinh nghiệm thú nuôi legacy.
 	public int 宠物经验
 	{
 		get
@@ -98,6 +104,7 @@ public class ConfigClass
 		}
 	}
 
+	// wrapper tương thích cho công tắc võ huân legacy.
 	public int 武勋开关
 	{
 		get
@@ -110,6 +117,7 @@ public class ConfigClass
 		}
 	}
 
+	// wrapper tương thích cho công tắc kiểu tóc legacy.
 	public int 头发开关
 	{
 		get
@@ -122,6 +130,7 @@ public class ConfigClass
 		}
 	}
 
+	// wrapper tương thích cho công tắc tỏ tình legacy.
 	public int 告白开关
 	{
 		get
@@ -134,6 +143,7 @@ public class ConfigClass
 		}
 	}
 
+	// wrapper tương thích cho công tắc tìm kiếm legacy.
 	public int 搜索开关
 	{
 		get
@@ -146,6 +156,7 @@ public class ConfigClass
 		}
 	}
 
+	// wrapper tương thích cho công tắc vũ khí rau củ legacy.
 	public int 蔬菜武器开关
 	{
 		get

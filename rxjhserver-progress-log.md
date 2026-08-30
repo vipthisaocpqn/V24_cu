@@ -3215,3 +3215,6 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 ### Entry 107 - Batch DN
 - Removed 29 redundant generic workflow comments in GS NpcClass and World while retaining specific Vietnamese business comments and compatibility-wrapper markers.
 - No implementation, symbol, packet/protocol, SQL/schema or Lua/API changes; paired GS/LS Debug|x86 verification follows.
+### Entry 108 - Batch DO
+- Documented 21 ConfigClass/EventTopClass compatibility properties with Vietnamese business comments and explicit `wrapper tương thích` markers.
+- Preserved property names, backing fields, data shape and protocol/SQL/schema/Lua surfaces.

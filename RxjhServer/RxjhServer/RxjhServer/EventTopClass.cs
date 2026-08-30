@@ -34,24 +34,24 @@ public class EventTopClass
 	private int _monsterKillScore;
 	private int _playerKillScore;
 
-	// wrapper tương thích cho field ID nhân vật legacy.
+	// Chinese wrapper tương thích cho field ID nhân vật legacy.
 	public int 全服ID { get => GlobalCharacterId; set => GlobalCharacterId = value; }
-	// wrapper tương thích cho tên nhân vật legacy.
+	// Chinese wrapper tương thích cho tên nhân vật legacy.
 	public string 人物名 { get => CharacterName; set => CharacterName = value; }
-	// wrapper tương thích cho tên bang hội legacy.
+	// Chinese wrapper tương thích cho tên bang hội legacy.
 	public string 帮派 { get => GuildName; set => GuildName = value; }
-	// wrapper tương thích cho phe/phái legacy.
+	// Chinese wrapper tương thích cho phe/phái legacy.
 	public int 势力 { get => Faction; set => Faction = value; }
-	// wrapper tương thích cho cấp độ legacy.
+	// Chinese wrapper tương thích cho cấp độ legacy.
 	public int 等级 { get => Level; set => Level = value; }
-	// wrapper tương thích cho số hạ gục legacy.
+	// Chinese wrapper tương thích cho số hạ gục legacy.
 	public int 杀人数 { get => KillCount; set => KillCount = value; }
-	// wrapper tương thích cho số lần bị hạ legacy.
+	// Chinese wrapper tương thích cho số lần bị hạ legacy.
 	public int 死亡数 { get => DeathCount; set => DeathCount = value; }
-	// wrapper tương thích cho nghề nghiệp legacy.
+	// Chinese wrapper tương thích cho nghề nghiệp legacy.
 	public int 职业 { get => Job; set => Job = value; }
-	// wrapper tương thích cho điểm hạ quái legacy.
+	// Chinese wrapper tương thích cho điểm hạ quái legacy.
 	public int 玩家杀怪分数 { get => MonsterKillScore; set => MonsterKillScore = value; }
-	// wrapper tương thích cho điểm hạ người chơi legacy.
+	// Chinese wrapper tương thích cho điểm hạ người chơi legacy.
 	public int 玩家杀人分数 { get => PlayerKillScore; set => PlayerKillScore = value; }
 }

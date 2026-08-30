@@ -6663,6 +6663,11 @@ Exit criteria:
 - Compatibility: Chinese method names, English targets, arguments, packet payload/opcodes, SQL/schema and Lua/API surfaces are unchanged.
 - Verification: audited comment placement, one-way wrapper direction, recursion, overload/collision and paired GS/LS Debug|x86 builds.
 
+## Batch DO: GS configuration and event-ranking compatibility properties
+- Scope: documented 21 English/Chinese compatibility properties across ConfigClass and EventTopClass with Vietnamese business comments.
+- Compatibility: property names, backing fields, serialization/data shape and all protocol, SQL/schema and Lua/API surfaces are unchanged.
+- Verification: audited wrapper direction and property mapping; paired GS/LS Debug|x86 builds required.
+
 ## Batch DN: GS world/NPC business comment cleanup
 - Scope: removed 29 generic workflow comments from GS NpcClass and World methods/wrappers where precise Vietnamese business comments already existed.
 - Compatibility: no method bodies, Chinese compatibility names, English targets, arguments, packet/protocol, SQL/schema or Lua/API surfaces changed.
