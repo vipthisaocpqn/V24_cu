@@ -5334,3 +5334,8 @@ Exit criteria:
 - Scope: migrated six internal `NpcClass` drop callers to the canonical `DropItem` method.
 - Compatibility: retained `掉出物品` as the declaration-only `wrapper tương thích`; item drop data, packet generation and persistence behavior remain unchanged.
 - Verification: caller residue, overload/collision, recursion and paired Debug|x86 builds passed.
+### GS boss drop API canonicalization I
+
+- Scope: canonicalized the boss-drop implementation as `ProcessBossMonsterDrop` and migrated its internal caller.
+- Compatibility: retained `BOSS怪掉落` as a one-way `wrapper tương thích`; boss drop selection, item data, packet generation and persistence behavior remain unchanged.
+- Verification: method placement, caller residue, recursion and paired Debug|x86 builds passed.

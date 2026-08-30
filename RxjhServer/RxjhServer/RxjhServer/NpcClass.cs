@@ -3883,7 +3883,7 @@ public class NpcClass : IDisposable
 			case 1:
 				if (World.allConnectedChars.TryGetValue(BossPlayerWid, out yxqname) && 查找范围玩家(1000, yxqname))
 				{
-					BOSS怪掉落(yxqname);
+					ProcessBossMonsterDrop(yxqname);
 				}
 				break;
 			case 2:
@@ -4151,7 +4151,8 @@ public class NpcClass : IDisposable
 		}
 	}
 
-	public void BOSS怪掉落(Players yxqname)
+	// Nghiệp vụ: xử lý toàn bộ vật phẩm rơi khi NPC boss bị tiêu diệt.
+	public void ProcessBossMonsterDrop(Players yxqname)
 	{
 		try
 		{
@@ -4311,6 +4312,9 @@ public class NpcClass : IDisposable
 			Form1.WriteLine(1, "暴物品   出错：" + ex);
 		}
 	}
+
+	// wrapper tương thích cho caller legacy xử lý drop của boss.
+	public void BOSS怪掉落(Players yxqname) => ProcessBossMonsterDrop(yxqname);
 
 	// Xử lý bảng drop thông thường của quái vật.
 	// Nghiệp vụ: xử lý bảng drop của quái vật thông thường.
