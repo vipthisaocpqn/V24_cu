@@ -2723,3 +2723,4 @@ GS runtime reward/loader/skill caller canonicalization I: migrated remaining run
 GS PlayersBes residual caller cleanup I: migrated 9 verified PVP/star-set/QiGong callers as a follow-up; paired GS/LS Debug|x86 builds passed.
 GS competition/web-shop interface canonicalization I: aligned English contracts and migrated Extreme Arena/web-shop callers; paired GS/LS Debug|x86 builds passed.
 GS configuration packet state canonicalization I: migrated 40+ configuration property/local accesses in both hand-off packet paths; paired GS/LS Debug|x86 builds passed.
+LoginServer hand-off session worker state canonicalization I: added 28 documented English properties for routing, hand-off, account/profession and worker state; preserved Chinese compatibility and paired GS/LS Debug|x86 builds passed.

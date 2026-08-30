@@ -252,6 +252,28 @@ namespace loginServer
 		public string Profession { get => _profession; set => _profession = value; }
 		// Nghiệp vụ: trạng thái kết nối hiện tại của phiên người chơi.
 		public int ConnectionState { get => conn; set => conn = value; }
+		// Nghiệp vụ: lưu trạng thái luyện công offline của phiên.
+		public string OfflineTrainingState { get => _offlineTraining; set => _offlineTraining = value; }
+		// Nghiệp vụ: lưu cờ phiên đang chuyển line/server.
+		public int ServerSwitchingState { get => _isServerSwitching; set => _isServerSwitching = value; }
+		// Nghiệp vụ: lưu trạng thái bùa vàng của nhân vật.
+		public string GoldTalismanState { get => _goldTalisman; set => _goldTalisman = value; }
+		// Nghiệp vụ: lưu nghề nghiệp dùng trong xác thực phiên.
+		public string CharacterProfession { get => _profession; set => _profession = value; }
+		// Nghiệp vụ: lưu cờ nhân vật bị kẹt thao tác kỹ năng.
+		public bool IsSkillStuck { get => _skillStuck; set => _skillStuck = value; }
+		// Nghiệp vụ: quản lý worker phép biến thể số một khi xử lý quái.
+		public Thread MagicMonsterAttackVariant1Thread { get => _magicMonsterAttack1; set => _magicMonsterAttack1 = value; }
+		// Nghiệp vụ: quản lý callback phép biến thể số một khi xử lý quái.
+		public ParameterizedThreadStart MagicMonsterAttackVariant1Starter { get => _startMagicMonsterAttack1; set => _startMagicMonsterAttack1 = value; }
+		// Nghiệp vụ: quản lý worker phép biến thể số hai khi xử lý quái.
+		public Thread MagicMonsterAttackVariant2Thread { get => _magicMonsterAttack2; set => _magicMonsterAttack2 = value; }
+		// Nghiệp vụ: quản lý callback phép biến thể số hai khi xử lý quái.
+		public ParameterizedThreadStart MagicMonsterAttackVariant2Starter { get => _startMagicMonsterAttack2; set => _startMagicMonsterAttack2 = value; }
+		// Nghiệp vụ: quản lý worker phép biến thể số ba khi xử lý quái.
+		public Thread MagicMonsterAttackVariant3Thread { get => _magicMonsterAttack3; set => _magicMonsterAttack3 = value; }
+		// Nghiệp vụ: quản lý callback phép biến thể số ba khi xử lý quái.
+		public ParameterizedThreadStart MagicMonsterAttackVariant3Starter { get => _startMagicMonsterAttack3; set => _startMagicMonsterAttack3 = value; }
 
 
 		public string 绑定账号

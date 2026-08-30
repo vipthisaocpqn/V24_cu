@@ -3184,3 +3184,4 @@ GS runtime reward/loader/skill caller canonicalization I: migrated runtime rewar
 GS PlayersBes residual caller cleanup I: migrated 9 verified PVP power, star-set and QiGong callers; preserved Chinese compatibility and packet/SQL/Lua surfaces.
 GS competition/web-shop interface canonicalization I: aligned `ICompetitionPlayer` and `INewWebShopUser` English methods and callers; preserved Chinese compatibility, item IDs, coordinates and packet/SQL/Lua surfaces.
 GS configuration packet state canonicalization I: migrated 40+ configuration state accesses in both hand-off packet paths; preserved ReadInt8 order, packet layout, SQL/schema and Lua surfaces.
+LoginServer hand-off session worker state canonicalization I: added 28 Vietnamese-documented English aliases in `playerS`; preserved Chinese properties/backing state and packet/SQL/Lua surfaces; paired builds passed.

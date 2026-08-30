@@ -5710,6 +5710,12 @@ Exit criteria:
 - Scope: migrated 40+ configuration property/local accesses in both LoginServer hand-off packet application paths from Chinese names to existing English `ConfigClass` properties.
 - Compatibility: preserved every `ReadInt8` order, value comparison and state transition; did not alter packet payload/opcodes, SQL/schema, DB names or Lua exports.
 - Verification: audited Chinese residue, local-variable collisions, read/write ordering and paired Debug|x86 builds.
+
+### LoginServer hand-off session worker state canonicalization I
+
+- Scope: added 28 documented English properties covering original-server routing, hand-off flags, account/profession/session state and combat worker state in `playerS`.
+- Compatibility: preserved Chinese properties and backing fields; no packet payload/opcodes, SQL/schema, protocol command strings or Lua exports changed.
+- Verification: audited duplicate names, backing-field mapping, wrapper direction and paired Debug|x86 builds.
 ### LoginServer ticket red-text state canonicalization I
 
 - Scope: introduced English canonical storage/property `TicketRedTextEnabled` and migrated all four LoginServer runtime callers.
