@@ -4617,3 +4617,9 @@ Exit criteria:
 - Scope: canonicalized `PlayersBes.AuditGoldData(...)` and migrated 20 gameplay callers from `检察元宝数据(...)`.
 - Compatibility: `检察元宝数据(...)` remains a one-way `wrapper tương thích`; script/reflection caller `ScriptClass` and all stored-procedure/database contracts remain protected.
 - Verification: parameter order, gold-operation branches, recursion, overloads, collisions, caller inventory and paired builds are mandatory gates.
+
+### GS gold-operation caller migration II
+
+- Scope: migrated 20 additional gameplay callers to `AuditGoldData`, reducing the remaining `Players.cs` legacy caller inventory to 31.
+- Compatibility: the Chinese entry point remains a one-way `wrapper tương thích`; ScriptClass, database procedures, SQL/schema, protocol and packet surfaces are unchanged.
+- Verification: paired `Debug|x86` builds passed; comments, recursion, overloads, collisions and caller counts were audited.
