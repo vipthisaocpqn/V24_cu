@@ -34496,15 +34496,15 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 		if (num13 == 4)
 		{
-			移动((float)num7 + (float)xNG.Next(-10, 10), (float)num8 + (float)xNG.Next(-10, 10), 15f, 101);
+			MoveCharacter((float)num7 + (float)xNG.Next(-10, 10), (float)num8 + (float)xNG.Next(-10, 10), 15f, 101);
 		}
 		if (num13 == 5)
 		{
-			移动((float)num9 + (float)xNG.Next(-10, 10), (float)num10 + (float)xNG.Next(-10, 10), 15f, 101);
+			MoveCharacter((float)num9 + (float)xNG.Next(-10, 10), (float)num10 + (float)xNG.Next(-10, 10), 15f, 101);
 		}
 		if (num13 == 6)
 		{
-			移动((float)num11 + (float)xNG.Next(-10, 10), (float)num12 + (float)xNG.Next(-10, 10), 15f, 101);
+			MoveCharacter((float)num11 + (float)xNG.Next(-10, 10), (float)num12 + (float)xNG.Next(-10, 10), 15f, 101);
 		}
 	}
 
@@ -34590,7 +34590,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		{
 			return;
 		}
-		移动(502 + xNG.Next(-15, 15), 2202 + xNG.Next(-15, 15), 15f, 101);
+			MoveCharacter(502 + xNG.Next(-15, 15), 2202 + xNG.Next(-15, 15), 15f, 101);
 		RunRobotAutoShopping();
 		World.假人数量++;
 		Task.Factory.StartNew(delegate
@@ -34600,7 +34600,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				GetRobotShoppingTarget(out var x, out var y, out var 距离);
 				if (距离 < 5)
 				{
-					移动(502f, 2202f, 15f, 101);
+			MoveCharacter(502f, 2202f, 15f, 101);
 					Thread.Sleep(xNG.Next(5000, 30000));
 					RunRobotAutoShopping();
 				}
@@ -34675,22 +34675,22 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			num4 = random2.Next(1, 4);
 			if (num4 == 1)
 			{
-				移动(500f, 2166f, 15f, 101);
+			MoveCharacter(500f, 2166f, 15f, 101);
 				Form1.WriteLine(3, "假人逛街 [" + base.UserName + "] 移动至[泫勃派]");
 			}
 			if (num4 == 2)
 			{
-				移动(500f, 2166f, 15f, 201);
+			MoveCharacter(500f, 2166f, 15f, 201);
 				Form1.WriteLine(3, "假人逛街 [" + base.UserName + "] 移动至[三邪关]");
 			}
 			if (num4 == 3)
 			{
-				移动(500f, 2166f, 15f, 301);
+			MoveCharacter(500f, 2166f, 15f, 301);
 				Form1.WriteLine(3, "假人逛街 [" + base.UserName + "] 移动至[柳正关]");
 			}
 			if (num4 == 4)
 			{
-				移动(500f, 2166f, 15f, 101);
+			MoveCharacter(500f, 2166f, 15f, 101);
 				Form1.WriteLine(3, "假人逛街 [" + base.UserName + "] 移动至[泫勃派]");
 			}
 		}
@@ -35543,7 +35543,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				num = 50;
 				if (base.HP_NhanVat <= 0)
 				{
-					移动(base.NhanVatToaDo_X, base.NhanVatToaDo_Y, base.NhanVatToaDo_Z, base.NhanVatToaDo_BanDo);
+			MoveCharacter(base.NhanVatToaDo_X, base.NhanVatToaDo_Y, base.NhanVatToaDo_Z, base.NhanVatToaDo_BanDo);
 					base.HP_NhanVat = base.NhanVatToiDa_HP;
 					UpdateHealthManaSp();
 					base.PlayerDeath = false;
@@ -39742,7 +39742,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			num = 6;
 			if (base.HP_NhanVat <= 0)
 			{
-				移动(base.NhanVatToaDo_X, base.NhanVatToaDo_Y, base.NhanVatToaDo_Z, base.NhanVatToaDo_BanDo);
+			MoveCharacter(base.NhanVatToaDo_X, base.NhanVatToaDo_Y, base.NhanVatToaDo_Z, base.NhanVatToaDo_BanDo);
 				base.HP_NhanVat = base.NhanVatToiDa_HP;
 				base.PlayerDeath = false;
 			}
@@ -40099,7 +40099,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				else
 				{
 					World.conn.SendText("移除仙魔大战掉线|" + base.UserName + "|" + base.PheTrongDaiChienChinhTa);
-					移动(529f, 1528f, 15f, 101);
+			MoveCharacter(529f, 1528f, 15f, 101);
 				}
 				break;
 			case 801:
@@ -40108,7 +40108,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					switch (base.Player_Zx)
 					{
 					case 0:
-						移动(529f, 1528f, 15f, 101);
+			MoveCharacter(529f, 1528f, 15f, 101);
 						break;
 					case 1:
 						if (World.CoMoThiTruongTienBacDungChungKhong == 1)
@@ -40128,7 +40128,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				else
 				{
-					移动(529f, 1528f, 15f, 101);
+			MoveCharacter(529f, 1528f, 15f, 101);
 				}
 				break;
 			case 25201:
@@ -40142,14 +40142,14 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			case 25209:
 			case 25210:
 			case 25301:
-				移动(-1263f, 2134f, 15f, 25100);
+			MoveCharacter(-1263f, 2134f, 15f, 25100);
 				break;
 			case 5201:
 			case 5401:
-				移动(-1979f, 2133f, 15f, 5001);
+			MoveCharacter(-1979f, 2133f, 15f, 5001);
 				break;
 			case 21001:
-				移动(0f, 300f, 15f, 20001);
+			MoveCharacter(0f, 300f, 15f, 20001);
 				break;
 			case 2301:
 			case 2311:
@@ -40168,7 +40168,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			case 30200:
 			case 30300:
 			case 32002:
-				移动(529f, 1528f, 15f, 101);
+			MoveCharacter(529f, 1528f, 15f, 101);
 				break;
 			case 42001:
 				if (World.攻城 != null && World.攻城战进程 != 0)
@@ -40181,7 +40181,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				else
 				{
-					移动(529f, 1528f, 15f, 101);
+			MoveCharacter(529f, 1528f, 15f, 101);
 				}
 				break;
 			}
@@ -40644,7 +40644,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			case 8:
 				if (GM模式 == 19)
 				{
-					移动(BitConverter.ToSingle(packetData, 14), BitConverter.ToSingle(packetData, 22), 15f, base.NhanVatToaDo_BanDo);
+			MoveCharacter(BitConverter.ToSingle(packetData, 14), BitConverter.ToSingle(packetData, 22), 15f, base.NhanVatToaDo_BanDo);
 					break;
 				}
 				SendSystemMessage("请不要使用无敌外挂，你的ID已被系统记录，多次使用系统会自动封号。");

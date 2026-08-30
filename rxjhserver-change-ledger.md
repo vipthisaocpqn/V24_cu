@@ -3223,3 +3223,4 @@ GS character movement-state caller canonicalization I: migrated 20 callers to `U
 GS movement caller canonicalization V: migrated 20 additional callers to `MoveCharacter`; preserved coordinates, map IDs, Chinese compatibility and packet/SQL/Lua surfaces; paired builds passed.
 GS movement caller canonicalization VI: migrated 20 additional callers to `MoveCharacter`; preserved coordinates, map IDs, Chinese compatibility and packet/SQL/Lua surfaces; paired builds passed.
 GS movement caller canonicalization VII: migrated 20 additional callers to `MoveCharacter`; preserved coordinate expressions, map IDs, Chinese compatibility and packet/SQL/Lua surfaces; paired builds passed.
+GS movement caller canonicalization VIII: migrated 20 additional callers across bot/map/wedding/packet paths; preserved coordinates, map IDs, Chinese compatibility and packet/SQL/Lua surfaces; paired builds passed.
