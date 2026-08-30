@@ -48065,12 +48065,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			if ((double)xNG.Next(1, 100) <= value4.神女抗击身法)
 			{
-				value4.显示大字(value4.ID_ToanServerCuaNhanVat, 582);
+				value4.DisplayLargeText(value4.ID_ToanServerCuaNhanVat, 582);
 				break;
 			}
 			if ((double)xNG.Next(1, 100) <= value4.剑百毒不侵)
 			{
-				value4.显示大字(value4.ID_ToanServerCuaNhanVat, 571);
+				value4.DisplayLargeText(value4.ID_ToanServerCuaNhanVat, 571);
 				break;
 			}
 			int num30 = 10000;
@@ -48104,12 +48104,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			if ((double)xNG.Next(1, 100) <= value4.神女抗击身法)
 			{
-				value4.显示大字(value4.ID_ToanServerCuaNhanVat, 582);
+				value4.DisplayLargeText(value4.ID_ToanServerCuaNhanVat, 582);
 				break;
 			}
 			if ((double)xNG.Next(1, 100) <= value4.剑百毒不侵)
 			{
-				value4.显示大字(value4.ID_ToanServerCuaNhanVat, 571);
+				value4.DisplayLargeText(value4.ID_ToanServerCuaNhanVat, 571);
 				break;
 			}
 			int num23 = 5000;
@@ -48613,11 +48613,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				显示大字(base.ID_ToanServerCuaNhanVat, 604);
 				if ((double)xNG.Next(1, 100) <= Playe.神女抗击身法)
 				{
-					Playe.显示大字(Playe.ID_ToanServerCuaNhanVat, 582);
+					Playe.DisplayLargeText(Playe.ID_ToanServerCuaNhanVat, 582);
 				}
 				else if ((double)xNG.Next(1, 100) <= Playe.剑百毒不侵)
 				{
-					Playe.显示大字(Playe.ID_ToanServerCuaNhanVat, 571);
+					Playe.DisplayLargeText(Playe.ID_ToanServerCuaNhanVat, 571);
 				}
 				else if (PlayList != null)
 				{
@@ -50324,12 +50324,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						if ((double)xNG.Next(1, 100) <= value.刀_升天二气功_穷途末路)
 						{
-							value.显示大字(value.ID_ToanServerCuaNhanVat, 19);
+							value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 19);
 							num2 *= 2;
 						}
 						if (base.Player_Job == 9 && (double)xNG.Next(1, 110) <= base.谭_升天三气功_以柔克刚 + base.升天五式_惊涛骇浪)
 						{
-							显示大字(base.ID_ToanServerCuaNhanVat, 700);
+							DisplayLargeText(base.ID_ToanServerCuaNhanVat, 700);
 							num2 = 0;
 						}
 						if (base.Player_Job == 12)
@@ -50370,14 +50370,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if ((double)xNG.Next(1, 100) <= value.剑_升天三气功_火凤临朝 && value.HP_NhanVat <= 0)
 					{
 						value.HP_NhanVat = 10;
-						value.显示大字(value.ID_ToanServerCuaNhanVat, 322);
+						value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 322);
 					}
 				}
 				else if (value.Player_Job == 7)
 				{
 					if ((double)xNG.Next(1, 100) <= value.琴师_升天二气功_三潭映月 - 5.0)
 					{
-						value.显示大字(value.ID_ToanServerCuaNhanVat, 391);
+						value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 391);
 						int num3 = 攻击力;
 						if (num3 <= 0)
 						{
@@ -50422,7 +50422,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						if (base.Player_Job == 9 && (double)xNG.Next(1, 100) < base.谭_升天三气功_以柔克刚 + base.升天五式_惊涛骇浪)
 						{
-							显示大字(base.ID_ToanServerCuaNhanVat, 700);
+							DisplayLargeText(base.ID_ToanServerCuaNhanVat, 700);
 							num4 = 0;
 						}
 						if (base.Player_Job == 12)
@@ -50457,7 +50457,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				else if (value.Player_Job == 9 && (double)xNG.Next(1, 100) <= value.谭_升天三气功_火凤临朝 && value.HP_NhanVat <= 0)
 				{
 					value.HP_NhanVat = 10;
-					value.显示大字(value.ID_ToanServerCuaNhanVat, 322);
+					value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 322);
 				}
 			}
 			if (TyLeKhoaNhanVat > 0 && xNG.Next(1, 100) <= TyLeKhoaNhanVat)
