@@ -5204,3 +5204,8 @@ Exit criteria:
 - Scope: canonicalized `IsTradeItemLocked` and `IsItemJobLocked`, migrating eight GS callers in trade, warehouse and item-use paths.
 - Compatibility: retained both Chinese entrypoints as one-way `wrapper tương thích`; trade-lock timing, item fields, SQL and packet surfaces remain unchanged.
 - Verification: caller residue, wrapper direction/recursion, overload/collision, comments and paired Debug|x86 builds passed.
+### GS warehouse workflow canonicalization I
+
+- Scope: canonicalized five warehouse APIs: item operation plus personal, shared, companion and pet warehouse initialization.
+- Compatibility: Chinese entrypoints remain one-way `wrapper tương thích`; warehouse packet construction, item layout, SQL and database loading behavior remain unchanged.
+- Verification: 27 call/usage points, wrapper direction/recursion, overload/collision, comments and paired Debug|x86 builds passed.

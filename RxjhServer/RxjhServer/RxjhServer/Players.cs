@@ -56543,13 +56543,15 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	// Nghiệp vụ: xử lý lõi thao tác vật phẩm trong kho và phí giao dịch.
 	// Nghiệp vụ: thực hiện thao tác vật phẩm và phí trong kho.
 	// Nghiệp vụ: thực hiện thao tác vật phẩm và thu phí kho.
-	public void ProcessWarehouseItemOperation(int bagId, int operationType, int itemId, long itemQuantity, LoaiVatPham item, int position, int fee)
+	// wrapper tương thích cho caller legacy thao tác vật phẩm trong kho.
+	public void 仓库包物品操作(int bagId, int operationType, int itemId, long itemQuantity, LoaiVatPham item, int position, int fee)
 	{
-		仓库包物品操作(bagId, operationType, itemId, itemQuantity, item, position, fee);
+		ProcessWarehouseItemOperation(bagId, operationType, itemId, itemQuantity, item, position, fee);
 	}
 
 	// wrapper tương thích: giữ handler Chinese thao tác vật phẩm trong kho trong thời gian tách Core.
-	public void 仓库包物品操作(int packetId, int 操作类型, int 物品ID, long 物品数量, LoaiVatPham 物品, int 位置, int 费用)
+	// Thực hiện thao tác vật phẩm trong kho và cập nhật phí liên quan.
+	public void ProcessWarehouseItemOperation(int packetId, int 操作类型, int 物品ID, long 物品数量, LoaiVatPham 物品, int 位置, int 费用)
 	{
 		using 发包类 发包类 = new 发包类();
 		发包类.Write4(操作类型);
@@ -57073,13 +57075,15 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	// Nghiệp vụ: khởi tạo kho cá nhân của nhân vật.
 	// Nghiệp vụ: khởi tạo kho cá nhân của nhân vật.
 	// Nghiệp vụ: khởi tạo dữ liệu kho cá nhân.
-	public void InitializePersonalWarehouse()
+	// wrapper tương thích cho caller legacy nạp kho cá nhân.
+	public void 初始化个人仓库()
 	{
-		初始化个人仓库();
+		InitializePersonalWarehouse();
 	}
 
 	// wrapper tương thích: giữ handler Chinese nạp kho cá nhân trong thời gian tách Core.
-	public void 初始化个人仓库()
+	// Khởi tạo dữ liệu kho cá nhân của nhân vật từ nguồn lưu trữ hiện hữu.
+	public void InitializePersonalWarehouse()
 	{
 		try
 		{
@@ -57115,13 +57119,15 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	// Nghiệp vụ: khởi tạo kho dùng chung theo tài khoản.
 	// Nghiệp vụ: khởi tạo kho dùng chung theo tài khoản hoặc bang hội.
 	// Nghiệp vụ: khởi tạo dữ liệu kho dùng chung.
-	public void InitializeSharedWarehouse()
+	// wrapper tương thích cho caller legacy nạp kho dùng chung.
+	public void 初始化综合仓库()
 	{
-		初始化综合仓库();
+		InitializeSharedWarehouse();
 	}
 
 	// wrapper tương thích: giữ handler Chinese nạp kho dùng chung trong thời gian tách Core.
-	public void 初始化综合仓库()
+	// Khởi tạo dữ liệu kho dùng chung theo tài khoản hoặc nhân vật.
+	public void InitializeSharedWarehouse()
 	{
 		try
 		{
@@ -57157,13 +57163,15 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	// Nghiệp vụ: khởi tạo kho vật phẩm companion.
 	// Nghiệp vụ: khởi tạo kho đồng hành của nhân vật.
 	// Nghiệp vụ: khởi tạo dữ liệu kho đồng hành.
-	public void InitializeCompanionWarehouse()
+	// wrapper tương thích cho caller legacy nạp kho companion.
+	public void 初始化灵宠仓库()
 	{
-		初始化灵宠仓库();
+		InitializeCompanionWarehouse();
 	}
 
 	// wrapper tương thích: giữ handler Chinese nạp kho linh sủng trong thời gian tách Core.
-	public void 初始化灵宠仓库()
+	// Khởi tạo dữ liệu kho vật phẩm của companion.
+	public void InitializeCompanionWarehouse()
 	{
 		try
 		{
@@ -57205,13 +57213,15 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	// Nghiệp vụ: khởi tạo kho riêng của linh thú.
 	// Nghiệp vụ: khởi tạo kho linh thú của nhân vật.
 	// Nghiệp vụ: khởi tạo dữ liệu kho linh thú.
-	public void InitializePetWarehouse()
+	// wrapper tương thích cho caller legacy nạp kho linh thú.
+	public void 初始化灵兽仓库()
 	{
-		初始化灵兽仓库();
+		InitializePetWarehouse();
 	}
 
 	// wrapper tương thích: giữ handler Chinese nạp kho linh thú trong thời gian tách Core.
-	public void 初始化灵兽仓库()
+	// Khởi tạo dữ liệu kho vật phẩm riêng của linh thú.
+	public void InitializePetWarehouse()
 	{
 		try
 		{

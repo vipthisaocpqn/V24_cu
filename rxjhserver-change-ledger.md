@@ -3083,3 +3083,4 @@ GS pet combat API canonicalization I: canonicalized three companion/attack-healt
 GS inventory item-creation API canonicalization I: canonicalized the 13-argument AddItemWithAttributes implementation; audited 14-argument overload collision and preserved item packet/SQL/protocol contracts.
 GS gameplay random helper canonicalization I: moved random-range implementation to GetRandomNumber and preserved the Chinese wrapper; no protocol/SQL changes.
 GS trade-lock helper canonicalization I: canonicalized IsTradeItemLocked and IsItemJobLocked and migrated eight callers; preserved Chinese wrappers and trade/item packet contracts.
+GS warehouse workflow canonicalization I: canonicalized five warehouse operation/initialization APIs and preserved Chinese wrappers, warehouse packet layout and SQL behavior.
