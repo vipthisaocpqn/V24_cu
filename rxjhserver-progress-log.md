@@ -2786,3 +2786,4 @@ GS auto-equip and emote caller canonicalization I: migrated 26 callers to Englis
 GS range and mana prompt caller canonicalization I: migrated 21 callers to English APIs while preserving thresholds, mana values and paired build success.
 GS item equipment and Four Gods prompt canonicalization I: migrated 20 callers through three English bridges; preserved item/equipment/prompt values and paired builds passed.
 GS combat support packet canonicalization I: migrated 27 callers through three English bridges; preserved payload values and paired builds passed.
+GS equipment-set and newbie-safe-zone canonicalization I: migrated 28 callers through three English bridges; preserved item/packet values and paired builds passed.

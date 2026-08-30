@@ -6086,3 +6086,8 @@ Exit criteria:
 - Scope: added three documented English bridges and migrated 27 callers for doctor group support, poison packets and completed attack calculations.
 - Compatibility: preserved healing/damage/HP/item-position values, packet payloads/opcodes, Chinese wrappers, SQL/schema, inter-server commands and Lua exports.
 - Verification: audited parameter order, wrapper direction, recursion and collision residue; paired GS/LS Debug|x86 builds passed.
+### GS equipment-set and newbie-safe-zone canonicalization I
+
+- Scope: added three documented English bridges and migrated 21 equipment-set callers plus 7 safe-zone callers.
+- Compatibility: preserved set type, job/sex/advancement, global/item IDs, item names, packet IDs/positions, safe-zone behavior, Chinese wrappers, SQL/schema, inter-server commands and Lua exports.
+- Verification: audited overload mapping, parameter order, wrapper direction, remaining declaration residue and packet surface; paired GS/LS Debug|x86 builds passed.

@@ -39793,7 +39793,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				统计代理级别();
 			}
 			num = 12;
-			if (触发新手安全区(this))
+			if (IsInNewbieSafeZone(this))
 			{
 				SendSystemMessage("ÐaÞ vaÌo khu výòc trung lâòp.");
 				SendSystemMessage("Xin haÞy tuân thuÒ công ýõìc liên minh.");
@@ -39943,7 +39943,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				统计代理级别();
 			}
 			num = 12;
-			if (触发新手安全区(this))
+			if (IsInNewbieSafeZone(this))
 			{
 				SendSystemMessage("ÐaÞ vaÌo khu výòc trung lâòp.");
 				SendSystemMessage("Xin haÞy tuân thuÒ công ýõìc liên minh.");
@@ -41166,7 +41166,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		{
 			return;
 		}
-		if (!触发新手安全区(this))
+		if (!IsInNewbieSafeZone(this))
 		{
 			SendSystemMessage("超出天降红包地区范围外是没有奖励的！", 20, "天降红包");
 			return;
@@ -45511,7 +45511,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				SendSystemMessage("武勋低于" + World.武勋保护数量 + "，无法主动pk。。");
 				return;
 			}
-			if (value2.GM模式 == 19 || 人物ID == base.ID_ToanServerCuaNhanVat || 触发新手安全区(this) || 触发新手安全区(value2) || base.Player_Level < 35 || value2.Player_Level < 35 || (base.NhanVatToaDo_BanDo == 7301 && base.TenBangHoi == value2.TenBangHoi) || (value.FLD_ZX != 0 && base.Player_Zx != value.FLD_ZX) || (base.Player_Job_leve < value.FLD_JOBLEVEL && base.Player_Job_leve < value.FLD_JOBLEVEL - 1))
+					if (value2.GM模式 == 19 || 人物ID == base.ID_ToanServerCuaNhanVat || IsInNewbieSafeZone(this) || IsInNewbieSafeZone(value2) || base.Player_Level < 35 || value2.Player_Level < 35 || (base.NhanVatToaDo_BanDo == 7301 && base.TenBangHoi == value2.TenBangHoi) || (value.FLD_ZX != 0 && base.Player_Zx != value.FLD_ZX) || (base.Player_Job_leve < value.FLD_JOBLEVEL && base.Player_Job_leve < value.FLD_JOBLEVEL - 1))
 			{
 				return;
 			}
@@ -45776,7 +45776,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					switch (num41)
 					{
 					case 0:
-						if (Math.Abs(base.Player_Level - value20.Player_Level) <= World.PK等级差 && !触发新手安全区(value20) && value20.Player_Level >= 35 && value20.Player_Zx != base.Player_Zx)
+						if (Math.Abs(base.Player_Level - value20.Player_Level) <= World.PK等级差 && !IsInNewbieSafeZone(value20) && value20.Player_Level >= 35 && value20.Player_Zx != base.Player_Zx)
 						{
 							int num44 = num40 + 1;
 							num40 = num44;
@@ -67203,7 +67203,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			case 1008000522:
 				if (GetInventoryEmptySlotCount() >= 5)
 				{
-					发送套装(base.Player_Job, base.Player_Sex, 1008000522, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000522, "999药品套餐", num2, num3);
+					SendEquipmentSetPacket(base.Player_Job, base.Player_Sex, 1008000522, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000522, "999药品套餐", num2, num3);
 					Form1.WriteLine(5, "打开999药品套装" + base.Userid + "---" + base.UserName);
 				}
 				else
@@ -67214,14 +67214,14 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			case 1008000524:
 				if (GetInventoryEmptySlotCount() >= 17)
 				{
-					发送套装(base.Player_Job, base.Player_Sex, 10, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000524, "新手10级装备", num2, num3);
+					SendEquipmentSetPacket(base.Player_Job, base.Player_Sex, 10, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000524, "新手10级装备", num2, num3);
 					Form1.WriteLine(5, "打开新手10级装备" + base.Userid + "---" + base.UserName);
 				}
 				break;
 			case 1008000526:
 				if (GetInventoryEmptySlotCount() >= 12 && base.Player_Job_leve >= 9)
 				{
-					发送套装2(base.Player_Job, base.Player_Sex, 140, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000526, "140级防具套", num2, num3);
+					SendEquipmentSetPacketVariant(base.Player_Job, base.Player_Sex, 140, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000526, "140级防具套", num2, num3);
 					Form1.WriteLine(5, "打开140防具套" + base.Userid + "---" + base.UserName);
 				}
 				else
@@ -67232,7 +67232,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			case 1008000515:
 				if (GetInventoryEmptySlotCount() >= 12 && base.Player_Job_leve >= 8)
 				{
-					发送套装2(base.Player_Job, base.Player_Sex, 130, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000515, "130级防具套", num2, num3);
+					SendEquipmentSetPacketVariant(base.Player_Job, base.Player_Sex, 130, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000515, "130级防具套", num2, num3);
 					Form1.WriteLine(5, "打开130防具套" + base.Userid + "---" + base.UserName);
 				}
 				else
@@ -67243,7 +67243,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			case 1008000507:
 				if (GetInventoryEmptySlotCount() >= 15 && base.Player_Job_leve >= 10)
 				{
-					发送套装(base.Player_Job, base.Player_Sex, 1502, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000507, "150PVP玉林套", num2, num3);
+					SendEquipmentSetPacket(base.Player_Job, base.Player_Sex, 1502, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000507, "150PVP玉林套", num2, num3);
 					Form1.WriteLine(5, "打开150PVP玉林套" + base.Userid + "---" + base.UserName);
 				}
 				else
@@ -67254,7 +67254,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			case 1008000508:
 				if (GetInventoryEmptySlotCount() >= 7 && base.Player_Job_leve >= 10)
 				{
-					发送套装(base.Player_Job, base.Player_Sex, 1503, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000508, "150PVP五件套", num2, num3);
+					SendEquipmentSetPacket(base.Player_Job, base.Player_Sex, 1503, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000508, "150PVP五件套", num2, num3);
 					Form1.WriteLine(5, "打开150PVP五件套" + base.Userid + "---" + base.UserName);
 				}
 				else
@@ -67265,7 +67265,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			case 1008000531:
 				if (GetInventoryEmptySlotCount() >= 2)
 				{
-					发送套装(base.Player_Job, base.Player_Sex, 1008000531, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000531, "满宝石礼包", num2, num3);
+					SendEquipmentSetPacket(base.Player_Job, base.Player_Sex, 1008000531, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000531, "满宝石礼包", num2, num3);
 					Form1.WriteLine(5, "打开满宝石礼包" + base.Userid + "---" + base.UserName);
 				}
 				else
@@ -67276,7 +67276,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			case 1008000532:
 				if (GetInventoryEmptySlotCount() >= 18)
 				{
-					发送套装(base.Player_Job, base.Player_Sex, 1008000532, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000532, "全职业气功书", num2, num3);
+					SendEquipmentSetPacket(base.Player_Job, base.Player_Sex, 1008000532, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000532, "全职业气功书", num2, num3);
 					Form1.WriteLine(5, "打开全职业气功书" + base.Userid + "---" + base.UserName);
 				}
 				else
@@ -67287,7 +67287,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			case 1008000533:
 				if (GetInventoryEmptySlotCount() >= 14)
 				{
-					发送套装(base.Player_Job, base.Player_Sex, 1008000533, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000533, "满药套餐", num2, num3);
+					SendEquipmentSetPacket(base.Player_Job, base.Player_Sex, 1008000533, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000533, "满药套餐", num2, num3);
 					Form1.WriteLine(5, "打开满药套餐" + base.Userid + "---" + base.UserName);
 				}
 				else
@@ -67298,7 +67298,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			case 1008000534:
 				if (GetInventoryEmptySlotCount() >= 12 && base.Player_Job_leve >= 5)
 				{
-					发送套装2(base.Player_Job, base.Player_Sex, 120, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000534, "120防具套", num2, num3);
+					SendEquipmentSetPacketVariant(base.Player_Job, base.Player_Sex, 120, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000534, "120防具套", num2, num3);
 					Form1.WriteLine(5, "打开120级过渡装" + base.Userid + "---" + base.UserName);
 				}
 				else
@@ -67309,7 +67309,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			case 1008000535:
 				if (GetInventoryEmptySlotCount() >= 12 && base.Player_Job_leve >= 4)
 				{
-					发送套装2(base.Player_Job, base.Player_Sex, 80, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000535, "80级防具套", num2, num3);
+					SendEquipmentSetPacketVariant(base.Player_Job, base.Player_Sex, 80, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000535, "80级防具套", num2, num3);
 					Form1.WriteLine(5, "打开80级过渡套装" + base.Userid + "---" + base.UserName);
 				}
 				else
@@ -67320,7 +67320,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			case 1008000555:
 				if (GetInventoryEmptySlotCount() >= 12 && base.Player_Job_leve >= 4)
 				{
-					发送套装2(base.Player_Job, base.Player_Sex, 90, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000555, "90级防具套", num2, num3);
+					SendEquipmentSetPacketVariant(base.Player_Job, base.Player_Sex, 90, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000555, "90级防具套", num2, num3);
 					Form1.WriteLine(5, "打开90级过渡套装" + base.Userid + "---" + base.UserName);
 				}
 				else
@@ -67331,7 +67331,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			case 1008000554:
 				if (GetInventoryEmptySlotCount() >= 12 && base.Player_Job_leve >= 4)
 				{
-					发送套装2(base.Player_Job, base.Player_Sex, 100, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000554, "100级防具套", num2, num3);
+					SendEquipmentSetPacketVariant(base.Player_Job, base.Player_Sex, 100, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000554, "100级防具套", num2, num3);
 					Form1.WriteLine(5, "打开100级过渡套装" + base.Userid + "---" + base.UserName);
 				}
 				else
@@ -67342,7 +67342,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			case 1008000539:
 				if (GetInventoryEmptySlotCount() >= 12 && base.Player_Job_leve >= 2)
 				{
-					发送套装2(base.Player_Job, base.Player_Sex, 150, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000539, "150级防具套", num2, num3);
+					SendEquipmentSetPacketVariant(base.Player_Job, base.Player_Sex, 150, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000539, "150级防具套", num2, num3);
 					Form1.WriteLine(5, "打开150白装套" + base.Userid + "---" + base.UserName);
 				}
 				else
@@ -67353,7 +67353,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			case 1008000538:
 				if (GetInventoryEmptySlotCount() >= 15 && base.Player_Job_leve >= 10)
 				{
-					发送套装2(base.Player_Job, base.Player_Sex, 1501, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000538, "150PVP绯蓝套", num2, num3);
+					SendEquipmentSetPacketVariant(base.Player_Job, base.Player_Sex, 1501, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000538, "150PVP绯蓝套", num2, num3);
 					Form1.WriteLine(5, "打开150PVP绯蓝套" + base.Userid + "---" + base.UserName);
 				}
 				else
@@ -67364,7 +67364,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			case 1008000544:
 				if (GetInventoryEmptySlotCount() >= 2 && base.Player_Job_leve >= 10)
 				{
-					发送套装2(base.Player_Job, base.Player_Sex, 4150, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000544, "150PVP武器", num2, num3);
+					SendEquipmentSetPacketVariant(base.Player_Job, base.Player_Sex, 4150, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000544, "150PVP武器", num2, num3);
 					Form1.WriteLine(5, "打开150PVP级武器" + base.Userid + "---" + base.UserName);
 				}
 				else
@@ -67375,7 +67375,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			case 1008000545:
 				if (GetInventoryEmptySlotCount() >= 2 && base.Player_Job_leve >= 10)
 				{
-					发送套装2(base.Player_Job, base.Player_Sex, 4160, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000545, "150PVP武器", num2, num3);
+					SendEquipmentSetPacketVariant(base.Player_Job, base.Player_Sex, 4160, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000545, "150PVP武器", num2, num3);
 					Form1.WriteLine(5, "打开160PVP级武器" + base.Userid + "---" + base.UserName);
 				}
 				else
@@ -67386,7 +67386,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			case 1008000550:
 				if (GetInventoryEmptySlotCount() >= 15 && base.Player_Job_leve >= 10)
 				{
-					发送套装2(base.Player_Job, base.Player_Sex, 1601, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000550, "160白装皎月套", num2, num3);
+					SendEquipmentSetPacketVariant(base.Player_Job, base.Player_Sex, 1601, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000550, "160白装皎月套", num2, num3);
 					Form1.WriteLine(5, "打开160白装皎月套" + base.Userid + "---" + base.UserName);
 				}
 				else
@@ -67397,7 +67397,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			case 1008000551:
 				if (GetInventoryEmptySlotCount() >= 15 && base.Player_Job_leve >= 10)
 				{
-					发送套装2(base.Player_Job, base.Player_Sex, 1602, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000551, "160PVP黑月套", num2, num3);
+					SendEquipmentSetPacketVariant(base.Player_Job, base.Player_Sex, 1602, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000551, "160PVP黑月套", num2, num3);
 					Form1.WriteLine(5, "打开160PVP黑月套" + base.Userid + "---" + base.UserName);
 				}
 				else
@@ -67408,7 +67408,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			case 1008000556:
 				if (GetInventoryEmptySlotCount() >= 6 && base.Player_Job_leve >= 10)
 				{
-					发送套装2(base.Player_Job, base.Player_Sex, 1603, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000556, "160PVP五件套", num2, num3);
+					SendEquipmentSetPacketVariant(base.Player_Job, base.Player_Sex, 1603, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000556, "160PVP五件套", num2, num3);
 					Form1.WriteLine(5, "打开160PVP黑月套" + base.Userid + "---" + base.UserName);
 				}
 				else
@@ -67419,7 +67419,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			case 1008000561:
 				if (GetInventoryEmptySlotCount() >= 6 && base.Player_Job_leve >= 10)
 				{
-					发送套装2(base.Player_Job, base.Player_Sex, 1604, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000561, "160首饰黑月套", num2, num3);
+					SendEquipmentSetPacketVariant(base.Player_Job, base.Player_Sex, 1604, base.Player_Zx, TuiOTrangBi[num3].GlobalItemId, 1008000561, "160首饰黑月套", num2, num3);
 					Form1.WriteLine(5, "打开160PVP黑月套" + base.Userid + "---" + base.UserName);
 				}
 				else
@@ -82877,7 +82877,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
 	public void 内挂移动(Players player)
 	{
-		if (player.Player_Level >= 1 && player.Player_Level < 35 && (player.NhanVatToaDo_BanDo != 101 || player.触发新手安全区(player)))
+		if (player.Player_Level >= 1 && player.Player_Level < 35 && (player.NhanVatToaDo_BanDo != 101 || player.IsInNewbieSafeZone(player)))
 		{
 			ReadAutoPlayMap(player, 1);
 		}
@@ -84697,6 +84697,15 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
     // Nghiệp vụ: gửi kết quả tính toán sát thương sau khi đòn đánh hoàn tất.
     public void CompleteAttackCalculation(Players player, int targetId, int skillId, int damage, int attackType, int remainingHealth, int barrierAbsorb) => 攻击计算完成(player, targetId, skillId, damage, attackType, remainingHealth, barrierAbsorb);
+
+    // Nghiệp vụ: gửi dữ liệu bộ trang bị và đồng thời giữ nguyên thông tin item hiện tại.
+    public void SendEquipmentSetPacket(int job, int sex, int type, int advancement, double globalItemId, int itemId, string itemName, int packetId, int packetPosition) => 发送套装(job, sex, type, advancement, globalItemId, itemId, itemName, packetId, packetPosition);
+
+    // Nghiệp vụ: gửi biến thể packet bộ trang bị theo loại set đặc biệt.
+    public void SendEquipmentSetPacketVariant(int job, int sex, int type, int advancement, double globalItemId, int itemId, string itemName, int packetId, int packetPosition) => 发送套装2(job, sex, type, advancement, globalItemId, itemId, itemName, packetId, packetPosition);
+
+    // Nghiệp vụ: xác định nhân vật có đang ở khu vực an toàn cho người mới hay không.
+    public bool IsInNewbieSafeZone(Players player) => 触发新手安全区(player);
 
     // Nghiệp vụ: trừ MP theo chi phí kỹ năng trước khi thực hiện phép hoặc võ công.
     public void ConsumeManaForSkill(double mana) => 魔法使用(mana);
