@@ -4653,3 +4653,9 @@ Exit criteria:
 - Scope: canonicalized `PlayersBes.AdjustMartialMerit(...)` and migrated 20 gameplay/GM callers.
 - Compatibility: `武勋加减(...)` remains a one-way `wrapper tương thích`; merit values, operation types, history logging, packet data, SQL/schema and script surfaces are unchanged.
 - Verification: paired builds passed; parameter order, wrapper direction, recursion, overloads, collisions and caller inventory were audited.
+
+### GS martial-merit caller migration II
+
+- Scope: migrated 20 additional gameplay callers to `AdjustMartialMerit` across activity rewards, AFK, boss, PvP, item and merit-pill flows.
+- Compatibility: `武勋加减` remains a one-way `wrapper tương thích`; merit history, packet bytes, SQL/schema, protocol and script surfaces are unchanged.
+- Verification: paired builds passed; legacy inventory is 25 including protected/comment/wrapper references.

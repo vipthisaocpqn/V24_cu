@@ -38484,7 +38484,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		else if (base.得到称号药品类型 == 0 && Config.武勋开关 == 3 && (double)base.Player_WuXun >= num2 && base.GiaiDoanVoCong == 7 && base.Player_Zx != 0)
 		{
 			base.GiaiDoanVoCong = 9;
-			武勋加减(150000, 0, "激活九阶段");
+			AdjustMartialMerit(150000, 0, "激活九阶段");
 			if (base.Player_Zx == 1)
 			{
 				AddTitleMedicine(1008002376, 30.0);
@@ -41048,7 +41048,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			if (num2 > 80)
 			{
 				int 武勋 = random2.Next(World.VoHuanNhoNhatTrongMuaLiXi, World.VoHuanLonNhatTrongMuaLiXi);
-				武勋加减(武勋, 1, "红包雨");
+				AdjustMartialMerit(武勋, 1, "红包雨");
 				UpdateSkillsAndStatus();
 			}
 		}
@@ -41177,14 +41177,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if (World.CoSoVoHocChoCamDiemDauVo != 0)
 				{
-					武勋加减((int)((double)World.CoSoVoHocChoCamDiemDauVo * num3), 1, "比武泡点");
+					AdjustMartialMerit((int)((double)World.CoSoVoHocChoCamDiemDauVo * num3), 1, "比武泡点");
 					UpdateSkillsAndStatus();
 				}
 			}
 			num = 21;
 			if (base.Player_WuXun >= World.武勋掉落限制 && (int)DateTime.Now.Subtract(WXhmtime).TotalMinutes >= 1)
 			{
-				武勋加减(World.武勋掉落数量, 0, "每分钟掉落");
+					AdjustMartialMerit(World.武勋掉落数量, 0, "每分钟掉落");
 				SendSystemMessage("武勋" + base.GiaiDoanVoCong + "阶段,每分钟扣除" + World.武勋掉落数量 + "点武勋!");
 				UpdateSkillsAndStatus();
 				if (base.Player_WuXun < World.武勋掉落限制)
@@ -41381,7 +41381,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						if (World.VoHuanThuongAFKDanhChoHoiVien != 0)
 						{
-							武勋加减(Convert.ToInt32(World.VoHuanThuongAFKDanhChoHoiVien), 1, "vip挂机奖励");
+							AdjustMartialMerit(Convert.ToInt32(World.VoHuanThuongAFKDanhChoHoiVien), 1, "vip挂机奖励");
 							SendSystemMessage("vip挂机奖励:[" + Convert.ToInt32(World.CashThuongAFKDanhChoHoiVien * num2) + "]元宝,和[" + Convert.ToInt32(World.VoHuanThuongAFKDanhChoHoiVien) + "]武勋." + text);
 						}
 						if (World.VangThuongAFKDanhChoHoiVien != 0)
@@ -41404,7 +41404,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						if (World.VoHuanThuongAFKThongThuong != 0)
 						{
-							武勋加减(Convert.ToInt32(World.VoHuanThuongAFKThongThuong), 1, "普通挂机奖励");
+							AdjustMartialMerit(Convert.ToInt32(World.VoHuanThuongAFKThongThuong), 1, "普通挂机奖励");
 							SendSystemMessage("挂机奖励:[" + Convert.ToInt32(World.CashThuongAFKThongThuong * num2) + "]元宝,和[" + Convert.ToInt32(World.VoHuanThuongAFKThongThuong) + "]武勋." + text);
 						}
 						if (World.VangThuongAFKThongThuong != 0)
@@ -48196,7 +48196,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					else if (xNG.Next(1, 100) <= World.BOSS掉落武勋几率)
 					{
 						int 武勋 = xNG.Next(World.BOSS掉落武勋数量下限, World.BOSS掉落武勋数量上限);
-						武勋加减(武勋, 1, "世界BOSS");
+				AdjustMartialMerit(武勋, 1, "世界BOSS");
 						UpdateSkillsAndStatus();
 					}
 				}
@@ -49647,7 +49647,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			int num7 = 对手.Player_WuXun - num4;
 			if (num7 <= 0)
 			{
-				对手.武勋加减(num4, 0, "武勋系统");
+				对手.AdjustMartialMerit(num4, 0, "武勋系统");
 				if (num7 <= 0)
 				{
 					自己.负数武勋();
@@ -49656,11 +49656,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			else
 			{
-				对手.武勋加减(num4, 0, "武勋系统");
+				对手.AdjustMartialMerit(num4, 0, "武勋系统");
 				对手.SoLanBiGiet++;
 				对手.MatVoCongTrang += num4;
 				对手.SendSystemMessage("被" + 自己.UserName + "击杀,减少" + num4 + "点武勋.当前被杀次数:[" + 对手.SoLanBiGiet + "]次");
-				自己.武勋加减(num6, 1, "武勋系统");
+				自己.AdjustMartialMerit(num6, 1, "武勋系统");
 				自己.NhanCongTrangHangNgay += num6;
 				自己.SoLanGietNguoi++;
 				自己.SendSystemMessage("杀死成功，获得武勋" + num6 + "点，系统回收" + num5 + "点.当前杀人次数:[" + 自己.SoLanGietNguoi + "]次");
@@ -53811,7 +53811,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					num = 32;
 					SetPvpMode(2);
-					武勋加减(World.MuocThamGiaDauLoanDau, 0, "大乱斗");
+					AdjustMartialMerit(World.MuocThamGiaDauLoanDau, 0, "大乱斗");
 					UpdateSkillsAndStatus();
 				}
 				打开仓库中 = false;
@@ -60535,7 +60535,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					UpdateMoneyAndWeight();
 					return;
 				case 909000005:
-					武勋加减(open.FLD_NUMBEx, 1, "开箱");
+					AdjustMartialMerit(open.FLD_NUMBEx, 1, "开箱");
 					SendSystemMessage("获得" + open.FLD_NAMEX + open.FLD_NUMBEx);
 					UpdateSkillsAndStatus();
 					return;
@@ -63977,7 +63977,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					return;
 				}
 				SuDungVatPham(num2, num3, 1);
-				武勋加减(60000, 1, "武勋丹");
+				AdjustMartialMerit(60000, 1, "武勋丹");
 				UpdateSkillsAndStatus();
 				return;
 			case 1000000286:
@@ -63992,7 +63992,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					return;
 				}
 				SuDungVatPham(num2, num3, 1);
-				武勋加减(10000, 1, "武勋丹");
+				AdjustMartialMerit(10000, 1, "武勋丹");
 				UpdateSkillsAndStatus();
 				return;
 			case 1000000287:
@@ -64007,7 +64007,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					return;
 				}
 				SuDungVatPham(num2, num3, 1);
-				武勋加减(20000, 1, "武勋丹");
+				AdjustMartialMerit(20000, 1, "武勋丹");
 				UpdateSkillsAndStatus();
 				return;
 			case 1000000288:
@@ -64022,7 +64022,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					return;
 				}
 				SuDungVatPham(num2, num3, 1);
-				武勋加减(30000, 1, "武勋丹");
+				AdjustMartialMerit(30000, 1, "武勋丹");
 				UpdateSkillsAndStatus();
 				return;
 			case 1000000289:
@@ -64037,7 +64037,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					return;
 				}
 				SuDungVatPham(num2, num3, 1);
-				武勋加减(40000, 1, "武勋丹");
+				AdjustMartialMerit(40000, 1, "武勋丹");
 				UpdateSkillsAndStatus();
 				return;
 			case 1000000290:
@@ -64055,7 +64055,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					return;
 				}
 				SuDungVatPham(num2, num3, 1);
-				武勋加减(武勋, 1, "武勋丹");
+				AdjustMartialMerit(武勋, 1, "武勋丹");
 				UpdateSkillsAndStatus();
 				return;
 			}
@@ -64101,7 +64101,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					return;
 				}
 				SuDungVatPham(num2, num3, 1);
-				武勋加减(70000, 1, "武勋丹");
+				AdjustMartialMerit(70000, 1, "武勋丹");
 				UpdateSkillsAndStatus();
 				return;
 			case 1000000293:
@@ -64116,7 +64116,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					return;
 				}
 				SuDungVatPham(num2, num3, 1);
-				武勋加减(80000, 1, "武勋丹");
+				AdjustMartialMerit(80000, 1, "武勋丹");
 				UpdateSkillsAndStatus();
 				return;
 			case 1000000294:
