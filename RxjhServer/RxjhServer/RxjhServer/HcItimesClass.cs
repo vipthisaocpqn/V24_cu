@@ -30,6 +30,39 @@ public class HcItimesClass
 
 	private Itimesx _attribute4;
 
+	// Nghiệp vụ: cung cấp vị trí ô item trong quy trình hợp thành.
+	public int Slot { get => _slot; set => _slot = value; }
+	// Nghiệp vụ: lưu dữ liệu byte gốc của item hợp thành.
+	public byte[] ItemData { get => _itemData; set => _itemData = value; }
+	// Nghiệp vụ: lưu dữ liệu ID item dùng để tra cứu và kiểm tra hợp thành.
+	public byte[] ItemIdData { get => _itemIdData; set => _itemIdData = value; }
+	// Nghiệp vụ: cung cấp dữ liệu số lượng item đã mã hóa.
+	public byte[] ItemQuantity => GetItemQuantity();
+	// Nghiệp vụ: cung cấp dữ liệu thuộc tính item đã mã hóa.
+	public byte[] ItemAttributes => GetItemAttributes();
+	// Nghiệp vụ: cung cấp global ID item trong kho dữ liệu hợp thành.
+	public byte[] GlobalItemId => GetGlobalItemId();
+	// Nghiệp vụ: lưu loại cường hóa của item.
+	public int EnhancementType { get => _enhancementType; set => _enhancementType = value; }
+	// Nghiệp vụ: lưu số lượng cường hóa của item.
+	public int EnhancementAmount { get => _enhancementAmount; set => _enhancementAmount = value; }
+	// Nghiệp vụ: lưu loại stage của thuộc tính item.
+	public int StageType { get => _stageType; set => _stageType = value; }
+	// Nghiệp vụ: lưu loại khí công của thuộc tính item.
+	public int QigongAttributeType { get => _qigongAttributeType; set => _qigongAttributeType = value; }
+	// Nghiệp vụ: lưu loại khí công được tách ra từ item.
+	public int ExtractedQigongAttributeType { get => _extractedQigongAttributeType; set => _extractedQigongAttributeType = value; }
+	// Nghiệp vụ: lưu số lượng stage của thuộc tính item.
+	public int StageAmount { get => _stageAmount; set => _stageAmount = value; }
+	// Nghiệp vụ: lưu thuộc tính hợp thành thứ nhất của item.
+	public Itimesx Attribute1 { get => _attribute1; set => _attribute1 = value; }
+	// Nghiệp vụ: lưu thuộc tính hợp thành thứ hai của item.
+	public Itimesx Attribute2 { get => _attribute2; set => _attribute2 = value; }
+	// Nghiệp vụ: lưu thuộc tính hợp thành thứ ba của item.
+	public Itimesx Attribute3 { get => _attribute3; set => _attribute3 = value; }
+	// Nghiệp vụ: lưu thuộc tính hợp thành thứ tư của item.
+	public Itimesx Attribute4 { get => _attribute4; set => _attribute4 = value; }
+
 	public int 位置
 	{
 		get

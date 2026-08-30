@@ -3093,3 +3093,4 @@ LoginServer hand-off state caller migration I: changed five internal `SockClient
 GS item attribute state canonicalization I: renamed four `Itimesx` state properties to English canonical APIs and kept Chinese wrappers; preserved attribute bytes, offsets, protocol, SQL/schema and Lua surfaces.
 GS configuration API canonicalization I: canonicalized 11 configuration properties and added the corrected `PetExperienceRate` alias; preserved Chinese compatibility members, bitmask behavior, SQL/schema, protocol and Lua surfaces.
 GS lottery reward state canonicalization I: canonicalized four reward-state properties and retained Chinese wrappers; preserved lottery values, SQL/schema, protocol and Lua surfaces.
+GS crafting item state API canonicalization I: added 16 English item-state properties with Vietnamese business comments; preserved Chinese properties, FLD fields, item bytes, SQL/schema, protocol and Lua surfaces.

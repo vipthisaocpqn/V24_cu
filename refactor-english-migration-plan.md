@@ -5254,3 +5254,8 @@ Exit criteria:
 - Scope: canonicalized four reward-state properties as `NoticeEnabled`, `BindingEnabled`, `DisplayEnabled` and `UsageDays`.
 - Compatibility: retained Chinese properties as one-way `wrapper tương thích`; lottery selection and reward values are unchanged.
 - Verification: comment, wrapper direction, collision and paired Debug|x86 builds passed.
+### GS crafting item state API canonicalization I
+
+- Scope: added 16 English canonical properties to `HcItimesClass` for slot, raw item data, IDs, quantities, attributes, enhancement, stage, qigong and four attribute records.
+- Compatibility: preserved existing Chinese properties and `FLD_*` data members; no encoded item bytes, offsets, schema or packet behavior changed.
+- Verification: comments, name-collision and paired Debug|x86 builds passed.
