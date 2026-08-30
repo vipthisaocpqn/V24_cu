@@ -384,8 +384,8 @@ public class 势力战系统
 			goto IL_085d;
 			IL_085d:
 			player.RefreshNearbyPlayers();
-			player.获取复查范围Npc();
-			player.获取复查范围地面物品();
+			player.RefreshNearbyNpcs();
+			player.RefreshNearbyGroundItems();
 			break;
 		}
 		Buffer.BlockCopy(BitConverter.GetBytes(player.ID_ToanServerCuaNhanVat), 0, packetData, 4, 2);

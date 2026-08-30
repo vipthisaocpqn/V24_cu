@@ -931,7 +931,7 @@ public class NpcClass : IDisposable
 			{
 				if (查找范围玩家(400, value))
 				{
-					value.获取复查范围Npc();
+					value.RefreshNearbyNpcs();
 				}
 			}
 		}
@@ -3332,7 +3332,7 @@ public class NpcClass : IDisposable
 								if (value3.Player_Level < World.GioiHanCapDoToiDa && num < World.ChenhLechKinhNghiemKhiNhanVatVuotCapQuai && num2 < World.ChenhLechKinhNghiemKhiQuaiVuotCapNhanVat)
 								{
 									value3.KinhNghiemNhanVat += (long)num23;
-									value3.精神宝珠包(3, (int)num23);
+									value3.SendSpiritOrbPacket(3, (int)num23);
 								}
 							}
 							else
@@ -3359,7 +3359,7 @@ public class NpcClass : IDisposable
 										}
 									}
 									value3.KinhNghiemNhanVat += (long)num12;
-									value3.精神宝珠包(3, (int)num12);
+									value3.SendSpiritOrbPacket(3, (int)num12);
 								}
 							}
 							value3.Player_ExpErience += (int)num13;
@@ -3533,7 +3533,7 @@ public class NpcClass : IDisposable
 					if (player.Player_Level < World.GioiHanCapDoToiDa && num < World.ChenhLechKinhNghiemKhiNhanVatVuotCapQuai && num2 < World.ChenhLechKinhNghiemKhiQuaiVuotCapNhanVat)
 					{
 						player.KinhNghiemNhanVat += (long)num35;
-						player.精神宝珠包(3, (int)num35);
+						player.SendSpiritOrbPacket(3, (int)num35);
 					}
 				}
 				else
@@ -3561,7 +3561,7 @@ public class NpcClass : IDisposable
 							}
 						}
 						player.KinhNghiemNhanVat += (long)num36;
-						player.精神宝珠包(3, (int)num36);
+						player.SendSpiritOrbPacket(3, (int)num36);
 					}
 				}
 				player.Player_ExpErience += (int)num27;

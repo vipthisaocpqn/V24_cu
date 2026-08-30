@@ -6039,3 +6039,9 @@ Exit criteria:
 - Scope: migrated 21 callers across nearby-player/NPC/ground-item refresh, mentor state, guild battle loading, auto-attack NPC, PvP-area checks and faction-war hand-off to English APIs.
 - Compatibility: preserved state ordering, IDs, predicates, movement coordinates, Chinese implementations/wrappers and all SQL/schema, protocol, packet and Lua surfaces.
 - Verification: audited 21-call mapping, overload/predicate boundaries, wrapper direction, recursion/collision risks and paired Debug|x86 builds.
+
+### GS auto-play, reward and support caller canonicalization II
+
+- Scope: migrated 21 callers across movement-speed updates, spirit-orb rewards, event rewards, offline movement, PvP mode and nearby entity refresh to English APIs.
+- Compatibility: preserved coordinates, reward IDs, state values, packet ordering, Chinese implementations/wrappers and all SQL/schema, protocol, packet and Lua surfaces.
+- Verification: audited exact 21-line diff, overload and argument mapping, recursion/collision risks and paired Debug|x86 builds.

@@ -2777,3 +2777,4 @@ GS equipment-reward and skill-resource caller canonicalization I: migrated 20 ca
 GS skill-resource and training-state caller canonicalization I: migrated 20 callers (14 skill-MP, 2 rewards, 3 double-exp, 1 PvP-area); preserved values and paired GS/LS Debug|x86 builds passed.
 GS auto-play item and map caller canonicalization I: migrated 30 callers (19 potion, 11 map); preserved item/map values and paired GS/LS Debug|x86 builds passed.
 GS support-state caller canonicalization I: migrated 21 callers across refresh, mentor, guild, auto-attack, PvP and faction-war hand-off paths; preserved state values and paired GS/LS Debug|x86 builds passed.
+GS auto-play, reward and support caller canonicalization II: migrated 21 callers across movement speed, spirit-orb, rewards, offline movement, PvP and refresh; preserved values and paired GS/LS Debug|x86 builds passed.

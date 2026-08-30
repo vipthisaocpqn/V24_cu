@@ -79,7 +79,7 @@ public class 离线挂机系统
 			if (player.CheDoOfflineAutoDanhQuai == 1)
 			{
 				player.ApplyAutoPlayMedicine(player);
-				player.内挂移动(player);
+				player.SendAutoPlayMovementPacket(player, player.NhanVatToaDo_X, player.NhanVatToaDo_Y, 0f);
 				player.RestoreAutoPlayEnergy(player);
 			}
 			if (player.组队id != 0 && player.Player_Job == 5)

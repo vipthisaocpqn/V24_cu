@@ -338,7 +338,7 @@ public class LoaiVatPhamTrenMatDat : IDisposable
 			{
 				foreach (Players value in PlayList.Values)
 				{
-					value.获取复查范围地面物品();
+						value.RefreshNearbyGroundItems();
 				}
 			}
 			catch (Exception ex)
@@ -365,7 +365,7 @@ public class LoaiVatPhamTrenMatDat : IDisposable
 			{
 				if (查找范围玩家(400, value))
 				{
-					value.获取复查范围地面物品();
+						value.RefreshNearbyGroundItems();
 				}
 			}
 		}

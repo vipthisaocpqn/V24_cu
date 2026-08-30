@@ -183,7 +183,7 @@ public class 攻城战 : IDisposable
 			{
 				if (value.NhanVatToaDo_BanDo == 42001)
 				{
-					value.切换PK模式(2);
+					value.SetPvpMode(2);
 					value.发送攻城战剩余时间(World.ThoiLuongCongThanhChien * 60);
 					if (value.BangChuLienMinhMonPhai == World.天魔神宫占领者)
 					{
@@ -276,12 +276,12 @@ public class 攻城战 : IDisposable
 						if (value3.BangChuLienMinhMonPhai == World.天魔神宫占领者)
 						{
 							Thread.Sleep(100);
-							value3.活动奖励系统(3);
+							value3.GrantEventReward(3);
 						}
 						else
 						{
 							Thread.Sleep(100);
-							value3.活动奖励系统(4);
+							value3.GrantEventReward(4);
 						}
 					}
 					value3.系统提示("1分钟后将传送出去", 10, "系统提示");
@@ -317,7 +317,7 @@ public class 攻城战 : IDisposable
 						{
 							if (value4.CheDoPKCuaNhanVat != 2)
 							{
-								value4.切换PK模式(2);
+								value4.SetPvpMode(2);
 							}
 							value4.发送攻城战剩余时间(600);
 							if (value4.BangChuLienMinhMonPhai == World.天魔神宫占领者)
@@ -405,7 +405,7 @@ public class 攻城战 : IDisposable
 		{
 			if (value.NhanVatToaDo_BanDo == 42001)
 			{
-				value.切换PK模式(0);
+				value.SetPvpMode(0);
 				value.MoveCharacter(10f, 10f, 15f, 1201);
 			}
 		}

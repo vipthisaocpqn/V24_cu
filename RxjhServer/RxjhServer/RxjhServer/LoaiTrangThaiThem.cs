@@ -383,21 +383,21 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.MovementStateId = 1;
 						Play.DanhSachTrangThaiThem.TryRemove(FLD_PID, out value);
 						Play.ApplyStatusEffect(BitConverter.GetBytes(FLD_PID), 0, 0);
-						Play.更新移动速度();
+						Play.UpdateMovementSpeed();
 						break;
 					case 601102:
 						Play.UpdateCharacterMovementState(BitConverter.GetBytes(FLD_PID), 1);
 						Play.MovementStateId = 1;
 						Play.DanhSachTrangThaiThem.TryRemove(FLD_PID, out value);
 						Play.ApplyStatusEffect(BitConverter.GetBytes(FLD_PID), 0, 0);
-						Play.更新移动速度();
+							Play.UpdateMovementSpeed();
 						break;
 					case 601103:
 						Play.UpdateCharacterMovementState(BitConverter.GetBytes(FLD_PID), 1);
 						Play.MovementStateId = 1;
 						Play.DanhSachTrangThaiThem.TryRemove(FLD_PID, out value);
 						Play.ApplyStatusEffect(BitConverter.GetBytes(FLD_PID), 0, 0);
-						Play.更新移动速度();
+					Play.UpdateMovementSpeed();
 						break;
 					case 700014:
 						Play.ConThinhNo = false;
@@ -494,7 +494,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.MovementStateId = 1;
 						Play.DanhSachTrangThaiThem.TryRemove(FLD_PID, out value);
 						Play.ApplyStatusEffect(BitConverter.GetBytes(FLD_PID), 0, 0);
-						Play.更新移动速度();
+						Play.UpdateMovementSpeed();
 						Dispose();
 						return;
 					case 900401:
@@ -557,7 +557,7 @@ public class LoaiTrangThaiThem : IDisposable
 							Play.MovementStateId = 1;
 							Play.UpdateCharacterMovementState(BitConverter.GetBytes(1001101), 1);
 							Play.最大移动速度 = 50f;
-							Play.更新移动速度();
+							Play.UpdateMovementSpeed();
 						}
 						Play.ApplyStatusEffect(BitConverter.GetBytes(FLD_PID), 0, 0);
 						break;
@@ -566,7 +566,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.MovementStateId = 1;
 						Play.DanhSachTrangThaiThem.TryRemove(FLD_PID, out value);
 						Play.ApplyStatusEffect(BitConverter.GetBytes(FLD_PID), 0, 0);
-						Play.更新移动速度();
+							Play.UpdateMovementSpeed();
 						Dispose();
 						return;
 					case 2001301:
