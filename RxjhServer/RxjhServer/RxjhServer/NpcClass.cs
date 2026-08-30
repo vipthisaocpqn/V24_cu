@@ -2492,7 +2492,7 @@ public class NpcClass : IDisposable
 					World.势力战邪分数 += num6;
 					if (World.势力战类型 == 1)
 					{
-						World.eve.势力战胜利状态 = 2;
+						World.eve.FactionWarResultState = 2;
 						World.eve.FactionWarEndTime = DateTime.Now;
 					}
 					return;
@@ -2511,7 +2511,7 @@ public class NpcClass : IDisposable
 					World.势力战正分数 += num3;
 					if (World.势力战类型 == 1)
 					{
-						World.eve.势力战胜利状态 = 1;
+						World.eve.FactionWarResultState = 1;
 						World.eve.FactionWarEndTime = DateTime.Now.AddMinutes(1.0);
 					}
 					return;

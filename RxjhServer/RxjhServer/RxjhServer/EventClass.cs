@@ -78,7 +78,7 @@ public class EventClass : IDisposable
 			_factionTimer0.Elapsed += EndFactionWarTimer0;
 			_factionTimer0.Enabled = true;
 			_factionTimer0.AutoReset = true;
-			势力战胜利状态 = 0;
+			FactionWarResultState = 0;
 			EndFactionWarTimer0(null, null);
 		}
 		catch (Exception ex)
@@ -330,12 +330,12 @@ public class EventClass : IDisposable
 			{
 				if (FactionWarVictoryState == 1)
 				{
-					势力战胜利状态 = 1;
+					FactionWarResultState = 1;
 					empty = "势力战结束正派胜利";
 				}
 				else
 				{
-					势力战胜利状态 = 2;
+					FactionWarResultState = 2;
 					empty = "势力战结束邪派胜利";
 				}
 			}
@@ -346,7 +346,7 @@ public class EventClass : IDisposable
 			}
 			else if (World.势力战正分数 == World.势力战邪分数)
 			{
-				势力战胜利状态 = 3;
+				FactionWarResultState = 3;
 				empty = "势力战结束双方平局";
 			}
 			else
@@ -366,7 +366,7 @@ public class EventClass : IDisposable
 				}
 			势力战系统.SendFactionWarEndMessage(value2, FactionWarVictoryState);
 				value2.SendSystemMessage("1分钟后将传送至银币广场", 10, "提示信息");
-				if (value2.Player_Zx == 势力战胜利状态)
+				if (value2.Player_Zx == FactionWarResultState)
 				{
 					DataTable dataTable = xxjhClass.GetFactionPowerHonorData(value2.UserName, value2.ID_KhuVucNhanVat);
 					if (dataTable != null)

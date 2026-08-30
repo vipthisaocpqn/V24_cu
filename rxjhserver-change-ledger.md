@@ -3169,3 +3169,4 @@ GS Extreme Arena ranking model canonicalization I: added English ranking propert
 GS robot-market model canonicalization I: added English canonical robot-sale price/quantity properties and migrated callers; preserved DB column names, item attributes, pricing semantics and Chinese wrappers.
 GS event-ranking state canonicalization I: moved 10 event-ranking fields to English backing state; preserved Chinese compatibility accessors, event values and protocol consumers.
 GS siege and faction-war state canonicalization I: added English canonical siege/faction-war state and preserved timing, NPC, packet, command, SQL and Lua behavior through Chinese compatibility accessors.
+GS siege and faction-war state canonicalization I follow-up: migrated remaining faction-war result-state reads/writes to English canonical storage; preserved Chinese compatibility accessor and event behavior.
