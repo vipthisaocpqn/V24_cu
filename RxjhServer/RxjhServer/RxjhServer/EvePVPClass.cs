@@ -20,6 +20,19 @@ public class EvePVPClass : IDisposable
 
 	private readonly DateTime kssj;
 
+	// Nghiệp vụ: timer thứ nhất điều phối vòng đấu PVP.
+	private System.Timers.Timer PvpTimer1 { get => 时间1; }
+	// Nghiệp vụ: timer thứ hai điều phối vòng đấu PVP.
+	private System.Timers.Timer PvpTimer2 { get => 时间2; }
+	// Nghiệp vụ: timer thứ ba điều phối vòng đấu PVP.
+	private System.Timers.Timer PvpTimer3 { get => 时间3; }
+	// Nghiệp vụ: timer thứ tư điều phối vòng đấu PVP.
+	private System.Timers.Timer PvpTimer4 { get => 时间4; }
+	// Nghiệp vụ: timer thứ năm điều phối vòng đấu PVP.
+	private System.Timers.Timer PvpTimer5 { get => 时间5; }
+	// Nghiệp vụ: timer thứ sáu điều phối vòng đấu PVP.
+	private System.Timers.Timer PvpTimer6 { get => 时间6; }
+
 	private DateTime kssjgj;
 
 	private int kssjint;

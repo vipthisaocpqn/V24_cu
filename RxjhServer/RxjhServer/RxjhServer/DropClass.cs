@@ -655,6 +655,31 @@ public class DropClass
 		}
 	}
 
+	// Nghiệp vụ: giới hạn số lượng vật phẩm rơi theo cấu hình drop.
+	public int QuantityControl { get => _quantityControl; set => _quantityControl = value; }
+	// Nghiệp vụ: số lượng vật phẩm hiện đã rơi trong chu kỳ.
+	public int CurrentQuantity { get => _currentQuantity; set => _currentQuantity = value; }
+	// Nghiệp vụ: số lượng vật phẩm tối đa được phép rơi.
+	public int MaximumQuantity { get => _maximumQuantity; set => _maximumQuantity = value; }
+	// Nghiệp vụ: cờ drop dành cho người chơi thành viên.
+	public int MemberDropEnabled { get => _会员掉落; set => _会员掉落 = value; }
+	// Nghiệp vụ: cờ bật thông báo khi vật phẩm được drop.
+	public int DropNoticeEnabled { get => _是否开启公告; set => _是否开启公告 = value; }
+	// Nghiệp vụ: cờ vật phẩm bắt buộc phải rơi từ quái.
+	public int GuaranteedDrop { get => _guaranteedDrop; set => _guaranteedDrop = value; }
+	// Nghiệp vụ: giá trị liên kết hồn sơ cấp của vật phẩm drop.
+	public int BasicSoulBinding { get => _basicSoulBinding; set => _basicSoulBinding = value; }
+	// Nghiệp vụ: giá trị liên kết hồn trung cấp của vật phẩm drop.
+	public int IntermediateSoulBinding { get => _intermediateSoulBinding; set => _intermediateSoulBinding = value; }
+	// Nghiệp vụ: cờ tiến hóa của vật phẩm drop.
+	public int EvolutionEnabled { get => _evolution; set => _evolution = value; }
+	// Nghiệp vụ: cờ liên kết vật phẩm drop với nhân vật.
+	public int ItemBindingEnabled { get => _FLD_绑定; set => _FLD_绑定 = value; }
+	// Nghiệp vụ: mã thuộc tính phụ SUNX của vật phẩm drop.
+	public int SunxValue { get => _FLD_SUNX; set => _FLD_SUNX = value; }
+	// Nghiệp vụ: mã thuộc tính phụ SUND của vật phẩm drop.
+	public int SundValue { get => _FLD_SUND; set => _FLD_SUND = value; }
+
 	// wrapper tương thích cho kiểm tra drop bắt buộc.
 	public static bool 高手必掉(int mapId, int monsterId) => MustDropEliteItem(mapId, monsterId);
 	// wrapper tương thích cho lấy drop quái tinh anh.

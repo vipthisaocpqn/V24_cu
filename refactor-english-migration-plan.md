@@ -5469,3 +5469,8 @@ Exit criteria:
 - Scope: documented 21 party, mentor, PVP and guild-war Chinese compatibility wrappers with Vietnamese business comments.
 - Compatibility: retained one-way delegation to existing English implementations; packet payload/opcodes, SQL/schema, protocol commands and Lua exports are unchanged.
 - Verification: audited comment placement, wrapper direction, overloads and collision risk; paired Debug|x86 builds passed.
+### GS drop and event state English aliases I
+
+- Scope: added 14 English drop-configuration properties plus 8 faction-war/PVP event state properties over unchanged Chinese storage.
+- Compatibility: preserved drop values, timers, event state, packet/protocol behavior, SQL/schema and Lua exports.
+- Verification: audited property backing direction, recursion/collision, initialization and paired Debug|x86 builds.

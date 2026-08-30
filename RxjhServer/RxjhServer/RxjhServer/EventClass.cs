@@ -18,6 +18,11 @@ public class EventClass : IDisposable
 
 	public int 势力战胜利状态;
 
+	// Nghiệp vụ: thời điểm kết thúc sự kiện chiến tranh thế lực đang chạy.
+	public DateTime FactionWarEndTime { get => 势力战进行中结束时间; set => 势力战进行中结束时间 = value; }
+	// Nghiệp vụ: trạng thái thắng của phe trong sự kiện chiến tranh thế lực.
+	public int FactionWarVictoryState { get => 势力战胜利状态; set => 势力战胜利状态 = value; }
+
 	private System.Timers.Timer timer_0;
 
 	private System.Timers.Timer timer_1;
