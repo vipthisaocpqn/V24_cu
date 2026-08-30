@@ -705,15 +705,15 @@ public class xxjhClass
 	public static void 武勋记录(string 账号, string 名字, string 类型, string 来源, string 币种, int 数量, string 分区) => RecordHonorChange(账号, 名字, 类型, 来源, 币种, 数量, 分区);
 
 	// Ghi vị trí xếp hạng nạp và phần thưởng vị trí vào dữ liệu GameLog.
-	public static void WriteRechargeRanking(int id, string 账号, string 名称, string 排名, int 地图, int 坐标X, int 坐标Y, int 额度, string 分区)
+	public static void WriteRechargeRanking(int id, string accountId, string characterName, string ranking, int mapId, int coordinateX, int coordinateY, int amount, string regionId)
 	{
-		DBA.ExeSqlCommand($"INSExT  INTO  充值排名  (全局id,账号,排名,名称,地图,坐标X,坐标Y,额度,分区信息)  VALUES  ({id},'{账号}','{排名}','{名称}',{地图},{坐标X},{坐标Y},{额度},'{分区}')");
+		DBA.ExeSqlCommand($"INSExT  INTO  充值排名  (全局id,账号,排名,名称,地图,坐标X,坐标Y,额度,分区信息)  VALUES  ({id},'{accountId}','{ranking}','{characterName}',{mapId},{coordinateX},{coordinateY},{amount},'{regionId}')");
 	}
 
 	// Cập nhật người chơi và số điểm nạp trong vị trí xếp hạng hiện có.
-	public static void UpdateRechargeRanking(int id, string 账号, string 名称, int 额度, string 分区)
+	public static void UpdateRechargeRanking(int id, string accountId, string characterName, int amount, string regionId)
 	{
-		DBA.ExeSqlCommand(string.Format("UPDATE [充值排名] SET 账号 = '{1}',名称 = '{2}',额度 = {3} ,分区信息 = '{4}' WHExE 全局id = {0}", id, 账号, 名称, 额度, 分区));
+		DBA.ExeSqlCommand(string.Format("UPDATE [充值排名] SET 账号 = '{1}',名称 = '{2}',额度 = {3} ,分区信息 = '{4}' WHExE 全局id = {0}", id, accountId, characterName, amount, regionId));
 	}
 
 	// wrapper tương thích cho API Chinese ghi xếp hạng nạp mới.
@@ -722,18 +722,18 @@ public class xxjhClass
 	public static void 修改充值排名(int id, string 账号, string 名称, int 额度, string 分区) => UpdateRechargeRanking(id, 账号, 名称, 额度, 分区);
 
 	// Ghi lịch sử đăng nhập của tài khoản và địa chỉ IP vào GameLog.
-	public static void RecordLoginHistory(string UserId, string UserName, string UserIp, string 类型, string 分区)
+	public static void RecordLoginHistory(string userId, string userName, string userIp, string loginType, string regionId)
 	{
 		if (World.LichSuDangNhap == 1)
 		{
 			string sql = "INSExT  INTO  登陆记录  (UserId,UserName,UserIp,类型,分区)  VALUES  (@UserId,@UserName,@UserIp,@类型,@分区)";
 			SqlParameter[] prams = new SqlParameter[5]
 			{
-				SqlDBA.MakeInParam("@UserId", SqlDbType.VarChar, 30, UserId),
-				SqlDBA.MakeInParam("@UserName", SqlDbType.VarChar, 30, UserName),
-				SqlDBA.MakeInParam("@UserIp", SqlDbType.VarChar, 30, UserIp),
-				SqlDBA.MakeInParam("@类型", SqlDbType.VarChar, 30, 类型),
-				SqlDBA.MakeInParam("@分区", SqlDbType.VarChar, 30, 分区)
+				SqlDBA.MakeInParam("@UserId", SqlDbType.VarChar, 30, userId),
+				SqlDBA.MakeInParam("@UserName", SqlDbType.VarChar, 30, userName),
+				SqlDBA.MakeInParam("@UserIp", SqlDbType.VarChar, 30, userIp),
+				SqlDBA.MakeInParam("@类型", SqlDbType.VarChar, 30, loginType),
+				SqlDBA.MakeInParam("@分区", SqlDbType.VarChar, 30, regionId)
 			};
 			World.SqlPool.Enqueue(new DbPoolClass
 			{

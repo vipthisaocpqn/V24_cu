@@ -2599,3 +2599,4 @@ GS DB daily-task caller migration I: migrated seven caller sites to English APIs
 GS DB daily-task and guild-query caller migration II: migrated remaining daily-task callers and 16 guild-query/custom-stage callers; audit and paired builds passed.
 GS item-name caller migration I: moved the remaining DB item-name caller to English `GetItemName`; item payload and contracts preserved, paired builds passed.
 GS DB history parameter canonicalization I: normalized 12 implementation parameters to English while preserving SQL literals and wrappers; paired builds passed.
+GS DB ranking/login parameter canonicalization II: normalized English implementation parameters for three history APIs; wrappers and SQL/protocol contracts preserved, paired builds passed.
