@@ -9269,7 +9269,7 @@ public class PlayersBes : 气功属性
 				DuLieuDeTu[num2].TID = -1;
 				num3 = num2 + 1;
 			}
-			DataTable dataTable2 = xxjhClass.得到师傅数据(UserName);
+			DataTable dataTable2 = xxjhClass.GetMasterData(UserName);
 			if (dataTable2 != null)
 			{
 				DuLieuSuPhu.TID = (int)dataTable2.Rows[0]["FLD_INDEX"];
@@ -9284,7 +9284,7 @@ public class PlayersBes : 气功属性
 			}
 			else
 			{
-				DataTable dataTable3 = xxjhClass.得到徒弟数据(UserName);
+				DataTable dataTable3 = xxjhClass.GetApprenticeData(UserName);
 				if (dataTable3 != null)
 				{
 					for (int num4 = 0; num4 < dataTable3.Rows.Count; num4 = num3)

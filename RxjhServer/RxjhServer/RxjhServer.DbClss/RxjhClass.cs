@@ -1882,7 +1882,8 @@ public class xxjhClass
 		return (dBToDataTable.Rows.Count == 0) ? null : dBToDataTable;
 	}
 
-	public static DataTable 得到师傅数据(string name)
+	// Nghiệp vụ: truy vấn dữ liệu sư phụ của nhân vật.
+	public static DataTable GetMasterData(string name)
 	{
 		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_师徒数据  WHExE  FLD_TNAME  =@name", new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, name) });
 		if (dBToDataTable == null)
@@ -1892,7 +1893,8 @@ public class xxjhClass
 		return (dBToDataTable.Rows.Count == 0) ? null : dBToDataTable;
 	}
 
-	public static DataTable 得到徒弟数据(string name)
+	// Nghiệp vụ: truy vấn danh sách đệ tử của nhân vật.
+	public static DataTable GetApprenticeData(string name)
 	{
 		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_师徒数据  WHExE  FLD_SNAME  =@name", new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, name) });
 		if (dBToDataTable == null)
@@ -1902,7 +1904,8 @@ public class xxjhClass
 		return (dBToDataTable.Rows.Count == 0) ? null : dBToDataTable;
 	}
 
-	public static int 创建师徒关系(string apprenticeName, string masterName, int transferLevel, int relationIndex, string regionId)
+	// Nghiệp vụ: tạo quan hệ sư đồ mới sau khi kiểm tra nhân vật chưa có quan hệ.
+	public static int CreateMasterApprenticeRelation(string apprenticeName, string masterName, int transferLevel, int relationIndex, string regionId)
 	{
 		DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT  FLD_TNAME  FxOM  TBL_师徒数据  WHExE  FLD_TNAME=@name", apprenticeName), new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, apprenticeName) });
 		if (dBToDataTable == null)
@@ -1925,7 +1928,8 @@ public class xxjhClass
 		return -1;
 	}
 
-	public static int 解除师徒关系(string apprenticeName, string masterName)
+	// Nghiệp vụ: xóa quan hệ sư đồ giữa nhân vật và sư phụ.
+	public static int RemoveMasterApprenticeRelation(string apprenticeName, string masterName)
 	{
 		return (DBA.ExeSqlCommand("delete  [TBL_师徒数据]  WHExE  FLD_TNAME  ='" + apprenticeName + "'  and  FLD_SNAME='" + masterName + "'", "GameServer") != -1) ? 1 : (-1);
 	}
@@ -2186,6 +2190,15 @@ public class xxjhClass
 	// Nghiệp vụ: tải dữ liệu danh dự thế lực của nhân vật.
 	// wrapper tương thích cho API Chinese đọc dữ liệu danh dự thế lực.
 	public static DataTable 得到势力荣誉数据(string characterName, string regionId) => GetFactionPowerHonorData(characterName, regionId);
+
+	// wrapper tương thích cho API Chinese truy vấn dữ liệu sư phụ.
+	public static DataTable 得到师傅数据(string name) => GetMasterData(name);
+	// wrapper tương thích cho API Chinese truy vấn dữ liệu đệ tử.
+	public static DataTable 得到徒弟数据(string name) => GetApprenticeData(name);
+	// wrapper tương thích cho API Chinese tạo quan hệ sư đồ.
+	public static int 创建师徒关系(string apprenticeName, string masterName, int transferLevel, int relationIndex, string regionId) => CreateMasterApprenticeRelation(apprenticeName, masterName, transferLevel, relationIndex, regionId);
+	// wrapper tương thích cho API Chinese xóa quan hệ sư đồ.
+	public static int 解除师徒关系(string apprenticeName, string masterName) => RemoveMasterApprenticeRelation(apprenticeName, masterName);
 
 	public static void BachBaoCacxecord(string string_0, string string_1, double double_0, string string_2, int int_0, int int_1)
     {

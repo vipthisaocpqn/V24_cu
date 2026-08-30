@@ -5161,3 +5161,8 @@ Exit criteria:
 - Scope: inverted four honor-query APIs so English implementations are canonical; existing GS callers already use English names.
 - Compatibility: Chinese methods are one-way `wrapper tương thích`; SQL/schema, protocol, packet and Lua surfaces remain unchanged.
 - Verification: caller, wrapper/recursion and collision audit passed; paired Debug|x86 builds passed.
+### GS master-apprentice API canonicalization I
+
+- Scope: canonicalized four master-apprentice DB APIs and migrated six active GS callers to English names.
+- Compatibility: Chinese methods are one-way `wrapper tương thích`; SQL/schema, protocol, packet and Lua exports remain unchanged.
+- Verification: caller residue, wrapper direction/recursion, overload/collision, diff check and paired Debug|x86 builds passed.

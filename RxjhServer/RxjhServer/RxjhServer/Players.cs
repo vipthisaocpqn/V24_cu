@@ -76883,7 +76883,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							break;
 						}
 					}
-					if (num4 != -1 && xxjhClass.创建师徒关系(base.FLD_SuDoTamThoi, players.FLD_SuDoTamThoi, players.Player_Level, num4, World.MaPhanKhu) == 1)
+					if (num4 != -1 && xxjhClass.CreateMasterApprenticeRelation(base.FLD_SuDoTamThoi, players.FLD_SuDoTamThoi, players.Player_Level, num4, World.MaPhanKhu) == 1)
 					{
 						players.DuLieuSuPhu.STNAME = players.FLD_SuDoTamThoi;
 						players.DuLieuSuPhu.STLEVEL = sTLEVEL;
@@ -76933,7 +76933,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							break;
 						}
 					}
-					if (num3 != -1 && xxjhClass.创建师徒关系(players.FLD_SuDoTamThoi, base.FLD_SuDoTamThoi, base.Player_Level, num3, World.MaPhanKhu) == 1)
+					if (num3 != -1 && xxjhClass.CreateMasterApprenticeRelation(players.FLD_SuDoTamThoi, base.FLD_SuDoTamThoi, base.Player_Level, num3, World.MaPhanKhu) == 1)
 					{
 						DuLieuSuPhu.STNAME = base.FLD_SuDoTamThoi;
 						DuLieuSuPhu.STLEVEL = sTLEVEL;
@@ -77073,7 +77073,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						break;
 					}
 				}
-				if (xxjhClass.解除师徒关系(text, base.UserName) == 1)
+				if (xxjhClass.RemoveMasterApprenticeRelation(text, base.UserName) == 1)
 				{
 					DuLieuDeTu[num3].TID = -1;
 					解除师徒关系请求(257, text);
@@ -77088,7 +77088,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			case 2:
 			{
-				if (xxjhClass.解除师徒关系(base.UserName, text) != 1)
+				if (xxjhClass.RemoveMasterApprenticeRelation(base.UserName, text) != 1)
 				{
 					break;
 				}
