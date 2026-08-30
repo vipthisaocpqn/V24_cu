@@ -3115,3 +3115,4 @@ GS NPC combat broadcast caller migration I: migrated four typed callers to Engli
 GS NPC area broadcast caller migration I: migrated eight raw NPC broadcast callers to `BroadcastNpcData`; preserved `广播数据`, packet bytes/lengths, operation codes, SQL/schema and Lua surfaces.
 GS NPC death/drop workflow caller migration I: migrated internal death/drop/reward callers to English APIs; preserved Chinese wrappers, formulas, drop selection, packet state, SQL/schema and Lua surfaces.
 GS NPC state/combat caller migration II: migrated internal state/combat callers to English APIs; preserved wrappers, virtual overloads, packet behavior, SQL/schema and Lua surfaces.
+LoginServer hand-off English property storage I: redirected 11 English session/hand-off properties to English backing fields; preserved Chinese properties, payload ordering/values, SQL/schema and Lua surfaces.

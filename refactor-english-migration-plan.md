@@ -5364,3 +5364,8 @@ Exit criteria:
 - Scope: migrated internal callers for NPC death/removal, abnormal-status refresh, Qin reflect damage and war-statue status icon to English implementations.
 - Compatibility: retained Chinese wrapper and virtual overload surfaces; no packet layout, opcode, protocol command, SQL/schema or Lua export changes.
 - Verification: wrapper/overload/collision audit passed and paired Debug|x86 builds passed.
+### LoginServer hand-off English property storage I
+
+- Scope: redirected 11 English `playerS` hand-off/session properties to their existing English backing fields instead of routing through Chinese properties.
+- Compatibility: Chinese properties remain available as wrappers over the same storage; protocol command strings, hand-off field ordering, payload values, SQL/schema and Lua exports are unchanged.
+- Verification: property mapping, alias recursion, collision and paired Debug|x86 builds passed.

@@ -226,9 +226,9 @@ namespace loginServer
 		// Nghiệp vụ: xác định phiên đã đăng xuất hoặc đóng hay chưa.
 		public bool IsLoggedOut { get => LoginOut; set => LoginOut = value; }
 		// Nghiệp vụ: trạng thái luyện công offline của người chơi.
-		public string OfflineTraining { get => 离线挂机; set => 离线挂机 = value; }
+		public string OfflineTraining { get => _offlineTraining; set => _offlineTraining = value; }
 		// Nghiệp vụ: cờ phiên đang thực hiện chuyển server.
-		public int IsServerSwitching { get => 换线中; set => 换线中 = value; }
+		public int IsServerSwitching { get => _isServerSwitching; set => _isServerSwitching = value; }
 		// Nghiệp vụ: địa chỉ IP dùng để kiểm tra và theo dõi phiên.
 		public string PlayerIp { get => UserIp; set => UserIp = value; }
 		// Nghiệp vụ: mã server hiện tại của người chơi.
@@ -240,9 +240,9 @@ namespace loginServer
 		// Nghiệp vụ: định danh world hiện tại trao đổi giữa LoginServer và GS.
 		public string CurrentWorldIdentifier { get => WorldID; set => WorldID = value; }
 		// Nghiệp vụ: trạng thái bùa vàng được đồng bộ trong phiên.
-		public string GoldTalisman { get => 金符; set => 金符 = value; }
+		public string GoldTalisman { get => _goldTalisman; set => _goldTalisman = value; }
 		// Nghiệp vụ: nghề nghiệp nhân vật dùng khi chọn và chuyển server.
-		public string Profession { get => 职业; set => 职业 = value; }
+		public string Profession { get => _profession; set => _profession = value; }
 		// Nghiệp vụ: trạng thái kết nối hiện tại của phiên người chơi.
 		public int ConnectionState { get => conn; set => conn = value; }
 
@@ -726,19 +726,19 @@ namespace loginServer
 		public bool SkillExecutionBlocked { get => _skillStuck; set => _skillStuck = value; }
 
 		// Nghiệp vụ: lưu số thứ tự server nguồn trong quy trình chuyển line.
-		public int OriginalServerIndex { get => 原服务器序号; set => 原服务器序号 = value; }
+		public int OriginalServerIndex { get => _originalServerIndex; set => _originalServerIndex = value; }
 		// Nghiệp vụ: lưu địa chỉ IP server nguồn để hoàn tất hand-off.
-		public string OriginalServerIp { get => 原服务器IP; set => 原服务器IP = value; }
+		public string OriginalServerIp { get => _originalServerIp; set => _originalServerIp = value; }
 		// Nghiệp vụ: lưu cổng kết nối của server nguồn.
-		public string OriginalServerPort { get => 原服务器端口; set => 原服务器端口 = value; }
+		public string OriginalServerPort { get => _originalServerPort; set => _originalServerPort = value; }
 		// Nghiệp vụ: lưu ID server nguồn trong phiên đăng nhập.
-		public int OriginalServerId { get => 原服务器ID; set => 原服务器ID = value; }
+		public int OriginalServerId { get => _originalServerId; set => _originalServerId = value; }
 		// Nghiệp vụ: lưu IP quảng trường bạc được dùng khi chuyển server.
-		public string SilverSquareServerIp { get => 银币广场服务器IP; set => 银币广场服务器IP = value; }
+		public string SilverSquareServerIp { get => _silverSquareServerIp; set => _silverSquareServerIp = value; }
 		// Nghiệp vụ: lưu cổng quảng trường bạc trong phiên hand-off.
-		public string SilverSquareServerPort { get => 银币广场服务器端口; set => 银币广场服务器端口 = value; }
+		public string SilverSquareServerPort { get => _silverSquareServerPort; set => _silverSquareServerPort = value; }
 		// Nghiệp vụ: liên kết tài khoản gốc với nhân vật đang hand-off.
-		public string BoundAccount { get => 绑定账号; set => 绑定账号 = value; }
+		public string BoundAccount { get => _boundAccount; set => _boundAccount = value; }
 		// Nghiệp vụ: lưu trạng thái treo máy/offline của phiên người chơi.
 		public string OfflineMode { get => 离线挂机; set => 离线挂机 = value; }
 		// Nghiệp vụ: lưu trạng thái đang chuyển server của phiên hand-off.
