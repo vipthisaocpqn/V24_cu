@@ -3325,6 +3325,10 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Normalized 30+ parameters across GS player lifecycle/inventory and LoaiVatPham, NpcClass, coordinate and faction helper workflows.
 - Preserved public Chinese method names, overloads, callers, packet constants/offsets/lengths, SQL/schema, protocol strings, Lua/reflection and native surfaces.
 - Verification: `git diff --check`, compiler/protected-surface audit and paired GS/LoginServer `Debug|x86` builds passed.
+### Entry 142 - Batch GT
+- Normalized 30+ parameters across GS summon/inventory helpers, `LoaiVatPham` attribute helpers and `NpcClass` dungeon-tier helpers.
+- Preserved public Chinese methods, overloads, callers, packet constants/offsets/lengths, SQL/schema, protocol strings, Lua/reflection and native surfaces.
+- Verification: `git diff --check`, residue/compiler/protected-surface audit and paired GS/LoginServer `Debug|x86` builds passed.
 ### Entry 138 - Batch GP
 - Renamed 21+ GS parameters across `World` party bonuses/system notices and `PlayersBes` item duplication, reward records, orb/pet/equipment attributes and element calculations.
 - Preserved public Chinese method names, overloads, caller behavior, packet constants/offsets/lengths, SQL/schema, protocol strings and Lua/reflection surfaces; documented isolated aliases in long methods.

@@ -6839,3 +6839,8 @@ Exit criteria:
 - Scope: rename 30+ parameters across player lifecycle/inventory and LoaiVatPham, NpcClass, coordinate and faction helper workflows.
 - Compatibility: preserve public Chinese names, overloads, callers, SQL/schema, packet payload/opcode/length/offsets, protocol strings, Lua exports, reflection and native surfaces.
 - Verification gate: audit residue, comments, recursion, overload/collision, callers and protected surfaces; build both projects and checkpoint GitHub.
+
+## Batch GT: GS inventory and NPC/item helper parameters
+- Scope: rename 30+ parameters in player summon/inventory, `LoaiVatPham` attribute and `NpcClass` dungeon-tier helper workflows.
+- Compatibility: preserve public Chinese names, overloads, callers, SQL/schema, packet payload/opcode/length/offsets, protocol strings, Lua exports, reflection and native surfaces.
+- Verification gate: audit residue, comments, recursion, overload/collision, callers and protected surfaces; build both projects and checkpoint GitHub.

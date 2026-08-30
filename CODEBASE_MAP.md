@@ -134,3 +134,9 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Scope: normalized 30+ parameters across `PlayersBes.cs`, `LoaiVatPham.cs`, `NpcClass.cs`, `坐标Class.cs` and `势力战系统.cs` for summon lifecycle, inventory, item attributes, dungeon tiers, map lookup and faction notifications.
 - Compatibility: preserved public Chinese method names, overloads, callers, SQL/schema, packet payload/opcode/length/read-write offsets, protocol strings, Lua exports, reflection names and native surfaces.
 - Verification: residue/compiler/protected-surface audit passed; paired GS/LoginServer `Debug|x86` builds passed.
+
+## Batch GT: GS inventory and NPC/item helper parameters
+
+- Scope: normalized 30+ parameters across player summon/inventory helpers plus `LoaiVatPham` attribute helpers and `NpcClass` dungeon-tier helpers.
+- Compatibility: preserved public Chinese method names, overloads, callers, SQL/schema, packet payload/opcode/length/read-write offsets, protocol strings, Lua exports, reflection names and native surfaces.
+- Verification: residue, compiler and protected-surface audit passed; paired GS/LoginServer `Debug|x86` builds passed.
