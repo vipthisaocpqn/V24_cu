@@ -6545,6 +6545,11 @@ Exit criteria:
 - Scope: normalized timer parameter names and Vietnamese business comments across 20 Boss, lucky-player, immortal-demon and wedding compatibility callbacks.
 - Compatibility: Chinese callback names, English targets, delegate order, timer behavior, protocol/data surfaces, SQL/schema and Lua/API surfaces are unchanged.
 - Verification: audited one-way forwarding, recursion, overload/collision safety, caller residue and paired GS/LS Debug|x86 builds.
+
+## Batch CQ: GS Connect broadcast and hand-off parameter normalization
+- Scope: normalized English parameter names across 20 Connect broadcast, server-login, hand-off and packet-receive APIs/wrappers.
+- Compatibility: Chinese wrapper names, English targets, message literals, protocol commands, packet payloads/opcodes, SQL/schema and Lua/API surfaces are unchanged.
+- Verification: audited alias flow, wrapper direction, recursion, named-argument residue, overload/collision safety and paired GS/LS Debug|x86 builds.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.

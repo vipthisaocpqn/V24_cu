@@ -634,8 +634,9 @@ public class Connect
 
 	// Hoàn tất đăng nhập người chơi từ LoginServer vào GS.
 	// Nghiệp vụ: hoàn tất đăng nhập người chơi và đồng bộ thông tin server.
-	public void HandleUserLogin(string serverId, string userId, string onlineState, string originalServerIp, string originalPort, string silverCoinIp, string silverCoinPort, string serverIndex, string serverInternalId)
+	public void HandleUserLogin(string gameServerId, string userId, string onlineState, string originalServerIp, string originalPort, string silverCoinIp, string silverCoinPort, string serverIndex, string serverInternalId)
 	{
+		string serverId = gameServerId;
 		try
 		{
 			if (World.list.TryGetValue(int.Parse(serverId), out var value))
@@ -657,8 +658,9 @@ public class Connect
 
 	// Tiếp nhận hand-off đăng nhập khi người chơi chuyển line server.
 	// Nghiệp vụ: xử lý đăng nhập lại sau hand-off nhân vật sang server mới.
-	public void HandleUserServerSwitchLogin(int worldId, string userId, string serverId, string characterIndex, string boundAccount, string originalServerIp, string originalServerPort, string silverSquareIp, string silverSquarePort, string originalServerIndex, string originalServerId, string newServerId, string packetLoginFlag)
+	public void HandleUserServerSwitchLogin(int worldId, string userId, string gameServerId, string characterIndex, string boundAccount, string originalServerIp, string originalServerPort, string silverSquareIp, string silverSquarePort, string originalServerIndex, string originalServerId, string newServerId, string packetLoginFlag)
 	{
+		string serverId = gameServerId;
 		try
 		{
 			if (World.list.TryGetValue(worldId, out var value))
@@ -681,8 +683,9 @@ public class Connect
 
 	// Phát thông báo server shout tới các client đang kết nối.
 	// Nghiệp vụ: phát thông báo truyền âm tới người chơi trong line.
-	public void BroadcastServerShout(string name, string message, string lineId)
+	public void BroadcastServerShout(string characterName, string noticeText, string serverLineId)
 	{
+		string name = characterName; string message = noticeText; string lineId = serverLineId;
 		try
 		{
 			foreach (Players value in World.allConnectedChars.Values)
@@ -698,8 +701,9 @@ public class Connect
 
 	// Phát thông báo rơi đồ tới các client theo cấu hình server.
 	// Nghiệp vụ: phát thông báo vật phẩm rơi tới line server.
-	public void BroadcastDropNotice(string name, string message, string lineId)
+	public void BroadcastDropNotice(string characterName, string noticeText, string serverLineId)
 	{
+		string name = characterName; string message = noticeText; string lineId = serverLineId;
 		try
 		{
 			string text = World.NoiDungThongBaoxoiDoMoHopGietNguoi[0];
@@ -714,8 +718,9 @@ public class Connect
 
 	// Phát thông báo toàn line tới các client thuộc server này.
 	// Nghiệp vụ: phát thông báo chung tới người chơi trong line.
-	public void BroadcastLineNotice(string name, string message, string lineId)
+	public void BroadcastLineNotice(string characterName, string noticeText, string serverLineId)
 	{
+		string name = characterName; string message = noticeText; string lineId = serverLineId;
 		try
 		{
 			string text = World.NoiDungThongBaoxoiDoMoHopGietNguoi[3];
@@ -730,8 +735,9 @@ public class Connect
 
 	// Phát thông báo sự kiện đôi lứa tới người chơi.
 	// Nghiệp vụ: phát thông báo sự kiện đôi lứa tới client.
-	public void BroadcastCoupleNotice(string name, string message)
+	public void BroadcastCoupleNotice(string characterName, string noticeText)
 	{
+		string name = characterName; string message = noticeText;
 		try
 		{
 			string text = World.NoiDungThongBaoxoiDoMoHopGietNguoi[4];
@@ -746,8 +752,9 @@ public class Connect
 
 	// Phát thông báo PK tới các client trong phạm vi server.
 	// Nghiệp vụ: phát thông báo PK tới người chơi liên quan.
-	public void BroadcastPkNotice(string name, string message)
+	public void BroadcastPkNotice(string characterName, string noticeText)
 	{
+		string name = characterName; string message = noticeText;
 		try
 		{
 			string text = World.NoiDungThongBaoxoiDoMoHopGietNguoi[2];
@@ -762,8 +769,9 @@ public class Connect
 
 	// Phát thông báo mở bảo rương tới client theo line.
 	// Nghiệp vụ: phát thông báo mở bảo hộp tới line server.
-	public void BroadcastBoxNotice(string name, string message, string lineId)
+	public void BroadcastBoxNotice(string characterName, string noticeText, string serverLineId)
 	{
+		string name = characterName; string message = noticeText; string lineId = serverLineId;
 		try
 		{
 			string text = World.NoiDungThongBaoxoiDoMoHopGietNguoi[1];
@@ -778,8 +786,9 @@ public class Connect
 
 	// Phát thông báo kết quả bách bảo抽奖 tới client theo line.
 	// Nghiệp vụ: phát thông báo kết quả quay thưởng tới line server.
-	public void BroadcastLotteryNotice(string name, string message, string lineId)
+	public void BroadcastLotteryNotice(string characterName, string noticeText, string serverLineId)
 	{
+		string name = characterName; string message = noticeText; string lineId = serverLineId;
 		try
 		{
 			string text = World.NoiDungThongBaoxoiDoMoHopGietNguoi[5];
@@ -793,22 +802,23 @@ public class Connect
 	}
 
 	// Chinese wrapper tương thích cho thông báo rơi đồ theo line.
-	public void 刷怪掉宝(string name, string message, string lineId) => BroadcastDropNotice(name, message, lineId);
+	public void 刷怪掉宝(string characterName, string noticeText, string serverLineId) => BroadcastDropNotice(characterName, noticeText, serverLineId);
 	// Chinese wrapper tương thích cho thông báo toàn line.
-	public void 全线提示(string name, string message, string lineId) => BroadcastLineNotice(name, message, lineId);
+	public void 全线提示(string characterName, string noticeText, string serverLineId) => BroadcastLineNotice(characterName, noticeText, serverLineId);
 	// Chinese wrapper tương thích cho thông báo sự kiện đôi lứa.
-	public void 情侣提示(string name, string message) => BroadcastCoupleNotice(name, message);
+	public void 情侣提示(string characterName, string noticeText) => BroadcastCoupleNotice(characterName, noticeText);
 	// Chinese wrapper tương thích cho thông báo PK.
-	public void PK提示(string name, string message) => BroadcastPkNotice(name, message);
+	public void PK提示(string characterName, string noticeText) => BroadcastPkNotice(characterName, noticeText);
 	// Chinese wrapper tương thích cho thông báo mở bảo rương.
-	public void 开启宝盒(string name, string message, string lineId) => BroadcastBoxNotice(name, message, lineId);
+	public void 开启宝盒(string characterName, string noticeText, string serverLineId) => BroadcastBoxNotice(characterName, noticeText, serverLineId);
 	// Chinese wrapper tương thích cho thông báo bách bảo抽奖.
-	public void 百宝抽奖(string name, string message, string lineId) => BroadcastLotteryNotice(name, message, lineId);
+	public void 百宝抽奖(string characterName, string noticeText, string serverLineId) => BroadcastLotteryNotice(characterName, noticeText, serverLineId);
 
 	// Gửi thông báo hệ thống toàn server theo mã nội dung.
 	// Nghiệp vụ: gửi thông báo hệ thống toàn server theo cấp độ.
-	public void SendGlobalAnnouncement(int announcementId, string message)
+	public void SendGlobalAnnouncement(int announcementId, string noticeText)
 	{
+		string message = noticeText;
 		try
 		{
 			foreach (Players value in World.allConnectedChars.Values)
@@ -832,7 +842,7 @@ public class Connect
 	}
 
 	// wrapper tương thích cho command legacy gửi thông báo toàn server.
-	public void 全线发送公告(int announcementId, string message) => SendGlobalAnnouncement(announcementId, message);
+	public void 全线发送公告(int announcementId, string noticeText) => SendGlobalAnnouncement(announcementId, noticeText);
 
 	#if false // legacy implementation body moved to SendGlobalAnnouncement above
 	{
@@ -874,7 +884,7 @@ public class Connect
 	}
 
 	// wrapper tương thích cho command legacy phát broadcast server shout.
-	public void 狮吼功(string name, string message, string lineId) => BroadcastServerShout(name, message, lineId);
+	public void 狮吼功(string characterName, string noticeText, string serverLineId) => BroadcastServerShout(characterName, noticeText, serverLineId);
 
 	// Ngắt phiên người chơi theo world id do LoginServer yêu cầu.
 	// Nghiệp vụ: ngắt người chơi theo mã thế giới được yêu cầu.
@@ -983,9 +993,9 @@ public class Connect
 
 	// wrapper tương thích cho caller xử lý frame legacy.
 	// Nghiệp vụ: tiếp nhận frame dữ liệu từ kết nối và chuyển sang bộ xử lý frame.
-	public void ProcessDataReceived(byte[] data, int length) => ProcessReceivedFrame(data, length);
+	public void ProcessDataReceived(byte[] packetData, int packetLength) => ProcessReceivedFrame(packetData, packetLength);
 
 	// wrapper tương thích cho caller dispatch payload legacy.
 	// Nghiệp vụ: chuyển payload đã nhận tới handler tương ứng của kết nối.
-	public void DataReceived(byte[] data, int length) => DispatchReceivedData(data, length);
+	public void DataReceived(byte[] packetData, int packetLength) => DispatchReceivedData(packetData, packetLength);
 }
