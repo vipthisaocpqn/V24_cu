@@ -68,6 +68,12 @@ Refactor the `loginServer` and `RxjhServer` source code to use English identifie
 - Retained Chinese names as one-way compatibility wrappers; equipment packet bytes, offsets, lock keys, formulas, and callers were preserved.
 - The group has more than 80 combined direct callers and both server builds passed.
 
+## Batch AN: inventory/gameplay packet cores
+
+- Promoted `ChangeEquipmentPosition`, `DrawLotteryItem`, and `SendActivatedSkillData` to documented English implementations.
+- Chinese names remain one-way compatibility wrappers; packet bytes, opcodes, offsets, and skill/item semantics were preserved.
+- The three methods have more than 100 combined direct callers and both server builds passed. Virtual broadcast overrides are intentionally deferred to a coordinated batch.
+
 - The workspace contains later source changes outside the earlier rename batches; because neither source tree is a Git repository, those changes are treated as authoritative working state and are not reverted.
 - All six runtime databases are online in the local SQL Server instance.
 - Login Server `Debug|x86` builds with 2 existing warnings and 0 errors.

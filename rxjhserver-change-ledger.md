@@ -93,6 +93,14 @@ Purpose: line-level audit trail for every meaningful planning, environment, and 
 - Description: promoted five equipment position/enhancement methods to documented English implementations and retained Chinese compatibility wrappers.
 - Verification: more than 80 combined callers; wrapper recursion/overload audit passed; packet bytes/offsets, lock keys, formulas, SQL/schema, protocol, and Lua surfaces unchanged; GS and LoginServer builds passed.
 
+### Batch AN
+
+- Date: 2026-08-30
+- File: `RxjhServer/RxjhServer/RxjhServer/PlayersBes.cs`
+- Change type: gameplay packet method core promotion
+- Description: promoted three high-use inventory/gameplay packet methods to English implementations with Vietnamese business comments and retained Chinese compatibility wrappers.
+- Verification: more than 100 combined callers; wrapper recursion audit passed; packet bytes/opcodes/offsets and item/skill semantics unchanged; virtual broadcast overrides explicitly deferred; GS and LoginServer builds passed.
+
 ### Batch DOC-001
 
 - Date: 2026-08-28

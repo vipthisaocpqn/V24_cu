@@ -68,6 +68,13 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 - Summary: promoted five equipment position and enhancement methods to English cores with Vietnamese business comments.
 - Audit: Chinese wrappers delegate one-way; more than 80 combined callers; packet layout, lock keys, formulas, and protected data surfaces unchanged; GS and LoginServer builds passed.
 
+### Entry 0XG - Batch AN
+
+- Status: completed
+- Topic: inventory/gameplay packet cores
+- Summary: promoted three high-use methods to English cores: equipment position, lottery item, and activated skill packet handling.
+- Audit: Chinese wrappers delegate one-way; more than 100 combined callers; packet bytes/opcodes/offsets preserved; broadcast virtual overrides deferred; GS and LoginServer builds passed.
+
 ### Entry 001
 
 - Status: completed

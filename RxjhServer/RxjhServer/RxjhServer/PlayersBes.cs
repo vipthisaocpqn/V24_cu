@@ -21651,12 +21651,13 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 抽签桶(int 物品ID)
+	// Nghiệp vụ: gửi packet kết quả rút thăm vật phẩm cho game client.
+	public void DrawLotteryItem(int itemId)
 	{
 		try
 		{
 			using 发包类 发包类 = new 发包类();
-			发包类.Write4(物品ID);
+			发包类.Write4(itemId);
 			Client?.SendPacket(发包类, 32512, ID_ToanServerCuaNhanVat);
 		}
 		catch
@@ -21690,6 +21691,9 @@ public class PlayersBes : 气功属性
 			Form1.WriteLine(1, "更新人物数据出错" + Client.WorldId + "|" + Client.ToString() + "丨" + ex);
 		}
 	}
+
+	// wrapper tương thích cho packet rút thăm vật phẩm legacy.
+	public void 抽签桶(int 物品ID) => DrawLotteryItem(物品ID);
 
 	// wrapper tương thích cho API broadcast trạng thái nhân vật legacy.
 	public void 更新广播人物数据() => BroadcastPlayerData();
@@ -22162,11 +22166,12 @@ public class PlayersBes : 气功属性
 		BroadcastDataToNearbyPlayers(array, array.Length);
 	}
 
-	public void 发送激活技能数据(int 武功PID, int id)
+	// Nghiệp vụ: gửi packet trạng thái kích hoạt kỹ năng của nhân vật cho client.
+	public void SendActivatedSkillData(int skillId, int activationState)
 	{
 		byte[] array = Converter.hexStringToByte("AA552E00A2013D00200026B706000100000000000000000000000000000000000000E803000001000000000000000000000055AA");
-		Buffer.BlockCopy(BitConverter.GetBytes(武功PID), 0, array, 10, 4);
-		Buffer.BlockCopy(BitConverter.GetBytes(id), 0, array, 14, 1);
+		Buffer.BlockCopy(BitConverter.GetBytes(skillId), 0, array, 10, 4);
+		Buffer.BlockCopy(BitConverter.GetBytes(activationState), 0, array, 14, 1);
 		Buffer.BlockCopy(BitConverter.GetBytes(ID_ToanServerCuaNhanVat), 0, array, 4, 2);
 		if (ID_KyNangDangKichHoat == 0)
 		{
@@ -22357,6 +22362,9 @@ public class PlayersBes : 气功属性
 			Form1.WriteLine(1, "发送活动倒计时出错");
 		}
 	}
+
+	// wrapper tương thích cho packet kỹ năng kích hoạt legacy.
+	public void 发送激活技能数据(int 武功PID, int id) => SendActivatedSkillData(武功PID, id);
 
 	// wrapper tương thích cho API Chinese gửi đếm ngược hoạt động.
 	public void 发送其他活动开始倒计时(int seconds) => SendOtherActivityCountdown(seconds);
