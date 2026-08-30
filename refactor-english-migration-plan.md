@@ -5156,3 +5156,8 @@ Exit criteria:
 - Scope: inverted four honor-creation APIs so English implementations are canonical and GS callers remain English.
 - Compatibility: Chinese methods are one-way `wrapper tương thích`; SQL/stored procedures, schema, protocol, packet and Lua exports remain unchanged.
 - Verification: wrapper direction/recursion and collision audit passed; paired Debug|x86 builds passed.
+### GS honor query API canonicalization I
+
+- Scope: inverted four honor-query APIs so English implementations are canonical; existing GS callers already use English names.
+- Compatibility: Chinese methods are one-way `wrapper tương thích`; SQL/schema, protocol, packet and Lua surfaces remain unchanged.
+- Verification: caller, wrapper/recursion and collision audit passed; paired Debug|x86 builds passed.

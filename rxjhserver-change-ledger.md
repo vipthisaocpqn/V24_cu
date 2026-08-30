@@ -3071,3 +3071,4 @@ GS DB warehouse local-variable canonicalization I: renamed warehouse-loader loca
 GS drop-history local-variable canonicalization I: renamed RecordDrop locals only; no SQL/schema/protocol/packet/Lua changes.
 GS first-drop/box-opening local-variable canonicalization I: renamed local variables only; no SQL/schema/protocol/packet/Lua changes.
 GS honor creation API canonicalization I: inverted four honor creation methods to English implementations; preserved Chinese wrappers and all persistence/protocol/packet/Lua contracts.
+GS honor query API canonicalization I: inverted four honor query methods to English implementations; no SQL/schema/protocol/packet/Lua changes.

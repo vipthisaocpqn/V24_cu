@@ -1822,7 +1822,8 @@ public class xxjhClass
 		DBA.ExeSqlCommand(sqlCommand, prams);
 	}
 
-	public static DataTable 得到门派荣誉数据(string guildName, string regionId)
+	// Nghiệp vụ: tải dữ liệu xếp hạng danh dự môn phái của guild.
+	public static DataTable GetFactionHonorData(string guildName, string regionId)
 	{
 		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  荣誉门派排行  WHExE  FLD_BP  =  @name  and  FLD_FQ=@fq", new SqlParameter[2]
 		{
@@ -1836,7 +1837,8 @@ public class xxjhClass
 		return (dBToDataTable.Rows.Count == 0) ? null : dBToDataTable;
 	}
 
-	public static DataTable 得到武林荣誉数据(string characterName, string regionId)
+	// Nghiệp vụ: tải dữ liệu xếp hạng danh dự võ lâm của nhân vật.
+	public static DataTable GetMartialHonorData(string characterName, string regionId)
 	{
 		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  荣誉武林排行  WHExE  FLD_NAME = @name  and  FLD_FQ=@fq", new SqlParameter[2]
 		{
@@ -1850,7 +1852,8 @@ public class xxjhClass
 		return (dBToDataTable.Rows.Count == 0) ? null : dBToDataTable;
 	}
 
-	public static DataTable 得到讨伐荣誉数据(string characterName, string regionId)
+	// Nghiệp vụ: tải dữ liệu xếp hạng danh dự truy nã của nhân vật.
+	public static DataTable GetSubjugationHonorData(string characterName, string regionId)
 	{
 		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  荣誉讨伐排行  WHExE  FLD_NAME = @name  and  FLD_FQ=@fq", new SqlParameter[2]
 		{
@@ -1864,7 +1867,8 @@ public class xxjhClass
 		return (dBToDataTable.Rows.Count == 0) ? null : dBToDataTable;
 	}
 
-	public static DataTable 得到势力荣誉数据(string characterName, string regionId)
+	// Nghiệp vụ: tải dữ liệu xếp hạng danh dự thế lực của nhân vật.
+	public static DataTable GetFactionPowerHonorData(string characterName, string regionId)
 	{
 		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  荣誉势力排行  WHExE  FLD_NAME = @name  and  FLD_FQ=@fq", new SqlParameter[2]
 		{
@@ -2171,13 +2175,17 @@ public class xxjhClass
 	// wrapper tương thích cho API Chinese tạo danh dự thế lực.
 	public static void 创建势力荣誉(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId) => CreateFactionPowerHonor(characterName, guildName, faction, level, job, jobLevel, honor, regionId);
 	// Nghiệp vụ: tải dữ liệu danh dự môn phái của guild.
-	public static DataTable GetFactionHonorData(string guildName, string regionId) => 得到门派荣誉数据(guildName, regionId);
+	// wrapper tương thích cho API Chinese đọc dữ liệu danh dự môn phái.
+	public static DataTable 得到门派荣誉数据(string guildName, string regionId) => GetFactionHonorData(guildName, regionId);
 	// Nghiệp vụ: tải dữ liệu danh dự võ lâm của nhân vật.
-	public static DataTable GetMartialHonorData(string characterName, string regionId) => 得到武林荣誉数据(characterName, regionId);
+	// wrapper tương thích cho API Chinese đọc dữ liệu danh dự võ lâm.
+	public static DataTable 得到武林荣誉数据(string characterName, string regionId) => GetMartialHonorData(characterName, regionId);
 	// Nghiệp vụ: tải dữ liệu danh dự truy nã của nhân vật.
-	public static DataTable GetSubjugationHonorData(string characterName, string regionId) => 得到讨伐荣誉数据(characterName, regionId);
+	// wrapper tương thích cho API Chinese đọc dữ liệu danh dự truy nã.
+	public static DataTable 得到讨伐荣誉数据(string characterName, string regionId) => GetSubjugationHonorData(characterName, regionId);
 	// Nghiệp vụ: tải dữ liệu danh dự thế lực của nhân vật.
-	public static DataTable GetFactionPowerHonorData(string characterName, string regionId) => 得到势力荣誉数据(characterName, regionId);
+	// wrapper tương thích cho API Chinese đọc dữ liệu danh dự thế lực.
+	public static DataTable 得到势力荣誉数据(string characterName, string regionId) => GetFactionPowerHonorData(characterName, regionId);
 
 	public static void BachBaoCacxecord(string string_0, string string_1, double double_0, string string_2, int int_0, int int_1)
     {
