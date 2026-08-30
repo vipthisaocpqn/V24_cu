@@ -3079,4 +3079,8 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 ### Entry 0ZA - Batch CE
 - Normalized English parameters in 20 GS gameplay, combat, pet, warehouse and item APIs.
 - Preserved Chinese compatibility paths, packet values/order, opcodes and Lua surfaces; compiler and wrapper/caller audits passed.
+
+### Entry 0ZB - Batch CF
+- Normalized English parameter names across 20 GS skill, quest, combat, pet, warehouse and item APIs.
+- Preserved Chinese entry points, packet values/order, opcodes and Lua surfaces; paired GS/LS builds passed with residue/collision audits.
 - Preserved drop/event values and protocol/data surfaces; caller residue and collision audits completed.
