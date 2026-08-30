@@ -4799,6 +4799,12 @@ Exit criteria:
 - Compatibility: `发送` remains an explicit `wrapper tương thích`; CC99 header bytes, payload offsets, length encoding, socket call, commands, SQL/schema and Lua exports are unchanged.
 - Verification: audited caller direction, wrapper recursion, parameter collisions and frame-byte invariance; paired Debug|x86 builds passed.
 
+### GS raw packet sender parameter migration I
+
+- Scope: normalized `NetState.Send` parameters from `toSendBuff/len` to `packetData/packetLength` to match LoginServer transport naming.
+- Compatibility: public method signature shape is unchanged for callers; packet header values, offsets, fallback framing, socket writes, commands, SQL/schema and Lua exports are unchanged.
+- Verification: audited all `Send` callers, corrected the renamed log reference, and checked frame-byte invariance; paired Debug|x86 builds passed.
+
 ### GS/LoginServer receive-dispatch transport audit I
 
 - Scope: audited 20 receive/dispatch/login/logout/hand-off methods across `SockClient` and `Connect`; normalized GS `SendText`/`发送` transport parameters to `message`.

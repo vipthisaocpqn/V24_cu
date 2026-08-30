@@ -371,7 +371,7 @@ public class NetState : IDisposable
 	}
 
 	// Nghiệp vụ: gửi buffer packet thường qua kết nối mạng.
-	public void Send(byte[] toSendBuff, int len)
+	public void Send(byte[] packetData, int packetLength)
 	{
 		if (!m_xunning)
 		{
@@ -379,12 +379,12 @@ public class NetState : IDisposable
 		}
 		try
 		{
-			ushort num = BitConverter.ToUInt16(toSendBuff, 8);
+			ushort num = BitConverter.ToUInt16(packetData, 8);
 			ushort num2 = (ushort)(num + 6);
 			byte[] array = new byte[num2 + 6];
-			for (int i = 0; 4 + i < toSendBuff.Length && i < num2; i++)
+			for (int i = 0; 4 + i < packetData.Length && i < num2; i++)
 			{
-				array[4 + i] = toSendBuff[4 + i];
+				array[4 + i] = packetData[4 + i];
 			}
 			Buffer.BlockCopy(BitConverter.GetBytes((ushort)21930), 0, array, 0, 2);
 			Buffer.BlockCopy(BitConverter.GetBytes(num2), 0, array, 2, 2);
@@ -396,12 +396,12 @@ public class NetState : IDisposable
 		{
 			try
 			{
-				ushort num3 = (ushort)(toSendBuff.Length - 12);
+				ushort num3 = (ushort)(packetData.Length - 12);
 				ushort num4 = (ushort)(num3 + 6);
 				byte[] array2 = new byte[num4 + 6];
-				for (int j = 0; 4 + j < toSendBuff.Length && j < num4; j++)
+				for (int j = 0; 4 + j < packetData.Length && j < num4; j++)
 				{
-					array2[4 + j] = toSendBuff[4 + j];
+					array2[4 + j] = packetData[4 + j];
 				}
 				Buffer.BlockCopy(BitConverter.GetBytes((ushort)21930), 0, array2, 0, 2);
 				Buffer.BlockCopy(BitConverter.GetBytes(num4), 0, array2, 2, 2);
@@ -412,7 +412,7 @@ public class NetState : IDisposable
 			catch (Exception ex)
 			{
 				Form1.WriteLine(1, "GS存在错包1，已取消发送。" + ex.Message + "。");
-				Form1.WriteLine(1, Converter.ToString(toSendBuff) ?? "");
+				Form1.WriteLine(1, Converter.ToString(packetData) ?? "");
 			}
 		}
 	}
