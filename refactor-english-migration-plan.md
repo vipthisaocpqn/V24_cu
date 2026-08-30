@@ -5776,6 +5776,12 @@ Exit criteria:
 - Scope: added documented English bridges `RestoreCharacterHealth`, `RestoreCharacterMana` and `HasGoldTalisman`, then migrated 23 gameplay callers.
 - Compatibility: preserved Chinese implementations and all event restrictions, healing values, item IDs and state rules; no SQL/schema, protocol command, packet or Lua export changes.
 - Verification: audited 16 HP, 4 MP and 3 gold-talisman callers, bridge direction and paired Debug|x86 builds.
+
+### GS item-with-attributes overload caller canonicalization I
+
+- Scope: migrated 21 direct callers from both `增加物品带属性` overloads to the existing English `AddItemWithAttributes` overloads.
+- Compatibility: preserved both 13-parameter and 14-parameter signatures, attribute order, item payload construction, Chinese wrappers, SQL/schema and Lua exports.
+- Verification: confirmed zero Chinese direct callers, overload resolution and paired Debug|x86 builds.
 ### LoginServer ticket red-text state canonicalization I
 
 - Scope: introduced English canonical storage/property `TicketRedTextEnabled` and migrated all four LoginServer runtime callers.

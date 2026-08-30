@@ -1679,7 +1679,7 @@ public class ScriptClass
 		}
 		else if (World.allConnectedChars.TryGetValue(userWorldId, out value))
 		{
-			value.增加物品带属性(itemId, inventoryPosition, quantity, itemAttribute0, itemAttribute1, itemAttribute2, itemAttribute3, itemAttribute4, primarySoul, advancedSoul, evolutionLevel, bindingFlag, usableDays);
+			value.AddItemWithAttributes(itemId, inventoryPosition, quantity, itemAttribute0, itemAttribute1, itemAttribute2, itemAttribute3, itemAttribute4, primarySoul, advancedSoul, evolutionLevel, bindingFlag, usableDays);
 		}
 	}
 

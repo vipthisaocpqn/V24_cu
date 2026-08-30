@@ -8927,7 +8927,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						DaKetHonHayChua = 1;
 						增加物品带属性(World.MaVatPhamTangKhiKetHon, GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 						players2.DaKetHonHayChua = 1;
-						players2.增加物品带属性(World.MaVatPhamTangKhiKetHon, players2.GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+						players2.AddItemWithAttributes(World.MaVatPhamTangKhiKetHon, players2.GetInventoryEmptySlotPosition(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 					}
 					DateTime dateTime = (base.FLD_NgayKyNiemKetHon = DateTime.Now);
 					DateTime dateTime3 = (players2.FLD_NgayKyNiemKetHon = dateTime);

@@ -971,7 +971,7 @@ namespace ToolGM
                 }
                 else if (soluong == 1)
                 {
-                    player.增加物品带属性(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, cuonghoa, magic1, magic2, magic3, magic4, 0, 0, 0, vintLock, hsd, TuLinh);
+                    player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, cuonghoa, magic1, magic2, magic3, magic4, 0, 0, 0, vintLock, hsd, TuLinh);
                 }
                 xxjhClass.BachBaoCacxecord(player.Userid, player.UserName, (double)IdItem, "AA" + cuonghoa + "xE" + magic1 + "GC" + magic2 + "LI" + magic2, soluong, DateTime.Now.Minute);
             }
@@ -989,12 +989,12 @@ namespace ToolGM
                     {
                         for (int i = 0; i < soluong; i++)
                         {
-                            player.增加物品带属性(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, Items.FLD_MAGIC0, testmagic1, testmagic2, testmagic3, testmagic4, 0, 0, 0, vintLock, hsd, TuLinh);
+                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, Items.FLD_MAGIC0, testmagic1, testmagic2, testmagic3, testmagic4, 0, 0, 0, vintLock, hsd, TuLinh);
                         }
                     }
                     else
                     {
-                        player.增加物品带属性(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), soluong, Items.FLD_MAGIC0, testmagic1, testmagic2, testmagic3, testmagic4, 0, 0, 0, vintLock, hsd, TuLinh);//IncreaseItemWithAttributes
+                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), soluong, Items.FLD_MAGIC0, testmagic1, testmagic2, testmagic3, testmagic4, 0, 0, 0, vintLock, hsd, TuLinh);//IncreaseItemWithAttributes
                     }
                     xxjhClass.BachBaoCacxecord(player.Userid, player.UserName, (double)IdItem, "AA" + cuonghoa + "xE" + magic1 + "GC" + magic2 + "LI" + magic2, soluong, DateTime.Now.Minute);
                 }
@@ -1015,12 +1015,12 @@ namespace ToolGM
                     {
                         for (int i = 0; i < soluong; i++)
                         {
-                            player.增加物品带属性(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, Items.FLD_MAGIC0, testmagic1, 0, 0, 0, 0, 0, 0, vintLock, hsd);
+                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, Items.FLD_MAGIC0, testmagic1, 0, 0, 0, 0, 0, 0, vintLock, hsd);
                         }
                     }
                     else
                     {
-                        player.增加物品带属性(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), soluong, Items.FLD_MAGIC0, testmagic1, 0, 0, 0, 0, 0, 0, vintLock, hsd, TuLinh);
+                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), soluong, Items.FLD_MAGIC0, testmagic1, 0, 0, 0, 0, 0, 0, vintLock, hsd, TuLinh);
                     }
                     xxjhClass.BachBaoCacxecord(player.Userid, player.UserName, (double)IdItem, "AA" + cuonghoa + "xE" + magic1 + "GC" + magic2 + "LI" + magic2, soluong, DateTime.Now.Minute);
                 }
@@ -1044,12 +1044,12 @@ namespace ToolGM
                     {
                         for (int i = 0; i < soluong; i++)
                         {
-                            player.增加物品带属性(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, testmagic1, 0, 0, 0, 0, 0, 0, 0, vintLock, hsd, TuLinh);
+                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, testmagic1, 0, 0, 0, 0, 0, 0, 0, vintLock, hsd, TuLinh);
                         }
                     }
                     else
                     {
-                        player.增加物品带属性(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), soluong, testmagic1, 0, 0, 0, 0, 0, 0, 0, vintLock, hsd, TuLinh);
+                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), soluong, testmagic1, 0, 0, 0, 0, 0, 0, 0, vintLock, hsd, TuLinh);
                     }
                     xxjhClass.BachBaoCacxecord(player.Userid, player.UserName, (double)IdItem, "AA" + cuonghoa + "xE" + magic1 + "GC" + magic2 + "LI" + magic2, soluong, DateTime.Now.Minute);
                 }
@@ -1068,7 +1068,7 @@ namespace ToolGM
                 }
                 for (int i = 0; i < soluong; i++)
                 {
-                    player.增加物品带属性(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, magic0NHT, 0, 0, 0, 0, 0, 0, 0, vintLock, hsd, TuLinh);
+                    player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, magic0NHT, 0, 0, 0, 0, 0, 0, 0, vintLock, hsd, TuLinh);
                 }
                 xxjhClass.BachBaoCacxecord(player.Userid, player.UserName, (double)IdItem, "AA" + cuonghoa + "xE" + magic1 + "GC" + magic2 + "LI" + magic2, soluong, DateTime.Now.Minute);
             }
@@ -1077,7 +1077,7 @@ namespace ToolGM
              //var souldTrung = int.Parse(cbTTSoulTrung.SelectedValue.ToString()/*txtTTSoulTrung.Text*/);
                 for (int i = 0; i < soluong; i++)
                 {
-                    player.增加物品带属性(int.Parse(cboSoulTrung.SelectedValue.ToString()), player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, souldTrung, 0, 0, 0, 0, 0, 0, 0, vintLock, hsd, TuLinh);
+                    player.AddItemWithAttributes(int.Parse(cboSoulTrung.SelectedValue.ToString()), player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, souldTrung, 0, 0, 0, 0, 0, 0, 0, vintLock, hsd, TuLinh);
                 }
                 xxjhClass.BachBaoCacxecord(player.Userid, player.UserName, (double)IdItem, "AA" + cuonghoa + "xE" + magic1 + "GC" + magic2 + "LI" + magic2, soluong, DateTime.Now.Minute);
             }
@@ -1096,12 +1096,12 @@ namespace ToolGM
                     {
                         for (int i = 0; i < soluong; i++)
                         {
-                            player.增加物品带属性(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, int.Parse(strTSUpgrade), testmagic1, testmagic2, testmagic3, testmagic4, 0, 0, 0, vintLock, hsd, TuLinh);
+                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, int.Parse(strTSUpgrade), testmagic1, testmagic2, testmagic3, testmagic4, 0, 0, 0, vintLock, hsd, TuLinh);
                         }
                     }
                     else
                     {
-                        player.增加物品带属性(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), soluong, int.Parse(strTSUpgrade), testmagic1, testmagic2, testmagic3, testmagic4, 0, 0, 0, vintLock, hsd, TuLinh);
+                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), soluong, int.Parse(strTSUpgrade), testmagic1, testmagic2, testmagic3, testmagic4, 0, 0, 0, vintLock, hsd, TuLinh);
                     }
                     xxjhClass.BachBaoCacxecord(player.Userid, player.UserName, (double)IdItem, "AA" + cuonghoa + "xE" + magic1 + "GC" + magic2 + "LI" + magic2, soluong, DateTime.Now.Minute);
                 }
@@ -1117,12 +1117,12 @@ namespace ToolGM
                     {
                         for (int i = 0; i < soluong; i++)
                         {
-                            player.增加物品带属性(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, cuonghoa, magic1, 0, 0, 0, 0, 0, 0, 0, 0, TuLinh);
+                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, cuonghoa, magic1, 0, 0, 0, 0, 0, 0, 0, 0, TuLinh);
                         }
                     }
                     else
                     {
-                        player.增加物品带属性(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), soluong, cuonghoa, magic1, 0, 0, 0, 0, 0, 0, 0, 0);
+                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), soluong, cuonghoa, magic1, 0, 0, 0, 0, 0, 0, 0, 0);
                     }
                     xxjhClass.BachBaoCacxecord(player.Userid, player.UserName, (double)IdItem, "AA" + cuonghoa + "xE" + magic1 + "GC" + magic2 + "LI" + magic2, soluong, DateTime.Now.Minute);
                 }
@@ -1138,12 +1138,12 @@ namespace ToolGM
                 {
                     for (int i = 0; i < soluong; i++)
                     {
-                        player.增加物品带属性(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, cuonghoa, magic1, magic2, magic3, magic4, TinhNgo, 0, 0, vintLock, hsd);
+                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, cuonghoa, magic1, magic2, magic3, magic4, TinhNgo, 0, 0, vintLock, hsd);
                     }
                 }
                 else if (soluong == 1)
                 {
-                    player.增加物品带属性(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, cuonghoa, magic1, magic2, magic3, magic4, TinhNgo, souldTrung, PhamChat, vintLock, hsd, TuLinh);
+                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, cuonghoa, magic1, magic2, magic3, magic4, TinhNgo, souldTrung, PhamChat, vintLock, hsd, TuLinh);
                 }
                 xxjhClass.BachBaoCacxecord(player.Userid, player.UserName, (double)IdItem, "AA" + cuonghoa + "xE" + magic1 + "GC" + magic2 + "LI" + magic2, soluong, DateTime.Now.Minute);
             }
@@ -1159,12 +1159,12 @@ namespace ToolGM
                 {
                     for (int i = 0; i < soluong; i++)
                     {
-                        player.增加物品带属性(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, cuonghoa, magic1, magic2, magic3, magic4, TinhNgo, 0, 0, vintLock, hsd, TuLinh);
+                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, cuonghoa, magic1, magic2, magic3, magic4, TinhNgo, 0, 0, vintLock, hsd, TuLinh);
                     }
                 }
                 else if (soluong == 1)
                 {
-                    player.增加物品带属性(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, cuonghoa, magic1, magic2, magic3, magic4, TinhNgo, souldTrung, PhamChat, vintLock, hsd, TuLinh);
+                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, cuonghoa, magic1, magic2, magic3, magic4, TinhNgo, souldTrung, PhamChat, vintLock, hsd, TuLinh);
                 }
                 xxjhClass.BachBaoCacxecord(player.Userid, player.UserName, (double)IdItem, "AA" + cuonghoa + "xE" + magic1 + "GC" + magic2 + "LI" + magic2, soluong, DateTime.Now.Minute);
                 //string textlog = DateTime.Now.ToString("dd/MM/yyyy hh:mm:ss") + "Tool Create Item: ";
