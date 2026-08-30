@@ -103,17 +103,23 @@ namespace loginServer
 		// Nghiệp vụ: xác định có đóng socket khi phát hiện lỗi hay không.
 		private static bool _closeSocketOnError = true;
 
-		public static int 自动查询多开 = 0;
+		// Nghiệp vụ: bật kiểm tra nhiều phiên đăng nhập cùng tài khoản.
+		private static int _autoMultiLoginCheck = 0;
 
-		public static int 多开查询操作 = 0;
+		// Nghiệp vụ: chọn cách xử lý khi phát hiện multi-login.
+		private static int _multiLoginAction = 0;
 
-		public static int 允许多开数量 = 0;
+		// Nghiệp vụ: giới hạn số phiên được phép đăng nhập đồng thời.
+		private static int _multiLoginLimit = 0;
 
-		public static int 复查查询多开 = 0;
+		// Nghiệp vụ: bật kiểm tra lại các phiên multi-login.
+		private static int _recheckMultiLoginEnabled = 0;
 
-		public static int 复查查询操作 = 0;
+		// Nghiệp vụ: chọn cách xử lý khi recheck phát hiện multi-login.
+		private static int _recheckMultiLoginAction = 0;
 
-		public static int 复查多开数量 = 0;
+		// Nghiệp vụ: giới hạn số phiên xử lý trong một lần recheck.
+		private static int _recheckMultiLoginLimit = 0;
 
 		public static int 开启节点 = 0;
 
@@ -132,6 +138,19 @@ namespace loginServer
 		public static int 是否加密 = 1;
 
 		public static string 服务器名;
+
+		// wrapper tương thích cho bật kiểm tra multi-login legacy.
+		public static int 自动查询多开 { get => _autoMultiLoginCheck; set => _autoMultiLoginCheck = value; }
+		// wrapper tương thích cho hành động xử lý multi-login legacy.
+		public static int 多开查询操作 { get => _multiLoginAction; set => _multiLoginAction = value; }
+		// wrapper tương thích cho giới hạn multi-login legacy.
+		public static int 允许多开数量 { get => _multiLoginLimit; set => _multiLoginLimit = value; }
+		// wrapper tương thích cho bật recheck multi-login legacy.
+		public static int 复查查询多开 { get => _recheckMultiLoginEnabled; set => _recheckMultiLoginEnabled = value; }
+		// wrapper tương thích cho hành động recheck legacy.
+		public static int 复查查询操作 { get => _recheckMultiLoginAction; set => _recheckMultiLoginAction = value; }
+		// wrapper tương thích cho giới hạn recheck legacy.
+		public static int 复查多开数量 { get => _recheckMultiLoginLimit; set => _recheckMultiLoginLimit = value; }
 
 		// wrapper tương thích cho trạng thái chặn IP legacy.
 		public static int 封IP { get => _ipBlockMode; set => _ipBlockMode = value; }
@@ -183,11 +202,11 @@ namespace loginServer
 		public static bool AddToFilterList { get => _addToFilterList; set => _addToFilterList = value; }
 		public static bool CloseSocketOnError { get => _closeSocketOnError; set => _closeSocketOnError = value; }
 		// Nghiệp vụ: cấu hình kiểm tra và xử lý multi-login.
-		public static int AutoMultiLoginCheck { get => 自动查询多开; set => 自动查询多开 = value; }
-		public static int MultiLoginOperation { get => 多开查询操作; set => 多开查询操作 = value; }
-		public static int MultiLoginLimit { get => 允许多开数量; set => 允许多开数量 = value; }
-		public static int RecheckMultiLoginOperation { get => 复查查询操作; set => 复查查询操作 = value; }
-		public static int RecheckMultiLoginLimit { get => 复查多开数量; set => 复查多开数量 = value; }
+		public static int AutoMultiLoginCheck { get => _autoMultiLoginCheck; set => _autoMultiLoginCheck = value; }
+		public static int MultiLoginOperation { get => _multiLoginAction; set => _multiLoginAction = value; }
+		public static int MultiLoginLimit { get => _multiLoginLimit; set => _multiLoginLimit = value; }
+		public static int RecheckMultiLoginOperation { get => _recheckMultiLoginAction; set => _recheckMultiLoginAction = value; }
+		public static int RecheckMultiLoginLimit { get => _recheckMultiLoginLimit; set => _recheckMultiLoginLimit = value; }
 
 		// Nghiệp vụ: cổng gateway tiếp nhận kết nối điều phối.
 		public static int GatewayPort { get => 转发器网关服务端口; set => 转发器网关服务端口 = value; }
@@ -216,7 +235,7 @@ namespace loginServer
 		// Nghiệp vụ: bật hoặc tắt node server trong LoginServer.
 		public static int NodeEnabled { get => 开启节点; set => 开启节点 = value; }
 		// Nghiệp vụ: thao tác xử lý khi phát hiện đăng nhập nhiều tài khoản.
-		public static int MultiLoginAction { get => 多开查询操作; set => 多开查询操作 = value; }
+		public static int MultiLoginAction { get => _multiLoginAction; set => _multiLoginAction = value; }
 		// Nghiệp vụ: danh sách khu vực bị hạn chế đăng nhập.
 		public static string BannedRegion { get => _bannedRegion; set => _bannedRegion = value; }
 		// Nghiệp vụ: danh sách dải IP bị hạn chế đăng nhập.
@@ -236,17 +255,17 @@ namespace loginServer
 		// Nghiệp vụ: cho phép đóng socket khi xử lý lỗi kết nối.
 		public static bool CloseConnectionEnabled { get => _closeSocketOnError; set => _closeSocketOnError = value; }
 		// Nghiệp vụ: bật kiểm tra đăng nhập nhiều tài khoản tự động.
-		public static int MultiLoginCheckEnabled { get => 自动查询多开; set => 自动查询多开 = value; }
+		public static int MultiLoginCheckEnabled { get => _autoMultiLoginCheck; set => _autoMultiLoginCheck = value; }
 		// Nghiệp vụ: giới hạn số tài khoản được phép đăng nhập đồng thời.
-		public static int AllowedMultiLoginCount { get => 允许多开数量; set => 允许多开数量 = value; }
+		public static int AllowedMultiLoginCount { get => _multiLoginLimit; set => _multiLoginLimit = value; }
 		// Nghiệp vụ: tên hiển thị của cụm LoginServer.
 		public static string ServerName { get => 服务器名; set => 服务器名 = value; }
 		// Nghiệp vụ: bật kiểm tra lại các phiên đăng nhập nhiều tài khoản.
-		public static int RecheckMultiLoginEnabled { get => 复查查询多开; set => 复查查询多开 = value; }
+		public static int RecheckMultiLoginEnabled { get => _recheckMultiLoginEnabled; set => _recheckMultiLoginEnabled = value; }
 		// Nghiệp vụ: giới hạn số phiên trong lần kiểm tra lại multi-login.
-		public static int RecheckMultiLoginCount { get => 复查多开数量; set => 复查多开数量 = value; }
+		public static int RecheckMultiLoginCount { get => _recheckMultiLoginLimit; set => _recheckMultiLoginLimit = value; }
 		// Nghiệp vụ: thao tác xử lý khi phát hiện multi-login trong lần kiểm tra lại.
-		public static int RecheckMultiLoginAction { get => 复查查询操作; set => 复查查询操作 = value; }
+		public static int RecheckMultiLoginAction { get => _recheckMultiLoginAction; set => _recheckMultiLoginAction = value; }
 		// Nghiệp vụ: kiểm tra và xử lý các tài khoản đang bị cấm.
 		// Nghiệp vụ: kiểm tra và làm mới danh sách tài khoản bị cấm.
 		public static void QueryBannedAccounts() => RefreshBannedAccounts();

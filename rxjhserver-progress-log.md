@@ -2694,3 +2694,4 @@ LoginServer SockClient connection backing state canonicalization I: renamed serv
 LoginServer World shout queue state canonicalization I: moved shout queue/ID/limit storage to English with Chinese compatibility properties; paired GS/LS Debug|x86 builds passed.
 LoginServer connection configuration backing state canonicalization I: moved five port/retry/socket policy values to English storage; preserved Chinese INI keys and paired GS/LS Debug|x86 builds passed.
 LoginServer connection policy backing state canonicalization I: moved six IP/region/filter/socket policy values to English storage; preserved Chinese INI keys/logs and paired GS/LS Debug|x86 builds passed.
+LoginServer multi-login policy backing state canonicalization I: moved six multi-login/recheck policy values to English storage; preserved Chinese INI keys and paired GS/LS Debug|x86 builds passed.
