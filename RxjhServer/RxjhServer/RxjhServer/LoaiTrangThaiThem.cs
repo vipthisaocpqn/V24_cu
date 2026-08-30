@@ -1595,7 +1595,7 @@ public class LoaiTrangThaiThem : IDisposable
 							Play.UpdateHealthManaSp();
 							Play.UpdateSkillsAndStatus();
 							Play.UpdatePlayerData(Play);
-							Play.更新广播人物数据();
+							Play.BroadcastPlayerData();
 							Play.更新装备效果();
 						}
 						break;
@@ -1623,7 +1623,7 @@ public class LoaiTrangThaiThem : IDisposable
 						}
 						else
 						{
-							Play.更新广播人物数据();
+							Play.BroadcastPlayerData();
 							Play.UpdatePlayerData(Play);
 							Play.更新装备效果();
 						}
@@ -1632,13 +1632,13 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.DanhSachTrangThaiThem.TryRemove(FLD_PID, out value);
 						Play.UpdateSkillsAndStatus();
 						Play.UpdatePlayerData(Play);
-						Play.更新广播人物数据();
+						Play.BroadcastPlayerData();
 						Dispose();
 						return;
 					case 1008001170:
 						Play.DanhSachTrangThaiThem.TryRemove(FLD_PID, out value);
 						Play.UpdatePlayerData(Play);
-						Play.更新广播人物数据();
+						Play.BroadcastPlayerData();
 						Dispose();
 						return;
 					case 1008001171:
@@ -1648,7 +1648,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.TrangTron_TangTheoPhanTram_PhongThu = 0.0;
 						Play.状态效果(BitConverter.GetBytes(700014), 0, 0);
 							Play.UpdatePlayerData(Play);
-						Play.更新广播人物数据();
+						Play.BroadcastPlayerData();
 						Play.UpdateSkillsAndStatus();
 						Dispose();
 						return;
@@ -1659,7 +1659,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.ThangHienTai_TangTheoPhanTram_PhongThu = 0.0;
 						Play.状态效果(BitConverter.GetBytes(700014), 0, 0);
 							Play.UpdatePlayerData(Play);
-						Play.更新广播人物数据();
+						Play.BroadcastPlayerData();
 						Play.UpdateSkillsAndStatus();
 						Dispose();
 						return;
@@ -1692,7 +1692,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.FLD_Them_AiHongPhienDan_HP_Max += 0.15;
 						Play.DanhSachTrangThaiThem.TryRemove(FLD_PID, out value);
 							Play.UpdatePlayerData(Play);
-						Play.更新广播人物数据();
+						Play.BroadcastPlayerData();
 						Play.UpdateHealthManaSp();
 						Dispose();
 						return;
@@ -1713,7 +1713,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.FLD_NhanVat_PhanTramSucTanCongVoCong -= 0.1;
 						Play.YeuHoaVaCoXanh = false;
 						Play.UpdateHealthManaSp();
-						Play.更新广播人物数据();
+						Play.BroadcastPlayerData();
 							Play.UpdatePlayerData(Play);
 						break;
 					case 1008002012:

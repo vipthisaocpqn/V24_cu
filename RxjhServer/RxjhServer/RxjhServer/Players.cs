@@ -13589,7 +13589,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				xemoveItem(BitConverter.ToInt32(array, 0), 1);
 				InitializeEquippedItems();
 				UpdateSkillsAndStatus();
-				更新广播人物数据();
+				BroadcastPlayerData();
 							UpdatePlayerData(this);
 				更新装备效果();
 			}
@@ -30529,7 +30529,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
                     //Kiem_Soat_Money(100000, 1);
                     //ThanNuVoCongDiemSo += 5;
                     UpdateMoneyAndWeight();
-                    更新广播人物数据();
+                    BroadcastPlayerData();
                     更新装备效果to(this, this);
                     UpdatePetSkillsAndStatus();
                     SendSystemMessage("Gia nhâòp thaÌnh công!", 23, "Chiình Phaìi");
@@ -30541,7 +30541,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
                     //Kiem_Soat_Money(100000, 1);
                     //ThanNuVoCongDiemSo += 5;
                     UpdateMoneyAndWeight();
-                    更新广播人物数据();
+                    BroadcastPlayerData();
                     更新装备效果to(this, this);
                     UpdatePetSkillsAndStatus();
                     SendSystemMessage("Gia nhâòp thaÌnh công!", 20, "TaÌ Phaìi");
@@ -30577,7 +30577,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
                     value12.时间结束事件();
                 }
             }
-            更新广播人物数据();
+            BroadcastPlayerData();
             ClearAbnormalStatusListCore();
             //EndAbnormalAttackStatusList();
             //EndTheAbnormalDefenseStatusList();
@@ -36120,7 +36120,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				获取复查范围玩家();
 				SendSystemMessage("换名成功,请重新上线。");
 				UpdatePlayerData(this);
-				更新广播人物数据();
+				BroadcastPlayerData();
 				Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
 				if (base.Client != null)
 				{
@@ -38088,7 +38088,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				UpdateSkillsAndStatus();
 				更新HP_MP_SP();
 				UpdatePlayerData(this);
-				更新广播人物数据();
+				BroadcastPlayerData();
 			}
 		}
 		catch (Exception ex)

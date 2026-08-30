@@ -1332,7 +1332,7 @@ public class xWSXB : Form
 			}
 			players.LuuDuLieuNhanVat();
 			players.更新人物数据(players);
-			players.更新广播人物数据();
+			players.BroadcastPlayerData();
 			players.RecalculateQiGongStats();
 			players.更新装备效果();
 			players.CalculateCharacterEquipmentData();
@@ -1363,7 +1363,7 @@ public class xWSXB : Form
 				players.VoCongMoi = new LoaiVoCong[5, 32];
 				players.LuuDuLieuNhanVat();
 				players.UpdatePlayerData(players);
-				players.更新广播人物数据();
+			players.BroadcastPlayerData();
 				players.更新装备效果();
 				players.CalculateCharacterEquipmentData();
 				players.UpdateSkillsAndStatus();
@@ -1396,7 +1396,7 @@ public class xWSXB : Form
 				players.RecalculateQiGongStats();
 				players.LuuDuLieuNhanVat();
 				players.UpdatePlayerData(players);
-				players.更新广播人物数据();
+			players.BroadcastPlayerData();
 				players.更新装备效果();
 				players.CalculateCharacterEquipmentData();
 				players.UpdateSkillsAndStatus();
@@ -1427,7 +1427,7 @@ public class xWSXB : Form
 				players.ThuocCongCong.Clear();
 				players.LuuDuLieuNhanVat();
 				players.UpdatePlayerData(players);
-				players.更新广播人物数据();
+			players.BroadcastPlayerData();
 				players.更新装备效果();
 				players.CalculateCharacterEquipmentData();
 				players.UpdateSkillsAndStatus();

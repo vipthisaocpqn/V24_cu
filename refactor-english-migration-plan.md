@@ -4269,3 +4269,9 @@ Exit criteria:
 - Scope: migrated 20 additional direct callers in `GMGJ.cs` and `LoaiTrangThaiThem.cs` to `BroadcastPlayerData`.
 - Compatibility: `PlayersBes.更新广播人物数据` remains the one-way `wrapper tương thích`; packet opcode, serialization layout, SQL/schema, protocol strings and Lua/reflection exports remain unchanged.
 - Verification: workspace audit reports 20 English caller additions with remaining legacy calls isolated for follow-up; overload, collision, recursion and paired `Debug|x86` builds passed.
+
+### Batch GS broadcast player-state API caller migration III
+
+- Scope: migrated 20 additional callers across `LoaiTrangThaiThem.cs`, `RWSXB.cs` and `Players.cs` to `BroadcastPlayerData`.
+- Compatibility: the Chinese method remains a one-way `wrapper tương thích`; packet opcode 25600, payload layout, SQL/schema, protocol strings and Lua/reflection names remain unchanged.
+- Verification: receiver/type, caller-count, overload, collision and recursion audits passed; paired `Debug|x86` builds passed.
