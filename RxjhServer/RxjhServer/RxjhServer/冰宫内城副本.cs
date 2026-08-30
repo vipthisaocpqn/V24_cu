@@ -11,17 +11,17 @@ public class 冰宫内城副本 : IDisposable
 	public void 时间结束事件1(object source, ElapsedEventArgs e) => HandleIcePalaceTimer1(source, e);
 	// wrapper tương thích cho timer Băng Cung 2.
 	public void 时间结束事件2(object source, ElapsedEventArgs e) => HandleIcePalaceTimer2(source, e);
-	private readonly System.Timers.Timer 时间1;
+	private readonly System.Timers.Timer _icePreparationTimer;
 
-	private System.Timers.Timer 时间2;
+	private System.Timers.Timer _iceCompletionTimer;
 
-	private readonly DateTime kssj;
+	private readonly DateTime _preparationDeadline;
 
-	private int kssjint = 0;
+	private int _preparationCountdownSeconds = 0;
 
 	public DateTime bossgcsj;
 
-	private int bossgcsjint = 0;
+	private int _completionCountdownSeconds = 0;
 
 	private readonly ConcurrentDictionary<int, NpcClass> 副本怪物;
 
@@ -43,11 +43,11 @@ public class 冰宫内城副本 : IDisposable
 			副本怪物 = new ConcurrentDictionary<int, NpcClass>();
 			副本怪物.Clear();
 			World.冰宫内城副怪是否死亡 = 0;
-			kssj = DateTime.Now.AddMinutes(1.0);
-			时间1 = new System.Timers.Timer(20000.0);
-			时间1.Elapsed += HandleIcePalaceTimer1;
-			时间1.Enabled = true;
-			时间1.AutoReset = true;
+			_preparationDeadline = DateTime.Now.AddMinutes(1.0);
+			_icePreparationTimer = new System.Timers.Timer(20000.0);
+			_icePreparationTimer.Elapsed += HandleIcePalaceTimer1;
+			_icePreparationTimer.Enabled = true;
+			_icePreparationTimer.AutoReset = true;
 		}
 		catch (Exception ex)
 		{
@@ -66,18 +66,18 @@ public class 冰宫内城副本 : IDisposable
 		}
 		try
 		{
-			int num = (kssjint = (int)kssj.Subtract(DateTime.Now).TotalSeconds);
+			int num = (_preparationCountdownSeconds = (int)_preparationDeadline.Subtract(DateTime.Now).TotalSeconds);
 			foreach (Players value in 参加队伍.组队列表.Values)
 			{
-					value.SendOtherActivityCountdown(kssjint);
+					value.SendOtherActivityCountdown(_preparationCountdownSeconds);
 			}
-			if (kssjint > 0)
+			if (_preparationCountdownSeconds > 0)
 			{
 				return;
 			}
-			时间1.Enabled = false;
-			时间1.Close();
-			时间1.Dispose();
+			_icePreparationTimer.Enabled = false;
+			_icePreparationTimer.Close();
+			_icePreparationTimer.Dispose();
 			foreach (Players value2 in 参加队伍.组队列表.Values)
 			{
 				if (value2.HoiPhucTheLuc >= 20)
@@ -108,10 +108,10 @@ public class 冰宫内城副本 : IDisposable
 				Form1.WriteLine(1, "冰宫内城副本出错3：" + ex);
 			}
 			bossgcsj = DateTime.Now.AddMinutes(30.0);
-			时间2 = new System.Timers.Timer(30000.0);
-			时间2.Elapsed += HandleIcePalaceTimer2;
-			时间2.Enabled = true;
-			时间2.AutoReset = true;
+			_iceCompletionTimer = new System.Timers.Timer(30000.0);
+			_iceCompletionTimer.Elapsed += HandleIcePalaceTimer2;
+			_iceCompletionTimer.Enabled = true;
+			_iceCompletionTimer.AutoReset = true;
 		}
 		catch
 		{
@@ -131,19 +131,19 @@ public class 冰宫内城副本 : IDisposable
 		}
 		try
 		{
-			int num = (bossgcsjint = (int)bossgcsj.Subtract(DateTime.Now).TotalSeconds);
+			int num = (_completionCountdownSeconds = (int)bossgcsj.Subtract(DateTime.Now).TotalSeconds);
 			foreach (Players value in 参加队伍.组队列表.Values)
 			{
 				if (value.NhanVatToaDo_BanDo == 5201)
 				{
-					value.SendOtherActivityCountdown(bossgcsjint);
+					value.SendOtherActivityCountdown(_completionCountdownSeconds);
 				}
 			}
-			if (bossgcsjint <= 0)
+			if (_completionCountdownSeconds <= 0)
 			{
-				时间2.Enabled = false;
-				时间2.Close();
-				时间2.Dispose();
+				_iceCompletionTimer.Enabled = false;
+				_iceCompletionTimer.Close();
+				_iceCompletionTimer.Dispose();
 				Dispose();
 			}
 		}
@@ -174,17 +174,17 @@ public class 冰宫内城副本 : IDisposable
 			list.Clear();
 		}
 		副本怪物.Clear();
-		if (时间1 != null)
+		if (_icePreparationTimer != null)
 		{
-			时间1.Enabled = false;
-			时间1.Close();
-			时间1.Dispose();
+			_icePreparationTimer.Enabled = false;
+			_icePreparationTimer.Close();
+			_icePreparationTimer.Dispose();
 		}
-		if (时间2 != null)
+		if (_iceCompletionTimer != null)
 		{
-			时间2.Enabled = false;
-			时间2.Close();
-			时间2.Dispose();
+			_iceCompletionTimer.Enabled = false;
+			_iceCompletionTimer.Close();
+			_iceCompletionTimer.Dispose();
 		}
 		foreach (Players value2 in World.allConnectedChars.Values)
 		{

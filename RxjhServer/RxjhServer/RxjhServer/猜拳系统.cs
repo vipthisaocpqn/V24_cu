@@ -5,11 +5,11 @@ namespace xxjhServer;
 
 public class 猜拳系统 : IDisposable
 {
-	private System.Timers.Timer 时间1;
+	private System.Timers.Timer _rpsTimer;
 
-	private DateTime kssj;
+	private DateTime _roundDeadline;
 
-	private int kssjint = 0;
+	private int _countdownSeconds = 0;
 
 	public 猜拳系统()
 	{
@@ -19,11 +19,11 @@ public class 猜拳系统 : IDisposable
 			{
 				Form1.WriteLine(0, "猜拳系统错误1");
 			}
-			kssj = DateTime.Now.AddMinutes(World.DemNguocOanTuTi);
-			时间1 = new System.Timers.Timer(10000.0);
-			时间1.Elapsed += HandlexockPaperScissorsTimer;
-			时间1.Enabled = true;
-			时间1.AutoReset = true;
+			_roundDeadline = DateTime.Now.AddMinutes(World.DemNguocOanTuTi);
+			_rpsTimer = new System.Timers.Timer(10000.0);
+			_rpsTimer.Elapsed += HandlexockPaperScissorsTimer;
+			_rpsTimer.Enabled = true;
+			_rpsTimer.AutoReset = true;
 			HandlexockPaperScissorsTimer(null, null);
 		}
 		catch
@@ -41,21 +41,21 @@ public class 猜拳系统 : IDisposable
 		}
 		try
 		{
-			int num = (kssjint = (int)kssj.Subtract(DateTime.Now).TotalSeconds);
+			int num = (_countdownSeconds = (int)_roundDeadline.Subtract(DateTime.Now).TotalSeconds);
 			foreach (Players value in World.allConnectedChars.Values)
 			{
-				value.SendOtherActivityCountdown(kssjint);
-				value.SendSystemMessage("距离猜拳开奖还剩下[" + kssjint + "]秒，亲们准备好了吗？", 10, "猜拳");
+				value.SendOtherActivityCountdown(_countdownSeconds);
+				value.SendSystemMessage("距离猜拳开奖还剩下[" + _countdownSeconds + "]秒，亲们准备好了吗？", 10, "猜拳");
 				value.SendSystemMessage("购买命令 !猜拳 石头 元宝数", 7, "猜拳");
 				value.SendSystemMessage("买1赔" + World.HeSoNhanCashCuaOanTuTi + ",赌一赌吉普变路虎,搏一搏单车变摩托.", 3, "猜拳");
 			}
-			if (kssjint > 0)
+			if (_countdownSeconds > 0)
 			{
 				return;
 			}
-			时间1.Enabled = false;
-			时间1.Close();
-			时间1.Dispose();
+			_rpsTimer.Enabled = false;
+			_rpsTimer.Close();
+			_rpsTimer.Dispose();
 			int 石头总元宝数 = World.石头总元宝数;
 			int 剪刀总元宝数 = World.剪刀总元宝数;
 			int 布总元宝数 = World.布总元宝数;
@@ -133,11 +133,11 @@ public class 猜拳系统 : IDisposable
 		{
 			Form1.WriteLine(0, "猜拳系统错误5");
 		}
-		if (时间1 != null)
+		if (_rpsTimer != null)
 		{
-			时间1.Enabled = false;
-			时间1.Close();
-			时间1.Dispose();
+			_rpsTimer.Enabled = false;
+			_rpsTimer.Close();
+			_rpsTimer.Dispose();
 		}
 		World.剪刀总元宝数 = 0;
 		World.石头总元宝数 = 0;

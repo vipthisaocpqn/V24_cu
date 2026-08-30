@@ -5510,3 +5510,8 @@ Exit criteria:
 - Scope: renamed world-boss spawn/despawn timers and countdown state, plus Fumo-instance preparation/completion timers and countdown state, to English backing fields.
 - Compatibility: retained Chinese class/callback APIs, public Fumo deadline field, timer intervals/order, event messages, packet/protocol, SQL/schema and Lua exports.
 - Verification: audited old-name residue, public compatibility boundary, timer disposal lifecycle and paired Debug|x86 builds.
+### GS Ice-Palace, Brawl and RPS timer state canonicalization I
+
+- Scope: renamed timer, deadline and countdown backing state in `冰宫内城副本`, `大乱斗系统` and `猜拳系统` to English and migrated lifecycle callers.
+- Compatibility: retained Chinese class/callback APIs, public Fumo-style deadline boundaries, intervals/order, event messages, packet/protocol, SQL/schema and Lua exports.
+- Verification: audited old-name residue, timer disposal lifecycle, callback overloads and paired Debug|x86 builds.

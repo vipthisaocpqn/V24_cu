@@ -7,17 +7,17 @@ namespace xxjhServer;
 
 public class 大乱斗系统 : IDisposable
 {
-	private System.Timers.Timer 时间1;
+	private System.Timers.Timer _brawlPreparationTimer;
 
-	private System.Timers.Timer 时间2;
+	private System.Timers.Timer _brawlBattleTimer;
 
-	private DateTime kssj;
+	private DateTime _preparationDeadline;
 
-	private int kssjint;
+	private int _countdownSeconds;
 
-	private DateTime kssj1;
+	private DateTime _secondDeadline;
 
-	private int kssjint1;
+	private int _secondCountdownSeconds;
 
 	public 大乱斗系统()
 	{
@@ -28,11 +28,11 @@ public class 大乱斗系统 : IDisposable
 				Form1.WriteLine(0, "大乱斗错误1");
 			}
 			World.大乱斗Top.Clear();
-			kssj = DateTime.Now.AddMinutes(World.DemNguocDaiLoanDau);
-			时间1 = new System.Timers.Timer(10000.0);
-			时间1.Elapsed += HandleBrawlTimer1;
-			时间1.Enabled = true;
-			时间1.AutoReset = true;
+			_preparationDeadline = DateTime.Now.AddMinutes(World.DemNguocDaiLoanDau);
+			_brawlPreparationTimer = new System.Timers.Timer(10000.0);
+			_brawlPreparationTimer.Elapsed += HandleBrawlTimer1;
+			_brawlPreparationTimer.Enabled = true;
+			_brawlPreparationTimer.AutoReset = true;
 			HandleBrawlTimer1(null, null);
 		}
 		catch (Exception ex)
@@ -51,7 +51,7 @@ public class 大乱斗系统 : IDisposable
 		}
 		try
 		{
-			int num = (kssjint = (int)kssj.Subtract(DateTime.Now).TotalSeconds);
+			int num = (_countdownSeconds = (int)_preparationDeadline.Subtract(DateTime.Now).TotalSeconds);
 			foreach (Players value in World.allConnectedChars.Values)
 			{
 				if (value.NhanVatToaDo_BanDo != 2351)
@@ -62,17 +62,17 @@ public class 大乱斗系统 : IDisposable
 					value.SendSystemMessage("请速去泫勃派西大宝找神秘商人NPC进入大乱斗", 7, "系统提示");
 				}
 			}
-			if (kssjint <= 0)
+			if (_countdownSeconds <= 0)
 			{
-				时间1.Enabled = false;
-				时间1.Close();
-				时间1.Dispose();
+				_brawlPreparationTimer.Enabled = false;
+				_brawlPreparationTimer.Close();
+				_brawlPreparationTimer.Dispose();
 				World.大乱斗进程 = 1;
-				kssj1 = DateTime.Now.AddMinutes(World.TongThoiGianDaiLoanDau);
-				时间2 = new System.Timers.Timer(60000.0);
-				时间2.Elapsed += HandleBrawlTimer2;
-				时间2.Enabled = true;
-				时间2.AutoReset = true;
+				_secondDeadline = DateTime.Now.AddMinutes(World.TongThoiGianDaiLoanDau);
+				_brawlBattleTimer = new System.Timers.Timer(60000.0);
+				_brawlBattleTimer.Elapsed += HandleBrawlTimer2;
+				_brawlBattleTimer.Enabled = true;
+				_brawlBattleTimer.AutoReset = true;
 				HandleBrawlTimer2(null, null);
 			}
 		}
@@ -91,7 +91,7 @@ public class 大乱斗系统 : IDisposable
 		}
 		try
 		{
-			int num = (kssjint1 = (int)kssj1.Subtract(DateTime.Now).TotalSeconds);
+			int num = (_secondCountdownSeconds = (int)_secondDeadline.Subtract(DateTime.Now).TotalSeconds);
 			foreach (Players value in World.allConnectedChars.Values)
 			{
 				if (value.NhanVatToaDo_BanDo == 2351)
@@ -99,13 +99,13 @@ public class 大乱斗系统 : IDisposable
 					value.SendOtherActivityCountdown(num);
 				}
 			}
-			if (kssjint1 > 0)
+			if (_secondCountdownSeconds > 0)
 			{
 				return;
 			}
-			时间2.Enabled = false;
-			时间2.Close();
-			时间2.Dispose();
+			_brawlBattleTimer.Enabled = false;
+			_brawlBattleTimer.Close();
+			_brawlBattleTimer.Dispose();
 			foreach (大乱斗TopClass value2 in World.大乱斗Top.Values)
 			{
 				string text = "正";
@@ -153,17 +153,17 @@ public class 大乱斗系统 : IDisposable
 		}
 		World.大乱斗进程 = 0;
 		World.BroadcastSystemNotice("大乱斗点动已结束，期待下次大乱斗！", 10, "系统提示");
-		if (时间1 != null)
+		if (_brawlPreparationTimer != null)
 		{
-			时间1.Enabled = false;
-			时间1.Close();
-			时间1.Dispose();
+			_brawlPreparationTimer.Enabled = false;
+			_brawlPreparationTimer.Close();
+			_brawlPreparationTimer.Dispose();
 		}
-		if (时间2 != null)
+		if (_brawlBattleTimer != null)
 		{
-			时间2.Enabled = false;
-			时间2.Close();
-			时间2.Dispose();
+			_brawlBattleTimer.Enabled = false;
+			_brawlBattleTimer.Close();
+			_brawlBattleTimer.Dispose();
 		}
 		foreach (Players value in World.allConnectedChars.Values)
 		{
