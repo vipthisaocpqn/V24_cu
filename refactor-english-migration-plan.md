@@ -4724,3 +4724,8 @@ Exit criteria:
 - Scope: canonicalized `GetQiGongBonus`, `GetCounterQiGongBonus`, `GetAscensionQiGongBonus`, and `GetSingleQiGongBonus`; migrated 20 calculation/combat callers.
 - Compatibility: four Chinese bonus APIs remain one-way `wrapper tương thích`; parameter values and bonus lookup tables are unchanged.
 - Verification: fixed and audited two renamed local parameter references (`PID` to `pid`), then paired GS/LoginServer Debug|x86 builds passed; packet/protocol/SQL/schema/Lua surfaces unchanged.
+\n+### GS qi-gong bonus caller migration II
+
+- Scope: migrated 20 additional combat callers from `得到气功加成值(...)` to `GetQiGongBonus(...)`.
+- Compatibility: Chinese bonus API remains a one-way `wrapper tương thích`; all formulas, coefficients, lookup tables, packet writes, SQL/schema, protocol and Lua surfaces are unchanged.
+- Verification: comment, recursion, overload/collision and caller audits passed; paired Debug|x86 builds passed.

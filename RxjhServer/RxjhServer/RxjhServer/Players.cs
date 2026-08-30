@@ -42765,7 +42765,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if ((double)xNG.Next(1, 100) <= base.刺_一招残杀)
 					{
 						显示大字(base.ID_ToanServerCuaNhanVat, 1022);
-						num9 *= 得到气功加成值(6, 11, 2);
+						num9 *= GetQiGongBonus(6, 11, 2);
 					}
 				}
 				else if ((double)xNG.Next(1, 130) <= base.刺_连环飞舞)
@@ -42902,7 +42902,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				if ((double)xNG.Next(1, 100) < base.谭_怒海狂澜)
 				{
-					num9 *= 得到气功加成值(9, 10, 2);
+					num9 *= GetQiGongBonus(9, 10, 2);
 					显示大字(base.ID_ToanServerCuaNhanVat, 82);
 				}
 			}
@@ -43509,7 +43509,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						if ((double)xNG.Next(1, 110) <= base.破甲几率 - num8)
 						{
 							显示大字(base.ID_ToanServerCuaNhanVat, 16);
-							num35 *= 得到气功加成值(1, 5, 2);
+							num35 *= GetQiGongBonus(1, 5, 2);
 						}
 					}
 					else if (base.Player_Job == 8)
@@ -43517,7 +43517,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						if ((double)xNG.Next(1, 110) <= base.破甲几率 - num20)
 						{
 							显示大字(base.ID_ToanServerCuaNhanVat, 16);
-							num35 *= 得到气功加成值(8, 7, 2);
+							num35 *= GetQiGongBonus(8, 7, 2);
 						}
 					}
 					else if (base.Player_Job == 2)
@@ -43536,7 +43536,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								base.剑_乘胜追击 = 0.5;
 							}
 							显示大字(base.ID_ToanServerCuaNhanVat, 120);
-							num35 *= 得到气功加成值(2, 9, 2) - base.剑_乘胜追击 * 0.01;
+							num35 *= GetQiGongBonus(2, 9, 2) - base.剑_乘胜追击 * 0.01;
 						}
 					}
 				}
@@ -43638,7 +43638,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					if (num46 < base.剑_怒海狂澜)
 					{
-						num39 *= 得到气功加成值(2, 7, 2);
+						num39 *= GetQiGongBonus(2, 7, 2);
 					}
 				}
 				else if (base.Player_Job == 4)
@@ -43706,7 +43706,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					if ((double)num49 <= base.弓_致命绝杀 - num12)
 					{
-						num39 *= 得到气功加成值(4, 11, 2);
+						num39 *= GetQiGongBonus(4, 11, 2);
 						显示大字(base.ID_ToanServerCuaNhanVat, 140);
 						KichHoatTuyetChieuChiMangCungThu = true;
 					}
@@ -43745,7 +43745,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if ((double)num52 <= num53)
 					{
 						num42 = 136;
-						num39 *= 得到气功加成值(6, 3, 2);
+						num39 *= GetQiGongBonus(6, 3, 2);
 						if (base.刺_致手绝命 != 0.0)
 						{
 							num39 += num39 * base.刺_致手绝命;
@@ -43755,11 +43755,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						显示大字(base.ID_ToanServerCuaNhanVat, 372);
 						num42 = 134;
-						num39 *= 得到气功加成值(6, 6, 2);
+						num39 *= GetQiGongBonus(6, 6, 2);
 						if ((double)xNG.Next(1, 100) <= base.刺_一招残杀)
 						{
 							显示大字(base.ID_ToanServerCuaNhanVat, 1022);
-							num39 *= 得到气功加成值(6, 11, 2);
+							num39 *= GetQiGongBonus(6, 11, 2);
 						}
 					}
 					else
@@ -43903,14 +43903,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					if (num62 < base.谭_怒海狂澜)
 					{
-						num39 *= 得到气功加成值(9, 10, 2);
+						num39 *= GetQiGongBonus(9, 10, 2);
 					}
 				}
 				else if (base.Player_Job == 11)
 				{
 					if ((value.Player_Job == 2 || value.Player_Job == 9) && base.梅_嫉妒的化身 > 0.0 && (double)xNG.Next(1, 100) <= base.梅_嫉妒的化身)
 					{
-						num39 *= 1.0 + 得到气功加成值(base.Player_Job, 9, 2);
+						num39 *= 1.0 + GetQiGongBonus(base.Player_Job, 9, 2);
 						显示大字(base.ID_ToanServerCuaNhanVat, 808);
 					}
 					if ((double)xNG.Next(1, 100) <= base.梅_升天一气功_玄武雷电 - num24)
@@ -44255,7 +44255,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						if ((base.Player_Job == 1 || base.Player_Job == 8) && value.梅_嫉妒的化身 > 0.0 && (double)xNG.Next(1, 100) <= value.梅_嫉妒的化身)
 						{
-							double num71 = num39 * (得到气功加成值(value.Player_Job, 9, 2) / 2.0);
+							double num71 = num39 * (GetQiGongBonus(value.Player_Job, 9, 2) / 2.0);
 							num39 -= num71;
 							value.显示大字(value.ID_ToanServerCuaNhanVat, 808);
 						}
@@ -44507,7 +44507,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				if ((double)xNG.Next(1, 110) <= base.破甲几率)
 				{
-					num3 *= 得到气功加成值(1, 5, 2);
+						num3 *= GetQiGongBonus(1, 5, 2);
 					显示大字(base.ID_ToanServerCuaNhanVat, 16);
 				}
 			}
@@ -44527,12 +44527,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						base.剑_乘胜追击 = 0.5;
 					}
 					显示大字(人物ID, 120);
-					num3 *= 得到气功加成值(2, 9, 2) - base.剑_乘胜追击 * 0.01;
+						num3 *= GetQiGongBonus(2, 9, 2) - base.剑_乘胜追击 * 0.01;
 				}
 			}
 			else if (base.Player_Job == 8 && (double)xNG.Next(1, 110) <= base.破甲几率)
 			{
-				num3 *= 得到气功加成值(8, 7, 2);
+					num3 *= GetQiGongBonus(8, 7, 2);
 				显示大字(base.ID_ToanServerCuaNhanVat, 16);
 			}
 			double num8 = num4;
@@ -44602,16 +44602,16 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				if ((double)xNG.Next(1, 100) <= base.真武绝击)
 				{
 					显示大字(base.ID_ToanServerCuaNhanVat, 17);
-					num10 *= 得到气功加成值(1, 7, 2);
+						num10 *= GetQiGongBonus(1, 7, 2);
 				}
 				if ((double)xNG.Next(1, 100) <= base.暗影绝杀)
 				{
 					显示大字(base.ID_ToanServerCuaNhanVat, 18);
-					num10 *= 得到气功加成值(1, 9, 2);
+						num10 *= GetQiGongBonus(1, 9, 2);
 				}
 				if ((double)xNG.Next(1, 120) <= base.刀_梵音破镜 + base.升天五式_龙魂附体)
 				{
-					double num12 = 得到气功加成值(1, 10, 2);
+						double num12 = GetQiGongBonus(1, 10, 2);
 					if (base.刀_升天三气功_火龙之火 > 0.0)
 					{
 						num12 += num12 * base.刀_升天三气功_火龙之火;
@@ -44638,7 +44638,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				if ((double)xNG.Next(1, 110) < base.剑_怒海狂澜)
 				{
-					num10 *= 得到气功加成值(2, 7, 2);
+						num10 *= GetQiGongBonus(2, 7, 2);
 					显示大字(base.ID_ToanServerCuaNhanVat, 82);
 				}
 				if (base.剑_破天一剑 != 0.0)
