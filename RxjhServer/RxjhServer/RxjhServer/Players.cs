@@ -32850,7 +32850,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					if (物品职业是否锁定(value.FLD_xESIDE2, TuiOTrangBi[BitConverter.ToInt32(array12, 0)].FLD_强化数量, value.FLD_DEAL_LOCK) && 物品交易锁定判断(BitConverter.ToInt64(array9, 0), ref TuiOTrangBi[BitConverter.ToInt32(array12, 0)]))
 					{
-						SendSystemMessage("贵重物品交易后锁定还剩" + (int)((double)World.ThoiGianKhoaVatPhamSauKhiGiaoDich - DateTime.Now.Subtract(xxjhClass.得到物品最近一次交易时间(BitConverter.ToInt64(array9, 0))).TotalMinutes) + "分钟,可以联系客服提前解锁。");
+						SendSystemMessage("贵重物品交易后锁定还剩" + (int)((double)World.ThoiGianKhoaVatPhamSauKhiGiaoDich - DateTime.Now.Subtract(xxjhClass.GetItemLastTradeTime(BitConverter.ToInt64(array9, 0))).TotalMinutes) + "分钟,可以联系客服提前解锁。");
 						byte[] array16 = Converter.hexStringToByte("AA551100AE04CD000300021B000000000000009BE255AA");
 						Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array16, 4, 2);
 						if (base.Client != null)
@@ -52315,7 +52315,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			if (物品职业是否锁定(value.FLD_xESIDE2, TuiOTrangBi[物品类2.物品位置].FLD_强化数量, value.FLD_DEAL_LOCK) && 物品交易锁定判断(BitConverter.ToInt64(TuiOTrangBi[物品类2.物品位置].物品全局ID, 0), ref TuiOTrangBi[物品类2.物品位置]))
 			{
-				SendSystemMessage("贵重物品交易后锁定还剩" + (int)((double)World.ThoiGianKhoaVatPhamSauKhiGiaoDich - DateTime.Now.Subtract(xxjhClass.得到物品最近一次交易时间(BitConverter.ToInt64(TuiOTrangBi[物品类2.物品位置].物品全局ID, 0))).TotalMinutes) + "分钟,可以联系客服提前解锁。");
+						SendSystemMessage("贵重物品交易后锁定还剩" + (int)((double)World.ThoiGianKhoaVatPhamSauKhiGiaoDich - DateTime.Now.Subtract(xxjhClass.GetItemLastTradeTime(BitConverter.ToInt64(TuiOTrangBi[物品类2.物品位置].物品全局ID, 0))).TotalMinutes) + "分钟,可以联系客服提前解锁。");
 			}
 			else if (value.FLD_LOCK == 1 && GM模式 != 19)
 			{
@@ -52410,7 +52410,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	{
 		if (物品.FLD_道具锁时间 == base.FLD_ThoiGianKhoaDaoCu)
 		{
-			DateTime value = xxjhClass.得到物品最近一次交易时间(qjid);
+			DateTime value = xxjhClass.GetItemLastTradeTime(qjid);
 			if (DateTime.Now.Subtract(value).TotalMinutes < (double)World.ThoiGianKhoaVatPhamSauKhiGiaoDich)
 			{
 				return true;
@@ -55386,7 +55386,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						if (物品职业是否锁定(value12.FLD_xESIDE2, TuiOTrangBi[num3].FLD_强化数量, value12.FLD_DEAL_LOCK) && 物品交易锁定判断(BitConverter.ToInt64(TuiOTrangBi[num3].物品全局ID, 0), ref TuiOTrangBi[num3]))
 						{
-							SendSystemMessage("贵重物品交易后锁定还剩" + (int)((double)World.ThoiGianKhoaVatPhamSauKhiGiaoDich - DateTime.Now.Subtract(xxjhClass.得到物品最近一次交易时间(BitConverter.ToInt64(TuiOTrangBi[num3].物品全局ID, 0))).TotalMinutes) + "分钟,可以联系客服提前解锁。");
+							SendSystemMessage("贵重物品交易后锁定还剩" + (int)((double)World.ThoiGianKhoaVatPhamSauKhiGiaoDich - DateTime.Now.Subtract(xxjhClass.GetItemLastTradeTime(BitConverter.ToInt64(TuiOTrangBi[num3].物品全局ID, 0))).TotalMinutes) + "分钟,可以联系客服提前解锁。");
 							return;
 						}
 						if (TuiOTrangBi[num3].FLD_道具锁时间 != 0 && TuiOTrangBi[num3].FLD_道具锁时间 != base.FLD_ThoiGianKhoaDaoCu)
@@ -56913,7 +56913,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					if (物品职业是否锁定(value.FLD_xESIDE2, TuiOTrangBi[位置].FLD_强化数量, value.FLD_DEAL_LOCK) && 物品交易锁定判断(BitConverter.ToInt64(TuiOTrangBi[位置].物品全局ID, 0), ref TuiOTrangBi[位置]))
 					{
-						SendSystemMessage("贵重物品交易后锁定还剩" + (int)((double)World.ThoiGianKhoaVatPhamSauKhiGiaoDich - DateTime.Now.Subtract(xxjhClass.得到物品最近一次交易时间(BitConverter.ToInt64(TuiOTrangBi[位置].物品全局ID, 0))).TotalMinutes) + "分钟,可以联系客服提前解锁。");
+						SendSystemMessage("贵重物品交易后锁定还剩" + (int)((double)World.ThoiGianKhoaVatPhamSauKhiGiaoDich - DateTime.Now.Subtract(xxjhClass.GetItemLastTradeTime(BitConverter.ToInt64(TuiOTrangBi[位置].物品全局ID, 0))).TotalMinutes) + "分钟,可以联系客服提前解锁。");
 						return;
 					}
 					if (TuiOTrangBi[位置].FLD_道具锁时间 != 0 && TuiOTrangBi[位置].FLD_道具锁时间 != base.FLD_ThoiGianKhoaDaoCu)
@@ -57768,7 +57768,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			if (物品职业是否锁定(value.FLD_xESIDE2, TuiOTrangBi[num].FLD_强化数量, value.FLD_DEAL_LOCK) && 物品交易锁定判断(BitConverter.ToInt64(TuiOTrangBi[num].物品全局ID, 0), ref TuiOTrangBi[num]))
 			{
-				SendSystemMessage("贵重物品交易后锁定还剩" + (int)((double)World.ThoiGianKhoaVatPhamSauKhiGiaoDich - DateTime.Now.Subtract(xxjhClass.得到物品最近一次交易时间(BitConverter.ToInt64(TuiOTrangBi[num].物品全局ID, 0))).TotalMinutes) + "分钟,可以联系客服提前解锁。");
+						SendSystemMessage("贵重物品交易后锁定还剩" + (int)((double)World.ThoiGianKhoaVatPhamSauKhiGiaoDich - DateTime.Now.Subtract(xxjhClass.GetItemLastTradeTime(BitConverter.ToInt64(TuiOTrangBi[num].物品全局ID, 0))).TotalMinutes) + "分钟,可以联系客服提前解锁。");
 				return;
 			}
 			if (TuiOTrangBi[num].FLD_道具锁时间 != 0 && TuiOTrangBi[num].FLD_道具锁时间 != base.FLD_ThoiGianKhoaDaoCu)
@@ -60199,7 +60199,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			if (物品职业是否锁定(value.FLD_xESIDE2, TuiOTrangBi[num3].FLD_强化数量, value.FLD_DEAL_LOCK) && 物品交易锁定判断(BitConverter.ToInt64(TuiOTrangBi[num3].物品全局ID, 0), ref TuiOTrangBi[num3]))
 			{
-				SendSystemMessage("贵重物品交易后锁定还剩" + (int)((double)World.ThoiGianKhoaVatPhamSauKhiGiaoDich - DateTime.Now.Subtract(xxjhClass.得到物品最近一次交易时间(BitConverter.ToInt64(TuiOTrangBi[num3].物品全局ID, 0))).TotalMinutes) + "分钟,可以联系客服提前解锁。");
+							SendSystemMessage("贵重物品交易后锁定还剩" + (int)((double)World.ThoiGianKhoaVatPhamSauKhiGiaoDich - DateTime.Now.Subtract(xxjhClass.GetItemLastTradeTime(BitConverter.ToInt64(TuiOTrangBi[num3].物品全局ID, 0))).TotalMinutes) + "分钟,可以联系客服提前解锁。");
 				return;
 			}
 			if (TuiOTrangBi[num3].FLD_道具锁时间 != 0 && TuiOTrangBi[num3].FLD_道具锁时间 != base.FLD_ThoiGianKhoaDaoCu)

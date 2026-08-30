@@ -3074,3 +3074,4 @@ GS honor creation API canonicalization I: inverted four honor creation methods t
 GS honor query API canonicalization I: inverted four honor query methods to English implementations; no SQL/schema/protocol/packet/Lua changes.
 GS master-apprentice API canonicalization I: renamed four relationship APIs and migrated six callers; preserved SQL/schema/protocol/packet/Lua contracts.
 GS item/pet-equipment API canonicalization I: canonicalized two APIs and migrated two callers; preserved Chinese wrappers and SQL/schema/protocol/packet/Lua contracts.
+GS item-lock caller migration I: migrated seven direct callers from the Chinese API to the English canonical implementation; preserved SQL and compatibility wrapper.

@@ -5171,3 +5171,4 @@ Exit criteria:
 - Scope: canonicalized `IsPetEquipmentJobCompatible` and `GetItemLastTradeTime`; migrated two active pet-equipment callers.
 - Compatibility: Chinese methods remain one-way `wrapper tương thích`; SQL/table identifiers and packet/Lua surfaces remain unchanged.
 - Verification: wrapper direction/recursion, substring collision and paired Debug|x86 builds passed; seven legacy trade-time callers still intentionally use the wrapper pending the next caller-migration slice.
+- Follow-up: all seven GS item-lock callers now use `GetItemLastTradeTime`; only the Chinese compatibility wrapper remains.
