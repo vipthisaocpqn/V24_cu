@@ -46117,7 +46117,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if ((double)xNG.Next(1, 100) <= base.暗影绝杀)
 					{
 						显示大字(base.ID_ToanServerCuaNhanVat, 18);
-						num48 *= 得到气功加成值(8, 11, 2);
+					num48 *= GetQiGongBonus(8, 11, 2);
 					}
 					if ((double)xNG.Next(1, 110) <= base.韩_升天一气功_行风弄舞 + num68)
 					{
@@ -46142,7 +46142,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					if ((double)xNG.Next(1, 100) < base.谭_怒海狂澜)
 					{
-						num48 *= 得到气功加成值(9, 10, 2);
+					num48 *= GetQiGongBonus(9, 10, 2);
 						显示大字(base.ID_ToanServerCuaNhanVat, 82);
 					}
 					if (触发缩影步 && value2.TrangThaiBatThuong != null && !value2.GetAbnormalState(26))
@@ -46195,13 +46195,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				else if (base.Player_Job == 11)
 				{
-					if ((double)xNG.Next(1, 100) <= base.梅_玄武强击 * 得到气功加成值(base.Player_Job, 5, 1))
+				if ((double)xNG.Next(1, 100) <= base.梅_玄武强击 * GetQiGongBonus(base.Player_Job, 5, 1))
 					{
-						num48 *= 1.0 + base.梅_玄武强击 * 得到气功加成值(base.Player_Job, 5, 2);
+					num48 *= 1.0 + base.梅_玄武强击 * GetQiGongBonus(base.Player_Job, 5, 2);
 					}
 					if ((value2.Player_Job == 2 || value2.Player_Job == 9) && base.梅_嫉妒的化身 > 0.0 && (double)xNG.Next(1, 100) <= base.梅_嫉妒的化身)
 					{
-						num48 *= 1.0 + 得到气功加成值(base.Player_Job, 9, 2);
+					num48 *= 1.0 + GetQiGongBonus(base.Player_Job, 9, 2);
 						显示大字(base.ID_ToanServerCuaNhanVat, 808);
 					}
 					if ((double)xNG.Next(1, 100) <= base.梅_升天一气功_玄武雷电 - num27)
@@ -46227,7 +46227,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						else
 						{
-							num48 *= 得到气功加成值(12, 6, 2);
+							num48 *= GetQiGongBonus(12, 6, 2);
 						}
 					}
 					double num70 = xNG.Next(1, 100);
@@ -46240,12 +46240,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							KichHoatLuuTinhManThien = true;
 							if (base.卢_破血狂风 > 0.0 && base.卢_破血狂风 >= num70)
 							{
-								num48 *= 得到气功加成值(12, 10, 2) + 1.0;
+								num48 *= GetQiGongBonus(12, 10, 2) + 1.0;
 								显示大字(base.ID_ToanServerCuaNhanVat, 1012);
 							}
 							else
 							{
-								num48 *= 得到气功加成值(12, 10, 2);
+								num48 *= GetQiGongBonus(12, 10, 2);
 							}
 							显示大字(base.ID_ToanServerCuaNhanVat, 1009);
 						}
@@ -46280,7 +46280,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						else
 						{
-							num48 *= 得到气功加成值(13, 10, 2);
+									num48 *= GetQiGongBonus(13, 10, 2);
 						}
 					}
 					if (base.神女蛊毒解除 >= (double)xNG.Next(1, 100))
@@ -46510,7 +46510,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					if ((base.Player_Job == 1 || base.Player_Job == 8) && value2.梅_嫉妒的化身 > 0.0 && (double)xNG.Next(1, 100) <= value2.梅_嫉妒的化身)
 					{
-						double num74 = num48 * (得到气功加成值(value2.Player_Job, 9, 2) / 2.0);
+						double num74 = num48 * (GetQiGongBonus(value2.Player_Job, 9, 2) / 2.0);
 						num48 -= num74;
 						value2.显示大字(value2.ID_ToanServerCuaNhanVat, 808);
 					}
@@ -72140,7 +72140,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					if (players.KhiCong[i].气功量 != 0)
 					{
-						发包类.Write2(players.KhiCong[i].气功量 + players.FLD_TrangBi_Them_KhiCong + players.FLD_NhanVat_Them_KhiCong + players.NhanVat_WX_BUFF_KhiCong + (int)players.得到单项气功增加值(i) + players.FLD_Thuoc_Them_KhiCong);
+						发包类.Write2(players.KhiCong[i].气功量 + players.FLD_TrangBi_Them_KhiCong + players.FLD_NhanVat_Them_KhiCong + players.NhanVat_WX_BUFF_KhiCong + (int)players.GetSingleQiGongBonus(i) + players.FLD_Thuoc_Them_KhiCong);
 					}
 					else
 					{
@@ -72164,7 +72164,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				发包类.Write2(value.气功ID);
 				if (value.气功量 != 0)
 				{
-					发包类.Write2(value.气功量 + players.FLD_TrangBi_Them_KhiCong + players.FLD_NhanVat_Them_KhiCong + players.NhanVat_WX_BUFF_KhiCong + (int)players.得到单项气功增加值(value.气功ID) + players.FLD_Thuoc_Them_KhiCong);
+						发包类.Write2(value.气功量 + players.FLD_TrangBi_Them_KhiCong + players.FLD_NhanVat_Them_KhiCong + players.NhanVat_WX_BUFF_KhiCong + (int)players.GetSingleQiGongBonus(value.气功ID) + players.FLD_Thuoc_Them_KhiCong);
 				}
 				else
 				{
