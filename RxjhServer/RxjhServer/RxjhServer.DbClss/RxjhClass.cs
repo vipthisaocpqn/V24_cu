@@ -927,12 +927,17 @@ public class xxjhClass
 		DBA.ExeSqlCommand(sqlCommand2, prams2);
 	}
 
-	public static int 创建帮派确认(string guildName)
+	// Kiểm tra tên guild có thể tạo mới trước khi ghi dữ liệu bang hội.
+	public static int ValidateGuildCreation(string guildName)
 	{
 		return (int)DBA.GetDBValue_3("EXEC  XWWL_SELECT_Guild_DATA  @bpnamea", new SqlParameter[1] { SqlDBA.MakeInParam("@bpnamea", SqlDbType.VarChar, 30, guildName) });
 	}
 
-	public static int 创建帮派(string playerName, string guildName, int level, string regionId, int playerJob)
+	// wrapper tương thích cho API Chinese xác nhận tạo guild.
+	public static int 创建帮派确认(string guildName) => ValidateGuildCreation(guildName);
+
+	// Tạo guild mới và đăng ký người chơi đầu tiên làm thành viên.
+	public static int CreateGuild(string playerName, string guildName, int level, string regionId, int playerJob)
 	{
 		return (int)DBA.GetDBValue_3("EXEC  XWWL_INT_Guild_DATA_New  @name,@bpname,@leve,@sfzx,@fq,@job", new SqlParameter[6]
 		{
@@ -945,7 +950,11 @@ public class xxjhClass
 		});
 	}
 
-	public static int 加入帮派(string playerName, string guildName, int level, string regionId, int playerJob)
+	// wrapper tương thích cho API Chinese tạo guild.
+	public static int 创建帮派(string playerName, string guildName, int level, string regionId, int playerJob) => CreateGuild(playerName, guildName, level, regionId, playerJob);
+
+	// Thêm người chơi vào guild hiện có sau khi kiểm tra điều kiện gia nhập.
+	public static int JoinGuild(string playerName, string guildName, int level, string regionId, int playerJob)
 	{
 		return (int)DBA.GetDBValue_3(string.Format("EXEC  XWWL_Jx_Guild_DATA_New  @name,@bpname,@leve,@sfzx,@fq,@job", playerName, guildName, level, playerJob), new SqlParameter[6]
 		{
@@ -958,12 +967,20 @@ public class xxjhClass
 		});
 	}
 
-	public static int 退出门派(string playerName)
+	// wrapper tương thích cho API Chinese gia nhập guild.
+	public static int 加入帮派(string playerName, string guildName, int level, string regionId, int playerJob) => JoinGuild(playerName, guildName, level, regionId, playerJob);
+
+	// Xóa người chơi khỏi guild khi người chơi chủ động rời bang.
+	public static int LeaveGuild(string playerName)
 	{
 		return (int)DBA.GetDBValue_3("EXEC  XWWL_Out_Guild_DATA  @name", new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, playerName) });
 	}
 
-	public static int 逐出门派(string playerName, string guildName)
+	// wrapper tương thích cho API Chinese rời guild.
+	public static int 退出门派(string playerName) => LeaveGuild(playerName);
+
+	// Xóa thành viên khỏi guild theo yêu cầu của quản lý bang hội.
+	public static int RemoveGuildMember(string playerName, string guildName)
 	{
 		return (int)DBA.GetDBValue_3("EXEC  XWWL_OutBz_Guild_DATA  @name,  @bpname", new SqlParameter[2]
 		{
@@ -971,6 +988,9 @@ public class xxjhClass
 			SqlDBA.MakeInParam("@bpname", SqlDbType.VarChar, 30, guildName)
 		});
 	}
+
+	// wrapper tương thích cho API Chinese đuổi thành viên khỏi guild.
+	public static int 逐出门派(string playerName, string guildName) => RemoveGuildMember(playerName, guildName);
 
 	public static int GetUserName(string name)
 	{

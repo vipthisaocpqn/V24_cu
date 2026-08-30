@@ -13115,7 +13115,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							players3.Client.Send(array8, array8.Length);
 						}
-						xxjhClass.加入帮派(base.UserName, players3.TenBangHoi, base.Player_Level, World.MaPhanKhu, base.Player_Job);
+						xxjhClass.JoinGuild(base.UserName, players3.TenBangHoi, base.Player_Level, World.MaPhanKhu, base.Player_Job);
 					}
 					if (base.Client != null)
 					{
@@ -13197,7 +13197,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						if (value.TenBangHoi == text3)
 						{
-							xxjhClass.退出门派(value.UserName);
+							xxjhClass.LeaveGuild(value.UserName);
 							value.读帮派数据();
 							Buffer.BlockCopy(BitConverter.GetBytes(4), 0, array4, 27, 1);
 							发送帮派消息(text3, array4, array4.Length);
@@ -13210,7 +13210,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				else
 				{
-					xxjhClass.退出门派(base.UserName);
+					xxjhClass.LeaveGuild(base.UserName);
 					读帮派数据();
 					Buffer.BlockCopy(BitConverter.GetBytes(4), 0, array4, 27, 1);
 					发送帮派消息(text3, array4, array4.Length);
@@ -13241,7 +13241,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						break;
 					}
-					if (xxjhClass.逐出门派(text, base.TenBangHoi) == 0)
+					if (xxjhClass.RemoveGuildMember(text, base.TenBangHoi) == 0)
 					{
 						byte[] array3 = Converter.hexStringToByte("AA5530000A00E800220000000000000000000000000000000000000421617300000000000000000000000000000000000000000055AA");
 						byte[] bytes = Encoding.Default.GetBytes(text);
@@ -13296,7 +13296,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				SendSystemMessage("你的游戏币不够100万，不能创建门派。");
 				return;
 			}
-			if (xxjhClass.创建帮派确认(text) == 1)
+			if (xxjhClass.ValidateGuildCreation(text) == 1)
 			{
 				Buffer.BlockCopy(BitConverter.GetBytes(1), 0, array, 26, 1);
 			}
@@ -13345,7 +13345,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			byte[] bytes = Encoding.Default.GetBytes(text);
 			Buffer.BlockCopy(bytes, 0, array, 10, bytes.Length);
-			switch (xxjhClass.创建帮派(base.UserName, text, base.Player_Level, World.MaPhanKhu, base.Player_Job))
+			switch (xxjhClass.CreateGuild(base.UserName, text, base.Player_Level, World.MaPhanKhu, base.Player_Job))
 			{
 			case 0:
 				base.Player_Money -= 1000000L;
@@ -83369,7 +83369,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				if (num2 == 1 && World.假人帮派数据一[1] != "")
 				{
 					num = 7;
-					xxjhClass.加入帮派(base.UserName, World.假人帮派数据一[1], base.Player_Level, World.MaPhanKhu, base.Player_Job);
+					xxjhClass.JoinGuild(base.UserName, World.假人帮派数据一[1], base.Player_Level, World.MaPhanKhu, base.Player_Job);
 					读帮派数据();
 					移动离开当前地图(base.NhanVatToaDo_BanDo);
 					获取复查范围玩家();
@@ -83378,7 +83378,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				if (num2 == 2 && World.假人帮派数据二[1] != "")
 				{
 					num = 9;
-					xxjhClass.加入帮派(base.UserName, World.假人帮派数据二[1], base.Player_Level, World.MaPhanKhu, base.Player_Job);
+					xxjhClass.JoinGuild(base.UserName, World.假人帮派数据二[1], base.Player_Level, World.MaPhanKhu, base.Player_Job);
 					读帮派数据();
 					移动离开当前地图(base.NhanVatToaDo_BanDo);
 					获取复查范围玩家();
@@ -83386,7 +83386,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				num = 10;
 				if (num2 == 3 && World.假人帮派数据三[1] != "")
 				{
-					xxjhClass.加入帮派(base.UserName, World.假人帮派数据三[1], base.Player_Level, World.MaPhanKhu, base.Player_Job);
+					xxjhClass.JoinGuild(base.UserName, World.假人帮派数据三[1], base.Player_Level, World.MaPhanKhu, base.Player_Job);
 					读帮派数据();
 					移动离开当前地图(base.NhanVatToaDo_BanDo);
 					获取复查范围玩家();
@@ -83394,7 +83394,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				num = 11;
 				if (num2 == 4 && World.假人帮派数据四[1] != "")
 				{
-					xxjhClass.加入帮派(base.UserName, World.假人帮派数据四[1], base.Player_Level, World.MaPhanKhu, base.Player_Job);
+					xxjhClass.JoinGuild(base.UserName, World.假人帮派数据四[1], base.Player_Level, World.MaPhanKhu, base.Player_Job);
 					读帮派数据();
 					移动离开当前地图(base.NhanVatToaDo_BanDo);
 					获取复查范围玩家();
@@ -83402,7 +83402,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				num = 12;
 				if (num2 == 5 && World.假人帮派数据五[1] != "")
 				{
-					xxjhClass.加入帮派(base.UserName, World.假人帮派数据五[1], base.Player_Level, World.MaPhanKhu, base.Player_Job);
+					xxjhClass.JoinGuild(base.UserName, World.假人帮派数据五[1], base.Player_Level, World.MaPhanKhu, base.Player_Job);
 					读帮派数据();
 					移动离开当前地图(base.NhanVatToaDo_BanDo);
 					获取复查范围玩家();

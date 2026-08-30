@@ -549,31 +549,31 @@ public class frmRobot : Form
 			if (num2 == 1)
 			{
 				num = 1;
-				xxjhClass.创建帮派(World.假人帮派数据一[0], World.假人帮派数据一[1], leve, World.MaPhanKhu, 1);
+				xxjhClass.CreateGuild(World.假人帮派数据一[0], World.假人帮派数据一[1], leve, World.MaPhanKhu, 1);
 				label13.Text = "Môn phái đầu tiên được tạo thành công";
 			}
 			if (num2 == 2)
 			{
 				num = 6;
-				xxjhClass.创建帮派(World.假人帮派数据二[0], World.假人帮派数据二[1], leve, World.MaPhanKhu, 1);
+				xxjhClass.CreateGuild(World.假人帮派数据二[0], World.假人帮派数据二[1], leve, World.MaPhanKhu, 1);
 				label13.Text = "Môn phái thứ hai được tạo thành công";
 			}
 			if (num2 == 3)
 			{
 				num = 11;
-				xxjhClass.创建帮派(World.假人帮派数据三[0], World.假人帮派数据三[1], leve, World.MaPhanKhu, 1);
+				xxjhClass.CreateGuild(World.假人帮派数据三[0], World.假人帮派数据三[1], leve, World.MaPhanKhu, 1);
 				label13.Text = "Môn phái thứ ba được tạo thành công";
 			}
 			if (num2 == 4)
 			{
 				num = 11;
-				xxjhClass.创建帮派(World.假人帮派数据四[0], World.假人帮派数据四[1], leve, World.MaPhanKhu, 1);
+				xxjhClass.CreateGuild(World.假人帮派数据四[0], World.假人帮派数据四[1], leve, World.MaPhanKhu, 1);
 				label13.Text = "Môn phái thứ tư được tạo thành công";
 			}
 			if (num2 == 5)
 			{
 				num = 11;
-				xxjhClass.创建帮派(World.假人帮派数据五[0], World.假人帮派数据五[1], leve, World.MaPhanKhu, 1);
+				xxjhClass.CreateGuild(World.假人帮派数据五[0], World.假人帮派数据五[1], leve, World.MaPhanKhu, 1);
 				label13.Text = "Môn phái thứ năm được tạo thành công";
 			}
 		}

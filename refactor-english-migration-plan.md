@@ -5044,3 +5044,8 @@ Exit criteria:
 - Scope: canonicalized five DB APIs for guild-war betting, guild emblem application/query and guild role assignment.
 - Compatibility: retained Chinese APIs as explicit `wrapper tương thích`; SQL/table/column names, parameters, commands, packet data, schema and Lua exports are unchanged.
 - Verification: audited signatures, wrapper direction/recursion, overload/collision risk and SQL-literal invariance; paired Debug|x86 builds passed.
+### GS DB guild lifecycle API canonicalization I
+
+- Scope: canonicalized five DB APIs for guild creation validation, creation, joining, leaving and member removal; migrated all 15 GS caller sites to English names.
+- Compatibility: retained Chinese APIs as explicit `wrapper tương thích`; SQL/stored-procedure text, schema, protocol commands, packet payloads/opcodes/lengths and Lua exports are unchanged.
+- Verification: audited 15/15 caller migrations, wrapper direction/recursion, overload/collision risk and Chinese-name residue; paired Debug|x86 builds passed.
