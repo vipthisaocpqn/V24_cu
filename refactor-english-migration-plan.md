@@ -6815,6 +6815,11 @@ Exit criteria:
 - Compatibility: preserve public Chinese wrappers and all SQL/schema, packet/protocol, Lua, reflection and native surfaces.
 - Verification gate: audit comments, old-name residue, recursion, overload/collision, callers and protected surfaces; build both projects and checkpoint GitHub.
 
+## Batch GV: GS coordinate English canonical methods
+- Scope: add English canonical methods for map drop-rate bonus and villa-name lookup; redirect GS callers.
+- Compatibility: keep both existing Chinese entry points as one-way compatibility wrappers and preserve all protected surfaces.
+- Verification gate: audit comments, wrapper direction, callers, collision and protected surfaces; build both projects and checkpoint GitHub. Small-batch exception is documented because the selected scope had only two non-wrapper implementations remaining.
+
 ## Batch GN: GS item, mail and broadcast parameter normalization
 - Scope: rename 25+ Chinese parameters in guild emblem, party/guild teleport, countdown, mail and item-description workflows in `PlayersBes.cs`.
 - Compatibility: preserve public names, overloads, callers, SQL/schema, packet payload/opcode/length/offsets, protocol strings, Lua exports and legacy APIs.

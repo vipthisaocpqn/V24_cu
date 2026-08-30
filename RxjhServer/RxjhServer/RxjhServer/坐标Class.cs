@@ -168,7 +168,8 @@ public class 坐标Class
 		return 0;
 	}
 
-	public static int 地图增加爆率(int mapId)
+	// Nghiệp vụ: lấy phần tỷ lệ rơi vật phẩm cộng thêm theo bản đồ.
+	public static int GetMapDropRateBonus(int mapId)
 	{
 		foreach (坐标Class item in World.移动)
 		{
@@ -180,7 +181,8 @@ public class 坐标Class
 		return 0;
 	}
 
-	public static string 查别墅名字(string name)
+	// Nghiệp vụ: tra tên khu biệt thự theo tên tài khoản/nhân vật trên bản đồ.
+	public static string FindVillaName(string name)
 	{
 		foreach (坐标Class item in World.移动)
 		{
@@ -191,6 +193,12 @@ public class 坐标Class
 		}
 		return string.Empty;
 	}
+
+	// wrapper tương thích: giữ API Chinese tra tỷ lệ rơi theo bản đồ.
+	public static int 地图增加爆率(int mapId) => GetMapDropRateBonus(mapId);
+
+	// wrapper tương thích: giữ API Chinese tra tên biệt thự.
+	public static string 查别墅名字(string name) => FindVillaName(name);
 
 	public static string GetMapName(int id)
 	{

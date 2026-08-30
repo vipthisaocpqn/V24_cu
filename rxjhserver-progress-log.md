@@ -3313,6 +3313,10 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Renamed 8 private GS implementations in `NpcClass.cs` and `LoaiVatPham.cs` to English canonical names for NPC death broadcast and item calculations; updated all internal callers.
 - Added Vietnamese business comments above each renamed English method and preserved public Chinese compatibility APIs and protected surfaces.
 - Verification: old-name/caller/recursion audit, `git diff --check` and paired GS/LoginServer `Debug|x86` builds passed.
+### Entry 144 - Batch GV
+- Added `GetMapDropRateBonus` and `FindVillaName` English canonical coordinate methods with Vietnamese business comments; redirected GS drop/name callers.
+- Preserved Chinese `wrapper tương thích` methods and all map, packet, SQL/schema, protocol, Lua and reflection surfaces.
+- Verification: wrapper/caller/collision audit, `git diff --check` and paired GS/LoginServer `Debug|x86` builds passed.
 ### Entry 134 - Batch GL
 - Renamed 20+ GS `Players` event, reward, job, shop, pet, crafting and CDK parameter identifiers to English, including fixing all internal references in `制造物品` and job equipment conversion.
 - Preserved method signatures, caller contracts, SQL/schema literals, packet constants/offsets/lengths, protocol strings, Lua/reflection surfaces and Chinese compatibility APIs.

@@ -31091,7 +31091,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 		if (array.Length >= 1 && array[0] == "!查询别墅")
 		{
-			string text3 = 坐标Class.查别墅名字(base.UserName);
+			string text3 = 坐标Class.FindVillaName(base.UserName);
 			if (text3 == string.Empty)
 			{
 				text3 = "暂无";

@@ -145,3 +145,9 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Scope: renamed 8 private implementations in `NpcClass.cs` and `LoaiVatPham.cs` for NPC death broadcasting and item attribute/barrier/enhancement calculations, updating all internal callers.
 - Compatibility: public Chinese APIs remain wrappers where present; SQL/schema, packets, protocol strings, Lua exports, reflection names and native surfaces were preserved.
 - Verification: old-name residue, recursion/collision and caller audit passed; paired GS/LoginServer `Debug|x86` builds passed.
+
+## Batch GV: GS coordinate English canonical methods
+
+- Scope: added `GetMapDropRateBonus` and `FindVillaName` as English canonical coordinate helpers and redirected GS drop/name callers.
+- Compatibility: retained `地图增加爆率` and `查别墅名字` as one-way `wrapper tương thích`; preserved map data, SQL/schema, packets, protocol, Lua, reflection and native surfaces.
+- Verification: wrapper direction, caller, collision and protected-surface audit passed; paired GS/LoginServer `Debug|x86` builds passed. This is a mapped small residue batch because no further non-wrapper implementation remained in the selected coordinate scope.

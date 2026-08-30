@@ -3922,7 +3922,7 @@ public class NpcClass : IDisposable
 				ProcessElitePlayerDrop(yxqname);
 			}
 			int num = xNG.Next(1, 8000);
-			int num2 = World.TyLexoiDo + 坐标Class.地图增加爆率(yxqname.NhanVatToaDo_BanDo) + yxqname.NhanVatTyLeChiMang;
+			int num2 = World.TyLexoiDo + 坐标Class.GetMapDropRateBonus(yxqname.NhanVatToaDo_BanDo) + yxqname.NhanVatTyLeChiMang;
 			if (World.开启全服经验 != null)
 			{
 				num2 *= World.HeSoTiLexotVatPhamKhiThuongGapDoi;
@@ -4334,7 +4334,7 @@ public class NpcClass : IDisposable
 				return;
 			}
 			int num = xNG.Next(1, 8000);
-			int num2 = World.TyLexoiDo + 坐标Class.地图增加爆率(yxqname.NhanVatToaDo_BanDo) + yxqname.NhanVatTyLeChiMang;
+			int num2 = World.TyLexoiDo + 坐标Class.GetMapDropRateBonus(yxqname.NhanVatToaDo_BanDo) + yxqname.NhanVatTyLeChiMang;
 			if (World.开启全服经验 != null)
 			{
 				num2 *= World.HeSoTiLexotVatPhamKhiThuongGapDoi;
