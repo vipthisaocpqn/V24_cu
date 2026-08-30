@@ -4739,3 +4739,8 @@ Exit criteria:
 - Scope: migrated the final 12 traced runtime callers of the four qi-gong bonus APIs to English, including combat and packet-stat branches.
 - Compatibility: Chinese bonus methods remain one-way `wrapper tương thích`; the packet formula retained every original operand and all lookup/protocol/persistence surfaces are unchanged.
 - Verification: audited formula parity, wrapper recursion, overload/collision, caller inventory and comments; paired Debug|x86 builds passed.
+\n+### GS inventory validation parameter migration I
+
+- Scope: synchronized Chinese parameters/local variables in `ValidateInventoryItem`, `ValidateItemExpiration`, and `ValidateItemSystem` to English business names (`slot`, `item`, `inspection`, `itemAttributes`).
+- Compatibility: `检查物品系统2` remains a one-way `wrapper tương thích`; item expiry, illegal-item checks, SQL strings, database fields and packet behavior are unchanged.
+- Verification: compiler audit caught and fixed a duplicate English alias after implementation rename; paired Debug|x86 builds passed.

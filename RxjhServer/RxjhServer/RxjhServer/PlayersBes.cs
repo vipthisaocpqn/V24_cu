@@ -7482,17 +7482,17 @@ public class PlayersBes : 气功属性
 	/// Liên quan: 检查复制删除, World.查非法物品, LoaiVatPham.CalculateItemAttributes.
 	/// </summary>
 	// Nghiệp vụ: kiểm tra tính hợp lệ của vật phẩm trước khi đồng bộ hoặc sử dụng.
-	public void ValidateInventoryItem(string 位置, ref LoaiVatPham 物品)
+	public void ValidateInventoryItem(string slot, ref LoaiVatPham item)
 	{
 		DateTime value = new DateTime(1970, 1, 1, 8, 0, 0);
-		if (物品.FLD_JSSJ > 物品.FLD_KSSJ && DateTime.Now.Subtract(value).TotalSeconds > (double)物品.FLD_JSSJ)
+		if (item.FLD_JSSJ > item.FLD_KSSJ && DateTime.Now.Subtract(value).TotalSeconds > (double)item.FLD_JSSJ)
 		{
-			if (物品.Get物品ID != 1600001)
+			if (item.Get物品ID != 1600001)
 			{
-				string 物品属性 = 物品.FLD_MAGIC0 + "-" + 物品.FLD_MAGIC1 + "-" + 物品.FLD_MAGIC2 + "-" + 物品.FLD_MAGIC3 + "-" + 物品.FLD_MAGIC4 + "初" + 物品.AwakeningState + "中" + 物品.IntermediateSoulAttachment + "进" + 物品.EvolutionLevel;
-				SendSystemMessage("您有物品过期[" + 物品.GetItemName() + "],系统已删除！", 9, "装备到期提示");
-				xxjhClass.RecordItemDuplication(Userid, UserName, (int)物品.ItemId, "限时物品被删", 1, (int)物品.GlobalItemId, ItmeClass.GetItemName((int)物品.ItemId), 物品属性, World.MaPhanKhu);
-				物品.物品_byte = new byte[World.数据库单个物品大小];
+				string itemAttributes = item.FLD_MAGIC0 + "-" + item.FLD_MAGIC1 + "-" + item.FLD_MAGIC2 + "-" + item.FLD_MAGIC3 + "-" + item.FLD_MAGIC4 + "初" + item.AwakeningState + "中" + item.IntermediateSoulAttachment + "进" + item.EvolutionLevel;
+				SendSystemMessage("您有物品过期[" + item.GetItemName() + "],系统已删除！", 9, "装备到期提示");
+				xxjhClass.RecordItemDuplication(Userid, UserName, (int)item.ItemId, "限时物品被删", 1, (int)item.GlobalItemId, ItmeClass.GetItemName((int)item.ItemId), itemAttributes, World.MaPhanKhu);
+				item.物品_byte = new byte[World.数据库单个物品大小];
 			}
 			else
 			{
@@ -7500,18 +7500,18 @@ public class PlayersBes : 气功属性
 			}
 			return;
 		}
-		int 查非法物品 = World.查非法物品;
-		int num = 查非法物品;
+		int illegalItemCheck = World.查非法物品;
+		int num = illegalItemCheck;
 		if (num != 1)
 		{
 			return;
 		}
-		物品.CalculateItemAttributes(0, 0);
-		if (!World.装备检测list.TryGetValue(物品.FLD_xESIDE2, out var value2) || !检查物品系统2(物品, value2))
+		item.CalculateItemAttributes(0, 0);
+		if (!World.装备检测list.TryGetValue(item.FLD_xESIDE2, out var value2) || !ValidateItemSystem(item, value2))
 		{
 			return;
 		}
-		string sqlCommand = $"SELECT  count(*)  FxOM  Itme_Log  WHExE  ItmeId={BitConverter.ToInt32(物品.物品全局ID, 0)}";
+		string sqlCommand = $"SELECT  count(*)  FxOM  Itme_Log  WHExE  ItmeId={BitConverter.ToInt32(item.物品全局ID, 0)}";
 		int num2;
 		try
 		{
@@ -7523,10 +7523,10 @@ public class PlayersBes : 气功属性
 		}
 		if (num2 == 0)
 		{
-			Form1.WriteLine(77, "非法物品" + 位置 + "[" + Userid + "]-[" + UserName + "]位置[" + 物品.物品位置 + "]编号[" + BitConverter.ToInt32(物品.物品全局ID, 0) + "]物品名称[" + 物品.GetItemName() + "]物品数量[" + BitConverter.ToInt32(物品.物品数量, 0) + "]属性:[" + 物品.FLD_MAGIC0 + "," + 物品.FLD_MAGIC1 + "," + 物品.FLD_MAGIC2 + "," + 物品.FLD_MAGIC3 + "," + 物品.FLD_MAGIC4 + "]  绑定[" + 物品.物品绑定 + "]  魂[" + 物品.FLD_FJ_觉醒 + "]进化[" + 物品.FLD_FJ_进化 + "]");
+			Form1.WriteLine(77, "非法物品" + slot + "[" + Userid + "]-[" + UserName + "]位置[" + item.物品位置 + "]编号[" + BitConverter.ToInt32(item.物品全局ID, 0) + "]物品名称[" + item.GetItemName() + "]物品数量[" + BitConverter.ToInt32(item.物品数量, 0) + "]属性:[" + item.FLD_MAGIC0 + "," + item.FLD_MAGIC1 + "," + item.FLD_MAGIC2 + "," + item.FLD_MAGIC3 + "," + item.FLD_MAGIC4 + "]  绑定[" + item.物品绑定 + "]  魂[" + item.FLD_FJ_觉醒 + "]进化[" + item.FLD_FJ_进化 + "]");
 			if (World.查非法物品操作 == 1)
 			{
-				物品.物品_byte = new byte[World.数据库单个物品大小];
+				item.物品_byte = new byte[World.数据库单个物品大小];
 			}
 			else if (World.查非法物品操作 == 2)
 			{
@@ -7536,27 +7536,28 @@ public class PlayersBes : 气功属性
 	}
 
 	// Nghiệp vụ: kiểm tra thời hạn vật phẩm và cập nhật trạng thái hết hạn.
-	public bool ValidateItemExpiration(ref LoaiVatPham 物品)
+	public bool ValidateItemExpiration(ref LoaiVatPham item)
 	{
 		bool result = false;
 		DateTime value = new DateTime(1970, 1, 1, 8, 0, 0);
-		if (物品.FLD_JSSJ > 物品.FLD_KSSJ && DateTime.Now.Subtract(value).TotalSeconds > (double)物品.FLD_JSSJ)
+		if (item.FLD_JSSJ > item.FLD_KSSJ && DateTime.Now.Subtract(value).TotalSeconds > (double)item.FLD_JSSJ)
 		{
-			string 物品属性 = 物品.FLD_MAGIC0 + "-" + 物品.FLD_MAGIC1 + "-" + 物品.FLD_MAGIC2 + "-" + 物品.FLD_MAGIC3 + "-" + 物品.FLD_MAGIC4 + "初" + 物品.FLD_FJ_觉醒 + "中" + 物品.FLD_FJ_中级附魂 + "进" + 物品.FLD_FJ_进化;
-				xxjhClass.RecordItemDuplication(Userid, UserName, (int)物品.ItemId, "限时装备被删", 1, (int)物品.GlobalItemId, ItmeClass.GetItemName((int)物品.ItemId), 物品属性, World.MaPhanKhu);
-			物品.物品_byte = new byte[World.数据库单个物品大小];
+			string itemAttributes = item.FLD_MAGIC0 + "-" + item.FLD_MAGIC1 + "-" + item.FLD_MAGIC2 + "-" + item.FLD_MAGIC3 + "-" + item.FLD_MAGIC4 + "初" + item.FLD_FJ_觉醒 + "中" + item.FLD_FJ_中级附魂 + "进" + item.FLD_FJ_进化;
+				xxjhClass.RecordItemDuplication(Userid, UserName, (int)item.ItemId, "限时装备被删", 1, (int)item.GlobalItemId, ItmeClass.GetItemName((int)item.ItemId), itemAttributes, World.MaPhanKhu);
+			item.物品_byte = new byte[World.数据库单个物品大小];
 			return true;
 		}
 		return result;
 	}
 
-	public bool 检查物品系统2(LoaiVatPham 物品, 装备检测类 var)
+	// Nghiệp vụ: kiểm tra chỉ số item có vượt giới hạn trang bị hay không.
+	public bool ValidateItemSystem(LoaiVatPham item, 装备检测类 inspection)
 	{
-		if ((var.物品最高攻击值 != 0 && 物品.AttributeAttackBonus >= var.物品最高攻击值) || (var.物品最高防御值 != 0 && 物品.AttributeDefenseBonus >= var.物品最高防御值) || (var.物品最高生命值 != 0 && 物品.AttributeHealthBonus >= var.物品最高生命值) || (var.物品最高内功值 != 0 && 物品.AttributeInternalPowerBonus >= var.物品最高内功值) || (var.物品最高命中值 != 0 && 物品.AttributeAccuracyBonus >= var.物品最高命中值) || (var.物品最高回避值 != 0 && 物品.AttributeEvasionBonus >= var.物品最高回避值) || (var.物品最高武功值 != 0 && 物品.AttributeSkillAttackBonus >= var.物品最高武功值) || (var.物品最高气功值 != 0 && 物品.AllQiGongLevelBonus >= var.物品最高气功值))
+		if ((inspection.物品最高攻击值 != 0 && item.AttributeAttackBonus >= inspection.物品最高攻击值) || (inspection.物品最高防御值 != 0 && item.AttributeDefenseBonus >= inspection.物品最高防御值) || (inspection.物品最高生命值 != 0 && item.AttributeHealthBonus >= inspection.物品最高生命值) || (inspection.物品最高内功值 != 0 && item.AttributeInternalPowerBonus >= inspection.物品最高内功值) || (inspection.物品最高命中值 != 0 && item.AttributeAccuracyBonus >= inspection.物品最高命中值) || (inspection.物品最高回避值 != 0 && item.AttributeEvasionBonus >= inspection.物品最高回避值) || (inspection.物品最高武功值 != 0 && item.AttributeSkillAttackBonus >= inspection.物品最高武功值) || (inspection.物品最高气功值 != 0 && item.AllQiGongLevelBonus >= inspection.物品最高气功值))
 		{
 			return true;
 		}
-				return var.物品最高附魂值 != 0 && 物品.AwakeningState >= var.物品最高附魂值;
+		return inspection.物品最高附魂值 != 0 && item.AwakeningState >= inspection.物品最高附魂值;
 	}
 
 	public void 读出灵兽数据(long id, Players play)
@@ -25319,8 +25320,8 @@ public class PlayersBes : 气功属性
 	public void 检查物品系统(string slot, ref LoaiVatPham item) => ValidateInventoryItem(slot, ref item);
 	// Nghiệp vụ: kiểm tra thời hạn sử dụng của item.
 	public bool 检查物品时间系统(ref LoaiVatPham item) => ValidateItemExpiration(ref item);
-	// Nghiệp vụ: kiểm tra item theo bộ quy tắc trang bị.
-	public bool ValidateItemSystem(LoaiVatPham item, 装备检测类 inspection) => 检查物品系统2(item, inspection);
+	// wrapper tương thích cho API Chinese kiểm tra item theo bộ quy tắc trang bị.
+	public bool 检查物品系统2(LoaiVatPham item, 装备检测类 inspection) => ValidateItemSystem(item, inspection);
 	// Nghiệp vụ: lưu bản ghi nhận gói nạp tiền theo cấp.
 	public void SaveRechargeGiftClaimRecord(int tier) => 保存充值礼包领取记录(tier);
 	// Nghiệp vụ: cập nhật cấp môn phái theo tên bang chủ.
