@@ -897,7 +897,7 @@ public class Connect
 			}
 			if (World.list.TryGetValue(worldId, out var value))
 			{
-				value.delWorldIdd();
+				value.RemoveWorldRegistration();
 				value.Dispose();
 			}
 		}

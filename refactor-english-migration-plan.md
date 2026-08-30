@@ -4805,6 +4805,12 @@ Exit criteria:
 - Compatibility: public method signature shape is unchanged for callers; packet header values, offsets, fallback framing, socket writes, commands, SQL/schema and Lua exports are unchanged.
 - Verification: audited all `Send` callers, corrected the renamed log reference, and checked frame-byte invariance; paired Debug|x86 builds passed.
 
+### GS receive/disconnect callback canonicalization I
+
+- Scope: renamed private callbacks to `DecryptPacketPayload` and `RefreshClientConnectionMetadata`, and made `RemoveWorldRegistration` the English canonical world-cleanup method.
+- Compatibility: `delWorldIdd` remains a one-way `wrapper tương thích`; `IDout`, logout entrypoints, packet decode bytes, socket cleanup, commands, SQL/schema and Lua exports are unchanged.
+- Verification: audited caller direction, recursion, visibility, comments and legacy-name collisions; paired Debug|x86 builds passed.
+
 ### GS/LoginServer receive-dispatch transport audit I
 
 - Scope: audited 20 receive/dispatch/login/logout/hand-off methods across `SockClient` and `Connect`; normalized GS `SendText`/`发送` transport parameters to `message`.

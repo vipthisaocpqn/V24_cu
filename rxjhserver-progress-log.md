@@ -2553,3 +2553,4 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 \n+- LoginServer framed sender parameter migration I: renamed `SendFramedPacket` parameters to `packetData`/`packetLength`, preserved `发送` wrapper and CC99 framing; paired builds pending verification.
 \n+- GS/LoginServer receive-dispatch transport audit I: audited 20 related receive/dispatch methods and normalized GS `SendText`/`发送` parameters to `message`, preserving all command/frame contracts; initial compiler reference was corrected and paired builds passed.
 \n+- GS raw packet sender parameter migration I: normalized GS `NetState.Send` to `packetData`/`packetLength`, preserved framing and all callers; paired builds passed after correcting the diagnostic reference.
+\n+- GS receive/disconnect callback canonicalization I: renamed two private callbacks and routed world cleanup through `RemoveWorldRegistration`, retaining `delWorldIdd` wrapper; paired builds passed.

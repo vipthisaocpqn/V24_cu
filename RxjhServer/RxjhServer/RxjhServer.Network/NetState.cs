@@ -163,7 +163,7 @@ public class NetState : IDisposable
 	}
 
 	// Nghiệp vụ: giải mã dữ liệu packet nhận từ LoginServer hoặc client.
-	private void Decrypta1(ref byte[] buff)
+	private void DecryptPacketPayload(ref byte[] buff)
 	{
 		byte b = 0;
 		for (int i = 0; i < buff.Length - 7; i++)
@@ -180,7 +180,8 @@ public class NetState : IDisposable
 		return CInfo.IpAddress;
 	}
 
-	public void delWorldIdd()
+	// Nghiệp vụ: gỡ world của kết nối khỏi bảng định tuyến khi socket kết thúc.
+	public void RemoveWorldRegistration()
 	{
 		try
 		{
@@ -191,6 +192,9 @@ public class NetState : IDisposable
 			Form1.WriteLine(1, "delWorldIdd()出错" + CInfo.WorldId + "|" + ToString() + " " + ex.Message);
 		}
 	}
+
+	// wrapper tương thích cho API legacy gỡ world khỏi bảng định tuyến.
+	public void delWorldIdd() => RemoveWorldRegistration();
 
 	// Nghiệp vụ: khởi tạo trạng thái mạng cho một kết nối client.
 	public NetState(ClientInfo Ci)
@@ -258,11 +262,12 @@ public class NetState : IDisposable
 		if (Player != null)
 		{
 			m_xunning = true;
-			reflashClient();
+			RefreshClientConnectionMetadata();
 		}
 	}
 
-	private void reflashClient()
+	// Nghiệp vụ: đồng bộ metadata kết nối native sau khi GS bắt đầu nhận client.
+	private void RefreshClientConnectionMetadata()
 	{
 		ClientInfo clientInfo = new ClientInfo();
 		clientInfo.ConnId = CInfo.ConnId;
@@ -490,7 +495,7 @@ public class NetState : IDisposable
 						}
 						else if (World.登录器模式 == 2)
 						{
-							Decrypta1(ref buff);
+							DecryptPacketPayload(ref buff);
 						}
 						if (World.Log == 1)
 						{
@@ -637,7 +642,7 @@ public class NetState : IDisposable
 				World.list[CInfo.WorldId] = null;
 			}
 			num2 = 19;
-			delWorldIdd();
+			RemoveWorldRegistration();
 			num2 = 20;
 			value2 = null;
 			Form1.WriteLine(3, "退出挂机连接ID[" + num + "]人物全服ID[" + worldId + "] IP地址[" + text + "] ExceStep:" + num2);
@@ -726,7 +731,7 @@ public class NetState : IDisposable
 			num = 17;
 			Player = null;
 			World.list[CInfo.WorldId] = null;
-			delWorldIdd();
+			RemoveWorldRegistration();
 			num = 18;
 			value = null;
 			num = 19;
