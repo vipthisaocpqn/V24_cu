@@ -160,7 +160,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
 	public int Pk武功ID = -1;
 
-	private readonly List<LoaiVoCong> 武功l = new List<LoaiVoCong>();
+	// Nghiệp vụ: lưu danh sách skill dùng cho chuỗi liên kích của nhân vật.
+	private readonly List<LoaiVoCong> _skills = new List<LoaiVoCong>();
 
 	public DateTime 开箱时间;
 
@@ -268,7 +269,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
 	public DateTime 切换PKtime;
 
-	private readonly List<LoaiVoCong> 武功类List = new List<LoaiVoCong>();
+	// Nghiệp vụ: lưu danh sách skill dùng để chọn mục tiêu kỹ năng ngẫu nhiên.
+	private readonly List<LoaiVoCong> _skillList = new List<LoaiVoCong>();
 
 	public int 超负荷等级 = 0;
 
@@ -45406,7 +45408,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			if (TrangThaiBatThuongCuaThanNu.ContainsKey(36))
 			{
 				Random random2 = new Random();
-				int fLD_PID = 武功类List[random2.Next(武功类List.Count)].FLD_PID;
+				int fLD_PID = _skillList[random2.Next(_skillList.Count)].FLD_PID;
 				武功ID = fLD_PID;
 			}
 			switch (武功ID)
@@ -48286,9 +48288,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if (武功连击记数器 > 0)
 				{
-					if (武功连击记数器 < 武功l.Count)
+					if (武功连击记数器 < _skills.Count)
 					{
-						new Thread(new ThreadWithState(this, 武功l[武功连击记数器], value, 人物ID, num).ThreadProc).Start();
+						new Thread(new ThreadWithState(this, _skills[武功连击记数器], value, 人物ID, num).ThreadProc).Start();
 					}
 					else
 					{

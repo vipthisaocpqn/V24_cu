@@ -2700,3 +2700,4 @@ LoginServer infrastructure configuration backing state canonicalization I: moved
 LoginServer ticket red-text state canonicalization I: migrated four runtime callers to `TicketRedTextEnabled`; retained Chinese compatibility property and paired GS/LS Debug|x86 builds passed.
 LoginServer player hand-off packet state canonicalization I: renamed the hand-off packet backing field to English and retained Chinese compatibility access; paired GS/LS Debug|x86 builds passed.
 GS Players potion cooldown state canonicalization I: migrated all potion cooldown callers to `_potionUseTime`; preserved gameplay timing and paired GS/LS Debug|x86 builds passed.
+GS Players skill-list state canonicalization I: migrated two internal skill lists and linked callers to English; paired GS/LS Debug|x86 builds passed.

@@ -3161,3 +3161,4 @@ LoginServer infrastructure configuration backing state canonicalization I: migra
 LoginServer ticket red-text state canonicalization I: migrated ticket red-text runtime callers to English canonical state; preserved Chinese compatibility property, command strings, packet/protocol, SQL/schema and Lua surfaces.
 LoginServer player hand-off packet state canonicalization I: migrated hand-off packet backing storage to English; preserved Chinese compatibility property, command text, payload order, SQL/schema and Lua surfaces.
 GS Players potion cooldown state canonicalization I: migrated potion-use cooldown storage and callers to English; preserved item IDs, gameplay timing, packet/protocol, SQL/schema and Lua surfaces.
+GS Players skill-list state canonicalization I: migrated two internal skill-list fields and callers to English; preserved combat behavior, packet/protocol, SQL/schema and Lua surfaces.

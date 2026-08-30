@@ -5555,6 +5555,11 @@ Exit criteria:
 - Scope: renamed the `Players` potion-use cooldown field to `_potionUseTime` and migrated all recovery/auto-use callers.
 - Compatibility: preserved packet handlers, item IDs, gameplay timing values, SQL/schema and Lua exports.
 - Verification: audited old-name residue, cooldown caller coverage, collision risk and paired Debug|x86 builds.
+### GS Players skill-list state canonicalization I
+
+- Scope: renamed two internal skill lists in `Players` to `_skills` and `_skillList`, migrating their linked combat and random-skill callers.
+- Compatibility: preserved public skill APIs, combat behavior, packet/protocol, SQL/schema and Lua exports.
+- Verification: audited exact-symbol residue, caller mapping, collision risk and paired Debug|x86 builds.
 ### LoginServer World shout queue state canonicalization I
 
 - Scope: moved shout queue, shout sequence ID and shout queue limit storage to private English fields; retained English canonical properties for runtime callers.
