@@ -4699,3 +4699,8 @@ Exit criteria:
 - Scope: canonicalized `IsPvpEquipment(...)` and `CalculateDailyMartialPillLimit(...)`, migrating 24 runtime callers in `PlayersBes.cs`.
 - Compatibility: `判断PVP装备(...)` and `计算武皇丹增加每日武勋上限(...)` remain one-way `wrapper tương thích`; packet, SQL/schema, protocol and Lua surfaces are unchanged.
 - Verification: comments, wrapper direction, recursion, overload/collision and caller inventory audited; paired Debug|x86 builds passed.
+\n+### GS effect-status caller migration I
+
+- Scope: canonicalized `HasViperOutStatus`, `HasBlazingSunStatus`, and `HasChordStatus`; migrated 20 combat/status callers.
+- Compatibility: Chinese status methods remain one-way `wrapper tương thích`; effect IDs, state collections, combat conditions, packet/protocol and persistence surfaces are unchanged.
+- Verification: audited Vietnamese comments, wrapper direction, recursion, overload/collision and caller inventory; paired Debug|x86 builds passed.

@@ -2535,3 +2535,4 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 \n+- GS money/pickup prompt caller migration I: canonicalized SendMoneyPrompt and SendPickupItemPrompt, migrated 30 runtime callers, retained Chinese wrappers, protected 扔捡物品提示, and passed paired Debug|x86 builds.
 \n+- GS qi-gong lookup caller migration I: canonicalized `GetQiGongId`, migrated 25 gameplay callers, retained the Chinese wrapper, protected the private World overload, and passed paired Debug|x86 builds.
 \n+- GS PVP equipment and martial-pill limit caller migration I: canonicalized `IsPvpEquipment` and `CalculateDailyMartialPillLimit`, migrated 24 runtime callers, retained Chinese wrappers, audited collisions and passed paired Debug|x86 builds.
+\n+- GS effect-status caller migration I: canonicalized `HasViperOutStatus`, `HasBlazingSunStatus`, and `HasChordStatus`, migrated 20 combat callers, retained Chinese wrappers, and passed paired Debug|x86 builds.

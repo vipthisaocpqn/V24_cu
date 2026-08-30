@@ -21696,7 +21696,8 @@ public class PlayersBes : 气功属性
 		return true;
 	}
 
-	public bool 检查毒蛇出洞状态()
+	// Nghiệp vụ: kiểm tra hiệu ứng Rắn Độc Xuất Động đang tác động lên nhân vật.
+	public bool HasViperOutStatus()
 	{
 		return GetAddState(1008001170);
 	}
@@ -21706,7 +21707,8 @@ public class PlayersBes : 气功属性
 		return GetAddState(1008002012);
 	}
 
-	public bool 检查烈日炎炎状态()
+	// Nghiệp vụ: kiểm tra hiệu ứng Mặt Trời Rực Lửa đang tác động lên nhân vật.
+	public bool HasBlazingSunStatus()
 	{
 		return GetAddState(1008001169);
 	}
@@ -21721,7 +21723,8 @@ public class PlayersBes : 气功属性
 		return GetAddState(1008001173);
 	}
 
-	public bool 检查和弦状态()
+	// Nghiệp vụ: kiểm tra nhân vật có ít nhất một hiệu ứng hợp âm đang hoạt động.
+	public bool HasChordStatus()
 	{
 		return DanhSachTrangThaiThem.ContainsKey(900401) || DanhSachTrangThaiThem.ContainsKey(900402) || DanhSachTrangThaiThem.ContainsKey(900403);
 	}
@@ -25208,17 +25211,20 @@ public class PlayersBes : 气功属性
 	// Nghiệp vụ: kiểm tra hiệu ứng Bão Trăng Tròn đang tác động lên nhân vật.
 	public bool HasFullMoonStormStatus() => 检查满月狂风状态();
 	// Nghiệp vụ: kiểm tra hiệu ứng Rắn Độc Xuất Động đang tác động lên nhân vật.
-	public bool HasViperOutStatus() => 检查毒蛇出洞状态();
+	// wrapper tương thích cho API Chinese kiểm tra hiệu ứng Rắn Độc Xuất Động.
+	public bool 检查毒蛇出洞状态() => HasViperOutStatus();
 	// Nghiệp vụ: kiểm tra hiệu ứng tàn phế đang tác động lên nhân vật.
 	public bool HasCrippledStatus() => 检查致残状态();
 	// Nghiệp vụ: kiểm tra hiệu ứng Mặt Trời Rực Lửa đang tác động lên nhân vật.
-	public bool HasBlazingSunStatus() => 检查烈日炎炎状态();
+	// wrapper tương thích cho API Chinese kiểm tra hiệu ứng Mặt Trời Rực Lửa.
+	public bool 检查烈日炎炎状态() => HasBlazingSunStatus();
 	// Nghiệp vụ: kiểm tra hiệu ứng bão nhật thực đang tác động lên nhân vật.
 	public bool HasEclipseStormStatus() => 检查即月狂风状态();
 	// Nghiệp vụ: kiểm tra hiệu ứng Xuyên Vòm Cầu Vồng đang tác động lên nhân vật.
 	public bool HasRainbowPiercingSkyStatus() => 检查长虹贯天状态();
 	// Nghiệp vụ: kiểm tra hiệu ứng hợp âm đang tác động lên nhân vật.
-	public bool HasChordStatus() => 检查和弦状态();
+	// wrapper tương thích cho API Chinese kiểm tra hiệu ứng hợp âm.
+	public bool 检查和弦状态() => HasChordStatus();
 	// Nghiệp vụ: truy vấn vị trí trống và dữ liệu túi đồ của nhân vật.
 	public int FindPackageEmptySlot(Players player) => GetInventoryEmptySlot(player);
 	// Nghiệp vụ: tìm vị trí trống trong hành trang chính của nhân vật.
