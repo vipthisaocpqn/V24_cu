@@ -76,6 +76,7 @@ public class LoaiTrangThaiBatThuong : IDisposable
 		Npc = null;
 	}
 
+	// Nghiệp vụ: tạo hiệu ứng bất thường cơ bản trên người chơi.
 	public LoaiTrangThaiBatThuong(Players player, int duration, int statusId, double statusAmount)
 	{
 		if (World.jlMsg == 1)
@@ -94,6 +95,7 @@ public class LoaiTrangThaiBatThuong : IDisposable
 			ApplyStatusEffect(FLD_PID, 1, (int)statusAmount, duration / 1000);
 	}
 
+	// Nghiệp vụ: tạo hiệu ứng bất thường theo chu kỳ và chủ thể gây độc.
 	public LoaiTrangThaiBatThuong(Players player, int duration, int statusId, double statusAmount, int tickInterval, int poisonOwnerId)
 	{
 		if (World.jlMsg == 1)
@@ -236,6 +238,7 @@ public class LoaiTrangThaiBatThuong : IDisposable
 		}
 	}
 
+	// Nghiệp vụ: tạo hiệu ứng bất thường lên NPC và liên kết người chơi liên quan.
 	public LoaiTrangThaiBatThuong(NpcClass npc, int npcPlayerId, int duration, int statusId, double statusAmount)
 	{
 		NpcPlayId = npcPlayerId;
@@ -251,6 +254,7 @@ public class LoaiTrangThaiBatThuong : IDisposable
 			ApplyStatusEffect(FLD_PID, 1, (int)statusAmount, duration / 1000);
 	}
 
+	// Nghiệp vụ: tạo hiệu ứng bất thường có cả người chơi và NPC tham gia.
 	public LoaiTrangThaiBatThuong(Players player, NpcClass npc, int npcPlayerId, int duration, int statusId, double statusAmount)
 	{
 		PlayS = player;
@@ -267,6 +271,7 @@ public class LoaiTrangThaiBatThuong : IDisposable
 			ApplyStatusEffect(FLD_PID, 1, (int)statusAmount, duration / 1000);
 	}
 
+	// Nghiệp vụ: tạo hiệu ứng bất thường định kỳ trên NPC.
 	public LoaiTrangThaiBatThuong(NpcClass npc, int npcPlayerId, int duration, int statusId, double statusAmount, int tickInterval)
 	{
 		NpcPlayId = npcPlayerId;

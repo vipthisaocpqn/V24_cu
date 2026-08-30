@@ -52,6 +52,7 @@ public class LoaiGiaoDich : IDisposable
 		}
 	}
 
+	// Nghiệp vụ: khởi tạo trạng thái giao dịch rỗng cho người chơi.
 	public LoaiGiaoDich()
 	{
 	}
@@ -75,6 +76,7 @@ public class LoaiGiaoDich : IDisposable
 		}
 	}
 
+	// Nghiệp vụ: khởi tạo giao dịch và gắn người chơi thực hiện giao dịch.
 	public LoaiGiaoDich(Players trader)
 	{
 		TradePartner = trader;

@@ -75,10 +75,12 @@ public class CounterSkillRecipe
 // xetains the legacy type name for existing game-server call sites.
 public class LoaiKhiCongPhanChe : CounterSkillRecipe
 {
+	// Nghiệp vụ: khởi tạo cấu hình khí công phản chế mặc định.
 	public LoaiKhiCongPhanChe()
 	{
 	}
 
+	// Nghiệp vụ: khởi tạo khí công phản chế từ dữ liệu byte.
 	public LoaiKhiCongPhanChe(byte[] dataBytes)
 		: base(dataBytes)
 	{

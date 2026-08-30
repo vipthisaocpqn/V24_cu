@@ -51,11 +51,13 @@ public class LoaiKhiCong
         set => SkillAmount = value;
     }
 
-    public LoaiKhiCong()
+	// Nghiệp vụ: khởi tạo đối tượng khí công mặc định.
+	public LoaiKhiCong()
     {
     }
 
-    public LoaiKhiCong(byte[] skillDataBytes)
+	// Nghiệp vụ: khởi tạo khí công từ dữ liệu byte đã lưu.
+	public LoaiKhiCong(byte[] skillDataBytes)
     {
         SkillDataBytes = skillDataBytes;
     }

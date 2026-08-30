@@ -70,6 +70,7 @@ public class LoaiTrangThaiThem : IDisposable
 		}
 	}
 
+	// Nghiệp vụ: tạo hiệu ứng cộng thêm từ vật phẩm trang bị.
 	public LoaiTrangThaiThem(Players player, int duration, int itemId, int equipmentSlot)
 	{
 		FLD_PID = itemId;
@@ -86,6 +87,7 @@ public class LoaiTrangThaiThem : IDisposable
 		}
 	}
 
+	// Nghiệp vụ: tạo hiệu ứng cộng thêm từ dữ liệu số thực legacy.
 	public LoaiTrangThaiThem(Players player, double duration, double itemId, double equipmentSlot)
 	{
 		FLD_PID = (int)itemId;

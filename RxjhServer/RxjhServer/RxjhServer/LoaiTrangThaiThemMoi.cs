@@ -72,6 +72,7 @@ public class LoaiTrangThaiThemMoi : IDisposable
 		Play = null;
 	}
 
+	// Nghiệp vụ: tạo hiệu ứng trạng thái mới theo vật phẩm và số lượng áp dụng.
 	public LoaiTrangThaiThemMoi(Players player, int itemId, int duration, int quantity, int quantityType)
 	{
 		FLD_PID = itemId;

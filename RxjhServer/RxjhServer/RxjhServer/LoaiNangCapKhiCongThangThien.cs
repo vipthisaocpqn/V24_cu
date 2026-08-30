@@ -75,10 +75,12 @@ public class SkillUpgradeMaterial
 // xetains the legacy type name for existing game-server call sites.
 public class LoaiNangCapKhiCongThangThien : SkillUpgradeMaterial
 {
+	// Nghiệp vụ: khởi tạo cấu hình nâng cấp khí công thăng thiên mặc định.
 	public LoaiNangCapKhiCongThangThien()
 	{
 	}
 
+	// Nghiệp vụ: khởi tạo nâng cấp khí công thăng thiên từ dữ liệu byte.
 	public LoaiNangCapKhiCongThangThien(byte[] dataBytes)
 		: base(dataBytes)
 	{

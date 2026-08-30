@@ -94,7 +94,8 @@ public class LoaiTanCong : IDisposable
         set => GroupAttacks = value;
     }
 
-    public LoaiTanCong(int characterId, int skillId, int attackPower, int attackType, int groupAttackLevel, bool isLuFengLang)
+	// Nghiệp vụ: tạo dữ liệu đòn đánh đầy đủ cho một lần tấn công nhân vật.
+	public LoaiTanCong(int characterId, int skillId, int attackPower, int attackType, int groupAttackLevel, bool isLuFengLang)
     {
         CharacterId = characterId;
         SkillId = skillId;
@@ -115,7 +116,8 @@ public class LoaiTanCong : IDisposable
         }
     }
 
-    public LoaiTanCong(int characterId, int skillId, int attackPower, int attackType)
+	// Nghiệp vụ: tạo dữ liệu đòn đánh cơ bản không có thông tin nhóm.
+	public LoaiTanCong(int characterId, int skillId, int attackPower, int attackType)
     {
         CharacterId = characterId;
         SkillId = skillId;

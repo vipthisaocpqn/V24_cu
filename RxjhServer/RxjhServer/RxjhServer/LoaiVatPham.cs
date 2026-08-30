@@ -1612,12 +1612,14 @@ public class LoaiVatPham : IDisposable
 	{
 	}
 
+	// Nghiệp vụ: khởi tạo vật phẩm từ payload dữ liệu đã lưu.
 	public LoaiVatPham(byte[] itemData)
 	{
 		物品_byte = itemData;
 		物品属性_热血石加成 = new ConcurrentDictionary<int, 热血石加成>();
 	}
 
+	// Nghiệp vụ: khởi tạo vật phẩm từ payload và vị trí hành trang.
 	public LoaiVatPham(byte[] itemData, int itemPosition)
 	{
 		物品_byte = itemData;

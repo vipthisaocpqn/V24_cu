@@ -3269,3 +3269,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Added/refined Vietnamese business comments for 20 GS mission and promotion handlers/wrappers.
 - Preserved mission implementation, parameters, packet layout, Chinese compatibility entry points, SQL/schema and Lua/reflection surfaces.
 - Verification: comment, wrapper-direction, overload/collision and recursion audit passed; GS and LoginServer Debug|x86 builds passed with exit code 0.
+### Entry 124 - Batch EF
+- Added Vietnamese business comments for 22 GS gameplay model constructors covering trade, skills, attacks, status effects and items.
+- Preserved signatures, initialization behavior, packet/data layouts, SQL/schema and Lua/reflection surfaces.
+- Verification: signature/comment audit and `git diff --check` passed; GS and LoginServer Debug|x86 builds passed with exit code 0.

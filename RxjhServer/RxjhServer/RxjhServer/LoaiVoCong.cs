@@ -367,6 +367,7 @@ public class LoaiVoCong : IDisposable
 
 	public byte[] 武功ID_byte => BitConverter.GetBytes(FLD_PID);
 
+	// Nghiệp vụ: khởi tạo đối tượng võ công mặc định trước khi nạp dữ liệu.
 	public LoaiVoCong()
 	{
 	}

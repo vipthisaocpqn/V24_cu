@@ -82,6 +82,7 @@ public class LoaiTrangThaiBatThuongCuaThanNu : IDisposable
 		Npc = null;
 	}
 
+	// Nghiệp vụ: tạo hiệu ứng trạng thái đặc biệt của thần nữ trên người chơi.
 	public LoaiTrangThaiBatThuongCuaThanNu(Players player, int duration, int statusId, double statusAmount, double damage)
 	{
 		if (World.jlMsg == 1)

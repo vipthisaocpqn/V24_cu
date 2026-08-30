@@ -3512,3 +3512,4 @@ Batch EA: normalized Vietnamese business comments for 20+ GS faction-war canonic
 Batch EB: documented 20 LoginServer TCP lifecycle/send/serialization/file/disconnect methods; preserved native ABI, overloads, socket framing, packet/protocol, SQL/schema and Lua/API surfaces. Paired Debug|x86 builds passed.
 Batch EC: documented 20 LoginServer TCP query/serialization/listener/native callback methods; preserved callback signatures, ABI, socket framing, packet/protocol, SQL/schema and Lua/API surfaces. Paired Debug|x86 builds passed.
 Batch ED: documented 20 GS mission/promotion handlers and legacy wrappers; preserved quest parameters/state, packet layout, Chinese entry points, SQL/schema and Lua/API surfaces. Paired Debug|x86 builds passed.
+Batch EF: documented 22 GS gameplay model constructors; preserved constructor signatures, initialization logic, packet/data, SQL/schema and Lua/API surfaces. Signature audit and paired Debug|x86 builds passed.
