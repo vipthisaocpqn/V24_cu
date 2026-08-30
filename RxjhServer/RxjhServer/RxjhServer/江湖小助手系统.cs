@@ -97,7 +97,7 @@ public class 江湖小助手系统
 			List<NpcClass> list = new List<NpcClass>();
 			foreach (NpcClass value in player.NpcList.Values)
 			{
-				if (player.内挂自动攻击范围Npc(player, World.离线挂机打怪范围, value, float_0, float_1) && !value.NPC死亡 && value.IsNpc != 1 && value.xxjh_HP > 0)
+				if (player.TryAutoAttackNpc(player, World.离线挂机打怪范围, value, float_0, float_1) && !value.NPC死亡 && value.IsNpc != 1 && value.xxjh_HP > 0)
 				{
 					list.Add(value);
 				}

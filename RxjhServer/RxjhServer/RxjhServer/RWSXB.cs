@@ -1339,7 +1339,7 @@ public class xWSXB : Form
 			players.UpdateSkillsAndStatus();
 			players.UpdateMoneyAndWeight();
 			players.UpdateHealthManaSp();
-			players.清空辅助状态();
+			players.ClearAssistStatus();
 			MessageBox.Show("清理状态完成");
 		}
 		catch (Exception ex)
@@ -1369,7 +1369,7 @@ public class xWSXB : Form
 				players.UpdateSkillsAndStatus();
 				players.UpdateMoneyAndWeight();
 				players.UpdateHealthManaSp();
-				players.清空辅助状态();
+				players.ClearAssistStatus();
 				MessageBox.Show("清理武功完成");
 			}
 		}
@@ -1402,7 +1402,7 @@ public class xWSXB : Form
 				players.UpdateSkillsAndStatus();
 				players.UpdateMoneyAndWeight();
 				players.UpdateHealthManaSp();
-				players.清空辅助状态();
+				players.ClearAssistStatus();
 				MessageBox.Show("清理气功完成");
 			}
 		}
@@ -1433,7 +1433,7 @@ public class xWSXB : Form
 				players.UpdateSkillsAndStatus();
 				players.UpdateMoneyAndWeight();
 				players.UpdateHealthManaSp();
-				players.清空辅助状态();
+				players.ClearAssistStatus();
 				MessageBox.Show("清理药品完成");
 			}
 		}

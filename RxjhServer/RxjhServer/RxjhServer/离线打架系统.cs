@@ -85,7 +85,7 @@ public class 离线打架系统
 			player.ToaDoKhiTreoMayTuDong_Y = num2;
 			player.BanDoTreoMayTuDong = 101;
 			player.MoveCharacter(num, num2, 15f, 101);
-			player.获取复查范围玩家();
+			player.RefreshNearbyPlayers();
 		}
 	}
 

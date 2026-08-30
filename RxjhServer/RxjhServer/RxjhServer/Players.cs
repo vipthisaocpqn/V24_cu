@@ -13336,7 +13336,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							发送帮派消息(text3, array4, array4.Length);
 							value.InitializeEquippedItems();
 							value.移动离开当前地图(value.NhanVatToaDo_BanDo);
-							value.获取复查范围玩家();
+							value.RefreshNearbyPlayers();
 						}
 					}
 					DBA.ExeSqlCommand("DELETE  FxOM  TBL_XWWL_GuildMember  WHExE  G_Name  =  '" + text3 + "'");
@@ -13386,7 +13386,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							players.读帮派数据();
 							players.InitializeEquippedItems();
 							players.移动离开当前地图(base.NhanVatToaDo_BanDo);
-							players.获取复查范围玩家();
+							players.RefreshNearbyPlayers();
 						}
 					}
 				}
@@ -77038,7 +77038,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.FLD_SuDoTamThoi = "";
 					players.FLD_SuDoTamThoi = "";
 					师徒请求接受(513, "");
-					players.师徒请求接受(513, base.UserName);
+					players.AcceptMentorRequest(513, base.UserName);
 					return;
 				}
 				players.AuditGoldData(World.SoLuongYeuCauDeNhanSuPhu, 0, "拜师收徒");
@@ -77050,7 +77050,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.FLD_SuDoTamThoi = "";
 					players.FLD_SuDoTamThoi = "";
 					师徒请求接受(513, "");
-					players.师徒请求接受(513, base.UserName);
+					players.AcceptMentorRequest(513, base.UserName);
 					return;
 				}
 				players.AuditDiamondData(World.SoLuongYeuCauDeNhanSuPhu, 0, "拜师收徒");
@@ -77062,7 +77062,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.FLD_SuDoTamThoi = "";
 					players.FLD_SuDoTamThoi = "";
 					师徒请求接受(513, "");
-					players.师徒请求接受(513, base.UserName);
+					players.AcceptMentorRequest(513, base.UserName);
 					return;
 				}
 				players.Player_Money -= World.SoLuongYeuCauDeNhanSuPhu;
@@ -77104,7 +77104,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						DuLieuDeTu[num4].STWG2 = 0;
 						DuLieuDeTu[num4].STWG3 = 0;
 						师徒请求接受(257, string.Empty);
-						players.师徒请求接受(769, players.FLD_SuDoTamThoi);
+						players.AcceptMentorRequest(769, players.FLD_SuDoTamThoi);
 						players.SendSystemMessage("拜师成功,您的师傅是" + players.FLD_SuDoTamThoi, 9, "恭喜");
 						players.徒弟更新师徒系统();
 						师傅更新师徒系统(num4);
@@ -77117,7 +77117,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.FLD_SuDoTamThoi = "";
 					players.FLD_SuDoTamThoi = "";
 					师徒请求接受(513, "");
-					players.师徒请求接受(513, base.UserName);
+						players.AcceptMentorRequest(513, base.UserName);
 					break;
 				}
 				break;
@@ -77154,7 +77154,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						players.DuLieuDeTu[num3].STWG2 = 0;
 						players.DuLieuDeTu[num3].STWG3 = 0;
 						SendSystemMessage("拜师成功,您的师傅是" + base.FLD_SuDoTamThoi + "。CTxL+B打开师徒界面。");
-						players.师徒请求接受(258, players.FLD_SuDoTamThoi);
+						players.AcceptMentorRequest(258, players.FLD_SuDoTamThoi);
 						徒弟更新师徒系统();
 						players.师傅更新师徒系统(num3);
 						base.FLD_SuDoTamThoi = "";
@@ -77166,7 +77166,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.FLD_SuDoTamThoi = "";
 					players.FLD_SuDoTamThoi = "";
 					师徒请求接受(514, "");
-					players.师徒请求接受(514, base.UserName);
+					players.AcceptMentorRequest(514, base.UserName);
 					break;
 				}
 				break;
@@ -84626,6 +84626,15 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
     // Nghiệp vụ: kiểm tra và thực hiện đánh NPC trong phạm vi auto-play.
     public bool TryAutoAttackNpc(Players player, int attackRange, NpcClass npc, float x, float y) => 内挂自动攻击范围Npc(player, attackRange, npc, x, y);
+
+    // Nghiệp vụ: gửi dữ liệu cho người chơi trong phạm vi cần rà soát; wrapper tương thích giữ implementation Chinese.
+    public void RefreshNearbyPlayers() => 获取复查范围玩家();
+
+    // Nghiệp vụ: xóa các trạng thái hỗ trợ tạm thời của nhân vật; wrapper tương thích giữ implementation Chinese.
+    public void ClearAssistStatus() => 清空辅助状态();
+
+    // Nghiệp vụ: xử lý chấp nhận yêu cầu sư đồ theo loại và tên đối phương; wrapper tương thích giữ implementation Chinese.
+    public void AcceptMentorRequest(int requestId, string otherName) => 师徒请求接受(requestId, otherName);
 
     public void MoveCharacter(float x, float y, float z, int map) => 移动(x, y, z, map);
     // Nghiệp vụ: nạp dữ liệu chiến tranh môn phái vào trạng thái nhân vật.

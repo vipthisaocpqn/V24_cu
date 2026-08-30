@@ -12,7 +12,7 @@ public class 离线挂机系统
 			{
 				if (player.CoHayKhongNguoiGia != 0)
 				{
-					player.内挂出售(player);
+					player.SellAutoPlayItems(player);
 				}
 				player.ThoiGianTuDongLuuVaoKho = DateTime.Now;
 				return;
@@ -80,7 +80,7 @@ public class 离线挂机系统
 			{
 				player.ApplyAutoPlayMedicine(player);
 				player.内挂移动(player);
-				player.内挂加气动点(player);
+				player.RestoreAutoPlayEnergy(player);
 			}
 			if (player.组队id != 0 && player.Player_Job == 5)
 			{
@@ -153,7 +153,7 @@ public class 离线挂机系统
 				player.魔法攻击(武功ID2, player.ID_ToanServerCuaNhanVat);
 				return;
 			}
-			player.OfflineTrainingTargetMonsterId = player.内挂自动攻击NPC目标(player, player.ToaDoKhiTreoMayTuDong_X, player.ToaDoKhiTreoMayTuDong_Y);
+			player.OfflineTrainingTargetMonsterId = player.SelectAutoAttackNpcTarget(player, player.ToaDoKhiTreoMayTuDong_X, player.ToaDoKhiTreoMayTuDong_Y);
 			if (player.OfflineTrainingTargetMonsterId > 10000)
 			{
 				NpcClass npc = MapClass.GetNpc(player.NhanVatToaDo_BanDo, player.OfflineTrainingTargetMonsterId);

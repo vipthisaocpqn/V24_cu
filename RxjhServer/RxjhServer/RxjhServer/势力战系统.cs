@@ -383,7 +383,7 @@ public class 势力战系统
 			player.PlayerDeath = false;
 			goto IL_085d;
 			IL_085d:
-			player.获取复查范围玩家();
+			player.RefreshNearbyPlayers();
 			player.获取复查范围Npc();
 			player.获取复查范围地面物品();
 			break;

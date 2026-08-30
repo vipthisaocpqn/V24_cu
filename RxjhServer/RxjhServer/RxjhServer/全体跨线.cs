@@ -61,7 +61,7 @@ public class 全体跨线 : Form
 	{
 		try
 		{
-			play.清空辅助状态();
+			play.ClearAssistStatus();
 			Thread.Sleep(1000);
 			play.Client.IsOnline = false;
             play.Client.IsServerSwitching = true;

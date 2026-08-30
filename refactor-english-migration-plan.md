@@ -5817,3 +5817,9 @@ Exit criteria:
 - Scope: introduced English canonical storage/property `TicketRedTextEnabled` and migrated all four LoginServer runtime callers.
 - Compatibility: retained the Chinese flag as explicit `wrapper tương thích`; preserved UI behavior, command strings, packet/protocol, SQL/schema and Lua exports.
 - Verification: audited caller residue, property mapping, wrapper direction and paired Debug|x86 builds.
+
+### GS party and auto-play support caller canonicalization II
+
+- Scope: migrated 22 direct callers for nearby-player refresh, assist-state cleanup, mentor-request acceptance and auto-play selling to documented English APIs.
+- Compatibility: preserved Chinese implementations and wrappers, request IDs, player names, auto-play behavior and all SQL/schema, protocol command, packet and Lua surfaces.
+- Verification: audited exact caller residue, wrapper direction, recursion, overload/collision risk and paired GS/LS Debug|x86 builds.
