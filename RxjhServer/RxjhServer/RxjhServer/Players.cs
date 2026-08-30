@@ -7117,52 +7117,52 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					徒弟更新师徒系统();
 					break;
 				case 1002:
-					灵兽转职业(0, 1);
+					ChangePetProfession(0, 1);
 					人物灵兽.CalculateBaseStats();
 					UpdatePetHealthManaSp();
 					UpdatePetSkillsAndStatus();
 					UpdatePetWeight();
-					召唤更新显示已装备物品(this);
+					UpdateSummonedPetEquipmentDisplay(this);
 					SendQuestPrompt(questId, 21, 1);
 					SendCharacterMissionData();
 					break;
 				case 1003:
-					灵兽转职业(1, 2);
+					ChangePetProfession(1, 2);
 					人物灵兽.CalculateBaseStats();
 					UpdatePetHealthManaSp();
 					UpdatePetSkillsAndStatus();
 					UpdatePetWeight();
-					召唤更新显示已装备物品(this);
+					UpdateSummonedPetEquipmentDisplay(this);
 					SendQuestPrompt(questId, 21, 1);
 					SendCharacterMissionData();
 					break;
 				case 1004:
-					灵兽转职业(2, 2);
+					ChangePetProfession(2, 2);
 					人物灵兽.CalculateBaseStats();
 					UpdatePetHealthManaSp();
 					UpdatePetSkillsAndStatus();
 					UpdatePetWeight();
-					召唤更新显示已装备物品(this);
+					UpdateSummonedPetEquipmentDisplay(this);
 					SendQuestPrompt(questId, 21, 1);
 					SendCharacterMissionData();
 					break;
 				case 1005:
-					灵兽转职业(1, 3);
+					ChangePetProfession(1, 3);
 					人物灵兽.CalculateBaseStats();
 					UpdatePetHealthManaSp();
 					UpdatePetSkillsAndStatus();
 					UpdatePetWeight();
-					召唤更新显示已装备物品(this);
+					UpdateSummonedPetEquipmentDisplay(this);
 					SendQuestPrompt(questId, 21, 1);
 					SendCharacterMissionData();
 					break;
 				case 1006:
-					灵兽转职业(2, 3);
+					ChangePetProfession(2, 3);
 					人物灵兽.CalculateBaseStats();
 					UpdatePetHealthManaSp();
 					UpdatePetSkillsAndStatus();
 					UpdatePetWeight();
-					召唤更新显示已装备物品(this);
+					UpdateSummonedPetEquipmentDisplay(this);
 					SendQuestPrompt(questId, 21, 1);
 					SendCharacterMissionData();
 					break;
@@ -11362,7 +11362,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				人物灵兽.人物坐标_Z = base.NhanVatToaDo_Z;
 				人物灵兽.人物坐标_MAP = base.NhanVatToaDo_BanDo;
 				UpdateCompanionPetBonus();
-				召唤更新显示已装备物品(this);
+				UpdateSummonedPetEquipmentDisplay(this);
 				人物灵兽.CalculatePetEquipmentStats();
 				UpdatePetHealthManaSp();
 				UpdatePetExperienceAndTraining();
@@ -11619,7 +11619,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 	}
 
-	public void 召唤更新显示已装备物品(Players Play)
+	// Nghiệp vụ: gửi trạng thái trang bị hiện tại của linh thú tới client và người chơi liên quan.
+	public void UpdateSummonedPetEquipmentDisplay(Players Play)
 	{
 		using 发包类 发包类 = new 发包类();
 		发包类.Write4(1);
@@ -11642,6 +11643,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 		base.Client.SendPacket(发包类, 40960, Play.ID_ToanServerCuaPetNhanVat);
 	}
+
+	// wrapper tương thích cho API cập nhật trang bị linh thú legacy.
+	public void 召唤更新显示已装备物品(Players Play) => UpdateSummonedPetEquipmentDisplay(Play);
 
 	// Wrapper tương thích: cập nhật HP, MP và SP của linh thú.
 	// Nghiệp vụ: cập nhật HP/MP linh thú theo trạng thái nhân vật.
@@ -57646,7 +57650,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			if (flag4)
 			{
-				召唤更新显示已装备物品(this);
+				UpdateSummonedPetEquipmentDisplay(this);
 				人物灵兽.CalculatePetEquipmentStats();
 				UpdatePetHealthManaSp();
 				UpdatePetExperienceAndTraining();
@@ -59278,7 +59282,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					更换装备位置(num, num2, num3, num4, 人物灵兽.宠物以装备[num4].物品_byte, BitConverter.ToInt32(人物灵兽.宠物以装备[num4].物品数量, 0));
 				}
 			}
-			召唤更新显示已装备物品(this);
+			UpdateSummonedPetEquipmentDisplay(this);
 			人物灵兽.CalculatePetEquipmentStats();
 			UpdatePetHealthManaSp();
 			UpdatePetExperienceAndTraining();
@@ -59366,7 +59370,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					更换装备位置(num, num2, num3, num4, 人物灵兽.宠物装备栏[num4].物品_byte, BitConverter.ToInt32(人物灵兽.宠物装备栏[num4].物品数量, 0));
 				}
 			}
-			召唤更新显示已装备物品(this);
+			UpdateSummonedPetEquipmentDisplay(this);
 			人物灵兽.CalculatePetEquipmentStats();
 			UpdatePetHealthManaSp();
 			UpdatePetExperienceAndTraining();
@@ -59419,7 +59423,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					更换装备位置(num, num2, num3, num4, TuiOTrangBi[num4].物品_byte, BitConverter.ToInt32(TuiOTrangBi[num4].物品数量, 0));
 				}
 			}
-			召唤更新显示已装备物品(this);
+			UpdateSummonedPetEquipmentDisplay(this);
 			人物灵兽.CalculatePetEquipmentStats();
 			UpdatePetHealthManaSp();
 			UpdatePetExperienceAndTraining();
@@ -60341,7 +60345,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					人物灵兽.宠物装备栏[num3].物品_byte = 物品_byte;
 					更换装备位置(num2, num3, num2 - 1, num4, 人物灵兽.宠物以装备[num4].物品_byte, 1);
 				}
-				召唤更新显示已装备物品(this);
+				UpdateSummonedPetEquipmentDisplay(this);
 				UpdatePetWeight();
 				UpdatePetExperienceAndTraining();
 					人物灵兽.CalculateBaseStats();
@@ -75627,18 +75631,22 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 	}
 
-	public void 灵兽转职业(int 正邪, int 转)
+	// Nghiệp vụ: cập nhật phe và cấp nghề của linh thú, sau đó thông báo cho client và vùng lân cận.
+	public void ChangePetProfession(int alignment, int jobLevel)
 	{
-		人物灵兽.FLD_JOB_LEVEL = 转;
+		人物灵兽.FLD_JOB_LEVEL = jobLevel;
 		using 发包类 发包类 = new 发包类();
-		发包类.Write(转);
-		发包类.Write(正邪);
+		发包类.Write(jobLevel);
+		发包类.Write(alignment);
 		if (base.Client != null)
 		{
 			base.Client.SendPacket(发包类, 32256, base.ID_ToanServerCuaPetNhanVat);
 		}
 		BroadcastDataToNearbyPlayers(发包类, 32256, base.ID_ToanServerCuaPetNhanVat);
 	}
+
+	// wrapper tương thích cho API chuyển nghề linh thú legacy.
+	public void 灵兽转职业(int 正邪, int 转) => ChangePetProfession(正邪, 转);
 
 	// Thay đổi phe/phái và cấp nghề của nhân vật.
 	// Nghiệp vụ: thay đổi nghề và phe của nhân vật.
@@ -83016,7 +83024,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						人物灵兽.人物坐标_Z = base.NhanVatToaDo_Z;
 						人物灵兽.人物坐标_MAP = base.NhanVatToaDo_BanDo;
 						UpdateCompanionPetBonus();
-						召唤更新显示已装备物品(this);
+						UpdateSummonedPetEquipmentDisplay(this);
 						人物灵兽.CalculatePetEquipmentStats();
 						UpdatePetHealthManaSp();
 						UpdatePetExperienceAndTraining();

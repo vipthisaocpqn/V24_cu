@@ -153,13 +153,13 @@ public class MissionClass : IDisposable
 			}
 			break;
 		case 2:
-			Play.灵兽转职业(0, 1);
+			Play.ChangePetProfession(0, 1);
 			BuildMissionHint(任务ID, 21, 1);
 			Play.人物灵兽.CalculateBaseStats();
 			Play.UpdatePetHealthManaSp();
 			Play.UpdatePetSkillsAndStatus();
 			Play.UpdatePetWeight();
-			Play.召唤更新显示已装备物品(Play);
+			Play.UpdateSummonedPetEquipmentDisplay(Play);
 			Play.SendCharacterMissionData();
 			Play.SendSystemMessage("灵兽1转成功", 10, "系统提示");
 			break;
@@ -203,13 +203,13 @@ public class MissionClass : IDisposable
 			}
 			break;
 		case 2:
-			Play.灵兽转职业(1, 2);
+			Play.ChangePetProfession(1, 2);
 			BuildMissionHint(任务ID, 21, 1);
 			Play.人物灵兽.CalculateBaseStats();
 			Play.UpdatePetHealthManaSp();
 			Play.UpdatePetSkillsAndStatus();
 			Play.UpdatePetWeight();
-			Play.召唤更新显示已装备物品(Play);
+			Play.UpdateSummonedPetEquipmentDisplay(Play);
 			Play.SendCharacterMissionData();
 			Play.SendSystemMessage("灵兽2转成功", 10, "系统提示");
 			break;
@@ -253,13 +253,13 @@ public class MissionClass : IDisposable
 			}
 			break;
 		case 2:
-			Play.灵兽转职业(2, 2);
+			Play.ChangePetProfession(2, 2);
 			BuildMissionHint(任务ID, 21, 1);
 			Play.人物灵兽.CalculateBaseStats();
 			Play.UpdatePetHealthManaSp();
 			Play.UpdatePetSkillsAndStatus();
 			Play.UpdatePetWeight();
-			Play.召唤更新显示已装备物品(Play);
+			Play.UpdateSummonedPetEquipmentDisplay(Play);
 			Play.SendCharacterMissionData();
 			Play.SendSystemMessage("灵兽2转成功", 10, "系统提示");
 			break;
@@ -303,13 +303,13 @@ public class MissionClass : IDisposable
 			}
 			break;
 		case 2:
-			Play.灵兽转职业(1, 3);
+			Play.ChangePetProfession(1, 3);
 			BuildMissionHint(任务ID, 21, 1);
 			Play.人物灵兽.CalculateBaseStats();
 			Play.UpdatePetHealthManaSp();
 			Play.UpdatePetSkillsAndStatus();
 			Play.UpdatePetWeight();
-			Play.召唤更新显示已装备物品(Play);
+			Play.UpdateSummonedPetEquipmentDisplay(Play);
 			Play.SendCharacterMissionData();
 			Play.SendSystemMessage("灵兽3转成功", 10, "系统提示");
 			break;
@@ -353,13 +353,13 @@ public class MissionClass : IDisposable
 			}
 			break;
 		case 2:
-			Play.灵兽转职业(2, 3);
+			Play.ChangePetProfession(2, 3);
 			BuildMissionHint(任务ID, 21, 1);
 			Play.人物灵兽.CalculateBaseStats();
 			Play.UpdatePetHealthManaSp();
 			Play.UpdatePetSkillsAndStatus();
 			Play.UpdatePetWeight();
-			Play.召唤更新显示已装备物品(Play);
+			Play.UpdateSummonedPetEquipmentDisplay(Play);
 			Play.SendCharacterMissionData();
 			Play.SendSystemMessage("灵兽3转成功", 10, "系统提示");
 			break;

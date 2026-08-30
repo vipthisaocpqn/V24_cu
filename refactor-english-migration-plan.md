@@ -4449,3 +4449,9 @@ Exit criteria:
 - Scope: migrated 147 promotion and pet-mission callers in `MissionClass` from `任务提示(...)` to the existing `BuildMissionHint(...)` implementation.
 - Compatibility: `任务提示(...)` remains a one-way `wrapper tương thích`; mission IDs, prompt payload, packet behavior, SQL/schema and Lua/reflection surfaces remain unchanged.
 - Verification: Chinese occurrence is wrapper-only, overload/recursion/substring collision audits passed, and paired `Debug|x86` builds passed with zero errors.
+
+### GS pet equipment and profession migration I
+
+- Scope: introduced `UpdateSummonedPetEquipmentDisplay` and `ChangePetProfession`, migrating 27 callers across mission promotion, pet state, warehouse and equipment flows.
+- Compatibility: `召唤更新显示已装备物品(...)` and `灵兽转职业(...)` remain one-way `wrapper tương thích`; opcodes 40960/32256, packet payloads, SQL/schema and Lua/reflection surfaces remain unchanged.
+- Verification: caller, overload, recursion, collision and packet audits passed; paired `Debug|x86` builds passed with zero errors.
