@@ -3236,3 +3236,6 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 ### Entry 114 - Batch DU
 - Added/refined Vietnamese business comments above 20 existing GS World English canonical aliases.
 - Preserved implementations and all Chinese/configuration/protocol/data surfaces; comment placement audit completed before build.
+### Entry 115 - Batch DV
+- Documented 20 existing GS World English canonical aliases for gameplay restrictions, anti-cheat, event and administration settings.
+- Preserved implementation and all compatibility/configuration/protocol/data surfaces; comment audit completed before build.

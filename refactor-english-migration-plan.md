@@ -6698,6 +6698,11 @@ Exit criteria:
 - Compatibility: implementations, Chinese fields, configuration keys, protocol, SQL/schema and Lua/API surfaces are unchanged.
 - Verification: audited comment placement and alias mapping; paired GS/LS Debug|x86 builds required.
 
+## Batch DV: GS gameplay alias documentation
+- Scope: documented 20 existing English canonical aliases for gameplay restrictions, anti-cheat controls, event state and administration settings.
+- Compatibility: no implementation, field name, configuration key, protocol, SQL/schema or Lua/API surface changed.
+- Verification: audited comment placement and direct alias mapping; paired GS/LS Debug|x86 builds required.
+
 ## Batch DN: GS world/NPC business comment cleanup
 - Scope: removed 29 generic workflow comments from GS NpcClass and World methods/wrappers where precise Vietnamese business comments already existed.
 - Compatibility: no method bodies, Chinese compatibility names, English targets, arguments, packet/protocol, SQL/schema or Lua/API surfaces changed.

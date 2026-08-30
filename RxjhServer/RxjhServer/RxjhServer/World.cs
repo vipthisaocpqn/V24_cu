@@ -11218,28 +11218,48 @@ public class World
 	public static int CharacterDeletionEnabled { get => 开启人物删除; set => 开启人物删除 = value; }
 	public static int PlayerKillingDisabled { get => 禁止PK; set => 禁止PK = value; }
 	public static int PlayerShopDisabled { get => 禁止开店; set => 禁止开店 = value; }
+	// Nghiệp vụ: bật hoặc tắt giao dịch người chơi trong runtime.
 	public static int PlayerTradeDisabled { get => 禁止交易; set => 禁止交易 = value; }
+	// Nghiệp vụ: bật kênh dùng chung tiền bạc giữa các chức năng server.
 	public static int SharedMoneyChannelEnabled { get => CoMoThiTruongTienBacDungChungKhong; set => CoMoThiTruongTienBacDungChungKhong = value; }
+	// Nghiệp vụ: xác định kênh tiền tệ hiện tại đang được sử dụng.
 	public static int CurrentMoneyChannelEnabled { get => HienTaiCoPhaiKenhTienTeKhong; set => HienTaiCoPhaiKenhTienTeKhong = value; }
+	// Nghiệp vụ: giới hạn cấp độ tối thiểu cho giao dịch.
 	public static int TradeLevelLimit { get => GioiHanCapDoGiaoDich; set => GioiHanCapDoGiaoDich = value; }
+	// Nghiệp vụ: giới hạn cấp độ tối thiểu để mở cửa hàng.
 	public static int ShopLevelLimit { get => GioiHanCapDoVaoCuaHang; set => GioiHanCapDoVaoCuaHang = value; }
+	// Nghiệp vụ: giới hạn cấp độ khi vứt vật phẩm.
 	public static int DropItemLevelLimit { get => GioiHanCapDoKhiVutVatPham; set => GioiHanCapDoKhiVutVatPham = value; }
+	// Nghiệp vụ: cấp độ bảo vệ vật phẩm khi mở khóa.
     public static int ItemProtectionLevelLimit { get => MaxuongDamBaoKhiMo; set => MaxuongDamBaoKhiMo = value; }
     // Nghiệp vụ: trạng thái hoạt động, chống gian lận và chiến tranh môn phái.
     public static int ActivityInProgress { get => 活动开启中; set => 活动开启中 = value; }
-    public static int RapidAttackCountLimit { get => 连续快速攻击次数; set => 连续快速攻击次数 = value; }
-    public static int RapidAttackValidMilliseconds { get => 连续攻击有效时间; set => 连续攻击有效时间 = value; }
-    public static int IllegalAttackAction { get => 非法攻击外挂操作; set => 非法攻击外挂操作 = value; }
-    public static string TemporaryGmCommand { get => 临时GM命令; set => 临时GM命令 = value; }
-    public static string TemporaryAdministrator { get => 临时管理员; set => 临时管理员 = value; }
-    public static int NewGateWarPhase { get => 新门战进程; set => 新门战进程 = value; }
-    public static int AttackInterval { get => 攻击时间间隔; set => 攻击时间间隔 = value; }
-    public static bool DragonHallInUse { get => 龙赡殿是否在使用中; set => 龙赡殿是否在使用中 = value; }
-    public static bool WeddingHallInUse { get => 华婚殿是否在使用中; set => 华婚殿是否在使用中 = value; }
-    public static bool SacredHallInUse { get => 圣礼殿是否在使用中; set => 圣礼殿是否在使用中 = value; }
-    public static int MaxSpeedViolationAction { get => 最大速度超出次数操作; set => 最大速度超出次数操作 = value; }
-    public static int SpeedViolationLimitPerThirtySeconds { get => 三十秒内允许超出次数; set => 三十秒内允许超出次数 = value; }
-    public static int WeekendMartialMerit { get => 周末武勋量; set => 周末武勋量 = value; }
+	// Nghiệp vụ: giới hạn số lần tấn công nhanh liên tiếp.
+	public static int RapidAttackCountLimit { get => 连续快速攻击次数; set => 连续快速攻击次数 = value; }
+	// Nghiệp vụ: khoảng thời gian xác định chuỗi tấn công hợp lệ.
+	public static int RapidAttackValidMilliseconds { get => 连续攻击有效时间; set => 连续攻击有效时间 = value; }
+	// Nghiệp vụ: hành động xử lý khi phát hiện tấn công bất hợp lệ.
+	public static int IllegalAttackAction { get => 非法攻击外挂操作; set => 非法攻击外挂操作 = value; }
+	// Nghiệp vụ: command tạm thời dành cho GM.
+	public static string TemporaryGmCommand { get => 临时GM命令; set => 临时GM命令 = value; }
+	// Nghiệp vụ: tài khoản quản trị tạm thời đang được áp dụng.
+	public static string TemporaryAdministrator { get => 临时管理员; set => 临时管理员 = value; }
+	// Nghiệp vụ: phase hiện tại của event môn chiến mới.
+	public static int NewGateWarPhase { get => 新门战进程; set => 新门战进程 = value; }
+	// Nghiệp vụ: khoảng thời gian giữa các lần xử lý tấn công.
+	public static int AttackInterval { get => 攻击时间间隔; set => 攻击时间间隔 = value; }
+	// Nghiệp vụ: trạng thái sử dụng điện Long Sám trong event.
+	public static bool DragonHallInUse { get => 龙赡殿是否在使用中; set => 龙赡殿是否在使用中 = value; }
+	// Nghiệp vụ: trạng thái sử dụng điện Hoa Hôn trong event.
+	public static bool WeddingHallInUse { get => 华婚殿是否在使用中; set => 华婚殿是否在使用中 = value; }
+	// Nghiệp vụ: trạng thái sử dụng điện Thánh Lễ trong event.
+	public static bool SacredHallInUse { get => 圣礼殿是否在使用中; set => 圣礼殿是否在使用中 = value; }
+	// Nghiệp vụ: hành động xử lý khi tốc độ vượt ngưỡng.
+	public static int MaxSpeedViolationAction { get => 最大速度超出次数操作; set => 最大速度超出次数操作 = value; }
+	// Nghiệp vụ: số lần vượt tốc độ được phép trong 30 giây.
+	public static int SpeedViolationLimitPerThirtySeconds { get => 三十秒内允许超出次数; set => 三十秒内允许超出次数 = value; }
+	// Nghiệp vụ: lượng võ huân cộng trong ngày cuối tuần.
+	public static int WeekendMartialMerit { get => 周末武勋量; set => 周末武勋量 = value; }
     public static string WelfareCommand { get => 福利命令; set => 福利命令 = value; }
     public static string TravelFeeCommand { get => 路费命令; set => 路费命令 = value; }
     public static int PkDropEquipmentEnabled { get => PK掉装备; set => PK掉装备 = value; }
