@@ -54,6 +54,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - `SevConnClass.绑定帐号`, `SevConnClass.离线挂机`, `SockClient.最大在线` and `SockClient.当前在线` remain mapped legacy surfaces; inspect their callers and native/config coupling before any rename.
 - Chinese command strings in `SockClient` and Chinese configuration keys in `World` are data contracts and remain unchanged.
 
+## Documentation Batch FI
+
+- Added Vietnamese business comments to 20 LoginServer `SevConnClass`/`SockClient` English canonical state and connection members.
+- No declaration, wrapper body, packet framing, native call, command string or configuration key changed.
+
 ## Batch Policy
 
 1. Broad batches target 20 or more related methods/identifiers.

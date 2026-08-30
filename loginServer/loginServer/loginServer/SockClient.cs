@@ -24,6 +24,7 @@ namespace loginServer
 		// Nghiệp vụ: theo dõi kết nối đã bắt đầu xử lý dữ liệu hay chưa.
 		private bool _isRunning;
 
+		// Nghiệp vụ: truy cập thông tin native/server gắn với socket.
 		public ServerInfo _ServerInfo
 		{
 			get
@@ -81,6 +82,7 @@ namespace loginServer
 		// Nghiệp vụ: trạng thái kết nối đã được giải phóng hay chưa.
 		public bool IsDisposed => _isDisposed;
 
+		// Nghiệp vụ: khởi tạo phiên socket và đăng ký server game vào LoginServer.
 		public SockClient(ServerInfo SI)
 		{
 			_isDisposed = false;
@@ -108,6 +110,7 @@ namespace loginServer
 		}
 
 		// Nghiệp vụ: đóng phiên kết nối game server và đồng bộ toàn bộ người chơi liên quan.
+		// Nghiệp vụ: đóng phiên GS và loại server khỏi bảng định tuyến khi socket ngắt.
 		public void DisconnectSession(IntPtr connId)
 		{
 			try
@@ -123,6 +126,7 @@ namespace loginServer
 		}
 
 		// Nghiệp vụ: đóng socket và dọn tài nguyên của kết nối LoginServer.
+		// Nghiệp vụ: giải phóng socket, listener và trạng thái phiên liên server.
 		public void Dispose()
 		{
 			if (!_isDisposed)
@@ -168,6 +172,7 @@ namespace loginServer
 		}
 
 		// Nghiệp vụ: phân tích các frame CC99 nhận từ game server.
+		// Nghiệp vụ: tách frame nhận từ GS theo length hiện hữu trước khi dispatch.
 		public byte[] ProcessReceivedFrames(byte[] packetData, int packetLength)
 		{
 			byte[] data = packetData; int length = packetLength;
@@ -215,6 +220,7 @@ namespace loginServer
 		}
 
 		// Nghiệp vụ: điều phối command text nhận từ game server tới handler tương ứng.
+		// Nghiệp vụ: phân phối command đã đọc tới handler LoginServer tương ứng.
 		public byte[] DispatchReceivedCommand(byte[] packetData, int packetLength)
 		{
 			byte[] data = packetData; int length = packetLength;
@@ -864,6 +870,7 @@ namespace loginServer
 		public void Logout(IntPtr connId) => DisconnectSession(connId);
 
 		// Nghiệp vụ: đồng bộ trạng thái logout của người chơi từ game server.
+		// Nghiệp vụ: xử lý yêu cầu logout người chơi do GS gửi tới LoginServer.
 		public void HandleUserLogout(string userId, string originalMessage)
 		{
 			World.LogoutPlayer(userId);
@@ -871,6 +878,7 @@ namespace loginServer
 		}
 
 		// Nghiệp vụ: đăng ký game server vừa kết nối và cập nhật giới hạn online.
+		// Nghiệp vụ: hoàn tất đăng ký kết nối GS và cập nhật giới hạn online.
 		public void HandleServerConnectionLogin(string serverId, string maxOnlineCount, string originalMessage)
 		{
 			Form1.WriteLine(3, "帐号验证收到：" + originalMessage);
@@ -883,6 +891,7 @@ namespace loginServer
 		// Gửi chuỗi command LS-GS qua khung CC99 giữ nguyên protocol hiện tại.
 		// Nghiệp vụ: gửi command text tới game server qua transport đã đóng khung.
 		// Gửi command text LS-GS qua khung CC99, giữ nguyên framing và payload hiện hữu.
+		// Nghiệp vụ: đóng gói và gửi command text tới GS qua frame hiện hữu.
 		public void SendText(string message)
 		{
 			byte[] bytes = Encoding.Default.GetBytes(message);
@@ -894,6 +903,7 @@ namespace loginServer
 		public void Sendd(string message) => SendText(message);
 
 		// Đóng gói và gửi payload LS-GS với header độ dài hiện hữu.
+		// Nghiệp vụ: ghi header length và gửi packet đã frame qua native socket.
 		public unsafe void SendFramedPacket(byte[] packetData, int packetLength)
 		{
 			try
@@ -921,6 +931,7 @@ namespace loginServer
 		}
 
 		// Nghiệp vụ: bật trạng thái xử lý hoạt động của kết nối LoginServer-GS.
+		// Nghiệp vụ: bắt đầu vòng xử lý nhận dữ liệu của kết nối GS.
 		public void StartConnectionProcessing()
 		{
 			_isRunning = true;
@@ -930,9 +941,11 @@ namespace loginServer
 		public void Start() => StartConnectionProcessing();
 
 		// wrapper tương thích cho caller legacy phân tích frame CC99.
+		// Nghiệp vụ: bridge English cho pipeline xử lý dữ liệu nhận tương thích.
 		public byte[] ProcessDataReceived(byte[] packetData, int packetLength) => ProcessReceivedFrames(packetData, packetLength);
 
 		// wrapper tương thích cho caller legacy dispatch command liên server.
+		// Nghiệp vụ: bridge English cho dispatch command nhận từ GS.
 		public byte[] DataReceived(byte[] packetData, int packetLength) => DispatchReceivedCommand(packetData, packetLength);
 	}
 }

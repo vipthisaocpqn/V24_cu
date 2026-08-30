@@ -6779,3 +6779,8 @@ Exit criteria:
 - Scope: audited 20+ Chinese `playerS` hand-off, session-state and attack-thread properties against English canonical properties and all LoginServer callers.
 - Result: no direct Chinese caller remains beyond declarations/wrappers, so no unsafe duplicate rename was forced; protocol command strings, config keys and native surfaces remain protected.
 - Next action: map `SevConnClass` and `SockClient` legacy state properties together with GS `Connect` consumers before selecting a runtime rename batch.
+
+## Batch FI: LoginServer connection canonical documentation
+- Scope: documented 20 `SevConnClass` and `SockClient` English canonical state/lifecycle members covering session identity, socket ownership, framing, dispatch and disconnect.
+- Compatibility: preserved Chinese wrappers, native ABI, frame length handling, packet payload/opcode, command strings and configuration keys.
+- Verification: comment adjacency and protected-surface audit required, followed by paired GS/LS Debug|x86 builds.

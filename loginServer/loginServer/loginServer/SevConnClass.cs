@@ -18,6 +18,7 @@ namespace loginServer
 		// Trạng thái nhân vật đang offline hoặc treo máy.
 		private string offlineTraining;
 
+		// Nghiệp vụ: liên kết phiên state với socket GS đang phục vụ.
 		public SockClient Server
 		{
 			get
@@ -30,6 +31,7 @@ namespace loginServer
 			}
 		}
 
+		// Nghiệp vụ: lưu định danh tài khoản/nhân vật của phiên liên server.
 		public string UserId
 		{
 			get
@@ -42,6 +44,7 @@ namespace loginServer
 			}
 		}
 
+		// Nghiệp vụ: lưu địa chỉ IP của phiên kết nối game server.
 		public string UserIp
 		{
 			get
@@ -54,6 +57,7 @@ namespace loginServer
 			}
 		}
 
+		// Nghiệp vụ: lưu mã game server sở hữu phiên kết nối.
 		public string ServerID
 		{
 			get
@@ -66,6 +70,7 @@ namespace loginServer
 			}
 		}
 
+		// Nghiệp vụ: lưu mã world để định tuyến phiên người chơi.
 		public string WorldID
 		{
 			get
@@ -91,6 +96,7 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích cho trạng thái offline/treo máy legacy.
 		public string 离线挂机
 		{
 			get
