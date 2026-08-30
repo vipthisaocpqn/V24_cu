@@ -4462,6 +4462,12 @@ Exit criteria:
 - Compatibility: Chinese packet entrypoints remain `wrapper tương thích`; packet bytes, parsing, opcodes, protocol strings, SQL/schema and Lua/reflection surfaces remain unchanged.
 - Verification: qualified-caller audit is clear, wrapper/overload/recursion/collision checks passed, and paired `Debug|x86` builds passed with zero errors.
 
+### GS skill-training caller migration I
+
+- Scope: migrated 20 qualified callers from `LoaiVoCong.学习武功书` and `LoaiVoCong.检查修炼条件` to `LearnSkillFromBook` and `CheckSkillTrainingRequirements`.
+- Compatibility: both Chinese APIs remain one-way `wrapper tương thích`; skill indices, state updates, SQL/schema, packet/protocol and Lua/reflection surfaces are unchanged.
+- Verification: signature/overload, recursion, collision and caller audits passed after fixing one compiler-detected missing parenthesis; paired builds pass with zero errors.
+
 ### LoginServer connection lifecycle comment synchronization I
 
 - Scope: synchronized Vietnamese business comments for 5 English connection/session methods in `loginServer.World`: port notification overloads, player server switch, logout and server disconnect.
