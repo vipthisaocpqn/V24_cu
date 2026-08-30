@@ -301,8 +301,9 @@ namespace loginServer
 			return HandleResult.Ok;
 		}
 
-		private HandleResult OnPointerDataReceive(IntPtr connId, IntPtr pData, int length)
+		private HandleResult OnPointerDataReceive(IntPtr connId, IntPtr pData, int packetLength)
 		{
+			int length = packetLength;
 			try
 			{
 				ClientInfo clientInfo = extra.Get(connId);

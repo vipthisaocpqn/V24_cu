@@ -186,8 +186,9 @@ namespace loginServer
 		}
 
 	// Nghiệp vụ: phân tích packet nhận được và chuyển vào bộ xử lý đăng nhập.
-	public void ProcessReceivedPacket(byte[] data, int length)
-		{
+	public void ProcessReceivedPacket(byte[] packetData, int packetLength)
+	{
+		byte[] data = packetData; int length = packetLength;
 			try
 			{
 				packconn++;
@@ -219,7 +220,7 @@ namespace loginServer
 
 		// wrapper tương thích cho caller legacy xử lý packet đăng nhập.
 		// wrapper tương thích cho API xử lý dữ liệu nhận legacy.
-		public void ProcessDataReceived(byte[] data, int length) => ProcessReceivedPacket(data, length);
+		public void ProcessDataReceived(byte[] packetData, int packetLength) => ProcessReceivedPacket(packetData, packetLength);
 
 	// Nghiệp vụ: đóng trạng thái mạng và đưa kết nối vào hàng đợi giải phóng.
 	public void Dispose()

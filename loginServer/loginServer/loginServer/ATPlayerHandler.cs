@@ -227,8 +227,9 @@ namespace loginServer
 		}
 
 		// Nghiệp vụ: phân tích dữ liệu nhận từ AT server và tách các frame packet.
-		public override byte[] ProcessDataReceived(byte[] data, int length)
+		public override byte[] ProcessDataReceived(byte[] packetData, int packetLength)
 		{
+			byte[] data = packetData; int length = packetLength;
 			try
 			{
 				int num = 0;
@@ -265,8 +266,9 @@ namespace loginServer
 		}
 
 		// Nghiệp vụ: dispatch packet AT tới handler chiến đấu tương ứng.
-		public byte[] DataReceived(byte[] data, int length)
+		public byte[] DataReceived(byte[] packetData, int packetLength)
 		{
+			byte[] data = packetData; int length = packetLength;
 			try
 			{
 				if (length != 20 && length != 19)
@@ -481,8 +483,9 @@ namespace loginServer
 
 		// Tra cứu người chơi từ user ID nằm trong packet tấn công AT.
 		// Nghiệp vụ: tìm phiên player tương ứng từ định danh trong packet AT.
-		private playerS FindPlayerFromPacket(byte[] data, int length)
+		private playerS FindPlayerFromPacket(byte[] packetData, int packetLength)
 		{
+			byte[] data = packetData; int length = packetLength;
 			try
 			{
 				int num = 12;
@@ -509,8 +512,9 @@ namespace loginServer
 		// wrapper tương thích cho caller legacy tra cứu player trong packet.
 		// Nghiệp vụ: tra cứu player từ định danh nằm trong packet chiến đấu.
 		// Nghiệp vụ: tra cứu phiên người chơi từ định danh trong packet AT.
-		public playerS players(byte[] data, int lenght)
+		public playerS players(byte[] packetData, int packetLength)
 		{
+			byte[] data = packetData; int lenght = packetLength;
 			return FindPlayerFromPacket(data, lenght);
 		}
 		// wrapper tương thích cho delegate legacy tấn công vật lý người chơi.

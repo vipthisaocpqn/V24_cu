@@ -100,14 +100,16 @@ namespace loginServer
 	public void OnSended(IAsyncResult ar) => OnSendCompleted(ar);
 
 	// Phân tích frame AT trước khi chuyển tới xử lý nghiệp vụ.
-	public virtual byte[] ProcessDataReceived(byte[] data, int length)
-		{
+	public virtual byte[] ProcessDataReceived(byte[] packetData, int packetLength)
+	{
+		byte[] data = packetData; int length = packetLength;
 			return null;
 		}
 
 	// Xử lý frame dữ liệu AT theo nhánh nhận thứ hai.
-	public virtual byte[] DataReceived2(byte[] data, int length)
-		{
+	public virtual byte[] DataReceived2(byte[] packetData, int packetLength)
+	{
+		byte[] data = packetData; int length = packetLength;
 			return null;
 		}
 

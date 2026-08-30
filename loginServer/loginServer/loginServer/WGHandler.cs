@@ -32,8 +32,9 @@ namespace loginServer
 		}
 
 		// Phân tích frame AA66 từ gateway server theo protocol hiện hữu.
-		public override byte[] ProcessDataReceived(byte[] data, int length)
+		public override byte[] ProcessDataReceived(byte[] packetData, int packetLength)
 		{
+			byte[] data = packetData; int length = packetLength;
 			try
 			{
 				int num = 0;
@@ -74,8 +75,9 @@ namespace loginServer
 		}
 
 		// Điều phối command gateway nhận được tới handler LoginServer.
-		public byte[] DataReceived(byte[] data, int length)
+		public byte[] DataReceived(byte[] packetData, int packetLength)
 		{
+			byte[] data = packetData; int length = packetLength;
 			int num = 0;
 			try
 			{

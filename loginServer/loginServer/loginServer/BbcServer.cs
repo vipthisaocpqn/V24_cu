@@ -134,8 +134,9 @@ namespace loginServer
 		}
 
 		// Nghiệp vụ: tiếp nhận và chuyển packet xác thực vào bộ xử lý.
-		private HandleResult OnPointerDataReceive(IntPtr connId, IntPtr pData, int length)
+		private HandleResult OnPointerDataReceive(IntPtr connId, IntPtr pData, int packetLength)
 		{
+			int length = packetLength;
 			try
 			{
 				ServerInfo serverInfo = extra.Get(connId);

@@ -6550,6 +6550,11 @@ Exit criteria:
 - Scope: normalized English parameter names across 20 Connect broadcast, server-login, hand-off and packet-receive APIs/wrappers.
 - Compatibility: Chinese wrapper names, English targets, message literals, protocol commands, packet payloads/opcodes, SQL/schema and Lua/API surfaces are unchanged.
 - Verification: audited alias flow, wrapper direction, recursion, named-argument residue, overload/collision safety and paired GS/LS Debug|x86 builds.
+
+## Batch CR: LoginServer transport packet parameter normalization
+- Scope: normalized packet parameter names across 20 LoginServer TCP/WS receive-dispatch, player-handler and native callback bridge methods.
+- Compatibility: override/callback contracts, packet bytes/lengths, protocol commands, SQL/schema and Lua/API surfaces are unchanged.
+- Verification: audited override signatures, caller forwarding, recursion, overload/collision residue and paired GS/LS Debug|x86 builds.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.

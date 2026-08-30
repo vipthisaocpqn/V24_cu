@@ -168,8 +168,9 @@ namespace loginServer
 		}
 
 		// Nghiệp vụ: phân tích các frame CC99 nhận từ game server.
-		public byte[] ProcessReceivedFrames(byte[] data, int length)
+		public byte[] ProcessReceivedFrames(byte[] packetData, int packetLength)
 		{
+			byte[] data = packetData; int length = packetLength;
 			try
 			{
 				int num = 0;
@@ -214,8 +215,9 @@ namespace loginServer
 		}
 
 		// Nghiệp vụ: điều phối command text nhận từ game server tới handler tương ứng.
-		public byte[] DispatchReceivedCommand(byte[] data, int length)
+		public byte[] DispatchReceivedCommand(byte[] packetData, int packetLength)
 		{
+			byte[] data = packetData; int length = packetLength;
 			int num = 0;
 			try
 			{
@@ -928,9 +930,9 @@ namespace loginServer
 		public void Start() => StartConnectionProcessing();
 
 		// wrapper tương thích cho caller legacy phân tích frame CC99.
-		public byte[] ProcessDataReceived(byte[] data, int length) => ProcessReceivedFrames(data, length);
+		public byte[] ProcessDataReceived(byte[] packetData, int packetLength) => ProcessReceivedFrames(packetData, packetLength);
 
 		// wrapper tương thích cho caller legacy dispatch command liên server.
-		public byte[] DataReceived(byte[] data, int length) => DispatchReceivedCommand(data, length);
+		public byte[] DataReceived(byte[] packetData, int packetLength) => DispatchReceivedCommand(packetData, packetLength);
 	}
 }

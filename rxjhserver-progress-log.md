@@ -3123,4 +3123,8 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 ### Entry 0ZL - Batch CQ
 - Normalized English parameter names across 20 GS Connect broadcast, server-login, hand-off and packet-receive APIs/wrappers.
 - Preserved Chinese wrappers, message literals, protocol commands and packet/data surfaces; paired builds and residue audits passed.
+
+### Entry 0ZM - Batch CR
+- Normalized packet parameter names across 20 LoginServer TCP/WS receive-dispatch, player-handler and native callback bridge methods.
+- Preserved override/callback contracts, packet bytes/lengths, protocol commands and data surfaces; paired builds passed.
 - Preserved drop/event values and protocol/data surfaces; caller residue and collision audits completed.

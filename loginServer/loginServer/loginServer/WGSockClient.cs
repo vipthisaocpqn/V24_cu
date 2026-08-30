@@ -131,16 +131,18 @@ namespace loginServer
 	// Phân tích dữ liệu nhận được trước khi điều phối command gateway.
 	// Chuẩn hóa dữ liệu nhận trước khi chuyển vào packet handler.
 	// Nghiệp vụ: giải mã và chuẩn hóa dữ liệu nhận từ GameServer.
-	public virtual byte[] ProcessDataReceived(byte[] data, int length)
-		{
+	public virtual byte[] ProcessDataReceived(byte[] packetData, int packetLength)
+	{
+		byte[] data = packetData; int length = packetLength;
 			return null;
 		}
 
 	// Điều phối frame gateway theo luồng xử lý dữ liệu thứ hai.
 	// Xử lý frame nhận thứ hai của gateway theo cơ chế tương thích.
 	// Nghiệp vụ: xử lý biến thể thứ hai của dữ liệu nhận liên server.
-	public virtual byte[] DataReceived2(byte[] data, int length)
-		{
+	public virtual byte[] DataReceived2(byte[] packetData, int packetLength)
+	{
+		byte[] data = packetData; int length = packetLength;
 			return null;
 		}
 
