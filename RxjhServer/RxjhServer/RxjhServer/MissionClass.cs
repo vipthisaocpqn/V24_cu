@@ -37,36 +37,36 @@ public class MissionClass : IDisposable
 		switch (num)
 		{
 		case 18:
-			一转任务(num, num2, 任务阶段ID);
+			HandlePromotionOne(num, num2, 任务阶段ID);
 			return;
 		case 11:
-			二转任务正(num, num2, 任务阶段ID);
+			HandlePromotionTwoGood(num, num2, 任务阶段ID);
 			return;
 		case 12:
-			二转任务邪(num, num2, 任务阶段ID);
+			HandlePromotionTwoEvil(num, num2, 任务阶段ID);
 			return;
 		case 45:
-			三转任务正(num, num2, 任务阶段ID);
+			HandlePromotionThreeGood(num, num2, 任务阶段ID);
 			return;
 		case 46:
-			三转任务邪(num, num2, 任务阶段ID);
+			HandlePromotionThreeEvil(num, num2, 任务阶段ID);
 			return;
 		case 73:
-			四转任务正(num, num2, 任务阶段ID);
+			HandlePromotionFourGood(num, num2, 任务阶段ID);
 			return;
 		case 74:
 		case 81:
 		case 82:
-			四转任务邪(num, num2, 任务阶段ID);
+			HandlePromotionFourEvil(num, num2, 任务阶段ID);
 			return;
 		case 178:
-			五转任务(num, num2, 任务阶段ID);
+			HandlePromotionFive(num, num2, 任务阶段ID);
 			return;
 		case 300:
-			六转任务(num, num2, 任务阶段ID);
+			HandlePromotionSix(num, num2, 任务阶段ID);
 			return;
 		case 301:
-			七转任务(num, num2, 任务阶段ID);
+			HandlePromotionSeven(num, num2, 任务阶段ID);
 			return;
 		case 400:
 		case 401:
@@ -78,41 +78,41 @@ public class MissionClass : IDisposable
 		case 407:
 		case 408:
 		case 410:
-			八转任务(num, num2, 任务阶段ID);
+			HandlePromotionEight(num, num2, 任务阶段ID);
 			return;
 		case 615:
 		case 617:
 		case 620:
-			九转任务(num, num2, 任务阶段ID);
+			HandlePromotionNine(num, num2, 任务阶段ID);
 			return;
 		case 748:
 		case 749:
 		case 750:
-			十转任务(num, num2, 任务阶段ID);
+			HandlePromotionTen(num, num2, 任务阶段ID);
 			return;
 		case 790:
-			十一转任务(num, num2, 任务阶段ID);
+			HandlePromotionEleven(num, num2, 任务阶段ID);
 			return;
 		case 791:
-			十二转任务(num, num2, 任务阶段ID);
+			HandlePromotionTwelve(num, num2, 任务阶段ID);
 			return;
 		case 9202:
-			凝神珠秘密(num, num2, 任务阶段ID);
+			HandleConcentrationOrbSecret(num, num2, 任务阶段ID);
 			return;
 		case 1002:
-			灵兽一转任务(num, num2, 任务阶段ID);
+			HandlePetPromotionOne(num, num2, 任务阶段ID);
 			return;
 		case 1003:
-			灵兽二转正(num, num2, 任务阶段ID);
+			HandlePetPromotionTwoGood(num, num2, 任务阶段ID);
 			return;
 		case 1004:
-			灵兽二转邪(num, num2, 任务阶段ID);
+			HandlePetPromotionTwoEvil(num, num2, 任务阶段ID);
 			return;
 		case 1005:
-			灵兽三转正(num, num2, 任务阶段ID);
+			HandlePetPromotionThreeGood(num, num2, 任务阶段ID);
 			return;
 		case 1006:
-			灵兽三转邪(num, num2, 任务阶段ID);
+			HandlePetPromotionThreeEvil(num, num2, 任务阶段ID);
 			return;
 		}
 		if (num2 == 1)

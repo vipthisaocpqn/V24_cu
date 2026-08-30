@@ -4437,3 +4437,9 @@ Exit criteria:
 - Scope: migrated 18 task-dispatch branches in `HandleTaskSystem` from Chinese wrapper calls to existing English handlers for sealed chests, faction honor, mentor tasks, seasonal rewards, hero weapons and server switching.
 - Compatibility: Chinese task APIs remain one-way `wrapper tương thích`; task IDs, packet parsing, protocol strings, payload behavior, SQL/schema and Lua/reflection surfaces remain unchanged.
 - Verification: branch mapping and caller audit passed; wrapper/overload/recursion/collision checks passed, and paired `Debug|x86` builds passed with zero errors.
+
+### GS mission dispatcher English caller migration I
+
+- Scope: migrated 20 promotion, pet-promotion and concentration-orb branches in `MissionClass.HandleMissionPacket` from Chinese wrapper calls to existing English handlers.
+- Compatibility: Chinese mission entrypoints remain `wrapper tương thích`; mission IDs, packet parsing, payload/opcodes, SQL/schema and Lua/reflection surfaces remain unchanged.
+- Verification: branch/caller and overload audits passed; Chinese declarations remain intact, and paired `Debug|x86` builds passed with zero errors.
