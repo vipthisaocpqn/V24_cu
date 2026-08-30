@@ -4233,3 +4233,9 @@ Exit criteria:
 - Scope: migrated the 4 remaining logic accesses of `开启节点`, `多开查询操作` and `复查查询操作` to `NodeEnabled`, `MultiLoginAction` and `RecheckMultiLoginAction`.
 - Compatibility: Chinese backing fields and English property bridges remain; INI key strings, SQL/schema, protocol commands, packet payload/opcodes and Lua/reflection names are unchanged.
 - Verification: old-name audit is limited to declarations/property bridges and required INI key strings; collision, recursion and paired `Debug|x86` builds passed.
+
+### Batch GS automatic combat/movement timer state access
+
+- Scope: introduced documented English properties `AutoAttackTimer`, `AutoCoordinateTimer` and `AutoRecoveryTimer`, then migrated the GS player initialization, disposal and coordinate-movement accesses to those properties.
+- Compatibility: Chinese timer fields and existing Chinese event names remain available; timer intervals, enabled state, callbacks, packet payload/opcodes, SQL/schema and Lua/reflection surfaces remain unchanged.
+- Verification: alias direction and recursion audit passed; remaining Chinese references are isolated to legacy field/event compatibility and non-member text; paired `Debug|x86` builds passed.

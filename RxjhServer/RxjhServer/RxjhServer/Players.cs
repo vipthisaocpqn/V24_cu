@@ -244,6 +244,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
 	public System.Timers.Timer 自动恢复;
 
+	// Nghiệp vụ: timer điều phối nhịp tấn công tự động của nhân vật.
+	public System.Timers.Timer AutoAttackTimer { get => 自动攻击; set => 自动攻击 = value; }
+	// Nghiệp vụ: timer điều phối cập nhật tọa độ khi nhân vật tự động di chuyển.
+	public System.Timers.Timer AutoCoordinateTimer { get => 自动坐标; set => 自动坐标 = value; }
+	// Nghiệp vụ: timer điều phối hồi phục nội công và tài nguyên nhân vật.
+	public System.Timers.Timer AutoRecoveryTimer { get => 自动恢复; set => 自动恢复 = value; }
+
 	private byte[] packetData;
 
 	private int packetLength;
@@ -756,18 +763,18 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			查坐标.Elapsed += MoveAll;
 			查坐标.AutoReset = true;
 			查坐标.Enabled = true;
-			自动恢复 = new System.Timers.Timer(3000.0);
-			自动恢复.Elapsed += 内功恢复;
-			自动恢复.Enabled = true;
-			自动恢复.AutoReset = true;
-			自动坐标 = new System.Timers.Timer(World.实时移动时间);
-			自动坐标.Elapsed += 自动坐标_Elapsed;
-			自动坐标.Enabled = false;
-			自动坐标.AutoReset = true;
-			自动攻击 = new System.Timers.Timer(1000.0);
-			自动攻击.Elapsed += 自动攻击_Elapsed;
-			自动攻击.Enabled = false;
-			自动攻击.AutoReset = true;
+			AutoRecoveryTimer = new System.Timers.Timer(3000.0);
+			AutoRecoveryTimer.Elapsed += 内功恢复;
+			AutoRecoveryTimer.Enabled = true;
+			AutoRecoveryTimer.AutoReset = true;
+			AutoCoordinateTimer = new System.Timers.Timer(World.实时移动时间);
+			AutoCoordinateTimer.Elapsed += 自动坐标_Elapsed;
+			AutoCoordinateTimer.Enabled = false;
+			AutoCoordinateTimer.AutoReset = true;
+			AutoAttackTimer = new System.Timers.Timer(1000.0);
+			AutoAttackTimer.Elapsed += 自动攻击_Elapsed;
+			AutoAttackTimer.Enabled = false;
+			AutoAttackTimer.AutoReset = true;
 			攻击器 = new System.Timers.Timer(100.0);
 			攻击器.Elapsed += 攻击延迟_Elapsed;
 			攻击器.AutoReset = true;
@@ -1074,12 +1081,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Form1.WriteLine(3, "人物退出2[" + base.Userid + "]-[" + base.UserName + "]");
 			}
 			num = 9;
-			if (自动攻击 != null)
+			if (AutoAttackTimer != null)
 			{
-				自动攻击.Enabled = false;
-				自动攻击.Close();
-				自动攻击.Dispose();
-				自动攻击 = null;
+				AutoAttackTimer.Enabled = false;
+				AutoAttackTimer.Close();
+				AutoAttackTimer.Dispose();
+				AutoAttackTimer = null;
 			}
 			if (查坐标 != null)
 			{
@@ -1094,12 +1101,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				攻击器.Dispose();
 				攻击器 = null;
 			}
-			if (自动坐标 != null)
+			if (AutoCoordinateTimer != null)
 			{
-				自动坐标.Enabled = false;
-				自动坐标.Close();
-				自动坐标.Dispose();
-				自动坐标 = null;
+				AutoCoordinateTimer.Enabled = false;
+				AutoCoordinateTimer.Close();
+				AutoCoordinateTimer.Dispose();
+				AutoCoordinateTimer = null;
 			}
 			num = 10;
 			if (快捷栏 != null)
@@ -1107,12 +1114,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				快捷栏.Clear();
 			}
 			num = 11;
-			if (自动恢复 != null)
+			if (AutoRecoveryTimer != null)
 			{
-				自动恢复.Enabled = false;
-				自动恢复.Close();
-				自动恢复.Dispose();
-				自动恢复 = null;
+				AutoRecoveryTimer.Enabled = false;
+				AutoRecoveryTimer.Close();
+				AutoRecoveryTimer.Dispose();
+				AutoRecoveryTimer = null;
 			}
 			StopAutoAttack();
 			if (移动地图计时器 != null)
@@ -40655,15 +40662,15 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	{
 		try
 		{
-			if (自动坐标 != null)
+			if (AutoCoordinateTimer != null)
 			{
-				自动坐标.Interval = World.实时移动时间;
-				自动坐标.Start();
+				AutoCoordinateTimer.Interval = World.实时移动时间;
+				AutoCoordinateTimer.Start();
 			}
 			else
 			{
-				自动坐标 = new System.Timers.Timer(World.实时移动时间);
-				自动坐标.Start();
+				AutoCoordinateTimer = new System.Timers.Timer(World.实时移动时间);
+				AutoCoordinateTimer.Start();
 			}
 		}
 		catch
