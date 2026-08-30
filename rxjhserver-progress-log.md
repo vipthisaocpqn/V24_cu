@@ -2674,3 +2674,4 @@ GS player combat caller migration I: migrated internal callers to English combat
 GS offline training caller migration I: migrated the `frmRobot` caller to `IsOfflineTrainingCharacter`; preserved state behavior and compatibility storage.
 GS item and instance state caller migration I: migrated expedition party/revive, offline target, packet-limit and box-notification callers to English aliases; preserved packet layout and paired builds passed.
 GS compatibility wrapper documentation batch I: added required Vietnamese business comments identifying 21 existing Chinese compatibility wrappers; logic and paired builds remained unchanged.
+GS compatibility wrapper documentation batch II: documented 21 party, mentor, PVP and guild-war wrappers with required Vietnamese business comments; paired builds passed.

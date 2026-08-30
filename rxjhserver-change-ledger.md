@@ -3135,3 +3135,4 @@ GS player combat caller migration I: migrated internal combat/session callers to
 GS offline training caller migration I: migrated the external robot control caller to `IsOfflineTrainingCharacter`; preserved Chinese storage, state behavior, protocol, SQL/schema and Lua surfaces.
 GS item and instance state caller migration I: migrated expedition party/revive, offline training/combat targets, packet-limit and box-notification callers; preserved Chinese storage, packet offsets/lengths, protocol, SQL/schema and Lua surfaces.
 GS compatibility wrapper documentation batch I: documented 21 Chinese wrappers for party/quest/training/equipment/honor APIs; preserved English delegate direction, packet/protocol, SQL/schema and Lua surfaces.
+GS compatibility wrapper documentation batch II: documented 21 Chinese wrappers for party/mentor/PVP/guild-war APIs; preserved English delegate direction, packet/protocol, SQL/schema and Lua surfaces.

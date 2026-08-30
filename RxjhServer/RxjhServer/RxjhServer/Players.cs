@@ -84531,24 +84531,41 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
     public void 队长管理(byte[] d, int n) => HandlePartyLeaderManagement(d, n);
     public void 显示队员() => DisplayPartyMembers();
     public void 委任队长提示(Players a, Players b) => SendPartyLeaderTransferPrompt(a, b);
+    // wrapper tương thích cho API thông báo giải tán tổ đội legacy.
     public void 解散组队提示() => SendPartyDisbandPrompt();
+    // wrapper tương thích cho API thông báo người chơi rời tổ đội legacy.
     public void 本人退出组队提示() => SendSelfPartyLeavePrompt();
+    // wrapper tương thích cho API thông báo thành viên rời tổ đội legacy.
     public void 退出组队提示(Players p) => SendPartyLeavePrompt(p);
+    // wrapper tương thích cho API thông báo gia nhập tổ đội legacy.
     public void 加入组队提示(Players p) => SendPartyJoinPrompt(p);
+    // wrapper tương thích cho API hủy tổ đội của bản thân legacy.
     public void 本人取消组队(byte[] d, int n) => HandleSelfPartyCancel(d, n);
+    // wrapper tương thích cho API xử lý đối phương hủy tổ đội legacy.
     public void 对方取消组队(byte[] d, int n) => HandleOtherPartyCancel(d, n);
+    // wrapper tương thích cho API gửi dữ liệu tổ đội legacy.
     public void 发送组队数据(string inviter, int result, int prompt, int rule, int flag) => SendPartyData(inviter, result, prompt, rule, flag);
+    // wrapper tương thích cho API xử lý lời mời tổ đội legacy.
     public void 发送组队(byte[] d, int n) => HandlePartyInvitePacket(d, n);
+    // wrapper tương thích cho API nhiệm vụ sư đồ nhánh hai legacy.
     public void 师徒任务2(int n, int n2, int n3) => HandleMentorTask2(n, n2, n3);
+    // wrapper tương thích cho API nhiệm vụ sư đồ nhánh ba legacy.
     public void 师徒任务3(int n, int n2, int n3) => HandleMentorTask3(n, n2, n3);
+    // wrapper tương thích cho API nhiệm vụ sư đồ nhánh bốn legacy.
     public void 师徒任务4(int n, int n2, int n3) => HandleMentorTask4(n, n2, n3);
+    // wrapper tương thích cho API nhiệm vụ sư đồ nhánh năm legacy.
     public void 师徒任务5(int n, int n2, int n3) => HandleMentorTask5(n, n2, n3);
+    // wrapper tương thích cho API luồng truyền âm server legacy.
     public void 狮吼功线程(object p) => xunServerShoutThread(p);
+    // wrapper tương thích cho API hiệu ứng biểu cảm chó con legacy.
     public static void 萌犬表情效果(Players p, int id, uint time, int state) => ApplyCuteDogEmoteEffect(p, id, time, state);
+    // wrapper tương thích cho API gửi packet biểu cảm chó con legacy.
     public void 萌犬表情数据包(int id) => SendCuteDogEmotePacket(id);
+    // wrapper tương thích cho API xử lý packet chat legacy.
     public void 说话(byte[] d, int n) => HandleChatPacket(d, n);
 
     // wrapper tương thích cho API PK legacy.
+    // wrapper tương thích cho API chuyển chế độ PVP legacy.
     public void 切换PK模式(int PK) => SetPvpModeCore(PK);
     // wrapper tương thích cho API phần thưởng lên cấp legacy.
     // Nghiệp vụ: Trao thưởng lên cấp cho nhân vật theo trạng thái gameplay.
@@ -84566,8 +84583,10 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
     // wrapper tương thích cho API áo choàng ngẫu nhiên legacy.
     public void 检测随机披风() => CheckRandomCapeCore();
     // wrapper tương thích cho API gia nhập bang hội legacy.
+    // wrapper tương thích cho API gia nhập môn phái legacy.
     public void 加入门派(byte[] packetData, int packetLength) => HandleJoinGuildCore(packetData, packetLength);
     // wrapper tương thích cho API xác nhận tạo bang hội legacy.
+    // wrapper tương thích cho API xác nhận tạo môn phái legacy.
     public void 创建门派确认(byte[] packetData, int packetLength) => HandleCreateGuildConfirmationCore(packetData, packetLength);
     // wrapper tương thích cho API quét vật phẩm theo thời hạn legacy.
     public void set时间物品() => SetTimedItemsCore();
@@ -84599,8 +84618,10 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
     public void 得到门徽(byte[] packetData, int packetLength) => HandleGuildBadgeQueryCore(packetData, packetLength);
     // wrapper tương thích cho API yêu cầu chiến bang legacy.
     // Nghiệp vụ: Gửi prompt phản hồi yêu cầu chiến bang hội.
+    // wrapper tương thích cho API thông báo đăng ký bang chiến legacy.
     public void 申请帮战提示(int id) => SendGuildWarRequestPromptCore(id);
     // wrapper tương thích cho API hủy yêu cầu chiến bang legacy.
+    // wrapper tương thích cho API thông báo hủy đăng ký bang chiến legacy.
     public void 申请取消帮战提示(int id) => SendGuildWarCancelPromptCore(id);
     // wrapper tương thích cho API ghép trận chiến bang legacy.
     public void 帮战配对成功公告提示(int id) => SendGuildWarMatchSuccessAnnouncementCore(id);

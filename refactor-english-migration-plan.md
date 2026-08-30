@@ -5464,3 +5464,8 @@ Exit criteria:
 - Scope: documented 21 existing Chinese compatibility wrappers for party, quest, training, auxiliary equipment and honor workflows.
 - Compatibility: wrappers remain one-way delegates to existing English implementations; packet payload/opcodes, SQL/schema, protocol commands and Lua exports are unchanged.
 - Verification: audited wrapper direction, overloads, comments and collision risk; paired Debug|x86 builds passed.
+### GS compatibility wrapper documentation batch II
+
+- Scope: documented 21 party, mentor, PVP and guild-war Chinese compatibility wrappers with Vietnamese business comments.
+- Compatibility: retained one-way delegation to existing English implementations; packet payload/opcodes, SQL/schema, protocol commands and Lua exports are unchanged.
+- Verification: audited comment placement, wrapper direction, overloads and collision risk; paired Debug|x86 builds passed.
