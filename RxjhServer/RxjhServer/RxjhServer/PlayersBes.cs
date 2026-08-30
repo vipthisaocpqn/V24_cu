@@ -17397,7 +17397,7 @@ public class PlayersBes : 气功属性
 			players.UpdateHealthManaSp();
 			players.UpdateSkillsAndStatus();
 			players.更新人物数据(players);
-			players.更新广播人物数据();
+			players.BroadcastPlayerData();
 			players.更新装备效果();
 		}
 	}

@@ -38602,7 +38602,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						players3.LoaiDanhHieuMonPhai = 6101;
 						players3.GetTitleType(1008001322, 1);
 						players3.更新人物数据(players3);
-						players3.更新广播人物数据();
+						players3.BroadcastPlayerData();
 					}
 				}
 				return;
@@ -38617,7 +38617,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						players2.LoaiDanhHieuMonPhai = 6001;
 						players2.GetTitleType(1008001323, 1);
 						players2.更新人物数据(players2);
-						players2.更新广播人物数据();
+						players2.BroadcastPlayerData();
 					}
 				}
 				return;
@@ -38632,7 +38632,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						players.LoaiDanhHieuMonPhai = 5901;
 						players.GetTitleType(1008001324, 1);
 						players.更新人物数据(players);
-						players.更新广播人物数据();
+						players.BroadcastPlayerData();
 					}
 				}
 				return;
@@ -38646,7 +38646,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						players4.LoaiDanhHieuMonPhai = 0;
 						players4.更新人物数据(players4);
-						players4.更新广播人物数据();
+						players4.BroadcastPlayerData();
 					}
 				}
 				return;
@@ -44304,7 +44304,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							value.DanhSachTrangThaiThem.TryAdd(1008002012, value10);
 							value.状态效果(BitConverter.GetBytes(1008002012), 1, 1500);
 							value.更新人物数据(value);
-							value.更新广播人物数据();
+							value.BroadcastPlayerData();
 							value.吃药时间 = DateTime.Now.AddSeconds(1.5);
 						}
 					}
@@ -46292,7 +46292,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						value2.DanhSachTrangThaiThem.TryAdd(1008002012, value14);
 						value2.状态效果(BitConverter.GetBytes(1008002012), 1, 1500);
 						value2.更新人物数据(value2);
-						value2.更新广播人物数据();
+							value2.BroadcastPlayerData();
 						value2.吃药时间 = DateTime.Now.AddSeconds(1.5);
 					}
 				}
@@ -48348,7 +48348,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					Playe.状态效果(BitConverter.GetBytes(1008001169), 1, 5000);
 					Playe.UpdateSkillsAndStatus();
 					Playe.更新人物数据(Playe);
-					Playe.更新广播人物数据();
+					Playe.BroadcastPlayerData();
 				}
 				num = 6;
 			}
@@ -48412,7 +48412,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					Playe.DanhSachTrangThaiThem.TryAdd(1008001170, value7);
 					Playe.状态效果(BitConverter.GetBytes(1008001170), 1, 3000);
 					Playe.更新人物数据(Playe);
-					Playe.更新广播人物数据();
+					Playe.BroadcastPlayerData();
 				}
 				num = 9;
 			}
@@ -48433,7 +48433,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							value16.TrangTron_ThemPhanTram_TanCong = 0.25;
 							value16.TrangTron_TangTheoPhanTram_PhongThu = 0.25;
 							value16.更新人物数据(value16);
-							value16.更新广播人物数据();
+							value16.BroadcastPlayerData();
 							value16.UpdateSkillsAndStatus();
 							num = 10;
 						}
@@ -48484,7 +48484,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							value17.DanhSachTrangThaiThem.TryAdd(1008001176, value10);
 							value17.状态效果(BitConverter.GetBytes(1008001176), 1, 10000);
 							value17.更新人物数据(value17);
-							value17.更新广播人物数据();
+							value17.BroadcastPlayerData();
 							value17.UpdateHealthManaSp();
 						}
 					}
@@ -48753,7 +48753,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 									value17.TrangTron_ThemPhanTram_TanCong = 0.25;
 									value17.TrangTron_TangTheoPhanTram_PhongThu = 0.25;
 									value17.更新人物数据(value17);
-									value17.更新广播人物数据();
+							value17.BroadcastPlayerData();
 									value17.UpdateSkillsAndStatus();
 								}
 							}
@@ -48857,7 +48857,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						Playe.ThangHienTai_ThemPhanTram_TanCong = 0.07;
 						Playe.ThangHienTai_TangTheoPhanTram_PhongThu = 0.07;
 						Playe.更新人物数据(Playe);
-						Playe.更新广播人物数据();
+						Playe.BroadcastPlayerData();
 						Playe.UpdateSkillsAndStatus();
 					}
 				}

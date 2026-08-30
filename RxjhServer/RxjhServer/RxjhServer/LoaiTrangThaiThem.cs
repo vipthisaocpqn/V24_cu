@@ -1719,7 +1719,7 @@ public class LoaiTrangThaiThem : IDisposable
 					case 1008002012:
 						Play.DanhSachTrangThaiThem.TryRemove(FLD_PID, out value);
 						Play.更新人物数据(Play);
-						Play.更新广播人物数据();
+							Play.BroadcastPlayerData();
 						Dispose();
 						return;
 					case 1008001814:
@@ -1747,7 +1747,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateHealthManaSp();
 						Play.UpdateSkillsAndStatus();
 						Play.更新人物数据(Play);
-						Play.更新广播人物数据();
+							Play.BroadcastPlayerData();
 						break;
 					case 1000000891:
 					case 1000000892:
@@ -1888,7 +1888,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateHealthManaSp();
 						Play.UpdateSkillsAndStatus();
 						Play.更新人物数据(Play);
-						Play.更新广播人物数据();
+						Play.BroadcastPlayerData();
 						Play.更新装备效果();
 						break;
 					case 1008002385:
@@ -1931,7 +1931,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.UpdateHealthManaSp();
 						Play.UpdateSkillsAndStatus();
 						Play.更新人物数据(Play);
-						Play.更新广播人物数据();
+						Play.BroadcastPlayerData();
 						Play.更新装备效果();
 						break;
 					}

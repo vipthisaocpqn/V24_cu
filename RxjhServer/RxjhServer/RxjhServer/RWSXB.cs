@@ -1233,7 +1233,7 @@ public class xWSXB : Form
 					players.TrangBiDaMacTrongO[i].物品_byte = new byte[60];
 				}
 				players.UpdatePlayerData(players);
-				players.更新广播人物数据();
+			players.BroadcastPlayerData();
 				players.更新装备效果();
 				players.CalculateCharacterEquipmentData();
 				players.UpdateSkillsAndStatus();
