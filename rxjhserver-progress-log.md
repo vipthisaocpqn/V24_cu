@@ -2645,3 +2645,4 @@ GS player status packet API canonicalization I: canonicalized the high-fanout `P
 GS player status caller migration II: migrated 330 internal `Players` callers to `ApplyStatusEffect`; Chinese residue is declaration-only and paired builds passed.
 GS extended status packet API canonicalization I: canonicalized `ApplyNewStatusEffect` and migrated two callers; retained `状态效果New` wrapper and preserved opcode/payload; paired builds passed.
 GS NPC reward calculation API canonicalization I: canonicalized four NPC reward methods and migrated `DistributeDeathRewards`; Chinese wrappers retained and reward formulas preserved; paired builds passed.
+GS NPC damage dealer API canonicalization I: canonicalized `FindTopDamageDealer` and migrated two callers; retained Chinese wrapper and preserved damage/party behavior; paired builds passed.

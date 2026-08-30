@@ -2729,7 +2729,7 @@ public class NpcClass : IDisposable
 		}
 		try
 		{
-			Players players = 取最大攻击伤害者();
+			Players players = FindTopDamageDealer();
 			if (players != null)
 			{
 				value = players;
@@ -2867,7 +2867,8 @@ public class NpcClass : IDisposable
 		}
 	}
 
-	public Players 取最大攻击伤害者()
+	// Nghiệp vụ: tìm người chơi gây tổng sát thương cao nhất lên NPC.
+	public Players FindTopDamageDealer()
 	{
 		int num = 0;
 		Players result = null;
@@ -2916,6 +2917,9 @@ public class NpcClass : IDisposable
 		}
 		return result;
 	}
+
+	// wrapper tương thích cho caller legacy tìm người gây sát thương cao nhất.
+	public Players 取最大攻击伤害者() => FindTopDamageDealer();
 
 	// Nghiệp vụ: tính lượng kinh nghiệm người chơi nhận khi hạ NPC.
 	public double CalculateExperienceReward()

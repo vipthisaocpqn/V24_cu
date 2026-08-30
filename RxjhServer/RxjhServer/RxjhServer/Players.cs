@@ -49133,7 +49133,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					if (npc.FLD_BOSS == 1)
 					{
-						npc.取最大攻击伤害者()?.攻击BOSS特效();
+								npc.FindTopDamageDealer()?.攻击BOSS特效();
 					}
 				}
 			}

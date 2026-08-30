@@ -3106,3 +3106,4 @@ GS player status packet API canonicalization I: canonicalized `Players.ApplyStat
 GS player status caller migration II: migrated 330 callers to `ApplyStatusEffect`; preserved Chinese wrapper, opcode 34560, payload/order/offsets, SQL/schema and Lua surfaces.
 GS extended status packet API canonicalization I: canonicalized `Players.ApplyNewStatusEffect` and migrated two callers; preserved `状态效果New`, opcode 35328, payload/order/offsets, SQL/schema and Lua surfaces.
 GS NPC reward calculation API canonicalization I: canonicalized four NPC reward methods and migrated reward distribution callers; preserved Chinese wrappers, formulas, random ranges, SQL/schema, protocol and Lua surfaces.
+GS NPC damage dealer API canonicalization I: canonicalized `FindTopDamageDealer` and migrated two callers; preserved Chinese wrapper, damage aggregation, packet behavior, SQL/schema and Lua surfaces.

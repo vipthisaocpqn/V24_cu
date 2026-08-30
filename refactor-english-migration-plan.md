@@ -5319,3 +5319,8 @@ Exit criteria:
 - Scope: canonicalized four NPC reward methods as `CalculateExperienceReward`, `CalculateMoneyReward`, `CalculateTrainingReward` and `CalculateAscensionTrainingReward`; migrated `DistributeDeathRewards` callers.
 - Compatibility: retained Chinese reward methods as one-way `wrapper tương thích`; reward formulas, random ranges, item/gameplay data and persistence behavior remain unchanged.
 - Verification: method placement, recursion, caller and paired Debug|x86 builds passed.
+### GS NPC damage dealer API canonicalization I
+
+- Scope: canonicalized `FindTopDamageDealer` and migrated two internal callers in NPC death/combat flows.
+- Compatibility: retained `取最大攻击伤害者` as a one-way `wrapper tương thích`; damage aggregation, party calculation and combat effects remain unchanged.
+- Verification: caller, recursion, collision and paired Debug|x86 builds passed.
