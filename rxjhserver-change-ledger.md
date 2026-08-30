@@ -3167,3 +3167,4 @@ GS/LoginServer login-IP API alignment corrective fix: migrated the GS stored-pro
 GS DB audit-log API caller canonicalization I: migrated guild emblem, drop, first-drop, box-opening, guild-war bet and role/mail callers to English canonical APIs; preserved Chinese wrappers and all SQL/protocol surfaces.
 GS Extreme Arena ranking model canonicalization I: added English ranking properties and migrated model consumers; preserved Chinese compatibility accessors, property types and packet field order/widths.
 GS robot-market model canonicalization I: added English canonical robot-sale price/quantity properties and migrated callers; preserved DB column names, item attributes, pricing semantics and Chinese wrappers.
+GS event-ranking state canonicalization I: moved 10 event-ranking fields to English backing state; preserved Chinese compatibility accessors, event values and protocol consumers.

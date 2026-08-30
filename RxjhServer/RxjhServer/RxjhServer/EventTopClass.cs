@@ -3,42 +3,55 @@ namespace xxjhServer;
 public class EventTopClass
 {
 	// Nghiệp vụ: định danh nhân vật trên toàn bộ server.
-	public int GlobalCharacterId { get => 全服ID; set => 全服ID = value; }
+	public int GlobalCharacterId { get => _globalCharacterId; set => _globalCharacterId = value; }
 	// Nghiệp vụ: lưu tên nhân vật trong bảng xếp hạng sự kiện.
-	public string CharacterName { get => 人物名; set => 人物名 = value; }
+	public string CharacterName { get => _characterName; set => _characterName = value; }
 	// Nghiệp vụ: lưu tên bang hội của nhân vật.
-	public string GuildName { get => 帮派; set => 帮派 = value; }
+	public string GuildName { get => _guildName; set => _guildName = value; }
 	// Nghiệp vụ: lưu phe/phái của nhân vật.
-	public int Faction { get => 势力; set => 势力 = value; }
+	public int Faction { get => _faction; set => _faction = value; }
 	// Nghiệp vụ: lưu cấp độ nhân vật.
-	public int Level { get => 等级; set => 等级 = value; }
+	public int Level { get => _level; set => _level = value; }
 	// Nghiệp vụ: lưu số quái vật nhân vật đã hạ.
-	public int KillCount { get => 杀人数; set => 杀人数 = value; }
+	public int KillCount { get => _killCount; set => _killCount = value; }
 	// Nghiệp vụ: lưu số lần nhân vật bị hạ.
-	public int DeathCount { get => 死亡数; set => 死亡数 = value; }
+	public int DeathCount { get => _deathCount; set => _deathCount = value; }
 	// Nghiệp vụ: lưu nghề nghiệp nhân vật.
-	public int Job { get => 职业; set => 职业 = value; }
+	public int Job { get => _job; set => _job = value; }
 	// Nghiệp vụ: lưu điểm hạ quái của nhân vật.
-	public int MonsterKillScore { get => 玩家杀怪分数; set => 玩家杀怪分数 = value; }
+	public int MonsterKillScore { get => _monsterKillScore; set => _monsterKillScore = value; }
 	// Nghiệp vụ: lưu điểm hạ người chơi của nhân vật.
-	public int PlayerKillScore { get => 玩家杀人分数; set => 玩家杀人分数 = value; }
-	public int 全服ID;
+	public int PlayerKillScore { get => _playerKillScore; set => _playerKillScore = value; }
 
-	public string 人物名;
+	private int _globalCharacterId;
+	private string _characterName;
+	private string _guildName;
+	private int _faction;
+	private int _level;
+	private int _killCount;
+	private int _deathCount;
+	private int _job;
+	private int _monsterKillScore;
+	private int _playerKillScore;
 
-	public string 帮派;
-
-	public int 势力;
-
-	public int 等级;
-
-	public int 杀人数;
-
-	public int 死亡数;
-
-	public int 职业;
-
-	public int 玩家杀怪分数;
-
-	public int 玩家杀人分数;
+	// wrapper tương thích cho field ID nhân vật legacy.
+	public int 全服ID { get => GlobalCharacterId; set => GlobalCharacterId = value; }
+	// wrapper tương thích cho tên nhân vật legacy.
+	public string 人物名 { get => CharacterName; set => CharacterName = value; }
+	// wrapper tương thích cho tên bang hội legacy.
+	public string 帮派 { get => GuildName; set => GuildName = value; }
+	// wrapper tương thích cho phe/phái legacy.
+	public int 势力 { get => Faction; set => Faction = value; }
+	// wrapper tương thích cho cấp độ legacy.
+	public int 等级 { get => Level; set => Level = value; }
+	// wrapper tương thích cho số hạ gục legacy.
+	public int 杀人数 { get => KillCount; set => KillCount = value; }
+	// wrapper tương thích cho số lần bị hạ legacy.
+	public int 死亡数 { get => DeathCount; set => DeathCount = value; }
+	// wrapper tương thích cho nghề nghiệp legacy.
+	public int 职业 { get => Job; set => Job = value; }
+	// wrapper tương thích cho điểm hạ quái legacy.
+	public int 玩家杀怪分数 { get => MonsterKillScore; set => MonsterKillScore = value; }
+	// wrapper tương thích cho điểm hạ người chơi legacy.
+	public int 玩家杀人分数 { get => PlayerKillScore; set => PlayerKillScore = value; }
 }
