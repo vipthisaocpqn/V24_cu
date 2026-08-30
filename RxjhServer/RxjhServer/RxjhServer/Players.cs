@@ -11472,9 +11472,10 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
 	// Wrapper tương thích: gửi thông báo triệu hồi thú cưng.
 	// Nghiệp vụ: gửi prompt triệu hồi linh thú tới client.
-	public void SendSummonPrompt(int state, int promptId) { 召唤提示(state, promptId); }
+	public void SendSummonPrompt(int state, int promptId) { SendSummonPromptCore(state, promptId); }
 
-	public void 召唤提示(int kg, int id)
+	// Nghiệp vụ: đóng gói và gửi prompt triệu hồi linh thú tới client.
+	private void SendSummonPromptCore(int kg, int id)
 	{
 		byte[] array = Converter.hexStringToByte("AA5512000A005110050000000000030000000000000055AA");
 		Buffer.BlockCopy(BitConverter.GetBytes(kg), 0, array, 10, 1);
@@ -11486,11 +11487,15 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 	}
 
+	// wrapper tương thích cho API prompt triệu hồi linh thú legacy.
+	public void 召唤提示(int kg, int id) => SendSummonPromptCore(kg, id);
+
 	// Wrapper tương thích: gửi thông báo đặt tên thú cưng.
 	// Nghiệp vụ: gửi prompt đặt tên cho linh thú.
-	public void SendPetNamingPrompt(int promptId) { 起名提示(promptId); }
+	public void SendPetNamingPrompt(int promptId) { SendPetNamingPromptCore(promptId); }
 
-	public void 起名提示(int id)
+	// Nghiệp vụ: đóng gói và gửi prompt đặt tên linh thú tới client.
+	private void SendPetNamingPromptCore(int id)
 	{
 		using 发包类 发包类 = new 发包类();
 		发包类.Write4(id);
@@ -11500,6 +11505,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			base.Client.SendPacket(发包类, 22288, base.ID_ToanServerCuaNhanVat);
 		}
 	}
+
+	// wrapper tương thích cho API prompt đặt tên linh thú legacy.
+	public void 起名提示(int id) => SendPetNamingPromptCore(id);
 
 	// Wrapper tương thích: gửi thông báo hành động thú cưng.
 	// Nghiệp vụ: gửi hành động linh thú tới client và nhóm.

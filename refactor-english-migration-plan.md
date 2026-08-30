@@ -4419,3 +4419,9 @@ Exit criteria:
 - Scope: changed 9 English handlers to call their existing English task/crafting/pet targets directly, removing unnecessary runtime hops through Chinese wrappers.
 - Compatibility: Chinese dispatcher wrappers, packet signatures, payloads, opcodes, protocol strings, SQL/schema and Lua/reflection surfaces remain unchanged.
 - Verification: target mapping, overload, recursion and substring collision audits passed; paired `Debug|x86` builds passed with zero errors.
+
+### GS pet prompt implementation migration I
+
+- Scope: moved the summon and pet-naming prompt bodies behind `SendSummonPromptCore` and `SendPetNamingPromptCore`; English entrypoints now call Core directly.
+- Compatibility: `召唤提示` and `起名提示` remain one-way `wrapper tương thích`; packet bytes, opcode 22288, lengths, SQL/schema and Lua/reflection surfaces remain unchanged.
+- Verification: wrapper direction, recursion, overload and packet-literal audits passed; paired `Debug|x86` builds passed with zero errors.
