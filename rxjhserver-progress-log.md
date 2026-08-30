@@ -2743,3 +2743,4 @@ GS party workflow caller canonicalization I: migrated 20 party/UI callers to doc
 GS party and auto-play support caller canonicalization II: migrated 22 refresh, assist cleanup, mentor-request and auto-sell callers to documented English APIs; paired GS/LS Debug|x86 builds passed.
 GS nearby-player refresh caller canonicalization I: migrated 20 internal Players callers to RefreshNearbyPlayers; retained implementation/wrapper references and paired GS/LS Debug|x86 builds passed.
 GS NPC and ground-item refresh caller canonicalization I: added documented English bridges and migrated 20 internal callers; preserved refresh ordering and paired GS/LS Debug|x86 builds passed.
+GS map-leave and mentor-support caller canonicalization I: added LeaveCurrentMap and migrated 23 map, mentor and assist callers; preserved Chinese wrappers and paired GS/LS Debug|x86 builds passed.

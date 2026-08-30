@@ -13256,7 +13256,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					读帮派数据();
 					InitializeEquippedItems();
-					移动离开当前地图(base.NhanVatToaDo_BanDo);
+					LeaveCurrentMap(base.NhanVatToaDo_BanDo);
 					RefreshNearbyPlayers();
 					break;
 				}
@@ -13335,7 +13335,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							Buffer.BlockCopy(BitConverter.GetBytes(4), 0, array4, 27, 1);
 							发送帮派消息(text3, array4, array4.Length);
 							value.InitializeEquippedItems();
-							value.移动离开当前地图(value.NhanVatToaDo_BanDo);
+							value.LeaveCurrentMap(value.NhanVatToaDo_BanDo);
 							value.RefreshNearbyPlayers();
 						}
 					}
@@ -13348,7 +13348,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					Buffer.BlockCopy(BitConverter.GetBytes(4), 0, array4, 27, 1);
 					发送帮派消息(text3, array4, array4.Length);
 					InitializeEquippedItems();
-					移动离开当前地图(base.NhanVatToaDo_BanDo);
+					LeaveCurrentMap(base.NhanVatToaDo_BanDo);
 					RefreshNearbyPlayers();
 				}
 				break;
@@ -13385,7 +13385,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							players.读帮派数据();
 							players.InitializeEquippedItems();
-							players.移动离开当前地图(base.NhanVatToaDo_BanDo);
+							players.LeaveCurrentMap(base.NhanVatToaDo_BanDo);
 							players.RefreshNearbyPlayers();
 						}
 					}
@@ -36275,7 +36275,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.UserName = text;
 				xemoveItem(BitConverter.ToInt32(array2, 0), 1);
 				InitializeEquippedItems();
-				移动离开当前地图(base.NhanVatToaDo_BanDo);
+							LeaveCurrentMap(base.NhanVatToaDo_BanDo);
 				RefreshNearbyPlayers();
 				SendSystemMessage("换名成功,请重新上线。");
 				UpdatePlayerData(this);
@@ -70923,7 +70923,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				flag = true;
 			}
 			num = 1;
-			移动离开当前地图(map);
+			LeaveCurrentMap(map);
 			DanhSachTanCongQuaiVat.Clear();
 			num = 2;
 			byte[] array = Converter.hexStringToByte("AA5522005C0079001C000000000000000000000070410000C64465000000000000000000000055AA");
@@ -71151,7 +71151,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			num = 4;
 			StopAutoAttack();
 			num = 5;
-			移动离开当前地图(map);
+			LeaveCurrentMap(map);
 			DanhSachTanCongQuaiVat.Clear();
 			num = 6;
 			byte[] array = Converter.hexStringToByte("AA5522005C0079001C000000000000000000000070410000C64465000000000000000000000055AA");
@@ -71412,7 +71412,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				StopAutoAttack();
 				StopAutoCoordinate();
-				移动离开当前地图(map);
+				LeaveCurrentMap(map);
 				DanhSachTanCongQuaiVat.Clear();
 				num = 2;
 				byte[] array2 = Converter.hexStringToByte("AA552200470179001C00000000000080DFC300007041008010C411A40000000000000100000055AA");
@@ -76254,7 +76254,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
 	public void 发送移动数据包(float X, float Y, float Z, int map)
 	{
-		移动离开当前地图(map);
+		LeaveCurrentMap(map);
 		base.NhanVatToaDo_X = X;
 		base.NhanVatToaDo_Y = Y;
 		base.NhanVatToaDo_Z = Z;
@@ -77037,7 +77037,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					players.SendSystemMessage("元宝不够了,拜师收徒备需花费" + World.SoLuongYeuCauDeNhanSuPhu + "元宝。");
 					base.FLD_SuDoTamThoi = "";
 					players.FLD_SuDoTamThoi = "";
-					师徒请求接受(513, "");
+					AcceptMentorRequest(513, "");
 					players.AcceptMentorRequest(513, base.UserName);
 					return;
 				}
@@ -77049,7 +77049,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					players.SendSystemMessage("钻石不够了,拜师收徒需花费" + World.SoLuongYeuCauDeNhanSuPhu + "钻石。");
 					base.FLD_SuDoTamThoi = "";
 					players.FLD_SuDoTamThoi = "";
-					师徒请求接受(513, "");
+					AcceptMentorRequest(513, "");
 					players.AcceptMentorRequest(513, base.UserName);
 					return;
 				}
@@ -77061,7 +77061,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					players.SendSystemMessage("游戏币不够了,拜师收徒需花费" + World.SoLuongYeuCauDeNhanSuPhu + "两。");
 					base.FLD_SuDoTamThoi = "";
 					players.FLD_SuDoTamThoi = "";
-					师徒请求接受(513, "");
+					AcceptMentorRequest(513, "");
 					players.AcceptMentorRequest(513, base.UserName);
 					return;
 				}
@@ -77103,7 +77103,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						DuLieuDeTu[num4].STWG1 = 0;
 						DuLieuDeTu[num4].STWG2 = 0;
 						DuLieuDeTu[num4].STWG3 = 0;
-						师徒请求接受(257, string.Empty);
+						AcceptMentorRequest(257, string.Empty);
 						players.AcceptMentorRequest(769, players.FLD_SuDoTamThoi);
 						players.SendSystemMessage("拜师成功,您的师傅是" + players.FLD_SuDoTamThoi, 9, "恭喜");
 						players.徒弟更新师徒系统();
@@ -77116,7 +77116,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				case 2:
 					base.FLD_SuDoTamThoi = "";
 					players.FLD_SuDoTamThoi = "";
-					师徒请求接受(513, "");
+					AcceptMentorRequest(513, "");
 						players.AcceptMentorRequest(513, base.UserName);
 					break;
 				}
@@ -77165,7 +77165,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				case 2:
 					base.FLD_SuDoTamThoi = "";
 					players.FLD_SuDoTamThoi = "";
-					师徒请求接受(514, "");
+					AcceptMentorRequest(514, "");
 					players.AcceptMentorRequest(514, base.UserName);
 					break;
 				}
@@ -78104,7 +78104,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				势力战系统.发送势力战关闭消息旧(this);
 			}
 			int num = base.NhanVatToaDo_BanDo;
-			移动离开当前地图(Tomap);
+			LeaveCurrentMap(Tomap);
 			DanhSachTanCongQuaiVat.Clear();
 			byte[] array = Converter.hexStringToByte("AA5522005C0079001C00000000000060D1C5000070410000D0412D010000000000000000000055AA");
 			base.NhanVatToaDo_X = x;
@@ -78164,7 +78164,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	{
 		try
 		{
-			清空辅助状态();
+			ClearAssistStatus();
 			Thread.Sleep(1000);
 			base.Client.IsOnline = false;
                         base.Client.IsServerSwitching = true;
@@ -83575,7 +83575,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					num = 7;
 					xxjhClass.JoinGuild(base.UserName, World.假人帮派数据一[1], base.Player_Level, World.MaPhanKhu, base.Player_Job);
 					读帮派数据();
-					移动离开当前地图(base.NhanVatToaDo_BanDo);
+					LeaveCurrentMap(base.NhanVatToaDo_BanDo);
 					RefreshNearbyPlayers();
 				}
 				num = 8;
@@ -83584,7 +83584,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					num = 9;
 					xxjhClass.JoinGuild(base.UserName, World.假人帮派数据二[1], base.Player_Level, World.MaPhanKhu, base.Player_Job);
 					读帮派数据();
-					移动离开当前地图(base.NhanVatToaDo_BanDo);
+					LeaveCurrentMap(base.NhanVatToaDo_BanDo);
 					RefreshNearbyPlayers();
 				}
 				num = 10;
@@ -83592,7 +83592,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					xxjhClass.JoinGuild(base.UserName, World.假人帮派数据三[1], base.Player_Level, World.MaPhanKhu, base.Player_Job);
 					读帮派数据();
-					移动离开当前地图(base.NhanVatToaDo_BanDo);
+					LeaveCurrentMap(base.NhanVatToaDo_BanDo);
 					RefreshNearbyPlayers();
 				}
 				num = 11;
@@ -83600,7 +83600,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					xxjhClass.JoinGuild(base.UserName, World.假人帮派数据四[1], base.Player_Level, World.MaPhanKhu, base.Player_Job);
 					读帮派数据();
-					移动离开当前地图(base.NhanVatToaDo_BanDo);
+					LeaveCurrentMap(base.NhanVatToaDo_BanDo);
 					RefreshNearbyPlayers();
 				}
 				num = 12;
@@ -83608,7 +83608,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					xxjhClass.JoinGuild(base.UserName, World.假人帮派数据五[1], base.Player_Level, World.MaPhanKhu, base.Player_Job);
 					读帮派数据();
-					移动离开当前地图(base.NhanVatToaDo_BanDo);
+					LeaveCurrentMap(base.NhanVatToaDo_BanDo);
 					RefreshNearbyPlayers();
 				}
 			}
@@ -84641,6 +84641,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
     // Nghiệp vụ: cập nhật các vật phẩm đang nằm trên mặt đất trong phạm vi hiển thị.
     public void RefreshNearbyGroundItems() => 获取复查范围地面物品();
+
+    // Nghiệp vụ: đưa nhân vật rời bản đồ hiện tại và cập nhật trạng thái chuyển bản đồ.
+    public void LeaveCurrentMap(int targetMap) => 移动离开当前地图(targetMap);
 
     public void MoveCharacter(float x, float y, float z, int map) => 移动(x, y, z, map);
     // Nghiệp vụ: nạp dữ liệu chiến tranh môn phái vào trạng thái nhân vật.

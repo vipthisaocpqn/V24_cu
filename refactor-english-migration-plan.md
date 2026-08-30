@@ -5835,3 +5835,9 @@ Exit criteria:
 - Scope: added Vietnamese-documented `RefreshNearbyNpcs` and `RefreshNearbyGroundItems` bridges and migrated 20 internal callers.
 - Compatibility: preserved refresh ordering, Chinese implementations, legacy wrapper direction and all SQL/schema, protocol command, packet and Lua surfaces.
 - Verification: audited exact caller counts (12 NPC, 8 ground-item), implementation recursion, overload/collision risks and paired Debug|x86 builds.
+
+### GS map-leave and mentor-support caller canonicalization I
+
+- Scope: added the Vietnamese-documented `LeaveCurrentMap` bridge and migrated 23 callers across map leave, mentor-request acceptance and assist-state cleanup workflows.
+- Compatibility: preserved Chinese implementations and `wrapper tương thích`, map IDs, mentor request IDs/names, state cleanup order and all SQL/schema, protocol command, packet and Lua surfaces.
+- Verification: audited caller counts, overload/signature matching, wrapper direction, recursion, substring collisions and paired Debug|x86 builds.
