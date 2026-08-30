@@ -5329,3 +5329,8 @@ Exit criteria:
 - Scope: canonicalized the three-argument NPC `DropItem` implementation and preserved its legacy entrypoint.
 - Compatibility: retained `掉出物品` as a one-way `wrapper tương thích`; drop data, item IDs, packet generation and persistence behavior remain unchanged.
 - Verification: signature, wrapper direction and paired Debug|x86 builds passed; internal caller migration remains queued for a line-safe patch.
+### GS NPC drop caller migration I
+
+- Scope: migrated six internal `NpcClass` drop callers to the canonical `DropItem` method.
+- Compatibility: retained `掉出物品` as the declaration-only `wrapper tương thích`; item drop data, packet generation and persistence behavior remain unchanged.
+- Verification: caller residue, overload/collision, recursion and paired Debug|x86 builds passed.

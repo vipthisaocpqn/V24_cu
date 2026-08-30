@@ -3108,3 +3108,4 @@ GS extended status packet API canonicalization I: canonicalized `Players.ApplyNe
 GS NPC reward calculation API canonicalization I: canonicalized four NPC reward methods and migrated reward distribution callers; preserved Chinese wrappers, formulas, random ranges, SQL/schema, protocol and Lua surfaces.
 GS NPC damage dealer API canonicalization I: canonicalized `FindTopDamageDealer` and migrated two callers; preserved Chinese wrapper, damage aggregation, packet behavior, SQL/schema and Lua surfaces.
 GS NPC drop API canonicalization I: canonicalized three-argument `DropItem`; preserved `掉出物品`, drop data, item IDs, packet generation, SQL/schema and Lua surfaces.
+GS NPC drop caller migration I: migrated six `NpcClass` drop callers to `DropItem`; preserved Chinese wrapper, item/drop payload behavior, SQL/schema and Lua surfaces.

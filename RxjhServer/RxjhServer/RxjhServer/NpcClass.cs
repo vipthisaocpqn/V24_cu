@@ -4105,7 +4105,7 @@ public class NpcClass : IDisposable
 					暴物品到背包(yxqname, item);
 					break;
 				default:
-					掉出物品(item, yxqname, xNG.Next(0, 22));
+					DropItem(item, yxqname, xNG.Next(0, 22));
 					break;
 				}
 			}
@@ -4125,7 +4125,7 @@ public class NpcClass : IDisposable
 			DropClass dropClass = DropClass.获得高手怪持有物品(xxjh_Map, FLD_PID);
 			if (dropClass != null)
 			{
-				掉出物品(dropClass, yxqname, 0);
+				DropItem(dropClass, yxqname, 0);
 			}
 		}
 		catch (Exception ex)
@@ -4142,7 +4142,7 @@ public class NpcClass : IDisposable
 			DropClass dropClass = DropClass.获得BOSS持有物品(xxjh_Map, FLD_PID);
 			if (dropClass != null)
 			{
-				掉出物品(dropClass, yxqname, 0);
+				DropItem(dropClass, yxqname, 0);
 			}
 		}
 		catch (Exception ex)
@@ -4301,7 +4301,7 @@ public class NpcClass : IDisposable
 					暴物品到背包(yxqname, item);
 					break;
 				default:
-					掉出物品(item, yxqname, 0);
+					DropItem(item, yxqname, 0);
 					break;
 				}
 			}
@@ -4526,7 +4526,7 @@ public class NpcClass : IDisposable
 				暴物品到背包(yxqname, drop);
 				break;
 			default:
-				掉出物品(drop, yxqname, 0);
+				DropItem(drop, yxqname, 0);
 				break;
 			}
 		}

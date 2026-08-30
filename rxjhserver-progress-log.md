@@ -2647,3 +2647,4 @@ GS extended status packet API canonicalization I: canonicalized `ApplyNewStatusE
 GS NPC reward calculation API canonicalization I: canonicalized four NPC reward methods and migrated `DistributeDeathRewards`; Chinese wrappers retained and reward formulas preserved; paired builds passed.
 GS NPC damage dealer API canonicalization I: canonicalized `FindTopDamageDealer` and migrated two callers; retained Chinese wrapper and preserved damage/party behavior; paired builds passed.
 GS NPC drop API canonicalization I: canonicalized the three-argument `DropItem` implementation; retained `掉出物品` wrapper and preserved drop/packet/DB behavior; paired builds passed.
+GS NPC drop caller migration I: migrated six internal `NpcClass` callers to `DropItem`; Chinese residue is wrapper-only and paired builds passed.
