@@ -2752,3 +2752,4 @@ GS equipment-set item selection caller canonicalization I: added GetSetItemIdFor
 GS combat-state safety caller canonicalization I: added IsPoisonBlockedInSafeZone and UpdateStealthState, migrating 40 callers; paired GS/LS Debug|x86 builds passed.
 GS party packet caller canonicalization I: migrated 20 callers to SendPartyData; preserved party packet values and paired GS/LS Debug|x86 builds passed.
 GS movement-speed state caller canonicalization I: added UpdateMovementSpeed and migrated 20 callers; preserved state calculation and paired GS/LS Debug|x86 builds passed.
+GS movement-speed and party-state caller canonicalization II: migrated 20 additional callers (15 speed, 5 party); paired GS/LS Debug|x86 builds passed.

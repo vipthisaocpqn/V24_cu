@@ -5889,3 +5889,9 @@ Exit criteria:
 - Scope: added the Vietnamese-documented `UpdateMovementSpeed` bridge and migrated 20 callers of the no-argument movement-speed state update.
 - Compatibility: preserved movement-speed calculation, equipment/effect state and Chinese implementation/wrapper; no SQL/schema, protocol command, packet payload/opcode or Lua changes.
 - Verification: audited no-argument signature, caller count, recursion, collision risks and paired Debug|x86 builds.
+
+### GS movement-speed and party-state caller canonicalization II
+
+- Scope: migrated 20 additional callers: 15 movement-speed updates to `UpdateMovementSpeed` and 5 party packets to `SendPartyData`.
+- Compatibility: preserved movement/effect state, party packet arguments and ordering, Chinese implementations/wrappers, and all SQL/schema, protocol, packet and Lua surfaces.
+- Verification: audited exact 20-line diff, signatures, wrapper direction, recursion, overload/collision risks and paired Debug|x86 builds.

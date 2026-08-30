@@ -71098,7 +71098,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						ApplyStatusEffect(BitConverter.GetBytes(1001202), 1, 300000);
 						行走状态(BitConverter.GetBytes(1001202), 9);
 						num = 23;
-						更新移动速度();
+						UpdateMovementSpeed();
 					}
 					break;
 				}
@@ -71229,7 +71229,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						ApplyStatusEffect(BitConverter.GetBytes(601101), 1, 300000);
 						行走状态(BitConverter.GetBytes(601101), 2);
 						num = 9;
-						更新移动速度();
+						UpdateMovementSpeed();
 					}
 					break;
 				case 3:
@@ -71241,7 +71241,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						ApplyStatusEffect(BitConverter.GetBytes(601102), 1, 300000);
 						行走状态(BitConverter.GetBytes(601102), 3);
 						num = 10;
-						更新移动速度();
+						UpdateMovementSpeed();
 					}
 					break;
 				case 5:
@@ -71253,7 +71253,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						ApplyStatusEffect(BitConverter.GetBytes(601103), 1, 300000);
 						行走状态(BitConverter.GetBytes(601103), 5);
 						num = 11;
-						更新移动速度();
+						UpdateMovementSpeed();
 					}
 					break;
 				case 6:
@@ -71268,7 +71268,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						行走状态id = 6;
 						ApplyStatusEffect(BitConverter.GetBytes(1001101), 1, 300000);
 						行走状态(BitConverter.GetBytes(1001101), 6);
-						更新移动速度();
+						UpdateMovementSpeed();
 					}
 					break;
 				case 7:
@@ -71283,7 +71283,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						行走状态id = 7;
 						ApplyStatusEffect(BitConverter.GetBytes(1001102), 1, 300000);
 						行走状态(BitConverter.GetBytes(1001102), 7);
-						更新移动速度();
+						UpdateMovementSpeed();
 					}
 					break;
 				case 8:
@@ -71298,7 +71298,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						行走状态id = 8;
 						ApplyStatusEffect(BitConverter.GetBytes(1001201), 1, 300000);
 						行走状态(BitConverter.GetBytes(1001201), 8);
-						更新移动速度();
+						UpdateMovementSpeed();
 					}
 					break;
 				case 9:
@@ -71313,7 +71313,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						行走状态id = 9;
 						ApplyStatusEffect(BitConverter.GetBytes(1001202), 1, 300000);
 						行走状态(BitConverter.GetBytes(1001202), 9);
-						更新移动速度();
+						UpdateMovementSpeed();
 					}
 					break;
 				}
@@ -71530,7 +71530,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							ApplyStatusEffect(BitConverter.GetBytes(601101), 1, 300000);
 							行走状态(BitConverter.GetBytes(601101), 2);
 							num = 9;
-							更新移动速度();
+							UpdateMovementSpeed();
 						}
 						break;
 					case 3:
@@ -71542,7 +71542,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							ApplyStatusEffect(BitConverter.GetBytes(601102), 1, 300000);
 							行走状态(BitConverter.GetBytes(601102), 3);
 							num = 10;
-							更新移动速度();
+							UpdateMovementSpeed();
 						}
 						break;
 					case 5:
@@ -71554,7 +71554,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							ApplyStatusEffect(BitConverter.GetBytes(601103), 1, 300000);
 							行走状态(BitConverter.GetBytes(601103), 5);
 							num = 11;
-							更新移动速度();
+							UpdateMovementSpeed();
 						}
 						break;
 					case 6:
@@ -71569,7 +71569,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							行走状态id = 6;
 							ApplyStatusEffect(BitConverter.GetBytes(1001101), 1, 300000);
 							行走状态(BitConverter.GetBytes(1001101), 6);
-							更新移动速度();
+							UpdateMovementSpeed();
 						}
 						break;
 					case 7:
@@ -71584,7 +71584,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							行走状态id = 7;
 							ApplyStatusEffect(BitConverter.GetBytes(1001102), 1, 300000);
 							行走状态(BitConverter.GetBytes(1001102), 7);
-							更新移动速度();
+							UpdateMovementSpeed();
 						}
 						break;
 					case 8:
@@ -71599,7 +71599,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							行走状态id = 8;
 							ApplyStatusEffect(BitConverter.GetBytes(1001201), 1, 300000);
 							行走状态(BitConverter.GetBytes(1001201), 8);
-							更新移动速度();
+							UpdateMovementSpeed();
 						}
 						break;
 					case 9:
@@ -71614,7 +71614,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							行走状态id = 9;
 							ApplyStatusEffect(BitConverter.GetBytes(1001202), 1, 300000);
 							行走状态(BitConverter.GetBytes(1001202), 9);
-							更新移动速度();
+							UpdateMovementSpeed();
 						}
 						break;
 					}
@@ -79362,7 +79362,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			else if (players.组队id != 0)
 			{
 				num = 11;
-				发送组队数据(base.UserName, 2, 8, 0, 1);
+				SendPartyData(base.UserName, 2, 8, 0, 1);
 			}
 			else if (!players.PlayerDeath && players.HP_NhanVat > 0)
 			{
@@ -79370,25 +79370,25 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				if (players.DangThoat)
 				{
 					num = 13;
-					发送组队数据(base.UserName, 2, 2, 0, 1);
+					SendPartyData(base.UserName, 2, 2, 0, 1);
 					return;
 				}
 				if (players.DangVaoCuaHang)
 				{
 					num = 14;
-					发送组队数据(base.UserName, 2, 13, 0, 1);
+					SendPartyData(base.UserName, 2, 13, 0, 1);
 					return;
 				}
 				if (players.打开仓库中)
 				{
 					num = 15;
-					发送组队数据(base.UserName, 2, 13, 0, 1);
+					SendPartyData(base.UserName, 2, 13, 0, 1);
 					return;
 				}
 				if (players.个人商店 != null && players.个人商店.个人商店是否开启)
 				{
 					num = 16;
-					发送组队数据(base.UserName, 2, 13, 0, 1);
+					SendPartyData(base.UserName, 2, 13, 0, 1);
 					return;
 				}
 				if (players.UserName == base.UserName)
