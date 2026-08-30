@@ -5728,6 +5728,12 @@ Exit criteria:
 - Scope: migrated 20 additional movement callers in character wedding, map transfer, dungeon, battle and offline-training workflows to `MoveCharacter`.
 - Compatibility: preserved the `移动` implementation bridge, all original coordinates/map IDs and packet behavior; no SQL/schema, protocol command or Lua export changes.
 - Verification: audited the remaining 13 Chinese movement callers, checked variable names and bridge direction, and passed paired Debug|x86 builds.
+
+### GS movement and level-up caller canonicalization III
+
+- Scope: migrated the final 13 movement callers and 7 level-up notification callers to `MoveCharacter` and `UpgradeLevelPrompt`.
+- Compatibility: preserved `移动` and `升级后的提示` implementations, coordinates, map IDs and level-up packet layout; no SQL/schema, protocol command or Lua export changes.
+- Verification: audited English caller counts, bridge direction, recursion, overload/collision risks and paired Debug|x86 builds.
 ### LoginServer ticket red-text state canonicalization I
 
 - Scope: introduced English canonical storage/property `TicketRedTextEnabled` and migrated all four LoginServer runtime callers.

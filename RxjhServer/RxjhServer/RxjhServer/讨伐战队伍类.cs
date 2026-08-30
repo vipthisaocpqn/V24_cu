@@ -206,7 +206,7 @@ public class 讨伐战队伍类
 				{
 					player.副本复活剩余次数 = 10;
 					player.SoLanConLaiCuaPhoBan--;
-					player.移动(20f, -600f, 15f, 43001);
+					player.MoveCharacter(20f, -600f, 15f, 43001);
 					player.发送副本复活剩余次数();
 					ConcurrentDictionary<int, NpcClass> concurrentDictionary2 = MapClass.GetnpcTemplate(43001);
 					if (concurrentDictionary2 != null)
@@ -275,7 +275,7 @@ public class 讨伐战队伍类
 							LoaiVatPham 物品类3 = value2.GetInventoryItem(1000001596);
 							if (value2.NhanVatToaDo_BanDo != 43001 && value2.SoLanConLaiCuaPhoBan != 0 && 物品类3 != null)
 							{
-								value2.移动(20f, -600f, 15f, 43001);
+							value2.MoveCharacter(20f, -600f, 15f, 43001);
 								value2.SoLanConLaiCuaPhoBan--;
 								value2.发送副本复活剩余次数();
 								int time = (int)World.讨伐战副本.ExpeditionEndTime.Subtract(DateTime.Now).TotalSeconds;
@@ -284,7 +284,7 @@ public class 讨伐战队伍类
 							}
 							else
 							{
-								value2.移动(420f, 1500f, 15f, 101);
+							value2.MoveCharacter(420f, 1500f, 15f, 101);
 								value2.SendSystemMessage("你讨伐副本次数不够,或您背包没有讨伐队入场券(地狱火龙)无法进入.");
 							}
 						}
@@ -322,7 +322,7 @@ public class 讨伐战队伍类
 			{
 				if (value.NhanVatToaDo_BanDo != 43001 && value.NhanVatToaDo_BanDo != 1201)
 				{
-					value.移动(415f, -25f, 15f, 1201);
+					value.MoveCharacter(415f, -25f, 15f, 1201);
 				}
 			}
 		}
@@ -420,7 +420,7 @@ public class 讨伐战队伍类
 		{
 			if (player.NhanVatToaDo_BanDo == 43001 && World.讨伐战副本 != null && World.讨伐战副本.MainBossDead)
 			{
-				player.移动(10f, 10f, 15f, 1201);
+					player.MoveCharacter(10f, 10f, 15f, 1201);
 				World.讨伐战副本.Dispose();
 			}
 		}

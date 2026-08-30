@@ -24322,6 +24322,9 @@ public class PlayersBes : 气功属性
 		}
 	}
 
+	// Nghiệp vụ: gửi packet cập nhật cấp độ và thông báo thăng cấp cho client.
+	public void UpgradeLevelPrompt(int id) => 升级后的提示(id);
+
 	// Chinese wrapper tương thích: giữ API cũ cho luồng chuyển tuyến legacy.
 	public void 更新服务器列表(string serverEntry) => UpdateServerList(serverEntry);
 

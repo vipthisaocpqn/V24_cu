@@ -1178,7 +1178,7 @@ public class GMGJ : Form
 		{
 			players.Player_Level = player_Level;
 			players.CalculateCharacterBaseData3();
-			players.升级后的提示(1);
+			players.UpgradeLevelPrompt(1);
 			players.KinhNghiemNhanVat = 0L;
 			players.RecalculateQiGongStats();
 			players.UpdateHealthManaSp();

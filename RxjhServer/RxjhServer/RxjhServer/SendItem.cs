@@ -533,7 +533,7 @@ public class SendItem : Form
 			{
 				Player.Player_Level = int.Parse(textBox5.Text);
 				Player.KinhNghiemNhanVat = 0L;
-				Player.升级后的提示(1);
+				Player.UpgradeLevelPrompt(1);
 				Player.CalculateCharacterBaseData3();
 				Player.UpdateExperienceAndTraining();
 				Player.UpdateMoneyAndWeight();

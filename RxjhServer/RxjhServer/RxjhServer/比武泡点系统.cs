@@ -160,7 +160,7 @@ public class 比武泡点系统 : IDisposable
 		{
 			if (value.检查玩家是否在挂机双倍区域(value))
 			{
-				value.移动(401f, 1366f, 15f, 101);
+				value.MoveCharacter(401f, 1366f, 15f, 101);
 				value.SetPvpMode(0);
 			}
 			value.KinhNghiemThemTuTyVo = 0.0;

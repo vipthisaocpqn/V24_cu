@@ -206,7 +206,7 @@ public class 讨伐战系统
 					value.副本复活剩余次数 = 0;
 					value.发送副本复活剩余次数();
 					value.TongSatThuongKhiDanhBoss = 0;
-					value.移动(406f, -95f, 15f, 1201);
+				value.MoveCharacter(406f, -95f, 15f, 1201);
 				}
 			}
 			if (ExpeditionNpcData != null)

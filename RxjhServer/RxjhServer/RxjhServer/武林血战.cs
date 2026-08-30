@@ -238,7 +238,7 @@ public class 武林血战 : IDisposable
 						value2.HP_NhanVat = value2.NhanVatToiDa_HP;
 						value2.NhanVat_MP = value2.NhanVatToiDa_MP;
 						value2.UpdateHealthManaSp();
-						value2.移动(value2.NhanVatToaDo_X, value2.NhanVatToaDo_Y, value2.NhanVatToaDo_Z, 8001);
+						value2.MoveCharacter(value2.NhanVatToaDo_X, value2.NhanVatToaDo_Y, value2.NhanVatToaDo_Z, 8001);
 						value2.SendSystemMessage("第一回合结束,中间休息1分钟,一分钟后开始第二回合", 22, "武林血战");
 						if (array.Length >= 2)
 						{
@@ -347,7 +347,7 @@ public class 武林血战 : IDisposable
 						value2.HP_NhanVat = value2.NhanVatToiDa_HP;
 						value2.NhanVat_MP = value2.NhanVatToiDa_MP;
 						value2.UpdateHealthManaSp();
-						value2.移动(value2.NhanVatToaDo_X, value2.NhanVatToaDo_Y, value2.NhanVatToaDo_Z, 8001);
+						value2.MoveCharacter(value2.NhanVatToaDo_X, value2.NhanVatToaDo_Y, value2.NhanVatToaDo_Z, 8001);
 						value2.SendSystemMessage("第二回合结束,中间休息1分钟,一分钟后开始第三回合", 22, "武林血战");
 						if (array.Length >= 2)
 						{
@@ -459,7 +459,7 @@ public class 武林血战 : IDisposable
 				value2.NhanVat_MP = value2.NhanVatToiDa_MP;
 				value2.HP_NhanVat = value2.NhanVatToiDa_HP;
 				value2.UpdateHealthManaSp();
-				value2.移动(value2.NhanVatToaDo_X, value2.NhanVatToaDo_Y, value2.NhanVatToaDo_Z, 8001);
+				value2.MoveCharacter(value2.NhanVatToaDo_X, value2.NhanVatToaDo_Y, value2.NhanVatToaDo_Z, 8001);
 				if (array.Length >= 2)
 				{
 					if (int.Parse(array[0]) > 0)
@@ -495,7 +495,7 @@ public class 武林血战 : IDisposable
 				}
 				value2.NhanVat_MP = value2.NhanVatToiDa_MP;
 				value2.UpdateHealthManaSp();
-				value2.移动(-75f, 15f, 15f, 1201);
+				value2.MoveCharacter(-75f, 15f, 15f, 1201);
 				World.BroadcastGlobalNotice("武林血战", 10, "恭喜玩家[" + value2.UserName + "]取得武林血战的最后胜利");
 			}
 		}
@@ -535,7 +535,7 @@ public class 武林血战 : IDisposable
 					}
 					value.HP_NhanVat = value.NhanVatToiDa_MP;
 					value.UpdateHealthManaSp();
-					value.移动(-75f, 15f, 15f, 1201);
+					value.MoveCharacter(-75f, 15f, 15f, 1201);
 					value.SetPvpMode(0);
 				}
 			}
@@ -601,7 +601,7 @@ public class 武林血战 : IDisposable
 					}
 					value.HP_NhanVat = value.NhanVatToiDa_MP;
 					value.UpdateHealthManaSp();
-					value.移动(-75f, 15f, 15f, 1201);
+					value.MoveCharacter(-75f, 15f, 15f, 1201);
 					value.SoNguoiBiGietTrongVoLam = 0;
 					value.SetPvpMode(0);
 				}

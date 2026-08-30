@@ -4497,7 +4497,7 @@ namespace ToolGM
                 players.UpdateExperienceAndTrainingCore();
                 players.InitializeEquipmentBag();
                 players.UpdatePlayerData(players);
-                players.升级后的提示(1);
+                players.UpgradeLevelPrompt(1);
                 players.LuuDuLieuNhanVat();
                 MessageBox.Show("SET nhân vật " + players.UserName + "LV:[" + players.Player_Level + "] thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }

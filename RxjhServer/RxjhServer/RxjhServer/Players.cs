@@ -64288,7 +64288,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				CalculateCharacterBaseData3();
 				base.KinhNghiemNhanVat = 0L;
 				SuDungVatPham(num2, num3, 1);
-				升级后的提示(1);
+				UpgradeLevelPrompt(1);
 				UpdateHealthManaSp();
 				UpdateSkillsAndStatus();
 				UpdateExperienceAndTraining();
@@ -78635,7 +78635,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.Player_Level = World.CapDoGiamSauKhiChuyenSInh;
 				base.KinhNghiemNhanVat = 0L;
 				UpdatePlayerData(this);
-				升级后的提示(1);
+				UpgradeLevelPrompt(1);
 				UpdateHealthManaSp();
 					RecalculateQiGongStats();
 				UpdateExperienceAndTraining();
@@ -83993,7 +83993,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
                 base.UpdateExperienceAndTraining();
                 base.UpdateSkillsAndStatus();
                 base.UpdatePlayerData(this);
-                base.升级后的提示(1);
+                base.UpgradeLevelPrompt(1);
                 base.InitializeQiGong();
                 this.Player_Money += 100000;
                 this.UpdateMoneyAndWeight();
@@ -84013,7 +84013,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
                 base.UpdateExperienceAndTraining();
                 base.UpdateSkillsAndStatus();
                 base.UpdatePlayerData(this);
-                base.升级后的提示(1);
+                base.UpgradeLevelPrompt(1);
                 base.InitializeQiGong();
                 this.Player_Money += 500000;
                 this.UpdateMoneyAndWeight();
@@ -84028,7 +84028,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
                 base.UpdateExperienceAndTraining();
                 base.UpdateSkillsAndStatus();
                 base.UpdatePlayerData(this);
-                base.升级后的提示(1);
+                base.UpgradeLevelPrompt(1);
                 base.InitializeQiGong();
                 this.Player_Money += 1000000;
                 this.UpdateMoneyAndWeight();
@@ -84043,7 +84043,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
                 base.UpdateExperienceAndTraining();
                 base.UpdateSkillsAndStatus();
                 base.UpdatePlayerData(this);
-                base.升级后的提示(1);
+                base.UpgradeLevelPrompt(1);
                 base.InitializeQiGong();
                 this.Player_Money += 2000000;
                 this.UpdateMoneyAndWeight();
