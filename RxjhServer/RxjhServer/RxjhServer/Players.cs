@@ -1118,11 +1118,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								SendGuildWarStartPrompt(1, 0);
 							}
 						}
-						移动(529f, 1528f, 15f, 101);
+MoveCharacter(529f, 1528f, 15f, 101);
 					}
 					else if (base.NhanVatToaDo_BanDo == 7301 && World.帮战 != null)
 					{
-						移动(415f, 1528f, 15f, 101);
+MoveCharacter(415f, 1528f, 15f, 101);
 						SendGuildWarStartPrompt(0, 0);
 					}
 				}
@@ -3403,31 +3403,31 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						switch (num3)
 						{
 						case 1:
-							移动(-1066f, 965f, 15f, 30000);
+MoveCharacter(-1066f, 965f, 15f, 30000);
 							break;
 						case 2:
-							移动(60f, 821f, 15f, 30000);
+MoveCharacter(60f, 821f, 15f, 30000);
 							break;
 						case 3:
-							移动(1065f, 848f, 15f, 30000);
+MoveCharacter(1065f, 848f, 15f, 30000);
 							break;
 						case 4:
-							移动(-1101f, -145f, 15f, 30000);
+MoveCharacter(-1101f, -145f, 15f, 30000);
 							break;
 						case 5:
-							移动(-295f, -18f, 15f, 30000);
+MoveCharacter(-295f, -18f, 15f, 30000);
 							break;
 						case 6:
-							移动(1004f, -26f, 15f, 30000);
+MoveCharacter(1004f, -26f, 15f, 30000);
 							break;
 						case 7:
-							移动(-739f, -1106f, 15f, 30000);
+MoveCharacter(-739f, -1106f, 15f, 30000);
 							break;
 						case 8:
-							移动(-146f, -900f, 15f, 30000);
+MoveCharacter(-146f, -900f, 15f, 30000);
 							break;
 						case 9:
-							移动(1111f, -810f, 15f, 30000);
+MoveCharacter(1111f, -810f, 15f, 30000);
 							break;
 						}
 					}
@@ -3436,31 +3436,31 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						switch (num3)
 						{
 						case 1:
-							移动(-1092f, 1063f, 15f, 30100);
+MoveCharacter(-1092f, 1063f, 15f, 30100);
 							break;
 						case 2:
-							移动(-185f, 1075f, 15f, 30100);
+MoveCharacter(-185f, 1075f, 15f, 30100);
 							break;
 						case 3:
-							移动(826f, 881f, 15f, 30100);
+MoveCharacter(826f, 881f, 15f, 30100);
 							break;
 						case 4:
-							移动(-739f, 193f, 15f, 30100);
+MoveCharacter(-739f, 193f, 15f, 30100);
 							break;
 						case 5:
-							移动(-160f, 139f, 15f, 30100);
+MoveCharacter(-160f, 139f, 15f, 30100);
 							break;
 						case 6:
-							移动(788f, 163f, 15f, 30100);
+MoveCharacter(788f, 163f, 15f, 30100);
 							break;
 						case 7:
-							移动(-751f, -840f, 15f, 30100);
+MoveCharacter(-751f, -840f, 15f, 30100);
 							break;
 						case 8:
-							移动(-199f, -1083f, 15f, 30100);
+MoveCharacter(-199f, -1083f, 15f, 30100);
 							break;
 						case 9:
-							移动(1022f, -695f, 15f, 30100);
+MoveCharacter(1022f, -695f, 15f, 30100);
 							break;
 						}
 					}
