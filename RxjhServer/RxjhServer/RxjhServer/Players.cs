@@ -33552,17 +33552,17 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				Players players = 得到人物数据(num2);
 				if (players == null)
 				{
-					LeaveStore(进店中ID);
+					LeaveStore(EnteredShopId);
 					break;
 				}
 					if (!players.IsWarehouseOpen)
 				{
-					LeaveStore(进店中ID);
+					LeaveStore(EnteredShopId);
 					break;
 				}
 				if (players.DangThoat)
 				{
-					LeaveStore(进店中ID);
+					LeaveStore(EnteredShopId);
 					break;
 				}
 				int num3 = BitConverter.ToInt32(data, 15);
@@ -33570,57 +33570,57 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				int num5 = BitConverter.ToInt16(data, 31);
 				if (!players.个人商店.ShopItems.TryGetValue(num4, out var value))
 				{
-					LeaveStore(进店中ID);
+					LeaveStore(EnteredShopId);
 					break;
 				}
 				int num6 = GetInventoryEmptySlot(this);
 				if (num6 == -1)
 				{
 					购买物品提示(14);
-					LeaveStore(进店中ID);
+					LeaveStore(EnteredShopId);
 					break;
 				}
 				if (num5 > value.数量)
 				{
 					SendSystemMessage("购买数量超过售卖数量,无法购买", 9, "系统提示");
-					LeaveStore(进店中ID);
+					LeaveStore(EnteredShopId);
 					break;
 				}
 				if (num5 > 9999)
 				{
 					SendSystemMessage("单次购买数量超过9999,无法购买", 9, "系统提示");
-					LeaveStore(进店中ID);
+					LeaveStore(EnteredShopId);
 					break;
 				}
 				if (BitConverter.ToInt32(players.TuiOTrangBi[value.位置].物品ID, 0) == 0)
 				{
-					LeaveStore(进店中ID);
+					LeaveStore(EnteredShopId);
 					break;
 				}
 				if (BitConverter.ToInt64(players.TuiOTrangBi[value.位置].物品全局ID, 0) != num4)
 				{
-					LeaveStore(进店中ID);
+					LeaveStore(EnteredShopId);
 					break;
 				}
 				if (BitConverter.ToInt32(players.TuiOTrangBi[value.位置].物品ID, 0) != num3)
 				{
-					LeaveStore(进店中ID);
+					LeaveStore(EnteredShopId);
 					break;
 				}
 				if (num4 == 0)
 				{
-					LeaveStore(进店中ID);
+					LeaveStore(EnteredShopId);
 					break;
 				}
 				if (value.价格 < 0 || num5 < 1)
 				{
 					SendSystemMessage("购买数量小于1或价格低于0,无法购买", 9, "系统提示");
-					LeaveStore(进店中ID);
+					LeaveStore(EnteredShopId);
 					break;
 				}
 				if (players.个人商店.ShopType == 2)
 				{
-					LeaveStore(进店中ID);
+					LeaveStore(EnteredShopId);
 					break;
 				}
 				if (players.元宝金币商店开关 == 1)
