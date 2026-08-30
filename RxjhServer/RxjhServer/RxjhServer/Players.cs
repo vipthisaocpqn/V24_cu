@@ -48762,7 +48762,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				int num = new Random().Next(1, 101);
 				if ((double)num <= Playe.升天四式_悬丝诊脉 && base.Player_Job == 7)
 				{
-					显示大字(base.ID_ToanServerCuaNhanVat, 394);
+					DisplayLargeText(base.ID_ToanServerCuaNhanVat, 394);
 					if (VoCongMoi[1, 13] != null)
 					{
 						if (组队id != 0)
@@ -48815,7 +48815,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				if ((double)num <= Playe.升天四式_望梅添花 && VoCongMoi[1, 25] != null)
 				{
-					显示大字(base.ID_ToanServerCuaNhanVat, 354);
+					DisplayLargeText(base.ID_ToanServerCuaNhanVat, 354);
 					if (组队id != 0)
 					{
 						if (World.W组队.TryGetValue(组队id, out var value3))
@@ -48864,7 +48864,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					try
 					{
-						显示大字(base.ID_ToanServerCuaNhanVat, 313);
+					DisplayLargeText(base.ID_ToanServerCuaNhanVat, 313);
 						组队Class value6;
 						if (组队id == 0)
 						{
@@ -48914,7 +48914,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					try
 					{
-						显示大字(base.ID_ToanServerCuaNhanVat, 353);
+					DisplayLargeText(base.ID_ToanServerCuaNhanVat, 353);
 						if (组队id != 0 && World.W组队.TryGetValue(组队id, out var value8))
 						{
 							foreach (Players value17 in value8.组队列表.Values)
@@ -48950,7 +48950,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					try
 					{
-						显示大字(base.ID_ToanServerCuaNhanVat, 603);
+					DisplayLargeText(base.ID_ToanServerCuaNhanVat, 603);
 						if (组队id != 0)
 						{
 							if (World.W组队.TryGetValue(组队id, out var value10))
@@ -49021,7 +49021,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				try
 				{
-					显示大字(base.ID_ToanServerCuaNhanVat, 333);
+					DisplayLargeText(base.ID_ToanServerCuaNhanVat, 333);
 					if (!Playe.HasEclipseStormStatus() && !Playe.ConThinhNo && !Playe.PlayerDeath && !Playe.Client.IsOfflineTraining)
 					{
 						Playe.ConThinhNo = true;
@@ -49341,7 +49341,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							int fLD_攻击数量 = value.FLD_攻击数量;
 							if ((double)xNG.Next(1, 100) < base.琴师_鸾凤和鸣 + base.琴师_升天一气功_飞花点翠)
 							{
-								显示大字(人物ID, 88);
+							DisplayLargeText(人物ID, 88);
 								num5 = num5 * 2.0 * (1.0 + base.琴师_升天一气功_飞花点翠加成);
 								num6 = num6 * 2.0 * (1.0 + base.琴师_升天一气功_飞花点翠加成);
 								num4 = (int)((double)fLD_攻击数量 + num6);
@@ -49513,7 +49513,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			AttackConfirmationCount = 1;
 			if (人物ID >= 10000 && 中级附魂_复仇 != 0 && new Random().Next(1, 100) <= 中级附魂_复仇 && npc2.FLD_BOSS == 0)
 			{
-				显示大字(人物ID, 401);
+				DisplayLargeText(人物ID, 401);
 				int num10 = 0;
 				num10 = ((npc2.Level <= 130) ? ((int)((double)npc2.xxjh_HP * 0.3)) : 20000);
 				攻击力 += num10;
@@ -78404,7 +78404,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			if ((double)xNG.Next(1, 100) <= base.梅柳真化险为夷)
 			{
 				num = 0;
-				显示大字(base.ID_ToanServerCuaNhanVat, 580);
+				DisplayLargeText(base.ID_ToanServerCuaNhanVat, 580);
 			}
 			else
 			{
