@@ -2639,3 +2639,4 @@ GS mission promotion caller migration I: migrated 16 internal callers from `шо╛ч
 GS abnormal status caller migration I: migrated 10 internal status/Combat callers to English APIs; Chinese overload wrappers remain and effect IDs/durations are unchanged; paired builds passed.
 GS status lifecycle caller migration I: migrated six typed cleanup callers to English status lifecycle APIs; retained Chinese event wrappers and preserved disposal/order behavior; paired builds passed.
 GS skill API caller migration I: migrated internal skill initialization and book-learning callers to English APIs; retained Chinese wrappers and preserved skill rules/data; paired builds passed.
+GS bloodstone qigong bonus caller migration I: migrated 68 `PlayersBes` callers to `GetSingleQiGongBonusFromBloodstone`; Chinese residue is wrapper-only and paired builds passed.

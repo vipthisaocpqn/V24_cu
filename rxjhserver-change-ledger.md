@@ -3100,3 +3100,4 @@ GS mission promotion caller migration I: migrated 16 mission-stage callers to `S
 GS abnormal status caller migration I: migrated 10 callers to English abnormal-status APIs; preserved Chinese overload wrappers, effect IDs, durations, packet behavior, SQL/schema and Lua surfaces.
 GS status lifecycle caller migration I: migrated six typed cleanup callers to English lifecycle APIs; preserved Chinese event compatibility, status IDs, disposal order, packet behavior, SQL/schema and Lua surfaces.
 GS skill API caller migration I: migrated internal `InitializeSkill` and `LearnSkillFromBook` callers; preserved Chinese compatibility entrypoints, skill IDs/rules, packet behavior, SQL/schema and Lua surfaces.
+GS bloodstone qigong bonus caller migration I: migrated 68 equipment callers to `GetSingleQiGongBonusFromBloodstone`; preserved Chinese wrapper, qigong IDs/formulas, packet behavior, SQL/schema and Lua surfaces.

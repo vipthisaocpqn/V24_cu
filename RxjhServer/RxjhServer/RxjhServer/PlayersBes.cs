@@ -13732,178 +13732,178 @@ public class PlayersBes : 气功属性
 				switch (value2.气功ID)
 				{
 				case 13:
-					FLD_TrangBi_Them_ThangThien3_HoaLongChiHoa += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien3_HoaLongChiHoa += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 25:
-					FLD_TrangBi_Them_ThangThien1_HoThanCuongKhi += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien1_HoThanCuongKhi += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 33:
-					FLD_TrangBi_Them_ThangThien3_NoYChiHoa += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien3_NoYChiHoa += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 58:
-					FLD_TrangBi_Them_ThangThien1_HoThanKhiGiap += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien1_HoThanKhiGiap += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 150:
-					FLD_TrangBi_Them_ThangThien2_VanVatHoiXuan += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien2_VanVatHoiXuan += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 170:
-					FLD_TrangBi_Them_ThangThien3_VoTinhDaKich += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien3_VoTinhDaKich += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 310:
-					FLD_TrangBi_Them_ThangThien1_DonXuatNghichCanh += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien1_DonXuatNghichCanh += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 311:
-					FLD_TrangBi_Them_ThangThien2_CungDoMatLo += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien2_CungDoMatLo += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 313:
 				case 323:
 				case 333:
 				case 393:
 				case 564:
-					FLD_TrangBi_Them_ThangThien4_HongNguyetCuongPhong += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien4_HongNguyetCuongPhong += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 314:
 				case 324:
 				case 334:
 				case 565:
-					FLD_TrangBi_Them_ThangThien4_DocXaXuatDong += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien4_DocXaXuatDong += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 321:
-					FLD_TrangBi_Them_ThangThien2_ThienDiaDongTho += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien2_ThienDiaDongTho += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 322:
-					FLD_TrangBi_Them_ThangThien3_HoaPhuongLamTrieu += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien3_HoaPhuongLamTrieu += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 330:
-					FLD_TrangBI_Them_ThangThien1_PhaGiapThuHon += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBI_Them_ThangThien1_PhaGiapThuHon += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 331:
-					FLD_TrangBi_Them_ThangThien2_DiThoiViTien += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien2_DiThoiViTien += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 340:
-					FLD_TrangBi_Them_ThangThien1_TuyetAnhXaHon += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien1_TuyetAnhXaHon += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 341:
-					FLD_TrangBi_Them_ThangThien2_ThienQuanApDa += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien2_ThienQuanApDa += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 342:
-					FLD_TrangBi_Them_ThangThien3_ThienNgoaiTamThi += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien3_ThienNgoaiTamThi += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 343:
 				case 353:
 				case 373:
-					FLD_TrangBi_Them_ThangThien4_ManNguyetCuongPhong += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien4_ManNguyetCuongPhong += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 344:
 				case 374:
-					FLD_TrangBi_Them_ThangThien4_LietNhatViemViem += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien4_LietNhatViemViem += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 352:
-					FLD_TrangBi_Them_ThangThien3_MinhKinhChiThuy += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien3_MinhKinhChiThuy += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 354:
-					FLD_TrangBi_Them_ThangThien4_VongMaiThiemHoa += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien4_VongMaiThiemHoa += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 370:
-					FLD_TrangBi_Them_ThangThien1_DaMaTrienThan += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien1_DaMaTrienThan += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 371:
-					FLD_TrangBi_Them_ThangThien2_ThuanThuyThoiChu += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien2_ThuanThuyThoiChu += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 380:
-					FLD_TrangBi_Them_ThangThien1_LucPhachHoaSon += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien1_LucPhachHoaSon += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 381:
-					FLD_TrangBi_Them_ThangThien1_TruongHongQuanNhat += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien1_TruongHongQuanNhat += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 382:
-					FLD_TrangBi_Them_ThangThien1_KimChungCuongKhi += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien1_KimChungCuongKhi += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 383:
-					FLD_TrangBi_Them_ThangThien1_VanKhiHanhTam += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien1_VanKhiHanhTam += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 384:
-					FLD_TrangBi_Them_ThangThien1_ChinhBanBoiNguyen += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien1_ChinhBanBoiNguyen += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 385:
-					FLD_TrangBi_Them_ThangThien1_VanKhiLieuThuong += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien1_VanKhiLieuThuong += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 386:
-					FLD_TrangBi_Them_ThangThien1_BachBienThanHanh += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien1_BachBienThanHanh += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 387:
-					FLD_TrangBI_Them_ThangThien1_CuongPhongThienY += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBI_Them_ThangThien1_CuongPhongThienY += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 390:
-					FLD_TrangBi_Them_ThangThien1_PhiHoaDiemThuy += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien1_PhiHoaDiemThuy += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 391:
-					FLD_TrangBi_Them_ThangThien2_TamDamAnhNguyet += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien2_TamDamAnhNguyet += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 392:
-					FLD_TrangBi_Them_ThangThien3_TuDaThuCa += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien3_TuDaThuCa += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 394:
-					FLD_TrangBi_Them_ThangThien4_HuyenTiChanMach += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien4_HuyenTiChanMach += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 561:
-					FLD_TrangBi_Them_ThangThien1_DoatMenhLienHoan += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien1_DoatMenhLienHoan += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 562:
-					FLD_TrangBi_Them_ThangThien1_DienQuangThachHoa += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien1_DienQuangThachHoa += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 563:
-					FLD_TrangBi_Them_ThangThien1_TinhIchCauTinh += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien1_TinhIchCauTinh += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 600:
-					FLD_TrangBi_Them_ThangThien1_HanhPhongLongVu += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien1_HanhPhongLongVu += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 601:
-					FLD_TrangBi_Them_ThangThien2_ThienMaHoThe += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien2_ThienMaHoThe += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 602:
-					FLD_TrangBi_Them_ThangThien3_NoiTucHanhTam += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien3_NoiTucHanhTam += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 603:
 				case 701:
-					FLD_TrangBi_Them_ThangThien4_TruongHongQuanThien += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien4_TruongHongQuanThien += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 604:
 				case 702:
-					FLD_TrangBi_Them_ThangThien4_AiHongBienDa += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien4_AiHongBienDa += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 700:
-					FLD_TrangBi_Them_ThangThien3_DiNhuKhacCuong += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_TrangBi_Them_ThangThien3_DiNhuKhacCuong += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 680:
-					FLD_装备_追加_升天五惊天动地 += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_装备_追加_升天五惊天动地 += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 316:
-					FLD_装备_追加_升天一玄武雷电 += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_装备_追加_升天一玄武雷电 += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 662:
-					FLD_装备_追加_升天一陵劲淬砺 += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_装备_追加_升天一陵劲淬砺 += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 610:
-					FLD_装备_追加_升天一愤怒调节 += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_装备_追加_升天一愤怒调节 += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 325:
-					FLD_装备_追加_升天二玄武诅咒 += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_装备_追加_升天二玄武诅咒 += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 663:
-					FLD_装备_追加_升天二杀星光符 += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_装备_追加_升天二杀星光符 += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 611:
-					FLD_装备_追加_升天二蛊毒解除 += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_装备_追加_升天二蛊毒解除 += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 315:
-					FLD_装备_追加_升天三杀人鬼 += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_装备_追加_升天三杀人鬼 += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 664:
-					FLD_装备_追加_升天三技冠群雄 += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_装备_追加_升天三技冠群雄 += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 612:
-					FLD_装备_追加_升天三神力保护 += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_装备_追加_升天三神力保护 += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 615:
 				case 667:
@@ -13918,43 +13918,43 @@ public class PlayersBes : 气功属性
 				case 676:
 				case 677:
 				case 678:
-					FLD_装备_追加_升天五致残 += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_装备_追加_升天五致残 += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 679:
-					FLD_装备_追加_升天五龙魂附体 += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_装备_追加_升天五龙魂附体 += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 681:
-					FLD_装备_追加_升天五灭世狂舞 += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_装备_追加_升天五灭世狂舞 += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 682:
-					FLD_装备_追加_升天五千里一击 += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_装备_追加_升天五千里一击 += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 683:
-					FLD_装备_追加_升天五形移妖相 += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_装备_追加_升天五形移妖相 += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 684:
-					FLD_装备_追加_升天五一招杀神 += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_装备_追加_升天五一招杀神 += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 685:
-					FLD_装备_追加_升天五龙爪纤指手 += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_装备_追加_升天五龙爪纤指手 += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 688:
-					FLD_装备_追加_升天五不死之躯 += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_装备_追加_升天五不死之躯 += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 686:
-					FLD_装备_追加_升天五天魔之力 += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_装备_追加_升天五天魔之力 += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 687:
-					FLD_装备_追加_升天五惊涛骇浪 += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_装备_追加_升天五惊涛骇浪 += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 689:
-					FLD_装备_追加_升天五魔魂之力 += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_装备_追加_升天五魔魂之力 += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 690:
-					FLD_装备_追加_升天五破空坠星 += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_装备_追加_升天五破空坠星 += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				case 616:
-					FLD_装备_追加_升天五尸毒爆发 += 物品.得到装备热血石单气功加成值(value2.气功ID);
+					FLD_装备_追加_升天五尸毒爆发 += 物品.GetSingleQiGongBonusFromBloodstone(value2.气功ID);
 					break;
 				}
 			}

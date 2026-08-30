@@ -5289,3 +5289,8 @@ Exit criteria:
 - Scope: migrated internal `InitializeSkill` and `LearnSkillFromBook` callers to English canonical APIs.
 - Compatibility: retained Chinese skill entrypoints for legacy/reflection use; skill IDs, learning rules and persistence behavior remain unchanged.
 - Verification: caller residue, wrapper direction and paired Debug|x86 builds passed.
+### GS bloodstone qigong bonus caller migration I
+
+- Scope: migrated 68 `PlayersBes` callers to `GetSingleQiGongBonusFromBloodstone`.
+- Compatibility: retained the Chinese bonus method as the single legacy wrapper; qigong IDs, equipment formulas and persistence/protocol behavior remain unchanged.
+- Verification: caller residue is wrapper-only, substring collision/recursion audit passed, and paired Debug|x86 builds passed.
