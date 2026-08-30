@@ -4558,6 +4558,12 @@ Exit criteria:
 - Compatibility: Chinese methods remain one-way `wrapper tương thích`; skill state, packet/protocol, SQL/schema and Lua/reflection surfaces are unchanged.
 - Verification: legacy qualified inventory reduced to 12; compiler, overload, recursion and collision audits passed with paired builds at zero errors.
 
+### GS skill-training caller migration XVII
+
+- Scope: migrated the final 12 non-script qualified skill-training call-sites to English APIs, reaching 382 migrated call-sites in `Players.cs`.
+- Compatibility: the single remaining `ScriptClass` call intentionally remains Chinese to preserve the Lua/reflection-facing surface; Chinese methods remain one-way `wrapper tương thích`.
+- Verification: `Players.cs` legacy inventory is clear; only the protected `ScriptClass` call remains. Compiler, overload, recursion and collision audits passed with paired builds at zero errors.
+
 ### LoginServer connection lifecycle comment synchronization I
 
 - Scope: synchronized Vietnamese business comments for 5 English connection/session methods in `loginServer.World`: port notification overloads, player server switch, logout and server disconnect.

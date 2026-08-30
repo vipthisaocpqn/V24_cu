@@ -62015,21 +62015,21 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					return;
 				}
 				LoaiVoCong.LearnSkillFromBook(this, 3, 22);
-				LoaiVoCong.学习武功书(this, 3, 23);
+				LoaiVoCong.LearnSkillFromBook(this, 3, 23);
 				break;
 			case 1000001334:
-				if (!LoaiVoCong.检查修炼条件(this, 3, 19))
+				if (!LoaiVoCong.CheckSkillTrainingRequirements(this, 3, 19))
 				{
 					return;
 				}
-				LoaiVoCong.学习武功书(this, 3, 19);
+				LoaiVoCong.LearnSkillFromBook(this, 3, 19);
 				break;
 			case 1000001335:
-				if (!LoaiVoCong.检查修炼条件(this, 1, 19))
+				if (!LoaiVoCong.CheckSkillTrainingRequirements(this, 1, 19))
 				{
 					return;
 				}
-				LoaiVoCong.学习武功书(this, 1, 19);
+				LoaiVoCong.LearnSkillFromBook(this, 1, 19);
 				break;
 			}
 			SuDungVatPham(1, num2, 1);
@@ -83957,11 +83957,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
             // =============================
             if (this.Player_Job == 5 && this.Player_Job_leve >= 6)
             {
-                if (this.VoCongMoi[1, 17] == null) LoaiVoCong.学习武功书(this, 1, 17);
-                if (this.VoCongMoi[1, 18] == null) LoaiVoCong.学习武功书(this, 1, 18);
-                LoaiVoCong.学习武功书(this, 1, 21);
-                if (this.VoCongMoi[1, 22] == null) LoaiVoCong.学习武功书(this, 1, 22);
-                if (this.VoCongMoi[1, 23] == null) LoaiVoCong.学习武功书(this, 1, 23);
+                if (this.VoCongMoi[1, 17] == null) LoaiVoCong.LearnSkillFromBook(this, 1, 17);
+                if (this.VoCongMoi[1, 18] == null) LoaiVoCong.LearnSkillFromBook(this, 1, 18);
+                LoaiVoCong.LearnSkillFromBook(this, 1, 21);
+                if (this.VoCongMoi[1, 22] == null) LoaiVoCong.LearnSkillFromBook(this, 1, 22);
+                if (this.VoCongMoi[1, 23] == null) LoaiVoCong.LearnSkillFromBook(this, 1, 23);
             }
 
             // =============================
@@ -84381,6 +84381,6 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
     private void LearnBookIf(int group, int id, bool condition = true)
     {
         if (condition && this.VoCongMoi[group, id] == null)
-            LoaiVoCong.学习武功书(this, group, id);
+            LoaiVoCong.LearnSkillFromBook(this, group, id);
     }
 }
