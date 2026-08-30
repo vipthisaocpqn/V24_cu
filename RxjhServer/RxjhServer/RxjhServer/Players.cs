@@ -298,7 +298,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
 	public int PK提示;
 
+	// wrapper tương thích cho field trạng thái thuốc tự động legacy.
 	public int 自动吃药开关;
+
+	// Nghiệp vụ: lưu và đọc trạng thái bật/tắt tự động sử dụng thuốc của nhân vật.
+	public int AutoMedicineEnabled { get => 自动吃药开关; set => 自动吃药开关 = value; }
 
 	public int 自动轻功开关;
 
@@ -506,7 +510,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		掉落提示 = 1;
 		FinalCriticalStrike = 0;
 		AttributeSealAmount = 0.0;
-		自动吃药开关 = 0;
+		AutoMedicineEnabled = 0;
 		自动轻功开关 = 0;
 		自动召宠开关 = 0;
 		百宝阁切换开关 = 0;
@@ -1803,7 +1807,7 @@ MoveCharacter(415f, 1528f, 15f, 101);
 	{
 		try
 		{
-			if (自动吃药开关 == 1)
+			if (AutoMedicineEnabled == 1)
 			{
 				RunAutoPlayMedicine(this);
 			}
@@ -31056,13 +31060,13 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 		if (array.Length >= 1 && array[0] == "!关闭自动吃药")
 		{
-			自动吃药开关 = 0;
+			AutoMedicineEnabled = 0;
 			SendSystemMessage("关闭自动吃药成功。", 20, "系统提示");
 			return true;
 		}
 		if (array.Length >= 1 && array[0] == "!开启自动吃药")
 		{
-			自动吃药开关 = 1;
+			AutoMedicineEnabled = 1;
 			SendSystemMessage("开启自动吃药成功。", 20, "系统提示");
 			return true;
 		}
@@ -31808,7 +31812,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		{
 			if (!DangVaoCuaHang)
 			{
-                自动吃药开关 = 1;
+                AutoMedicineEnabled = 1;
                 自动轻功开关 = 1;
                 CheDoOfflineAutoDanhQuai = 1;
 				ToaDoKhiTreoMayTuDong_X = (int)base.NhanVatToaDo_X;
@@ -34522,7 +34526,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		{
 			if (IsOfflineTrainingCharacter)
 			{
-				自动吃药开关 = 1;
+				AutoMedicineEnabled = 1;
 				自动轻功开关 = 1;
 				CheDoOfflineAutoDanhQuai = 1;
 				ToaDoKhiTreoMayTuDong_X = (int)base.NhanVatToaDo_X;
@@ -34558,7 +34562,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			if (IsOfflineTrainingCharacter)
 			{
 				CheDoOfflinePvP = 1;
-				自动吃药开关 = 1;
+				AutoMedicineEnabled = 1;
 				自动轻功开关 = 1;
 				ToaDoKhiTreoMayTuDong_X = (int)base.NhanVatToaDo_X;
 				ToaDoKhiTreoMayTuDong_Y = (int)base.NhanVatToaDo_Y;
@@ -42061,7 +42065,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				CheDoAuToDanhQuaiTroThu = 0;
 				IDVoCongTroThu = 0;
-				自动吃药开关 = 0;
+			AutoMedicineEnabled = 0;
 				自动召宠开关 = 0;
 				自动轻功开关 = 0;
 				SendSystemMessage("DýÌng treo maìy", 50, "Thông baìo");
@@ -42069,7 +42073,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			if (data[10] == 1)
 			{
 				CheDoAuToDanhQuaiTroThu = 0;
-				自动吃药开关 = 1;
+			AutoMedicineEnabled = 1;
 				自动召宠开关 = 1;
 				自动轻功开关 = 1;
 				ToaDoKhiTreoMayTuDong_X = (int)base.NhanVatToaDo_X;
@@ -79585,7 +79589,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		{
 			自动吃符(player, 1008000058);
 		}
-		if (player.自动吃药开关 == 1)
+		if (player.AutoMedicineEnabled == 1)
 		{
 			内挂自动吃药(player);
 		}

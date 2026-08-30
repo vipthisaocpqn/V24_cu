@@ -6156,3 +6156,8 @@ Exit criteria:
 - Scope: added the English `PartyMembers` property for the GS party member collection and migrated 20 callers from `组队列表`.
 - Compatibility: retained the Chinese field as a `wrapper tương thích`; preserved collection type, party membership behavior, packet payloads, protocol/opcodes, SQL/schema and Lua surfaces.
 - Verification: audited receiver qualification, collection read/write semantics, collision and caller residue; paired GS/LS Debug|x86 builds passed.
+### GS automatic medicine state property canonicalization I
+
+- Scope: added `AutoMedicineEnabled` and migrated 10 GS state reads/writes from `自动吃药开关`.
+- Compatibility: retained the Chinese field as a `wrapper tương thích`; preserved toggle values, chat commands, item behavior, packet/protocol, SQL/schema and Lua surfaces.
+- Verification: audited read/write symmetry, property collision and caller residue; paired GS/LS Debug|x86 builds passed.
