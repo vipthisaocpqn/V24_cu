@@ -2270,7 +2270,6 @@ public class World
     public static string[] 假人帮派数据五;
 
     // Tính xếp hạng và phát phần thưởng cho người tham gia phụ bản.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
     // Nghiệp vụ: trao phần thưởng cho người chơi hoàn thành phụ bản.
     public static void GrantExpeditionRewards()
     {
@@ -2417,7 +2416,6 @@ public class World
     }
 
     // Nạp lại dữ liệu ranking danh dự và hạ sát từ cơ sở dữ liệu.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
     // Nghiệp vụ: làm mới dữ liệu xếp hạng toàn server.
     public static void RefreshAllRankingData()
     {
@@ -2525,7 +2523,6 @@ public class World
     }
 
     // Tính kết quả cược của người chơi theo hai loại điểm và mã trận.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
     // Nghiệp vụ: tính kết quả đặt cược theo tỷ số trận đấu.
     public static int CalculatePlayerBetResult(int score1, int score2, int matchCode)
     {
@@ -2762,7 +2759,6 @@ public class World
     }
 
     // Phát thông báo hoa hồng tới toàn bộ nhân vật không treo máy.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
     // Nghiệp vụ: phát thông báo sự kiện hoa hồng toàn server.
     public static void BroadcastRoseNotice(string message)
     {
@@ -2780,7 +2776,6 @@ public class World
     // Nghiệp vụ: phát thông báo đặc biệt qua tên API English tương thích.
     public static void GuiThongBaoDacBiet(string content, int color, string hint) => BroadcastSpecialSystemNotice(content, color, hint);
 
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
     public static void 发送玫瑰公告(string msg) => BroadcastRoseNotice(msg);
 
     // Phát hàng đợi server shout và tạo broadcast packet gửi tới người chơi.
@@ -4558,7 +4553,6 @@ public class World
     }
 
     // Khởi động event đại loạn đấu và khu vực chiến đấu.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
     // Nghiệp vụ: khởi động event sinh tồn Battle Royale.
     public void StartBattleRoyaleEvent()
     {
@@ -4654,7 +4648,6 @@ public class World
     }
 
     // Khởi động event mưa lì xì theo lịch server.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
     // Nghiệp vụ: khởi động event mưa lì xì.
     public void StartRedEnvelopeRainEvent()
     {
@@ -6379,7 +6372,6 @@ public class World
     }
 
     // Nạp và áp dụng danh sách vùng an toàn trên bản đồ.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
     // Nghiệp vụ: nạp các khu vực an toàn theo bản đồ.
     public void LoadSafeMapRegions()
     {
@@ -6414,7 +6406,6 @@ public class World
     }
 
     // Nạp dữ liệu quy tắc thu hồi vật phẩm từ cơ sở dữ liệu.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
     // Nghiệp vụ: nạp dữ liệu phục hồi vật phẩm.
     public void LoadItemRecoveryData()
     {
@@ -6477,7 +6468,6 @@ public class World
     }
 
     // Nạp cấu hình hệ thống tẩy luyện trang bị từ cơ sở dữ liệu.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
     // Nghiệp vụ: nạp dữ liệu tái luyện trang bị.
     public void LoadEquipmentRerollData()
     {
@@ -6630,7 +6620,6 @@ public class World
     }
 
     // Nạp cấu hình danh hiệu theo tổng nạp tích lũy.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
     public void LoadCumulativeRechargeTitles()
     {
         DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FxOM 累计充值称号", "PublicDb");
@@ -6774,7 +6763,6 @@ public class World
     }
 
     // Nạp bảng phần thưởng theo cấp nhân vật.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
     public void InitializeLevelRewardData()
     {
         DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  等级奖励", "PublicDb");
@@ -6808,7 +6796,6 @@ public class World
     }
 
     // Nạp bảng phần thưởng cấp độ dành cho nhân vật robot.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
     public void InitializeRobotLevelRewardData()
     {
         DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  假人等级奖励", "PublicDb");
@@ -6842,7 +6829,6 @@ public class World
     }
 
     // Nạp cấu hình phần thưởng tích điểm thi đấu.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
     public void InitializeTournamentPointRewardData()
     {
         DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  比武泡点奖励", "PublicDb");

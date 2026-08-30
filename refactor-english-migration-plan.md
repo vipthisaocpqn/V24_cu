@@ -6662,6 +6662,11 @@ Exit criteria:
 - Scope: refined Vietnamese business comments above 20 GS NpcClass NPC combat, range, lifecycle and broadcast compatibility wrappers.
 - Compatibility: Chinese method names, English targets, arguments, packet payload/opcodes, SQL/schema and Lua/API surfaces are unchanged.
 - Verification: audited comment placement, one-way wrapper direction, recursion, overload/collision and paired GS/LS Debug|x86 builds.
+
+## Batch DN: GS world/NPC business comment cleanup
+- Scope: removed 29 generic workflow comments from GS NpcClass and World methods/wrappers where precise Vietnamese business comments already existed.
+- Compatibility: no method bodies, Chinese compatibility names, English targets, arguments, packet/protocol, SQL/schema or Lua/API surfaces changed.
+- Verification: reviewed diff as comment-only, checked whitespace and retained wrapper markers; paired GS/LS Debug|x86 builds required.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.

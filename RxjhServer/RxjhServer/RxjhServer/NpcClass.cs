@@ -618,7 +618,6 @@ public class NpcClass : IDisposable
 	}
 
 	// Gửi lượng sát thương hiển thị của hiệu ứng báo thù.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
 	// Nghiệp vụ: phát sát thương hiển thị của hiệu ứng báo thù.
 	public void BroadcastRevengeDamage(int droppedHealth)
 	{
@@ -1909,7 +1908,6 @@ public class NpcClass : IDisposable
 	}
 
 	// Cập nhật packet xóa NPC khỏi phạm vi hiển thị của nhân vật.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
 	// Nghiệp vụ: gửi packet loại nhiều NPC khỏi vùng nhìn của nhân vật.
 	public static void UpdateNpcRemovalData(ConcurrentDictionary<int, NpcClass> NpcList, Players Playe)
 	{
@@ -1984,7 +1982,6 @@ public class NpcClass : IDisposable
 	}
 
 	// Cập nhật trạng thái NPC hồi sinh và thông báo tới người chơi.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
 	// Nghiệp vụ: cập nhật trạng thái hồi sinh NPC cho vùng nhìn.
 	public void UpdateNpcReviveData()
 	{
@@ -3035,7 +3032,6 @@ public class NpcClass : IDisposable
 	public int 获得升天历练() => CalculateAscensionTrainingReward();
 
 	// Phân phối kinh nghiệm, tu luyện và tiền sau khi NPC chết.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
 	// Nghiệp vụ: điều phối phần thưởng sau khi NPC bị tiêu diệt.
 	// Nghiệp vụ: điều phối phần thưởng sau khi NPC bị tiêu diệt.
 	public void DistributeDeathRewards()
@@ -3120,7 +3116,6 @@ public class NpcClass : IDisposable
 	}
 
 	// Cộng phần thưởng chiến đấu cho nhân vật theo sát thương đóng góp.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
 	// Nghiệp vụ: trao kinh nghiệm, tu luyện, tiền và thưởng chuyển chức theo sát thương.
 	// Nghiệp vụ: trao kinh nghiệm, tu luyện, tiền và thưởng chuyển chức theo sát thương.
 	public void GrantCombatRewards(Players player, int damageAmount, double experience, double training, double money, double ascensionTraining)
@@ -3615,7 +3610,6 @@ public class NpcClass : IDisposable
 	}
 
 	// Gửi dữ liệu phản sát thương đàn cầm tới client mục tiêu.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
 	// Nghiệp vụ: phát sát thương phản hồi của hiệu ứng Tần tới người chơi.
 	// Nghiệp vụ: phát sát thương phản hồi của hiệu ứng Tần tới mục tiêu.
 	public void BroadcastQinReflectDamage(int damage, int playerId)
@@ -4606,7 +4600,6 @@ public class NpcClass : IDisposable
 	}
 
 	// Kiểm tra một NPC có nằm trong phạm vi tìm kiếm hay không.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
 	// Nghiệp vụ: kiểm tra NPC khác có nằm trong bán kính tìm kiếm hay không.
 	public bool IsNpcWithinSearchRange(int far_, NpcClass Npc)
 	{
@@ -4620,7 +4613,6 @@ public class NpcClass : IDisposable
 	}
 
 	// Kiểm tra người chơi có nằm trong phạm vi NPC hay không.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
 	// Nghiệp vụ: kiểm tra người chơi có nằm trong phạm vi xử lý của NPC.
 	public bool IsPlayerWithinNpcRange(int far_, Players Playe)
 	{
@@ -4961,7 +4953,6 @@ public class NpcClass : IDisposable
 	}
 
 	// Phát dữ liệu hồi sinh của nhiều NPC tới người chơi trong phạm vi.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
 	public static void BroadcastNpcReviveData(ConcurrentDictionary<int, NpcClass> NpcList, Players Playe)
 	{
 		if (NpcList == null || NpcList.Count <= 0)
@@ -5050,7 +5041,6 @@ public class NpcClass : IDisposable
 	// wrapper tương thích cho cơ chế hạ gục tức thời phụ bản.
 	public void 讨伐副本怪物秒人() => ExecuteDungeonInstantKill();
 	// wrapper tương thích cho dữ liệu NPC hồi sinh hàng loạt.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
 	public static void 更新NPC复活数据(ConcurrentDictionary<int, NpcClass> npcList, Players targetPlayer) => BroadcastNpcReviveData(npcList, targetPlayer);
 	// wrapper tương thích cho drop elite theo nhân vật.
 	public void 高手PlayerDrop(Players targetPlayer) => ProcessElitePlayerDrop(targetPlayer);
@@ -5061,10 +5051,8 @@ public class NpcClass : IDisposable
 	// wrapper tương thích cho cập nhật trạng thái bất thường.
 	public void 异常状态列表() => UpdateAbnormalStatusList();
 	// wrapper tương thích cho kiểm tra phạm vi NPC.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
 	public bool 查找范围Npc(int searchRange, NpcClass targetNpc) => IsNpcWithinSearchRange(searchRange, targetNpc);
 	// wrapper tương thích cho kiểm tra phạm vi người chơi.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
 	public bool 查找范围玩家(int searchRange, Players targetPlayer) => IsPlayerWithinNpcRange(searchRange, targetPlayer);
 	// wrapper tương thích cho kiểm tra khoảng cách NPC.
 	public bool 查找NPC范围距离(int searchRange, Players targetPlayer) => IsNpcDistanceValid(searchRange, targetPlayer);
@@ -5085,13 +5073,10 @@ public class NpcClass : IDisposable
 	// wrapper tương thích cho gửi dữ liệu NPC chết.
 	public void 发送死亡数据(int characterWorldId) => SendDeathData(characterWorldId);
 	// wrapper tương thích cho phân phối phần thưởng NPC chết.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
 	public void 怪物死亡分配经验历练金钱() => DistributeDeathRewards();
 	// wrapper tương thích cho cộng phần thưởng chiến đấu.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
 	public void 分配经验历练金钱(Players targetPlayer, int damageAmount, double experience, double training, double money, double ascensionTraining) => GrantCombatRewards(targetPlayer, damageAmount, experience, training, money, ascensionTraining);
 	// wrapper tương thích cho phản sát thương đàn cầm.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
 	public void 发送琴反伤攻击数据(int attackPower, int targetCharacterId) => BroadcastQinReflectDamage(attackPower, targetCharacterId);
 	// wrapper tương thích cho khởi tạo item rơi.
 	public void 暴物品(Players targetPlayer) => SpawnDroppedItems(targetPlayer);

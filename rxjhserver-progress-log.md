@@ -3212,3 +3212,6 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Normalized English parameter names across 20 GS PlayersBes combat-bonus, inventory, equipment, resource-restore and rose-ranking wrappers.
 - Preserved Chinese wrapper names, canonical targets, argument order and packet/protocol/data surfaces; paired builds passed.
 - Preserved drop/event values and protocol/data surfaces; caller residue and collision audits completed.
+### Entry 107 - Batch DN
+- Removed 29 redundant generic workflow comments in GS NpcClass and World while retaining specific Vietnamese business comments and compatibility-wrapper markers.
+- No implementation, symbol, packet/protocol, SQL/schema or Lua/API changes; paired GS/LS Debug|x86 verification follows.
