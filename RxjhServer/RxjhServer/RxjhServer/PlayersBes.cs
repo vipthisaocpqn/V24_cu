@@ -21802,12 +21802,13 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 显示大字(int 对方ID, int id)
+	// Nghiệp vụ: gửi thông báo chữ lớn tới client mục tiêu và các client lân cận.
+	public void DisplayLargeText(int targetCharacterId, int id)
 	{
 		try
 		{
 			using 发包类 发包类 = new 发包类();
-			发包类.Write4(对方ID);
+			发包类.Write4(targetCharacterId);
 			发包类.Write4(id);
 			发包类.Write4(0);
 			if (Client != null)
@@ -22325,7 +22326,8 @@ public class PlayersBes : 气功属性
 	}
 
 	// Nghiệp vụ: gửi thông báo chữ lớn tới client và người chơi lân cận.
-	public void DisplayLargeText(int targetCharacterId, int messageId) => 显示大字(targetCharacterId, messageId);
+	// wrapper tương thích cho packet chữ lớn legacy.
+	public void 显示大字(int 对方ID, int id) => DisplayLargeText(对方ID, id);
 
 	// wrapper tương thích cho API Chinese gửi đếm ngược hoạt động.
 	public void 发送其他活动开始倒计时(int seconds) => SendOtherActivityCountdown(seconds);
@@ -23104,7 +23106,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 升级后的提示(int ID)
+	// Nghiệp vụ: gửi packet thông báo nhân vật vừa nâng cấp cho client và người chơi lân cận.
+	public void SendLevelUpPrompt(int ID)
 	{
 		using 发包类 发包类 = new 发包类();
 		发包类.Write(Player_Level);
@@ -23118,7 +23121,11 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 分解物品提示(int id)
+	// wrapper tương thích cho packet thông báo nâng cấp legacy.
+	public void 升级后的提示(int ID) => SendLevelUpPrompt(ID);
+
+	// Nghiệp vụ: gửi packet xác nhận phân giải vật phẩm cho client.
+	public void SendItemDismantlePrompt(int id)
 	{
 		byte[] array = Converter.hexStringToByte("AA5512003B0231170400FEFFFFFF000000000000B0EB55AA");
 		Buffer.BlockCopy(BitConverter.GetBytes(id), 0, array, 10, 4);
@@ -23129,7 +23136,11 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 购买物品提示(int id)
+	// wrapper tương thích cho packet phân giải vật phẩm legacy.
+	public void 分解物品提示(int id) => SendItemDismantlePrompt(id);
+
+	// Nghiệp vụ: gửi packet xác nhận mua vật phẩm cho client.
+	public void SendItemPurchasePrompt(int id)
 	{
 		byte[] array = Converter.hexStringToByte("AA551300000093000800050000000E000000000000000000000055AA");
 		Buffer.BlockCopy(BitConverter.GetBytes(id), 0, array, 14, 2);
@@ -23140,7 +23151,11 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 存取物品提示()
+	// wrapper tương thích cho packet mua vật phẩm legacy.
+	public void 购买物品提示(int id) => SendItemPurchasePrompt(id);
+
+	// Nghiệp vụ: gửi packet cập nhật trạng thái cất hoặc lấy vật phẩm cho client.
+	public void SendItemStoragePrompt()
 	{
 		byte[] array = Converter.hexStringToByte("AA5556000A0093004800040000000A0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000077A755AA");
 		Buffer.BlockCopy(BitConverter.GetBytes(ID_ToanServerCuaNhanVat), 0, array, 4, 2);
@@ -24345,8 +24360,12 @@ public class PlayersBes : 气功属性
 		}
 	}
 
+	// wrapper tương thích cho packet cất/lấy vật phẩm legacy.
+	public void 存取物品提示() => SendItemStoragePrompt();
+
 	// Nghiệp vụ: gửi packet cập nhật cấp độ và thông báo thăng cấp cho client.
-	public void UpgradeLevelPrompt(int id) => 升级后的提示(id);
+	// Nghiệp vụ: cung cấp API English gửi thông báo nâng cấp nhân vật.
+	public void UpgradeLevelPrompt(int id) => SendLevelUpPrompt(id);
 
 	// Chinese wrapper tương thích: giữ API cũ cho luồng chuyển tuyến legacy.
 	public void 更新服务器列表(string serverEntry) => UpdateServerList(serverEntry);

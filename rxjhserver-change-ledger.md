@@ -53,6 +53,14 @@ Purpose: line-level audit trail for every meaningful planning, environment, and 
 - Description: migrated 20 executable player lookup callers with type-preserving overload resolution.
 - Verification: `git diff --check` passed; GS and LoginServer `Debug|x86` builds passed; protocol/SQL/Lua surfaces unchanged.
 
+### Batch AI
+
+- Date: 2026-08-30
+- File: `RxjhServer/RxjhServer/RxjhServer/PlayersBes.cs`
+- Change type: method core promotion and compatibility wrappers
+- Description: promoted five client notification packet methods to English implementations with Vietnamese business comments; Chinese names now delegate one-way to English cores.
+- Verification: more than 50 direct callers; wrapper recursion audit passed; packet bytes/opcodes/offsets and SQL/protocol/Lua surfaces unchanged; GS and LoginServer builds passed.
+
 ### Batch DOC-001
 
 - Date: 2026-08-28

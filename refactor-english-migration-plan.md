@@ -39,6 +39,12 @@ Refactor the `loginServer` and `RxjhServer` source code to use English identifie
 - Migrated 20 GS executable callers from the overloaded Chinese `得到人物数据` API with type-preserving dispatch.
 - Retained both Chinese overloads as compatibility wrappers; no packet, protocol, SQL/schema, or Lua surface changed.
 
+## Batch AI: client notification packet cores
+
+- Promoted five notification methods to English implementations: `DisplayLargeText`, `SendLevelUpPrompt`, `SendItemDismantlePrompt`, `SendItemPurchasePrompt`, and `SendItemStoragePrompt`.
+- Kept Chinese packet names as one-way compatibility wrappers; packet bytes, opcodes, offsets, and payload behavior were preserved.
+- The group has more than 50 direct callers across the GS source and passed the dual-server build gate.
+
 - The workspace contains later source changes outside the earlier rename batches; because neither source tree is a Git repository, those changes are treated as authoritative working state and are not reverted.
 - All six runtime databases are online in the local SQL Server instance.
 - Login Server `Debug|x86` builds with 2 existing warnings and 0 errors.

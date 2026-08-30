@@ -33,6 +33,13 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 - Summary: added English `FindPlayer(int/string)` overloads with Vietnamese business comments and migrated 20 executable callers from `得到人物数据`.
 - Audit: overload selection is type-preserving; Chinese wrappers remain one-way to `FindPlayerById/FindPlayerByName`; GS and LoginServer `Debug|x86` builds passed with exit code 0.
 
+### Entry 0XB - Batch AI
+
+- Status: completed
+- Topic: GS client notification packet cores
+- Summary: promoted five Chinese notification implementations to documented English cores and retained one-way Chinese compatibility wrappers.
+- Audit: more than 50 direct callers remain behavior-compatible; no packet layout/opcode/payload changes; GS and LoginServer builds passed with exit code 0.
+
 ### Entry 001
 
 - Status: completed
