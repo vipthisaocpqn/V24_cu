@@ -38106,10 +38106,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	// Nghiệp vụ: kiểm tra và loại bỏ các thuốc danh hiệu đã hết hạn.
 	public void ExpireTitleItems()
 	{
-		称号物品结束();
+		ExpireTitleItemsCore();
 	}
 
-	public void 称号物品结束()
+	// Nghiệp vụ: thực hiện lõi dọn thuốc danh hiệu hết hạn và cập nhật chỉ số nhân vật.
+	private void ExpireTitleItemsCore()
 	{
 		try
 		{
@@ -38139,6 +38140,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			Form1.WriteLine(1, "称号物品结束![" + base.Userid + "]-[" + base.UserName + "]" + ex.Message);
 		}
 	}
+
+	// wrapper tương thích cho API xử lý thuốc danh hiệu hết hạn legacy.
+	public void 称号物品结束() => ExpireTitleItemsCore();
 
 	// Khôi phục các thuốc danh hiệu còn hiệu lực khi nạp nhân vật.
 	// Nghiệp vụ: thiết lập các vật phẩm danh hiệu đang được trang bị.

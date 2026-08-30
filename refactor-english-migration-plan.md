@@ -4407,3 +4407,9 @@ Exit criteria:
 - Scope: migrated the two runtime assignments received from GS in `SockClient` from `最大在线` to `MaxOnlinePlayers`.
 - Compatibility: `最大在线` remains the backing compatibility property; the `更新服务器配置` command, online-capacity semantics and all wire data remain unchanged.
 - Verification: overload/wrapper/string collision audit passed; paired LoginServer/GS `Debug|x86` builds passed with zero errors.
+
+### GS title-item expiration implementation migration I
+
+- Scope: moved the title-item expiration implementation behind `ExpireTitleItemsCore`; the English entrypoint now calls core directly, while World already calls `ExpireTitleItems`.
+- Compatibility: `称号物品结束()` remains a one-way `wrapper tương thích`; title effects, packet behavior, item formulas, SQL/schema and Lua/reflection surfaces remain unchanged.
+- Verification: call graph, wrapper direction, recursion and collision audits passed; paired `Debug|x86` builds passed with zero errors.
