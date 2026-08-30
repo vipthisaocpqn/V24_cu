@@ -4461,3 +4461,9 @@ Exit criteria:
 - Scope: migrated four remaining GS callers from `封包修改`/`任务` to `ModifyPacket`/`HandleMissionPacket` across `Players`, `MissionClass` and faction-war dispatch.
 - Compatibility: Chinese packet entrypoints remain `wrapper tương thích`; packet bytes, parsing, opcodes, protocol strings, SQL/schema and Lua/reflection surfaces remain unchanged.
 - Verification: qualified-caller audit is clear, wrapper/overload/recursion/collision checks passed, and paired `Debug|x86` builds passed with zero errors.
+
+### LoginServer connection lifecycle comment synchronization I
+
+- Scope: synchronized Vietnamese business comments for 5 English connection/session methods in `loginServer.World`: port notification overloads, player server switch, logout and server disconnect.
+- Compatibility: Chinese methods remain explicit one-way `wrapper tương thích`; overload signatures, socket command strings, payloads, SQL/schema and Lua/reflection surfaces are unchanged.
+- Verification: wrapper direction, recursion, overload and protocol-surface audits are required before the paired builds.

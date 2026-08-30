@@ -674,6 +674,7 @@ namespace loginServer
 		// Thông báo thay đổi cổng tới các server game đang kết nối.
 		// Nghiệp vụ: thông báo thay đổi cổng cho toàn bộ game server.
 		// Nghiệp vụ: thông báo thay đổi cổng kết nối tới các máy chủ liên quan.
+		// Thông báo cho các server game rằng cổng kết nối của LoginServer đã thay đổi.
 		public static void NotifyPortChanged()
 		{
 			if (WGServer.clients == null)
@@ -687,6 +688,7 @@ namespace loginServer
 		}
 
 		// wrapper tương thích cho caller legacy thông báo đổi cổng toàn cụm.
+		// Chinese wrapper tương thích cho thông báo thay đổi cổng không kèm server.
 		public static void 端口更换通知()
 		{
 			NotifyPortChanged();
@@ -695,6 +697,7 @@ namespace loginServer
 		// Thông báo thay đổi cổng cho một server game cụ thể.
 		// Nghiệp vụ: thông báo thay đổi cổng cho một game server.
 		// Nghiệp vụ: thông báo thay đổi cổng của một máy chủ cụ thể.
+		// Thông báo thay đổi cổng của một server game cụ thể mà không đổi payload giao thức.
 		public static void NotifyPortChanged(string serverId)
 		{
 			if (WGServer.clients == null)
@@ -711,6 +714,7 @@ namespace loginServer
 		}
 
 		// wrapper tương thích cho caller legacy thông báo đổi cổng theo server.
+		// Chinese wrapper tương thích cho thông báo thay đổi cổng theo server.
 		public static void 端口更换通知(string serverid)
 		{
 			NotifyPortChanged(serverid);
@@ -719,6 +723,7 @@ namespace loginServer
 		// Ghi nhận yêu cầu chuyển line của người chơi tại LoginServer.
 		// Nghiệp vụ: ghi nhận yêu cầu chuyển line của người chơi.
 		// Nghiệp vụ: yêu cầu chuyển nhân vật sang máy chủ hoặc line khác.
+		// Xử lý yêu cầu chuyển nhân vật sang line/server khác trong phiên đăng nhập.
 		public static int NotifyPlayerServerSwitch(string userId)
 		{
 			int result = 0;
@@ -737,6 +742,7 @@ namespace loginServer
 		}
 
 		// wrapper tương thích cho caller legacy chuyển line.
+		// Chinese wrapper tương thích cho thông báo bắt đầu chuyển line của người chơi.
 		public static int 玩家换线通知(string Userid)
 		{
 			return NotifyPlayerServerSwitch(Userid);
@@ -854,6 +860,7 @@ namespace loginServer
 		// Xóa tài khoản khỏi trạng thái online khi kết thúc phiên.
 		// Nghiệp vụ: đăng xuất và giải phóng phiên người chơi.
 		// Nghiệp vụ: xử lý đăng xuất và giải phóng trạng thái nhân vật.
+		// Đăng xuất người chơi khỏi bảng phiên LoginServer và giải phóng trạng thái liên quan.
 		public static void LogoutPlayer(string userId)
 		{
 			if (QueryPlayer(userId) != null)
@@ -867,6 +874,7 @@ namespace loginServer
 		}
 
 		// wrapper tương thích cho caller legacy đăng xuất.
+		// Chinese wrapper tương thích cho thao tác đăng xuất người chơi.
 		public static void 登出玩家(string userId)
 		{
 			LogoutPlayer(userId);
@@ -981,6 +989,7 @@ namespace loginServer
 
 		// Đóng kết nối LoginServer tới một game server cụ thể.
 		// Nghiệp vụ: ngắt và dọn toàn bộ phiên của game server.
+		// Đóng trạng thái kết nối của một game server và xử lý các phiên phụ thuộc.
 		public static void DisconnectServer(string serverId)
 		{
 			try
@@ -1013,6 +1022,7 @@ namespace loginServer
 		}
 
 		// wrapper tương thích cho caller legacy ngắt game server.
+		// Chinese wrapper tương thích cho thao tác ngắt kết nối game server.
 		public static void 服务器断开(string serverId)
 		{
 			DisconnectServer(serverId);
