@@ -4774,3 +4774,9 @@ Exit criteria:
 - Scope: renamed non-English/inconsistent backing identifiers in `KillClass`, `SevConnClass` and `NetState` (`userId`, `worldId`) while preserving public Chinese APIs and legacy wrappers.
 - Compatibility: socket routing keys, LoginServer-GS commands, packet data, SQL/schema and Lua exports are unchanged.
 - Verification: audited comments, wrapper recursion, overload/collision and callers; paired Debug|x86 builds passed.
+
+### GS client version-state caller migration I
+
+- Scope: routed the GS network-state version gate through `IsVersionVerified` instead of the legacy Chinese field at the internal disconnect check.
+- Compatibility: the Chinese backing field remains for compatibility; version timeout value, packet/opcode handling, protocol commands, SQL/schema and Lua exports are unchanged.
+- Verification: audited alias direction and version-gate callers; paired Debug|x86 builds passed.

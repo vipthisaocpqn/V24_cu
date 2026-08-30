@@ -237,7 +237,7 @@ public class NetState : IDisposable
 
 	private void 自动断开事件(object source, ElapsedEventArgs e)
 	{
-		if (!版本验证)
+		if (!IsVersionVerified)
 		{
 			Form1.WriteLine(1, CInfo.WorldId + " 自动断开事件 " + ToString());
 			Dispose(flush: true);
