@@ -84575,6 +84575,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
     public bool IsInPvpTrainingArea(Players player) => 检查玩家是否在对练区内(player);
     // Nghiệp vụ: di chuyển nhân vật tới tọa độ đích trong bản đồ event.
     public void MoveCharacter(float x, float y, float z, int map) => 移动(x, y, z, map);
+    // Nghiệp vụ: nạp dữ liệu chiến tranh môn phái vào trạng thái nhân vật.
+    public void LoadGuildBattleDataForPlayer() => 加载门战数据();
     // Nghiệp vụ: đưa nhân vật ra khỏi trạng thái tham gia faction war.
     public void RemoveFromFactionWar() => 移出势力战();
     // Nghiệp vụ: di chuyển nhân vật sau khi chết tới vị trí hồi sinh của event.

@@ -94,13 +94,13 @@ public class 仙魔大战Class : IDisposable
 				}
 				if (value.NhanVatToaDo_BanDo == 41001)
 				{
-					value.发送仙魔大战开始倒计时(_countdownSeconds);
+					value.SendImmortalDemonWarStartCountdown(_countdownSeconds);
 				}
 				if (!World.申请仙魔大战人物列表.ContainsKey(value.UserName))
 				{
 					if (value.Player_Job_leve >= 2 && value.NhanVatToaDo_BanDo != 41001 && value.CoTuThamGiaDaiChienTienMaHayKhong != 1)
 					{
-						value.发送仙魔大战邀请新();
+						value.SendImmortalDemonWarInvitation();
 						if (_countdownSeconds / 60 != 0)
 						{
 							value.SendSystemMessage("离仙魔大战开始及参加申请还剩下" + _countdownSeconds + "秒。请点此报名", 50, "系统提示");
@@ -151,8 +151,8 @@ public class 仙魔大战Class : IDisposable
 				}
 				if (value2.NhanVatToaDo_BanDo == 41001)
 				{
-					value2.移动(num3, num4, 15f, 41001);
-					value2.切换PK模式(1);
+						value2.MoveCharacter(num3, num4, 15f, 41001);
+						value2.SetPvpMode(1);
 					flag = false;
 				}
 				num2++;
@@ -194,7 +194,7 @@ public class 仙魔大战Class : IDisposable
 				if (value.NhanVatToaDo_BanDo == 41001)
 				{
 					value.发送仙魔大战消息2();
-					value.倒计时提示(num);
+					value.SendCountdownPrompt(num);
 				}
 			}
 			if (num <= 0)
@@ -259,12 +259,12 @@ public class 仙魔大战Class : IDisposable
 					{
 						continue;
 					}
-					value2.发送仙魔大战结束消息(_eventTime);
+					value2.SendImmortalDemonWarEndMessage(_eventTime);
 					if (jlsqlzj != string.Empty)
 					{
 						if (value2.PheTrongDaiChienChinhTa == jlsqlzj)
 						{
-							value2.活动奖励系统(1);
+							value2.GrantEventReward(1);
 							int num = value2.GetInventoryEmptySlot(value2);
 							if (num != -1)
 							{
@@ -278,7 +278,7 @@ public class 仙魔大战Class : IDisposable
 						}
 						else
 						{
-							value2.活动奖励系统(2);
+							value2.GrantEventReward(2);
 							int num2 = value2.GetInventoryEmptySlot(value2);
 							if (num2 != -1)
 							{
@@ -293,7 +293,7 @@ public class 仙魔大战Class : IDisposable
 					}
 					else
 					{
-						value2.活动奖励系统(5);
+						value2.GrantEventReward(5);
 					}
 				}
 			}
@@ -380,8 +380,8 @@ public class 仙魔大战Class : IDisposable
 					value.PheTrongDaiChienChinhTa = string.Empty;
 					value.SoNguoiBiGietTrongDaiChien_ChinhTa = 0;
 					value.SoNguoiChetTrongDaiChien_ChinhTa = 0;
-					value.移动(-5f, -8f, 15f, 1201);
-					value.切换PK模式(0);
+					value.MoveCharacter(-5f, -8f, 15f, 1201);
+					value.SetPvpMode(0);
 				}
 			}
 			if (num > 0)
@@ -407,8 +407,8 @@ public class 仙魔大战Class : IDisposable
 					value3.PheTrongDaiChienChinhTa = string.Empty;
 					value3.SoNguoiBiGietTrongDaiChien_ChinhTa = 0;
 					value3.SoNguoiChetTrongDaiChien_ChinhTa = 0;
-					value3.移动(-5f, -8f, 15f, 1201);
-					value3.切换PK模式(0);
+					value3.MoveCharacter(-5f, -8f, 15f, 1201);
+					value3.SetPvpMode(0);
 				}
 			}
 			Dispose();
@@ -453,8 +453,8 @@ public class 仙魔大战Class : IDisposable
 					value.PheTrongDaiChienChinhTa = string.Empty;
 					value.SoNguoiBiGietTrongDaiChien_ChinhTa = 0;
 					value.SoNguoiChetTrongDaiChien_ChinhTa = 0;
-					value.移动(-5f, -50f, 15f, 1201);
-					value.切换PK模式(0);
+					value.MoveCharacter(-5f, -50f, 15f, 1201);
+					value.SetPvpMode(0);
 				}
 			}
 			World.仙魔大战进程 = 0;

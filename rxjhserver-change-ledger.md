@@ -3177,3 +3177,4 @@ GS PlayersBes inventory/QiGong/PVP method caller canonicalization I: migrated 15
 GS PlayersBes effect/inventory caller canonicalization II: migrated 20 effect, inventory, equipment, honor and character-refresh callers to English methods; preserved Chinese wrappers and packet/SQL/Lua surfaces.
 GS startup/ranking loader caller canonicalization I: migrated 20 startup/admin loader and ranking callers to English methods; preserved Chinese implementations, initialization order and packet/SQL/Lua surfaces.
 GS event/PVP caller canonicalization I: migrated 23 training, movement, PK, betting, faction-war and event cleanup callers to English methods; preserved Chinese wrappers and packet/SQL/Lua surfaces.
+GS immortal-war/guild-war/boss caller canonicalization I: migrated 30 event callers for countdown, movement, PK, rewards, QiGong, guild data and boss cleanup; preserved Chinese compatibility and packet/SQL/Lua surfaces.

@@ -25320,6 +25320,16 @@ public class PlayersBes : 气功属性
 	public void 捡物品提示(int id, long globalItemId) => SendPickupItemPrompt(id, globalItemId);
 	// Nghiệp vụ: gửi thông báo đếm ngược cho người chơi.
 	public void SendCountdownPrompt(int seconds) => 倒计时提示(seconds);
+	// Nghiệp vụ: gửi thông báo bắt đầu đếm ngược event tiên ma.
+	public void SendImmortalDemonWarStartCountdown(int seconds) => 发送仙魔大战开始倒计时(seconds);
+	// Nghiệp vụ: gửi lời mời tham gia event tiên ma cho nhân vật.
+	public void SendImmortalDemonWarInvitation() => 发送仙魔大战邀请新();
+	// Nghiệp vụ: gửi thông báo kết thúc event tiên ma cho nhân vật.
+	public void SendImmortalDemonWarEndMessage(int seconds) => 发送仙魔大战结束消息(seconds);
+	// Nghiệp vụ: gửi thông báo cuộn theo mã thông báo event.
+	public void SendScrollingAnnouncement(int messageId) => 滚动公告(messageId);
+	// Nghiệp vụ: cập nhật các chỉ số khí công sau thay đổi trạng thái nhân vật.
+	public void RecalculateQiGongStatsCanonical() => 更新气功();
 	// wrapper tương thích cho API Chinese khóa tài khoản.
 	public void 封号(int duration, string account, string reason) => BanAccount(duration, account, reason);
 	// wrapper tương thích cho API Chinese khóa tài khoản bằng lệnh.

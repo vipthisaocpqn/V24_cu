@@ -52,7 +52,7 @@ public class 帮派战_门战
 			_guildMasterApplicationTimer.AutoReset = true;
 			foreach (Players value in World.allConnectedChars.Values)
 			{
-				value.滚动公告(4500);
+				value.SendScrollingAnnouncement(4500);
 			}
 		}
 		catch (Exception ex)
@@ -214,10 +214,10 @@ public class 帮派战_门战
 				{
 					foreach (Players value8 in value7.申请人物列表.Values)
 					{
-						value8.移动(num2, num3, 15f, 7301);
+						value8.MoveCharacter(num2, num3, 15f, 7301);
 						value8.SendGuildWarStartPrompt(1, 0);
 						value8.SendSystemMessage("帮战开始,尽情的厮杀吧！", 6, "公告");
-						value8.切换PK模式(2);
+						value8.SetPvpMode(2);
 						value8.CheDoAnToan = 0;
 					}
 				}
@@ -323,7 +323,7 @@ public class 帮派战_门战
 				{
 					if (value3.NhanVatToaDo_BanDo == 7301)
 					{
-						value3.活动奖励系统(6);
+						value3.GrantEventReward(6);
 					}
 				}
 			}
@@ -371,7 +371,7 @@ public class 帮派战_门战
 										Form1.WriteLine(55, "活动删除门战胜利门派");
 										DBA.ExeSqlCommand($"INSExT  INTO  门战胜利门派  (门主名字,门派名字,帮派ID,分区信息)values('{value6.帮派门主}','{value6.申请帮派名称}',{value6.申请帮派ID},'{World.MaPhanKhu}')");
 										UpdateGuildWarVictoryInfo();
-										players.加载门战数据();
+						players.LoadGuildBattleDataForPlayer();
 										foreach (Players value7 in value6.申请人物列表.Values)
 										{
 											if (value7.NhanVatToaDo_BanDo == 7301)
@@ -512,7 +512,7 @@ public class 帮派战_门战
 					Play.FLD_NhanVat_Them_KhiCong++;
 					Play.UpdateHealthManaSp();
 					Play.UpdateSkillsAndStatus();
-					Play.更新气功();
+					Play.RecalculateQiGongStatsCanonical();
 				}
 				else
 				{
@@ -529,7 +529,7 @@ public class 帮派战_门战
 					Play.NhanVatThemToiDa_HP += 300;
 					Play.UpdateHealthManaSp();
 					Play.UpdateSkillsAndStatus();
-					Play.更新气功();
+					Play.RecalculateQiGongStatsCanonical();
 				}
 			}
 			dBToDataTable.Dispose();
@@ -566,9 +566,9 @@ public class 帮派战_门战
 					foreach (Players value2 in value.申请人物列表.Values)
 					{
 						value2.SendSystemCountdown(0, 0);
-						value2.移动(value2.NhanVatToaDo_X, value2.NhanVatToaDo_Y, value2.NhanVatToaDo_Z, 1201);
+						value2.MoveCharacter(value2.NhanVatToaDo_X, value2.NhanVatToaDo_Y, value2.NhanVatToaDo_Z, 1201);
 						value2.CheDoAnToan = 0;
-						value2.切换PK模式(0);
+						value2.SetPvpMode(0);
 					}
 				}
 			}

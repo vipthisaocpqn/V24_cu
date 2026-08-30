@@ -133,7 +133,7 @@ public class 野外BOSS : IDisposable
 				{
 					try
 					{
-						World.删除指定地图指定类型怪物(item.xxjh_Map, item.FLD_BOSS);
+						World.xemoveEventMonstersByMapAndType(item.xxjh_Map, item.FLD_BOSS);
 					}
 					catch (Exception ex)
 					{
@@ -190,7 +190,7 @@ public class 野外BOSS : IDisposable
 				{
 					try
 					{
-						World.删除指定地图指定类型怪物(item.xxjh_Map, item.FLD_BOSS);
+						World.xemoveEventMonstersByMapAndType(item.xxjh_Map, item.FLD_BOSS);
 					}
 					catch (Exception ex)
 					{
