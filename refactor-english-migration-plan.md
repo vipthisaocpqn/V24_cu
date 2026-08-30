@@ -5199,3 +5199,8 @@ Exit criteria:
 - Scope: made `GetRandomNumber` the canonical implementation and retained `获取随机数1` as a `wrapper tương thích`.
 - Compatibility: random range semantics and all gameplay callers remain unchanged; no packet/SQL/protocol surface changed.
 - Verification: comment, recursion, collision and paired Debug|x86 build audit passed.
+### GS trade-lock helper canonicalization I
+
+- Scope: canonicalized `IsTradeItemLocked` and `IsItemJobLocked`, migrating eight GS callers in trade, warehouse and item-use paths.
+- Compatibility: retained both Chinese entrypoints as one-way `wrapper tương thích`; trade-lock timing, item fields, SQL and packet surfaces remain unchanged.
+- Verification: caller residue, wrapper direction/recursion, overload/collision, comments and paired Debug|x86 builds passed.

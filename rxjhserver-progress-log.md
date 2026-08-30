@@ -2621,3 +2621,4 @@ GS crafting packet handler canonicalization II completed: four additional disass
 GS pet combat API canonicalization I: three pet/combat methods now use English implementations and Chinese compatibility wrappers; callers resolve to English; paired builds passed.
 GS inventory item-creation API canonicalization I: canonicalized the 13-argument AddItemWithAttributes implementation used by 142 English call occurrences; preserved Chinese wrappers and overload contracts; paired builds passed.
 GS gameplay random helper canonicalization I: canonicalized GetRandomNumber and retained the Chinese compatibility wrapper; paired builds passed.
+GS trade-lock helper canonicalization I: two English implementations and eight migrated callers; Chinese wrappers retained; SQL/item-lock/packet contracts unchanged; paired builds passed.
