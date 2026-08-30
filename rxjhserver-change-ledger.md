@@ -3413,3 +3413,5 @@ GS DisplayLargeText caller cleanup: migrated the final 9 runtime `显示大字` 
 LoginServer wrapper comment normalization: added adjacent Vietnamese business/compatibility comments for 11 Chinese legacy delegate/property wrappers; no runtime, packet, protocol, SQL/schema or Lua behavior changed.
 
 GS MissionClass local identifier migration: migrated the first 20 Chinese local identifier usages in pet-mission handlers to `missionId`, `operationId` and `missionStageId`; preserved mission value flow and packet/protocol/SQL/schema/Lua surfaces.
+
+GS MissionClass local identifier migration II: migrated 20 additional Chinese local identifier usages in pet-promotion handlers to English identifiers; preserved mission value flow and packet/protocol/SQL/schema/Lua surfaces.

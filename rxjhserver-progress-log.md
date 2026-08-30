@@ -2960,3 +2960,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 ### Entry 0XW - Batch BB
 - Migrated 20 Chinese local identifier usages in `MissionClass` pet-mission handlers to English identifiers.
 - Preserved mission IDs, operation IDs, stage IDs and all packet/protocol behavior; local scope audit completed.
+
+### Entry 0XX - Batch BC
+- Migrated 20 additional Chinese local identifier usages in `MissionClass` pet-promotion handlers.
+- Preserved mission values and packet/protocol behavior; scope, collision and residue audits completed.

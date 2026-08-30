@@ -6346,6 +6346,11 @@ Exit criteria:
 - Scope: migrated the first 20 Chinese local identifier usages in English pet-mission handlers to `missionId`, `operationId` and `missionStageId`.
 - Compatibility: preserved public wrappers, mission values, packet/protocol, SQL/schema and Lua surfaces.
 - Verification: audited local scope, value flow and collision safety.
+
+## Batch BC: MissionClass local identifier migration II
+- Scope: migrated 20 additional Chinese local identifier usages in the next pet-promotion handlers to English identifiers.
+- Compatibility: preserved mission IDs, operation IDs, stage IDs, packet/protocol, SQL/schema and Lua surfaces.
+- Verification: audited method scope, value flow, collision safety and remaining Chinese local residue.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.
