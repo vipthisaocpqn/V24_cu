@@ -4323,3 +4323,9 @@ Exit criteria:
 - Scope: renamed the `PlayersBes` implementation to `SaveCharacterDataStoredProcedure` and migrated 22 direct callers across logout, periodic save, trade and item-creation flows.
 - Compatibility: `保存人物数据存储过程` remains a one-way `wrapper tương thích`; stored procedure name, SQL parameters, packet/protocol, schema and Lua/reflection surfaces remain unchanged.
 - Verification: wrapper/caller, overload, substring-collision and recursion audits passed; GS and LoginServer `Debug|x86` builds passed with zero errors.
+
+### Batch GS equipment-bag initialization caller migration I
+
+- Scope: renamed the `PlayersBes` implementation to `InitializeEquipmentBag` and migrated 50 callers across login, item, trade and inventory refresh flows.
+- Compatibility: `初始化装备篮包裹` remains a one-way `wrapper tương thích`; packet opcode 28928, 96-slot layout, item data, SQL/schema, protocol and Lua/reflection surfaces remain unchanged.
+- Verification: 50 English callers confirmed, only the wrapper declaration remains; receiver, overload, collision and recursion audits passed, and paired `Debug|x86` builds passed with zero errors.

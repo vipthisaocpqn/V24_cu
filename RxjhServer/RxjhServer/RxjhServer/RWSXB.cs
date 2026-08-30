@@ -4666,7 +4666,7 @@ public class xWSXB : Form
 			{
 			case 1:
 				players.TuiOTrangBi[num].物品_byte = new byte[World.数据库单个物品大小];
-				players.初始化装备篮包裹();
+				players.InitializeEquipmentBag();
 				break;
 			case 2:
 				players.KhoLuuxieng[num].物品_byte = new byte[World.数据库单个物品大小];
@@ -4734,7 +4734,7 @@ public class xWSXB : Form
 				int get物品数量3 = players.TuiOTrangBi[num].ItemQuantity;
 				players.TuiOTrangBi[num].物品_byte = new byte[World.数据库单个物品大小];
 				players.增加物品带绑定(物品全局ID3, 物品ID3, num, BitConverter.GetBytes(get物品数量3), array3, 绑定: true);
-				players.初始化装备篮包裹();
+				players.InitializeEquipmentBag();
 				break;
 			}
 			case 2:
@@ -4795,7 +4795,7 @@ public class xWSXB : Form
 				int get物品数量3 = players.TuiOTrangBi[num].ItemQuantity;
 				players.TuiOTrangBi[num].物品_byte = new byte[World.数据库单个物品大小];
 				players.增加物品带绑定(物品全局ID3, 物品ID3, num, BitConverter.GetBytes(get物品数量3), array3, 绑定: false);
-				players.初始化装备篮包裹();
+				players.InitializeEquipmentBag();
 				break;
 			}
 			case 2:
@@ -4952,7 +4952,7 @@ public class xWSXB : Form
 			{
 				players.TuiOTrangBi[i].FLD_道具锁时间 = 0;
 				players.SendSystemMessage("管理员给你背包解锁成功。", 3, "解锁提示");
-				players.初始化装备篮包裹();
+				players.InitializeEquipmentBag();
 				flag = true;
 			}
 		}
@@ -5004,7 +5004,7 @@ public class xWSXB : Form
 			{
 				players.TuiOTrangBi[i].FLD_道具锁时间 = 0;
 				players.SendSystemMessage("GM给你背包解冻成功，可再次交易", 3, "解冻提示");
-				players.初始化装备篮包裹();
+				players.InitializeEquipmentBag();
 				flag = true;
 			}
 		}

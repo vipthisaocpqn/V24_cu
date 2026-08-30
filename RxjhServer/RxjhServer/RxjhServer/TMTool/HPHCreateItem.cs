@@ -1372,7 +1372,7 @@ namespace ToolGM
                                 HKplayer.ThongBaoHeThong("bạn nhận đc món quá bất ngờ từ Gm hãy kiểm tra trong túi đồ!", 10, "Hệ Thống");
                             }
                         }
-                        HKplayer.初始化装备篮包裹();
+                        HKplayer.InitializeEquipmentBag();
                         HKplayer.初始化凝神珠包裹();
                         HKplayer.UpdateMoneyAndWeightCore();
                         ClearAttribute();
@@ -4492,10 +4492,10 @@ namespace ToolGM
                 players.Player_Level = int.Parse(textBoxAddLevel.Text);
                 players.KinhNghiemNhanVat = int.Parse(textBoxAddLevel.Text);
                 players.CalculateCharacterBaseDataCore();
-                players.初始化装备篮包裹();
+                players.InitializeEquipmentBag();
                 players.更新HP_MP_SP();
                 players.UpdateExperienceAndTrainingCore();
-                players.初始化装备篮包裹();
+                players.InitializeEquipmentBag();
                 players.更新人物数据(players);
                 players.升级后的提示(1);
                 players.LuuDuLieuNhanVat();
@@ -4620,7 +4620,7 @@ namespace ToolGM
             if (players != null)
             {
                 players.NapTichLuy = int.Parse(textBoxAddDonate.Text);
-                players.初始化装备篮包裹();
+                players.InitializeEquipmentBag();
                 players.更新人物数据(players);
                 MessageBox.Show("SET nhân vật " + players.UserName + " điểm Donate:[" + players.NapTichLuy + "] thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
@@ -4662,7 +4662,7 @@ namespace ToolGM
                 players.LuuDuLieuCash();
                 players.ThongBaoHeThong("bạn đang sở hữu: " + players.FLD_xXPIONT + " @CASH", 7, DateTime.Now.ToString("HH:mm"));
                 MessageBox.Show("SET tài khoản " + players.Userid + " số cash :[" + int.Parse(textBox_addCash.Text.Trim()) + "]@ thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                players.初始化装备篮包裹();
+                players.InitializeEquipmentBag();
                 players.更新人物数据(players);
             }
             else
@@ -4748,7 +4748,7 @@ namespace ToolGM
             if (players != null)
             {
                 players.NapTichLuyThemTanCong = int.Parse(textBox_add_ATK.Text);
-                players.初始化装备篮包裹();
+                players.InitializeEquipmentBag();
                 players.更新人物数据(players);
                 MessageBox.Show("SET nhân vật " + players.UserName + " điểm Dame:[" + players.NapTichLuyThemTanCong + "] thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
@@ -4769,7 +4769,7 @@ namespace ToolGM
             if (players != null)
             {
                 players.NapTichLuyThemPhongThu = int.Parse(textBox_add_DEF.Text);
-                players.初始化装备篮包裹();
+                players.InitializeEquipmentBag();
                 players.更新人物数据(players);
                 MessageBox.Show("SET nhân vật " + players.UserName + " điểm DEF:[" + players.NapTichLuyThemPhongThu + "] thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
@@ -4790,7 +4790,7 @@ namespace ToolGM
             if (players != null)
             {
                 players.TichLuyNapTienThemHP = int.Parse(textBox_add_HP.Text);
-                players.初始化装备篮包裹();
+                players.InitializeEquipmentBag();
                 players.更新人物数据(players);
                 MessageBox.Show("SET nhân vật " + players.UserName + " điểm HP:[" + players.TichLuyNapTienThemHP + "] thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
@@ -4811,7 +4811,7 @@ namespace ToolGM
             //if (players != null)
             //{
             //    players.MP_trung_sinh = int.Parse(textBox_add_MP.Text);
-            //    players.初始化装备篮包裹();
+            //    players.InitializeEquipmentBag();
             //    players.更新人物数据(players);
             //    MessageBox.Show("SET nhân vật " + players.UserName + " điểm MP:[" + players.MP_trung_sinh + "] thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             //}
@@ -4836,7 +4836,7 @@ namespace ToolGM
                 players.LuuDuLieuCash();
                 players.ThongBaoHeThong("bạn đang sở hữu: " + players.FLD_xXPIONTX + " @CASHX", 7, DateTime.Now.ToString("HH:mm"));
                 MessageBox.Show("SET tài khoản " + players.Userid + " số cashX :[" + int.Parse(textBox_addCashX.Text.Trim()) + "]@X thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                players.初始化装备篮包裹();
+                players.InitializeEquipmentBag();
                 players.更新人物数据(players);
             }
             else
@@ -4987,7 +4987,7 @@ namespace ToolGM
                 players.LuuDuLieuCash();
                 players.ThongBaoHeThong("bạn đang sở hữu: " + players.FLD_Coin + " @Coin", 7, DateTime.Now.ToString("HH:mm"));
                 MessageBox.Show("SET tài khoản " + players.Userid + " số Coin :[" + int.Parse(textBox_addCoin.Text.Trim()) + "] Coin thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                players.初始化装备篮包裹();
+                players.InitializeEquipmentBag();
                 players.更新人物数据(players);
             }
             else
@@ -5002,7 +5002,7 @@ namespace ToolGM
             if (players != null)
             {
                 players.Player_WuXun = int.Parse(textBox_add_VH.Text.Replace(",", ""));
-                players.初始化装备篮包裹();
+                players.InitializeEquipmentBag();
                 players.更新人物数据(players);
                 MessageBox.Show("SET nhân vật " + players.UserName + " điểm Võ Huân:[" + players.Player_WuXun + "] thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }

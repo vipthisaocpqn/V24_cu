@@ -7421,7 +7421,7 @@ public class PlayersBes : 气功属性
 				string sql3 = "玩家:" + play.UserName + " 的全局ID:" + (int)物品.GlobalItemId + " 的物品:" + ItmeClass.GetItemName((int)物品.ItemId) + " 位置:" + 位置 + " ,货物在-账号:" + play.Userid + " 密码:" + play.Password + " 已删除。";
 				Connsend.Send(sql3, "复制删除", play.lastloginip, "0");
 				物品.物品_byte = new byte[World.数据库单个物品大小];
-				play.初始化装备篮包裹();
+				play.InitializeEquipmentBag();
 			}
 			break;
 		case "个人仓库":
@@ -18735,7 +18735,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 初始化装备篮包裹()
+	// Nghiệp vụ: khởi tạo dữ liệu túi trang bị và gửi trạng thái 96 ô tới client.
+	public void InitializeEquipmentBag()
 	{
 		CoMangTheoTuiDoHayKhong = CheckBagExpiry();
 		using 发包类 发包类 = new 发包类();
@@ -18764,6 +18765,9 @@ public class PlayersBes : 气功属性
 					Client.SendPacket(发包类, 28928, ID_ToanServerCuaNhanVat);
 		}
 	}
+
+	// wrapper tương thích cho API khởi tạo túi trang bị legacy.
+	public void 初始化装备篮包裹() => InitializeEquipmentBag();
 
 	/// <summary>
 	/// 【InitializeEquippedItems】— Khởi tạo/gửi lại toàn bộ trang bị đang mặc cho client.

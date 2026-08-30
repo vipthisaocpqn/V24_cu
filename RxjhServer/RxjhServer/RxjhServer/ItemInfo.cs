@@ -503,7 +503,7 @@ namespace xxjhServer
                 }
                 Player.初始化气功();
                 Player.更新装备效果();
-                Player.初始化装备篮包裹();
+                Player.InitializeEquipmentBag();
                 Player.UpdateMoneyAndWeight();
                 this.Close();
         }

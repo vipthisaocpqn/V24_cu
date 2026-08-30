@@ -1170,7 +1170,7 @@ public class SendItem : Form
 					Player.TuiOTrangBi[i].物品_byte = new byte[37];
 				}
 			}
-			Player.初始化装备篮包裹();
+			Player.InitializeEquipmentBag();
 			Player.SendSystemMessage("清理完毕。", 50, "系统提示");
 		}
 		catch
@@ -2837,7 +2837,7 @@ public class SendItem : Form
 			{
 				players.TuiOTrangBi[i].FLD_道具锁时间 = 0;
 				players.SendSystemMessage("GM给你背包解冻成功，可再次交易", 3, "解冻提示");
-				players.初始化装备篮包裹();
+				players.InitializeEquipmentBag();
 				flag = true;
 			}
 		}

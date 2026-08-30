@@ -214,7 +214,7 @@ public class 全服叠加数 : Form
 			{
 			case 1:
 				players.TuiOTrangBi[num].物品_byte = new byte[World.数据库单个物品大小];
-				players.初始化装备篮包裹();
+				players.InitializeEquipmentBag();
 				break;
 			case 2:
 				players.KhoLuuxieng[num].物品_byte = new byte[World.数据库单个物品大小];
@@ -254,7 +254,7 @@ public class 全服叠加数 : Form
 				int get物品数量3 = players.TuiOTrangBi[num].Get物品数量;
 				players.TuiOTrangBi[num].物品_byte = new byte[World.数据库单个物品大小];
 				players.增加物品带绑定(物品全局ID3, 物品ID3, num, BitConverter.GetBytes(get物品数量3), array3, 绑定: true);
-				players.初始化装备篮包裹();
+				players.InitializeEquipmentBag();
 				break;
 			}
 			case 2:
@@ -315,7 +315,7 @@ public class 全服叠加数 : Form
 				int get物品数量3 = players.TuiOTrangBi[num].Get物品数量;
 				players.TuiOTrangBi[num].物品_byte = new byte[World.数据库单个物品大小];
 				players.增加物品带绑定(物品全局ID3, 物品ID3, num, BitConverter.GetBytes(get物品数量3), array3, 绑定: false);
-				players.初始化装备篮包裹();
+				players.InitializeEquipmentBag();
 				break;
 			}
 			case 2:

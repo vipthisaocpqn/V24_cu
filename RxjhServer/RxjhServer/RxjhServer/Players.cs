@@ -9913,7 +9913,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 		}
 		UpdateSkillsAndStatus();
-		初始化装备篮包裹();
+		InitializeEquipmentBag();
 		byte[] array = Converter.hexStringToByte("AA551200900105050C0006000000000000000100000055AA");
 		Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
 		Buffer.BlockCopy(packetData, 10, array, 10, 4);
@@ -13835,7 +13835,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				base.KinhNghiemPhatConLai = 0L;
 				UpdateMoneyAndWeight();
-				初始化装备篮包裹();
+				InitializeEquipmentBag();
 				UpdateExperienceAndTraining();
 				break;
 			}
@@ -13878,7 +13878,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.KinhNghiemPhatConLai -= num3;
 				}
 				UpdateMoneyAndWeight();
-				初始化装备篮包裹();
+				InitializeEquipmentBag();
 				UpdateExperienceAndTraining();
 				break;
 			}
@@ -29309,7 +29309,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					TuiOTrangBi[i].物品_byte = new byte[World.数据库单个物品大小];
 				}
 			}
-			初始化装备篮包裹();
+			InitializeEquipmentBag();
 			SendSystemMessage("背包绑定物品清理完成,无法追回谨慎操作", 9, "系统提示");
 		}
 		catch
@@ -29328,7 +29328,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					TuiOTrangBi[i].物品_byte = new byte[World.数据库单个物品大小];
 				}
 			}
-			初始化装备篮包裹();
+			InitializeEquipmentBag();
 			SendSystemMessage("背包锁定物品清理完成,无法追回谨慎操作", 9, "系统提示");
 		}
 		catch
@@ -30011,7 +30011,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 				}
 			}
-			初始化装备篮包裹();
+			InitializeEquipmentBag();
 			SendSystemMessage("英雄职业转职武器已经清除", 9, "系统提示");
 		}
 		catch
@@ -30228,7 +30228,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					TuiOTrangBi[i].物品_byte = new byte[World.数据库单个物品大小];
 				}
 			}
-			初始化装备篮包裹();
+			InitializeEquipmentBag();
 			SendSystemMessage("行囊物品及绑定物品清理完成,无法追回谨慎操作", 9, "系统提示");
 		}
 		catch
@@ -30330,7 +30330,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					TuiOTrangBi[i].物品_byte = new byte[World.数据库单个物品大小];
 				}
 			}
-			初始化装备篮包裹();
+			InitializeEquipmentBag();
 			SendSystemMessage("背包物品及绑定物品清理完成,无法追回谨慎操作", 9, "系统提示");
 		}
 		catch
@@ -30378,7 +30378,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					TuiOTrangBi[i].物品_byte = new byte[World.数据库单个物品大小];
 				}
 			}
-			初始化装备篮包裹();
+			InitializeEquipmentBag();
 			SendSystemMessage("背包物品及绑定物品清理完成,无法追回谨慎操作", 9, "系统提示");
 		}
 		catch
@@ -30795,7 +30795,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						value8.TuiOTrangBi[j].FLD_道具锁时间 = 0;
 						value8.SendSystemMessage("[" + base.UserName + "]给你背包解冻成功，可再次交易", 3, "解冻提示");
-						value8.初始化装备篮包裹();
+						value8.InitializeEquipmentBag();
 						SendSystemMessage("给[" + value8.UserName + "]背包解冻成功", 3, "解冻提示");
 						Form1.WriteLine(10, "全部解冻秘钥:[" + base.FLD_ThoiGianKhoaDaoCu + "]-[" + base.UserName + "]给[" + value8.UserName + "]的物品已解锁。");
 					}
@@ -30838,7 +30838,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							players2.TuiOTrangBi[l].FLD_道具锁时间 = 0;
 							players2.SendSystemMessage("[" + base.UserName + "]给你背包解冻成功，可再次交易", 3, "解冻提示");
-							players2.初始化装备篮包裹();
+							players2.InitializeEquipmentBag();
 							SendSystemMessage("给[" + players2.UserName + "]背包解冻成功", 3, "解冻提示");
 							Form1.WriteLine(10, "单人解冻秘钥:[" + base.FLD_ThoiGianKhoaDaoCu + "]-[" + base.UserName + "]给[" + players2.UserName + "]的物品已解锁。");
 						}
@@ -31902,7 +31902,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
             {
                 base.TuiOTrangBi[num17].物品_byte = new byte[World.KichThuoc_Cua1VatPham_TrongDatabase];
             }
-            初始化装备篮包裹();
+            InitializeEquipmentBag();
             UpdateMoneyAndWeight();
             ThongBaoHeThong("xóa vật phẩm thành công ô " + array[1] + "", 10, DateTime.Now.ToString("HH:mm"));
             return true;
@@ -33620,8 +33620,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					个人店铺AddItem(物品类2.物品全局ID, 物品类2.物品ID, num6, BitConverter.GetBytes(num5), 物品类2.物品属性, num8);
 					players.xemoveItem(物品类2.物品位置, num5);
-					初始化装备篮包裹();
-					players.初始化装备篮包裹();
+					InitializeEquipmentBag();
+					players.InitializeEquipmentBag();
 					if (value.数量 - num5 > 0)
 					{
 						value.数量 -= num5;
@@ -35210,7 +35210,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			num = 11;
 			初始化气功();
 			num = 12;
-			初始化装备篮包裹();
+			InitializeEquipmentBag();
 			num = 13;
 			初始化凝神珠包裹();
 			num = 14;
@@ -39127,7 +39127,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			num = 12;
 			初始化气功();
 			num = 13;
-			初始化装备篮包裹();
+			InitializeEquipmentBag();
 			num = 14;
 			初始化凝神珠包裹();
 			num = 15;
@@ -52177,7 +52177,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					Playe.xemoveItem(物品2.物品位置, value2.物品数量);
 					if (num2 > 0)
 					{
-						Playe.GiaoDich.交易人.初始化装备篮包裹();
+						Playe.GiaoDich.交易人.InitializeEquipmentBag();
 					}
 					Playe.tradeCompletionTime = DateTime.Now;
 					Playe.GiaoDich.交易人.tradeCompletionTime = DateTime.Now;
@@ -55551,7 +55551,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		{
 			Form1.WriteLine(1, "买卖物品出错[" + base.Userid + "][" + base.UserName + "]  " + ex.Message);
 		}
-		初始化装备篮包裹();
+		InitializeEquipmentBag();
 	}
 
 	public void 百宝(byte[] packetData, int packetLength)
@@ -57603,7 +57603,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			if (flag)
 			{
-				初始化装备篮包裹();
+				InitializeEquipmentBag();
 			}
 			if (flag2 || flag6 || flag7)
 			{
@@ -67684,7 +67684,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				SuDungVatPham(num2, num3, 1);
 				增加行囊物品带属性(1008002684, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 				初始化行囊包裹();
-				初始化装备篮包裹();
+				InitializeEquipmentBag();
 				break;
 			}
 			case 1008000131:
@@ -67698,7 +67698,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				SuDungVatPham(num2, num3, 1);
 				增加行囊物品带属性(1600001, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 30);
 				初始化行囊包裹();
-				初始化装备篮包裹();
+				InitializeEquipmentBag();
 				break;
 			}
 			case 1008001508:
@@ -67712,7 +67712,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				SuDungVatPham(num2, num3, 1);
 				增加行囊物品带属性(1008001507, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 				初始化行囊包裹();
-				初始化装备篮包裹();
+				InitializeEquipmentBag();
 				break;
 			}
 			case 1008000145:
@@ -67745,7 +67745,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					TuiBaLo[物品类2.物品位置].物品_byte = new byte[World.数据库单个物品大小];
 					增加行囊物品带属性(1600001, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, num9);
 					初始化行囊包裹();
-					初始化装备篮包裹();
+					InitializeEquipmentBag();
 				}
 				else
 				{
@@ -69763,7 +69763,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				AddItemWithAttributes(1008000543, GetBagEmptySlotCount(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 				AddItemWithAttributes(1008000687, GetBagEmptySlotCount(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 				AddItemWithAttributes(1008000688, GetBagEmptySlotCount(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-				初始化装备篮包裹();
+				InitializeEquipmentBag();
 				break;
 			case 1008000531:
 				增加物品带属性(900000401, GetInventoryEmptySlotPosition(), 800, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
@@ -72878,7 +72878,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					Buffer.BlockCopy(TuiOTrangBi[hcItimesClass.位置].物品_byte, 16, array, 46, 56);
 					合成物品表.Clear();
 					UnlockCraftingSystem();
-					初始化装备篮包裹();
+					InitializeEquipmentBag();
 					CalculateCharacterEquipmentData();
 					UpdateSkillsAndStatus();
 					UpdateMoneyAndWeight();
