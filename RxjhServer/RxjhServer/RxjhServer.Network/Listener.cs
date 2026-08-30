@@ -252,7 +252,8 @@ public class Listener
 		return HandleResult.Ok;
 	}
 
-	public NetState 生成一个假人连接()
+	// Nghiệp vụ: tạo phiên NetState nội bộ cho robot để chạy luồng đăng nhập và gameplay tự động.
+	public NetState CreateRobotConnection()
 	{
 		NetState netState = null;
 		IntPtr connId = new IntPtr(CreateIdService.GetUserConnId());
@@ -263,6 +264,9 @@ public class Listener
 		netState.Start();
 		return netState;
 	}
+
+	// wrapper tương thích cho API Chinese tạo kết nối robot legacy.
+	public NetState 生成一个假人连接() => CreateRobotConnection();
 
 	private ClientInfo SetClientData(IntPtr connId, string ip, ushort port)
 	{

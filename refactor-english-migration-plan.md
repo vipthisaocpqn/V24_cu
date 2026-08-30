@@ -5630,6 +5630,11 @@ Exit criteria:
 - Scope: added English canonical state for siege power/phase/occupier/statue and faction-war end/result state; migrated 25 internal/external state reads and writes where applicable.
 - Compatibility: retained Chinese accessors as `wrapper tương thích`; preserved event timing, NPC identity, command strings, packet layout, SQL/schema and Lua surfaces.
 - Verification: audited accessor direction, recursion, substring collisions, timer callbacks and paired Debug|x86 builds.
+### GS robot connection factory canonicalization I
+
+- Scope: moved robot NetState creation to English `CreateRobotConnection` and migrated the robot-management caller.
+- Compatibility: retained the Chinese method as `wrapper tương thích`; preserved loopback endpoint, generated port range, version state and connection startup order.
+- Verification: audited wrapper direction, caller residue, callback behavior and paired Debug|x86 builds.
 ### LoginServer ticket red-text state canonicalization I
 
 - Scope: introduced English canonical storage/property `TicketRedTextEnabled` and migrated all four LoginServer runtime callers.

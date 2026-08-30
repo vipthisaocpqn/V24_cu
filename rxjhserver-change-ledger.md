@@ -3170,3 +3170,4 @@ GS robot-market model canonicalization I: added English canonical robot-sale pri
 GS event-ranking state canonicalization I: moved 10 event-ranking fields to English backing state; preserved Chinese compatibility accessors, event values and protocol consumers.
 GS siege and faction-war state canonicalization I: added English canonical siege/faction-war state and preserved timing, NPC, packet, command, SQL and Lua behavior through Chinese compatibility accessors.
 GS siege and faction-war state canonicalization I follow-up: migrated remaining faction-war result-state reads/writes to English canonical storage; preserved Chinese compatibility accessor and event behavior.
+GS robot connection factory canonicalization I: moved robot connection creation to English canonical method and preserved Chinese wrapper, loopback endpoint, port range and startup sequence.

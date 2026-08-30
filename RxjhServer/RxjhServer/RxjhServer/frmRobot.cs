@@ -310,7 +310,7 @@ public class frmRobot : Form
 						string empty = string.Empty;
 						empty = (string.IsNullOrEmpty(text) ? CreatedUser(uid) : text);
 						ShowMsg("开始登录账号：" + uid + "，角色：" + empty);
-						NetState netState = listener.生成一个假人连接();
+					NetState netState = listener.CreateRobotConnection();
 						netState.Player.HandleRobotConnectionLogin(uid);
 						netState.Player.HandleRobotCharacterLogin(empty);
 						netState.Player.Config.PartyEnabled = 1;

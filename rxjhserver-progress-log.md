@@ -2709,3 +2709,4 @@ GS robot-market model canonicalization I: migrated six robot-sale price/quantity
 GS event-ranking state canonicalization I: moved 10 `EventTopClass` fields to English backing state and retained Chinese compatibility accessors; paired builds passed.
 GS siege and faction-war state canonicalization I: added English canonical state for siege and faction-war runtime state while preserving Chinese compatibility accessors; paired builds passed.
 GS siege and faction-war state canonicalization I follow-up: migrated remaining faction-war result-state callers to `FactionWarResultState`; paired GS/LS Debug|x86 builds passed.
+GS robot connection factory canonicalization I: migrated robot NetState creation caller to `CreateRobotConnection`; preserved Chinese compatibility wrapper and startup behavior; paired builds passed.
