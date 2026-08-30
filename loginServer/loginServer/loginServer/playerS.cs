@@ -402,6 +402,7 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích cho worker tấn công phép quái vật legacy.
 		public Thread 魔法攻击怪物
 		{
 			get
@@ -414,6 +415,7 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích cho callback khởi động tấn công phép quái vật legacy.
 		public ParameterizedThreadStart 启动魔法攻击怪物
 		{
 			get
@@ -426,6 +428,7 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích cho worker tấn công phép quái vật biến thể một legacy.
 		public Thread 魔法攻击怪物1
 		{
 			get
@@ -438,6 +441,7 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích cho callback khởi động phép quái vật biến thể một legacy.
 		public ParameterizedThreadStart 启动魔法攻击怪物1
 		{
 			get
@@ -450,6 +454,7 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích cho worker tấn công phép quái vật biến thể hai legacy.
 		public Thread 魔法攻击怪物2
 		{
 			get
@@ -462,6 +467,7 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích cho callback khởi động phép quái vật biến thể hai legacy.
 		public ParameterizedThreadStart 启动魔法攻击怪物2
 		{
 			get
@@ -474,6 +480,7 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích cho worker tấn công phép quái vật biến thể ba legacy.
 		public Thread 魔法攻击怪物3
 		{
 			get
@@ -486,6 +493,7 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích cho callback khởi động phép quái vật biến thể ba legacy.
 		public ParameterizedThreadStart 启动魔法攻击怪物3
 		{
 			get
@@ -498,6 +506,7 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích cho worker tấn công phép quái vật biến thể bốn legacy.
 		public Thread 魔法攻击怪物4
 		{
 			get
@@ -510,6 +519,7 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích cho callback khởi động phép quái vật biến thể bốn legacy.
 		public ParameterizedThreadStart 启动魔法攻击怪物4
 		{
 			get
@@ -522,6 +532,7 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích cho worker tấn công vật lý quái vật legacy.
 		public Thread 物理攻击怪物
 		{
 			get
@@ -534,6 +545,7 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích cho callback khởi động tấn công vật lý quái vật legacy.
 		public ParameterizedThreadStart 启动物理攻击怪物
 		{
 			get
@@ -546,6 +558,7 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích cho worker tấn công phép người chơi legacy.
 		public Thread 魔法攻击人物
 		{
 			get
@@ -558,6 +571,7 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích cho callback khởi động tấn công phép người chơi legacy.
 		public ParameterizedThreadStart 启动魔法攻击人物
 		{
 			get
@@ -570,6 +584,7 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích cho worker tấn công vật lý người chơi legacy.
 		public Thread 物理攻击人物
 		{
 			get
@@ -582,6 +597,7 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích cho callback khởi động tấn công vật lý người chơi legacy.
 		public ParameterizedThreadStart 启动物理攻击人物
 		{
 			get
@@ -594,6 +610,7 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích cho worker tấn công vật lý quái vật biến thể legacy.
 		public Thread 物理攻击怪物1
 		{
 			get
@@ -606,6 +623,7 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích cho callback khởi động tấn công vật lý biến thể legacy.
 		public ParameterizedThreadStart 启动物理攻击怪物1
 		{
 			get

@@ -6101,3 +6101,8 @@ Exit criteria:
 - Scope: added the documented `ClearWalkingState` bridge and migrated 16 wedding timer state-reset callers plus 9 online-state checks to English APIs.
 - Compatibility: preserved wedding timer signatures, online checks, movement-state behavior, Chinese wrappers, SQL/schema, inter-server commands, packet payloads/opcodes and Lua exports.
 - Verification: audited private/public boundaries, wrapper direction, recursion, caller residue and collision risk; paired GS/LS Debug|x86 builds passed.
+### LoginServer attack-thread compatibility comment audit I
+
+- Scope: normalized required `wrapper tương thích` comments for 18 legacy Chinese attack-thread properties covering physical/magic player and monster workers and variants.
+- Compatibility: changed comments only; preserved English aliases, backing fields, thread/delegate types, socket/session behavior, inter-server commands, packet payloads, SQL/schema and Lua exports.
+- Verification: audited English-to-backing-field pairing and wrapper direction; paired GS/LS Debug|x86 builds passed.
