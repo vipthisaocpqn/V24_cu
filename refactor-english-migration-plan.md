@@ -5166,3 +5166,8 @@ Exit criteria:
 - Scope: canonicalized four master-apprentice DB APIs and migrated six active GS callers to English names.
 - Compatibility: Chinese methods are one-way `wrapper tương thích`; SQL/schema, protocol, packet and Lua exports remain unchanged.
 - Verification: caller residue, wrapper direction/recursion, overload/collision, diff check and paired Debug|x86 builds passed.
+### GS item and pet-equipment API canonicalization I
+
+- Scope: canonicalized `IsPetEquipmentJobCompatible` and `GetItemLastTradeTime`; migrated two active pet-equipment callers.
+- Compatibility: Chinese methods remain one-way `wrapper tương thích`; SQL/table identifiers and packet/Lua surfaces remain unchanged.
+- Verification: wrapper direction/recursion, substring collision and paired Debug|x86 builds passed; seven legacy trade-time callers still intentionally use the wrapper pending the next caller-migration slice.

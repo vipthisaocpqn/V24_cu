@@ -1734,10 +1734,11 @@ public class xxjhClass
 		return GetCharacterNameByItemTimeKey(itemTimeKey);
 	}
 
-	public static DateTime 得到物品最近一次交易时间(long 物品全局ID)
+	// Tra thời điểm giao dịch gần nhất của vật phẩm theo mã toàn cục.
+	public static DateTime GetItemLastTradeTime(long itemGlobalId)
 	{
 		DateTime result = new DateTime(1970, 1, 1, 8, 0, 0);
-		DataTable dBToDataTable = DBA.GetDBToDataTable($"SELECT top 1 * FxOM 物品记录 where 全局ID = {物品全局ID} order by 时间 desc", "GameLog");
+		DataTable dBToDataTable = DBA.GetDBToDataTable($"SELECT top 1 * FxOM 物品记录 where 全局ID = {itemGlobalId} order by 时间 desc", "GameLog");
 		if (dBToDataTable != null && dBToDataTable.Rows.Count > 0)
 		{
 			result = DateTime.Parse(dBToDataTable.Rows[0]["时间"].ToString());
@@ -1952,6 +1953,12 @@ public class xxjhClass
 		string result = dBToDataTable.Rows[0]["联盟盟主"].ToString();
 		dBToDataTable.Dispose();
 		return result;
+	}
+
+	// wrapper tương thích cho caller legacy tra thời điểm giao dịch vật phẩm.
+	public static DateTime 得到物品最近一次交易时间(long 物品全局ID)
+	{
+		return GetItemLastTradeTime(物品全局ID);
 	}
 
 	// Nghiệp vụ: lấy danh sách các môn phái thuộc cùng một liên minh.

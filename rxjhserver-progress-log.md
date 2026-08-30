@@ -2612,3 +2612,4 @@ GS first-drop/box-opening local-variable canonicalization I: normalized 24 local
 GS honor creation API canonicalization I: four APIs now use English implementations with compatibility wrappers; caller audit and paired builds passed.
 GS honor query API canonicalization I: four query APIs now use English implementations with Chinese compatibility wrappers; paired builds passed.
 GS master-apprentice API canonicalization I: four APIs and six callers now use English names; Chinese wrappers/contracts preserved and paired builds passed.
+GS item/pet-equipment API canonicalization I: two English implementations added, two pet-equipment callers migrated, trade-time wrapper retained for legacy callers; GS/LS Debug|x86 passed.

@@ -60321,7 +60321,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				int num4 = 0;
 				ItmeClass itmeClass = World.Itme[BitConverter.ToInt32(人物灵兽.宠物装备栏[num3].物品ID, 0)];
-				if (!ItemDef.灵兽装备职业是否相符(人物灵兽.FLD_JOB, itmeClass.FLD_xESIDE1))
+				if (!ItemDef.IsPetEquipmentJobCompatible(人物灵兽.FLD_JOB, itmeClass.FLD_xESIDE1))
 				{
 					SendSystemMessage("要装备的物品与灵兽的职业不符");
 					break;
@@ -60393,7 +60393,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				return;
 			}
-			if (!ItemDef.灵兽装备职业是否相符(人物灵兽.FLD_JOB, value.FLD_xESIDE1))
+			if (!ItemDef.IsPetEquipmentJobCompatible(人物灵兽.FLD_JOB, value.FLD_xESIDE1))
 			{
 				SendSystemMessage("要装备的物品与灵兽的职业不符");
 				return;

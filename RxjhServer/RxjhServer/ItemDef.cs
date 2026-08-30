@@ -54,63 +54,70 @@ public static class ItemDef
 		cbx.Items.Add(new MyItem("其它", 0));
 	}
 
-	public static bool 灵兽装备职业是否相符(int CWJob, int xESIDE1)
+	// Kiểm tra trang bị linh thú có phù hợp với nghề của nhân vật hay không.
+	public static bool IsPetEquipmentJobCompatible(int characterJob, int equipmentSide)
 	{
-		if (xESIDE1 == 6)
+		if (equipmentSide == 6)
 		{
 			return true;
 		}
-		switch (CWJob)
+		switch (characterJob)
 		{
 		case 1:
-			if (xESIDE1 == 7)
+			if (equipmentSide == 7)
 			{
 				return true;
 			}
 			break;
 		case 2:
-			if (xESIDE1 == 8)
+			if (equipmentSide == 8)
 			{
 				return true;
 			}
 			break;
 		case 3:
-			if (xESIDE1 == 9)
+			if (equipmentSide == 9)
 			{
 				return true;
 			}
 			break;
 		case 4:
-			if (xESIDE1 == 10)
+			if (equipmentSide == 10)
 			{
 				return true;
 			}
 			break;
 		case 5:
-			if (xESIDE1 == 15)
+			if (equipmentSide == 15)
 			{
 				return true;
 			}
 			break;
 		case 6:
-			if (xESIDE1 == 20)
+			if (equipmentSide == 20)
 			{
 				return true;
 			}
 			break;
 		case 7:
-			if (xESIDE1 == 21)
+			if (equipmentSide == 21)
 			{
 				return true;
 			}
 			break;
 		case 8:
-			if (xESIDE1 == 22)
+			if (equipmentSide == 22)
 			{
 				return true;
 			}
 			break;
 		}
 		return false;
+	}
+
+	// wrapper tương thích cho caller legacy kiểm tra nghề trang bị linh thú.
+	public static bool 灵兽装备职业是否相符(int CWJob, int xESIDE1)
+	{
+		return IsPetEquipmentJobCompatible(CWJob, xESIDE1);
 	}
 }
