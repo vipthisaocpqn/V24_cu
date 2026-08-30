@@ -5229,3 +5229,8 @@ Exit criteria:
 - Scope: canonicalized `AddItemFromWarehouse` and `RemoveItemFromWarehouse` implementations for warehouse-to-inventory and inventory-to-warehouse transfers.
 - Compatibility: Chinese entrypoints remain `wrapper tương thích` with legacy parameter names; item quantities, money checks, warehouse state, packet layout and SQL behavior remain unchanged.
 - Verification: declaration/overload and wrapper audit passed; paired Debug|x86 builds passed. Remaining legacy callers are tracked for controlled migration.
+### GS warehouse transfer caller migration II
+
+- Scope: migrated 14 warehouse callers to `AddItemFromWarehouse`, `RemoveItemFromWarehouse` and `UpdateWarehouseMoney`.
+- Compatibility: Chinese declarations remain one-way `wrapper tương thích`; named parameters and warehouse packet/SQL contracts remain unchanged.
+- Verification: Chinese residue is limited to three wrappers; caller, recursion, overload/collision, comments and paired Debug|x86 builds passed.

@@ -56336,7 +56336,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							int num12 = 得到个人仓库空位(3);
 							if (num12 != -1)
 							{
-								仓库_装备栏减物品(num3, num4, num5, num12, 3);
+								RemoveItemFromWarehouse(num3, num4, num5, num12, 3);
 							}
 							else
 							{
@@ -56372,7 +56372,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							int num10 = 得到个人仓库空位(4);
 							if (num10 != -1)
 							{
-								仓库_装备栏减物品(num3, num4, num5, num10, 4);
+								RemoveItemFromWarehouse(num3, num4, num5, num10, 4);
 							}
 							else
 							{
@@ -56391,7 +56391,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						int num8 = GetInventoryEmptySlot(this);
 						if (num8 != -1)
 						{
-							仓库_装备栏加物品(num3, num4, num5, num8, 5, num);
+								AddItemFromWarehouse(num3, num4, num5, num8, 5, num);
 						}
 						else
 						{
@@ -56405,7 +56405,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						int num7 = GetInventoryEmptySlot(this);
 						if (num7 != -1)
 						{
-							仓库_装备栏加物品(num3, num4, num5, num7, 6, num);
+								AddItemFromWarehouse(num3, num4, num5, num7, 6, num);
 						}
 						else
 						{
@@ -56437,7 +56437,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							int num16 = 得到灵兽仓库空位(0);
 							if (num16 != -1)
 							{
-								仓库_装备栏减物品(num3, num4, num5, num16, 7);
+								RemoveItemFromWarehouse(num3, num4, num5, num16, 7);
 							}
 							else
 							{
@@ -56457,7 +56457,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							int num17 = GetInventoryEmptySlot(this);
 							if (num17 != -1)
 							{
-								仓库_装备栏加物品(num3, num4, num5, num17, 8, num);
+								AddItemFromWarehouse(num3, num4, num5, num17, 8, num);
 							}
 							else
 							{
@@ -56493,7 +56493,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						int num14 = GetCompanionPetEmptySlot(0);
 							if (num14 != -1)
 							{
-								仓库_装备栏减物品(num3, num4, num5, num14, 9);
+								RemoveItemFromWarehouse(num3, num4, num5, num14, 9);
 							}
 							else
 							{
@@ -56513,7 +56513,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							int num6 = GetInventoryEmptySlot(this);
 							if (num6 != -1)
 							{
-								仓库_装备栏加物品(num3, num4, num5, num6, 10, num);
+								AddItemFromWarehouse(num3, num4, num5, num6, 10, num);
 							}
 							else
 							{
@@ -56540,7 +56540,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 	}
 
-	public void 仓库_装备栏加减钱数(int 物品ID, long 数量, int cklx, int 仓库类型)
+	// Gửi cập nhật số tiền và loại giao dịch kho tới client.
+	public void UpdateWarehouseMoney(int 物品ID, long 数量, int cklx, int 仓库类型)
 	{
 		byte[] array = Converter.hexStringToByte("AA557E00560395007800030000000300000000943577000000006E0000000000000000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055AA");
 		Buffer.BlockCopy(BitConverter.GetBytes(仓库类型), 0, array, 10, 1);
@@ -56564,6 +56565,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	{
 		ProcessWarehouseItemOperation(bagId, operationType, itemId, itemQuantity, item, position, fee);
 	}
+
+	// wrapper tương thích cho caller legacy cập nhật tiền kho.
+	public void 仓库_装备栏加减钱数(int itemId, long quantity, int operationType, int warehouseType) => UpdateWarehouseMoney(itemId, quantity, operationType, warehouseType);
 
 	// wrapper tương thích: giữ handler Chinese thao tác vật phẩm trong kho trong thời gian tách Core.
 	// Thực hiện thao tác vật phẩm trong kho và cập nhật phí liên quan.
@@ -56636,7 +56640,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.Player_Money += 数量;
 					base.SoTienTrongKhoCaNhan -= 数量;
 					SendSystemMessage(FormatNumber(数量) + "拾取");
-					仓库_装备栏加减钱数(物品ID, base.SoTienTrongKhoCaNhan, 149, 仓库类型);
+					UpdateWarehouseMoney(物品ID, base.SoTienTrongKhoCaNhan, 149, 仓库类型);
 				}
 				else
 				{
@@ -56648,7 +56652,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.Player_Money += 数量;
 					base.SoTienTrongKhoLuuChung -= 数量;
 					SendSystemMessage(FormatNumber(数量) + "拾取");
-					仓库_装备栏加减钱数(物品ID, base.SoTienTrongKhoLuuChung, 149, 仓库类型);
+					UpdateWarehouseMoney(物品ID, base.SoTienTrongKhoLuuChung, 149, 仓库类型);
 				}
 			}
 			else
@@ -56925,13 +56929,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					base.SoTienTrongKhoCaNhan += 数量;
 					SendSystemMessage("保存到仓库 " + FormatNumber(数量));
-					仓库_装备栏加减钱数(物品ID, base.SoTienTrongKhoCaNhan, 149, 仓库类型);
+					UpdateWarehouseMoney(物品ID, base.SoTienTrongKhoCaNhan, 149, 仓库类型);
 				}
 				else
 				{
 					base.SoTienTrongKhoLuuChung += 数量;
 					SendSystemMessage("保存到仓库 " + FormatNumber(数量));
-					仓库_装备栏加减钱数(物品ID, base.SoTienTrongKhoLuuChung, 149, 仓库类型);
+					UpdateWarehouseMoney(物品ID, base.SoTienTrongKhoLuuChung, 149, 仓库类型);
 				}
 			}
 			else
@@ -82929,11 +82933,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			int num2 = playe.得到个人仓库空位(4);
 			if (num != -1)
 			{
-				playe.仓库_装备栏减物品(物品ID, 背包位置, 物品数量, num, 3);
+			playe.RemoveItemFromWarehouse(物品ID, 背包位置, 物品数量, num, 3);
 			}
 			else if (num2 != -1)
 			{
-				playe.仓库_装备栏减物品(物品ID, 背包位置, 物品数量, num2, 4);
+			playe.RemoveItemFromWarehouse(物品ID, 背包位置, 物品数量, num2, 4);
 			}
 		}
 		catch

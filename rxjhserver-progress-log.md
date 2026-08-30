@@ -2627,3 +2627,4 @@ GS inventory item-creation overload canonicalization II: canonicalized the 14-ar
 GS bound-item API canonicalization I: three bound-item inventory/warehouse APIs now use English implementations; Chinese wrappers retain named parameters; paired builds passed.
 GS pet inventory validation helper canonicalization I: five helper implementations and nine warehouse callers now use English names; Chinese wrappers preserved; paired builds passed.
 GS warehouse equipment transfer canonicalization I: two transfer implementations now use English names with compatibility wrappers; paired GS/LS builds passed.
+GS warehouse transfer caller migration II: migrated 14 internal callers to English transfer/money APIs; Chinese wrappers are declaration-only; paired builds passed.
