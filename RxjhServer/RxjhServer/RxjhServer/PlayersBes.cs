@@ -22493,7 +22493,11 @@ public class PlayersBes : 气功属性
 	}
 
 	// Chinese wrapper tương thích: giữ API cũ cho caller tra cứu nhân vật theo ID.
+	// wrapper tương thích cho tra cứu nhân vật theo ID legacy.
 	public Players 得到人物数据(int characterId) => FindPlayerById(characterId);
+
+	// Nghiệp vụ: tra cứu nhân vật GS theo ID trong danh sách kết nối hiện tại.
+	public Players FindPlayer(int characterId) => FindPlayerById(characterId);
 
 	// Nghiệp vụ: tìm nhân vật đang kết nối theo tên để xử lý đăng nhập và chuyển giao.
 	// Nghiệp vụ: tìm nhân vật đang kết nối theo tên để xử lý đăng nhập và chuyển giao.
@@ -23018,7 +23022,11 @@ public class PlayersBes : 气功属性
 	public void RestoreCharacterHealth(int amount) => 加血(amount);
 
 	// Chinese wrapper tương thích: giữ API cũ cho caller tra cứu nhân vật theo tên.
+	// wrapper tương thích cho tra cứu nhân vật theo tên legacy.
 	public Players 得到人物数据(string characterName) => FindPlayerByName(characterName);
+
+	// Nghiệp vụ: tra cứu nhân vật GS theo tên trong danh sách kết nối hiện tại.
+	public Players FindPlayer(string characterName) => FindPlayerByName(characterName);
 
 	// Chinese wrapper tương thích: giữ API cũ cho các caller chưa chuyển đổi.
 	public void 加血灵兽(int amount) => RestorePetHealth(amount);

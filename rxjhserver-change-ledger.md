@@ -42,6 +42,17 @@ Purpose: line-level audit trail for every meaningful planning, environment, and 
 - Description: migrated more than 20 executable callers to English state aliases for warehouse access, portable warehouse, equipment repair, meditation, and related trade guards.
 - Verification: Chinese compatibility fields retained; protocol/config/SQL text preserved; build pending.
 
+### Batch AH
+
+- Date: 2026-08-30
+- File: `RxjhServer/RxjhServer/RxjhServer/PlayersBes.cs`
+- Change type: additive English overloads
+- Description: added documented `FindPlayer(int)` and `FindPlayer(string)` lookup APIs while retaining Chinese compatibility wrappers.
+- File: `RxjhServer/RxjhServer/RxjhServer/Players.cs`
+- Change type: caller migration
+- Description: migrated 20 executable player lookup callers with type-preserving overload resolution.
+- Verification: `git diff --check` passed; GS and LoginServer `Debug|x86` builds passed; protocol/SQL/Lua surfaces unchanged.
+
 ### Batch DOC-001
 
 - Date: 2026-08-28

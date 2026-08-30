@@ -26,6 +26,13 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 - Summary: migrated more than 20 executable callers for warehouse, portable warehouse, equipment repair, and meditation state aliases.
 - Safety: Chinese compatibility fields retained; protocol commands, packet fields, SQL/schema identifiers, and user-facing text preserved.
 
+### Entry 0XA - Batch AH
+
+- Status: completed
+- Topic: GS player lookup overloads
+- Summary: added English `FindPlayer(int/string)` overloads with Vietnamese business comments and migrated 20 executable callers from `得到人物数据`.
+- Audit: overload selection is type-preserving; Chinese wrappers remain one-way to `FindPlayerById/FindPlayerByName`; GS and LoginServer `Debug|x86` builds passed with exit code 0.
+
 ### Entry 001
 
 - Status: completed

@@ -1174,7 +1174,7 @@ MoveCharacter(415f, 1528f, 15f, 101);
 				num = 5;
 				if (IsInsidePersonalShop && EnteredShopId != 0)
 				{
-					Players players2 = 得到人物数据(EnteredShopId);
+					Players players2 = FindPlayer(EnteredShopId);
 					if (players2 != null && players2.个人商店 != null)
 					{
 						if (players2.个人商店.ShopType == 1)
@@ -7815,7 +7815,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					进元宝个人商店功能包(1, 14, num, 0, null, null);
 					break;
 				}
-				Players players2 = 得到人物数据(num);
+				Players players2 = FindPlayer(num);
 				if (players2 != null && players2.个人商店 != null && players2.个人商店.IsPersonalShopEnabled)
 				{
 					if (!IsPlayerWithinRange(40, players2))
@@ -7849,7 +7849,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				int num2 = BitConverter.ToInt32(data, 15);
 				long num3 = BitConverter.ToInt64(data, 23);
 				int num4 = BitConverter.ToInt16(data, 31);
-				Players players = 得到人物数据(num);
+				Players players = FindPlayer(num);
 				if (players == null || !players.IsWarehouseOpen || !players.个人商店.ShopItems.TryGetValue(num3, out var value))
 				{
 					break;
@@ -8040,7 +8040,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		打开仓库中 = false;
 			EnteredShopId = 0;
 		进元宝个人商店功能包(3, 3, 人物ID, base.ID_ToanServerCuaNhanVat, null, null);
-		Players players = 得到人物数据(人物ID);
+		Players players = FindPlayer(人物ID);
 		if (players != null && players.个人商店 != null)
 		{
 			players.个人商店.IsPersonalShopInUse = false;
@@ -9603,7 +9603,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			SendCouplePrompt(16, base.UserName, base.FLD_DoiTuongTinhNhan);
 			return false;
 		}
-		Players players = 得到人物数据(base.FLD_DoiTuongTinhNhan);
+		Players players = FindPlayer(base.FLD_DoiTuongTinhNhan);
 		if (players == null)
 		{
 			SendCouplePrompt(18, base.UserName, base.FLD_DoiTuongTinhNhan);
@@ -13111,7 +13111,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			byte[] array3 = new byte[14];
 			Buffer.BlockCopy(packetData, 12, array3, 0, 14);
 			string 人物名 = Encoding.Default.GetString(array3).Replace("\0", string.Empty);
-			Players players = 得到人物数据(人物名);
+			Players players = FindPlayer(人物名);
 			if (players == null)
 			{
 				Buffer.BlockCopy(BitConverter.GetBytes(4), 0, array2, 10, 1);
@@ -13242,7 +13242,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					byte[] bytes4 = Encoding.Default.GetBytes(base.UserName);
 					Buffer.BlockCopy(bytes4, 0, array8, 29, bytes4.Length);
 					Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array8, 4, 2);
-					Players players3 = 得到人物数据(人物ID);
+					Players players3 = FindPlayer(人物ID);
 					if (players3 != null)
 					{
 						byte[] bytes5 = Encoding.Default.GetBytes(players3.TenBangHoi);
@@ -13270,7 +13270,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					byte[] bytes6 = Encoding.Default.GetBytes(base.UserName);
 					Buffer.BlockCopy(bytes6, 0, array9, 29, bytes6.Length);
 					Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array9, 4, 2);
-					Players players4 = 得到人物数据(人物ID);
+					Players players4 = FindPlayer(人物ID);
 					if (players4 != null)
 					{
 						byte[] bytes7 = Encoding.Default.GetBytes(players4.TenBangHoi);
@@ -13293,7 +13293,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					byte[] bytes3 = Encoding.Default.GetBytes(base.UserName);
 					Buffer.BlockCopy(bytes3, 0, array7, 29, bytes3.Length);
 					Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array7, 4, 2);
-					Players players2 = 得到人物数据(人物ID);
+					Players players2 = FindPlayer(人物ID);
 					if (players2 != null)
 					{
 						Buffer.BlockCopy(BitConverter.GetBytes(players2.ID_ToanServerCuaNhanVat), 0, array7, 10, 2);
@@ -28265,7 +28265,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 					break;
 				}
-				Players players3 = 得到人物数据(num2);
+				Players players3 = FindPlayer(num2);
 				if (players3 != null)
 				{
 					value2.TransferPartyLeader(this, players3);
@@ -28292,7 +28292,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 					break;
 				}
-				Players players = 得到人物数据(num2);
+				Players players = FindPlayer(num2);
 				if (players != null)
 				{
 					value.RemovePartyMember(players, 2);
@@ -28521,7 +28521,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					break;
 				}
 				value3.邀请人 = null;
-				Players players2 = 得到人物数据(人物ID);
+				Players players2 = FindPlayer(人物ID);
 				if (players2 == null)
 				{
 					break;
@@ -28558,7 +28558,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					break;
 				}
-				Players players = 得到人物数据(人物ID);
+				Players players = FindPlayer(人物ID);
 				if (players != null)
 				{
 					if (value.离线队长.Client != null)
@@ -28658,7 +28658,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					return;
 				}
 				num = 8;
-				Players players = 得到人物数据(人物ID);
+				Players players = FindPlayer(人物ID);
 				if (players == null)
 				{
 					return;
@@ -33284,7 +33284,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				else if (IDThaoTacMaAnToan == 5)
 				{
-					Players players = 得到人物数据(EnteredShopId);
+			Players players = FindPlayer(EnteredShopId);
 					if (players != null)
 					{
 						EnterStore(players);
@@ -33477,7 +33477,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					break;
 				}
-				Players players2 = 得到人物数据(num2);
+				Players players2 = FindPlayer(num2);
 				if (players2 == null)
 				{
 					break;
@@ -33549,7 +33549,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					SendSystemMessage("元宝处于锁定状态。");
 					break;
 				}
-				Players players = 得到人物数据(num2);
+				Players players = FindPlayer(num2);
 				if (players == null)
 				{
 					LeaveStore(EnteredShopId);
@@ -33936,7 +33936,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		IsInsidePersonalShop = false;
 		打开仓库中 = false;
 		EnteredShopId = 0;
-		Players players = 得到人物数据(人物ID);
+		Players players = FindPlayer(人物ID);
 		if (players != null)
 		{
 			players.个人商店.IsPersonalShopInUse = false;
@@ -72709,7 +72709,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	{
 		int 人物ID = BitConverter.ToInt16(data, 4);
 		int num = BitConverter.ToInt16(data, 10);
-		if (得到人物数据(人物ID) == null)
+		if (FindPlayer(人物ID) == null)
 		{
 			return;
 		}
@@ -72734,7 +72734,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	{
 		int 人物ID = BitConverter.ToInt16(packetData, 4);
 		int value = BitConverter.ToInt16(packetData, 10);
-		if (得到人物数据(人物ID) == null)
+		if (FindPlayer(人物ID) == null)
 		{
 			return;
 		}
