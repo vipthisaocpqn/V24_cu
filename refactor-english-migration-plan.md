@@ -5354,3 +5354,8 @@ Exit criteria:
 - Scope: migrated eight internal raw NPC broadcast callers to `BroadcastNpcData`.
 - Compatibility: retained `广播数据` as the legacy wrapper path; packet bytes, lengths, recipients and operation codes remain unchanged.
 - Verification: caller residue, receiver mapping, recursion and paired Debug|x86 builds passed.
+### GS NPC death/drop workflow caller migration I
+
+- Scope: migrated internal NPC death/drop/reward callers to `DropQuestItemOnDeath`, `DistributeDeathDrop`, `DistributeDeathRewards`, `SpawnDroppedItems`, `ProcessNormalMonsterDrop`, `ProcessEliteMonsterDrop`, `ProcessElitePlayerDrop`, `GrantCombatRewards` and `SendDeathData`.
+- Compatibility: retained Chinese wrappers only for legacy callers; reward formulas, drop selection, packet state, SQL/schema and Lua surfaces remain unchanged.
+- Verification: Chinese residue is wrapper-only for this group and GS/LoginServer Debug|x86 builds passed.

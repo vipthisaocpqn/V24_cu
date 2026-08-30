@@ -1753,7 +1753,7 @@ public class NpcClass : IDisposable
 						if (flag)
 						{
 							num = 32;
-							发送死亡数据(value.ID_ToanServerCuaNhanVat);
+							SendDeathData(value.ID_ToanServerCuaNhanVat);
 						}
 						num = 33;
 						value.UpdateHealthManaSp();
@@ -2636,14 +2636,14 @@ public class NpcClass : IDisposable
 		{
 			if (yxqplayer.组队id == 0 || yxqplayer.GiaiDoanToDoi != 2 || !World.W组队.TryGetValue(yxqplayer.组队id, out var value))
 			{
-				怪物死亡掉落物品实现(yxqplayer, inParty: false);
+				DistributeDeathDrop(yxqplayer, isParty: false);
 				return;
 			}
 			foreach (Players value2 in value.组队列表.Values)
 			{
 				if (查找范围玩家(1000, value2) && value2.HP_NhanVat > 0 && !value2.PlayerDeath)
 				{
-					怪物死亡掉落物品实现(value2, (value2.ID_ToanServerCuaNhanVat != yxqplayer.ID_ToanServerCuaNhanVat) ? true : false);
+					DistributeDeathDrop(value2, (value2.ID_ToanServerCuaNhanVat != yxqplayer.ID_ToanServerCuaNhanVat) ? true : false);
 				}
 			}
 		}
@@ -2739,14 +2739,14 @@ public class NpcClass : IDisposable
 			{
 				if (!value.Client.IsOfflineTraining && !value.Client.IsCloudTraining && !value.Client.IsBot)
 				{
-					怪物死亡掉落任务物品(value);
+					DropQuestItemOnDeath(value);
 				}
 				num = 2;
 				异常状态列表();
 				num = 3;
-				怪物死亡分配经验历练金钱();
+				DistributeDeathRewards();
 				num = 4;
-				暴物品(value);
+				SpawnDroppedItems(value);
 				num = 5;
 				if (FLD_PID == 15261)
 				{
@@ -3090,7 +3090,7 @@ public class NpcClass : IDisposable
 						num = 7;
 						sortedDictionary.Add(players.组队id, num6);
 						num = 8;
-						分配经验历练金钱(players, num6, num3, num4, num2, num5);
+						GrantCombatRewards(players, num6, num3, num4, num2, num5);
 						num = 9;
 					}
 				}
@@ -3104,7 +3104,7 @@ public class NpcClass : IDisposable
 						num = 12;
 						sortedDictionary.Add(players.ID_ToanServerCuaNhanVat, num6);
 						num = 13;
-						分配经验历练金钱(players, num6, num3, num4, num2, num5);
+						GrantCombatRewards(players, num6, num3, num4, num2, num5);
 						num = 14;
 					}
 				}
@@ -3880,7 +3880,7 @@ public class NpcClass : IDisposable
 				int num2 = Level - yxqname.Player_Level;
 				if (num < World.ChenhLechPhanThuongKhiNhanVatVuotCapQuai && num2 < World.ChenhLechPhanThuongKhiQuaiVuotCapNhanVat)
 				{
-					普通怪掉落(yxqname);
+					ProcessNormalMonsterDrop(yxqname);
 				}
 				break;
 			}
@@ -3893,7 +3893,7 @@ public class NpcClass : IDisposable
 			case 2:
 				if (查找范围玩家(1000, yxqname))
 				{
-					高手怪掉落(yxqname);
+					ProcessEliteMonsterDrop(yxqname);
 				}
 				break;
 			}
@@ -3916,7 +3916,7 @@ public class NpcClass : IDisposable
 			}
 			if (DropClass.高手必掉(xxjh_Map, FLD_PID))
 			{
-				高手PlayerDrop(yxqname);
+				ProcessElitePlayerDrop(yxqname);
 			}
 			int num = xNG.Next(1, 8000);
 			int num2 = World.TyLexoiDo + 坐标Class.地图增加爆率(yxqname.NhanVatToaDo_BanDo) + yxqname.NhanVatTyLeChiMang;
