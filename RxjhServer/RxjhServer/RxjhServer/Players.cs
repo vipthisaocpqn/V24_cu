@@ -8173,7 +8173,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							状态效果(BitConverter.GetBytes(追加状态类3.FLD_PID), 1, 900000);
 							addFLD_追加百分比_攻击(0.1);
 							UpdateSkillsAndStatus();
-							更新广播人物数据();
+							BroadcastPlayerData();
 								UpdatePlayerData(this);
 							抽签桶(1008000204);
 							break;
@@ -8190,7 +8190,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							base.NhanVatThemToiDa_HP += 500;
 							更新HP_MP_SP();
 							UpdateSkillsAndStatus();
-							更新广播人物数据();
+							BroadcastPlayerData();
 								UpdatePlayerData(this);
 							抽签桶(1008000204);
 							break;
@@ -8207,7 +8207,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							base.NhanVatThemToiDa_MP += 500;
 							更新HP_MP_SP();
 							UpdateSkillsAndStatus();
-							更新广播人物数据();
+							BroadcastPlayerData();
 								UpdatePlayerData(this);
 							抽签桶(1008000204);
 							break;
@@ -8227,7 +8227,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							状态效果(BitConverter.GetBytes(追加状态类7.FLD_PID), 1, 900000);
 							addFLD_追加百分比_防御(0.1);
 							UpdateSkillsAndStatus();
-							更新广播人物数据();
+							BroadcastPlayerData();
 								UpdatePlayerData(this);
 							抽签桶(1008000204);
 							break;
@@ -8243,7 +8243,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							状态效果(BitConverter.GetBytes(追加状态类8.FLD_PID), 1, 900000);
 							addFLD_追加百分比_攻击(0.05);
 							UpdateSkillsAndStatus();
-							更新广播人物数据();
+							BroadcastPlayerData();
 								UpdatePlayerData(this);
 							抽签桶(1008000204);
 							break;
@@ -8259,7 +8259,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							状态效果(BitConverter.GetBytes(追加状态类5.FLD_PID), 1, 900000);
 							addFLD_追加百分比_防御(0.05);
 							UpdateSkillsAndStatus();
-							更新广播人物数据();
+							BroadcastPlayerData();
 							UpdatePlayerData(this);
 							抽签桶(1008000204);
 							break;
@@ -8275,7 +8275,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							状态效果(BitConverter.GetBytes(追加状态类2.FLD_PID), 1, 900000);
 							base.FLD_NhanVat_ThemPhanTram_NeTranh += 0.05;
 							UpdateSkillsAndStatus();
-							更新广播人物数据();
+							BroadcastPlayerData();
 							UpdatePlayerData(this);
 							抽签桶(1008000204);
 							break;
@@ -8451,7 +8451,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					状态效果(BitConverter.GetBytes(追加状态类3.FLD_PID), 1, 900000);
 					addFLD_追加百分比_攻击(0.1);
 					UpdateSkillsAndStatus();
-					更新广播人物数据();
+							BroadcastPlayerData();
 					UpdatePlayerData(this);
 					抽签桶(1008000204);
 					break;
@@ -8468,7 +8468,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.NhanVatThemToiDa_HP += 500;
 					更新HP_MP_SP();
 					UpdateSkillsAndStatus();
-					更新广播人物数据();
+							BroadcastPlayerData();
 					UpdatePlayerData(this);
 					抽签桶(1008000204);
 					break;
@@ -8485,7 +8485,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.NhanVatThemToiDa_MP += 500;
 					更新HP_MP_SP();
 					UpdateSkillsAndStatus();
-					更新广播人物数据();
+							BroadcastPlayerData();
 					UpdatePlayerData(this);
 					抽签桶(1008000204);
 					break;
@@ -8505,7 +8505,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					状态效果(BitConverter.GetBytes(追加状态类7.FLD_PID), 1, 900000);
 					addFLD_追加百分比_防御(0.1);
 					UpdateSkillsAndStatus();
-					更新广播人物数据();
+							BroadcastPlayerData();
 					UpdatePlayerData(this);
 					抽签桶(1008000204);
 					break;
@@ -8521,7 +8521,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					状态效果(BitConverter.GetBytes(追加状态类8.FLD_PID), 1, 900000);
 					addFLD_追加百分比_攻击(0.05);
 					UpdateSkillsAndStatus();
-					更新广播人物数据();
+							BroadcastPlayerData();
 					UpdatePlayerData(this);
 					抽签桶(1008000204);
 					break;
@@ -8537,7 +8537,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					状态效果(BitConverter.GetBytes(追加状态类5.FLD_PID), 1, 900000);
 					addFLD_追加百分比_防御(0.05);
 					UpdateSkillsAndStatus();
-					更新广播人物数据();
+							BroadcastPlayerData();
 					UpdatePlayerData(this);
 					抽签桶(1008000204);
 					break;
@@ -8553,7 +8553,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					状态效果(BitConverter.GetBytes(追加状态类2.FLD_PID), 1, 900000);
 					base.FLD_NhanVat_ThemPhanTram_NeTranh += 0.05;
 					UpdateSkillsAndStatus();
-					更新广播人物数据();
+							BroadcastPlayerData();
 					UpdatePlayerData(this);
 					抽签桶(1008000204);
 					break;
@@ -11358,7 +11358,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				UpdatePetWeight();
 				更新灵兽初始话装备篮包裹();
 				UpdatePlayerData(this);
-				更新广播人物数据();
+							BroadcastPlayerData();
 				SendPetData(num3, 人物灵兽);
 			}
 			else
@@ -11537,7 +11537,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				BroadcastDataToNearbyPlayers(array3, array3.Length);
 				移动(base.NhanVatToaDo_X, base.NhanVatToaDo_Y, 15f, base.NhanVatToaDo_BanDo);
 				UpdatePlayerData(this);
-				更新广播人物数据();
+							BroadcastPlayerData();
 			}
 			更新HP_MP_SP();
 			UpdateSkillsAndStatus();
@@ -11553,7 +11553,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				CheDoBay = 1;
 				UpdatePlayerData(this);
-				更新广播人物数据();
+							BroadcastPlayerData();
 				byte[] array2 = Converter.hexStringToByte("AA551600C5010C0510000100000000000000000000000100000055AA");
 				Buffer.BlockCopy(BitConverter.GetBytes(271f), 0, array2, 14, 4);
 				Buffer.BlockCopy(BitConverter.GetBytes(271f), 0, array2, 18, 4);
@@ -11580,7 +11580,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				BroadcastDataToNearbyPlayers(array, array.Length);
 				移动(base.NhanVatToaDo_X, base.NhanVatToaDo_Y, 15f, base.NhanVatToaDo_BanDo);
 							UpdatePlayerData(this);
-				更新广播人物数据();
+							BroadcastPlayerData();
 			}
 			break;
 		}
@@ -12458,7 +12458,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				更新HP_MP_SP();
 				UpdateSkillsAndStatus();
 				CalculateCharacterEquipmentData();
-				更新广播人物数据();
+							BroadcastPlayerData();
 							UpdatePlayerData(this);
 				更新装备效果();
 			}
@@ -12486,7 +12486,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				更新HP_MP_SP();
 				UpdateSkillsAndStatus();
 				CalculateCharacterEquipmentData();
-				更新广播人物数据();
+							BroadcastPlayerData();
 							UpdatePlayerData(this);
 				更新装备效果();
 			}

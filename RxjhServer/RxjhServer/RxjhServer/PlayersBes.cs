@@ -21514,7 +21514,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 更新广播人物数据()
+	// Nghiệp vụ: dựng và broadcast trạng thái nhân vật tới các client lân cận.
+	public void BroadcastPlayerData()
 	{
 		try
 		{
@@ -21607,6 +21608,9 @@ public class PlayersBes : 气功属性
 			Form1.WriteLine(1, "更新人物数据出错" + Client.WorldId + "|" + Client.ToString() + "丨" + ex);
 		}
 	}
+
+	// wrapper tương thích cho API broadcast trạng thái nhân vật legacy.
+	public void 更新广播人物数据() => BroadcastPlayerData();
 
 	// wrapper tương thích cho API đồng bộ trạng thái nhân vật legacy.
 	public void 更新人物数据(Players player) => UpdatePlayerData(player);

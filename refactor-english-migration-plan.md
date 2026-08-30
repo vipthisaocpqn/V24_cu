@@ -4257,3 +4257,9 @@ Exit criteria:
 - Scope: migrated 12 additional `Players` self-owned attack-timer disposal/state accesses in logout, disconnect and combat lifecycle paths to `AutoAttackTimer`.
 - Compatibility: `NpcClass` target accesses, Chinese event names and legacy timer fields remain unchanged; timer disposal order, enabled state, packet/protocol, SQL/schema and Lua/reflection surfaces are preserved.
 - Verification: member-owner audit leaves only compatibility/event references, with no wrapper recursion or collision; paired `Debug|x86` builds passed.
+
+### Batch GS broadcast player-state API caller migration I
+
+- Scope: renamed the `PlayersBes` broadcast-state implementation to `BroadcastPlayerData` with an immediate Vietnamese business comment and migrated 20 direct `Players` callers.
+- Compatibility: `更新广播人物数据` remains a one-way `wrapper tương thích`; broadcast opcode `25600`, payload construction, field layout, SQL/schema and Lua/reflection surfaces remain unchanged.
+- Verification: caller count, wrapper direction, overload/collision/recursion and packet-contract audits passed; paired `Debug|x86` builds passed.
