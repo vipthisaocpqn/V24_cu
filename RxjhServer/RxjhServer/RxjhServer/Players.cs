@@ -1381,7 +1381,8 @@ MoveCharacter(415f, 1528f, 15f, 101);
 		}
 	}
 
-	public override void 发送当前范围广播数据(发包类 pak, int id, int wordid)
+	// Nghiệp vụ: phát packet có opcode tới toàn bộ người chơi trong vùng hiện tại.
+	public override void BroadcastCurrentRange(发包类 pak, int id, int wordid)
 	{
 		try
 		{
@@ -1403,7 +1404,8 @@ MoveCharacter(415f, 1528f, 15f, 101);
 		}
 	}
 
-	public override void 发送当前范围广播数据(byte[] data, int length)
+	// Nghiệp vụ: phát payload byte tới toàn bộ người chơi trong vùng hiện tại.
+	public override void BroadcastCurrentRange(byte[] data, int length)
 	{
 		if (World.jlMsg == 1)
 		{

@@ -101,6 +101,14 @@ Purpose: line-level audit trail for every meaningful planning, environment, and 
 - Description: promoted three high-use inventory/gameplay packet methods to English implementations with Vietnamese business comments and retained Chinese compatibility wrappers.
 - Verification: more than 100 combined callers; wrapper recursion audit passed; packet bytes/opcodes/offsets and item/skill semantics unchanged; virtual broadcast overrides explicitly deferred; GS and LoginServer builds passed.
 
+### Batch AO
+
+- Date: 2026-08-30
+- Files: `RxjhServer/RxjhServer/RxjhServer/PlayersBes.cs`, `RxjhServer/RxjhServer/RxjhServer/Players.cs`
+- Change type: virtual API synchronization
+- Description: synchronized two broadcast overloads and `Players` overrides under documented English `BroadcastCurrentRange`; Chinese virtual entry points delegate to English.
+- Verification: more than 80 direct callers; inheritance/recursion audit passed; NPC overload and packet/protocol/data surfaces unchanged; GS and LoginServer builds passed.
+
 ### Batch DOC-001
 
 - Date: 2026-08-28

@@ -74,6 +74,12 @@ Refactor the `loginServer` and `RxjhServer` source code to use English identifie
 - Chinese names remain one-way compatibility wrappers; packet bytes, opcodes, offsets, and skill/item semantics were preserved.
 - The three methods have more than 100 combined direct callers and both server builds passed. Virtual broadcast overrides are intentionally deferred to a coordinated batch.
 
+## Batch AO: virtual area broadcast synchronization
+
+- Synchronized the two byte/structured broadcast overloads and `Players` overrides under English `BroadcastCurrentRange` virtual methods.
+- Chinese virtual entry points remain compatibility delegates; inheritance dispatch, packet payloads, opcodes, offsets, and NPC overloads were preserved.
+- More than 80 direct callers were covered and both server builds passed.
+
 - The workspace contains later source changes outside the earlier rename batches; because neither source tree is a Git repository, those changes are treated as authoritative working state and are not reverted.
 - All six runtime databases are online in the local SQL Server instance.
 - Login Server `Debug|x86` builds with 2 existing warnings and 0 errors.

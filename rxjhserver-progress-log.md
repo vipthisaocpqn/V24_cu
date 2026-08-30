@@ -75,6 +75,13 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 - Summary: promoted three high-use methods to English cores: equipment position, lottery item, and activated skill packet handling.
 - Audit: Chinese wrappers delegate one-way; more than 100 combined callers; packet bytes/opcodes/offsets preserved; broadcast virtual overrides deferred; GS and LoginServer builds passed.
 
+### Entry 0XI - Batch AO
+
+- Status: completed
+- Topic: virtual area broadcast synchronization
+- Summary: synchronized byte and structured area broadcast base methods and `Players` overrides under English `BroadcastCurrentRange` overloads.
+- Audit: more than 80 callers; Chinese virtual wrappers preserve inheritance dispatch; packet/protocol/data surfaces unchanged; GS and LoginServer builds passed.
+
 ### Entry 001
 
 - Status: completed

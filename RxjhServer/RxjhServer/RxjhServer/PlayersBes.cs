@@ -23487,19 +23487,31 @@ public class PlayersBes : 气功属性
 
 	public virtual void BroadcastDataToNearbyPlayers(byte[] packetData, int packetLength)
 	{
-		发送当前范围广播数据(packetData, packetLength);
+		BroadcastCurrentRange(packetData, packetLength);
 	}
 
 	public virtual void 发送当前范围广播数据(byte[] packetData, int packetLength)
+	{
+		BroadcastCurrentRange(packetData, packetLength);
+	}
+
+	// Nghiệp vụ: phát packet byte tới các người chơi trong phạm vi hiện tại.
+	public virtual void BroadcastCurrentRange(byte[] packetData, int packetLength)
 	{
 	}
 
 	public virtual void BroadcastDataToNearbyPlayers(发包类 packet, int operationId, int worldId)
 	{
-		发送当前范围广播数据(packet, operationId, worldId);
+		BroadcastCurrentRange(packet, operationId, worldId);
 	}
 
 	public virtual void 发送当前范围广播数据(发包类 packet, int operationId, int worldId)
+	{
+		BroadcastCurrentRange(packet, operationId, worldId);
+	}
+
+	// Nghiệp vụ: phát packet có opcode tới các người chơi trong phạm vi hiện tại.
+	public virtual void BroadcastCurrentRange(发包类 packet, int operationId, int worldId)
 	{
 	}
 
