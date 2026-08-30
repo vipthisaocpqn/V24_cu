@@ -5565,6 +5565,11 @@ Exit criteria:
 - Scope: moved six multi-login and recheck policy values to private English storage; English canonical properties now drive LoginServer session policy.
 - Compatibility: retained Chinese configuration properties as explicit `wrapper tương thích`; preserved INI keys, session commands, packet/protocol, SQL/schema and Lua exports.
 - Verification: audited literal preservation, property mapping, wrapper direction, recursion and paired Debug|x86 builds.
+### LoginServer routing configuration backing state canonicalization I
+
+- Scope: moved six routing values (region ID, line states, real-line switch, node state, GS IP and server name) to private English storage.
+- Compatibility: retained Chinese configuration properties as explicit `wrapper tương thích`; preserved INI keys, command strings, packet/protocol, SQL/schema and Lua exports.
+- Verification: audited literal preservation, property mapping, overlap collisions, callers and paired Debug|x86 builds.
 ### GS blood guild-war and martial blood-war timer state canonicalization I
 
 - Scope: renamed preparation/battle timers and deadlines in `帮派战_血战`; renamed preparation, round, break and end timers/deadlines in `武林血战`, with Vietnamese comments beside every new English field.
