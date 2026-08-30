@@ -2601,3 +2601,4 @@ GS item-name caller migration I: moved the remaining DB item-name caller to Engl
 GS DB history parameter canonicalization I: normalized 12 implementation parameters to English while preserving SQL literals and wrappers; paired builds passed.
 GS DB ranking/login parameter canonicalization II: normalized English implementation parameters for three history APIs; wrappers and SQL/protocol contracts preserved, paired builds passed.
 GS DB item transaction parameter canonicalization I: normalized 20 implementation parameters to English while preserving wrappers and SQL contracts; paired builds passed.
+GS DB store/guild parameter canonicalization I: normalized 16 implementation parameters to English; wrappers and SQL/protocol contracts preserved, paired builds passed.

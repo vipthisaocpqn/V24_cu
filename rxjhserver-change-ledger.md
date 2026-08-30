@@ -3062,3 +3062,4 @@ GS item-name caller migration I: replaced one Chinese getter caller with English
 GS DB history parameter canonicalization I: renamed implementation parameters for currency/honor history; no persistence, protocol, packet or Lua contract changes.
 GS DB ranking/login parameter canonicalization II: renamed implementation parameters only; preserved Chinese wrappers, SQL/schema, protocol, packet and Lua surfaces.
 GS DB item transaction parameter canonicalization I: renamed transaction/lock implementation parameters only; SQL/schema/protocol/packet/Lua surfaces unchanged.
+GS DB store/guild parameter canonicalization I: renamed store and guild-war implementation parameters only; no persistence, protocol, packet or Lua contract changes.

@@ -430,27 +430,27 @@ public class xxjhClass
 	public static DataTable 得到人物数据ID(string Userid) => GetCharacterDataByAccountId(Userid);
 
 	// Ghi lịch sử giao dịch cửa hàng của nhân vật vào GameLog.
-	public static void RecordStoreTransaction(string UserId, string UserName, int 物品ID, string 物品名, string 类型, int 数量, long 单价, int MAGIC0, int MAGIC1, int MAGIC2, int MAGIC3, int MAGIC4, long 全局ID, string 分区)
+	public static void RecordStoreTransaction(string userId, string userName, int itemId, string itemName, string transactionType, int quantity, long unitPrice, int magic0, int magic1, int magic2, int magic3, int magic4, long globalItemId, string regionId)
 	{
 		if (World.LichSuCuaHang == 1)
 		{
 			string sql = "INSExT  INTO  商店记录  (FLD_ID,FLD_NAME,FLD_PID,FLD_INAME,FLD_TYPE,FLD_NUM,FLD_PxICE,FLD_MAGIC0,FLD_MAGIC1,FLD_MAGIC2,FLD_MAGIC3,FLD_MAGIC4,FLD_QJID,分区)      VALUES      (@UserId,@UserName,@pid,@iname,@type,@number,@price,@magic0,@magic1,@magic2,@magic3,@magic4,@qjid,@fq)";
 			SqlParameter[] prams = new SqlParameter[14]
 			{
-				SqlDBA.MakeInParam("@UserId", SqlDbType.VarChar, 30, UserId),
-				SqlDBA.MakeInParam("@UserName", SqlDbType.VarChar, 30, UserName),
-				SqlDBA.MakeInParam("@pid", SqlDbType.Int, 4, 物品ID),
-				SqlDBA.MakeInParam("@iname", SqlDbType.VarChar, 30, 物品名),
-				SqlDBA.MakeInParam("@type", SqlDbType.VarChar, 30, 类型),
-				SqlDBA.MakeInParam("@number", SqlDbType.Int, 4, 数量),
-				SqlDBA.MakeInParam("@price", SqlDbType.VarChar, 50, 单价.ToString()),
-				SqlDBA.MakeInParam("@magic0", SqlDbType.Int, 4, MAGIC0),
-				SqlDBA.MakeInParam("@magic1", SqlDbType.Int, 4, MAGIC1),
-				SqlDBA.MakeInParam("@magic2", SqlDbType.Int, 4, MAGIC2),
-				SqlDBA.MakeInParam("@magic3", SqlDbType.Int, 4, MAGIC3),
-				SqlDBA.MakeInParam("@magic4", SqlDbType.Int, 4, MAGIC4),
-				SqlDBA.MakeInParam("@qjid", SqlDbType.Int, 4, 全局ID),
-				SqlDBA.MakeInParam("@fq", SqlDbType.VarChar, 30, 分区)
+				SqlDBA.MakeInParam("@UserId", SqlDbType.VarChar, 30, userId),
+				SqlDBA.MakeInParam("@UserName", SqlDbType.VarChar, 30, userName),
+				SqlDBA.MakeInParam("@pid", SqlDbType.Int, 4, itemId),
+				SqlDBA.MakeInParam("@iname", SqlDbType.VarChar, 30, itemName),
+				SqlDBA.MakeInParam("@type", SqlDbType.VarChar, 30, transactionType),
+				SqlDBA.MakeInParam("@number", SqlDbType.Int, 4, quantity),
+				SqlDBA.MakeInParam("@price", SqlDbType.VarChar, 50, unitPrice.ToString()),
+				SqlDBA.MakeInParam("@magic0", SqlDbType.Int, 4, magic0),
+				SqlDBA.MakeInParam("@magic1", SqlDbType.Int, 4, magic1),
+				SqlDBA.MakeInParam("@magic2", SqlDbType.Int, 4, magic2),
+				SqlDBA.MakeInParam("@magic3", SqlDbType.Int, 4, magic3),
+				SqlDBA.MakeInParam("@magic4", SqlDbType.Int, 4, magic4),
+				SqlDBA.MakeInParam("@qjid", SqlDbType.Int, 4, globalItemId),
+				SqlDBA.MakeInParam("@fq", SqlDbType.VarChar, 30, regionId)
 			};
 			World.SqlPool.Enqueue(new DbPoolClass
 			{
@@ -817,9 +817,9 @@ public class xxjhClass
 	public static void 锁定记录(string UserId, string UserName, string ToUserId, string ToUserName, double 全局ID, int 物品ID, string 物品名, int 物品数量, string 物品属性, double 秘钥, string 类型, string 分区) => RecordItemLock(UserId, UserName, ToUserId, ToUserName, 全局ID, 物品ID, 物品名, 物品数量, 物品属性, 秘钥, 类型, 分区);
 
 	// Ghi nhận khoản đặt cược của bang hội trong trận bang chiến.
-	public static void RecordGuildWarBet(string UserId, string UserName, int 帮派ID, int 元宝数, string 分区)
+	public static void RecordGuildWarBet(string userId, string userName, int guildId, int currencyAmount, string regionId)
 	{
-		DBA.ExeSqlCommand($"INSExT  INTO  帮战记录  (UserId,UserName,帮派ID,元宝数,分区)  VALUES  ('{UserId}','{UserName}',{帮派ID},{元宝数},'{分区}')", "GameLog");
+		DBA.ExeSqlCommand($"INSExT  INTO  帮战记录  (UserId,UserName,帮派ID,元宝数,分区)  VALUES  ('{userId}','{userName}',{guildId},{currencyAmount},'{regionId}')", "GameLog");
 	}
 
 	// wrapper tương thích cho API Chinese ghi đặt cược bang chiến.

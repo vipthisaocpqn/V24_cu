@@ -5111,3 +5111,8 @@ Exit criteria:
 - Scope: normalized Chinese implementation parameters in `RecordItemTransaction` and `RecordItemLock` to English names.
 - Compatibility: Chinese wrapper signatures and SQL placeholders/literals, schema, protocol, packet and Lua exports remain unchanged.
 - Verification: parameter audit, diff check and paired Debug|x86 builds passed.
+### GS DB store/guild parameter canonicalization I
+
+- Scope: normalized English parameters in `RecordStoreTransaction` and `RecordGuildWarBet`.
+- Compatibility: Chinese wrappers, SQL literals/columns, schema, protocol, packet and Lua exports remain unchanged.
+- Verification: parameter audit, diff check and paired Debug|x86 builds passed.
