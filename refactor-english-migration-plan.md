@@ -6191,3 +6191,8 @@ Exit criteria:
 - Scope: added `ShopType` and `EnteringPlayer` aliases and migrated 11 GS shop-type callers to `ShopType`.
 - Compatibility: retained Chinese fields as `wrapper tương thích`; preserved shop type values, lifecycle routing, packet/protocol, SQL/schema and Lua surfaces.
 - Verification: audited type comparisons/assignments, receiver ambiguity and wrapper direction; paired GS/LS Debug|x86 builds passed.
+### GS personal shop entering-player caller canonicalization I
+
+- Scope: migrated 21 personal-shop lifecycle callers from `进入人` to `EnteringPlayer`, including null checks, state cleanup and exit notifications.
+- Compatibility: retained the Chinese field as a `wrapper tương thích`; preserved the backing reference, packet bytes, shop lifecycle, protocol, SQL/schema and Lua surfaces.
+- Verification: audited receiver qualification, null/reset symmetry and caller residue; paired GS/LS Debug|x86 builds passed.

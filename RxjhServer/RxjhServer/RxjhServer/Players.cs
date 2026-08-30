@@ -7767,17 +7767,17 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			IsWarehouseOpen = false;
 			元宝个人商店功能包(4, 4, null, null);
 			个人商店显示包(4, base.ID_ToanServerCuaNhanVat, null);
-			if (个人商店.进入人 != null)
+			if (个人商店.EnteringPlayer != null)
 			{
-				个人商店.进入人.DangVaoCuaHang = false;
-				个人商店.进入人.打开仓库中 = false;
-				个人商店.进入人.进店中ID = 0;
-				个人商店.进入人.进元宝个人商店功能包(3, 3, base.ID_ToanServerCuaNhanVat, 个人商店.进入人.ID_ToanServerCuaNhanVat, null, null);
+				个人商店.EnteringPlayer.DangVaoCuaHang = false;
+				个人商店.EnteringPlayer.打开仓库中 = false;
+				个人商店.EnteringPlayer.进店中ID = 0;
+				个人商店.EnteringPlayer.进元宝个人商店功能包(3, 3, base.ID_ToanServerCuaNhanVat, 个人商店.EnteringPlayer.ID_ToanServerCuaNhanVat, null, null);
 			}
 			个人商店.IsPersonalShopEnabled = false;
 			个人商店.ShopItems.Clear();
 			个人商店.Dispose();
-			个人商店.进入人 = null;
+			个人商店.EnteringPlayer = null;
 			个人商店 = null;
 		}
 		else
@@ -7829,7 +7829,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						break;
 					}
 				players2.个人商店.IsPersonalShopInUse = true;
-					players2.个人商店.进入人 = this;
+					players2.个人商店.EnteringPlayer = this;
 					DangVaoCuaHang = true;
 					进店中ID = num;
 					打开仓库中 = true;
@@ -8044,7 +8044,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		if (players != null && players.个人商店 != null)
 		{
 			players.个人商店.IsPersonalShopInUse = false;
-			players.个人商店.进入人 = null;
+			players.个人商店.EnteringPlayer = null;
 			players.进元宝个人商店功能包(3, 3, players.ID_ToanServerCuaNhanVat, base.ID_ToanServerCuaNhanVat, null, null);
 		}
 	}
@@ -33143,7 +33143,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	{
 		try
 		{
-			if (Playe.个人商店.进入人 == null)
+			if (Playe.个人商店.EnteringPlayer == null)
 			{
 				Playe.个人商店.IsPersonalShopInUse = true;
 				PersonalShopTime = DateTime.Now.AddMinutes(3.0);
@@ -33213,7 +33213,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				Playe.Client.Send(array2, array2.Length);
 			}
-			Playe.个人商店.进入人 = this;
+			Playe.个人商店.EnteringPlayer = this;
 		}
 		catch
 		{
@@ -33498,7 +33498,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					商店提示(13);
 					SendStoreClosedPrompt(num2);
-					SendSystemMessage("商店被" + players2.个人商店.进入人.UserName + "使用中,3分钟后自动退出商店。");
+				SendSystemMessage("商店被" + players2.个人商店.EnteringPlayer.UserName + "使用中,3分钟后自动退出商店。");
 					break;
 				}
 				if (MaAnToanCoVuotQuaXacThucHayKhong)
@@ -33804,7 +33804,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					players.个人商店.IsPersonalShopEnabled = false;
 						players.个人商店.ShopItems.Clear();
-					players.个人商店.进入人 = null;
+				players.个人商店.EnteringPlayer = null;
 					players.个人商店.Dispose();
 					players.个人商店 = null;
 					players.打开仓库中 = false;
@@ -33870,21 +33870,21 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				base.Client.Send(array, array.Length);
 			}
 			num = 1;
-			if (个人商店.进入人 != null)
+			if (个人商店.EnteringPlayer != null)
 			{
 				num = 2;
 				byte[] array2 = Converter.hexStringToByte("AA5514000000CF000600030319000000000000000000000055AA");
 				Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array2, 12, 2);
-				Buffer.BlockCopy(BitConverter.GetBytes(个人商店.进入人.ID_ToanServerCuaNhanVat), 0, array2, 4, 2);
-				个人商店.进入人.DangVaoCuaHang = false;
+				Buffer.BlockCopy(BitConverter.GetBytes(个人商店.EnteringPlayer.ID_ToanServerCuaNhanVat), 0, array2, 4, 2);
+				个人商店.EnteringPlayer.DangVaoCuaHang = false;
 				num = 3;
-				个人商店.进入人.打开仓库中 = false;
+				个人商店.EnteringPlayer.打开仓库中 = false;
 				num = 4;
-				个人商店.进入人.进店中ID = 0;
+				个人商店.EnteringPlayer.进店中ID = 0;
 				num = 5;
-				if (个人商店.进入人.Client != null)
+				if (个人商店.EnteringPlayer.Client != null)
 				{
-					个人商店.进入人.Client.Send(array2, array2.Length);
+					个人商店.EnteringPlayer.Client.Send(array2, array2.Length);
 				}
 				num = 6;
 			}
@@ -33897,7 +33897,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				num = 8;
 				个人商店.Dispose();
 				num = 9;
-				个人商店.进入人 = null;
+			个人商店.EnteringPlayer = null;
 				个人商店 = null;
 			}
 			num = 10;
@@ -33940,7 +33940,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		if (players != null)
 		{
 			players.个人商店.IsPersonalShopInUse = false;
-			players.个人商店.进入人 = null;
+			players.个人商店.EnteringPlayer = null;
 			byte[] array2 = Converter.hexStringToByte("AA5518000000CF000A0003030000000001000000000000000000000055AA");
 			Buffer.BlockCopy(BitConverter.GetBytes(players.ID_ToanServerCuaNhanVat), 0, array2, 12, 2);
 			Buffer.BlockCopy(BitConverter.GetBytes(players.ID_ToanServerCuaNhanVat), 0, array2, 4, 2);
