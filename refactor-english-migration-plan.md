@@ -4859,6 +4859,12 @@ Exit criteria:
 - Compatibility: public `DisposedOffline` remains as a one-way `wrapper tương thích` for external/legacy callers; cleanup state and all protocol/persistence surfaces are unchanged.
 - Verification: audited remaining caller inventory, wrapper recursion, overload/collision and comments; paired Debug|x86 builds passed.
 
+### GS offline cleanup caller migration IV
+
+- Scope: migrated the final 2 GS `TMTool/HPHCreateItem` callers to `DisposeOfflineSession`.
+- Compatibility: `DisposedOffline` remains only as a public one-way `wrapper tương thích`; all internal GS cleanup callers now use English canonical APIs.
+- Verification: audited repository caller inventory, recursion, overload/collision and comments; paired Debug|x86 builds passed.
+
 ### GS/LoginServer receive-dispatch transport audit I
 
 - Scope: audited 20 receive/dispatch/login/logout/hand-off methods across `SockClient` and `Connect`; normalized GS `SendText`/`发送` transport parameters to `message`.

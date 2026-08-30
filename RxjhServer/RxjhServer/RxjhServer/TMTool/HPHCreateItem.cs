@@ -4313,7 +4313,7 @@ namespace ToolGM
                 players.Client.Dispose();
                 if (players.CheDoOfflineAutoDanhQuai == 1)
                 {
-                    players.Client.DisposedOffline();
+                    players.Client.DisposeOfflineSession();
                 }
             }
         }
@@ -4333,7 +4333,7 @@ namespace ToolGM
                 players.Client.Dispose();
                 if (players.CheDoOfflineAutoDanhQuai == 1)
                 {
-                    players.Client.DisposedOffline();
+                    players.Client.DisposeOfflineSession();
                 }
             }
             else

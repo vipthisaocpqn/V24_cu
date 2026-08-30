@@ -2559,5 +2559,6 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 \n+- GS offline cleanup caller migration I: migrated 15 Connect/Players/Form1/frmRobot callers to `DisposeOfflineSession`, retained the legacy wrapper and preserved cleanup contracts; paired builds passed.
 \n+- GS offline cleanup caller migration II: migrated 20 `UserList` cleanup callers to `DisposeOfflineSession`, retained 7 legacy calls for the next bounded batch and preserved all contracts; paired builds passed.
 \n+- GS offline cleanup caller migration III: migrated the final 7 `UserList` callers to `DisposeOfflineSession`; wrapper remains only for external compatibility and paired builds passed.
+\n+- GS offline cleanup caller migration IV: migrated the final 2 `TMTool` cleanup callers to `DisposeOfflineSession`; all internal GS callers now use the English canonical method and paired builds passed.
 \n+- GS cloud-offline mode canonicalization I: renamed the cloud-offline implementation to `EnableCloudOfflineMode`, migrated one caller, retained the legacy wrapper and preserved cloud/socket behavior; paired builds passed.
 \n+- GS socket logout callback canonicalization I: renamed the canonical callback to `HandleSocketLogout`, migrated `Listener`, retained `logout` wrapper and preserved cleanup behavior; paired builds passed.
