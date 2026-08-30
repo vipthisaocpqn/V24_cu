@@ -17159,8 +17159,9 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 天机石AddItem(byte[] 物品全局ID, byte[] 物品ID, int 位置, byte[] 数量, byte[] 物品属性)
+	public void 天机石AddItem(byte[] itemGlobalId, byte[] itemId, int itemPosition, byte[] quantity, byte[] itemAttributes)
 	{
+		byte[] 物品全局ID = itemGlobalId; byte[] 物品ID = itemId; int 位置 = itemPosition; byte[] 数量 = quantity; byte[] 物品属性 = itemAttributes;
 		try
 		{
 			if (!World.Itme.TryGetValue(BitConverter.ToInt32(物品ID, 0), out var value))
@@ -20570,8 +20571,9 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public bool 得到更新人物数据(Players Play, 发包类 发包类)
+	public bool 得到更新人物数据(Players player, 发包类 packet)
 	{
+		Players Play = player; 发包类 发包类 = packet;
 		try
 		{
 			if (Play == null)
@@ -21963,8 +21965,9 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 物品使用千年雪参(int 位置, int 数量)
+	public void 物品使用千年雪参(int itemPosition, int quantity)
 	{
+		int 位置 = itemPosition; int 数量 = quantity;
 		try
 		{
 			if (TrungDoc)
@@ -22050,8 +22053,9 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 物品使用无双九转丹(int 位置, int 数量)
+	public void 物品使用无双九转丹(int itemPosition, int quantity)
 	{
+		int 位置 = itemPosition; int 数量 = quantity;
 		try
 		{
 			if (TrungDoc)
@@ -22099,8 +22103,9 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 物品使用无双千年雪参(int 位置, int 数量)
+	public void 物品使用无双千年雪参(int itemPosition, int quantity)
 	{
+		int 位置 = itemPosition; int 数量 = quantity;
 		try
 		{
 			if (TrungDoc)
@@ -24238,8 +24243,9 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public byte[] 得到更新人物排名数据(string 人物名, string 门派帮派名, int 人物正邪, int 人物等级, int 职业, int 转职, int 排名)
+	public byte[] 得到更新人物排名数据(string characterName, string factionName, int alignment, int characterLevel, int job, int promotion, int ranking)
 	{
+		string 人物名 = characterName; string 门派帮派名 = factionName; int 人物正邪 = alignment; int 人物等级 = characterLevel; int 职业 = job; int 转职 = promotion; int 排名 = ranking;
 		using 发包类 发包类 = new 发包类();
 		try
 		{
@@ -24391,8 +24397,9 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public int 计算升天武功威力(LoaiVoCong 武功)
+	public int 计算升天武功威力(LoaiVoCong skill)
 	{
+		LoaiVoCong 武功 = skill;
 		return (VoCongMoi[武功.FLD_武功类型, 武功.FLD_INDEX] != null) ? ((武功.FLD_武功类型 == 3) ? (武功.FLD_AT + (VoCongMoi[武功.FLD_武功类型, 武功.FLD_INDEX].武功_等级 - 1) * 武功.FLD_每级加危害) : ((VoCongMoi[武功.FLD_武功类型, 武功.FLD_INDEX].武功_等级 <= 1) ? 武功.FLD_AT : (武功.FLD_AT + (VoCongMoi[武功.FLD_武功类型, 武功.FLD_INDEX].武功_等级 - 1) * 武功.FLD_每级加危害))) : 0;
 	}
 

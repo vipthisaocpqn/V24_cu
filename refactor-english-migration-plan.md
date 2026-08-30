@@ -6829,3 +6829,8 @@ Exit criteria:
 - Scope: remove 20+ Chinese alias occurrences from star-set and four-deity equipment calculations in `PlayersBes.cs`.
 - Compatibility: preserve public method names, overloads, callers, types, SQL/schema, packet/protocol surfaces, Lua exports and reflection names.
 - Verification gate: audit residue, collisions, wrappers and protected surfaces; build both projects and checkpoint GitHub.
+
+## Batch GR: GS item, ranking and character-data parameters
+- Scope: rename 21 Chinese parameters to English canonical names in gemstone insertion, consumable use, ranking packet, ascension skill and character-data workflows.
+- Compatibility: preserve public names, overloads, callers, SQL/schema, packet payload/opcode/length/offsets, protocol strings, Lua exports, reflection and native surfaces; retain isolated legacy aliases in long bodies.
+- Verification gate: audit residue, comments, recursion, overload/collision, callers and protected surfaces; build both projects and checkpoint GitHub.
