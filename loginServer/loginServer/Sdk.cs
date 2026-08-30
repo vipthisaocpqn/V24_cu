@@ -43,19 +43,24 @@ public class Sdk
 	public static extern IntPtr Create_HP_TcpAgent(IntPtr listenerHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern IntPtr Create_HP_TcpPullServer(IntPtr pListener);
+	// Nghiệp vụ: tạo TCP pull server native từ listener.
+	public static extern IntPtr Create_HP_TcpPullServer(IntPtr listenerHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern IntPtr Create_HP_TcpPullClient(IntPtr pListener);
+	// Nghiệp vụ: tạo TCP pull client native từ listener.
+	public static extern IntPtr Create_HP_TcpPullClient(IntPtr listenerHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern IntPtr Create_HP_TcpPullAgent(IntPtr pListener);
+	// Nghiệp vụ: tạo TCP pull agent native từ listener.
+	public static extern IntPtr Create_HP_TcpPullAgent(IntPtr listenerHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern IntPtr Create_HP_TcpPackServer(IntPtr pListener);
+	// Nghiệp vụ: tạo TCP pack server native từ listener.
+	public static extern IntPtr Create_HP_TcpPackServer(IntPtr listenerHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern IntPtr Create_HP_TcpPackAgent(IntPtr pListener);
+	// Nghiệp vụ: tạo TCP pack agent native từ listener.
+	public static extern IntPtr Create_HP_TcpPackAgent(IntPtr listenerHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
 	public static extern IntPtr Create_HP_TcpPackClient(IntPtr pListener);
@@ -131,12 +136,14 @@ public class Sdk
 	public static extern IntPtr Create_HP_TcpPullClientListener();
 
 	[DllImport("HPSocket4C_U.dll")]
+	// Nghiệp vụ: tạo listener TCP pull agent native.
 	public static extern IntPtr Create_HP_TcpPullAgentListener();
 
 	[DllImport("HPSocket4C_U.dll")]
 	public static extern IntPtr Create_HP_TcpPackServerListener();
 
 	[DllImport("HPSocket4C_U.dll")]
+	// Nghiệp vụ: tạo listener TCP pack client native.
 	public static extern IntPtr Create_HP_TcpPackClientListener();
 
 	[DllImport("HPSocket4C_U.dll")]
@@ -147,6 +154,7 @@ public class Sdk
 	public static extern IntPtr Create_HP_UdpServerListener();
 
 	[DllImport("HPSocket4C_U.dll")]
+	// Nghiệp vụ: tạo listener UDP client native.
 	public static extern IntPtr Create_HP_UdpClientListener();
 
 	[DllImport("HPSocket4C_U.dll")]
@@ -174,19 +182,24 @@ public class Sdk
 	public static extern void Destroy_HP_TcpPullAgentListener(IntPtr listenerHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void Destroy_HP_TcpPackServerListener(IntPtr pListener);
+	// Nghiệp vụ: giải phóng listener TCP pack server native.
+	public static extern void Destroy_HP_TcpPackServerListener(IntPtr listenerHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void Destroy_HP_TcpPackClientListener(IntPtr pListener);
+	// Nghiệp vụ: giải phóng listener TCP pack client native.
+	public static extern void Destroy_HP_TcpPackClientListener(IntPtr listenerHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void Destroy_HP_TcpPackAgentListener(IntPtr pListener);
+	// Nghiệp vụ: giải phóng listener TCP pack agent native.
+	public static extern void Destroy_HP_TcpPackAgentListener(IntPtr listenerHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void Destroy_HP_UdpServerListener(IntPtr pListener);
+	// Nghiệp vụ: giải phóng listener UDP server native.
+	public static extern void Destroy_HP_UdpServerListener(IntPtr listenerHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void Destroy_HP_UdpClientListener(IntPtr pListener);
+	// Nghiệp vụ: giải phóng listener UDP client native.
+	public static extern void Destroy_HP_UdpClientListener(IntPtr listenerHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
 	// Nghiệp vụ: đăng ký callback khi server chuẩn bị listen.
@@ -265,25 +278,32 @@ public class Sdk
 	public static extern void HP_Set_FN_Agent_OnSend(IntPtr listenerHandle, OnSend callback);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Set_FN_Agent_OnReceive(IntPtr pListener, OnReceive fn);
+	// Nghiệp vụ: đăng ký callback nhận dữ liệu của agent.
+	public static extern void HP_Set_FN_Agent_OnReceive(IntPtr listenerHandle, OnReceive callback);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Set_FN_Agent_OnPullReceive(IntPtr pListener, OnPullReceive fn);
+	// Nghiệp vụ: đăng ký callback pull receive của agent.
+	public static extern void HP_Set_FN_Agent_OnPullReceive(IntPtr listenerHandle, OnPullReceive callback);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Set_FN_Agent_OnClose(IntPtr pListener, OnClose fn);
+	// Nghiệp vụ: đăng ký callback đóng connection của agent.
+	public static extern void HP_Set_FN_Agent_OnClose(IntPtr listenerHandle, OnClose callback);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Set_FN_Agent_OnShutdown(IntPtr pListener, OnShutdown fn);
+	// Nghiệp vụ: đăng ký callback shutdown của agent.
+	public static extern void HP_Set_FN_Agent_OnShutdown(IntPtr listenerHandle, OnShutdown callback);
 
 	[DllImport("HPSocket4C_U.dll", CharSet = CharSet.Unicode)]
-	public static extern bool HP_Server_Start(IntPtr pServer, string pszBindAddress, ushort usPort, ushort usServerID);
+	// Nghiệp vụ: khởi động server native trên địa chỉ và cổng được cấu hình.
+	public static extern bool HP_Server_Start(IntPtr serverHandle, string bindAddress, ushort port, ushort serverId);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Server_Stop(IntPtr pServer);
+	// Nghiệp vụ: dừng server native và ngắt vòng listen.
+	public static extern bool HP_Server_Stop(IntPtr serverHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Server_Destroying(IntPtr pServer);
+	// Nghiệp vụ: giải phóng tài nguyên server native sau khi dừng.
+	public static extern bool HP_Server_Destroying(IntPtr serverHandle);
 
 	[DllImport("HPSocket4C_U.dll", CharSet = CharSet.Ansi, SetLastError = true)]
 	// Nghiệp vụ: gửi buffer byte tới một kết nối GS qua server native.
