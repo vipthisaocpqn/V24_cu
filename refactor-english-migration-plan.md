@@ -5234,3 +5234,8 @@ Exit criteria:
 - Scope: migrated 14 warehouse callers to `AddItemFromWarehouse`, `RemoveItemFromWarehouse` and `UpdateWarehouseMoney`.
 - Compatibility: Chinese declarations remain one-way `wrapper tương thích`; named parameters and warehouse packet/SQL contracts remain unchanged.
 - Verification: Chinese residue is limited to three wrappers; caller, recursion, overload/collision, comments and paired Debug|x86 builds passed.
+### LoginServer hand-off state caller migration I
+
+- Scope: migrated five internal `SockClient` callers from `PacketServerSwitch` to canonical `PacketServerSwitchFlag` during LoginServer-to-GS hand-off.
+- Compatibility: retained `PacketServerSwitch` and Chinese backing field as compatibility surfaces; command text, field ordering and packet payload remain unchanged.
+- Verification: caller/residue, wrapper direction, protocol string and paired Debug|x86 builds passed.

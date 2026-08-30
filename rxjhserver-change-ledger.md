@@ -3089,3 +3089,4 @@ GS bound-item API canonicalization I: canonicalized three bound-item inventory/w
 GS pet inventory validation helper canonicalization I: canonicalized five pet/stack validation helpers and migrated nine callers; preserved item IDs, quantity rules, warehouse state and packet contracts.
 GS warehouse equipment transfer canonicalization I: canonicalized two warehouse transfer methods; preserved legacy named parameters, money/item checks, packet layout and SQL behavior.
 GS warehouse transfer caller migration II: migrated 14 transfer and warehouse-money callers; preserved Chinese wrapper signatures and all packet/SQL contracts.
+LoginServer hand-off state caller migration I: changed five internal `SockClient` references to `PacketServerSwitchFlag`; preserved legacy property, command string, payload ordering, SQL/schema and Lua surfaces.

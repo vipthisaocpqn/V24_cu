@@ -2628,3 +2628,4 @@ GS bound-item API canonicalization I: three bound-item inventory/warehouse APIs 
 GS pet inventory validation helper canonicalization I: five helper implementations and nine warehouse callers now use English names; Chinese wrappers preserved; paired builds passed.
 GS warehouse equipment transfer canonicalization I: two transfer implementations now use English names with compatibility wrappers; paired GS/LS builds passed.
 GS warehouse transfer caller migration II: migrated 14 internal callers to English transfer/money APIs; Chinese wrappers are declaration-only; paired builds passed.
+LoginServer hand-off state caller migration I: migrated five internal `SockClient` callers to `PacketServerSwitchFlag`; retained the legacy property and preserved the `用户换线登陆` payload contract; paired GS/LS Debug|x86 builds passed.

@@ -530,7 +530,7 @@ namespace loginServer
 					playerS playerS3 = World.QueryPlayer(array[1]);
 					if (playerS3 != null)
 					{
-						playerS3.PacketServerSwitch = int.Parse(array[2]);
+						playerS3.PacketServerSwitchFlag = int.Parse(array[2]);
 					}
 					if (World.NotifyPlayerServerSwitch(array[1]) == 0)
 					{
@@ -554,11 +554,11 @@ namespace loginServer
 						{
 							if (playerS4.BoundAccount != "NULL")
 							{
-								SendText("用户换线登陆|" + array[1] + "|" + array[2] + "|" + array[3] + "|" + array[4] + "|" + array[5] + "|" + array[6] + "|" + playerS4.BoundAccount + "|" + playerS4.OriginalServerIp + "|" + playerS4.OriginalServerPort + "|" + playerS4.SilverSquareServerIp + "|" + playerS4.SilverSquareServerPort + "|" + playerS4.OriginalServerIndex + "|" + playerS4.OriginalServerId + "|" + playerS4.PacketServerSwitch);
+								SendText("用户换线登陆|" + array[1] + "|" + array[2] + "|" + array[3] + "|" + array[4] + "|" + array[5] + "|" + array[6] + "|" + playerS4.BoundAccount + "|" + playerS4.OriginalServerIp + "|" + playerS4.OriginalServerPort + "|" + playerS4.SilverSquareServerIp + "|" + playerS4.SilverSquareServerPort + "|" + playerS4.OriginalServerIndex + "|" + playerS4.OriginalServerId + "|" + playerS4.PacketServerSwitchFlag);
 							}
 							else
 							{
-								SendText("用户换线登陆|" + array[1] + "|" + array[2] + "|" + array[3] + "|" + array[4] + "|" + array[5] + "|" + array[6] + "|" + playerS4.BoundAccount + "|" + array[5] + "|13000|" + array[5] + "|13000|" + playerS4.OriginalServerIndex + "|" + playerS4.OriginalServerId + "|" + playerS4.PacketServerSwitch);
+								SendText("用户换线登陆|" + array[1] + "|" + array[2] + "|" + array[3] + "|" + array[4] + "|" + array[5] + "|" + array[6] + "|" + playerS4.BoundAccount + "|" + array[5] + "|13000|" + array[5] + "|13000|" + playerS4.OriginalServerIndex + "|" + playerS4.OriginalServerId + "|" + playerS4.PacketServerSwitchFlag);
 							}
 							return null;
 						}
@@ -568,7 +568,7 @@ namespace loginServer
 						playerS playerS5 = World.QueryAccountPlayer(array[1]);
 						if (playerS5 == null)
 						{
-							SendText("用户换线登陆|" + array[1] + "|" + array[2] + "|" + array[3] + "|" + array[4] + "|" + array[5] + "|" + array[6] + "|NULL|" + array[5] + "|13000|127.0.0.1|13000|0|" + array[6] + "|" + playerS4.PacketServerSwitch);
+							SendText("用户换线登陆|" + array[1] + "|" + array[2] + "|" + array[3] + "|" + array[4] + "|" + array[5] + "|" + array[6] + "|NULL|" + array[5] + "|13000|127.0.0.1|13000|0|" + array[6] + "|" + playerS4.PacketServerSwitchFlag);
 							playerS playerS6 = new playerS();
 							playerS6.UserId = array[1];
 							playerS6.ServerId = array[6];
@@ -614,7 +614,7 @@ namespace loginServer
 						}
 						if (playerS5.OfflineTraining == "0")
 						{
-							SendText("用户换线登陆|" + array[1] + "|" + array[2] + "|" + array[3] + "|" + array[4] + "|" + array[5] + "|" + array[6] + "|" + playerS5.BoundAccount + "|" + playerS5.OriginalServerIp + "|" + playerS5.OriginalServerPort + "|" + playerS5.SilverSquareServerIp + "|" + playerS5.SilverSquareServerPort + "|" + playerS5.OriginalServerIndex + "|" + playerS5.OriginalServerId + "|" + playerS4.PacketServerSwitch);
+							SendText("用户换线登陆|" + array[1] + "|" + array[2] + "|" + array[3] + "|" + array[4] + "|" + array[5] + "|" + array[6] + "|" + playerS5.BoundAccount + "|" + playerS5.OriginalServerIp + "|" + playerS5.OriginalServerPort + "|" + playerS5.SilverSquareServerIp + "|" + playerS5.SilverSquareServerPort + "|" + playerS5.OriginalServerIndex + "|" + playerS5.OriginalServerId + "|" + playerS4.PacketServerSwitchFlag);
 							lock (World.Players)
 							{
 								playerS5.PlayerIp = array[5];
