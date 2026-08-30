@@ -84383,25 +84383,41 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
     // =============================
     // 🔹 Các hàm phụ trợ (giúp code gọn)
     // =============================
+    // wrapper tương thích cho API đánh dấu biểu cảm legacy.
     public void 标志表情(Players Play, int ID) => HandleEmoteFlag(Play, ID);
+    // wrapper tương thích cho API tìm kiếm tổ đội legacy.
     public void 搜索组队(byte[] packetData, int packetLength) => HandlePartySearchPacket(packetData, packetLength);
+    // wrapper tương thích cho API gia nhập tổ đội legacy.
     public void 加人组队(byte[] packetData, int packetLength) => HandlePartyJoin(packetData, packetLength);
+    // wrapper tương thích cho API hội thoại tìm tổ đội legacy.
     public void 搜索组队对话(byte[] packetData, int packetLength) => HandlePartyConversation(packetData, packetLength);
 // Nghiệp vụ: Đóng gói và gửi quà hoa đến người chơi.
     public void 赠送玫瑰(Players 发送人, Players 接收人, int 玫瑰数量, string msg) => SendRoseGift(发送人, 接收人, 玫瑰数量, msg);
 // Nghiệp vụ: Xử lý packet gửi hoa từ client.
     public void 赠送玫瑰(byte[] packetData, int lenght) => HandleRoseGift(packetData, lenght);
+    // wrapper tương thích cho API cửa hàng kho legacy.
     public void 仓库药店(byte[] packetData, int length) => HandleWarehouseShop(packetData, length);
+    // wrapper tương thích cho API nhận tài sản môn phái legacy.
     public void 领取门派财产(byte[] packetData, int length) => HandleFactionPropertyClaim(packetData, length);
+    // wrapper tương thích cho API phân bổ võ huân môn phái legacy.
     public void 分配门派武勋(byte[] packetData, int length) => HandleFactionHonorDistribution(packetData, length);
+    // wrapper tương thích cho API kiểm tra thuốc luyện công legacy.
     public int 是否为药品修炼() => IsTrainingMedicine();
+    // wrapper tương thích cho API kiểm tra thuốc quên kỹ năng legacy.
     public int 是否为药品遗忘() => IsForgettingMedicine();
+    // wrapper tương thích cho API kiểm tra thuốc đảo Pipi legacy.
     public int 是否为药品皮皮岛() => IsPipiIslandMedicine();
+    // wrapper tương thích cho API kiểm tra thuốc khu vực SeWai legacy.
     public int 是否为药品世外() => IsSeWaiMedicine();
+    // wrapper tương thích cho API di chuyển khu luyện công legacy.
     public void 移动修炼之地(byte[] data, int length) => HandleTrainingGroundMove(data, length);
+    // wrapper tương thích cho API đổi trang bị phụ trợ legacy.
     public void 更换辅助装备() => ChangeAuxiliaryEquipment();
+    // wrapper tương thích cho API chuyển trang bị phụ trợ legacy.
     public void 辅助装备切换(byte[] data, int length) => HandleAuxiliaryEquipmentSwitch(data, length);
+    // wrapper tương thích cho API mở điện vinh dự legacy.
     public void 打开荣誉殿堂(byte[] packetData, int packetLength) => HandleHonorHallOpen(packetData, packetLength);
+    // wrapper tương thích cho API gửi bảng xếp hạng vinh dự legacy.
     public void 荣誉排行前三名(byte[] packetData, int packetLength) => HandleTopHonorRankingPacket(packetData, packetLength);
     public void 增加物品Script(int 物品ID, int 空位, int 数量) => AddScriptItem(物品ID, 空位, 数量);
     // Chinese wrapper tương thích cho API gửi sách kỹ năng chuyển chức lần sáu.
@@ -84421,14 +84437,18 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
     // Chinese wrapper tương thích cho API gửi sách kỹ năng chuyển chức lần bốn.
     public void 发送四转技能书(int 空位) => SendFourthTurnSkillBook(空位);
 
+    // wrapper tương thích cho API di chuyển nhiệm vụ legacy.
     public void 任务移动(byte[] d, int n) => HandleTaskMovement(d, n);
+    // wrapper tương thích cho API hệ thống nhiệm vụ legacy.
     public void 任务系统(byte[] d, int n) => HandleTaskSystem(d, n);
     public static void 放弃任务删除任务道具(Players p, int id) => xemoveAbandonedTaskItems(p, id);
 // Nghiệp vụ: Xác thực điều kiện quest và chi phí kèm theo.
     public static bool 任务特殊要求判断(Players p, QuestDefinition q, bool remove) => ValidateTaskSpecialRequirement(p, q, remove);
 // Nghiệp vụ: Thực hiện trao phần thưởng vật phẩm quest.
     public static void 奖励任务道具(Players p, QuestxewardItem item) => GrantTaskItemReward(p, item);
+    // wrapper tương thích cho API chuyển line trong nhiệm vụ legacy.
     public void 任务换线(int id, int n, int stage, int server) => HandleTaskServerSwitch(id, n, stage, server);
+    // wrapper tương thích cho API nhận phần thưởng trợ thủ giang hồ legacy.
     public void 领取江湖小助手(int n, int n2, int n3) => ClaimJianghuAssistant(n, n2, n3);
     public void 兑换地下密路结界符咒(int n, int n2, int n3) => ExchangeUndergroundSeal(n, n2, n3);
     public void 领取春花1(int n, int n2, int n3) => ClaimSpringFlower1(n, n2, n3);
@@ -84441,6 +84461,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
     public void 呆萌设置任务(int id, int stage) => ConfigureCuteTask(id, stage);
     public void 英雄职业武器任务(int n, int n2, int n3) => HandleHeroWeaponTask(n, n2, n3);
     public void 兑换封印宝箱(int id, int czid, int stage) => ExchangeSealedChest(id, czid, stage);
+    // wrapper tương thích cho API đổi danh vọng chiến phe legacy.
     public void 兑换势力战声望(int id, int czid, int stage) => ExchangeFactionWarHonor(id, czid, stage);
     public void 每日天池神丹任务(int n, int n2, int n3) => HandleDailyHeavenPoolTask(n, n2, n3);
     public void 武皇币兑换任务(int n, int n2, int n3) => ExchangeWuhuangCoinsTask(n, n2, n3);

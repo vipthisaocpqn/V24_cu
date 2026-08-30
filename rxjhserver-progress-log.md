@@ -2673,3 +2673,4 @@ GS player combat state English aliases II: added 20 English properties for movem
 GS player combat caller migration I: migrated internal callers to English combat/session properties; corrected `怒气` substring collision with `清除怒气`; paired builds passed.
 GS offline training caller migration I: migrated the `frmRobot` caller to `IsOfflineTrainingCharacter`; preserved state behavior and compatibility storage.
 GS item and instance state caller migration I: migrated expedition party/revive, offline target, packet-limit and box-notification callers to English aliases; preserved packet layout and paired builds passed.
+GS compatibility wrapper documentation batch I: added required Vietnamese business comments identifying 21 existing Chinese compatibility wrappers; logic and paired builds remained unchanged.

@@ -5459,3 +5459,8 @@ Exit criteria:
 - Scope: migrated expedition party/revive state, offline training/combat targets, packet-limit lookup and box-notification callers to English properties.
 - Compatibility: retained Chinese public storage and English aliases; packet offsets, lengths, values, protocol commands, SQL/schema and Lua exports are unchanged.
 - Verification: audited Chinese residue, alias direction, substring collisions and overload boundaries; paired Debug|x86 builds passed.
+### GS compatibility wrapper documentation batch I
+
+- Scope: documented 21 existing Chinese compatibility wrappers for party, quest, training, auxiliary equipment and honor workflows.
+- Compatibility: wrappers remain one-way delegates to existing English implementations; packet payload/opcodes, SQL/schema, protocol commands and Lua exports are unchanged.
+- Verification: audited wrapper direction, overloads, comments and collision risk; paired Debug|x86 builds passed.
