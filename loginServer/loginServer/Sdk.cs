@@ -189,61 +189,80 @@ public class Sdk
 	public static extern void Destroy_HP_UdpClientListener(IntPtr pListener);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Set_FN_Server_OnPrepareListen(IntPtr pListener, OnPrepareListen fn);
+	// Nghiệp vụ: đăng ký callback khi server chuẩn bị listen.
+	public static extern void HP_Set_FN_Server_OnPrepareListen(IntPtr listenerHandle, OnPrepareListen callback);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Set_FN_Server_OnAccept(IntPtr pListener, OnAccept fn);
+	// Nghiệp vụ: đăng ký callback khi server chấp nhận kết nối mới.
+	public static extern void HP_Set_FN_Server_OnAccept(IntPtr listenerHandle, OnAccept callback);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Set_FN_Server_OnHandShake(IntPtr pListener, OnHandShake fn);
+	// Nghiệp vụ: đăng ký callback bắt tay server.
+	public static extern void HP_Set_FN_Server_OnHandShake(IntPtr listenerHandle, OnHandShake callback);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Set_FN_Server_OnSend(IntPtr pListener, OnSend fn);
+	// Nghiệp vụ: đăng ký callback gửi dữ liệu của server.
+	public static extern void HP_Set_FN_Server_OnSend(IntPtr listenerHandle, OnSend callback);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Set_FN_Server_OnReceive(IntPtr pListener, OnReceive fn);
+	// Nghiệp vụ: đăng ký callback nhận dữ liệu của server.
+	public static extern void HP_Set_FN_Server_OnReceive(IntPtr listenerHandle, OnReceive callback);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Set_FN_Server_OnPullReceive(IntPtr pListener, OnPullReceive fn);
+	// Nghiệp vụ: đăng ký callback pull receive của server.
+	public static extern void HP_Set_FN_Server_OnPullReceive(IntPtr listenerHandle, OnPullReceive callback);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Set_FN_Server_OnClose(IntPtr pListener, OnClose fn);
+	// Nghiệp vụ: đăng ký callback đóng connection của server.
+	public static extern void HP_Set_FN_Server_OnClose(IntPtr listenerHandle, OnClose callback);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Set_FN_Server_OnShutdown(IntPtr pListener, OnShutdown fn);
+	// Nghiệp vụ: đăng ký callback shutdown của server.
+	public static extern void HP_Set_FN_Server_OnShutdown(IntPtr listenerHandle, OnShutdown callback);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Set_FN_Client_OnPrepareConnect(IntPtr pListener, OnPrepareConnect fn);
+	// Nghiệp vụ: đăng ký callback chuẩn bị kết nối của client.
+	public static extern void HP_Set_FN_Client_OnPrepareConnect(IntPtr listenerHandle, OnPrepareConnect callback);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Set_FN_Client_OnConnect(IntPtr pListener, OnConnect fn);
+	// Nghiệp vụ: đăng ký callback client kết nối thành công.
+	public static extern void HP_Set_FN_Client_OnConnect(IntPtr listenerHandle, OnConnect callback);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Set_FN_Client_OnHandShake(IntPtr pListener, OnHandShake fn);
+	// Nghiệp vụ: đăng ký callback bắt tay của client.
+	public static extern void HP_Set_FN_Client_OnHandShake(IntPtr listenerHandle, OnHandShake callback);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Set_FN_Client_OnSend(IntPtr pListener, OnSend fn);
+	// Nghiệp vụ: đăng ký callback gửi dữ liệu của client.
+	public static extern void HP_Set_FN_Client_OnSend(IntPtr listenerHandle, OnSend callback);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Set_FN_Client_OnReceive(IntPtr pListener, OnReceive fn);
+	// Nghiệp vụ: đăng ký callback nhận dữ liệu của client.
+	public static extern void HP_Set_FN_Client_OnReceive(IntPtr listenerHandle, OnReceive callback);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Set_FN_Client_OnPullReceive(IntPtr pListener, OnPullReceive fn);
+	// Nghiệp vụ: đăng ký callback pull receive của client.
+	public static extern void HP_Set_FN_Client_OnPullReceive(IntPtr listenerHandle, OnPullReceive callback);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Set_FN_Client_OnClose(IntPtr pListener, OnClose fn);
+	// Nghiệp vụ: đăng ký callback đóng connection của client.
+	public static extern void HP_Set_FN_Client_OnClose(IntPtr listenerHandle, OnClose callback);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Set_FN_Agent_OnPrepareConnect(IntPtr pListener, OnPrepareConnect fn);
+	// Nghiệp vụ: đăng ký callback chuẩn bị kết nối của agent.
+	public static extern void HP_Set_FN_Agent_OnPrepareConnect(IntPtr listenerHandle, OnPrepareConnect callback);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Set_FN_Agent_OnConnect(IntPtr pListener, OnConnect fn);
+	// Nghiệp vụ: đăng ký callback agent kết nối thành công.
+	public static extern void HP_Set_FN_Agent_OnConnect(IntPtr listenerHandle, OnConnect callback);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Set_FN_Agent_OnHandShake(IntPtr pListener, OnHandShake fn);
+	// Nghiệp vụ: đăng ký callback bắt tay của agent.
+	public static extern void HP_Set_FN_Agent_OnHandShake(IntPtr listenerHandle, OnHandShake callback);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Set_FN_Agent_OnSend(IntPtr pListener, OnSend fn);
+	// Nghiệp vụ: đăng ký callback gửi dữ liệu của agent.
+	public static extern void HP_Set_FN_Agent_OnSend(IntPtr listenerHandle, OnSend callback);
 
 	[DllImport("HPSocket4C_U.dll")]
 	public static extern void HP_Set_FN_Agent_OnReceive(IntPtr pListener, OnReceive fn);
