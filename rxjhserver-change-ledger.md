@@ -3066,3 +3066,4 @@ GS DB store/guild parameter canonicalization I: renamed store and guild-war impl
 GS DB warehouse/guild-war parameter canonicalization II: renamed implementation parameters only; no SQL/schema/protocol/packet/Lua changes.
 GS guild emblem/master API canonicalization II: introduced English guild-master implementation and normalized emblem variables; preserved all SQL/schema/protocol/packet/Lua contracts.
 GS faction honor local-variable canonicalization I: renamed local variables only; no SQL/schema/protocol/packet/Lua changes.
+GS honor ranking API canonicalization I: canonicalized player/guild honor ranking methods and local variables; preserved SQL/schema/protocol/packet/Lua contracts.

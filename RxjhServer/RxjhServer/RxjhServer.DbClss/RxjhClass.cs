@@ -1573,23 +1573,24 @@ public class xxjhClass
 		}
 	}
 
-	public static int Set个人荣誉数据(int honorType, string characterName, int job, int level, int faction, string guildName, string guildMasterName, int score, string regionId)
+	// Nghiệp vụ: tạo hoặc cộng dồn điểm danh dự cá nhân theo loại bảng xếp hạng.
+	public static int SetPlayerHonorData(int honorType, string characterName, int job, int level, int faction, string guildName, string guildMasterName, int score, string regionId)
 	{
-		int 类型 = honorType, 职业 = job, 等级 = level, 势力 = faction, 分数 = score;
-		string 人物名 = characterName, 帮派名 = guildName, 帮派门主 = guildMasterName, 分区ID = regionId;
-		DataTable dataTable = 得到帮派数据(帮派名);
+		int honorTypeId = honorType, jobId = job, characterLevel = level, factionId = faction, honorScore = score;
+		string characterDisplayName = characterName, guildDisplayName = guildName, guildMasterDisplayName = guildMasterName, regionCode = regionId;
+		DataTable dataTable = GetGuildData(guildDisplayName);
 		if (dataTable != null)
 		{
 			if (dataTable.Rows.Count > 0)
 			{
-				帮派门主 = dataTable.Rows[0]["G_Master"].ToString();
+				guildMasterDisplayName = dataTable.Rows[0]["G_Master"].ToString();
 			}
 			dataTable.Dispose();
 		}
-		DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT FLD_人物名 FxOM 荣誉系统排行 WHExE FLD_人物名=@name  and  FLD_类型=@lx", 人物名, 类型), new SqlParameter[2]
+		DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT FLD_人物名 FxOM 荣誉系统排行 WHExE FLD_人物名=@name  and  FLD_类型=@lx", characterDisplayName, honorTypeId), new SqlParameter[2]
 		{
-			SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, 人物名),
-			SqlDBA.MakeInParam("@lx", SqlDbType.Int, 0, 类型)
+			SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, characterDisplayName),
+			SqlDBA.MakeInParam("@lx", SqlDbType.Int, 0, honorTypeId)
 		});
 		if (dBToDataTable == null)
 		{
@@ -1598,28 +1599,32 @@ public class xxjhClass
 		if (dBToDataTable.Rows.Count == 0)
 		{
 			dBToDataTable.Dispose();
-			return (DBA.ExeSqlCommand(string.Format("EXEC  XWWL_INT_xY_DATA @lx,@name,@job,@level,@zx,@bpname,@mzname,@jf,@fq", 类型, 人物名, 职业, 等级, 势力, 帮派名, 帮派门主, 分数, 分区ID), new SqlParameter[9]
+			return (DBA.ExeSqlCommand(string.Format("EXEC  XWWL_INT_xY_DATA @lx,@name,@job,@level,@zx,@bpname,@mzname,@jf,@fq", honorTypeId, characterDisplayName, jobId, characterLevel, factionId, guildDisplayName, guildMasterDisplayName, honorScore, regionCode), new SqlParameter[9]
 			{
-				SqlDBA.MakeInParam("@lx", SqlDbType.Int, 0, 类型),
-				SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, 人物名),
-				SqlDBA.MakeInParam("@job", SqlDbType.Int, 0, 职业),
-				SqlDBA.MakeInParam("@level", SqlDbType.Int, 0, 等级),
-				SqlDBA.MakeInParam("@zx", SqlDbType.Int, 0, 势力),
-				SqlDBA.MakeInParam("@bpname", SqlDbType.VarChar, 30, 帮派名),
-				SqlDBA.MakeInParam("@mzname", SqlDbType.VarChar, 30, 帮派门主),
-				SqlDBA.MakeInParam("@jf", SqlDbType.Int, 0, 分数),
-				SqlDBA.MakeInParam("@fq", SqlDbType.VarChar, 30, 分区ID)
+				SqlDBA.MakeInParam("@lx", SqlDbType.Int, 0, honorTypeId),
+				SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, characterDisplayName),
+				SqlDBA.MakeInParam("@job", SqlDbType.Int, 0, jobId),
+				SqlDBA.MakeInParam("@level", SqlDbType.Int, 0, characterLevel),
+				SqlDBA.MakeInParam("@zx", SqlDbType.Int, 0, factionId),
+				SqlDBA.MakeInParam("@bpname", SqlDbType.VarChar, 30, guildDisplayName),
+				SqlDBA.MakeInParam("@mzname", SqlDbType.VarChar, 30, guildMasterDisplayName),
+				SqlDBA.MakeInParam("@jf", SqlDbType.Int, 0, honorScore),
+				SqlDBA.MakeInParam("@fq", SqlDbType.VarChar, 30, regionCode)
 			}) != -1) ? 1 : (-1);
 		}
 		dBToDataTable.Dispose();
-		return (DBA.ExeSqlCommand($"UPDATE 荣誉系统排行 SET FLD_分数=FLD_分数+{分数},FLD_帮派='{帮派名}',FLD_等级={等级},FLD_帮派门主='{帮派门主}' WHExE FLD_人物名='{人物名}' and FLD_类型={类型} ", "GameServer") != -1) ? 1 : (-1);
+		return (DBA.ExeSqlCommand($"UPDATE 荣誉系统排行 SET FLD_分数=FLD_分数+{honorScore},FLD_帮派='{guildDisplayName}',FLD_等级={characterLevel},FLD_帮派门主='{guildMasterDisplayName}' WHExE FLD_人物名='{characterDisplayName}' and FLD_类型={honorTypeId} ", "GameServer") != -1) ? 1 : (-1);
 	}
 
-	public static int Set帮派荣誉数据(string guildName, string guildMasterName, int level, int job, int faction, int score, string regionId)
+	// wrapper tương thích cho API Chinese cập nhật danh dự cá nhân.
+	public static int Set个人荣誉数据(int honorType, string characterName, int job, int level, int faction, string guildName, string guildMasterName, int score, string regionId) => SetPlayerHonorData(honorType, characterName, job, level, faction, guildName, guildMasterName, score, regionId);
+
+	// Nghiệp vụ: tạo hoặc cộng dồn điểm danh dự của guild trong bảng xếp hạng.
+	public static int SetGuildHonorData(string guildName, string guildMasterName, int level, int job, int faction, int score, string regionId)
 	{
-		string 帮派 = guildName, 帮派门主 = guildMasterName, 分区ID = regionId;
-		int 等级 = level, 职业 = job, 势力 = faction, 分数 = score;
-		DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT  *  FxOM  荣誉系统排行  WHExE  FLD_类型  =  3  and  FLD_帮派=@mpname", 帮派), new SqlParameter[1] { SqlDBA.MakeInParam("@mpname", SqlDbType.VarChar, 30, 帮派) });
+		string guildDisplayName = guildName, guildMasterDisplayName = guildMasterName, regionCode = regionId;
+		int characterLevel = level, jobId = job, factionId = faction, honorScore = score;
+		DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT  *  FxOM  荣誉系统排行  WHExE  FLD_类型  =  3  and  FLD_帮派=@mpname", guildDisplayName), new SqlParameter[1] { SqlDBA.MakeInParam("@mpname", SqlDbType.VarChar, 30, guildDisplayName) });
 		if (dBToDataTable == null)
 		{
 			return -1;
@@ -1629,22 +1634,25 @@ public class xxjhClass
 			dBToDataTable.Dispose();
 			int num = 3;
 			string empty = string.Empty;
-			return (DBA.ExeSqlCommand(string.Format("EXEC  XWWL_INT_xY_DATA  @lx,@name,@job,@level,@zx,@bpname,@mzname,@jf,@fq", num, empty, 职业, 等级, 势力, 帮派, 帮派门主, 分数, 分区ID), new SqlParameter[9]
+			return (DBA.ExeSqlCommand(string.Format("EXEC  XWWL_INT_xY_DATA  @lx,@name,@job,@level,@zx,@bpname,@mzname,@jf,@fq", num, empty, jobId, characterLevel, factionId, guildDisplayName, guildMasterDisplayName, honorScore, regionCode), new SqlParameter[9]
 			{
 				SqlDBA.MakeInParam("@lx", SqlDbType.Int, 0, num),
 				SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, empty),
-				SqlDBA.MakeInParam("@job", SqlDbType.Int, 0, 职业),
-				SqlDBA.MakeInParam("@level", SqlDbType.Int, 0, 等级),
-				SqlDBA.MakeInParam("@zx", SqlDbType.Int, 0, 势力),
-				SqlDBA.MakeInParam("@bpname", SqlDbType.VarChar, 30, 帮派),
-				SqlDBA.MakeInParam("@mzname", SqlDbType.VarChar, 30, 帮派门主),
-				SqlDBA.MakeInParam("@jf", SqlDbType.Int, 0, 分数),
-				SqlDBA.MakeInParam("@fq", SqlDbType.VarChar, 30, 分区ID)
+				SqlDBA.MakeInParam("@job", SqlDbType.Int, 0, jobId),
+				SqlDBA.MakeInParam("@level", SqlDbType.Int, 0, characterLevel),
+				SqlDBA.MakeInParam("@zx", SqlDbType.Int, 0, factionId),
+				SqlDBA.MakeInParam("@bpname", SqlDbType.VarChar, 30, guildDisplayName),
+				SqlDBA.MakeInParam("@mzname", SqlDbType.VarChar, 30, guildMasterDisplayName),
+				SqlDBA.MakeInParam("@jf", SqlDbType.Int, 0, honorScore),
+				SqlDBA.MakeInParam("@fq", SqlDbType.VarChar, 30, regionCode)
 			}) != -1) ? 1 : (-1);
 		}
 		dBToDataTable.Dispose();
-		return (DBA.ExeSqlCommand("UPDATE  荣誉系统排行  SET  FLD_分数  =FLD_分数+1  WHExE  FLD_帮派='" + 帮派 + "'  and  FLD_类型=      3", "GameServer") != -1) ? 1 : (-1);
+		return (DBA.ExeSqlCommand("UPDATE  荣誉系统排行  SET  FLD_分数  =FLD_分数+1  WHExE  FLD_帮派='" + guildDisplayName + "'  and  FLD_类型=      3", "GameServer") != -1) ? 1 : (-1);
 	}
+
+	// wrapper tương thích cho API Chinese cập nhật danh dự guild.
+	public static int Set帮派荣誉数据(string guildName, string guildMasterName, int level, int job, int faction, int score, string regionId) => SetGuildHonorData(guildName, guildMasterName, level, job, faction, score, regionId);
 
 	// Nghiệp vụ: tải danh sách thư trong hộp thư nhân vật.
 	public static DataTable GetMailList(string name)

@@ -5131,3 +5131,8 @@ Exit criteria:
 - Scope: normalized seven Chinese local variables in the English faction-honor implementation.
 - Compatibility: SQL placeholders/literals, schema, protocol, packet, Lua exports and Chinese wrappers are unchanged.
 - Verification: variable audit, diff check and paired Debug|x86 builds passed.
+### GS honor ranking API canonicalization I
+
+- Scope: canonicalized `Set个人荣誉数据` and `Set帮派荣誉数据` as `SetPlayerHonorData` and `SetGuildHonorData`; normalized their local variables to English.
+- Compatibility: Chinese methods are one-way `wrapper tương thích`; SQL/stored procedures, schema, protocol, packet and Lua exports remain unchanged.
+- Verification: wrapper/recursion/overload/collision audit and paired Debug|x86 builds passed.
