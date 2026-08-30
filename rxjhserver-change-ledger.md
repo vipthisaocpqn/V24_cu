@@ -3123,6 +3123,7 @@ GS player combat/session state English aliases I: added 20 English properties ov
 GS robot target caller migration I: migrated robot target callers to English properties; preserved Chinese fields, movement behavior, packet state, SQL/schema and Lua surfaces.
 GS player time/trade caller migration I: migrated internal time/trade callers to English properties; preserved Chinese storage, gameplay timing, packet state, SQL/schema and Lua surfaces.
 GS wedding state caller migration I: migrated internal wedding state callers to English properties; preserved Chinese storage, map/ticket/mode values, packet state, SQL/schema and Lua surfaces.
+GS Wedding internal state canonicalization I: canonicalized `Wedding` mode/stage state; preserved Chinese storage, player `WeddingMode`, map/timer behavior, SQL/schema and Lua surfaces.
 GS shop cooldown caller migration I: migrated nine internal cooldown callers to English properties; preserved Chinese storage, thresholds, config keys, packet state, SQL/schema and Lua surfaces.
 GS treasure-store cooldown caller migration II: migrated eight repeated treasure-store cooldown branches; preserved Chinese storage, item IDs, config keys, usage logging, packet state, SQL/schema and Lua surfaces.
 GS synthesis state caller migration I: migrated 131 internal synthesis/revival state references to `GoldIngotSynthesisEnabled`; preserved Chinese storage, values, item IDs, transaction logging, packet state, SQL/schema and Lua surfaces.

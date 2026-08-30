@@ -26,6 +26,11 @@ public class Wedding : IDisposable
 
 	public int 婚礼进程;
 
+	// Nghiệp vụ: chế độ nghi lễ được chọn cho phiên cưới.
+	public int CeremonyMode { get => 婚礼模式; set => 婚礼模式 = value; }
+	// Nghiệp vụ: bước hiện tại trong tiến trình điều phối lễ cưới.
+	public int CeremonyStage { get => 婚礼进程; set => 婚礼进程 = value; }
+
 	private readonly System.Timers.Timer 准备计时器;
 
 	private System.Timers.Timer 开始计时器;
@@ -57,8 +62,8 @@ public class Wedding : IDisposable
 		this.新郎 = 新郎;
 		this.新娘 = 新娘;
 		FLD_MAP = 地图;
-		婚礼模式 = 模式;
-		婚礼进程 = 0;
+		CeremonyMode = 模式;
+		CeremonyStage = 0;
 		switch (地图)
 		{
 		case 9001:
@@ -240,7 +245,7 @@ public class Wedding : IDisposable
 			int num = (int)kssj.Subtract(DateTime.Now).TotalSeconds;
 			if (num <= 0)
 			{
-				婚礼进程 = 1;
+				CeremonyStage = 1;
 			}
 			kssjint = num;
 			World.BroadcastSystemNotice((num + 59) / 60 + "分钟后," + 新郎.UserName + "和" + 新娘.UserName + "将举行隆重婚礼仪式。参加可用命令 !移动 " + 婚宴厅名, 6, "公告");
@@ -290,7 +295,7 @@ public class Wedding : IDisposable
 			}
 			新郎.SendSystemMessage("仪式正式开始 婚礼进行期间请停止外挂，切勿操作鼠标和键盘。", 6, "月下老人");
 			新娘.SendSystemMessage("仪式正式开始 婚礼进行期间请停止外挂，切勿操作鼠标和键盘。", 6, "月下老人");
-			婚礼进程 = 1;
+			CeremonyStage = 1;
 			准备计时器.Enabled = false;
 			准备计时器.Close();
 			准备计时器.Dispose();
@@ -327,7 +332,7 @@ public class Wedding : IDisposable
 				结束计时器1.AutoReset = true;
 				return;
 			}
-			婚礼进程 = 2;
+			CeremonyStage = 2;
 			foreach (Players value in World.allConnectedChars.Values)
 			{
 				if (value.NhanVatToaDo_BanDo == FLD_MAP)
@@ -381,7 +386,7 @@ public class Wedding : IDisposable
 				结束计时器1.AutoReset = true;
 				return;
 			}
-			婚礼进程 = 3;
+			CeremonyStage = 3;
 			foreach (Players value in World.allConnectedChars.Values)
 			{
 				if (value.NhanVatToaDo_BanDo == FLD_MAP)
@@ -426,7 +431,7 @@ public class Wedding : IDisposable
 				结束计时器1.AutoReset = true;
 				return;
 			}
-			婚礼进程 = 4;
+			CeremonyStage = 4;
 			foreach (Players value in World.allConnectedChars.Values)
 			{
 				if (value.NhanVatToaDo_BanDo == FLD_MAP)
@@ -468,7 +473,7 @@ public class Wedding : IDisposable
 			}
 			else if (新郎.CauTraLoiChoCauHoiCuaNguoiChungHon == 1)
 			{
-				婚礼进程 = 5;
+				CeremonyStage = 5;
 				foreach (Players value in World.allConnectedChars.Values)
 				{
 					if (value.NhanVatToaDo_BanDo == FLD_MAP)
@@ -488,7 +493,7 @@ public class Wedding : IDisposable
 			}
 			else if (新郎.CauTraLoiChoCauHoiCuaNguoiChungHon == 0)
 			{
-				婚礼进程 = 11;
+				CeremonyStage = 11;
 				foreach (Players value2 in World.allConnectedChars.Values)
 				{
 					if (value2.NhanVatToaDo_BanDo == FLD_MAP)
@@ -532,7 +537,7 @@ public class Wedding : IDisposable
 					提问新娘计时器.AutoReset = true;
 					return;
 				}
-				婚礼进程 = 11;
+				CeremonyStage = 11;
 				foreach (Players value4 in World.allConnectedChars.Values)
 				{
 					if (value4.NhanVatToaDo_BanDo == FLD_MAP)
@@ -575,7 +580,7 @@ public class Wedding : IDisposable
 			}
 			else if (新娘.CauTraLoiChoCauHoiCuaNguoiChungHon == 1)
 			{
-				婚礼进程 = 6;
+				CeremonyStage = 6;
 				foreach (Players value2 in World.allConnectedChars.Values)
 				{
 					if (value2.NhanVatToaDo_BanDo == FLD_MAP)
@@ -614,7 +619,7 @@ public class Wedding : IDisposable
 			}
 			else if (新娘.CauTraLoiChoCauHoiCuaNguoiChungHon == 0)
 			{
-				婚礼进程 = 11;
+				CeremonyStage = 11;
 				foreach (Players value3 in World.allConnectedChars.Values)
 				{
 					if (value3.NhanVatToaDo_BanDo == FLD_MAP)
@@ -659,7 +664,7 @@ public class Wedding : IDisposable
 					回答结果计时器.AutoReset = true;
 					return;
 				}
-				婚礼进程 = 11;
+				CeremonyStage = 11;
 				foreach (Players value5 in World.allConnectedChars.Values)
 				{
 					if (value5.NhanVatToaDo_BanDo == FLD_MAP)
@@ -705,7 +710,7 @@ public class Wedding : IDisposable
 				结束计时器1.AutoReset = true;
 				return;
 			}
-			婚礼进程 = 7;
+			CeremonyStage = 7;
 			foreach (Players value in World.allConnectedChars.Values)
 			{
 				if (value.NhanVatToaDo_BanDo == FLD_MAP)
@@ -750,7 +755,7 @@ public class Wedding : IDisposable
 				结束计时器1.AutoReset = true;
 				return;
 			}
-			婚礼进程 = 8;
+			CeremonyStage = 8;
 			foreach (Players value in World.allConnectedChars.Values)
 			{
 				if (value.NhanVatToaDo_BanDo == FLD_MAP)
@@ -795,7 +800,7 @@ public class Wedding : IDisposable
 				结束计时器1.AutoReset = true;
 				return;
 			}
-			婚礼进程 = 9;
+			CeremonyStage = 9;
 			foreach (Players value in World.allConnectedChars.Values)
 			{
 				if (value.NhanVatToaDo_BanDo == FLD_MAP)
@@ -834,7 +839,7 @@ public class Wedding : IDisposable
 			{
 				return;
 			}
-			婚礼进程 = 10;
+			CeremonyStage = 10;
 			foreach (Players value in World.allConnectedChars.Values)
 			{
 				if (value.NhanVatToaDo_BanDo == FLD_MAP)
@@ -866,7 +871,7 @@ public class Wedding : IDisposable
 		{
 			if ((int)kssjgj.Subtract(DateTime.Now).TotalSeconds <= 0)
 			{
-				婚礼进程 = 11;
+				CeremonyStage = 11;
 				结束计时器2.Enabled = false;
 				结束计时器2.Close();
 				结束计时器2.Dispose();
@@ -990,13 +995,13 @@ public class Wedding : IDisposable
 	{
 		try
 		{
-			婚礼进程 = 0;
+			CeremonyStage = 0;
 			新郎.婚礼地图 = 0;
 			新郎.婚礼入场券 = 0;
-			新郎.婚礼模式 = 0;
+			新郎.WeddingMode = 0;
 			新娘.婚礼地图 = 0;
 			新娘.婚礼入场券 = 0;
-			新娘.婚礼模式 = 0;
+			新娘.WeddingMode = 0;
 			if (准备计时器 != null)
 			{
 				准备计时器.Enabled = false;

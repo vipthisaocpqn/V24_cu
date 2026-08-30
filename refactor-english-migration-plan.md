@@ -5404,6 +5404,11 @@ Exit criteria:
 - Scope: migrated wedding map, ticket and mode callers to `WeddingMapId`, `WeddingEntryTicket` and `WeddingMode` across ceremony entry, application and preparation timeout flows.
 - Compatibility: Chinese fields remain unchanged storage; map IDs, ticket IDs, mode values, movement and packet behavior are preserved.
 - Verification: caller residue, type/overload, alias recursion/collision and paired Debug|x86 builds passed.
+### GS Wedding internal state canonicalization I
+
+- Scope: canonicalized `Wedding` mode/stage state to `CeremonyMode` and `CeremonyStage` and migrated internal workflow references.
+- Compatibility: preserved `婚礼模式` and `婚礼进程` storage and player-side `WeddingMode`; map, timer and event behavior remain unchanged.
+- Verification: type collision across `Wedding` and `Players` was corrected; final audit and paired Debug|x86 builds passed.
 ### GS shop cooldown caller migration I
 
 - Scope: migrated nine internal shop and treasure-store cooldown callers to `LastShopUseTime` and `LastTreasureItemUseTime`.
