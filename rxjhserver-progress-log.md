@@ -61,6 +61,13 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 - Summary: migrated 20 GS callers to the English HP/MP recovery cores while preserving Chinese compatibility wrappers and separate pet recovery behavior.
 - Audit: remaining Chinese calls are explicitly tracked; no packet/protocol/SQL/Lua changes; GS and LoginServer builds passed with exit code 0.
 
+### Entry 0XF - Batch AM
+
+- Status: completed
+- Topic: equipment/inventory method cores
+- Summary: promoted five equipment position and enhancement methods to English cores with Vietnamese business comments.
+- Audit: Chinese wrappers delegate one-way; more than 80 combined callers; packet layout, lock keys, formulas, and protected data surfaces unchanged; GS and LoginServer builds passed.
+
 ### Entry 001
 
 - Status: completed

@@ -7324,11 +7324,12 @@ public class PlayersBes : 气功属性
 	/// Chức năng: FL D_TrangBi_Them_VuKhi_CuongHoa += i, thực hiện dưới Lock(thisLock).
 	/// Liên quan: delFLD_装备_追加_武器_强化 (hoàn lại), 计算人物装备数据 (tính toán tổng hợp từ trang bị).
 	/// </summary>
-	public void addFLD_装备_追加_武器_强化(int i)
+	// Nghiệp vụ: cộng điểm cường hóa vũ khí từ hiệu ứng trang bị dưới khóa đồng bộ.
+	public void AddWeaponEnhancementBonus(int amount)
 	{
 		using (new Lock(thisLock, "addFLD_装备_追加_武器_强化"))
 		{
-			FLD_TrangBi_Them_VuKhi_CuongHoa += i;
+			FLD_TrangBi_Them_VuKhi_CuongHoa += amount;
 		}
 	}
 
@@ -7337,11 +7338,12 @@ public class PlayersBes : 气功属性
 	/// Chức năng: FL D_TrangBi_Them_VuKhi_CuongHoa -= i, kẹp về 0 nếu âm; thực hiện dưới Lock(thisLock).
 	/// Liên quan: addFLD_装备_追加_武器_强化 (cộng khi mặc trang bị).
 	/// </summary>
-	public void delFLD_装备_追加_武器_强化(int i)
+	// Nghiệp vụ: trừ điểm cường hóa vũ khí và chặn giá trị âm khi gỡ hiệu ứng.
+	public void RemoveWeaponEnhancementBonus(int amount)
 	{
 		using (new Lock(thisLock, "dllFLD_装备_追加_武器_强化"))
 		{
-			FLD_TrangBi_Them_VuKhi_CuongHoa -= i;
+			FLD_TrangBi_Them_VuKhi_CuongHoa -= amount;
 			if (FLD_TrangBi_Them_VuKhi_CuongHoa < 0)
 			{
 				FLD_TrangBi_Them_VuKhi_CuongHoa = 0;
@@ -7354,11 +7356,12 @@ public class PlayersBes : 气功属性
 	/// Chức năng: FL D_TrangBi_Them_Giap_CuongHoa += i, thực hiện dưới Lock(thisLock).
 	/// Liên quan: delFLD_装备_追加_防具_强化 (hoàn lại), 计算人物装备数据.
 	/// </summary>
-	public void addFLD_装备_追加_防具_强化(int i)
+	// Nghiệp vụ: cộng điểm cường hóa phòng cụ từ hiệu ứng trang bị dưới khóa đồng bộ.
+	public void AddArmorEnhancementBonus(int amount)
 	{
 		using (new Lock(thisLock, "addFLD_装备_追加_防具_强化"))
 		{
-			FLD_TrangBi_Them_Giap_CuongHoa += i;
+			FLD_TrangBi_Them_Giap_CuongHoa += amount;
 		}
 	}
 
@@ -7367,17 +7370,27 @@ public class PlayersBes : 气功属性
 	/// Chức năng: FL D_TrangBi_Them_Giap_CuongHoa -= i, kẹp về 0 nếu âm; thực hiện dưới Lock(thisLock).
 	/// Liên quan: addFLD_装备_追加_防具_强化 (cộng khi mặc trang bị).
 	/// </summary>
-	public void delFLD_装备_追加_防具_强化(int i)
+	// Nghiệp vụ: trừ điểm cường hóa phòng cụ và chặn giá trị âm khi gỡ hiệu ứng.
+	public void RemoveArmorEnhancementBonus(int amount)
 	{
 		using (new Lock(thisLock, "dllFLD_装备_追加_防具_强化"))
 		{
-			FLD_TrangBi_Them_Giap_CuongHoa -= i;
+			FLD_TrangBi_Them_Giap_CuongHoa -= amount;
 			if (FLD_TrangBi_Them_Giap_CuongHoa < 0)
 			{
 				FLD_TrangBi_Them_Giap_CuongHoa = 0;
 			}
 		}
 	}
+
+	// wrapper tương thích cho cộng cường hóa vũ khí legacy.
+	public void addFLD_装备_追加_武器_强化(int i) => AddWeaponEnhancementBonus(i);
+	// wrapper tương thích cho trừ cường hóa vũ khí legacy.
+	public void delFLD_装备_追加_武器_强化(int i) => RemoveWeaponEnhancementBonus(i);
+	// wrapper tương thích cho cộng cường hóa phòng cụ legacy.
+	public void addFLD_装备_追加_防具_强化(int i) => AddArmorEnhancementBonus(i);
+	// wrapper tương thích cho trừ cường hóa phòng cụ legacy.
+	public void delFLD_装备_追加_防具_强化(int i) => RemoveArmorEnhancementBonus(i);
 
 	/// <summary>
 	/// 【封号】(khóa tài khoản) — Khóa tài khoản người chơi trong DB và ngắt kết nối.
@@ -21765,7 +21778,8 @@ public class PlayersBes : 气功属性
 		return DanhSachTrangThaiThem.ContainsKey(900401) || DanhSachTrangThaiThem.ContainsKey(900402) || DanhSachTrangThaiThem.ContainsKey(900403);
 	}
 
-	public void 更换装备位置(int no, int noid, int to, int toid, byte[] itmeid, int sl)
+	// Nghiệp vụ: cập nhật vị trí trang bị/vật phẩm và gửi packet đồng bộ tới client.
+	public void ChangeEquipmentPosition(int no, int noid, int to, int toid, byte[] itmeid, int sl)
 	{
 		try
 		{
@@ -21815,6 +21829,9 @@ public class PlayersBes : 气功属性
 		}
 	}
 
+	// wrapper tương thích cho API đổi vị trí trang bị legacy.
+	public void 更换装备位置(int no, int noid, int to, int toid, byte[] itmeid, int sl) => ChangeEquipmentPosition(no, noid, to, toid, itmeid, sl);
+
 	// Nghiệp vụ: gửi thông báo chữ lớn tới client mục tiêu và các client lân cận.
 	public void DisplayLargeText(int targetCharacterId, int id)
 	{
@@ -21835,6 +21852,9 @@ public class PlayersBes : 气功属性
 			Form1.WriteLine(1, "显示大字出错!" + ex.Message);
 		}
 	}
+
+	// wrapper tương thích cho packet chữ lớn legacy.
+	public void 显示大字(int 对方ID, int id) => DisplayLargeText(对方ID, id);
 
 	public static void 冰冻判断(int 气功ID, Players value)
 	{
@@ -22337,10 +22357,6 @@ public class PlayersBes : 气功属性
 			Form1.WriteLine(1, "发送活动倒计时出错");
 		}
 	}
-
-	// Nghiệp vụ: gửi thông báo chữ lớn tới client và người chơi lân cận.
-	// wrapper tương thích cho packet chữ lớn legacy.
-	public void 显示大字(int 对方ID, int id) => DisplayLargeText(对方ID, id);
 
 	// wrapper tương thích cho API Chinese gửi đếm ngược hoạt động.
 	public void 发送其他活动开始倒计时(int seconds) => SendOtherActivityCountdown(seconds);

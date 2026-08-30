@@ -85,6 +85,14 @@ Purpose: line-level audit trail for every meaningful planning, environment, and 
 - Description: migrated 20 character HP/MP recovery call sites to `RestoreCharacterHealth` and `RestoreCharacterMana`.
 - Verification: pet recovery calls remain separate; Chinese wrappers retained; remaining residue audited; GS and LoginServer builds passed; protected data/protocol surfaces unchanged.
 
+### Batch AM
+
+- Date: 2026-08-30
+- File: `RxjhServer/RxjhServer/RxjhServer/PlayersBes.cs`
+- Change type: equipment method core promotion
+- Description: promoted five equipment position/enhancement methods to documented English implementations and retained Chinese compatibility wrappers.
+- Verification: more than 80 combined callers; wrapper recursion/overload audit passed; packet bytes/offsets, lock keys, formulas, SQL/schema, protocol, and Lua surfaces unchanged; GS and LoginServer builds passed.
+
 ### Batch DOC-001
 
 - Date: 2026-08-28

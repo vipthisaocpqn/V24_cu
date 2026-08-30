@@ -62,6 +62,12 @@ Refactor the `loginServer` and `RxjhServer` source code to use English identifie
 - Migrated 20 GS character HP/MP recovery callers from Chinese wrappers to `RestoreCharacterHealth` and `RestoreCharacterMana`.
 - Remaining Chinese recovery wrappers are retained for compatibility, and pet recovery APIs were not conflated with character recovery.
 
+## Batch AM: equipment/inventory core promotion
+
+- Promoted five equipment-related methods to English cores: `ChangeEquipmentPosition`, `AddWeaponEnhancementBonus`, `RemoveWeaponEnhancementBonus`, `AddArmorEnhancementBonus`, and `RemoveArmorEnhancementBonus`.
+- Retained Chinese names as one-way compatibility wrappers; equipment packet bytes, offsets, lock keys, formulas, and callers were preserved.
+- The group has more than 80 combined direct callers and both server builds passed.
+
 - The workspace contains later source changes outside the earlier rename batches; because neither source tree is a Git repository, those changes are treated as authoritative working state and are not reverted.
 - All six runtime databases are online in the local SQL Server instance.
 - Login Server `Debug|x86` builds with 2 existing warnings and 0 errors.
