@@ -6561,6 +6561,11 @@ Exit criteria:
 - Compatibility: Chinese entry points, English targets, argument order, packet/protocol values, SQL/schema and Lua/API surfaces are unchanged.
 - Verification: audited one-way forwarding, overload/collision safety, caller residue and paired GS/LS Debug|x86 builds.
 
+## Batch CU: GS PlayersBes inventory and audit wrapper parameter normalization
+- Scope: normalized English parameter names across 20 PlayersBes inventory, skill lookup, item validation, prompt, currency and honor wrappers.
+- Compatibility: Chinese method names, English canonical targets, argument order, ref semantics, packet/protocol values, SQL/schema and Lua/API surfaces are unchanged.
+- Verification: audited one-way forwarding, overload boundaries, ref arguments, collision/caller residue and paired GS/LS Debug|x86 builds.
+
 ## Batch CS: GS PlayersBes gameplay wrapper parameter normalization
 - Scope: normalized English parameter names across 20 PlayersBes combat-bonus, inventory, equipment, resource-restore and rose-ranking wrappers.
 - Compatibility: Chinese method names, English canonical targets, argument order, packet/protocol values, SQL/schema and Lua/API surfaces are unchanged.

@@ -21699,7 +21699,7 @@ public class PlayersBes : 气功属性
 	public void 更新广播人物数据() => BroadcastPlayerData();
 
 	// wrapper tương thích cho API đồng bộ trạng thái nhân vật legacy.
-	public void 更新人物数据(Players player) => UpdatePlayerData(player);
+	public void 更新人物数据(Players targetPlayer) => UpdatePlayerData(targetPlayer);
 
 	public void 更新个人商店数据(Players Play)
 	{
@@ -22630,7 +22630,7 @@ public class PlayersBes : 气功属性
 	}
 
 	// Chinese wrapper tương thích: giữ API cũ cho các caller chưa chuyển đổi.
-	public int 开盒得到包裹空位(Players player) => FindBoxInventoryEmptySlot(player);
+	public int 开盒得到包裹空位(Players targetPlayer) => FindBoxInventoryEmptySlot(targetPlayer);
 
 	/// <summary>
 	/// 【GetInventoryEmptySlot】— Tìm ô trống đầu tiên trong túi đồ của một nhân vật bất kỳ (96 ô).
@@ -22670,7 +22670,7 @@ public class PlayersBes : 气功属性
 	}
 
 	// Chinese wrapper tương thích: giữ API cũ cho các caller chưa chuyển đổi.
-	public int 得到背包空位(Players player) => FindMainInventoryEmptySlot(player);
+	public int 得到背包空位(Players targetPlayer) => FindMainInventoryEmptySlot(targetPlayer);
 
 	// Nghiệp vụ: tìm vị trí trống trong phần hành nang của nhân vật.
 	public int FindBagEmptySlot(Players player)
@@ -22686,7 +22686,7 @@ public class PlayersBes : 气功属性
 	}
 
 	// Chinese wrapper tương thích: giữ API cũ cho các caller chưa chuyển đổi.
-	public int 得到行囊空位(Players player) => FindBagEmptySlot(player);
+	public int 得到行囊空位(Players targetPlayer) => FindBagEmptySlot(targetPlayer);
 
 	// Nghiệp vụ: kiểm tra thời hạn vật phẩm hành nang đang trang bị.
 	public int CheckBagExpiry()
@@ -22868,7 +22868,7 @@ public class PlayersBes : 气功属性
 	}
 
 	// Chinese wrapper tương thích: giữ API cũ cho các caller chưa chuyển đổi.
-	public LoaiVatPham 得到人物物品物品全局ID(Players player, long itemGlobalId) => FindCharacterItemByGlobalId(player, itemGlobalId);
+	public LoaiVatPham 得到人物物品物品全局ID(Players targetPlayer, long itemGlobalId) => FindCharacterItemByGlobalId(targetPlayer, itemGlobalId);
 
 	/// <summary>
 	/// 【GetCharacterItemType(int)】— Tìm vật phẩm trong túi theo ID và trả về đối tượng LoaiVatPham.
@@ -22926,7 +22926,7 @@ public class PlayersBes : 气功属性
 	}
 
 	// wrapper tương thích cho API tìm item theo ID legacy.
-	public LoaiVatPham 得到人物物品类型(int id) => FindCharacterItemByTypeCore(id);
+	public LoaiVatPham 得到人物物品类型(int itemTypeId) => FindCharacterItemByTypeCore(itemTypeId);
 	// wrapper tương thích cho API tìm item theo ID và MAGIC0 legacy.
 	public LoaiVatPham 得到人物物品类型(int itemId, int magic0) => FindCharacterItemByTypeCore(itemId, magic0);
 
@@ -22963,7 +22963,7 @@ public class PlayersBes : 气功属性
 	}
 
 	// Chinese wrapper tương thích: giữ API cũ cho các caller chưa chuyển đổi.
-	public LoaiVatPham 得到人物公共仓库类型(int itemId, int warehouseType, int magic0) => GetPublicWarehouseItemType(itemId, warehouseType, magic0);
+	public LoaiVatPham 得到人物公共仓库类型(int itemId, int warehouseType, int magicAttribute0) => GetPublicWarehouseItemType(itemId, warehouseType, magicAttribute0);
 
 	// Nghiệp vụ: hồi HP cho nhân vật theo sự kiện, độc, nghề nghiệp và giới hạn HP tối đa.
 	public void RestoreCharacterHealth(int amount)
@@ -24418,7 +24418,7 @@ public class PlayersBes : 气功属性
 
 	// Nghiệp vụ: gửi packet cập nhật cấp độ và thông báo thăng cấp cho client.
 	// Nghiệp vụ: cung cấp API English gửi thông báo nâng cấp nhân vật.
-	public void UpgradeLevelPrompt(int id) => SendLevelUpPrompt(id);
+	public void UpgradeLevelPrompt(int characterId) => SendLevelUpPrompt(characterId);
 
 	// Chinese wrapper tương thích: giữ API cũ cho luồng chuyển tuyến legacy.
 	public void 更新服务器列表(string serverEntry) => UpdateServerList(serverEntry);
@@ -25354,11 +25354,11 @@ public class PlayersBes : 气功属性
 	// wrapper tương thích cho API Chinese kiểm tra hiệu ứng hợp âm.
 	public bool 检查和弦状态() => HasChordStatus();
 	// Nghiệp vụ: truy vấn vị trí trống và dữ liệu túi đồ của nhân vật.
-	public int FindPackageEmptySlot(Players player) => GetInventoryEmptySlot(player);
+	public int FindPackageEmptySlot(Players targetPlayer) => GetInventoryEmptySlot(targetPlayer);
 	// Nghiệp vụ: tìm vị trí trống trong hành trang chính của nhân vật.
-	public int FindMainInventoryEmptySlotLegacy(Players player) => FindMainInventoryEmptySlot(player);
+	public int FindMainInventoryEmptySlotLegacy(Players targetPlayer) => FindMainInventoryEmptySlot(targetPlayer);
 	// Nghiệp vụ: tìm vị trí trống trong túi phụ của nhân vật.
-	public int FindBagEmptySlotLegacy(Players player) => FindBagEmptySlot(player);
+	public int FindBagEmptySlotLegacy(Players targetPlayer) => FindBagEmptySlot(targetPlayer);
 	// Nghiệp vụ: đếm số ô trống trong package của nhân vật.
 	public int GetPackageEmptySlotCount() => 得到包裹空位数();
 	// Nghiệp vụ: đếm số ô trống trong túi phụ của nhân vật.
@@ -25388,7 +25388,7 @@ public class PlayersBes : 气功属性
 	public double 得到单项气功增加值(int qiGongId) => GetSingleQiGongBonus(qiGongId);
 	// Nghiệp vụ: tra cứu ID khí công theo nghề và vị trí.
 	// wrapper tương thích cho API Chinese tra cứu ID khí công.
-	public int 得到气功ID(int index, int job) => GetQiGongId(index, job);
+	public int 得到气功ID(int qiGongIndex, int playerJob) => GetQiGongId(qiGongIndex, playerJob);
 	// Nghiệp vụ: kiểm tra item có phải trang bị PVP hợp lệ không.
 	// wrapper tương thích cho API Chinese kiểm tra trang bị PVP.
 	public bool 判断PVP装备(int playerId, int characterLevel) => IsPvpEquipment(playerId, characterLevel);
@@ -25434,15 +25434,15 @@ public class PlayersBes : 气功属性
 	// wrapper tương thích cho API Chinese khóa tài khoản.
 	public void 封号(int durationDays, string accountId, string reason) => BanAccount(durationDays, accountId, reason);
 	// wrapper tương thích cho API Chinese khóa tài khoản bằng lệnh.
-	public void 口令封号(Players player, string command) => BanAccountByCommand(player, command);
+	public void 口令封号(Players targetPlayer, string command) => BanAccountByCommand(targetPlayer, command);
 	// Nghiệp vụ: kiểm tra và dọn item bị nhân bản khỏi nhân vật.
-	public void 检查复制删除(Players player, string slot, ref LoaiVatPham item) => ValidateAndRemoveDuplicatedItem(player, slot, ref item);
+	public void 检查复制删除(Players targetPlayer, string inventorySlot, ref LoaiVatPham item) => ValidateAndRemoveDuplicatedItem(targetPlayer, inventorySlot, ref item);
 	// Nghiệp vụ: kiểm tra item trong hệ thống inventory.
-	public void 检查物品系统(string slot, ref LoaiVatPham item) => ValidateInventoryItem(slot, ref item);
+	public void 检查物品系统(string inventorySlot, ref LoaiVatPham item) => ValidateInventoryItem(inventorySlot, ref item);
 	// Nghiệp vụ: kiểm tra thời hạn sử dụng của item.
 	public bool 检查物品时间系统(ref LoaiVatPham item) => ValidateItemExpiration(ref item);
 	// wrapper tương thích cho API Chinese kiểm tra item theo bộ quy tắc trang bị.
-	public bool 检查物品系统2(LoaiVatPham item, 装备检测类 inspection) => ValidateItemSystem(item, inspection);
+	public bool 检查物品系统2(LoaiVatPham item, 装备检测类 equipmentInspection) => ValidateItemSystem(item, equipmentInspection);
 	// Nghiệp vụ: lưu bản ghi nhận gói nạp tiền theo cấp.
 	public void SaveRechargeGiftClaimRecord(int tier) => 保存充值礼包领取记录(tier);
 	// wrapper tương thích cho caller legacy cập nhật cấp môn phái.
@@ -25470,15 +25470,15 @@ public class PlayersBes : 气功属性
 	// Nghiệp vụ: gửi icon thay đổi lực chiến PVP.
 	public void SendPvpPowerChangeIcon(int isEnabled, int powerAmount) => 发送PVP战斗力减少图标(isEnabled, powerAmount);
 	// wrapper tương thích cho API Chinese kiểm tra dữ liệu nguyên bảo.
-	public void 检察元宝数据(int goldAmount, int transactionType, string source) => AuditGoldData(goldAmount, transactionType, source);
+	public void 检察元宝数据(int goldAmount, int transactionType, string transactionSource) => AuditGoldData(goldAmount, transactionType, transactionSource);
 	// Nghiệp vụ: ghi nhận dữ liệu nguyên bảo hoàn trả.
 	public void RecordGoldRebate(int goldAmount, string source) => 返利元宝数据(goldAmount, source);
 	// wrapper tương thích cho API Chinese kiểm tra dữ liệu kim cương.
-	public void 检察钻石数据(int diamondAmount, int transactionType, string source) => AuditDiamondData(diamondAmount, transactionType, source);
+	public void 检察钻石数据(int diamondAmount, int transactionType, string transactionSource) => AuditDiamondData(diamondAmount, transactionType, transactionSource);
 	// Nghiệp vụ: lưu lịch sử tiêu hao nguyên bảo.
 	public void SaveGoldConsumption(int goldAmount, int transactionType) => 元宝消费存档(goldAmount, transactionType);
 	// wrapper tương thích cho API Chinese cộng/trừ võ huân.
-	public void 武勋加减(int martialMeritAmount, int changeAmount, string source) => AdjustMartialMerit(martialMeritAmount, changeAmount, source);
+	public void 武勋加减(int martialMeritAmount, int changeAmount, string transactionSource) => AdjustMartialMerit(martialMeritAmount, changeAmount, transactionSource);
 	// Nghiệp vụ: gửi thông báo thay đổi số lượng võ huân cho người chơi.
 	public void SendMartialMeritConsumptionPrompt(int amount, int increase, string source) => 武勋消耗提示(amount, increase, source);
 	// wrapper tương thích cho API lưu dữ liệu sư đồ legacy.

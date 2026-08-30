@@ -3132,6 +3132,10 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Normalized English attack-context parameters across 10 LoginServer attack handlers and 10 GS NPC/drop compatibility wrappers.
 - Preserved Chinese entry points, English targets, packet/protocol values and data surfaces; paired builds passed.
 
+### Entry 0ZO - Batch CU
+- Normalized English parameter names across 20 GS PlayersBes inventory, skill lookup, item validation, prompt, currency and honor wrappers.
+- Preserved Chinese method names, canonical targets, ref semantics and packet/protocol/data surfaces; paired builds passed.
+
 ### Entry 0ZN - Batch CS
 - Normalized English parameter names across 20 GS PlayersBes combat-bonus, inventory, equipment, resource-restore and rose-ranking wrappers.
 - Preserved Chinese wrapper names, canonical targets, argument order and packet/protocol/data surfaces; paired builds passed.
