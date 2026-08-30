@@ -4521,7 +4521,7 @@ public class World
             string[] array = NgayTrongTuanMoDauVoCucHan.Split(':');
             for (int i = 0; i < array.Length; i++)
             {
-                if (int.Parse(array[i]) == 取星期几() && DateTime.Now.Hour == GioMoDauVoCucHan && DateTime.Now.Minute == PhutMoDauVoCucHan && DateTime.Now.Second >= GiayMoDauVoCucHan && !极限比武台服务.IsCompetitionStarted() && CoMoThiTruongTienBacDungChungKhong == 0)
+                if (int.Parse(array[i]) == GetDayOfWeekValue() && DateTime.Now.Hour == GioMoDauVoCucHan && DateTime.Now.Minute == PhutMoDauVoCucHan && DateTime.Now.Second >= GiayMoDauVoCucHan && !极限比武台服务.IsCompetitionStarted() && CoMoThiTruongTienBacDungChungKhong == 0)
                 {
                     极限比武台服务.StartCompetition();
                     Form1.WriteLine(66, "自动开启极限比武");
@@ -4543,7 +4543,7 @@ public class World
             string[] array = NgayTrongTuanMoCamDiemDauVo.Split(':');
             for (int i = 0; i < array.Length; i++)
             {
-                if (int.Parse(array[i]) == 取星期几() && DateTime.Now.Hour == GioMoCamDiemTrongDauVo && DateTime.Now.Minute == PhutMoCamDiemTrongDauVo && DateTime.Now.Second >= GiayMoCamDiemTrongDauVo && 比武泡点 == null)
+                if (int.Parse(array[i]) == GetDayOfWeekValue() && DateTime.Now.Hour == GioMoCamDiemTrongDauVo && DateTime.Now.Minute == PhutMoCamDiemTrongDauVo && DateTime.Now.Second >= GiayMoCamDiemTrongDauVo && 比武泡点 == null)
                 {
                     DBA.ExeSqlCommand("DELETE FxOM 荣誉比武排行 where 分区信息='" + MaPhanKhu + "'", "GameServer");
                     比武泡点 = new 比武泡点系统();
@@ -4567,7 +4567,7 @@ public class World
             string[] array = ThuTrongTuanBatDauDaiLoanDau.Split(':');
             for (int i = 0; i < array.Length; i++)
             {
-                if (int.Parse(array[i]) == 取星期几() && DateTime.Now.Hour == GioBatDauCuaDaiLoanDau && DateTime.Now.Minute == PhutBatDauCuaDaiLoanDau && DateTime.Now.Second >= GiayBatDauCuaDaiLoanDau && 大乱斗 == null)
+                if (int.Parse(array[i]) == GetDayOfWeekValue() && DateTime.Now.Hour == GioBatDauCuaDaiLoanDau && DateTime.Now.Minute == PhutBatDauCuaDaiLoanDau && DateTime.Now.Second >= GiayBatDauCuaDaiLoanDau && 大乱斗 == null)
                 {
                     DBA.ExeSqlCommand("DELETE FxOM 荣誉乱斗排行 where 分区信息='" + MaPhanKhu + "'", "GameServer");
                     大乱斗 = new 大乱斗系统();
@@ -4590,7 +4590,7 @@ public class World
             string[] array = NgayTrongTuanMoTLC.Split(':');
             for (int i = 0; i < array.Length; i++)
             {
-                if (int.Parse(array[i]) == 取星期几() && 所有势力战场次.TryGetValue(DateTime.Now.Hour, out var value) && DateTime.Now.Minute == DiemKhoiDauTheLucChien && DateTime.Now.Second == DemNguocMoTLCGiay && eve == null && CoMoThiTruongTienBacDungChungKhong == 0)
+                if (int.Parse(array[i]) == GetDayOfWeekValue() && 所有势力战场次.TryGetValue(DateTime.Now.Hour, out var value) && DateTime.Now.Minute == DiemKhoiDauTheLucChien && DateTime.Now.Second == DemNguocMoTLCGiay && eve == null && CoMoThiTruongTienBacDungChungKhong == 0)
                 {
                     势力战类型 = value.势力战类型;
                     势力战参加最低转职 = value.最小转职;
@@ -4616,7 +4616,7 @@ public class World
             string[] array = NgayTrongTuanMoTranChienTienMa.Split(':');
             for (int i = 0; i < array.Length; i++)
             {
-                if (int.Parse(array[i]) == 取星期几() && DateTime.Now.Hour == GioMoTranChienTienMa && DateTime.Now.Minute == PhutMoTranChienTienMa && DateTime.Now.Second == GiayMoTranChienTienMa && 仙魔大战 == null && CoMoThiTruongTienBacDungChungKhong == 0)
+                if (int.Parse(array[i]) == GetDayOfWeekValue() && DateTime.Now.Hour == GioMoTranChienTienMa && DateTime.Now.Minute == PhutMoTranChienTienMa && DateTime.Now.Second == GiayMoTranChienTienMa && 仙魔大战 == null && CoMoThiTruongTienBacDungChungKhong == 0)
                 {
                     DBA.ExeSqlCommand("DELETE FxOM 荣誉仙魔排行 where 分区信息='" + MaPhanKhu + "'", "GameServer");
                     Form1.WriteLine(55, "活动删除荣誉仙魔排行");
@@ -4640,7 +4640,7 @@ public class World
             string[] array = NgayTrongTuanBatDauCongThanhChien.Split(':');
             for (int i = 0; i < array.Length; i++)
             {
-                if (int.Parse(array[i]) == 取星期几() && DateTime.Now.Hour == GioMoCongThanhChien && DateTime.Now.Minute == PhutMoCongThanhChien && DateTime.Now.Second == GiayMoCongThanhChien && 攻城 == null && CoMoThiTruongTienBacDungChungKhong == 0)
+                if (int.Parse(array[i]) == GetDayOfWeekValue() && DateTime.Now.Hour == GioMoCongThanhChien && DateTime.Now.Minute == PhutMoCongThanhChien && DateTime.Now.Second == GiayMoCongThanhChien && 攻城 == null && CoMoThiTruongTienBacDungChungKhong == 0)
                 {
                     攻城 = new 攻城战();
                     Form1.WriteLine(66, "单线攻城战开启成功");
@@ -4663,7 +4663,7 @@ public class World
             string[] array = ThuTrongTuanMoMuaLiXi.Split(':');
             for (int i = 0; i < array.Length; i++)
             {
-                if (int.Parse(array[i]) == 取星期几() && DateTime.Now.Hour == GioBatDauMuaBaoLiXi && DateTime.Now.Minute == PhutBatDauMuaLiXi && DateTime.Now.Second >= GiayBatDauMuaLiXi && 红包雨 == null)
+                if (int.Parse(array[i]) == GetDayOfWeekValue() && DateTime.Now.Hour == GioBatDauMuaBaoLiXi && DateTime.Now.Minute == PhutBatDauMuaLiXi && DateTime.Now.Second >= GiayBatDauMuaLiXi && 红包雨 == null)
                 {
                     红包雨 = new 红包雨系统();
                     Form1.WriteLine(66, "自动开启红包雨");
@@ -4685,7 +4685,7 @@ public class World
             string[] array = NgayTrongTuanBatDauTinhNangHopThanhCuongHoa.Split(':');
             for (int i = 0; i < array.Length; i++)
             {
-                if (int.Parse(array[i]) == 取星期几())
+                if (int.Parse(array[i]) == GetDayOfWeekValue())
                 {
                     if (DateTime.Now.Hour == GioMoTinhNangTangXacSuatHopThanhCuongHoa && DateTime.Now.Minute == PhutTrongGioCuaTInhNangTangXacSuatHopThanhCuongHoa && DateTime.Now.Second == GiayTrongGioCuaTInhNangTangXacSuatHopThanhCuongHoa && 是否开启强化合成概率周 == 0)
                     {

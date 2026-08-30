@@ -2792,3 +2792,4 @@ GS wedding session-state caller canonicalization I: migrated 25 callers to `Clea
 LoginServer attack-thread compatibility comment audit I: normalized wrapper comments for 18 legacy attack-thread properties; no runtime symbols changed and paired builds passed.
 LoginServer hand-off state wrapper comment audit I: documented three Chinese session-state wrappers with required compatibility wording; no runtime symbols changed and paired builds passed.
 GS/LS auth-session dispatch mapping audit I: confirmed login/character/hand-off opcode routes already use English handlers and LS English aliases share legacy backing state; no protocol changes.
+GS NPC range and world calendar caller canonicalization I: migrated 20 callers to English implementations; preserved thresholds/calendar behavior and paired builds passed.

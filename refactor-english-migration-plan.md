@@ -6116,3 +6116,8 @@ Exit criteria:
 - Mapping: GS `ManagePacket` routes login/character/session cases through English handlers for opcodes `1`, `3`, `5`, `16`, `20`, `30`, `56`, `211/218`, `5638/8212` and `836`; LoginServer `playerS` exposes English session/thread aliases over the same backing state.
 - Compatibility: retained Chinese reflection/legacy wrappers and all command strings, packet opcodes, lengths, payload offsets, SQL/schema and Lua exports.
 - Verification: cross-checked handler signatures and wrapper direction; no safe unambiguous Chinese direct caller remained in this dispatch slice.
+### GS NPC range and world calendar caller canonicalization I
+
+- Scope: migrated 12 NPC range callers to `IsPlayerWithinRange` and 8 world calendar callers to `GetDayOfWeekValue`.
+- Compatibility: preserved distance thresholds, calendar values, Chinese wrappers, packet behavior, SQL/schema, inter-server commands and Lua exports.
+- Verification: audited caller/declaration residue, wrapper direction, recursion and collision risk; paired GS/LS Debug|x86 builds passed.

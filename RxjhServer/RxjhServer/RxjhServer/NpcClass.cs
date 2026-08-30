@@ -636,7 +636,7 @@ public class NpcClass : IDisposable
 	{
 		try
 		{
-			if (players == null || !查找范围玩家(100, players))
+			if (players == null || !IsPlayerWithinRange(100, players))
 			{
 				return;
 			}
@@ -929,7 +929,7 @@ public class NpcClass : IDisposable
 		{
 			foreach (Players value in World.allConnectedChars.Values)
 			{
-				if (查找范围玩家(400, value))
+				if (IsPlayerWithinRange(400, value))
 				{
 					value.RefreshNearbyNpcs();
 				}
@@ -1331,7 +1331,7 @@ public class NpcClass : IDisposable
 						num = 15;
 					}
 					int num6 = ((!((double)num3 > num5)) ? 1 : (num3 - (int)num5));
-					if (查找范围玩家(20, value))
+				if (IsPlayerWithinRange(20, value))
 					{
 						if (FLD_PID == World.世界BOSS怪物ID && World.世界boss != null && (double)xNG.Next(1, 100) <= 10.0)
 						{
@@ -1758,7 +1758,7 @@ public class NpcClass : IDisposable
 						num = 33;
 						value.UpdateHealthManaSp();
 					}
-					else if (查找范围玩家(80, value))
+					else if (IsPlayerWithinRange(80, value))
 					{
 						num = 34;
 						BroadcastNpcMovement(value.NhanVatToaDo_X, value.NhanVatToaDo_Y, 10, 2);
@@ -2641,7 +2641,7 @@ public class NpcClass : IDisposable
 			}
 			foreach (Players value2 in value.组队列表.Values)
 			{
-				if (查找范围玩家(1000, value2) && value2.HP_NhanVat > 0 && !value2.PlayerDeath)
+				if (IsPlayerWithinRange(1000, value2) && value2.HP_NhanVat > 0 && !value2.PlayerDeath)
 				{
 					DistributeDeathDrop(value2, (value2.ID_ToanServerCuaNhanVat != yxqplayer.ID_ToanServerCuaNhanVat) ? true : false);
 				}
@@ -3160,7 +3160,7 @@ public class NpcClass : IDisposable
 					ConcurrentDictionary<int, Players> concurrentDictionary = new ConcurrentDictionary<int, Players>();
 					foreach (Players value2 in value.组队列表.Values)
 					{
-						if (查找范围玩家(700, value2))
+						if (IsPlayerWithinRange(700, value2))
 						{
 							concurrentDictionary.TryAdd(value2.ID_ToanServerCuaNhanVat, value2);
 						}
@@ -3885,13 +3885,13 @@ public class NpcClass : IDisposable
 				break;
 			}
 			case 1:
-				if (World.allConnectedChars.TryGetValue(BossPlayerWid, out yxqname) && 查找范围玩家(1000, yxqname))
+				if (World.allConnectedChars.TryGetValue(BossPlayerWid, out yxqname) && IsPlayerWithinRange(1000, yxqname))
 				{
 					ProcessBossMonsterDrop(yxqname);
 				}
 				break;
 			case 2:
-				if (查找范围玩家(1000, yxqname))
+				if (IsPlayerWithinRange(1000, yxqname))
 				{
 					ProcessEliteMonsterDrop(yxqname);
 				}
@@ -4681,7 +4681,7 @@ public class NpcClass : IDisposable
 		{
 			foreach (Players value in World.allConnectedChars.Values)
 			{
-				if (value.HP_NhanVat > 0 && 查找范围玩家(World.引怪距离, value))
+				if (value.HP_NhanVat > 0 && IsPlayerWithinRange(World.引怪距离, value))
 				{
 					ClearMonsterAbsorption(value);
 					if (value.DanhSachTanCongQuaiVat.Count < World.吸怪数量)
@@ -4897,7 +4897,7 @@ public class NpcClass : IDisposable
 		{
 			foreach (Players value2 in World.allConnectedChars.Values)
 			{
-				if (!查找范围玩家(100, value2) && World.是否讨伐副本危险区域(value2) && value2.DungeonReviveRemainingCount > 0)
+				if (!IsPlayerWithinRange(100, value2) && World.是否讨伐副本危险区域(value2) && value2.DungeonReviveRemainingCount > 0)
 				{
 					value2.HP_NhanVat = 0;
 					value2.HandleCharacterDeath(FLD_INDEX);
@@ -4912,7 +4912,7 @@ public class NpcClass : IDisposable
 		{
 			foreach (Players value3 in World.allConnectedChars.Values)
 			{
-				if (查找范围玩家(100, value3) && value3.DungeonReviveRemainingCount > 0)
+				if (IsPlayerWithinRange(100, value3) && value3.DungeonReviveRemainingCount > 0)
 				{
 					value3.HP_NhanVat = 0;
 					value3.HandleCharacterDeath(FLD_INDEX);
@@ -4927,7 +4927,7 @@ public class NpcClass : IDisposable
 		{
 			foreach (Players value4 in World.allConnectedChars.Values)
 			{
-				if (查找范围玩家(80, value4) && value4.DungeonReviveRemainingCount > 0)
+				if (IsPlayerWithinRange(80, value4) && value4.DungeonReviveRemainingCount > 0)
 				{
 					value4.HP_NhanVat = 0;
 					value4.HandleCharacterDeath(FLD_INDEX);
