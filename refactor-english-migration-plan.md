@@ -5183,3 +5183,4 @@ Exit criteria:
 - Scope: moved the craft-action packet implementation to `HandleCraftAction` and retained `制作系统动作` as a one-way `wrapper tương thích`.
 - Contract: packet offsets, hex payload, opcode, lengths and user-facing protocol strings are unchanged.
 - Verification: GS and LoginServer Debug|x86 builds pass; remaining disassembly/creation handlers stay pending for the same batch.
+- Completed: canonicalized the related disassembly validation/processing and crafted-item validation/creation methods; Chinese entrypoints are compatibility wrappers only.

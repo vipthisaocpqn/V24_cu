@@ -10026,12 +10026,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	public void 制作系统动作(byte[] packetData, int packetLength) => HandleCraftAction(packetData, packetLength);
 
 	// Kiểm tra điều kiện phân giải vật phẩm chế tạo.
-	public void ValidateCraftDisassembly(byte[] packetData, int length)
+	// wrapper tương thích cho caller legacy kiểm tra phân giải chế tạo.
+	public void 制作分解检查(byte[] packetData, int length)
 	{
-		制作分解检查(packetData, length);
+		ValidateCraftDisassembly(packetData, length);
 	}
 
-	public void 制作分解检查(byte[] data, int length)
+	// Xác thực điều kiện phân giải vật phẩm chế tạo từ packet client.
+	public void ValidateCraftDisassembly(byte[] data, int length)
 	{
 		try
 		{
@@ -10048,12 +10050,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	}
 
 	// Xử lý packet phân giải vật phẩm chế tạo.
-	public void HandleCraftDisassembly(byte[] packetData, int packetLength)
+	// wrapper tương thích cho caller legacy xử lý phân giải chế tạo.
+	public void 制作分解系统(byte[] packetData, int packetLength)
 	{
-		制作分解系统(packetData, packetLength);
+		HandleCraftDisassembly(packetData, packetLength);
 	}
 
-	public void 制作分解系统(byte[] packetData, int packetLength)
+	// Xử lý packet phân giải vật phẩm chế tạo và phát kết quả cho client.
+	public void HandleCraftDisassembly(byte[] packetData, int packetLength)
 	{
 		try
 		{
@@ -10185,12 +10189,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 	}
 
-	public void ValidateCraftCreation(byte[] packetData, int length)
+	// wrapper tương thích cho caller legacy kiểm tra chế tạo vật phẩm.
+	public void 制作系统检查(byte[] packetData, int length)
 	{
-		制作系统检查(packetData, length);
+		ValidateCraftCreation(packetData, length);
 	}
 
-	public void 制作系统检查(byte[] packetData, int length)
+	// Xác thực công thức, nguyên liệu và điều kiện chế tạo từ packet client.
+	public void ValidateCraftCreation(byte[] packetData, int length)
 	{
 		try
 		{
@@ -10242,12 +10248,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 	}
 
-	public void CreateCraftedItem(CraftingItemRecipe item, int emptySlot)
+	// wrapper tương thích cho caller legacy tạo vật phẩm chế tạo.
+	public void 制作物品New(CraftingItemRecipe item, int emptySlot)
 	{
-		制作物品New(item, emptySlot);
+		CreateCraftedItem(item, emptySlot);
 	}
 
-	public void 制作物品New(CraftingItemRecipe 物品, int 空位)
+	// Tạo vật phẩm chế tạo thành công và ghi vào ô trống trong hành trang.
+	public void CreateCraftedItem(CraftingItemRecipe 物品, int 空位)
 	{
 		try
 		{

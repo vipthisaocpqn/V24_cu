@@ -3078,3 +3078,4 @@ GS item-lock caller migration I: migrated seven direct callers from the Chinese 
 GS equipment attribute workflow canonicalization I: canonicalized ten PlayersBes methods and migrated internal callers; preserved Chinese wrappers, SQL, packet payload/opcodes and Lua surfaces.
 GS equipment workflow verification I: retained legacy parameter identifiers intentionally where body-wide variable migration was not yet audited; no protocol or persistence strings changed.
 GS crafting packet handler canonicalization II: moved the craft-action implementation to English and kept the Chinese wrapper; no packet opcode, payload, offset or SQL changes.
+GS crafting packet handler canonicalization II completed: canonicalized four related crafting handlers and preserved all packet offsets, lengths, opcodes, payload bytes and SQL behavior.
