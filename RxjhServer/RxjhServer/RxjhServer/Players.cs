@@ -31434,7 +31434,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				int num8 = num7 / World.DiemDanhDuTuDongGopCash;
 				base.CongHienMonPhai += num8;
 				LuuDuLieuNhanVat();
-				DataTable dataTable = xxjhClass.得到门派荣誉数据(base.TenBangHoi, base.ID_KhuVucNhanVat);
+				DataTable dataTable = xxjhClass.GetFactionHonorData(base.TenBangHoi, base.ID_KhuVucNhanVat);
 				if (dataTable != null)
 				{
 					int num9 = (int)dataTable.Rows[0]["FLD_xY"];
@@ -31462,7 +31462,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						DataTable dataTable5 = xxjhClass.GetCharacterNames(dataTable4.Rows[0]["G_Master"].ToString());
 							if (dataTable5 != null)
 							{
-								xxjhClass.创建门派荣誉(dataTable4.Rows[0]["G_Master"].ToString(), dataTable4.Rows[0]["G_Name"].ToString(), (int)dataTable5.Rows[0]["FLD_ZX"], (int)dataTable5.Rows[0]["FLD_LEVEL"], (int)dataTable5.Rows[0]["FLD_JOB"], (int)dataTable5.Rows[0]["FLD_JOB_LEVEL"], World.DiemDanhDuTuDongGopCash, base.ID_KhuVucNhanVat);
+								xxjhClass.CreateFactionHonor(dataTable4.Rows[0]["G_Master"].ToString(), dataTable4.Rows[0]["G_Name"].ToString(), (int)dataTable5.Rows[0]["FLD_ZX"], (int)dataTable5.Rows[0]["FLD_LEVEL"], (int)dataTable5.Rows[0]["FLD_JOB"], (int)dataTable5.Rows[0]["FLD_JOB_LEVEL"], World.DiemDanhDuTuDongGopCash, base.ID_KhuVucNhanVat);
 								SendSystemMessage("你为本门派获得" + num8 + "贡献点数", 9, "系统提示");
 								dataTable5.Dispose();
 							}
@@ -49068,7 +49068,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			if (NPC != null && NPC.Name == "堕落的地狱火龙" && NPC.FLD_PID == 16556 && World.讨伐战副本 != null)
 			{
 				base.TongSatThuongKhiDanhBoss += 攻击力;
-				DataTable dataTable = xxjhClass.得到讨伐荣誉数据(base.UserName, base.ID_KhuVucNhanVat);
+				DataTable dataTable = xxjhClass.GetSubjugationHonorData(base.UserName, base.ID_KhuVucNhanVat);
 				if (dataTable != null)
 				{
 					int num = (int)dataTable.Rows[0]["FLD_xY"];
@@ -49077,7 +49077,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				else
 				{
-					xxjhClass.创建讨伐荣誉(base.UserName, base.TenBangHoi, base.Player_Zx, base.Player_Level, base.Player_Job, base.Player_Job_leve, 攻击力, base.ID_KhuVucNhanVat);
+					xxjhClass.CreateSubjugationHonor(base.UserName, base.TenBangHoi, base.Player_Zx, base.Player_Level, base.Player_Job, base.Player_Job_leve, 攻击力, base.ID_KhuVucNhanVat);
 				}
 			}
 		}
@@ -55752,7 +55752,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					if (World.BatTatBangXepHangTieuDungBachBaoCac == 1)
 					{
-						DataTable dataTable = xxjhClass.得到武林荣誉数据(base.UserName, base.ID_KhuVucNhanVat);
+						DataTable dataTable = xxjhClass.GetMartialHonorData(base.UserName, base.ID_KhuVucNhanVat);
 						if (dataTable != null)
 						{
 							int num4 = (int)dataTable.Rows[0]["FLD_xY"];
@@ -55761,7 +55761,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						else
 						{
-							xxjhClass.创建武林荣誉(base.UserName, base.TenBangHoi, base.Player_Zx, base.Player_Level, base.Player_Job, base.Player_Job_leve, num2, base.ID_KhuVucNhanVat);
+							xxjhClass.CreateMartialHonor(base.UserName, base.TenBangHoi, base.Player_Zx, base.Player_Level, base.Player_Job, base.Player_Job_leve, num2, base.ID_KhuVucNhanVat);
 						}
 					}
 					break;

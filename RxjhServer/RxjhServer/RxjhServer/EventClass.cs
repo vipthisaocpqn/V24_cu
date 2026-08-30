@@ -356,7 +356,7 @@ public class EventClass : IDisposable
 				value2.SendSystemMessage("1分钟后将传送至银币广场", 10, "提示信息");
 				if (value2.Player_Zx == 势力战胜利状态)
 				{
-					DataTable dataTable = xxjhClass.得到势力荣誉数据(value2.UserName, value2.ID_KhuVucNhanVat);
+					DataTable dataTable = xxjhClass.GetFactionPowerHonorData(value2.UserName, value2.ID_KhuVucNhanVat);
 					if (dataTable != null)
 					{
 						int num = (int)dataTable.Rows[0]["FLD_xY"];
@@ -364,14 +364,14 @@ public class EventClass : IDisposable
 					}
 					else
 					{
-						xxjhClass.创建势力荣誉(value2.UserName, value2.TenBangHoi, value2.Player_Zx, value2.Player_Level, value2.Player_Job, value2.Player_Job_leve, value.玩家杀怪分数 + value.玩家杀人分数, value2.ID_KhuVucNhanVat);
+						xxjhClass.CreateFactionPowerHonor(value2.UserName, value2.TenBangHoi, value2.Player_Zx, value2.Player_Level, value2.Player_Job, value2.Player_Job_leve, value.玩家杀怪分数 + value.玩家杀人分数, value2.ID_KhuVucNhanVat);
 					}
 					value2.SendSystemMessage("恭喜你获得100点势力荣誉点请再接再厉！", 50, "");
 					value2.活动奖励系统(7);
 				}
 				else
 				{
-					DataTable dataTable2 = xxjhClass.得到势力荣誉数据(value2.UserName, value2.ID_KhuVucNhanVat);
+					DataTable dataTable2 = xxjhClass.GetFactionPowerHonorData(value2.UserName, value2.ID_KhuVucNhanVat);
 					if (dataTable2 != null)
 					{
 						int num2 = (int)dataTable2.Rows[0]["FLD_xY"];
@@ -379,7 +379,7 @@ public class EventClass : IDisposable
 					}
 					else
 					{
-						xxjhClass.创建势力荣誉(value2.UserName, value2.TenBangHoi, value2.Player_Zx, value2.Player_Level, value2.Player_Job, value2.Player_Job_leve, value.玩家杀怪分数 + value.玩家杀人分数, value2.ID_KhuVucNhanVat);
+						xxjhClass.CreateFactionPowerHonor(value2.UserName, value2.TenBangHoi, value2.Player_Zx, value2.Player_Level, value2.Player_Job, value2.Player_Job_leve, value.玩家杀怪分数 + value.玩家杀人分数, value2.ID_KhuVucNhanVat);
 					}
 					value2.活动奖励系统(8);
 					value2.SendSystemMessage("恭喜你获得50点势力荣誉点请再接再厉！");

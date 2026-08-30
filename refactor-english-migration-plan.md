@@ -5072,3 +5072,9 @@ Exit criteria:
 - Scope: inverted four honor-update APIs to English implementations and migrated five GS callers.
 - Compatibility: Chinese methods are one-way `wrapper tương thích`; SQL/stored procedures, schema, protocol, packet layout and Lua exports are unchanged.
 - Verification: no Chinese caller residue for the group; comments, recursion, overload/collision and paired Debug|x86 builds passed.
+
+### GS DB honor create/query caller migration I
+
+- Scope: migrated 10 GS callers for eight honor creation/query APIs to English entrypoints.
+- Compatibility: Chinese wrappers remain available; SQL/schema, protocol commands, packet payloads/opcodes/lengths and Lua exports are unchanged.
+- Verification: no active Chinese caller residue in the group; diff check and paired Debug|x86 builds passed.
