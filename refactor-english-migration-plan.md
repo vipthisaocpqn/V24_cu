@@ -6632,6 +6632,11 @@ Exit criteria:
 - Scope: normalized managed parameter names and refined Vietnamese business comments across 20 Sdk TCP server pool, worker, silence, keep-alive and transport declarations.
 - Compatibility: native entrypoint names, ABI/types/order, pool/worker values, socket behavior, packet/protocol, SQL/schema and Lua/API surfaces are unchanged.
 - Verification: audited declaration parity, positional call-sites, configuration forwarding and overload/collision safety; paired GS/LS Debug|x86 builds passed.
+
+## Batch DH: LoginServer agent resource and TCP pull parameter normalization
+- Scope: normalized managed parameter names and added Vietnamese business comments across 20 Sdk agent resource/worker declarations plus TCP pull client/agent and pack-server declarations.
+- Compatibility: native entrypoint names, ABI/types/order, buffer pointers/lengths, pool values, packet/protocol, SQL/schema and Lua/API surfaces are unchanged.
+- Verification: audited positional call-sites, fetch/peek semantics, declaration parity and overload/collision safety; paired GS/LS Debug|x86 builds passed.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.

@@ -767,49 +767,64 @@ public class Sdk
 	public static extern bool HP_Agent_GetPendingDataLength(IntPtr agentHandle, IntPtr connectionId, ref int pendingLength);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Agent_SetFreeSocketObjLockTime(IntPtr pAgent, uint dwFreeSocketObjLockTime);
+	// Nghiệp vụ: cấu hình thời gian khóa socket object rảnh của agent.
+	public static extern void HP_Agent_SetFreeSocketObjLockTime(IntPtr agentHandle, uint freeSocketLockTime);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Agent_SetFreeSocketObjPool(IntPtr pAgent, uint dwFreeSocketObjPool);
+	// Nghiệp vụ: cấu hình pool socket object rảnh của agent.
+	public static extern void HP_Agent_SetFreeSocketObjPool(IntPtr agentHandle, uint freeSocketPoolSize);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Agent_SetFreeBufferObjPool(IntPtr pAgent, uint dwFreeBufferObjPool);
+	// Nghiệp vụ: cấu hình pool buffer object rảnh của agent.
+	public static extern void HP_Agent_SetFreeBufferObjPool(IntPtr agentHandle, uint freeBufferPoolSize);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Agent_SetFreeSocketObjHold(IntPtr pAgent, uint dwFreeSocketObjHold);
+	// Nghiệp vụ: cấu hình số socket object rảnh được giữ lại của agent.
+	public static extern void HP_Agent_SetFreeSocketObjHold(IntPtr agentHandle, uint freeSocketHoldCount);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Agent_SetFreeBufferObjHold(IntPtr pAgent, uint dwFreeBufferObjHold);
+	// Nghiệp vụ: cấu hình số buffer object rảnh được giữ lại của agent.
+	public static extern void HP_Agent_SetFreeBufferObjHold(IntPtr agentHandle, uint freeBufferHoldCount);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Agent_SetMaxConnectionCount(IntPtr pAgent, uint dwMaxConnectionCount);
+	// Nghiệp vụ: cấu hình giới hạn kết nối tối đa của agent.
+	public static extern void HP_Agent_SetMaxConnectionCount(IntPtr agentHandle, uint maxConnectionCount);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Agent_SetWorkerThreadCount(IntPtr pAgent, uint dwWorkerThreadCount);
+	// Nghiệp vụ: cấu hình số worker thread của agent.
+	public static extern void HP_Agent_SetWorkerThreadCount(IntPtr agentHandle, uint workerThreadCount);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Agent_SetMarkSilence(IntPtr pAgent, bool bMarkSilence);
+	// Nghiệp vụ: bật hoặc tắt đánh dấu kết nối im lặng của agent.
+	public static extern void HP_Agent_SetMarkSilence(IntPtr agentHandle, bool markSilence);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern uint HP_Agent_GetFreeSocketObjLockTime(IntPtr pAgent);
+	// Nghiệp vụ: đọc thời gian khóa socket object rảnh của agent.
+	public static extern uint HP_Agent_GetFreeSocketObjLockTime(IntPtr agentHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern uint HP_Agent_GetFreeSocketObjPool(IntPtr pAgent);
+	// Nghiệp vụ: đọc kích thước pool socket object rảnh của agent.
+	public static extern uint HP_Agent_GetFreeSocketObjPool(IntPtr agentHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern uint HP_Agent_GetFreeBufferObjPool(IntPtr pAgent);
+	// Nghiệp vụ: đọc kích thước pool buffer object rảnh của agent.
+	public static extern uint HP_Agent_GetFreeBufferObjPool(IntPtr agentHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern uint HP_Agent_GetFreeSocketObjHold(IntPtr pAgent);
+	// Nghiệp vụ: đọc số socket object rảnh được giữ lại của agent.
+	public static extern uint HP_Agent_GetFreeSocketObjHold(IntPtr agentHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern uint HP_Agent_GetFreeBufferObjHold(IntPtr pAgent);
+	// Nghiệp vụ: đọc số buffer object rảnh được giữ lại của agent.
+	public static extern uint HP_Agent_GetFreeBufferObjHold(IntPtr agentHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern uint HP_Agent_GetMaxConnectionCount(IntPtr pAgent);
+	// Nghiệp vụ: đọc giới hạn kết nối tối đa của agent.
+	public static extern uint HP_Agent_GetMaxConnectionCount(IntPtr agentHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern uint HP_Agent_GetWorkerThreadCount(IntPtr pAgent);
+	// Nghiệp vụ: đọc số worker thread của agent.
+	public static extern uint HP_Agent_GetWorkerThreadCount(IntPtr agentHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
 	public static extern bool HP_Agent_IsMarkSilence(IntPtr pAgent);
@@ -847,19 +862,24 @@ public class Sdk
 	public static extern FetchResult HP_TcpPullServer_Peek(IntPtr serverHandle, IntPtr connectionId, IntPtr bufferPointer, int bufferLength);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern FetchResult HP_TcpPullClient_Fetch(IntPtr pClient, IntPtr pBuffer, int length);
+	// Nghiệp vụ: lấy dữ liệu đang chờ từ TCP pull client.
+	public static extern FetchResult HP_TcpPullClient_Fetch(IntPtr clientHandle, IntPtr bufferPointer, int bufferLength);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern FetchResult HP_TcpPullClient_Peek(IntPtr pClient, IntPtr pBuffer, int length);
+	// Nghiệp vụ: xem trước dữ liệu chờ đọc từ TCP pull client.
+	public static extern FetchResult HP_TcpPullClient_Peek(IntPtr clientHandle, IntPtr bufferPointer, int bufferLength);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern FetchResult HP_TcpPullAgent_Fetch(IntPtr pAgent, IntPtr connId, IntPtr pBuffer, int length);
+	// Nghiệp vụ: lấy dữ liệu đang chờ từ TCP pull agent.
+	public static extern FetchResult HP_TcpPullAgent_Fetch(IntPtr agentHandle, IntPtr connectionId, IntPtr bufferPointer, int bufferLength);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern FetchResult HP_TcpPullAgent_Peek(IntPtr pAgent, IntPtr connId, IntPtr pBuffer, int length);
+	// Nghiệp vụ: xem trước dữ liệu chờ đọc từ TCP pull agent.
+	public static extern FetchResult HP_TcpPullAgent_Peek(IntPtr agentHandle, IntPtr connectionId, IntPtr bufferPointer, int bufferLength);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_TcpPackServer_SetMaxPackSize(IntPtr pServer, uint dwMaxPackSize);
+	// Nghiệp vụ: cấu hình kích thước packet tối đa của TCP pack server.
+	public static extern void HP_TcpPackServer_SetMaxPackSize(IntPtr serverHandle, uint maxPacketSize);
 
 	[DllImport("HPSocket4C_U.dll")]
 	public static extern void HP_TcpPackServer_SetPackHeaderFlag(IntPtr pServer, ushort usPackHeaderFlag);
