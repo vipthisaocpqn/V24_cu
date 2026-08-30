@@ -5116,3 +5116,8 @@ Exit criteria:
 - Scope: normalized English parameters in `RecordStoreTransaction` and `RecordGuildWarBet`.
 - Compatibility: Chinese wrappers, SQL literals/columns, schema, protocol, packet and Lua exports remain unchanged.
 - Verification: parameter audit, diff check and paired Debug|x86 builds passed.
+### GS DB warehouse/guild-war parameter canonicalization II
+
+- Scope: normalized implementation parameters in `RecordWarehouseTransaction` and `UpdateGuildWarBet`.
+- Compatibility: Chinese wrappers, SQL literals/columns, schema, protocol, packet and Lua exports remain unchanged.
+- Verification: parameter audit, diff check and paired Debug|x86 builds passed.

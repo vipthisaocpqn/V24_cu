@@ -2602,3 +2602,4 @@ GS DB history parameter canonicalization I: normalized 12 implementation paramet
 GS DB ranking/login parameter canonicalization II: normalized English implementation parameters for three history APIs; wrappers and SQL/protocol contracts preserved, paired builds passed.
 GS DB item transaction parameter canonicalization I: normalized 20 implementation parameters to English while preserving wrappers and SQL contracts; paired builds passed.
 GS DB store/guild parameter canonicalization I: normalized 16 implementation parameters to English; wrappers and SQL/protocol contracts preserved, paired builds passed.
+GS DB warehouse/guild-war parameter canonicalization II: normalized implementation parameters to English; wrappers and contracts preserved, paired builds passed.

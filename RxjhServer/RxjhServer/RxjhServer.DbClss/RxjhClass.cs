@@ -466,27 +466,27 @@ public class xxjhClass
 	public static void 商店记录(string UserId, string UserName, int 物品ID, string 物品名, string 类型, int 数量, long 单价, int MAGIC0, int MAGIC1, int MAGIC2, int MAGIC3, int MAGIC4, long 全局ID, string 分区) => RecordStoreTransaction(UserId, UserName, 物品ID, 物品名, 类型, 数量, 单价, MAGIC0, MAGIC1, MAGIC2, MAGIC3, MAGIC4, 全局ID, 分区);
 
 	// Ghi lịch sử thay đổi vật phẩm trong kho của nhân vật vào GameLog.
-	public static void RecordWarehouseTransaction(string UserId, string UserName, int 物品ID, string 物品名, string 类型, int 数量, long 单价, int MAGIC0, int MAGIC1, int MAGIC2, int MAGIC3, int MAGIC4, long 全局ID, string 分区)
+	public static void RecordWarehouseTransaction(string userId, string userName, int itemId, string itemName, string transactionType, int quantity, long unitPrice, int magic0, int magic1, int magic2, int magic3, int magic4, long globalItemId, string regionId)
 	{
 		if (World.LichSuKho == 1)
 		{
 			string sql = "INSExT  INTO  仓库记录  (FLD_ID,FLD_NAME,FLD_PID,FLD_INAME,FLD_TYPE,FLD_NUM,FLD_PxICE,FLD_MAGIC0,FLD_MAGIC1,FLD_MAGIC2,FLD_MAGIC3,FLD_MAGIC4,FLD_QJID,分区)      VALUES      (@UserId,@UserName,@pid,@iname,@type,@number,@price,@magic0,@magic1,@magic2,@magic3,@magic4,@qjid,@fq)";
 			SqlParameter[] prams = new SqlParameter[14]
 			{
-				SqlDBA.MakeInParam("@UserId", SqlDbType.VarChar, 30, UserId),
-				SqlDBA.MakeInParam("@UserName", SqlDbType.VarChar, 30, UserName),
-				SqlDBA.MakeInParam("@pid", SqlDbType.Int, 4, 物品ID),
-				SqlDBA.MakeInParam("@iname", SqlDbType.VarChar, 30, 物品名),
-				SqlDBA.MakeInParam("@type", SqlDbType.VarChar, 30, 类型),
-				SqlDBA.MakeInParam("@number", SqlDbType.Int, 4, 数量),
-				SqlDBA.MakeInParam("@price", SqlDbType.VarChar, 50, 单价.ToString()),
-				SqlDBA.MakeInParam("@magic0", SqlDbType.Int, 4, MAGIC0),
-				SqlDBA.MakeInParam("@magic1", SqlDbType.Int, 4, MAGIC1),
-				SqlDBA.MakeInParam("@magic2", SqlDbType.Int, 4, MAGIC2),
-				SqlDBA.MakeInParam("@magic3", SqlDbType.Int, 4, MAGIC3),
-				SqlDBA.MakeInParam("@magic4", SqlDbType.Int, 4, MAGIC4),
-				SqlDBA.MakeInParam("@qjid", SqlDbType.Int, 4, 全局ID),
-				SqlDBA.MakeInParam("@fq", SqlDbType.VarChar, 30, 分区)
+				SqlDBA.MakeInParam("@UserId", SqlDbType.VarChar, 30, userId),
+				SqlDBA.MakeInParam("@UserName", SqlDbType.VarChar, 30, userName),
+				SqlDBA.MakeInParam("@pid", SqlDbType.Int, 4, itemId),
+				SqlDBA.MakeInParam("@iname", SqlDbType.VarChar, 30, itemName),
+				SqlDBA.MakeInParam("@type", SqlDbType.VarChar, 30, transactionType),
+				SqlDBA.MakeInParam("@number", SqlDbType.Int, 4, quantity),
+				SqlDBA.MakeInParam("@price", SqlDbType.VarChar, 50, unitPrice.ToString()),
+				SqlDBA.MakeInParam("@magic0", SqlDbType.Int, 4, magic0),
+				SqlDBA.MakeInParam("@magic1", SqlDbType.Int, 4, magic1),
+				SqlDBA.MakeInParam("@magic2", SqlDbType.Int, 4, magic2),
+				SqlDBA.MakeInParam("@magic3", SqlDbType.Int, 4, magic3),
+				SqlDBA.MakeInParam("@magic4", SqlDbType.Int, 4, magic4),
+				SqlDBA.MakeInParam("@qjid", SqlDbType.Int, 4, globalItemId),
+				SqlDBA.MakeInParam("@fq", SqlDbType.VarChar, 30, regionId)
 			};
 			World.SqlPool.Enqueue(new DbPoolClass
 			{
@@ -826,21 +826,21 @@ public class xxjhClass
 	public static void 帮战赌注(string UserId, string UserName, int 帮派ID, int 元宝数, string 分区) => RecordGuildWarBet(UserId, UserName, 帮派ID, 元宝数, 分区);
 
 	// Cập nhật hoặc hủy khoản đặt cược bang chiến theo thay đổi trận đấu.
-	public static void UpdateGuildWarBet(string UserId, string UserName, int 帮派ID, int sl)
+	public static void UpdateGuildWarBet(string userId, string userName, int guildId, int resultState)
 	{
-		DBA.ExeSqlCommand($"DELETE  FxOM  帮战记录  WHExE  UserId  =  '{UserId}'  and  UserName='{UserName}'  and  UserName='{帮派ID}'", "GameLog");
-		switch (sl)
+		DBA.ExeSqlCommand($"DELETE  FxOM  帮战记录  WHExE  UserId  =  '{userId}'  and  UserName='{userName}'  and  UserName='{guildId}'", "GameLog");
+		switch (resultState)
 		{
 		case -1:
-			DBA.ExeSqlCommand($"UPDATE  TBL_XWWL_Guild  SET  败=败+1  WHExE  ID='{帮派ID}'");
-			RecordTreasureShopTransaction(UserId, UserName, 0.0, "帮战失败输掉", 1, 50, World.MaPhanKhu);
+			DBA.ExeSqlCommand($"UPDATE  TBL_XWWL_Guild  SET  败=败+1  WHExE  ID='{guildId}'");
+			RecordTreasureShopTransaction(userId, userName, 0.0, "帮战失败输掉", 1, 50, World.MaPhanKhu);
 			break;
 		case 0:
-			DBA.ExeSqlCommand($"UPDATE  TBL_XWWL_Guild  SET  平=平+1  WHExE  ID='{帮派ID}'");
+			DBA.ExeSqlCommand($"UPDATE  TBL_XWWL_Guild  SET  平=平+1  WHExE  ID='{guildId}'");
 			break;
 		case 1:
-			DBA.ExeSqlCommand($"UPDATE  TBL_XWWL_Guild  SET  胜=胜+1  WHExE  ID='{帮派ID}'");
-			RecordTreasureShopTransaction(UserId, UserName, 0.0, "帮战胜利得到", 1, 50, World.MaPhanKhu);
+			DBA.ExeSqlCommand($"UPDATE  TBL_XWWL_Guild  SET  胜=胜+1  WHExE  ID='{guildId}'");
+			RecordTreasureShopTransaction(userId, userName, 0.0, "帮战胜利得到", 1, 50, World.MaPhanKhu);
 			break;
 		}
 	}
