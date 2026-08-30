@@ -501,7 +501,7 @@ namespace xxjhServer
                         Player.SendSystemMessage("ÐaÞ xoìa item õÒ ô thýì " + index + 1 + " trong kho chung cuÒa baòn", 10, "Hêò thôìng");
                         break;
                 }
-                Player.初始化气功();
+                Player.InitializeQiGong();
                 Player.更新装备效果();
                 Player.InitializeEquipmentBag();
                 Player.UpdateMoneyAndWeight();

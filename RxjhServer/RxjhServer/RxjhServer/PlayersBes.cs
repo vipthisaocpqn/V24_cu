@@ -15588,7 +15588,7 @@ public class PlayersBes : 气功属性
 								if (KhiCong[k].气功量 >= 3)
 								{
 									KhiCong[k].气功量 -= 3;
-									初始化气功();
+									InitializeQiGong();
 									break;
 								}
 							}
@@ -15606,7 +15606,7 @@ public class PlayersBes : 气功属性
 								if (KhiCong[l].气功量 >= 2)
 								{
 									KhiCong[l].气功量 -= 2;
-									初始化气功();
+									InitializeQiGong();
 									break;
 								}
 							}
@@ -15622,7 +15622,7 @@ public class PlayersBes : 气功属性
 							if (KhiCong[m].气功量 >= 1)
 							{
 								KhiCong[m].气功量--;
-								初始化气功();
+								InitializeQiGong();
 								break;
 							}
 						}
@@ -17212,7 +17212,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 初始化气功()
+	// Nghiệp vụ: dựng và gửi trạng thái các khí công hiện tại của nhân vật tới client.
+	public void InitializeQiGong()
 	{
 		发包类 发包类 = new 发包类();
 		发包类.Write8(Player_Money);
@@ -17270,7 +17271,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public void 更新武勋效果()
+	// Nghiệp vụ: tính lại các hiệu ứng võ huân và bonus chỉ số của nhân vật.
+	public void UpdateMartialHonorEffects()
 	{
 		NhanVat_WX_BUFF_SinhMenh = 0;
 		NhanVat_WX_BUFF_TanCong = 0;
@@ -25322,4 +25324,8 @@ public class PlayersBes : 气功属性
 	public void 更新玩家是否在线() => UpdatePlayerOnlineStatus();
 	// wrapper tương thích cho API lưu dữ liệu bang hội legacy.
 	public void 保存帮派数据() => SaveGuildData();
+	// wrapper tương thích cho API khởi tạo khí công legacy.
+	public void 初始化气功() => InitializeQiGong();
+	// wrapper tương thích cho API cập nhật hiệu ứng võ huân legacy.
+	public void 更新武勋效果() => UpdateMartialHonorEffects();
 }

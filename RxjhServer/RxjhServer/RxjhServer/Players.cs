@@ -7013,7 +7013,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						KhiCong[6].气功ID = 得到气功ID(6, base.Player_Job);
 						KhiCong[6].气功量 = 0;
 					}
-					初始化气功();
+					InitializeQiGong();
 					base.Player_Money += 2000000L;
 					UpdateSkillsAndStatus();
 					break;
@@ -7026,7 +7026,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						KhiCong[6].气功量 = 0;
 					}
 					base.Player_Money += 2000000L;
-					初始化气功();
+					InitializeQiGong();
 					UpdateSkillsAndStatus();
 					break;
 				case 54:
@@ -7038,7 +7038,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						KhiCong[7].气功量 = 0;
 					}
 					base.Player_Money += 3000000L;
-					初始化气功();
+					InitializeQiGong();
 					UpdateSkillsAndStatus();
 					break;
 				case 53:
@@ -7050,7 +7050,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						KhiCong[7].气功量 = 0;
 					}
 					base.Player_Money += 3000000L;
-					初始化气功();
+					InitializeQiGong();
 					UpdateSkillsAndStatus();
 					break;
 				case 18:
@@ -7061,7 +7061,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						KhiCong[5].气功ID = 得到气功ID(5, base.Player_Job);
 						KhiCong[5].气功量 = 0;
 					}
-					初始化气功();
+					InitializeQiGong();
 					UpdateSkillsAndStatus();
 					break;
 				case 131:
@@ -7071,7 +7071,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						KhiCong[9].气功ID = 得到气功ID(9, base.Player_Job);
 						KhiCong[9].气功量 = 0;
 					}
-					初始化气功();
+					InitializeQiGong();
 					UpdateSkillsAndStatus();
 					break;
 				case 82:
@@ -7082,7 +7082,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						KhiCong[8].气功ID = 得到气功ID(8, base.Player_Job);
 						KhiCong[8].气功量 = 0;
 					}
-					初始化气功();
+					InitializeQiGong();
 					UpdateSkillsAndStatus();
 					break;
 				case 81:
@@ -7093,7 +7093,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						KhiCong[8].气功ID = 得到气功ID(8, base.Player_Job);
 						KhiCong[8].气功量 = 0;
 					}
-					初始化气功();
+					InitializeQiGong();
 					UpdateSkillsAndStatus();
 					break;
 				case 1101:
@@ -7166,7 +7166,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						KhiCong[10].气功ID = 得到气功ID(10, base.Player_Job);
 						KhiCong[10].气功量 = 0;
 					}
-					初始化气功();
+					InitializeQiGong();
 					LearnSkill(0, 25);
 					LearnSkill(0, 26);
 					LearnSkill(0, 27);
@@ -30668,25 +30668,25 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				ThuocDanhHieu.TryRemove(1008001042, out value);
 				HieuQuaMoiCuaThuoc(1008001042, 0, 0u, 0u);
-				更新武勋效果();
+				UpdateMartialHonorEffects();
 			}
 			else if (ThuocDanhHieu.ContainsKey(1008001043))
 			{
 				ThuocDanhHieu.TryRemove(1008001043, out value);
 				HieuQuaMoiCuaThuoc(1008001043, 0, 0u, 0u);
-				更新武勋效果();
+				UpdateMartialHonorEffects();
 			}
 			else if (ThuocDanhHieu.ContainsKey(1008002376))
 			{
 				ThuocDanhHieu.TryRemove(1008002376, out value);
 				HieuQuaMoiCuaThuoc(1008002376, 0, 0u, 0u);
-				更新武勋效果();
+				UpdateMartialHonorEffects();
 			}
 			else if (ThuocDanhHieu.ContainsKey(1008002377))
 			{
 				ThuocDanhHieu.TryRemove(1008002377, out value);
 				HieuQuaMoiCuaThuoc(1008002377, 0, 0u, 0u);
-				更新武勋效果();
+				UpdateMartialHonorEffects();
 			}
 			else
 			{
@@ -30703,7 +30703,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				ThuocThemQuaiVatTanCong = 0;
 				ThuocThemPhongThu = 0;
 				FLD_Thuoc_Them_KhiCong = 0;
-				更新武勋效果();
+				UpdateMartialHonorEffects();
 			}
 			if (ThuocDanhHieu.ContainsKey(1008001479))
 			{
@@ -30712,7 +30712,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				ThuocThemQuaiVatTanCong = 0;
 				ThuocThemPhongThu = 0;
 				FLD_Thuoc_Them_KhiCong = 0;
-				更新武勋效果();
+				UpdateMartialHonorEffects();
 			}
 			else
 			{
@@ -31170,25 +31170,25 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					ThuocDanhHieu.TryRemove(1008001042, out value);
 					HieuQuaMoiCuaThuoc(1008001042, 0, 0u, 0u);
-					更新武勋效果();
+					UpdateMartialHonorEffects();
 				}
 				else if (ThuocDanhHieu.ContainsKey(1008001043))
 				{
 					ThuocDanhHieu.TryRemove(1008001043, out value);
 					HieuQuaMoiCuaThuoc(1008001043, 0, 0u, 0u);
-					更新武勋效果();
+					UpdateMartialHonorEffects();
 				}
 				else if (ThuocDanhHieu.ContainsKey(1008002376))
 				{
 					ThuocDanhHieu.TryRemove(1008002376, out value);
 					HieuQuaMoiCuaThuoc(1008002376, 0, 0u, 0u);
-					更新武勋效果();
+					UpdateMartialHonorEffects();
 				}
 				else if (ThuocDanhHieu.ContainsKey(1008002377))
 				{
 					ThuocDanhHieu.TryRemove(1008002377, out value);
 					HieuQuaMoiCuaThuoc(1008002377, 0, 0u, 0u);
-					更新武勋效果();
+					UpdateMartialHonorEffects();
 				}
 				string text5;
 				if (base.Player_Zx == 1)
@@ -33100,7 +33100,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					MaAnToanCoVuotQuaXacThucHayKhong = true;
 					IDTrangThaiKhoaAnToan = 2;
-					初始化气功();
+					InitializeQiGong();
 				}
 				if (IDThaoTacMaAnToan == 1)
 				{
@@ -33208,7 +33208,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		{
 			player.Client.SendPacket(发包类, 24835, player.ID_ToanServerCuaNhanVat);
 		}
-		player.初始化气功();
+		player.InitializeQiGong();
 	}
 
 	// Xử lý lỗi mã bảo mật và thông báo thao tác bị từ chối.
@@ -35208,7 +35208,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			num = 10;
 			CheckWalkRunMode();
 			num = 11;
-			初始化气功();
+			InitializeQiGong();
 			num = 12;
 			InitializeEquipmentBag();
 			num = 13;
@@ -38127,7 +38127,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				ThuocDanhHieu.TryRemove(item.药品ID, out var _);
 				HieuQuaMoiCuaThuoc(item.药品ID, 0, 0u, 0u);
 				UpdateSkillsAndStatus();
-				更新武勋效果();
+				UpdateMartialHonorEffects();
 			}
 		}
 		catch (Exception ex)
@@ -38163,7 +38163,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		{
 			ThuocDanhHieu.TryRemove(value3.药品ID, out var _);
 		}
-		更新武勋效果();
+		UpdateMartialHonorEffects();
 		UpdateSkillsAndStatus();
 	}
 
@@ -38317,7 +38317,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			Config.武勋开关 = 90;
 			UpdateExperienceAndTraining();
 			xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, 1008001479, "激活斗神称号", 1, World.MaPhanKhu);
-			更新武勋效果();
+			UpdateMartialHonorEffects();
 			foreach (Players value in World.allConnectedChars.Values)
 			{
 				value.新SendSystemMessage(1, 4990, base.UserName, "");
@@ -38404,7 +38404,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		更新装备效果to(this, this);
 		if (原著衣服 != Config.原著衣服 || 蔬菜武器开关 != Config.蔬菜武器开关 || 头发开关 != Config.头发开关 || 武勋开关 != Config.武勋开关)
 		{
-			更新武勋效果();
+			UpdateMartialHonorEffects();
 		}
 		SendServerTime();
 		CaiDatMayKhach = Converter.ToString(packetData);
@@ -38477,7 +38477,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		更新装备效果to(this, this);
 		if (原著衣服 != Config.原著衣服 || 蔬菜武器开关 != Config.蔬菜武器开关 || 头发开关 != Config.头发开关 || 武勋开关 != Config.武勋开关)
 		{
-			更新武勋效果();
+			UpdateMartialHonorEffects();
 		}
 		SendServerTime();
 	}
@@ -39125,7 +39125,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			num = 11;
 			CheckWalkRunMode();
 			num = 12;
-			初始化气功();
+			InitializeQiGong();
 			num = 13;
 			InitializeEquipmentBag();
 			num = 14;
@@ -39472,14 +39472,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					MaAnToanCoVuotQuaXacThucHayKhong = false;
 					IDTrangThaiKhoaAnToan = 1;
-					初始化气功();
+					InitializeQiGong();
 					SendSystemMessage(string.Concat(new object[1] { "《异地登陆:账号锁定中》" }), 6, "系统提示");
 				}
 				else
 				{
 					MaAnToanCoVuotQuaXacThucHayKhong = true;
 					IDTrangThaiKhoaAnToan = 2;
-					初始化气功();
+					InitializeQiGong();
 					SendSystemMessage(string.Concat(new object[3] { "Ðãng nhâòp cuÌng daÒi IP, maÞ baÒo mâòt : [", 游戏安全码, "]" }), 6, "Hêò thôìng");
 				}
 			}
@@ -39489,13 +39489,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				string sql = "你的登陆IP发生异常账号验证码:" + (游戏安全码 = VerificationCodeGenerator.Generate(6)) + " 点击百宝阁红色锁图标解锁。";
 				Connsend.Send(sql, "账号锁定", "异地登陆", base.FLD_QQ);
 				IDTrangThaiKhoaAnToan = 1;
-				初始化气功();
+				InitializeQiGong();
 			}
 			else
 			{
 				MaAnToanCoVuotQuaXacThucHayKhong = true;
 				IDTrangThaiKhoaAnToan = 0;
-				初始化气功();
+				InitializeQiGong();
 			}
 			num = 1;
 			if (base.FLD_VIP == 1)
@@ -41161,7 +41161,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				UpdateSkillsAndStatus();
 				if (base.Player_WuXun < World.武勋掉落限制)
 				{
-					更新武勋效果();
+					UpdateMartialHonorEffects();
 				}
 				WXhmtime = DateTime.Now;
 			}
@@ -49679,13 +49679,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					ThuocDanhHieu.TryRemove(1008001042, out value);
 					HieuQuaMoiCuaThuoc(1008001042, 0, 0u, 0u);
-					更新武勋效果();
+					UpdateMartialHonorEffects();
 				}
 				if (ThuocDanhHieu.ContainsKey(1008001043))
 				{
 					ThuocDanhHieu.TryRemove(1008001043, out value);
 					HieuQuaMoiCuaThuoc(1008001043, 0, 0u, 0u);
-					更新武勋效果();
+					UpdateMartialHonorEffects();
 				}
 			}
 			else if (base.Player_WuXun < 5000000)
@@ -49694,13 +49694,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					ThuocDanhHieu.TryRemove(1008002376, out value);
 					HieuQuaMoiCuaThuoc(1008002376, 0, 0u, 0u);
-					更新武勋效果();
+					UpdateMartialHonorEffects();
 				}
 				if (ThuocDanhHieu.ContainsKey(1008002377))
 				{
 					ThuocDanhHieu.TryRemove(1008002377, out value);
 					HieuQuaMoiCuaThuoc(1008002377, 0, 0u, 0u);
-					更新武勋效果();
+					UpdateMartialHonorEffects();
 				}
 			}
 		}
@@ -67665,13 +67665,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.FLD_MoxongNganLuong = 100000000000L;
 				SendSystemMessage("行囊金币扩展至1000亿。");
 				SuDungVatPham(num2, num3, 1);
-				初始化气功();
+				InitializeQiGong();
 				break;
 			case 1008002703:
 				base.FLD_MoxongNganLuong = 500000000000L;
 				SendSystemMessage("行囊金币扩展至5000亿。");
 				SuDungVatPham(num2, num3, 1);
-				初始化气功();
+				InitializeQiGong();
 				break;
 			case 1008000812:
 			{
@@ -68222,7 +68222,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				ThuocThemPhongThu = 200;
 				FLD_Thuoc_Them_KhiCong = 2;
 				Config.MartialHonorEnabled = 90;
-				更新武勋效果();
+				UpdateMartialHonorEffects();
 				foreach (Players value49 in World.allConnectedChars.Values)
 				{
 					if (!value49.Client.IsOfflineTraining)
@@ -68274,7 +68274,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						break;
 					}
 					AddTitleMedicine(num5, 时长2);
-					更新武勋效果();
+					UpdateMartialHonorEffects();
 					SuDungVatPham(num2, num3, 1);
 					xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 					return;
@@ -68305,7 +68305,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						break;
 					}
 					AddTitleMedicine(num5, 时长);
-					更新武勋效果();
+					UpdateMartialHonorEffects();
 					SuDungVatPham(num2, num3, 1);
 					xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 					return;
@@ -68733,7 +68733,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					break;
 				}
 				ExtendTitleMedicine(num5, 1.0);
-				更新武勋效果();
+				UpdateMartialHonorEffects();
 				SuDungVatPham(num2, num3, 1);
 				break;
 			case 1008002197:
@@ -83727,7 +83727,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
                 base.UpdateSkillsAndStatus();
                 base.UpdatePlayerData(this);
                 base.升级后的提示(1);
-                base.初始化气功();
+                base.InitializeQiGong();
                 this.Player_Money += 100000;
                 this.UpdateMoneyAndWeight();
                 this.UpdateHealthManaSp();
@@ -83747,7 +83747,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
                 base.UpdateSkillsAndStatus();
                 base.UpdatePlayerData(this);
                 base.升级后的提示(1);
-                base.初始化气功();
+                base.InitializeQiGong();
                 this.Player_Money += 500000;
                 this.UpdateMoneyAndWeight();
                 this.UpdateHealthManaSp();
@@ -83762,7 +83762,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
                 base.UpdateSkillsAndStatus();
                 base.UpdatePlayerData(this);
                 base.升级后的提示(1);
-                base.初始化气功();
+                base.InitializeQiGong();
                 this.Player_Money += 1000000;
                 this.UpdateMoneyAndWeight();
                 this.UpdateHealthManaSp();
@@ -83777,7 +83777,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
                 base.UpdateSkillsAndStatus();
                 base.UpdatePlayerData(this);
                 base.升级后的提示(1);
-                base.初始化气功();
+                base.InitializeQiGong();
                 this.Player_Money += 2000000;
                 this.UpdateMoneyAndWeight();
                 this.UpdateHealthManaSp();
@@ -83792,7 +83792,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
                 base.UpdateSkillsAndStatus();
                 base.UpdatePlayerData(this);
                 base.升级后的提示(1);
-                base.初始化气功();
+                base.InitializeQiGong();
                 this.Player_Money += 3000000;
                 this.UpdateMoneyAndWeight();
                 this.UpdateHealthManaSp();
@@ -83807,7 +83807,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
                 base.UpdateSkillsAndStatus();
                 base.更新人物数据(this);
                 base.升级后的提示(1);
-                base.初始化气功();
+                base.InitializeQiGong();
                 this.Player_Money += 4000000;
                 this.UpdateMoneyAndWeight();
                 this.UpdateHealthManaSp();
@@ -83822,7 +83822,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
                 base.UpdateSkillsAndStatus();
                 base.更新人物数据(this);
                 base.升级后的提示(1);
-                base.初始化气功();
+                base.InitializeQiGong();
                 this.Player_Money += 5000000;
                 this.UpdateMoneyAndWeight();
                 this.UpdateHealthManaSp();
@@ -83837,7 +83837,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
                 base.UpdateSkillsAndStatus();
                 base.更新人物数据(this);
                 base.升级后的提示(1);
-                base.初始化气功();
+                base.InitializeQiGong();
                 this.Player_Money += 6000000;
                 this.UpdateMoneyAndWeight();
                 this.UpdateHealthManaSp();
@@ -83852,7 +83852,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
                 base.UpdateSkillsAndStatus();
                 base.更新人物数据(this);
                 base.升级后的提示(1);
-                base.初始化气功();
+                base.InitializeQiGong();
                 this.Player_Money += 7000000;
                 this.UpdateMoneyAndWeight();
                 this.UpdateHealthManaSp();
@@ -83867,7 +83867,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
                 base.UpdateSkillsAndStatus();
                 base.更新人物数据(this);
                 base.升级后的提示(1);
-                base.初始化气功();
+                base.InitializeQiGong();
                 this.Player_Money += 8000000;
                 this.UpdateMoneyAndWeight();
                 this.UpdateHealthManaSp();
@@ -83882,7 +83882,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
                 base.UpdateSkillsAndStatus();
                 base.更新人物数据(this);
                 base.升级后的提示(1);
-                base.初始化气功();
+                base.InitializeQiGong();
                 this.Player_Money += 9000000;
                 this.UpdateMoneyAndWeight();
                 this.UpdateHealthManaSp();

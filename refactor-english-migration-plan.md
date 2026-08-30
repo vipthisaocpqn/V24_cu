@@ -4342,6 +4342,12 @@ Exit criteria:
 - Compatibility: the Chinese APIs remain one-way `wrapper tương thích`; validation behavior, item payloads, anti-duplication logging, SQL/schema, protocol and Lua/reflection surfaces remain unchanged.
 - Verification: 22 English callers confirmed, wrappers are the only Chinese method occurrences, parameter/body behavior was preserved, and paired `Debug|x86` builds passed with zero errors.
 
+### Batch GS qi-gong and martial-honor caller migration I
+
+- Scope: renamed the implementations to `InitializeQiGong` and `UpdateMartialHonorEffects`, migrating 35 and 24 direct callers respectively across item, login, stat recalculation and honor flows.
+- Compatibility: `初始化气功` and `更新武勋效果` remain one-way `wrapper tương thích`; packet opcodes 27648, item/stat formulas, SQL/schema, protocol and Lua/reflection surfaces remain unchanged.
+- Verification: old caller audit is wrapper-only, comments describe both methods' business purpose, overload/collision/recursion checks passed, and paired `Debug|x86` builds passed with zero errors.
+
 ### Batch GS character-and-warehouse persistence migration I
 
 - Scope: renamed 9 persistence implementations for mentor/student, pet warehouse, spirit-beast warehouse, personal/shared warehouse, membership, online timestamp/status and guild data; migrated 14 direct callers.
