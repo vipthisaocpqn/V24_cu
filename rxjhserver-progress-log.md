@@ -3004,3 +3004,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 ### Entry 0YH - Batch BM
 - Migrated 20 Chinese local alias usages in `HandlePromotionEight` to English parameters.
 - Preserved mission values and packet offsets; scope and collision audits completed.
+
+### Entry 0YI - Batch BN
+- Migrated 20 Chinese local alias usages in `HandlePromotionNine` to English parameters.
+- Preserved mission values and packet offsets; scope and collision audits completed.
