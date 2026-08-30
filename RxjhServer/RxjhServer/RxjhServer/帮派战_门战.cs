@@ -159,7 +159,7 @@ public class 帮派战_门战
 						if (value6.CapDo_NhanVat_TrongBangHoi == 6)
 						{
 							value6.SendSystemMessage("由于没有匹配的帮派无法进行帮战,系统返还" + World.DangKyTranChienMonPhaiCanCash + "元宝。", 6, "帮战提示");
-							value6.检察元宝数据(World.DangKyTranChienMonPhaiCanCash, 1, "帮战");
+						value6.AuditGoldData(World.DangKyTranChienMonPhaiCanCash, 1, "帮战");
 							Form1.WriteLine(88, "返回帮派帮主[" + value6.UserName + "]" + World.DangKyTranChienMonPhaiCanCash + "元宝");
 						}
 						else

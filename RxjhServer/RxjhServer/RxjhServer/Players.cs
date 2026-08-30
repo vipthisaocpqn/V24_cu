@@ -71734,7 +71734,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if (int.Parse(array4[1]) != 0 && base.FLD_xXPIONT != World.帐号总元宝上限)
 				{
-					检察元宝数据(int.Parse(array4[1]), 1, "仙魔");
+					AuditGoldData(int.Parse(array4[1]), 1, "仙魔");
 				}
 				if ((long)int.Parse(array4[2]) != 0)
 				{
@@ -71789,7 +71789,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if (int.Parse(array10[1]) != 0 && base.FLD_xXPIONT != World.帐号总元宝上限)
 				{
-					检察元宝数据(int.Parse(array10[1]), 1, "门战");
+					AuditGoldData(int.Parse(array10[1]), 1, "门战");
 				}
 				if ((long)int.Parse(array10[2]) != 0)
 				{
@@ -71844,7 +71844,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if (int.Parse(array5[1]) != 0 && base.FLD_xXPIONT != World.帐号总元宝上限)
 				{
-					检察元宝数据(int.Parse(array5[1]), 1, "势力战");
+					AuditGoldData(int.Parse(array5[1]), 1, "势力战");
 				}
 				if ((long)int.Parse(array5[2]) != 0)
 				{
@@ -71899,7 +71899,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if (int.Parse(array7[1]) != 0 && base.FLD_xXPIONT != World.帐号总元宝上限)
 				{
-					检察元宝数据(int.Parse(array7[1]), 1, "势力战");
+					AuditGoldData(int.Parse(array7[1]), 1, "势力战");
 				}
 				if ((long)int.Parse(array7[2]) != 0)
 				{
@@ -71954,7 +71954,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if (int.Parse(array6[1]) != 0 && base.FLD_xXPIONT != World.帐号总元宝上限)
 				{
-					检察元宝数据(int.Parse(array6[1]), 1, "势力战");
+					AuditGoldData(int.Parse(array6[1]), 1, "势力战");
 				}
 				if ((long)int.Parse(array6[2]) != 0)
 				{
@@ -72009,7 +72009,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if (int.Parse(array3[1]) != 0 && base.FLD_xXPIONT != World.帐号总元宝上限)
 				{
-					检察元宝数据(int.Parse(array3[1]), 1, "极限比武");
+					AuditGoldData(int.Parse(array3[1]), 1, "极限比武");
 				}
 				if ((long)int.Parse(array3[2]) != 0)
 				{
@@ -72064,7 +72064,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if (int.Parse(array[1]) != 0 && base.FLD_xXPIONT != World.帐号总元宝上限)
 				{
-					检察元宝数据(int.Parse(array[1]), 1, "极限比武");
+					AuditGoldData(int.Parse(array[1]), 1, "极限比武");
 				}
 				if ((long)int.Parse(array[2]) != 0)
 				{
@@ -72628,7 +72628,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					SendSystemMessage("元宝不够了，加锁一件装备需要" + World.装备加锁消耗元宝 + "个元宝。");
 					break;
 				}
-				检察元宝数据(World.装备加锁消耗元宝 * num2, 0, "加锁");
+				AuditGoldData(World.装备加锁消耗元宝 * num2, 0, "加锁");
 				xxjhClass.RecordTreasureShopTransaction(base.Userid, base.UserName, 0.0, "加锁装备消耗", 1, World.装备加锁消耗元宝 * num2, World.MaPhanKhu);
 			}
 			for (int i = 0; i < num2; i++)
@@ -72656,7 +72656,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				SendSystemMessage("元宝不够了，解锁一件装备需要" + World.装备解锁消耗元宝 + "个元宝。");
 				break;
 			}
-			检察元宝数据(World.装备解锁消耗元宝 * num2, 0, "解锁");
+			AuditGoldData(World.装备解锁消耗元宝 * num2, 0, "解锁");
 			xxjhClass.RecordTreasureShopTransaction(base.Userid, base.UserName, 0.0, "解锁装备消耗", 1, World.装备解锁消耗元宝 * num2, World.MaPhanKhu);
 			packetData = data;
 			packetLength = num2;
@@ -75229,7 +75229,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	public void 增加属性(int 积分, int 武勋)
 	{
 		武勋加减(武勋, 1, "血战");
-		检察元宝数据(积分, 1, "血战");
+		AuditGoldData(积分, 1, "血战");
 		CalculateCharacterBaseData();
 		UpdateSkillsAndStatus();
 		UpdateHealthManaSp();
@@ -76817,7 +76817,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					players.师徒请求接受(513, base.UserName);
 					return;
 				}
-				players.检察元宝数据(World.SoLuongYeuCauDeNhanSuPhu, 0, "拜师收徒");
+				players.AuditGoldData(World.SoLuongYeuCauDeNhanSuPhu, 0, "拜师收徒");
 				break;
 			case 1:
 				if (players.FLD_xXPIONTX < World.SoLuongYeuCauDeNhanSuPhu)
@@ -78347,7 +78347,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					break;
 				case 1:
 					QueryCashShopCurrency();
-					检察元宝数据(World.SoLuongThuongChuyenSinh, 1, "转生");
+					AuditGoldData(World.SoLuongThuongChuyenSinh, 1, "转生");
 					SendSystemMessage("转生成功,系统赠送您" + World.SoLuongThuongChuyenSinh + "个元宝！", 10, "转生提示");
 					LuuDuLieuCash();
 					break;
@@ -78384,7 +78384,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if (num4 > 0)
 				{
-					检察元宝数据(num4, 0, "转生");
+					AuditGoldData(num4, 0, "转生");
 					LuuDuLieuCash();
 				}
 				while (num3 < 13)
@@ -83622,7 +83622,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					return;
 				}
-				检察元宝数据(num2, 0, "新百宝阁");
+				AuditGoldData(num2, 0, "新百宝阁");
 				if (World.BatTatTinhNangDoiCashSangDiem == 1)
 				{
 					检察钻石数据(num2, 1, "新百宝阁");
@@ -83695,7 +83695,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					break;
 				}
-				检察元宝数据(fLD_SALE_PxICE, 0, "新百宝阁");
+				AuditGoldData(fLD_SALE_PxICE, 0, "新百宝阁");
 				if (World.BatTatTinhNangDoiCashSangDiem == 1)
 				{
 					检察钻石数据(fLD_SALE_PxICE, 1, "新百宝阁");

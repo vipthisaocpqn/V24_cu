@@ -4629,3 +4629,9 @@ Exit criteria:
 - Scope: migrated 20 additional gameplay and GM callers to `AuditGoldData`; the protected script/database entry points remain unchanged.
 - Compatibility: `检察元宝数据` remains a one-way `wrapper tương thích`; gold values, operation types, source strings and persistence behavior are unchanged.
 - Verification: legacy inventory is 49 total including protected/comment/wrapper occurrences; paired builds and symbol audits passed.
+
+### GS gold-operation caller migration IV
+
+- Scope: migrated the final 18 runtime gold-operation callers across betting, recharge, guild war, Lucky, guessing, and equipment workflows.
+- Compatibility: only the Chinese compatibility wrapper, the protected ScriptClass call, and documentation references remain; no SQL/schema, stored procedure, protocol, packet or Lua export changed.
+- Verification: paired `Debug|x86` builds passed and legacy inventory is 6 total, with runtime caller inventory clear.

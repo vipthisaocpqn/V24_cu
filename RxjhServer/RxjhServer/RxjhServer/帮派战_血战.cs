@@ -185,7 +185,7 @@ public class 帮派战_血战
 					{
 						if (value.CapDo_NhanVat_TrongBangHoi == 6)
 						{
-							value.检察元宝数据(100, 1, "血战");
+							value.AuditGoldData(100, 1, "血战");
 							value.Player_Money += 90000000L;
 							xxjhClass.帮战赌注删除(value.Userid, value.UserName, 帮战主方.申请帮派ID, 1);
 							value.UpdateMoneyAndWeight();
@@ -251,7 +251,7 @@ public class 帮派战_血战
 					{
 						if (value4.CapDo_NhanVat_TrongBangHoi == 6)
 						{
-							value4.检察元宝数据(100, 1, "血战");
+							value4.AuditGoldData(100, 1, "血战");
 							value4.Player_Money += 90000000L;
 							xxjhClass.帮战赌注删除(value4.Userid, value4.UserName, 帮战客方.申请帮派ID, 1);
 							value4.UpdateMoneyAndWeight();
@@ -277,7 +277,7 @@ public class 帮派战_血战
 					{
 						if (value5.CapDo_NhanVat_TrongBangHoi == 6)
 						{
-							value5.检察元宝数据(50, 1, "血战");
+							value5.AuditGoldData(50, 1, "血战");
 							value5.Player_Money += 45000000L;
 							xxjhClass.帮战赌注删除(value5.Userid, value5.UserName, 帮战主方.申请帮派ID, 0);
 							value5.UpdateMoneyAndWeight();
@@ -300,7 +300,7 @@ public class 帮派战_血战
 					{
 						if (value6.CapDo_NhanVat_TrongBangHoi == 6)
 						{
-							value6.检察元宝数据(50, 1, "血战");
+							value6.AuditGoldData(50, 1, "血战");
 							value6.Player_Money += 45000000L;
 							xxjhClass.帮战赌注删除(value6.Userid, value6.UserName, 帮战客方.申请帮派ID, 0);
 							value6.UpdateMoneyAndWeight();

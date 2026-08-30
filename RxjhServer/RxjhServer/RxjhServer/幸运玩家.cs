@@ -113,7 +113,7 @@ public class 幸运玩家 : IDisposable
 			string[] array = World.幸运奖奖励.Split(';');
 			string[] array2 = World.幸运奖奖励单件物品.Split(';');
 			int num = players.GetInventoryEmptySlot(players);
-			players.检察元宝数据(int.Parse(array[0]), 1, "Lucky");
+			players.AuditGoldData(int.Parse(array[0]), 1, "Lucky");
 			if (num != -1)
 			{
 				players.AddItemWithAttributes(int.Parse(array2[0]), num, int.Parse(array2[1]), int.Parse(array2[2]), int.Parse(array2[3]), int.Parse(array2[4]), int.Parse(array2[5]), int.Parse(array2[6]), int.Parse(array2[7]), int.Parse(array2[8]), int.Parse(array2[9]), int.Parse(array2[10]), int.Parse(array2[11]));

@@ -90,7 +90,7 @@ public class 猜拳系统 : IDisposable
 				{
 					if (value2.ChoiOanTuTi == "石头")
 					{
-						value2.检察元宝数据(value2.CashOanTuTi * World.HeSoNhanCashCuaOanTuTi, 1, "猜拳");
+						value2.AuditGoldData(value2.CashOanTuTi * World.HeSoNhanCashCuaOanTuTi, 1, "猜拳");
 						value2.SendSystemMessage("恭喜你猜拳赢了,获得" + value2.CashOanTuTi * World.HeSoNhanCashCuaOanTuTi + "元宝", 3, "猜拳");
 						World.BroadcastSystemNotice("恭喜玩家≮" + value2.UserName + "≯石头剪刀布赢了,获得[" + value2.CashOanTuTi * World.HeSoNhanCashCuaOanTuTi + "]元宝", 10, "猜拳");
 						value2.ChoiOanTuTi = string.Empty;
@@ -100,7 +100,7 @@ public class 猜拳系统 : IDisposable
 				{
 					if (value2.ChoiOanTuTi == "剪刀")
 					{
-						value2.检察元宝数据(value2.CashOanTuTi * World.HeSoNhanCashCuaOanTuTi, 1, "猜拳");
+						value2.AuditGoldData(value2.CashOanTuTi * World.HeSoNhanCashCuaOanTuTi, 1, "猜拳");
 						value2.SendSystemMessage("恭喜你猜拳赢了,获得" + value2.CashOanTuTi * World.HeSoNhanCashCuaOanTuTi + "元宝", 3, "猜拳");
 						World.BroadcastSystemNotice("恭喜玩家≮" + value2.UserName + "≯石头剪刀布赢了,获得[" + value2.CashOanTuTi * World.HeSoNhanCashCuaOanTuTi + "]元宝", 10, "猜拳");
 						value2.ChoiOanTuTi = string.Empty;
@@ -108,7 +108,7 @@ public class 猜拳系统 : IDisposable
 				}
 				else if (num3 == World.布总元宝数 && value2.ChoiOanTuTi == "布")
 				{
-					value2.检察元宝数据(value2.CashOanTuTi * World.HeSoNhanCashCuaOanTuTi, 1, "猜拳");
+					value2.AuditGoldData(value2.CashOanTuTi * World.HeSoNhanCashCuaOanTuTi, 1, "猜拳");
 					value2.SendSystemMessage("恭喜你猜拳赢了,获得" + value2.CashOanTuTi * World.HeSoNhanCashCuaOanTuTi + "元宝", 3, "猜拳");
 					World.BroadcastSystemNotice("恭喜玩家≮" + value2.UserName + "≯石头剪刀布赢了,获得[" + value2.CashOanTuTi * World.HeSoNhanCashCuaOanTuTi + "]元宝", 10, "猜拳");
 					value2.ChoiOanTuTi = string.Empty;

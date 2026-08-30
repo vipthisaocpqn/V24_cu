@@ -2559,13 +2559,13 @@ public class World
                         {
                             if (value2.DatCuocChanLe == "双")
                             {
-                                value2.检察元宝数据(num4, 1, "下注");
+                                value2.AuditGoldData(num4, 1, "下注");
                                 value2.SendSystemMessage("恭喜你，这回出的是【双】数。", 13, "系统提示");
                                 xxjhClass.RecordTreasureShopTransaction(value2.Userid, value2.UserName, 0.0, "押注赢", 1, num4, MaPhanKhu);
                             }
                             else
                             {
-                                value2.检察元宝数据(SoLuongCuocMaNguoiChoiDuocPhep, 0, "下注");
+                                value2.AuditGoldData(SoLuongCuocMaNguoiChoiDuocPhep, 0, "下注");
                                 value2.SendSystemMessage("手气真差，这回出的是【双】数。", 13, "系统提示");
                                 xxjhClass.RecordTreasureShopTransaction(value2.Userid, value2.UserName, 0.0, "押注输", 1, SoLuongCuocMaNguoiChoiDuocPhep, MaPhanKhu);
                             }
@@ -2584,7 +2584,7 @@ public class World
                         {
                             if (value3.DatCuocChanLe == "双")
                             {
-                                value3.检察元宝数据((int)((double)SoLuongCuocMaNguoiChoiDuocPhep * TyLeHoaHongCuaSan), 0, "下注");
+                                value3.AuditGoldData((int)((double)SoLuongCuocMaNguoiChoiDuocPhep * TyLeHoaHongCuaSan), 0, "下注");
                                 value3.SendSystemMessage("由于本场无人压【单】数,系统将扣除压【双】数玩家手续费" + (int)((double)SoLuongCuocMaNguoiChoiDuocPhep * TyLeHoaHongCuaSan) + "元宝！", 13, "系统提示");
                                 xxjhClass.RecordTreasureShopTransaction(value3.Userid, value3.UserName, 0.0, "押注手续费", 1, (int)((double)SoLuongCuocMaNguoiChoiDuocPhep * TyLeHoaHongCuaSan), MaPhanKhu);
                             }
@@ -2603,7 +2603,7 @@ public class World
                         {
                             if (value4.DatCuocChanLe == "单")
                             {
-                                value4.检察元宝数据(SoLuongCuocMaNguoiChoiDuocPhep, 0, "下注");
+                                value4.AuditGoldData(SoLuongCuocMaNguoiChoiDuocPhep, 0, "下注");
                                 value4.SendSystemMessage("手气真差,这回出的是【双】数。", 13, "系统提示");
                                 xxjhClass.RecordTreasureShopTransaction(value4.Userid, value4.UserName, 0.0, "押注输", 1, SoLuongCuocMaNguoiChoiDuocPhep, MaPhanKhu);
                             }
@@ -2624,13 +2624,13 @@ public class World
                     {
                         if (value5.DatCuocChanLe == "单")
                         {
-                            value5.检察元宝数据(num5, 1, "下注");
+                            value5.AuditGoldData(num5, 1, "下注");
                             value5.SendSystemMessage("恭喜你，这回出的是【单】数。", 13, "系统提示");
                             xxjhClass.RecordTreasureShopTransaction(value5.Userid, value5.UserName, 0.0, "押注赢", 1, num5, MaPhanKhu);
                         }
                         else
                         {
-                            value5.检察元宝数据(SoLuongCuocMaNguoiChoiDuocPhep, 0, "下注");
+                            value5.AuditGoldData(SoLuongCuocMaNguoiChoiDuocPhep, 0, "下注");
                             value5.SendSystemMessage("手气真差，这回出的是【单】数。", 13, "系统提示");
                             xxjhClass.RecordTreasureShopTransaction(value5.Userid, value5.UserName, 0.0, "押注输", 1, SoLuongCuocMaNguoiChoiDuocPhep, MaPhanKhu);
                         }
@@ -2649,7 +2649,7 @@ public class World
                     {
                         if (value6.DatCuocChanLe == "单")
                         {
-                            value6.检察元宝数据((int)((double)SoLuongCuocMaNguoiChoiDuocPhep * TyLeHoaHongCuaSan), 0, "下注");
+                            value6.AuditGoldData((int)((double)SoLuongCuocMaNguoiChoiDuocPhep * TyLeHoaHongCuaSan), 0, "下注");
                             value6.SendSystemMessage("由于本场无人压【双】数,系统将扣除压【单】数玩家手续费" + (int)((double)SoLuongCuocMaNguoiChoiDuocPhep * TyLeHoaHongCuaSan) + "元宝。", 13, "系统提示");
                             xxjhClass.RecordTreasureShopTransaction(value6.Userid, value6.UserName, 0.0, "押注手续费", 1, (int)((double)SoLuongCuocMaNguoiChoiDuocPhep * TyLeHoaHongCuaSan), MaPhanKhu);
                         }
@@ -2668,7 +2668,7 @@ public class World
                     {
                         if (value7.DatCuocChanLe == "双")
                         {
-                            value7.检察元宝数据(SoLuongCuocMaNguoiChoiDuocPhep, 0, "下注");
+                            value7.AuditGoldData(SoLuongCuocMaNguoiChoiDuocPhep, 0, "下注");
                             value7.SendSystemMessage("手气真差，这回出的是【单】数。", 13, "系统提示");
                             xxjhClass.RecordTreasureShopTransaction(value7.Userid, value7.UserName, 0.0, "押注输", 1, SoLuongCuocMaNguoiChoiDuocPhep, MaPhanKhu);
                         }
@@ -10627,7 +10627,7 @@ public class World
                         var oldCash = players.FLD_xXPIONT;
                         DBA.ExeSqlCommand(string.Format("DELETE TBL_ADDCASH WHExE account='{0}'", players.Userid), "rxjhaccount");
                         players.SendSystemMessage("Cash hiêòn taòi: " + player.FLD_xXPIONT + " @CASH", 7, "" + DateTime.Now.Hour + ":" + DateTime.Now.Minute + "");
-                        players.检察元宝数据(Cash, 1, "充值");
+                        players.AuditGoldData(Cash, 1, "充值");
                         //player.Check_cash_co_bug_khong += cash;
                         players.SendSystemMessage("Baòn výÌa nhâòn ðýõòc " + Cash + " @CASH týÌ Naòp theÒ", 7, "" + DateTime.Now.Hour + ":" + DateTime.Now.Minute + "");
                         players.SendSystemMessage("Baòn ðang sõÒ hýÞu: " + players.FLD_xXPIONT + " @CASH", 7, "" + DateTime.Now.Hour + ":" + DateTime.Now.Minute + "");

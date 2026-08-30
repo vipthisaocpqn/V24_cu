@@ -2983,3 +2983,4 @@ Purpose: line-level audit trail for every meaningful planning, environment, and 
 - GS gold-operation caller migration I: moved the implementation to English `AuditGoldData(...)` with Vietnamese business comment and migrated 20 callers; Chinese wrapper, parameter order, stored procedure and database contracts unchanged.
 - GS gold-operation caller migration II: changed 20 additional `Players.cs` gold-operation callers to `AuditGoldData`; preserved the Chinese wrapper, stored procedure, SQL/schema, packet and protocol contracts.
 - GS gold-operation caller migration III: changed 20 additional gameplay/GM callers to `AuditGoldData`; preserved source strings, operation values, persistence behavior, wrapper and script/database contracts.
+- GS gold-operation caller migration IV: changed the final 18 runtime gold-operation callers to `AuditGoldData`; preserved wrapper, ScriptClass, SQL/schema, stored procedure, packet and protocol contracts.
