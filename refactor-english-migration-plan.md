@@ -6490,6 +6490,11 @@ Exit criteria:
 - Scope: normalized English parameter names across 27 Players client notification, guild-war, countdown, enhancement-news and emote APIs.
 - Compatibility: Chinese method names, argument order, packet payloads/opcodes and Lua/API surfaces are unchanged.
 - Verification: audited caller residue, wrapper direction, overload/collision safety, packet offsets and paired builds.
+
+## Batch CE: GS gameplay, combat and warehouse parameter normalization
+- Scope: normalized English parameter names across 20 GS gameplay, combat, pet, warehouse and item APIs while preserving legacy internal flow.
+- Compatibility: Chinese compatibility entry points, argument order, packet payloads/opcodes, SQL/schema and Lua/API surfaces are unchanged.
+- Verification: audited wrapper direction, recursion, overload/collision safety, caller residue and paired GS/LS Debug|x86 builds.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.

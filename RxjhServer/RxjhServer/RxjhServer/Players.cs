@@ -4799,27 +4799,27 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	public void LearnNewQigong(int qigongPosition, int type) { LearnNewQigongCore(qigongPosition, type); }
 
 	// Nghiệp vụ: thực hiện lõi học khí công mới và cập nhật trạng thái kỹ năng.
-	private void LearnNewQigongCore(int 气功位置, int type)
+	private void LearnNewQigongCore(int qigongPosition, int type)
 	{
 		if (type == 0)
 		{
-			if (BitConverter.ToInt16(KhiCong[气功位置].气功_byte, 0) == 255)
+			if (BitConverter.ToInt16(KhiCong[qigongPosition].气功_byte, 0) == 255)
 			{
-				KhiCong[气功位置] = new LoaiKhiCong(new byte[2]);
-				KhiCong[气功位置].气功ID = GetQiGongId(气功位置, base.Player_Job);
+				KhiCong[qigongPosition] = new LoaiKhiCong(new byte[2]);
+				KhiCong[qigongPosition].气功ID = GetQiGongId(qigongPosition, base.Player_Job);
 				UpdateSkillsAndStatus();
 			}
 		}
 		else
 		{
-			KhiCong[气功位置] = new LoaiKhiCong(new byte[2]);
-			KhiCong[气功位置].气功ID = GetQiGongId(气功位置, base.Player_Job);
+			KhiCong[qigongPosition] = new LoaiKhiCong(new byte[2]);
+			KhiCong[qigongPosition].气功ID = GetQiGongId(qigongPosition, base.Player_Job);
 			UpdateSkillsAndStatus();
 		}
 	}
 
 	// wrapper tương thích cho API học khí công mới legacy.
-	public void 新学气功(int 气功位置, int type) => LearnNewQigongCore(气功位置, type);
+	public void 新学气功(int qigongPosition, int type) => LearnNewQigongCore(qigongPosition, type);
 
 	// Xử lý packet di chuyển theo nhiệm vụ.
 	// Nghiệp vụ: xử lý packet di chuyển trong luồng nhiệm vụ.
@@ -6953,9 +6953,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	}
 
 	// wrapper tương thích cho API đọc giai đoạn nhiệm vụ legacy.
-	public int Get任务阶段(int 任务ID)
+	public int Get任务阶段(int questId)
 	{
-		return GetQuestStage(任务ID);
+		return GetQuestStage(questId);
 	}
 
 	// Gửi prompt tiến độ nhiệm vụ tới client.
@@ -10382,8 +10382,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	}
 
 	// Tạo vật phẩm chế tạo thành công và ghi vào ô trống trong hành trang.
-	public void CreateCraftedItem(CraftingItemRecipe 物品, int 空位)
+	public void CreateCraftedItem(CraftingItemRecipe item, int emptySlot)
 	{
+		CraftingItemRecipe 物品 = item; int 空位 = emptySlot;
 		try
 		{
 			byte[] bytes = BitConverter.GetBytes(xxjhClass.GetDBItmeId());
@@ -12058,7 +12059,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	}
 
 	// Tính tổng công kích và sinh lực của nhóm đối với mục tiêu NPC.
-	public int CalculatePartyTotalAttackHealth(NpcClass npcTemp, int 组队ID)
+	public int CalculatePartyTotalAttackHealth(NpcClass npcTemp, int partyId)
 	{
 		int num = 0;
 		try
@@ -12075,7 +12076,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					if (playGjClass != null)
 					{
 						Players players = 得到人物数据(playGjClass.攻击全服ID);
-						if (players != null && players.组队id == 组队ID && !players.PlayerDeath && players.HP_NhanVat > 0 && players.IsNpcWithinRange(700, npcTemp))
+						if (players != null && players.组队id == partyId && !players.PlayerDeath && players.HP_NhanVat > 0 && players.IsNpcWithinRange(700, npcTemp))
 						{
 							num += playGjClass.攻击血量;
 						}
@@ -16294,12 +16295,12 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	}
 
 	// Tạo số ngẫu nhiên trong khoảng phục vụ các phép tính gameplay.
-	public int GetRandomNumber(int 数1, int 数2)
+	public int GetRandomNumber(int minimum, int maximum)
 	{
 		byte[] value = Guid.NewGuid().ToByteArray();
 		int seed = BitConverter.ToInt32(value, 0);
 		Random random = new Random(seed);
-		return random.Next(数1, 数2);
+		return random.Next(minimum, maximum);
 	}
 
 	// wrapper tương thích cho caller legacy tạo số ngẫu nhiên.
@@ -42277,8 +42278,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	}
 
 	// Nghiệp vụ: xử lý đòn đánh kỹ năng lên mục tiêu người chơi theo tọa độ packet.
-	public void HandlePlayerSkillAttackCore(int 武功ID, int 人物ID, byte[] xxjh__X, byte[] xxjh__Y, byte[] xxjh__Z)
+	public void HandlePlayerSkillAttackCore(int skillId, int characterId, byte[] xxjh__X, byte[] xxjh__Y, byte[] xxjh__Z)
 	{
+		int 武功ID = skillId; int 人物ID = characterId;
 		int num = 0;
 		try
 		{
@@ -42622,8 +42624,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	}
 
 	// Nghiệp vụ: thực hiện đòn đánh vật lý lên quái vật theo ID mục tiêu.
-	public void ProcessMonsterPhysicalAttack(int 人物ID)
+	public void ProcessMonsterPhysicalAttack(int characterId)
 	{
+		int 人物ID = characterId;
 		int num = 0;
 		try
 		{
@@ -45333,8 +45336,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	}
 
 	// Nghiệp vụ: thực hiện đòn đánh kỹ năng lên quái vật theo mã võ công và mục tiêu.
-	public void ProcessMonsterSkillAttack(int 武功ID, int 人物ID)
+	public void ProcessMonsterSkillAttack(int skillId, int characterId)
 	{
+		int 武功ID = skillId; int 人物ID = characterId;
 		int num = 0;
 		try
 		{
@@ -52550,8 +52554,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	}
 
 	// Kiểm tra vật phẩm còn trong thời gian khóa sau giao dịch hay không.
-	public bool IsTradeItemLocked(long qjid, ref LoaiVatPham 物品)
+	public bool IsTradeItemLocked(long qjid, ref LoaiVatPham item)
 	{
+		LoaiVatPham 物品 = item;
 		if (物品.FLD_道具锁时间 == base.FLD_ThoiGianKhoaDaoCu)
 		{
 			DateTime value = xxjhClass.GetItemLastTradeTime(qjid);
@@ -52565,8 +52570,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	}
 
 	// Kiểm tra vật phẩm có thuộc nhóm cần khóa theo loại và cấp cường hóa hay không.
-	public bool IsItemJobLocked(int xESIDE2, int 强化数, int 其他锁定)
+	public bool IsItemJobLocked(int xESIDE2, int enhancementCount, int otherLock)
 	{
+		int 强化数 = enhancementCount; int 其他锁定 = otherLock;
 		switch (xESIDE2)
 		{
 		case 1:
@@ -56270,8 +56276,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	}
 
 	// Kiểm tra vật phẩm thuộc nhóm linh thú hợp lệ trong hành trang.
-	public bool CheckPetSpiritItem(Players players_0, int int_75, int 物品编号)
+	public bool CheckPetSpiritItem(Players players_0, int int_75, int itemId)
 	{
+		int 物品编号 = itemId;
 		if (!World.Itme.TryGetValue(物品编号, out var value))
 		{
 			return true;
@@ -56294,8 +56301,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	}
 
 	// Kiểm tra vật phẩm có thuộc nhóm linh sủng hay không.
-	public bool CheckPetItem(Players players_0, int int_75, int 物品编号)
+	public bool CheckPetItem(Players players_0, int int_75, int itemId)
 	{
+		int 物品编号 = itemId;
 		if (!World.Itme.TryGetValue(物品编号, out var value))
 		{
 			return true;
@@ -56318,8 +56326,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	}
 
 	// Kiểm tra vật phẩm có thuộc nhóm linh thú hay không.
-	public bool CheckSpiritBeastItem(Players players_0, int int_75, int 物品编号)
+	public bool CheckSpiritBeastItem(Players players_0, int int_75, int itemId)
 	{
+		int 物品编号 = itemId;
 		if (!World.Itme.TryGetValue(物品编号, out var value))
 		{
 			return true;
@@ -56675,8 +56684,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	}
 
 	// Gửi cập nhật số tiền và loại giao dịch kho tới client.
-	public void UpdateWarehouseMoney(int 物品ID, long 数量, int cklx, int 仓库类型)
+	public void UpdateWarehouseMoney(int itemId, long quantity, int cklx, int warehouseType)
 	{
+		int 物品ID = itemId; long 数量 = quantity; int 仓库类型 = warehouseType;
 		byte[] array = Converter.hexStringToByte("AA557E00560395007800030000000300000000943577000000006E0000000000000000000000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055AA");
 		Buffer.BlockCopy(BitConverter.GetBytes(仓库类型), 0, array, 10, 1);
 		Buffer.BlockCopy(BitConverter.GetBytes(仓库类型), 0, array, 14, 1);
@@ -56705,8 +56715,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
 	// wrapper tương thích: giữ handler Chinese thao tác vật phẩm trong kho trong thời gian tách Core.
 	// Thực hiện thao tác vật phẩm trong kho và cập nhật phí liên quan.
-	public void ProcessWarehouseItemOperation(int packetId, int 操作类型, int 物品ID, long 物品数量, LoaiVatPham 物品, int 位置, int 费用)
+	public void ProcessWarehouseItemOperation(int packetId, int operationType, int itemId, long itemQuantity, LoaiVatPham item, int slot, int cost)
 	{
+		int 操作类型 = operationType; int 物品ID = itemId; long 物品数量 = itemQuantity; LoaiVatPham 物品 = item; int 位置 = slot; int 费用 = cost;
 		using 发包类 发包类 = new 发包类();
 		发包类.Write4(操作类型);
 		发包类.Write4(操作类型);
@@ -56754,8 +56765,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	}
 
 	// Lấy vật phẩm từ kho vào hành trang hoặc ô trang bị, đồng thời cập nhật phí và trọng lượng.
-	public void AddItemFromWarehouse(int 物品ID, int 位置, long 数量, int 包位置, int 仓库类型, int 费用)
+	public void AddItemFromWarehouse(int itemId, int slot, long quantity, int bagSlot, int warehouseType, int cost)
 	{
+		int 物品ID = itemId; int 位置 = slot; long 数量 = quantity; int 包位置 = bagSlot; int 仓库类型 = warehouseType; int 费用 = cost;
 		try
 		{
 			if (物品ID == 2000000000)
@@ -57047,8 +57059,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	public void 仓库_装备栏加物品(int itemId, int position, long quantity, int packagePosition, int warehouseType, int fee) => AddItemFromWarehouse(itemId, position, quantity, packagePosition, warehouseType, fee);
 
 	// Xóa vật phẩm khỏi hành trang hoặc kho theo số lượng và loại kho.
-	public void RemoveItemFromWarehouse(int 物品ID, int 位置, long 数量, int 仓库位置, int 仓库类型)
+	public void RemoveItemFromWarehouse(int itemId, int slot, long quantity, int warehouseSlot, int warehouseType)
 	{
+		int 物品ID = itemId; int 位置 = slot; long 数量 = quantity; int 仓库位置 = warehouseSlot; int 仓库类型 = warehouseType;
 		try
 		{
 			if (物品ID == 2000000000)
@@ -58358,8 +58371,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	}
 
 	// Tạo vật phẩm có trạng thái khóa trong hành trang và gửi dữ liệu cập nhật cho client.
-	public void AddBoundItem(byte[] 物品全局ID, byte[] 物品ID, int 位置, byte[] 数量, byte[] 物品属性, bool 绑定)
+	public void AddBoundItem(byte[] globalItemId, byte[] itemId, int slot, byte[] quantity, byte[] itemAttributes, bool isBound)
 	{
+		byte[] 物品全局ID = globalItemId; byte[] 物品ID = itemId; int 位置 = slot; byte[] 数量 = quantity; byte[] 物品属性 = itemAttributes; bool 绑定 = isBound;
 		try
 		{
 			if (!World.Itme.TryGetValue(BitConverter.ToInt32(物品ID, 0), out var value))
@@ -58423,8 +58437,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	public void 增加物品带绑定(byte[] 物品全局ID, byte[] 物品ID, int 位置, byte[] 数量, byte[] 物品属性, bool 绑定) => AddBoundItem(物品全局ID, 物品ID, 位置, 数量, 物品属性, 绑定);
 
 	// Tạo vật phẩm có trạng thái khóa trong kho cá nhân mà không đổi dữ liệu lưu trữ.
-	public void AddBoundItemToPersonalWarehouse(byte[] 物品全局ID, byte[] 物品ID, int 位置, byte[] 数量, byte[] 物品属性, bool 绑定)
+	public void AddBoundItemToPersonalWarehouse(byte[] globalItemId, byte[] itemId, int slot, byte[] quantity, byte[] itemAttributes, bool isBound)
 	{
+		byte[] 物品全局ID = globalItemId; byte[] 物品ID = itemId; int 位置 = slot; byte[] 数量 = quantity; byte[] 物品属性 = itemAttributes; bool 绑定 = isBound;
 		try
 		{
 			if (!World.Itme.TryGetValue(BitConverter.ToInt32(物品ID, 0), out var value))
@@ -58483,8 +58498,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	public void 增加物品带绑定个人仓库(byte[] 物品全局ID, byte[] 物品ID, int 位置, byte[] 数量, byte[] 物品属性, bool 绑定) => AddBoundItemToPersonalWarehouse(物品全局ID, 物品ID, 位置, 数量, 物品属性, 绑定);
 
 	// Tạo vật phẩm có trạng thái khóa trong kho dùng chung của tài khoản.
-	public void AddBoundItemToSharedWarehouse(byte[] 物品全局ID, byte[] 物品ID, int 位置, byte[] 数量, byte[] 物品属性, bool 绑定)
+	public void AddBoundItemToSharedWarehouse(byte[] globalItemId, byte[] itemId, int slot, byte[] quantity, byte[] itemAttributes, bool isBound)
 	{
+		byte[] 物品全局ID = globalItemId; byte[] 物品ID = itemId; int 位置 = slot; byte[] 数量 = quantity; byte[] 物品属性 = itemAttributes; bool 绑定 = isBound;
 		try
 		{
 			if (!World.Itme.TryGetValue(BitConverter.ToInt32(物品ID, 0), out var value))
@@ -58694,8 +58710,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	}
 
 	// Tạo vật phẩm mới với thuộc tính, linh hồn, trạng thái khóa và thời hạn sử dụng.
-	public void AddItemWithAttributes(int 物品ID, int 位置, int 数量, int 物品属性0, int 物品属性1, int 物品属性2, int 物品属性3, int 物品属性4, int 初级附魂, int 中级附魂, int 进化, int 绑定, int 使用天数)
+	public void AddItemWithAttributes(int itemId, int slot, int quantity, int itemAttribute0, int itemAttribute1, int itemAttribute2, int itemAttribute3, int itemAttribute4, int basicSoul, int intermediateSoul, int evolutionLevel, int isBound, int usageDays)
 	{
+		int 物品ID = itemId; int 位置 = slot; int 数量 = quantity; int 物品属性0 = itemAttribute0; int 物品属性1 = itemAttribute1; int 物品属性2 = itemAttribute2; int 物品属性3 = itemAttribute3; int 物品属性4 = itemAttribute4; int 初级附魂 = basicSoul; int 中级附魂 = intermediateSoul; int 进化 = evolutionLevel; int 绑定 = isBound; int 使用天数 = usageDays;
 		try
 		{
 			if (!World.Itme.TryGetValue(物品ID, out var value))
