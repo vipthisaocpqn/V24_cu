@@ -87,7 +87,7 @@ namespace loginServer
 				Graphics graphics = e.Graphics;
 				graphics.SmoothingMode = SmoothingMode.AntiAlias;
 				graphics.PixelOffsetMode = PixelOffsetMode.None;
-				string s = "连接:" + World.ConnectLst.Count + "  主Socket:" + World.MainSocketEnabled + "  服务器数量:" + World.ServerLst.Count + "  在线玩家:" + World.Players.Count + "  登陆列队:" + World.Connect.Count + "  狮子列队:" + World.狮子吼List.Count;
+				string s = "连接:" + World.ConnectLst.Count + "  主Socket:" + World.MainSocketEnabled + "  服务器数量:" + World.ServerLst.Count + "  在线玩家:" + World.Players.Count + "  登陆列队:" + World.Connect.Count + "  狮子列队:" + World.LionRoarQueue.Count;
 				graphics.DrawString(s, Control.DefaultFont, Brushes.Black, new Point(50, 5));
 				int num = 0;
 				foreach (TxtClass item in txt)

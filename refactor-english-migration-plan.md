@@ -4389,3 +4389,9 @@ Exit criteria:
 - Scope: migrated six `userlist.cs` display/report accesses from `在线时间` to the existing `OnlineTime` property.
 - Compatibility: `在线时间` remains available as a wrapper property; formatting, session timing semantics, protocol fields and persistence contracts remain unchanged.
 - Verification: property-only diff audit passed and paired LoginServer/GS `Debug|x86` builds passed with zero errors.
+
+### LoginServer server-shout and capacity state usage migration I
+
+- Scope: migrated 10 qualified runtime accesses in `SockClient`, `Form1` and `Player` from Chinese state properties to `LionRoarQueue`, `LionRoarId`, `LionRoarMaxCount`, `CurrentOnlinePlayers` and `MaxOnlinePlayers`.
+- Compatibility: Chinese properties, the `狮子吼` protocol command, `狮子吼Class`, packet fields and configuration contracts remain unchanged.
+- Verification: old qualified-access audit is clear; substring collision, wrapper, overload and protocol audits passed; paired builds passed with zero errors.

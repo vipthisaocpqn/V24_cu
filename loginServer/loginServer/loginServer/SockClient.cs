@@ -712,26 +712,26 @@ namespace loginServer
 					break;
 				case "狮子吼":
 					num = 30;
-					if (World.狮子吼List.Count < World.狮子吼最大数)
+					if (World.LionRoarQueue.Count < World.LionRoarMaxCount)
 					{
-						World.狮子吼List.Enqueue(new 狮子吼Class
+						World.LionRoarQueue.Enqueue(new 狮子吼Class
 						{
 							FLD_INDEX = int.Parse(array[1]),
 							UserName = array[2],
-							TxtId = World.狮子吼ID,
+							TxtId = World.LionRoarId,
 							Txt = array[3],
 							UserClientIP = array[4],
 							线Id = int.Parse(array[5]),
 							Map = int.Parse(array[6]),
 							样式 = int.Parse(array[7])
 						});
-						if (World.狮子吼ID >= 127)
+						if (World.LionRoarId >= 127)
 						{
-							World.狮子吼ID = 0;
+							World.LionRoarId = 0;
 						}
 						else
 						{
-							World.狮子吼ID++;
+							World.LionRoarId++;
 						}
 					}
 					else

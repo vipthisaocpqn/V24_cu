@@ -552,8 +552,8 @@ namespace loginServer
 				SockClient sockClient = World.QueryServer(Zid.ToString());
 				if (sockClient != null)
 				{
-					num = sockClient.当前在线;
-					num2 = sockClient.最大在线;
+					num = sockClient.CurrentOnlinePlayers;
+					num2 = sockClient.MaxOnlinePlayers;
 				}
 				if (num != -1.0)
 				{
