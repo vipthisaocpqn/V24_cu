@@ -4587,3 +4587,9 @@ Exit criteria:
 - Scope: synchronized Vietnamese business comments for 5 English connection/session methods in `loginServer.World`: port notification overloads, player server switch, logout and server disconnect.
 - Compatibility: Chinese methods remain explicit one-way `wrapper tương thích`; overload signatures, socket command strings, payloads, SQL/schema and Lua/reflection surfaces are unchanged.
 - Verification: wrapper direction, recursion, overload and protocol-surface audits are required before the paired builds.
+
+### GitHub backup and authentication objective
+
+- Maintain an automatic, restorable checkpoint for every refactor batch using the single GitHub account `vipthisaocpqn`.
+- Hard rule: keep `origin` canonical and token-free, remove stale competing credentials, and verify the pushed commit before the next batch.
+- A repeated `Select an account` prompt is an authentication failure to fix; a build pass without a verified remote checkpoint is not completion.

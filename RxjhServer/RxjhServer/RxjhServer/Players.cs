@@ -62388,19 +62388,19 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if (base.Player_Job == 11)
 				{
-					增加物品带属性(1104023, GetInventoryEmptySlotPosition(), 1, 0, 80000004, 30000620, 0, 0, 0, 0, 0, 0, 7);
-					增加物品带属性(1104023, GetInventoryEmptySlotPosition(), 1, 0, 80000004, 30000620, 0, 0, 0, 0, 0, 0, 7);
-					增加物品带属性(1104024, GetInventoryEmptySlotPosition(), 1, 0, 70000013, 10000135, 0, 0, 0, 0, 0, 0, 7);
-					增加物品带属性(1104024, GetInventoryEmptySlotPosition(), 1, 0, 70000013, 10000135, 0, 0, 0, 0, 0, 0, 7);
-					增加物品带属性(1104026, GetInventoryEmptySlotPosition(), 1, 0, 20000135, 60000050, 0, 0, 0, 0, 0, 0, 7);
+						AddItemWithAttributes(1104023, GetInventoryEmptySlotPosition(), 1, 0, 80000004, 30000620, 0, 0, 0, 0, 0, 0, 7);
+						AddItemWithAttributes(1104023, GetInventoryEmptySlotPosition(), 1, 0, 80000004, 30000620, 0, 0, 0, 0, 0, 0, 7);
+						AddItemWithAttributes(1104024, GetInventoryEmptySlotPosition(), 1, 0, 70000013, 10000135, 0, 0, 0, 0, 0, 0, 7);
+						AddItemWithAttributes(1104024, GetInventoryEmptySlotPosition(), 1, 0, 70000013, 10000135, 0, 0, 0, 0, 0, 0, 7);
+						AddItemWithAttributes(1104026, GetInventoryEmptySlotPosition(), 1, 0, 20000135, 60000050, 0, 0, 0, 0, 0, 0, 7);
 				}
 				else
 				{
-					增加物品带属性(1000005, GetInventoryEmptySlotPosition(), 1, 0, 80000004, 30000620, 0, 0, 0, 0, 0, 0, 7);
-					增加物品带属性(1000005, GetInventoryEmptySlotPosition(), 1, 0, 80000004, 30000620, 0, 0, 0, 0, 0, 0, 7);
-					增加物品带属性(1000007, GetInventoryEmptySlotPosition(), 1, 0, 70000013, 10000135, 0, 0, 0, 0, 0, 0, 7);
-					增加物品带属性(1000007, GetInventoryEmptySlotPosition(), 1, 0, 70000013, 10000135, 0, 0, 0, 0, 0, 0, 7);
-					增加物品带属性(1000006, GetInventoryEmptySlotPosition(), 1, 0, 20000135, 60000050, 0, 0, 0, 0, 0, 0, 7);
+						AddItemWithAttributes(1000005, GetInventoryEmptySlotPosition(), 1, 0, 80000004, 30000620, 0, 0, 0, 0, 0, 0, 7);
+						AddItemWithAttributes(1000005, GetInventoryEmptySlotPosition(), 1, 0, 80000004, 30000620, 0, 0, 0, 0, 0, 0, 7);
+						AddItemWithAttributes(1000007, GetInventoryEmptySlotPosition(), 1, 0, 70000013, 10000135, 0, 0, 0, 0, 0, 0, 7);
+						AddItemWithAttributes(1000007, GetInventoryEmptySlotPosition(), 1, 0, 70000013, 10000135, 0, 0, 0, 0, 0, 0, 7);
+						AddItemWithAttributes(1000006, GetInventoryEmptySlotPosition(), 1, 0, 20000135, 60000050, 0, 0, 0, 0, 0, 0, 7);
 				}
 				SuDungVatPham(num2, num3, 1);
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);

@@ -184,6 +184,13 @@ Keep runtime configuration, credentials, private endpoints, generated output, ar
 - Progress log: chronological narrative
 - Change ledger: file and line evidence
 
+### R16. GitHub account selection and automatic backup (mandatory)
+
+- The canonical GitHub account is `vipthisaocpqn`; `origin` must remain `https://github.com/vipthisaocpqn/V24_cu.git` without an embedded username or token.
+- Git Credential Manager must use one persisted credential for this host. Remove stale credentials for other GitHub usernames; never embed a PAT in a remote URL, source file, command log, or commit.
+- If Git asks `Select an account`, do not retry blindly: clean stale credentials, authenticate the canonical account once, then verify with a non-interactive remote check.
+- A batch is incomplete until its local commit is pushed to `origin/main` and the remote commit is verified.
+
 ## Mandatory Files
 
 - `D:\V24 cu\refactor-english-migration-plan.md`

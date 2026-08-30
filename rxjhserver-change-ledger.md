@@ -2976,3 +2976,4 @@ Purpose: line-level audit trail for every meaningful planning, environment, and 
 - GS packet mutation caller migration II: changed 20 additional internal callers to `ModifyPacket`; retained the Chinese `wrapper tương thích`, preserved packet payload/length/opcode and paired builds pass with zero errors.
 - GS packet mutation caller cleanup II: changed the final 3 internal packet callers to `ModifyPacket`; retained the wrapper-only Chinese API and preserved packet contracts; paired builds pass with zero errors.
 - LoginServer connection lifecycle comment synchronization I: documented 5 English port/session/disconnect APIs and marked Chinese wrappers as `wrapper tương thích`; signatures and wire contracts unchanged.
+- GitHub authentication hardening I: documented canonical account `vipthisaocpqn`, credential cleanup, secret protection, and mandatory push verification; runtime source behavior unchanged.
