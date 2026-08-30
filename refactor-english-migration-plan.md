@@ -6446,6 +6446,11 @@ Exit criteria:
 - Scope: aligned 20 Chinese LoginServer configuration properties to existing English canonical properties.
 - Compatibility: Chinese properties remain compatibility wrappers; backing fields, config keys, protocol and packet contracts are unchanged.
 - Verification: audited wrapper direction, duplicate property names, and cross-project build compatibility.
+
+## Batch BW: LoginServer player session state wrapper alignment
+- Scope: aligned 20 Chinese playerS session, hand-off, identity and worker properties to English canonical properties.
+- Compatibility: Chinese properties remain compatibility wrappers; session backing fields and hand-off state flow are unchanged.
+- Verification: audited wrapper direction, recursion, overload/collision safety, callers and both project builds.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.

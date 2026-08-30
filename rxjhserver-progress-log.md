@@ -3039,4 +3039,8 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 ### Entry 0YQ - Batch BV
 - Aligned 20 LoginServer Chinese configuration properties to English canonical properties.
 - Preserved Chinese compatibility wrappers, backing fields, config keys and network contracts; build audit pending.
+
+### Entry 0YR - Batch BW
+- Aligned 20 LoginServer playerS session and hand-off properties to English canonical properties.
+- Preserved Chinese compatibility wrappers and all session state backing fields; build and protocol audit completed.
 - Preserved drop/event values and protocol/data surfaces; caller residue and collision audits completed.

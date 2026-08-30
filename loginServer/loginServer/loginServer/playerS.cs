@@ -116,11 +116,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _originalServerIndex;
+				return OriginalServerIndex;
 			}
 			set
 			{
-				_originalServerIndex = value;
+				OriginalServerIndex = value;
 			}
 		}
 
@@ -128,11 +128,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _originalServerIp;
+				return OriginalServerIp;
 			}
 			set
 			{
-				_originalServerIp = value;
+				OriginalServerIp = value;
 			}
 		}
 
@@ -141,11 +141,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _packetServerSwitchFlag;
+				return PacketServerSwitchFlag;
 			}
 			set
 			{
-				_packetServerSwitchFlag = value;
+				PacketServerSwitchFlag = value;
 			}
 		}
 
@@ -153,11 +153,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _originalServerPort;
+				return OriginalServerPort;
 			}
 			set
 			{
-				_originalServerPort = value;
+				OriginalServerPort = value;
 			}
 		}
 
@@ -165,11 +165,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _originalServerId;
+				return OriginalServerId;
 			}
 			set
 			{
-				_originalServerId = value;
+				OriginalServerId = value;
 			}
 		}
 
@@ -177,11 +177,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _silverSquareServerIp;
+				return SilverSquareServerIp;
 			}
 			set
 			{
-				_silverSquareServerIp = value;
+				SilverSquareServerIp = value;
 			}
 		}
 
@@ -189,11 +189,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _silverSquareServerPort;
+				return SilverSquareServerPort;
 			}
 			set
 			{
-				_silverSquareServerPort = value;
+				SilverSquareServerPort = value;
 			}
 		}
 
@@ -281,11 +281,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _boundAccount;
+				return BoundAccount;
 			}
 			set
 			{
-				_boundAccount = value;
+				BoundAccount = value;
 			}
 		}
 
@@ -294,11 +294,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _offlineTraining;
+				return OfflineMode;
 			}
 			set
 			{
-				_offlineTraining = value;
+				OfflineMode = value;
 			}
 		}
 
@@ -307,11 +307,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _isServerSwitching;
+				return ServerSwitchState;
 			}
 			set
 			{
-				_isServerSwitching = value;
+				ServerSwitchState = value;
 			}
 		}
 
@@ -355,11 +355,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _goldTalisman;
+				return GoldTalisman;
 			}
 			set
 			{
-				_goldTalisman = value;
+				GoldTalisman = value;
 			}
 		}
 
@@ -367,11 +367,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _profession;
+				return Profession;
 			}
 			set
 			{
-				_profession = value;
+				Profession = value;
 			}
 		}
 
@@ -398,11 +398,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _skillStuck;
+				return SkillExecutionBlocked;
 			}
 			set
 			{
-				_skillStuck = value;
+				SkillExecutionBlocked = value;
 			}
 		}
 
@@ -411,11 +411,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _magicMonsterAttack;
+				return MagicMonsterAttackThread;
 			}
 			set
 			{
-				_magicMonsterAttack = value;
+				MagicMonsterAttackThread = value;
 			}
 		}
 
@@ -424,11 +424,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _startMagicMonsterAttack;
+				return StartMagicMonsterAttack;
 			}
 			set
 			{
-				_startMagicMonsterAttack = value;
+				StartMagicMonsterAttack = value;
 			}
 		}
 
@@ -541,11 +541,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _physicalMonsterAttack;
+				return PhysicalMonsterAttackThread;
 			}
 			set
 			{
-				_physicalMonsterAttack = value;
+				PhysicalMonsterAttackThread = value;
 			}
 		}
 
@@ -554,11 +554,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _startPhysicalMonsterAttack;
+				return StartPhysicalMonsterAttack;
 			}
 			set
 			{
-				_startPhysicalMonsterAttack = value;
+				StartPhysicalMonsterAttack = value;
 			}
 		}
 
@@ -567,11 +567,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _magicPlayerAttack;
+				return MagicPlayerAttackThread;
 			}
 			set
 			{
-				_magicPlayerAttack = value;
+				MagicPlayerAttackThread = value;
 			}
 		}
 
@@ -580,11 +580,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _startMagicPlayerAttack;
+				return StartMagicPlayerAttack;
 			}
 			set
 			{
-				_startMagicPlayerAttack = value;
+				StartMagicPlayerAttack = value;
 			}
 		}
 
@@ -593,11 +593,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _physicalPlayerAttack;
+				return PhysicalPlayerAttackThread;
 			}
 			set
 			{
-				_physicalPlayerAttack = value;
+				PhysicalPlayerAttackThread = value;
 			}
 		}
 
