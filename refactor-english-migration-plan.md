@@ -5800,6 +5800,12 @@ Exit criteria:
 - Scope: added documented English bridges for auto-pickup, auto-medicine, auto-attack and ground-item spawn, then migrated 24 callers.
 - Compatibility: preserved all auto-play item IDs, target/coordinate values, ground-item packet behavior and Chinese compatibility wrappers; no SQL/schema, protocol command or Lua export changes.
 - Verification: audited 24 English callers, remaining helper residue by exact name, bridge direction and paired Debug|x86 builds.
+
+### GS advanced auto-play workflow caller canonicalization I
+
+- Scope: added nine documented English bridges for map reading, advanced skill learning and auto-play chat, then migrated 20 callers.
+- Compatibility: preserved all auto-play conditions, skill IDs, chat configuration values and legacy implementations; no SQL/schema, protocol command, packet or Lua export changes.
+- Verification: confirmed 20 English callers and zero old direct callers for the four migrated helper names; audited bridge direction and paired Debug|x86 builds.
 ### LoginServer ticket red-text state canonicalization I
 
 - Scope: introduced English canonical storage/property `TicketRedTextEnabled` and migrated all four LoginServer runtime callers.

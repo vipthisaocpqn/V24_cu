@@ -3199,3 +3199,4 @@ GS item-with-attributes overload caller canonicalization I: migrated 21 direct c
 GS offline status and auto-play caller canonicalization I: added three documented English bridges and migrated 21 callers; preserved legacy rules, item IDs, movement values and packet/SQL/Lua surfaces; paired builds passed.
 GS movement-state and arena-area caller canonicalization I: added two documented bridges and migrated 23 callers; preserved state IDs, area rules, Chinese implementations and packet/SQL/Lua surfaces; paired builds passed.
 GS auto-play combat and ground-item caller canonicalization I: added documented bridges and migrated 24 callers; preserved item IDs, targets, coordinates, packet behavior and packet/SQL/Lua surfaces; paired builds passed.
+GS advanced auto-play workflow caller canonicalization I: added documented bridges and migrated 20 callers; preserved skill IDs, chat values, legacy implementations and packet/SQL/Lua surfaces; paired builds passed.

@@ -78754,8 +78754,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				player.LearnSkill(1, 22);
 				player.LearnSkill(1, 23);
 			}
-			player.内挂学习升天武功(player);
-			player.内挂学习升天气功(player);
+			player.LearnAdvancedMartialArts(player);
+			player.LearnAdvancedQiGong(player);
 			Form1.WriteLine(2, "小助手/云挂机/自动6转");
 			player.UpdatePlayerData(player);
 			player.UpdateExperienceAndTraining();
@@ -78766,8 +78766,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		else if (player.Player_Level >= 120 && player.Player_Level < 130 && player.Player_Job_leve != 7)
 		{
 			player.ChangeCharacterClass(player.Player_Zx, 7);
-			player.内挂学习升天武功(player);
-			player.内挂学习升天气功(player);
+			player.LearnAdvancedMartialArts(player);
+			player.LearnAdvancedQiGong(player);
 			Form1.WriteLine(2, "小助手/云挂机/自动7转");
 			player.UpdatePlayerData(player);
 			player.UpdateExperienceAndTraining();
@@ -78778,8 +78778,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		else if (player.Player_Level >= 130 && player.Player_Level < 140 && player.Player_Job_leve != 8)
 		{
 			player.ChangeCharacterClass(player.Player_Zx, 8);
-			player.内挂学习升天武功(player);
-			player.内挂学习升天气功(player);
+			player.LearnAdvancedMartialArts(player);
+			player.LearnAdvancedQiGong(player);
 			Form1.WriteLine(2, "小助手/云挂机/自动8转");
 			player.UpdatePlayerData(player);
 			player.UpdateExperienceAndTraining();
@@ -78790,8 +78790,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		else if (player.Player_Level >= 140 && player.Player_Level < 150 && player.Player_Job_leve != 9)
 		{
 			player.ChangeCharacterClass(player.Player_Zx, 9);
-			player.内挂学习升天武功(player);
-			player.内挂学习升天气功(player);
+			player.LearnAdvancedMartialArts(player);
+			player.LearnAdvancedQiGong(player);
 			Form1.WriteLine(2, "小助手/云挂机/自动9转");
 			player.UpdatePlayerData(player);
 			player.UpdateExperienceAndTraining();
@@ -78802,8 +78802,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		else if (player.Player_Level >= 150 && player.Player_Level < 160 && player.Player_Job_leve != 10)
 		{
 			player.ChangeCharacterClass(player.Player_Zx, 10);
-			player.内挂学习升天武功(player);
-			player.内挂学习升天气功(player);
+			player.LearnAdvancedMartialArts(player);
+			player.LearnAdvancedQiGong(player);
 			Form1.WriteLine(2, "小助手/云挂机/自动10转");
 			player.UpdatePlayerData(player);
 			player.UpdateExperienceAndTraining();
@@ -78814,8 +78814,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		else if (player.Player_Level >= 160 && player.Player_Level < 170 && player.Player_Job_leve != 11)
 		{
 			player.ChangeCharacterClass(player.Player_Zx, 11);
-			player.内挂学习升天武功(player);
-			player.内挂学习升天气功(player);
+			player.LearnAdvancedMartialArts(player);
+			player.LearnAdvancedQiGong(player);
 			Form1.WriteLine(2, "小助手/云挂机/自动11转");
 			player.UpdatePlayerData(player);
 			player.UpdateExperienceAndTraining();
@@ -78826,8 +78826,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		else if (player.Player_Level >= 170 && player.Player_Level < 255 && player.Player_Job_leve != 12)
 		{
 			player.ChangeCharacterClass(player.Player_Zx, 12);
-			player.内挂学习升天武功(player);
-			player.内挂学习升天气功(player);
+			player.LearnAdvancedMartialArts(player);
+			player.LearnAdvancedQiGong(player);
 			Form1.WriteLine(2, "小助手/云挂机/自动12转");
 			player.UpdatePlayerData(player);
 			player.UpdateExperienceAndTraining();
@@ -84602,6 +84602,30 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
     // Nghiệp vụ: tạo và gửi packet tấn công tự động theo mục tiêu hiện tại.
     public void SendAutoAttackPacket(Players player) => 内挂攻击包(player);
+
+    // Nghiệp vụ: đọc bản đồ nội quải theo bậc chuyển chức của nhân vật.
+    public void ReadAutoPlayMap(Players player, int jobLevel) => 内挂地图读取(player, jobLevel);
+
+    // Nghiệp vụ: tự động học võ công thăng thiên cho nhân vật.
+    public void LearnAdvancedMartialArts(Players player) => 内挂学习升天武功(player);
+
+    // Nghiệp vụ: tự động học khí công thăng thiên cho nhân vật.
+    public void LearnAdvancedQiGong(Players player) => 内挂学习升天气功(player);
+
+    // Nghiệp vụ: bổ sung điểm khí động cho chế độ nội quải.
+    public void RestoreAutoPlayEnergy(Players player) => 内挂加气动点(player);
+
+    // Nghiệp vụ: bán vật phẩm theo quy trình auto-play của nhân vật.
+    public void SellAutoPlayItems(Players player) => 内挂出售(player);
+
+    // Nghiệp vụ: gửi nội dung chat tự động tới kênh nội quải.
+    public void SendAutoPlayChat(Players player, string content) => 内挂喊话(player, content);
+
+    // Nghiệp vụ: chọn mục tiêu NPC cho đòn đánh tự động.
+    public int SelectAutoAttackNpcTarget(Players player, float x, float y) => 内挂自动攻击NPC目标(player, x, y);
+
+    // Nghiệp vụ: kiểm tra và thực hiện đánh NPC trong phạm vi auto-play.
+    public bool TryAutoAttackNpc(Players player, int attackRange, NpcClass npc, float x, float y) => 内挂自动攻击范围Npc(player, attackRange, npc, x, y);
 
     public void MoveCharacter(float x, float y, float z, int map) => 移动(x, y, z, map);
     // Nghiệp vụ: nạp dữ liệu chiến tranh môn phái vào trạng thái nhân vật.

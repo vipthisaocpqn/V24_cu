@@ -24,7 +24,7 @@ public class 云挂机系统
 			{
 				if (World.内挂打怪说话内容.Length != 0)
 				{
-					player.内挂喊话(player, World.内挂打怪说话内容);
+					player.SendAutoPlayChat(player, World.内挂打怪说话内容);
 				}
 				player.ThoiGianTreoMayDanhQuai = DateTime.Now;
 			}

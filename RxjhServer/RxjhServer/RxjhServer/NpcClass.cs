@@ -2689,7 +2689,7 @@ public class NpcClass : IDisposable
 				{
 					if ((play.CheDoDanhQuaiTuDong == 1 || play.CheDoOfflineAutoDanhQuai == 1) && play.NhanVatToaDo_BanDo != 26200)
 					{
-						play.内挂地图读取(play, play.Player_Job_leve);
+						play.ReadAutoPlayMap(play, play.Player_Job_leve);
 					}
 					continue;
 				}
@@ -3134,7 +3134,7 @@ public class NpcClass : IDisposable
 			{
 				if ((player.CheDoDanhQuaiTuDong == 1 || player.CheDoOfflineAutoDanhQuai == 1) && player.NhanVatToaDo_BanDo != 26200)
 				{
-					player.内挂地图读取(player, player.Player_Job_leve);
+					player.ReadAutoPlayMap(player, player.Player_Job_leve);
 				}
 			}
 			else

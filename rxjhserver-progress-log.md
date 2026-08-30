@@ -2738,3 +2738,4 @@ GS item-with-attributes overload caller canonicalization I: migrated 21 callers 
 GS offline status and auto-play caller canonicalization I: migrated 21 callers to documented English APIs; preserved potion IDs, movement values and paired GS/LS Debug|x86 builds passed.
 GS movement-state and arena-area caller canonicalization I: migrated 23 movement-state and arena-area callers; preserved Chinese implementations and paired GS/LS Debug|x86 builds passed.
 GS auto-play combat and ground-item caller canonicalization I: migrated 24 callers to documented English APIs; preserved packet behavior and paired GS/LS Debug|x86 builds passed.
+GS advanced auto-play workflow caller canonicalization I: migrated 20 map, skill-learning and chat callers to documented English APIs; paired GS/LS Debug|x86 builds passed.
