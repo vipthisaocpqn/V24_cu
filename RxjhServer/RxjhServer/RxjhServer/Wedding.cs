@@ -243,6 +243,9 @@ public class Wedding : IDisposable
 		}
 	}
 
+	// Nghiệp vụ: xóa trạng thái đi bộ tạm thời khi xử lý các mốc thời gian lễ cưới.
+	private void ClearWalkingState(Players player) => 清空行走状态(player);
+
 	private void 清空行走状态(Players play)
 	{
 		try
@@ -303,7 +306,7 @@ public class Wedding : IDisposable
 			{
 				return;
 			}
-			if (!是否在线())
+			if (!IsOnline())
 			{
 				_preparationTimer.Enabled = false;
 				_preparationTimer.Close();
@@ -319,7 +322,7 @@ public class Wedding : IDisposable
 			{
 				if (value.NhanVatToaDo_BanDo == FLD_MAP)
 				{
-					清空行走状态(value);
+					ClearWalkingState(value);
 					value.SendCouplePrompt(74, _groom.UserName, _bride.UserName);
 				}
 			}
@@ -370,7 +373,7 @@ public class Wedding : IDisposable
 			{
 				return;
 			}
-			if (!是否在线())
+			if (!IsOnline())
 			{
 				StartCeremonyTimer.Enabled = false;
 				StartCeremonyTimer.Close();
@@ -387,7 +390,7 @@ public class Wedding : IDisposable
 			{
 				if (value.NhanVatToaDo_BanDo == FLD_MAP)
 				{
-					清空行走状态(value);
+					ClearWalkingState(value);
 					value.SendCouplePrompt(75, _groom.UserName, _bride.UserName);
 				}
 			}
@@ -424,7 +427,7 @@ public class Wedding : IDisposable
 			{
 				return;
 			}
-			if (!是否在线())
+			if (!IsOnline())
 			{
 				BrideEntranceTimer.Enabled = false;
 				BrideEntranceTimer.Close();
@@ -441,7 +444,7 @@ public class Wedding : IDisposable
 			{
 				if (value.NhanVatToaDo_BanDo == FLD_MAP)
 				{
-					清空行走状态(value);
+					ClearWalkingState(value);
 					value.SendCouplePrompt(76, _groom.UserName, _bride.UserName);
 				}
 			}
@@ -469,7 +472,7 @@ public class Wedding : IDisposable
 			{
 				return;
 			}
-			if (!是否在线())
+			if (!IsOnline())
 			{
 				SpeechTimer.Enabled = false;
 				SpeechTimer.Close();
@@ -486,7 +489,7 @@ public class Wedding : IDisposable
 			{
 				if (value.NhanVatToaDo_BanDo == FLD_MAP)
 				{
-					清空行走状态(value);
+					ClearWalkingState(value);
 					value.SendCouplePrompt(77, _groom.UserName, _bride.UserName, 1);
 				}
 			}
@@ -510,7 +513,7 @@ public class Wedding : IDisposable
 	{
 		try
 		{
-			if (!是否在线())
+			if (!IsOnline())
 			{
 				GroomQuestionTimer.Enabled = false;
 				GroomQuestionTimer.Close();
@@ -528,7 +531,7 @@ public class Wedding : IDisposable
 				{
 					if (value.NhanVatToaDo_BanDo == FLD_MAP)
 					{
-						清空行走状态(value);
+						ClearWalkingState(value);
 						value.SendCouplePrompt(77, _groom.UserName, _bride.UserName, 2);
 					}
 				}
@@ -548,7 +551,7 @@ public class Wedding : IDisposable
 				{
 					if (value2.NhanVatToaDo_BanDo == FLD_MAP)
 					{
-						清空行走状态(value2);
+						ClearWalkingState(value2);
 						value2.SendCouplePrompt(83, _groom.UserName, _bride.UserName);
 					}
 				}
@@ -573,7 +576,7 @@ public class Wedding : IDisposable
 					{
 						if (value3.NhanVatToaDo_BanDo == FLD_MAP)
 						{
-							清空行走状态(value3);
+							ClearWalkingState(value3);
 							value3.SendCouplePrompt(77, _groom.UserName, _bride.UserName, 2);
 						}
 					}
@@ -592,7 +595,7 @@ public class Wedding : IDisposable
 				{
 					if (value4.NhanVatToaDo_BanDo == FLD_MAP)
 					{
-						清空行走状态(value4);
+						ClearWalkingState(value4);
 						value4.SendCouplePrompt(83, _groom.UserName, _bride.UserName);
 					}
 				}
@@ -617,7 +620,7 @@ public class Wedding : IDisposable
 	{
 		try
 		{
-			if (!是否在线())
+			if (!IsOnline())
 			{
 				BrideQuestionTimer.Enabled = false;
 				BrideQuestionTimer.Close();
@@ -635,7 +638,7 @@ public class Wedding : IDisposable
 				{
 					if (value2.NhanVatToaDo_BanDo == FLD_MAP)
 					{
-						清空行走状态(value2);
+						ClearWalkingState(value2);
 						value2.SendCouplePrompt(78, _groom.UserName, _bride.UserName);
 						if (value2.TrangThaiBatThuongCuaThanNu.ContainsKey(242))
 						{
@@ -674,7 +677,7 @@ public class Wedding : IDisposable
 				{
 					if (value3.NhanVatToaDo_BanDo == FLD_MAP)
 					{
-						清空行走状态(value3);
+						ClearWalkingState(value3);
 						value3.SendCouplePrompt(83, _groom.UserName, _bride.UserName);
 					}
 				}
@@ -699,7 +702,7 @@ public class Wedding : IDisposable
 					{
 						if (value4.NhanVatToaDo_BanDo == FLD_MAP)
 						{
-							清空行走状态(value4);
+							ClearWalkingState(value4);
 							value4.SendCouplePrompt(78, _groom.UserName, _bride.UserName);
 						}
 					}
@@ -719,7 +722,7 @@ public class Wedding : IDisposable
 				{
 					if (value5.NhanVatToaDo_BanDo == FLD_MAP)
 					{
-						清空行走状态(value5);
+						ClearWalkingState(value5);
 						value5.SendCouplePrompt(83, _groom.UserName, _bride.UserName);
 					}
 				}
@@ -748,7 +751,7 @@ public class Wedding : IDisposable
 			{
 				return;
 			}
-			if (!是否在线())
+			if (!IsOnline())
 			{
 				AnswerResultTimer.Enabled = false;
 				AnswerResultTimer.Close();
@@ -765,7 +768,7 @@ public class Wedding : IDisposable
 			{
 				if (value.NhanVatToaDo_BanDo == FLD_MAP)
 				{
-					清空行走状态(value);
+					ClearWalkingState(value);
 					value.SendCouplePrompt(79, _groom.UserName, _bride.UserName);
 				}
 			}
@@ -793,7 +796,7 @@ public class Wedding : IDisposable
 			{
 				return;
 			}
-			if (!是否在线())
+			if (!IsOnline())
 			{
 				RingExchangeTimer.Enabled = false;
 				RingExchangeTimer.Close();
@@ -810,7 +813,7 @@ public class Wedding : IDisposable
 			{
 				if (value.NhanVatToaDo_BanDo == FLD_MAP)
 				{
-					清空行走状态(value);
+					ClearWalkingState(value);
 					value.SendCouplePrompt(80, _groom.UserName, _bride.UserName);
 				}
 			}
@@ -838,7 +841,7 @@ public class Wedding : IDisposable
 			{
 				return;
 			}
-			if (!是否在线())
+			if (!IsOnline())
 			{
 				GuestThankYouTimer.Enabled = false;
 				GuestThankYouTimer.Close();
@@ -855,7 +858,7 @@ public class Wedding : IDisposable
 			{
 				if (value.NhanVatToaDo_BanDo == FLD_MAP)
 				{
-					清空行走状态(value);
+					ClearWalkingState(value);
 					value.SendCouplePrompt(81, _groom.UserName, _bride.UserName);
 				}
 			}
@@ -894,7 +897,7 @@ public class Wedding : IDisposable
 			{
 				if (value.NhanVatToaDo_BanDo == FLD_MAP)
 				{
-					清空行走状态(value);
+					ClearWalkingState(value);
 					value.SendCouplePrompt(82, _groom.UserName, _bride.UserName);
 				}
 			}

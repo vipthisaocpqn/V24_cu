@@ -6096,3 +6096,8 @@ Exit criteria:
 - Scope: added the documented `UpdateEquipmentEffectsForPlayer` bridge and migrated 8 equipment-effect callers plus 13 siege-buff callers through existing English overload bridges.
 - Compatibility: preserved buff IDs, expiration values, packet hex/offsets/opcodes, equipment payloads, Chinese wrappers, SQL/schema, inter-server commands and Lua exports.
 - Verification: audited overload selection, wrapper direction, legacy declaration residue, recursion and protocol surface; paired GS/LS Debug|x86 builds passed.
+### GS wedding session-state caller canonicalization I
+
+- Scope: added the documented `ClearWalkingState` bridge and migrated 16 wedding timer state-reset callers plus 9 online-state checks to English APIs.
+- Compatibility: preserved wedding timer signatures, online checks, movement-state behavior, Chinese wrappers, SQL/schema, inter-server commands, packet payloads/opcodes and Lua exports.
+- Verification: audited private/public boundaries, wrapper direction, recursion, caller residue and collision risk; paired GS/LS Debug|x86 builds passed.
