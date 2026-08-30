@@ -3498,3 +3498,4 @@ Batch DM: refined Vietnamese business comments above 20 GS NpcClass NPC combat, 
 Batch DN: removed 29 redundant generic workflow comments in GS NpcClass and World; preserved implementation, names, wrapper direction, packet/protocol, SQL/schema and Lua/API surfaces; paired builds required.
 Batch DO: documented 21 GS ConfigClass/EventTopClass English/Chinese compatibility properties; preserved property names, backing fields, data shape and packet/protocol/SQL/schema/Lua surfaces.
 Batch DP: added 15 non-conflicting English canonical GS World configuration aliases and preserved 5 pre-existing aliases; retained Chinese fields and values, protocol, SQL/schema and Lua/API behavior.
+Batch DQ: added 21 non-conflicting English GS World event/gameplay/channel configuration aliases and preserved one existing alias; retained Chinese fields and protocol, SQL/schema and Lua/API surfaces.

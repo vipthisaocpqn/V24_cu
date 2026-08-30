@@ -256,6 +256,47 @@ public class World
 
     public static int 禁止交易;
 
+    // Nghiệp vụ: nội dung phần thưởng chính của event người chơi may mắn.
+    public static string LuckyAwardContent { get => 幸运奖奖励; set => 幸运奖奖励 = value; }
+    // Nghiệp vụ: vật phẩm đơn lẻ trong phần thưởng may mắn.
+    public static string LuckyAwardSingleItem { get => 幸运奖奖励单件物品; set => 幸运奖奖励单件物品 = value; }
+    // Nghiệp vụ: phút bắt đầu phát thưởng may mắn.
+    public static int LuckyAwardStartMinute { get => 幸运奖开启分; set => 幸运奖开启分 = value; }
+    // Nghiệp vụ: giây bắt đầu phát thưởng may mắn.
+    public static int LuckyAwardStartSecond { get => 幸运奖开启秒; set => 幸运奖开启秒 = value; }
+    // Nghiệp vụ: giờ bắt đầu phát thưởng may mắn.
+    public static int LuckyAwardStartHour { get => 幸运奖开启小时; set => 幸运奖开启小时 = value; }
+    // Nghiệp vụ: bật hoặc tắt event phần thưởng may mắn.
+    public static int LuckyAwardEnabled { get => 幸运奖是否开启; set => 幸运奖是否开启 = value; }
+    // Nghiệp vụ: bật hoặc tắt trạng thái bất tử khi nhân vật chết.
+    public static int DeathInvulnerabilityMode { get => 开启死亡无敌; set => 开启死亡无敌 = value; }
+    // Nghiệp vụ: bật hoặc tắt thao tác xóa nhân vật.
+    public static int CharacterDeletionMode { get => 开启人物删除; set => 开启人物删除 = value; }
+    // Nghiệp vụ: bật hoặc tắt PK toàn server.
+    public static int PlayerKillDisabled { get => 禁止PK; set => 禁止PK = value; }
+    // Nghiệp vụ: bật hoặc tắt giao dịch người chơi.
+    public static int PlayerTradingDisabled { get => 禁止交易; set => 禁止交易 = value; }
+    // Nghiệp vụ: trạng thái hoạt động hiện tại của event toàn server.
+    public static int ActiveEventState { get => 活动开启中; set => 活动开启中 = value; }
+    // Nghiệp vụ: bật đồng bộ thay đổi kênh thứ nhất.
+    public static int ChannelSyncOverride1 { get => BatDoiKenh1; set => BatDoiKenh1 = value; }
+    // Nghiệp vụ: bật đồng bộ thay đổi kênh thứ hai.
+    public static int ChannelSyncOverride2 { get => BatDoiKenh2; set => BatDoiKenh2 = value; }
+    // Nghiệp vụ: bật đồng bộ thay đổi kênh thứ ba.
+    public static int ChannelSyncOverride3 { get => BatDoiKenh3; set => BatDoiKenh3 = value; }
+    // Nghiệp vụ: bật đồng bộ thay đổi kênh thứ tư.
+    public static int ChannelSyncOverride4 { get => BatDoiKenh4; set => BatDoiKenh4 = value; }
+    // Nghiệp vụ: bật đồng bộ thay đổi kênh thứ năm.
+    public static int ChannelSyncOverride5 { get => BatDoiKenh5; set => BatDoiKenh5 = value; }
+    // Nghiệp vụ: bật đồng bộ thay đổi kênh thứ sáu.
+    public static int ChannelSyncOverride6 { get => BatDoiKenh6; set => BatDoiKenh6 = value; }
+    // Nghiệp vụ: bật đồng bộ thay đổi kênh thứ bảy.
+    public static int ChannelSyncOverride7 { get => BatDoiKenh7; set => BatDoiKenh7 = value; }
+    // Nghiệp vụ: bật đồng bộ thay đổi kênh thứ tám.
+    public static int ChannelSyncOverride8 { get => BatDoiKenh8; set => BatDoiKenh8 = value; }
+    // Nghiệp vụ: bật đồng bộ thay đổi kênh thứ chín.
+    public static int ChannelSyncOverride9 { get => BatDoiKenh9; set => BatDoiKenh9 = value; }
+
     public static int CoMoThiTruongTienBacDungChungKhong;
 
     public static int HienTaiCoPhaiKenhTienTeKhong;

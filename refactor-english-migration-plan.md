@@ -6673,6 +6673,11 @@ Exit criteria:
 - Compatibility: Chinese public fields remain authoritative compatibility surfaces; aliases preserve references, values, protocol, SQL/schema and Lua/API behavior.
 - Verification: audited alias collisions, field/property mapping and protocol-literal boundaries; paired GS/LS Debug|x86 builds required.
 
+## Batch DQ: GS event and channel configuration aliases
+- Scope: added 21 non-conflicting English aliases for GS World lucky-award, gameplay-toggle, active-event and channel-sync fields; preserved one pre-existing alias.
+- Compatibility: Chinese fields remain unchanged; configuration values, protocol literals, SQL/schema and Lua/API surfaces are preserved.
+- Verification: audited alias collision, direct field mapping and protocol boundaries; paired GS/LS Debug|x86 builds required.
+
 ## Batch DN: GS world/NPC business comment cleanup
 - Scope: removed 29 generic workflow comments from GS NpcClass and World methods/wrappers where precise Vietnamese business comments already existed.
 - Compatibility: no method bodies, Chinese compatibility names, English targets, arguments, packet/protocol, SQL/schema or Lua/API surfaces changed.
