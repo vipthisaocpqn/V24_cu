@@ -5274,3 +5274,8 @@ Exit criteria:
 - Scope: migrated 16 internal mission-stage callers to `SetMissionStage` across the promotion flow; related English promotion handlers remain the canonical implementations.
 - Compatibility: retained Chinese `设置任务` as the legacy wrapper/declaration; mission IDs, stages, opcodes, packet bytes and persistence behavior remain unchanged.
 - Verification: caller residue, wrapper direction, recursion and paired Debug|x86 builds passed.
+### GS abnormal status caller migration I
+
+- Scope: migrated 10 internal abnormal-status callers to `ApplyStatusEffect`, `StartBleedingPlayerEffect`, `StartBleedingMonsterEffect` and `StartManaDrainEffect` across status and player combat flows.
+- Compatibility: retained the two Chinese `状态效果` overloads and bleeding/mana wrappers; status durations, effect IDs and combat behavior remain unchanged.
+- Verification: overload, caller residue, wrapper direction and paired Debug|x86 builds passed.

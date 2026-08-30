@@ -91,7 +91,7 @@ public class LoaiTrangThaiBatThuong : IDisposable
 		npcyd.Elapsed += HandleStatusExpiration;
 		npcyd.Enabled = true;
 		npcyd.AutoReset = false;
-		状态效果(FLD_PID, 1, (int)statusAmount, duration / 1000);
+			ApplyStatusEffect(FLD_PID, 1, (int)statusAmount, duration / 1000);
 	}
 
 	public LoaiTrangThaiBatThuong(Players player, int duration, int statusId, double statusAmount, int tickInterval, int poisonOwnerId)
@@ -110,7 +110,7 @@ public class LoaiTrangThaiBatThuong : IDisposable
 		npcyd.Elapsed += HandleStatusExpiration;
 		npcyd.Enabled = true;
 		npcyd.AutoReset = false;
-		状态效果(FLD_PID, 1, (int)statusAmount, duration / 1000, tickInterval);
+			ApplyStatusEffect(FLD_PID, 1, (int)statusAmount, duration / 1000, tickInterval);
 	}
 
 	// Khởi tạo hiệu ứng chảy máu áp dụng lên nhân vật.
@@ -248,7 +248,7 @@ public class LoaiTrangThaiBatThuong : IDisposable
 		npcyd.Enabled = true;
 		npcyd.AutoReset = false;
 		FLD_NUM = statusAmount;
-		状态效果(FLD_PID, 1, (int)statusAmount, duration / 1000);
+			ApplyStatusEffect(FLD_PID, 1, (int)statusAmount, duration / 1000);
 	}
 
 	public LoaiTrangThaiBatThuong(Players player, NpcClass npc, int npcPlayerId, int duration, int statusId, double statusAmount)
@@ -264,7 +264,7 @@ public class LoaiTrangThaiBatThuong : IDisposable
 		npcyd.Enabled = true;
 		npcyd.AutoReset = false;
 		FLD_NUM = statusAmount;
-		状态效果(FLD_PID, 1, (int)statusAmount, duration / 1000);
+			ApplyStatusEffect(FLD_PID, 1, (int)statusAmount, duration / 1000);
 	}
 
 	public LoaiTrangThaiBatThuong(NpcClass npc, int npcPlayerId, int duration, int statusId, double statusAmount, int tickInterval)
@@ -279,7 +279,7 @@ public class LoaiTrangThaiBatThuong : IDisposable
 		npcyd.Enabled = true;
 		npcyd.AutoReset = false;
 		FLD_NUM = statusAmount;
-		状态效果(FLD_PID, 1, (int)statusAmount, duration / 1000, tickInterval);
+			ApplyStatusEffect(FLD_PID, 1, (int)statusAmount, duration / 1000, tickInterval);
 	}
 
 	// Kết thúc thời hạn hiệu ứng và giải phóng timer trạng thái.
@@ -337,7 +337,7 @@ public class LoaiTrangThaiBatThuong : IDisposable
 					break;
 				}
 				num = 9;
-				状态效果(FLD_PID, 0, 0, 0);
+				ApplyStatusEffect(FLD_PID, 0, 0, 0);
 				num = 10;
 				Dispose();
 			}
@@ -408,7 +408,7 @@ public class LoaiTrangThaiBatThuong : IDisposable
 					Play.TrangThaiBatThuong.TryRemove(FLD_PID, out value);
 				}
 				num = 24;
-				状态效果(FLD_PID, 0, 0, 0);
+				ApplyStatusEffect(FLD_PID, 0, 0, 0);
 				num = 25;
 				Dispose();
 			}

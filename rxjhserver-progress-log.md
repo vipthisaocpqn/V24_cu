@@ -2636,3 +2636,4 @@ GS crafting item state API canonicalization I: added 16 documented English canon
 GS ranking and event model API canonicalization I: added 10 English event-record properties and canonicalized `Rebirth` with legacy typo alias; record layout and compatibility mappings preserved; paired builds passed.
 GS guild model type canonicalization I: canonicalized `GuildRanking` and `GuildBattleRecord`; retained typo and Chinese compatibility types; inheritance and field layout preserved; paired builds passed.
 GS mission promotion caller migration I: migrated 16 internal callers from `设置任务` to `SetMissionStage`; retained the legacy wrapper and preserved mission packet/stage behavior; paired builds passed.
+GS abnormal status caller migration I: migrated 10 internal status/Combat callers to English APIs; Chinese overload wrappers remain and effect IDs/durations are unchanged; paired builds passed.

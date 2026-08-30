@@ -3097,3 +3097,4 @@ GS crafting item state API canonicalization I: added 16 English item-state prope
 GS ranking and event model API canonicalization I: added 10 English `EventTopClass` properties and corrected `Guildxanking.Rebirth`; preserved Chinese fields, aliases, record layout, SQL/schema, protocol and Lua surfaces.
 GS guild model type canonicalization I: canonicalized `GuildRanking` and `GuildBattleRecord`, retaining typo/Chinese compatibility types; preserved inheritance, field layout, SQL/schema, protocol and Lua surfaces.
 GS mission promotion caller migration I: migrated 16 mission-stage callers to `SetMissionStage`; preserved `设置任务` wrapper, mission IDs/stages, packet opcodes/payloads, SQL/schema and Lua surfaces.
+GS abnormal status caller migration I: migrated 10 callers to English abnormal-status APIs; preserved Chinese overload wrappers, effect IDs, durations, packet behavior, SQL/schema and Lua surfaces.

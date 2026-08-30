@@ -44884,7 +44884,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							{
 								double num25 = 10000.0 + base.刺_千蛛万手;
 								LoaiTrangThaiBatThuong 异常状态类2 = new LoaiTrangThaiBatThuong(this, npcTemp, base.ID_ToanServerCuaNhanVat, (int)num25, 10, (int)(num10 * num23));
-								异常状态类2.异常状态类出血怪物(this, num10 * num23);
+				异常状态类2.StartBleedingMonsterEffect(this, num10 * num23);
 								npcTemp.异常状态.TryAdd(10, 异常状态类2);
 							}
 							怒气--;
@@ -46007,7 +46007,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								double num62 = 10000.0 + base.刺_千蛛万手;
 								LoaiTrangThaiBatThuong 异常状态类2 = new LoaiTrangThaiBatThuong(value2, (int)num62, 10, (int)(num48 * num61));
 								value2.TrangThaiBatThuong.TryAdd(10, 异常状态类2);
-								异常状态类2.异常状态类出血人物(num48 * num61);
+				异常状态类2.StartBleedingPlayerEffect(num48 * num61);
 							}
 							怒气--;
 						}
@@ -64940,7 +64940,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					double num13 = (double)players4.NhanVatToiDa_MP * 0.05;
 					LoaiTrangThaiBatThuong 异常状态类5 = new LoaiTrangThaiBatThuong(players4, 15000, 16, (int)num13, 3000, base.ID_ToanServerCuaNhanVat);
-					异常状态类5.异常状态类掉蓝(num13);
+					异常状态类5.StartManaDrainEffect(num13);
 					players4.TrangThaiBatThuong.TryAdd(16, 异常状态类5);
 					players4.UpdateSkillsAndStatus();
 					SuDungVatPham(num2, num3, 1);
