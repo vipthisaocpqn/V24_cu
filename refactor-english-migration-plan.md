@@ -4365,3 +4365,9 @@ Exit criteria:
 - Scope: renamed 9 persistence implementations for mentor/student, pet warehouse, spirit-beast warehouse, personal/shared warehouse, membership, online timestamp/status and guild data; migrated 14 direct callers.
 - Compatibility: all Chinese APIs remain one-way `wrapper tương thích`; stored procedure names/parameters, SQL strings, packet/protocol and Lua/reflection surfaces remain unchanged.
 - Verification: implementation/caller ownership and wrapper direction were audited; SQL procedure names were unchanged; paired `Debug|x86` builds passed with zero errors.
+
+### Batch GS health-mana-sp implementation bridge migration I
+
+- Scope: separated the `Players` HP/MP/SP implementation into `UpdateHealthManaSpCore`; the English entrypoint now calls the core directly.
+- Compatibility: `更新HP_MP_SP()` remains a one-way `wrapper tương thích`; packet payload, opcode, length, read/write order, SQL/schema and Lua/reflection surfaces remain unchanged.
+- Verification: wrapper placement, overload distinction and recursion audit passed; paired GS/LoginServer `Debug|x86` builds passed with zero errors.

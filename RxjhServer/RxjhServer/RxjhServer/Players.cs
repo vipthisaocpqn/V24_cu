@@ -73210,10 +73210,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	// Nghiệp vụ: đồng bộ HP, MP và sinh lực nội tại của nhân vật.
 	public void UpdateHealthManaSp()
 	{
-		更新HP_MP_SP();
+		UpdateHealthManaSpCore();
 	}
 
-	public void 更新HP_MP_SP()
+	// Nghiệp vụ: thực hiện đồng bộ HP, MP và SP theo layout packet hiện hữu.
+	public void UpdateHealthManaSpCore()
 	{
 		try
 		{
@@ -74964,6 +74965,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 		BroadcastDataToNearbyPlayers(发包类, 30208, base.ID_ToanServerCuaNhanVat);
 	}
+
+	// wrapper tương thích cho API cập nhật HP/MP/SP legacy.
+	public void 更新HP_MP_SP() => UpdateHealthManaSpCore();
 
 	// wrapper tương thích cho API cập nhật hiệu ứng trang bị legacy.
 	public void 更新装备效果() => RecalculateEquipmentEffects();
