@@ -6602,6 +6602,11 @@ Exit criteria:
 - Scope: normalized managed parameter names and documented 20 Sdk native create/destroy/listener declarations.
 - Compatibility: DllImport entrypoint names, native ABI, handle ownership and lifecycle ordering are unchanged; packet, protocol, SQL/schema and Lua/API surfaces are untouched.
 - Verification: audited declaration/call-site compatibility, overload/collision safety and lifecycle handle forwarding; paired GS/LS Debug|x86 builds passed.
+
+## Batch DB: LoginServer native connection-state parameter normalization
+- Scope: normalized managed parameter names and added Vietnamese business comments across 20 Sdk server connection-state, address, period, policy and pending-data declarations.
+- Compatibility: DllImport entrypoint names, native ABI/types/order, connection handles and protocol/data surfaces are unchanged.
+- Verification: audited positional call-sites, ref/out semantics, overload/collision safety and handle forwarding; paired GS/LS Debug|x86 builds passed.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.

@@ -3160,6 +3160,10 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Normalized managed parameter names and documented 20 LoginServer Sdk native create/destroy/listener declarations.
 - Preserved DllImport names, ABI, handle lifecycle and all packet/protocol/data surfaces; paired GS/LS builds passed.
 
+### Entry 0ZV - Batch DB
+- Normalized managed parameter names and comments across 20 LoginServer Sdk connection-state, address, period, policy and pending-data declarations.
+- Preserved native entrypoints, ABI/types/order, ref semantics, handles and protocol/data surfaces; paired GS/LS builds passed.
+
 ### Entry 0ZN - Batch CS
 - Normalized English parameter names across 20 GS PlayersBes combat-bonus, inventory, equipment, resource-restore and rose-ranking wrappers.
 - Preserved Chinese wrapper names, canonical targets, argument order and packet/protocol/data surfaces; paired builds passed.

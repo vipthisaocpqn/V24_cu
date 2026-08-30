@@ -285,61 +285,80 @@ public class Sdk
 	public static extern bool HP_Server_Disconnect(IntPtr serverHandle, IntPtr connectionId, bool forceDisconnect);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Server_DisconnectLongConnections(IntPtr pServer, uint dwPeriod, bool bForce);
+	// Nghiệp vụ: ngắt các kết nối server đã tồn tại quá thời gian quy định.
+	public static extern bool HP_Server_DisconnectLongConnections(IntPtr serverHandle, uint period, bool forceDisconnect);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Server_DisconnectSilenceConnections(IntPtr pServer, uint dwPeriod, bool bForce);
+	// Nghiệp vụ: ngắt các kết nối server không hoạt động.
+	public static extern bool HP_Server_DisconnectSilenceConnections(IntPtr serverHandle, uint period, bool forceDisconnect);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_Server_SetSendPolicy(IntPtr pServer, SendPolicy enSendPolicy);
+	// Nghiệp vụ: cấu hình chính sách gửi dữ liệu của server native.
+	public static extern void HP_Server_SetSendPolicy(IntPtr serverHandle, SendPolicy sendPolicy);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern SendPolicy HP_Server_GetSendPolicy(IntPtr pServer);
+	// Nghiệp vụ: đọc chính sách gửi dữ liệu hiện tại của server native.
+	public static extern SendPolicy HP_Server_GetSendPolicy(IntPtr serverHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Server_SetConnectionExtra(IntPtr pServer, IntPtr connId, IntPtr pExtra);
+	// Nghiệp vụ: gắn dữ liệu phụ vào một kết nối server.
+	public static extern bool HP_Server_SetConnectionExtra(IntPtr serverHandle, IntPtr connectionId, IntPtr extraData);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Server_GetConnectionExtra(IntPtr pServer, IntPtr connId, ref IntPtr pExtra);
+	// Nghiệp vụ: đọc dữ liệu phụ đã gắn vào một kết nối server.
+	public static extern bool HP_Server_GetConnectionExtra(IntPtr serverHandle, IntPtr connectionId, ref IntPtr extraData);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Server_IsSecure(IntPtr pServer);
+	// Nghiệp vụ: kiểm tra server có đang dùng kết nối bảo mật hay không.
+	public static extern bool HP_Server_IsSecure(IntPtr serverHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Server_HasStarted(IntPtr pServer);
+	// Nghiệp vụ: kiểm tra server native đã khởi động hay chưa.
+	public static extern bool HP_Server_HasStarted(IntPtr serverHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern ServiceState HP_Server_GetState(IntPtr pServer);
+	// Nghiệp vụ: đọc trạng thái vòng đời của server native.
+	public static extern ServiceState HP_Server_GetState(IntPtr serverHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern SocketError HP_Server_GetLastError(IntPtr pServer);
+	// Nghiệp vụ: lấy mã lỗi cuối của server native.
+	public static extern SocketError HP_Server_GetLastError(IntPtr serverHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern IntPtr HP_Server_GetLastErrorDesc(IntPtr pServer);
+	// Nghiệp vụ: lấy mô tả lỗi cuối của server native.
+	public static extern IntPtr HP_Server_GetLastErrorDesc(IntPtr serverHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Server_GetPendingDataLength(IntPtr pServer, IntPtr connId, ref int piPending);
+	// Nghiệp vụ: lấy độ dài dữ liệu đang chờ trên một kết nối server.
+	public static extern bool HP_Server_GetPendingDataLength(IntPtr serverHandle, IntPtr connectionId, ref int pendingLength);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern uint HP_Server_GetConnectionCount(IntPtr pServer);
+	// Nghiệp vụ: đếm số kết nối hiện tại của server native.
+	public static extern uint HP_Server_GetConnectionCount(IntPtr serverHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Server_GetAllConnectionIDs(IntPtr pServer, IntPtr[] pIDs, ref uint pdwCount);
+	// Nghiệp vụ: lấy danh sách định danh các kết nối server hiện tại.
+	public static extern bool HP_Server_GetAllConnectionIDs(IntPtr serverHandle, IntPtr[] connectionIds, ref uint connectionCount);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Server_GetConnectPeriod(IntPtr pServer, IntPtr connId, ref uint pdwPeriod);
+	// Nghiệp vụ: lấy thời gian kết nối của một connection server.
+	public static extern bool HP_Server_GetConnectPeriod(IntPtr serverHandle, IntPtr connectionId, ref uint connectionPeriod);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Server_GetSilencePeriod(IntPtr pServer, IntPtr connId, ref uint pdwPeriod);
+	// Nghiệp vụ: lấy thời gian không hoạt động của một connection server.
+	public static extern bool HP_Server_GetSilencePeriod(IntPtr serverHandle, IntPtr connectionId, ref uint silencePeriod);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Server_GetListenAddress(IntPtr pServer, [MarshalAs(UnmanagedType.LPWStr)] StringBuilder lpszAddress, ref int piAddressLen, ref ushort pusPort);
+	// Nghiệp vụ: đọc địa chỉ và cổng listener của server native.
+	public static extern bool HP_Server_GetListenAddress(IntPtr serverHandle, [MarshalAs(UnmanagedType.LPWStr)] StringBuilder address, ref int addressLength, ref ushort port);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Server_GetLocalAddress(IntPtr pServer, IntPtr connId, [MarshalAs(UnmanagedType.LPWStr)] StringBuilder lpszAddress, ref int piAddressLen, ref ushort pusPort);
+	// Nghiệp vụ: đọc địa chỉ local của một connection server.
+	public static extern bool HP_Server_GetLocalAddress(IntPtr serverHandle, IntPtr connectionId, [MarshalAs(UnmanagedType.LPWStr)] StringBuilder address, ref int addressLength, ref ushort port);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Server_GetRemoteAddress(IntPtr pServer, IntPtr connId, [MarshalAs(UnmanagedType.LPWStr)] StringBuilder lpszAddress, ref int piAddressLen, ref ushort pusPort);
+	// Nghiệp vụ: đọc địa chỉ remote của một connection server.
+	public static extern bool HP_Server_GetRemoteAddress(IntPtr serverHandle, IntPtr connectionId, [MarshalAs(UnmanagedType.LPWStr)] StringBuilder address, ref int addressLength, ref ushort port);
 
 	[DllImport("HPSocket4C_U.dll")]
 	public static extern void HP_Server_SetFreeSocketObjLockTime(IntPtr pServer, uint dwFreeSocketObjLockTime);
