@@ -221,7 +221,7 @@ public class 攻城战 : IDisposable
 				{
 					if (World.天魔神宫占领者 == 攻城前天魔神宫占领者)
 					{
-						xxjhClass.更新天魔神宫信息(World.天魔神宫占领者, World.初始占领日期.ToString(), 0, World.MaPhanKhu);
+						xxjhClass.UpdateSiegeTempleOccupation(World.天魔神宫占领者, World.初始占领日期.ToString(), 0, World.MaPhanKhu);
 						foreach (Players value in World.allConnectedChars.Values)
 						{
 							if (value.NhanVatToaDo_BanDo == 42001)
@@ -233,7 +233,7 @@ public class 攻城战 : IDisposable
 					else
 					{
 						World.初始占领日期 = int.Parse(Converter.DateTimeToString(DateTime.Now));
-						xxjhClass.更新天魔神宫信息(World.天魔神宫占领者, Converter.DateTimeToString(DateTime.Now), 0, World.MaPhanKhu);
+						xxjhClass.UpdateSiegeTempleOccupation(World.天魔神宫占领者, Converter.DateTimeToString(DateTime.Now), 0, World.MaPhanKhu);
 						foreach (Players value2 in World.allConnectedChars.Values)
 						{
 							if (value2.NhanVatToaDo_BanDo == 42001)

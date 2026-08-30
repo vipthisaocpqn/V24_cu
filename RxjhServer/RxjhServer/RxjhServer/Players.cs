@@ -12913,7 +12913,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		打开仓库中 = false;
 		int 门服字 = base.Chu_NhanDien_TrangPhucBang;
 		int 门服颜色 = base.MauTrangPhucBangHoi;
-		xxjhClass.变更门服(帮派id, 门服字, 门服颜色);
+		xxjhClass.UpdateGuildEmblem(帮派id, 门服字, 门服颜色);
 	}
 
 	// Xử lý packet yêu cầu huy hiệu bang hội.
@@ -34071,7 +34071,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				num = 37;
 				if (是否有未读传书(this))
 				{
-					xxjhClass.上线删除传书已读(base.UserName, 0);
+					xxjhClass.ClearReadMailOnLogin(base.UserName, 0);
 				}
 				num = 38;
 				InitializeClassSkills();
@@ -39219,7 +39219,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				num = 37;
 				if (是否有未读传书(this))
 				{
-					xxjhClass.上线删除传书已读(base.UserName, 0);
+					xxjhClass.ClearReadMailOnLogin(base.UserName, 0);
 				}
 				num = 38;
 				InitializeClassSkills();

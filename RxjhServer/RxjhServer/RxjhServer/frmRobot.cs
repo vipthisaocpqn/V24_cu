@@ -306,7 +306,7 @@ public class frmRobot : Form
 					Players players = World.allConnectedChars.Values.FirstOrDefault((Players a) => a.Userid == uid);
 					if (players == null)
 					{
-						string text = xxjhClass.得到账号下第一个人物名字(uid);
+						string text = xxjhClass.GetFirstCharacterNameForAccount(uid);
 						string empty = string.Empty;
 						empty = (string.IsNullOrEmpty(text) ? CreatedUser(uid) : text);
 						ShowMsg("开始登录账号：" + uid + "，角色：" + empty);

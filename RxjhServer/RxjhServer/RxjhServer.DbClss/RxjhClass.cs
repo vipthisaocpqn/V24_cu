@@ -71,7 +71,8 @@ public class xxjhClass
 		return -1;
 	}
 
-	public static string 得到账号下第一个人物名字(string userId)
+	// Lấy tên nhân vật đầu tiên thuộc tài khoản để hoàn tất luồng đăng nhập.
+	public static string GetFirstCharacterNameForAccount(string userId)
 	{
 		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_Char  WHExE  FLD_ID  =  @name", new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 500, userId) });
 		if (dBToDataTable == null)
@@ -85,7 +86,12 @@ public class xxjhClass
 		return "";
 	}
 
-	public static void 上线删除传书已读(string receiverName, int isRead)
+	// Xóa trạng thái thư đã đọc khi người chơi đăng nhập lại.
+	// wrapper tương thích cho API Chinese lấy tên nhân vật đầu tiên.
+	public static string 得到账号下第一个人物名字(string userId) => GetFirstCharacterNameForAccount(userId);
+
+	// Xóa trạng thái thư đã đọc khi người chơi đăng nhập lại.
+	public static void ClearReadMailOnLogin(string receiverName, int isRead)
 	{
 		DBA.ExeSqlCommand("DELETE  传书记录  WHExE  接收人物名=@sname and 阅读标识=@rd", new SqlParameter[2]
 		{
@@ -94,13 +100,23 @@ public class xxjhClass
 		}, "GameLog");
 	}
 
-	public static void 变更门服(int guildId, int guildEmblemStyle, int guildEmblemColor)
+	// Cập nhật kiểu và màu huy hiệu môn phái trong dữ liệu bang hội.
+	// wrapper tương thích cho API Chinese xóa thư đã đọc khi đăng nhập.
+	public static void 上线删除传书已读(string receiverName, int isRead) => ClearReadMailOnLogin(receiverName, isRead);
+
+	// Cập nhật kiểu và màu huy hiệu môn phái trong dữ liệu bang hội.
+	public static void UpdateGuildEmblem(int guildId, int guildEmblemStyle, int guildEmblemColor)
 	{
 		DBA.ExeSqlCommand(string.Format("UPDATE  TBL_XWWL_Guild  SET  门服字={1},门服颜色={2}  WHExE  ID='{0}'", guildId, guildEmblemStyle, guildEmblemColor));
 	}
 
 	// Nghiệp vụ: đọc thông tin bang đang chiếm giữ Thiên Ma Thần Cung.
-	public static DataTable 得到天魔神宫占领信息()
+	// Đọc thông tin bang hội đang chiếm giữ Thiên Ma Thần Cung.
+	// wrapper tương thích cho API Chinese cập nhật huy hiệu môn phái.
+	public static void 变更门服(int guildId, int guildEmblemStyle, int guildEmblemColor) => UpdateGuildEmblem(guildId, guildEmblemStyle, guildEmblemColor);
+
+	// Đọc thông tin bang hội đang chiếm giữ Thiên Ma Thần Cung.
+	public static DataTable GetSiegeTempleOccupation()
 	{
 		string sqlCommand = "SELECT * FxOM 天魔神宫信息  where 分区= '" + World.MaPhanKhu + "' ";
 		DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand);
@@ -115,15 +131,23 @@ public class xxjhClass
 		return dBToDataTable;
 	}
 
-	public static int 更新天魔神宫信息(string occupyingGuild, string occupationDate, int gateStrengthLevel, string regionId)
+	// Cập nhật hoặc tạo thông tin chiếm giữ Thiên Ma Thần Cung sau công thành.
+	// wrapper tương thích cho API Chinese đọc thông tin chiếm giữ công thành.
+	public static DataTable 得到天魔神宫占领信息() => GetSiegeTempleOccupation();
+
+	// Cập nhật hoặc tạo thông tin chiếm giữ Thiên Ma Thần Cung sau công thành.
+	public static int UpdateSiegeTempleOccupation(string occupyingGuild, string occupationDate, int gateStrengthLevel, string regionId)
 	{
-		DataTable dataTable = 得到天魔神宫占领信息();
+		DataTable dataTable = GetSiegeTempleOccupation();
 		if (dataTable != null)
 		{
 			return DBA.ExeSqlCommand($"UPDATE 天魔神宫信息 SET 占领者='{occupyingGuild}',占领日期='{occupationDate}',城门强化等级={gateStrengthLevel},更新时间='{DateTime.Now.AddHours(World.ThoiGianChiemGiuThangLoiTrongCongThanhChien)}' WHExE 分区='{regionId}'");
 		}
 		return DBA.ExeSqlCommand($"INSExT INTO 天魔神宫信息 (占领日期,占领者,城门强化等级,更新时间,分区) VALUES ({occupationDate},'{occupyingGuild}',{gateStrengthLevel},'{DateTime.Now.AddHours(World.ThoiGianChiemGiuThangLoiTrongCongThanhChien)}','{regionId}')");
 	}
+
+	// wrapper tương thích cho API Chinese cập nhật thông tin chiếm giữ công thành.
+	public static int 更新天魔神宫信息(string occupyingGuild, string occupationDate, int gateStrengthLevel, string regionId) => UpdateSiegeTempleOccupation(occupyingGuild, occupationDate, gateStrengthLevel, regionId);
 
 	public static void 更新登陆IP(string userId, string ip, string characterName)
 	{

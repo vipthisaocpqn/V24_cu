@@ -4972,3 +4972,9 @@ Exit criteria:
 - Scope: canonicalized six `Players` timer handlers for internal-power recovery, barrier-power recovery, coordinates, attack delay, automatic attack and map-movement completion; redirected eight active registrations.
 - Compatibility: retained the three public Chinese callback names as explicit `wrapper tương thích`; timer intervals, combat/resource behavior, commands, packet data, SQL/schema and Lua exports are unchanged.
 - Verification: audited all registrations and wrappers, comments, recursion, overloads and substring collisions; paired Debug|x86 builds passed.
+
+### GS DB account/siege API canonicalization I
+
+- Scope: canonicalized five DB methods for first-character lookup, read-mail cleanup, guild emblem updates and siege-temple occupation; migrated five GS callers.
+- Compatibility: retained Chinese DB wrappers as explicit `wrapper tương thích`; SQL text, table/column names, parameters, command strings, packet data, schema and Lua exports are unchanged.
+- Verification: audited caller direction, overload/collision risk, wrapper recursion and SQL-literal invariance; paired Debug|x86 builds passed.

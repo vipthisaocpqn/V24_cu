@@ -2578,3 +2578,4 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 \n+- GS NPC/form/party timer handler canonicalization I: completed; canonicalized seven private handlers and all active registrations, preserved diagnostic text and paired Debug|x86 builds passed.
 \n+- GS lucky-player event callback canonicalization I: completed; three public callbacks and timer registrations now use English names, Chinese wrappers remain one-way, and paired Debug|x86 builds passed.
 \n+- GS Players combat timer callback canonicalization I: completed; six handlers and eight registrations use English names, three Chinese public wrappers remain one-way, and paired Debug|x86 builds passed.
+\n+- GS DB account/siege API canonicalization I: completed; five implementations and five internal callers use English names, Chinese wrappers remain one-way, and paired Debug|x86 builds passed.
