@@ -6311,6 +6311,11 @@ Exit criteria:
 - Scope: migrated 20 additional GS callers from `显示大字` to `DisplayLargeText`.
 - Compatibility: retained the Chinese method as a `wrapper tương thích`; preserved message IDs and protocol/data surfaces.
 - Verification: audited wrapper direction, overloads and collisions.
+
+## Batch AV: DisplayLargeText caller continuation IV
+- Scope: migrated 20 additional GS callers from `显示大字` to `DisplayLargeText`.
+- Compatibility: retained the Chinese method as a `wrapper tương thích`; preserved message IDs and protocol/data surfaces.
+- Verification: audited wrapper direction, overloads and collisions.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.
