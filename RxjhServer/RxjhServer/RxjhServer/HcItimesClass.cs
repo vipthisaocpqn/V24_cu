@@ -99,21 +99,21 @@ public class HcItimesClass
 		}
 	}
 
-	public byte[] 物品全局ID => 得到全局ID();
+	public byte[] 物品全局ID => GlobalItemId;
 
 	public byte[] 物品数量
 	{
 		get
 		{
-			return 得到物品数量();
+			return ItemQuantity;
 		}
 		set
 		{
-			设置物品数量(value);
+			SetItemQuantity(value);
 		}
 	}
 
-	public byte[] 物品属性 => 得到物品属性();
+	public byte[] 物品属性 => ItemAttributes;
 
 	public int 强化类型
 	{

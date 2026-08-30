@@ -5294,3 +5294,8 @@ Exit criteria:
 - Scope: migrated 68 `PlayersBes` callers to `GetSingleQiGongBonusFromBloodstone`.
 - Compatibility: retained the Chinese bonus method as the single legacy wrapper; qigong IDs, equipment formulas and persistence/protocol behavior remain unchanged.
 - Verification: caller residue is wrapper-only, substring collision/recursion audit passed, and paired Debug|x86 builds passed.
+### GS item accessor caller migration I
+
+- Scope: migrated nine internal item accessor calls to English canonical APIs for global ID, quantity, attributes, weight and item-name lookup.
+- Compatibility: retained Chinese accessor wrappers and legacy property names; item bytes, IDs, weights and lookup behavior remain unchanged.
+- Verification: caller, wrapper direction, collision and paired Debug|x86 builds passed.

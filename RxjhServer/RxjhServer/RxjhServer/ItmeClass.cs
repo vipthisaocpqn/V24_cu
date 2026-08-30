@@ -632,7 +632,7 @@ public class ItmeClass
 
 	public static string GetItemNameLegacyBridge(int itemId)
 	{
-		return 得到物品名称(itemId);
+		return GetItemName(itemId);
 	}
 
 	// Tra cứu tên hiển thị item theo ID dữ liệu server.

@@ -210,9 +210,9 @@ public class LoaiVatPham : IDisposable
 
 	public int 物品类型 => GetItemType();
 
-	public int 物品单个重量 => 得到物品单个重量();
+	public int 物品单个重量 => GetSingleItemWeight();
 
-	public int 物品总重量 => 得到物品重量();
+	public int 物品总重量 => GetItemWeight();
 
 	public byte[] 物品_byte
 	{
@@ -231,11 +231,11 @@ public class LoaiVatPham : IDisposable
 	{
 		get
 		{
-			return 得到物品数量();
+			return GetItemQuantity();
 		}
 		set
 		{
-			设置物品数量(value);
+			SetItemQuantity(value);
 		}
 	}
 
