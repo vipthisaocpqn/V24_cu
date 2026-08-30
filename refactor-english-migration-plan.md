@@ -4202,3 +4202,9 @@ Exit criteria:
 - Scope: introduced `ReadInt16`, `ReadInt8` and `ReadFixedString` as English packet-reader implementations.
 - Compatibility: legacy `xeadInt16`, `xeadInt8` and `xeadString` remain explicitly marked `wrapper tương thích` and delegate one-way; packet offsets, bounds, byte order and protocol payload remain unchanged.
 - Verification: adjacent Vietnamese business comments, wrapper recursion/direction, overload and collision audits passed; both `Debug|x86` builds returned exit code 0.
+
+### Batch GS Players PacketReader caller migration I
+
+- Scope: migrated 15 GS `Players` packet-reading callers to `ReadInt16`, `ReadInt8` and `ReadFixedString` English APIs.
+- Compatibility: legacy `xead*` methods remain one-way `wrapper tương thích`; packet offsets, bounds, byte order, payload/opcodes, SQL/schema and Lua/reflection exports remain unchanged.
+- Verification: caller audit reports 15 English calls and 20 legacy calls remaining for controlled follow-up; overload, collision, recursion and both `Debug|x86` builds passed.

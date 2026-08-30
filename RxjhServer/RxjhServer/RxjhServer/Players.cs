@@ -12856,9 +12856,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		PacketReader packetxeader = new PacketReader(packetData, packetLength, fixedSize: false);
 		packetxeader.Seek(10, SeekOrigin.Begin);
 		int 帮派id = packetxeader.ReadInt32();
-		packetxeader.xeadInt16();
-		base.Chu_NhanDien_TrangPhucBang = packetxeader.xeadInt16();
-		base.MauTrangPhucBangHoi = packetxeader.xeadInt16();
+		packetxeader.ReadInt16();
+		base.Chu_NhanDien_TrangPhucBang = packetxeader.ReadInt16();
+		base.MauTrangPhucBangHoi = packetxeader.ReadInt16();
 		byte[] array = Converter.hexStringToByte("AA551E0045049100100002000000020000003D000000000000000000000000003C9455AA");
 		Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
 		byte[] array2 = Converter.hexStringToByte("AA551E00450442151000B8530000010001001C800000002D3101000000000000000055AA");
@@ -33794,7 +33794,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		{
 			PacketReader packetxeader = new PacketReader(data, length, fixedSize: false);
 			packetxeader.Seek(10, SeekOrigin.Begin);
-			string text = packetxeader.xeadString(30).Trim();
+			string text = packetxeader.ReadFixedString(30).Trim();
 			if (text.Length > 16)
 			{
 				if (base.Client != null)
@@ -33853,7 +33853,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			else
 			{
 				packetxeader.Seek(78, SeekOrigin.Begin);
-				base.Client.BoundAccount = packetxeader.xeadString(28).Replace("\0", string.Empty).Trim();
+				base.Client.BoundAccount = packetxeader.ReadFixedString(28).Replace("\0", string.Empty).Trim();
 				base.Userid = text;
 					World.conn.SendText("用户登陆|" + text + "|" + base.Client.ToString() + "|" + World.IDMayChu + "|" + base.ID_ToanServerCuaNhanVat + "|" + base.Client.BoundAccount + "|0|NULL");
 			}
@@ -38341,17 +38341,17 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		封包修改(packetData, packetLength);
 		PacketReader packetxeader = new PacketReader(packetData, packetLength, fixedSize: false);
 		packetxeader.Seek(10, SeekOrigin.Begin);
-		Config.组队 = packetxeader.xeadInt8();
-		Config.交易 = packetxeader.xeadInt8();
-		Config.传音 = packetxeader.xeadInt8();
+		Config.组队 = packetxeader.ReadInt8();
+		Config.交易 = packetxeader.ReadInt8();
+		Config.传音 = packetxeader.ReadInt8();
 		packetxeader.xeadInt8();
 		int 原著衣服 = Config.原著衣服;
-		Config.原著衣服 = packetxeader.xeadInt8();
-		Config.查装备 = packetxeader.xeadInt8();
+		Config.原著衣服 = packetxeader.ReadInt8();
+		Config.查装备 = packetxeader.ReadInt8();
 		int 头发开关 = Config.头发开关;
-		Config.头发开关 = packetxeader.xeadInt8();
+		Config.头发开关 = packetxeader.ReadInt8();
 		int 武勋开关 = Config.武勋开关;
-		Config.武勋开关 = packetxeader.xeadInt8();
+		Config.武勋开关 = packetxeader.ReadInt8();
 		double num = World.Wxlever[8].武勋点;
 		double num2 = World.Wxlever[9].武勋点;
 		if (base.GiaiDoanVoCong < 8 && base.Player_Zx != 0)
