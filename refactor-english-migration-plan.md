@@ -6033,3 +6033,9 @@ Exit criteria:
 - Scope: migrated 30 callers: 19 `吃药效果` callers to `ApplyCharacterPotionEffect` and 11 `内挂地图读取` callers to `ReadAutoPlayMap`.
 - Compatibility: preserved item IDs, map/job-level values, auto-play ordering, Chinese implementations/wrappers and all SQL/schema, protocol, packet and Lua surfaces.
 - Verification: audited exact 30-call diff, argument mapping, recursion, overload/collision risks and paired Debug|x86 builds.
+
+### GS support-state caller canonicalization I
+
+- Scope: migrated 21 callers across nearby-player/NPC/ground-item refresh, mentor state, guild battle loading, auto-attack NPC, PvP-area checks and faction-war hand-off to English APIs.
+- Compatibility: preserved state ordering, IDs, predicates, movement coordinates, Chinese implementations/wrappers and all SQL/schema, protocol, packet and Lua surfaces.
+- Verification: audited 21-call mapping, overload/predicate boundaries, wrapper direction, recursion/collision risks and paired Debug|x86 builds.

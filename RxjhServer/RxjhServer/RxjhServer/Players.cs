@@ -6863,7 +6863,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					{
 						players.DuLieuDeTu[i].STYHD = 0;
 						players.DuLieuDeTu[i].STLEVEL = 3;
-						players.师傅更新师徒系统(i);
+						players.UpdateMasterMentorState(i);
 						break;
 					}
 				}
@@ -6920,7 +6920,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					{
 						players.DuLieuDeTu[i].STYHD = 0;
 						players.DuLieuDeTu[i].STLEVEL = 4;
-						players.师傅更新师徒系统(i);
+						players.UpdateMasterMentorState(i);
 						break;
 					}
 				}
@@ -14164,7 +14164,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			RefreshNearbyPlayers();
 			RefreshNearbyNpcs();
-			获取复查范围地面物品();
+			RefreshNearbyGroundItems();
 		}
 		catch (Exception ex)
 		{
@@ -34268,7 +34268,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					RecalculateQiGongStats();
 				}
 				num = 56;
-				加载门战数据();
+				LoadGuildBattleDataForPlayer();
 				foreach (门战数据 value in World.门战数据list.Values)
 				{
 					if (value.门主名字 == base.UserName && DateTime.Now < value.门战胜利奖励时间)
@@ -35467,7 +35467,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					RecalculateQiGongStats();
 				}
 				num = 41;
-				加载门战数据();
+				LoadGuildBattleDataForPlayer();
 				foreach (门战数据 value in World.门战数据list.Values)
 				{
 					if (value.门主名字 == base.UserName && DateTime.Now < value.门战胜利奖励时间)
@@ -39358,7 +39358,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				num = 39;
 				if (DuLieuSuPhu.TID != -1)
 				{
-					徒弟更新师徒系统();
+				UpdateDiscipleMentorState();
 				}
 				else
 				{
@@ -39418,7 +39418,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					RecalculateQiGongStats();
 				}
 				num = 56;
-				加载门战数据();
+				LoadGuildBattleDataForPlayer();
 				foreach (门战数据 value3 in World.门战数据list.Values)
 				{
 					if (value3.门主名字 == base.UserName && DateTime.Now < value3.门战胜利奖励时间)
@@ -40681,8 +40681,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					base.HP_NhanVat = base.NhanVatToiDa_HP;
 					UpdateHealthManaSp();
 					RefreshNearbyPlayers();
-					获取复查范围Npc();
-					获取复查范围地面物品();
+					RefreshNearbyNpcs();
+					RefreshNearbyGroundItems();
 					base.PlayerDeath = false;
 					break;
 				}
@@ -41467,7 +41467,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 					DuLieuSuPhu.TLEVEL = base.Player_Level;
 					DuLieuSuPhu.STYHD += num4;
-					徒弟更新师徒系统();
+					UpdateDiscipleMentorState();
 					for (int i = 0; i < 3; i++)
 					{
 						if (players2.DuLieuDeTu[i].TID == DuLieuSuPhu.TID)
@@ -50705,7 +50705,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 					else if (base.NhanVatToaDo_BanDo == 2301 && World.Eve90进程 == 3)
 					{
-						if (检查玩家是否在对练区内(this))
+						if (IsInPvpTrainingArea(this))
 						{
 					if (value.IsInPvpTrainingArea(value))
 							{
@@ -70949,7 +70949,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			num = 5;
 				RefreshNearbyNpcs();
 			num = 6;
-			获取复查范围地面物品();
+			RefreshNearbyGroundItems();
 			num = 7;
 			SendServerTime();
 			打开仓库中 = false;
@@ -71178,7 +71178,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			num = 10;
 			RefreshNearbyNpcs();
 			num = 11;
-			获取复查范围地面物品();
+			RefreshNearbyGroundItems();
 			num = 12;
 			SendServerTime();
 			打开仓库中 = false;
@@ -76273,9 +76273,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				base.Client.SendPacket(发包类, 30976, base.ID_ToanServerCuaNhanVat);
 			}
 		}
-		获取复查范围玩家();
-		获取复查范围Npc();
-		获取复查范围地面物品();
+					RefreshNearbyPlayers();
+			RefreshNearbyNpcs();
+		RefreshNearbyGroundItems();
 	}
 
 	public Players 取联盟盟主()
@@ -77156,7 +77156,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						SendSystemMessage("拜师成功,您的师傅是" + base.FLD_SuDoTamThoi + "。CTxL+B打开师徒界面。");
 						players.AcceptMentorRequest(258, players.FLD_SuDoTamThoi);
 						UpdateDiscipleMentorState();
-						players.师傅更新师徒系统(num3);
+							players.UpdateMasterMentorState(num3);
 						base.FLD_SuDoTamThoi = "";
 						players.FLD_SuDoTamThoi = "";
 					}
@@ -77456,7 +77456,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			传授武功(num, num2);
 			players.传授武功(num, num2);
-			师傅更新师徒系统(num3);
+					UpdateMasterMentorState(num3);
 						players.UpdateDiscipleMentorState();
 		}
 		catch (Exception ex)
@@ -83442,7 +83442,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			List<NpcClass> list = new List<NpcClass>();
 			foreach (NpcClass value in player.NpcList.Values)
 			{
-				if (内挂自动攻击范围Npc(player, World.离线挂机打怪范围, value, float_0, float_1) && !value.NPC死亡 && value.IsNpc != 1 && value.xxjh_HP > 0)
+				if (TryAutoAttackNpc(player, World.离线挂机打怪范围, value, float_0, float_1) && !value.NPC死亡 && value.IsNpc != 1 && value.xxjh_HP > 0)
 				{
 					list.Add(value);
 				}

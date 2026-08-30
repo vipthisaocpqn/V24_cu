@@ -225,7 +225,7 @@ public class 势力战系统
 					World.势力战正派参战人数++;
 					if (World.CoMoThiTruongTienBacDungChungKhong == 1)
 					{
-						player.换线移动(520f, 0f, 15f, 801);
+						player.MoveDuringServerSwitch(520f, 0f, 15f, 801);
 					}
 					else
 					{
@@ -236,7 +236,7 @@ public class 势力战系统
 					World.势力战邪派参战人数++;
 					if (World.CoMoThiTruongTienBacDungChungKhong == 1)
 					{
-						player.换线移动(-565f, 0f, 15f, 801);
+						player.MoveDuringServerSwitch(-565f, 0f, 15f, 801);
 					}
 					else
 					{
