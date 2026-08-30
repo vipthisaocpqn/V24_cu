@@ -6555,6 +6555,11 @@ Exit criteria:
 - Scope: normalized packet parameter names across 20 LoginServer TCP/WS receive-dispatch, player-handler and native callback bridge methods.
 - Compatibility: override/callback contracts, packet bytes/lengths, protocol commands, SQL/schema and Lua/API surfaces are unchanged.
 - Verification: audited override signatures, caller forwarding, recursion, overload/collision residue and paired GS/LS Debug|x86 builds.
+
+## Batch CS: GS PlayersBes gameplay wrapper parameter normalization
+- Scope: normalized English parameter names across 20 PlayersBes combat-bonus, inventory, equipment, resource-restore and rose-ranking wrappers.
+- Compatibility: Chinese method names, English canonical targets, argument order, packet/protocol values, SQL/schema and Lua/API surfaces are unchanged.
+- Verification: audited one-way forwarding, recursion, overload/collision safety, caller residue and paired GS/LS Debug|x86 builds.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.

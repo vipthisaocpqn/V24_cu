@@ -7311,13 +7311,13 @@ public class PlayersBes : 气功属性
 	}
 
 	// wrapper tương thích cho cộng phần trăm tấn công legacy.
-	public void addFLD_追加百分比_攻击(double i) => AddAttackPercentBonus(i);
+	public void addFLD_追加百分比_攻击(double bonusAmount) => AddAttackPercentBonus(bonusAmount);
 	// wrapper tương thích cho trừ phần trăm tấn công legacy.
-	public void delFLD_追加百分比_攻击(double i) => RemoveAttackPercentBonus(i);
+	public void delFLD_追加百分比_攻击(double bonusAmount) => RemoveAttackPercentBonus(bonusAmount);
 	// wrapper tương thích cho cộng phần trăm phòng thủ legacy.
-	public void addFLD_追加百分比_防御(double i) => AddDefensePercentBonus(i);
+	public void addFLD_追加百分比_防御(double bonusAmount) => AddDefensePercentBonus(bonusAmount);
 	// wrapper tương thích cho trừ phần trăm phòng thủ legacy.
-	public void delFLD_追加百分比_防御(double i) => RemoveDefensePercentBonus(i);
+	public void delFLD_追加百分比_防御(double bonusAmount) => RemoveDefensePercentBonus(bonusAmount);
 
 	/// <summary>
 	/// 【addFLD_装备_追加_武器_强化】(cộng强化 vũ khí từ trang bị) — Cộng điểm cường hóa vũ khí thêm từ hiệu ứng trang bị.
@@ -7384,13 +7384,13 @@ public class PlayersBes : 气功属性
 	}
 
 	// wrapper tương thích cho cộng cường hóa vũ khí legacy.
-	public void addFLD_装备_追加_武器_强化(int i) => AddWeaponEnhancementBonus(i);
+	public void addFLD_装备_追加_武器_强化(int enhancementAmount) => AddWeaponEnhancementBonus(enhancementAmount);
 	// wrapper tương thích cho trừ cường hóa vũ khí legacy.
-	public void delFLD_装备_追加_武器_强化(int i) => RemoveWeaponEnhancementBonus(i);
+	public void delFLD_装备_追加_武器_强化(int enhancementAmount) => RemoveWeaponEnhancementBonus(enhancementAmount);
 	// wrapper tương thích cho cộng cường hóa phòng cụ legacy.
-	public void addFLD_装备_追加_防具_强化(int i) => AddArmorEnhancementBonus(i);
+	public void addFLD_装备_追加_防具_强化(int enhancementAmount) => AddArmorEnhancementBonus(enhancementAmount);
 	// wrapper tương thích cho trừ cường hóa phòng cụ legacy.
-	public void delFLD_装备_追加_防具_强化(int i) => RemoveArmorEnhancementBonus(i);
+	public void delFLD_装备_追加_防具_强化(int enhancementAmount) => RemoveArmorEnhancementBonus(enhancementAmount);
 
 	/// <summary>
 	/// 【封号】(khóa tài khoản) — Khóa tài khoản người chơi trong DB và ngắt kết nối.
@@ -21693,7 +21693,7 @@ public class PlayersBes : 气功属性
 	}
 
 	// wrapper tương thích cho packet rút thăm vật phẩm legacy.
-	public void 抽签桶(int 物品ID) => DrawLotteryItem(物品ID);
+	public void 抽签桶(int itemId) => DrawLotteryItem(itemId);
 
 	// wrapper tương thích cho API broadcast trạng thái nhân vật legacy.
 	public void 更新广播人物数据() => BroadcastPlayerData();
@@ -21834,7 +21834,7 @@ public class PlayersBes : 气功属性
 	}
 
 	// wrapper tương thích cho API đổi vị trí trang bị legacy.
-	public void 更换装备位置(int no, int noid, int to, int toid, byte[] itmeid, int sl) => ChangeEquipmentPosition(no, noid, to, toid, itmeid, sl);
+	public void 更换装备位置(int sourceType, int sourceSlot, int targetType, int targetSlot, byte[] itemData, int quantity) => ChangeEquipmentPosition(sourceType, sourceSlot, targetType, targetSlot, itemData, quantity);
 
 	// Nghiệp vụ: gửi thông báo chữ lớn tới client mục tiêu và các client lân cận.
 	public void DisplayLargeText(int targetCharacterId, int id)
@@ -21858,7 +21858,7 @@ public class PlayersBes : 气功属性
 	}
 
 	// wrapper tương thích cho packet chữ lớn legacy.
-	public void 显示大字(int 对方ID, int id) => DisplayLargeText(对方ID, id);
+	public void 显示大字(int targetCharacterId, int messageId) => DisplayLargeText(targetCharacterId, messageId);
 
 	public static void 冰冻判断(int 气功ID, Players value)
 	{
@@ -22364,7 +22364,7 @@ public class PlayersBes : 气功属性
 	}
 
 	// wrapper tương thích cho packet kỹ năng kích hoạt legacy.
-	public void 发送激活技能数据(int 武功PID, int id) => SendActivatedSkillData(武功PID, id);
+	public void 发送激活技能数据(int skillId, int characterId) => SendActivatedSkillData(skillId, characterId);
 
 	// wrapper tương thích cho API Chinese gửi đếm ngược hoạt động.
 	public void 发送其他活动开始倒计时(int seconds) => SendOtherActivityCountdown(seconds);
@@ -23059,10 +23059,10 @@ public class PlayersBes : 气功属性
 	}
 
 	// wrapper tương thích cho hồi HP nhân vật legacy.
-	public void 加血(int sl) => RestoreCharacterHealth(sl);
+	public void 加血(int healthAmount) => RestoreCharacterHealth(healthAmount);
 
 	// wrapper tương thích cho hồi MP nhân vật legacy.
-	public void 加魔(int sl) => RestoreCharacterMana(sl);
+	public void 加魔(int manaAmount) => RestoreCharacterMana(manaAmount);
 
 	// Chinese wrapper tương thích: giữ API cũ cho caller tra cứu nhân vật theo tên.
 	// wrapper tương thích cho tra cứu nhân vật theo tên legacy.
@@ -23072,9 +23072,9 @@ public class PlayersBes : 气功属性
 	public Players FindPlayer(string characterName) => FindPlayerByName(characterName);
 
 	// Chinese wrapper tương thích: giữ API cũ cho các caller chưa chuyển đổi.
-	public void 加血灵兽(int amount) => RestorePetHealth(amount);
+	public void 加血灵兽(int healthAmount) => RestorePetHealth(healthAmount);
 	// Chinese wrapper tương thích: giữ API cũ cho các caller chưa chuyển đổi.
-	public void 加魔灵兽(int amount) => RestorePetMana(amount);
+	public void 加魔灵兽(int manaAmount) => RestorePetMana(manaAmount);
 
     string Unitoccp1258(string nguon)
     {
@@ -23163,7 +23163,7 @@ public class PlayersBes : 气功属性
 	}
 
 	// wrapper tương thích cho packet thông báo nâng cấp legacy.
-	public void 升级后的提示(int ID) => SendLevelUpPrompt(ID);
+	public void 升级后的提示(int characterId) => SendLevelUpPrompt(characterId);
 
 	// Nghiệp vụ: gửi packet xác nhận phân giải vật phẩm cho client.
 	public void SendItemDismantlePrompt(int id)
@@ -23178,7 +23178,7 @@ public class PlayersBes : 气功属性
 	}
 
 	// wrapper tương thích cho packet phân giải vật phẩm legacy.
-	public void 分解物品提示(int id) => SendItemDismantlePrompt(id);
+	public void 分解物品提示(int itemId) => SendItemDismantlePrompt(itemId);
 
 	// Nghiệp vụ: gửi packet xác nhận mua vật phẩm cho client.
 	public void SendItemPurchasePrompt(int id)
@@ -23193,7 +23193,7 @@ public class PlayersBes : 气功属性
 	}
 
 	// wrapper tương thích cho packet mua vật phẩm legacy.
-	public void 购买物品提示(int id) => SendItemPurchasePrompt(id);
+	public void 购买物品提示(int itemId) => SendItemPurchasePrompt(itemId);
 
 	// Nghiệp vụ: gửi packet cập nhật trạng thái cất hoặc lấy vật phẩm cho client.
 	public void SendItemStoragePrompt()
@@ -24387,7 +24387,7 @@ public class PlayersBes : 气功属性
 	}
 
 	// Chinese wrapper tương thích: giữ API cũ cho caller cập nhật bảng xếp hạng.
-	public void 更新玫瑰排行(Players giver, Players receiver, int quantity) => UpdateRoseRanking(giver, receiver, quantity);
+	public void 更新玫瑰排行(Players giftGiver, Players giftReceiver, int roseQuantity) => UpdateRoseRanking(giftGiver, giftReceiver, roseQuantity);
 	// Chinese wrapper tương thích: giữ API cũ cho caller mở bảng xếp hạng.
 	public void 打开玫瑰排行(byte[] rankingData, int packetLength) => OpenRoseRanking(rankingData, packetLength);
 
