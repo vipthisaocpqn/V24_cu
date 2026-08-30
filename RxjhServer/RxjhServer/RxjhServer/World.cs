@@ -554,6 +554,47 @@ public class World
 
     public static int ThoiGianKhoaVatPhamSauKhiGiaoDich;
 
+    // Nghiệp vụ: danh sách NPC và bản đồ dành cho chuyển chức lần bốn.
+    public static List<NpcClass> FourthPromotionMap { get => 四转地图; set => 四转地图 = value; }
+    // Nghiệp vụ: danh sách NPC và bản đồ dành cho chuyển chức lần năm.
+    public static List<NpcClass> FifthPromotionMap { get => 五转地图; set => 五转地图 = value; }
+    // Nghiệp vụ: danh sách NPC và bản đồ dành cho chuyển chức lần sáu.
+    public static List<NpcClass> SixthPromotionMap { get => 六转地图; set => 六转地图 = value; }
+    // Nghiệp vụ: danh sách NPC và bản đồ dành cho chuyển chức lần bảy.
+    public static List<NpcClass> SeventhPromotionMap { get => 七转地图; set => 七转地图 = value; }
+    // Nghiệp vụ: danh sách NPC và bản đồ dành cho chuyển chức lần tám.
+    public static List<NpcClass> EighthPromotionMap { get => 八转地图; set => 八转地图 = value; }
+    // Nghiệp vụ: danh sách NPC và bản đồ dành cho chuyển chức lần chín.
+    public static List<NpcClass> NinthPromotionMap { get => 九转地图; set => 九转地图 = value; }
+    // Nghiệp vụ: danh sách NPC và bản đồ dành cho chuyển chức lần mười.
+    public static List<NpcClass> TenthPromotionMap { get => 十转地图; set => 十转地图 = value; }
+    // Nghiệp vụ: danh sách NPC và bản đồ dành cho chuyển chức lần mười một.
+    public static List<NpcClass> EleventhPromotionMap { get => 十一转地图; set => 十一转地图 = value; }
+    // Nghiệp vụ: trạng thái tiến trình bang chiến mới.
+    public static int NewGuildWarProgress { get => 新门战进程; set => 新门战进程 = value; }
+    // Nghiệp vụ: khoảng thời gian áp dụng giữa các đòn tấn công.
+    public static int AttackIntervalMilliseconds { get => 攻击时间间隔; set => 攻击时间间隔 = value; }
+    // Nghiệp vụ: trạng thái sử dụng điện Long Sám.
+    public static bool DragonHallUsageState { get => 龙赡殿是否在使用中; set => 龙赡殿是否在使用中 = value; }
+    // Nghiệp vụ: trạng thái sử dụng điện Hoa Hôn.
+    public static bool WeddingHallUsageState { get => 华婚殿是否在使用中; set => 华婚殿是否在使用中 = value; }
+    // Nghiệp vụ: trạng thái sử dụng điện Thánh Lễ.
+    public static bool HolyHallUsageState { get => 圣礼殿是否在使用中; set => 圣礼殿是否在使用中 = value; }
+    // Nghiệp vụ: hành động xử lý khi tốc độ vượt giới hạn.
+    public static int SpeedExceededAction { get => 最大速度超出次数操作; set => 最大速度超出次数操作 = value; }
+    // Nghiệp vụ: số lần tốc độ được phép vượt trong 30 giây.
+    public static int SpeedExceededLimitPerThirtySeconds { get => 三十秒内允许超出次数; set => 三十秒内允许超出次数 = value; }
+    // Nghiệp vụ: lượng võ huân cộng thêm trong ngày cuối tuần.
+    public static int WeekendMartialMeritAmount { get => 周末武勋量; set => 周末武勋量 = value; }
+    // Nghiệp vụ: command văn bản dùng để phát quyền lợi người chơi.
+    public static string WelfareCommandText { get => 福利命令; set => 福利命令 = value; }
+    // Nghiệp vụ: command văn bản dùng để tính phí di chuyển.
+    public static string TravelFeeCommandText { get => 路费命令; set => 路费命令 = value; }
+    // Nghiệp vụ: command văn bản dùng để xử lý chuyển sinh.
+    public static string RebirthCommandText { get => LenhChuyenSinh; set => LenhChuyenSinh = value; }
+    // Nghiệp vụ: giới hạn số lần chuyển sinh của nhân vật.
+    public static int RebirthLimitCount { get => GioiHanSoLanChuyenSinh; set => GioiHanSoLanChuyenSinh = value; }
+
     public static string 临时GM命令;
 
     public static string 临时管理员;

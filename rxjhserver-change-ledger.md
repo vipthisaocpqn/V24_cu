@@ -3500,3 +3500,4 @@ Batch DO: documented 21 GS ConfigClass/EventTopClass English/Chinese compatibili
 Batch DP: added 15 non-conflicting English canonical GS World configuration aliases and preserved 5 pre-existing aliases; retained Chinese fields and values, protocol, SQL/schema and Lua/API behavior.
 Batch DQ: added 21 non-conflicting English GS World event/gameplay/channel configuration aliases and preserved one existing alias; retained Chinese fields and protocol, SQL/schema and Lua/API surfaces.
 Batch DR: added 20 English GS World runtime-data aliases while retaining Chinese fields and collection types; preserved protocol, SQL/schema and Lua/API surfaces.
+Batch DS: added 20 English GS World promotion/event/speed/command aliases; retained Chinese fields and preserved protocol, SQL/schema and Lua/API surfaces.
