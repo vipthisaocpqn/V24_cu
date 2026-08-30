@@ -4564,6 +4564,12 @@ Exit criteria:
 - Compatibility: the single remaining `ScriptClass` call intentionally remains Chinese to preserve the Lua/reflection-facing surface; Chinese methods remain one-way `wrapper tương thích`.
 - Verification: `Players.cs` legacy inventory is clear; only the protected `ScriptClass` call remains. Compiler, overload, recursion and collision audits passed with paired builds at zero errors.
 
+### GS packet mutation caller migration I
+
+- Scope: migrated 20 internal `Players.cs` callers from `封包修改(byte[], int)` to `ModifyPacket(byte[], int)`.
+- Compatibility: the Chinese packet API remains a one-way `wrapper tương thích`; payload bytes, lengths, offsets, opcodes, protocol strings and script surfaces are unchanged.
+- Verification: 43 legacy calls remain including the wrapper declaration and protected/qualified sites; packet signature, recursion, collision and paired build audits passed with zero errors.
+
 ### LoginServer connection lifecycle comment synchronization I
 
 - Scope: synchronized Vietnamese business comments for 5 English connection/session methods in `loginServer.World`: port notification overloads, player server switch, logout and server disconnect.

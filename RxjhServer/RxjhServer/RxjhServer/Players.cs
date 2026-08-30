@@ -2431,7 +2431,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		
 		try
 		{
-			封包修改(packetData, packetLength);
+			ModifyPacket(packetData, packetLength);
 			byte b = packetData[10];
 			ushort num = BitConverter.ToUInt16(packetData, 11);
 			byte b2 = packetData[13];
@@ -9745,7 +9745,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	{
 		try
 		{
-			封包修改(packetData, packetLength);
+			ModifyPacket(packetData, packetLength);
 			byte[] array = new byte[4];
 			Buffer.BlockCopy(packetData, 18, array, 0, 2);
 			int num = BitConverter.ToInt32(array, 0);
@@ -10054,7 +10054,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	{
 		try
 		{
-			封包修改(packetData, packetLength);
+			ModifyPacket(packetData, packetLength);
 			byte[] array = new byte[4];
 			byte[] array2 = new byte[4];
 			Buffer.BlockCopy(packetData, 18, array, 0, 4);
@@ -10191,7 +10191,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	{
 		try
 		{
-			封包修改(packetData, length);
+			ModifyPacket(packetData, length);
 			int key = BitConverter.ToInt32(packetData, 10);
 			CraftingItemRecipe value;
 			if (GetInventoryEmptySlot(this) == -1)
@@ -10286,7 +10286,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		
 		try
 		{
-			封包修改(packetData, packetLength);
+			ModifyPacket(packetData, packetLength);
 			bool flag = false;
 			byte[] array = new byte[60];
 			int key = BitConverter.ToInt32(packetData, 10);
@@ -11197,7 +11197,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				return;
 			}
-			封包修改(packetData, packetLength);
+			ModifyPacket(packetData, packetLength);
 			byte[] array = new byte[4];
 			Buffer.BlockCopy(packetData, 10, array, 0, 1);
 			byte[] array2 = new byte[4];
@@ -11440,7 +11440,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	{
 		try
 		{
-			封包修改(packetData, packetLength);
+			ModifyPacket(packetData, packetLength);
 			byte[] array = new byte[14];
 			Buffer.BlockCopy(packetData, 14, array, 0, 14);
 			string text = Encoding.Default.GetString(array).Replace("\0", string.Empty);
@@ -12962,7 +12962,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	{
 		try
 		{
-			封包修改(packetData, packetLength);
+			ModifyPacket(packetData, packetLength);
 			byte[] array = new byte[4];
 			Buffer.BlockCopy(packetData, 10, array, 0, 2);
 			int num = BitConverter.ToInt32(array, 0);
@@ -13023,7 +13023,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	{
 		try
 		{
-			封包修改(packetData, packetLength);
+			ModifyPacket(packetData, packetLength);
 			byte[] array = new byte[4];
 			Buffer.BlockCopy(packetData, 27, array, 0, 1);
 			switch (BitConverter.ToInt32(array, 0))
@@ -13275,7 +13275,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	{
 		try
 		{
-			封包修改(packetData, packetLength);
+			ModifyPacket(packetData, packetLength);
 			byte[] array = Converter.hexStringToByte("AA5520000000E4001200310000000000000000000000000000000300000000000000000055AA");
 			byte[] array2 = new byte[15];
 			Buffer.BlockCopy(packetData, 10, array2, 0, 15);
@@ -13324,7 +13324,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		
 		try
 		{
-			封包修改(packetData, packetLength);
+			ModifyPacket(packetData, packetLength);
 			byte[] array = Converter.hexStringToByte("AA5520000000E6001200310000000000000000000000000000000100000000000000000055AA");
 			byte[] array2 = new byte[15];
 			Buffer.BlockCopy(packetData, 10, array2, 0, 15);
@@ -13531,7 +13531,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				return;
 			}
-			封包修改(packetData, packetLength);
+			ModifyPacket(packetData, packetLength);
 			byte[] array = new byte[4];
 			byte[] array2 = new byte[2];
 			Buffer.BlockCopy(packetData, 10, array, 0, 1);
@@ -13581,7 +13581,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		
 		try
 		{
-			封包修改(packetData, packetLength);
+			ModifyPacket(packetData, packetLength);
 			byte[] array = new byte[4];
 			byte[] array2 = new byte[4];
 			Buffer.BlockCopy(packetData, 10, array, 0, 1);
@@ -13948,7 +13948,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				SendSystemMessage("请到银币广场传送员处移动回泫勃派。");
 				return;
 			}
-			封包修改(packetData, length);
+			ModifyPacket(packetData, length);
 			byte[] array = new byte[4];
 			byte[] array2 = new byte[4];
 			Buffer.BlockCopy(packetData, 10, array, 0, 2);
@@ -14151,7 +14151,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				return;
 			}
-			封包修改(packetData, packetLength);
+			ModifyPacket(packetData, packetLength);
 			int num = packetData[20];
 			byte[] array = new byte[4];
 			Buffer.BlockCopy(packetData, 12, array, 0, 4);
@@ -35921,7 +35921,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		
 		try
 		{
-			封包修改(packetData, packetLength);
+			ModifyPacket(packetData, packetLength);
 			string hex = "AA55120000001500040000000000000000000000000055AA";
 			string hex2 = "AA55120000001500040001000000000000000000000055AA";
 			byte[] array = Converter.hexStringToByte(hex);
@@ -40501,7 +40501,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				return;
 			}
-			封包修改(packetData, packetLength);
+			ModifyPacket(packetData, packetLength);
 			byte[] array = new byte[4];
 			Buffer.BlockCopy(packetData, 10, array, 0, 1);
 			switch (BitConverter.ToInt32(array, 0))
@@ -51264,7 +51264,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	{
 		try
 		{
-			封包修改(packetData, packetLength);
+			ModifyPacket(packetData, packetLength);
 			byte[] array = new byte[4];
 			byte[] array2 = new byte[2];
 			Buffer.BlockCopy(packetData, 10, array, 0, 4);
@@ -56184,7 +56184,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		try
 		{
 			warehouseAccessTime = DateTime.Now;
-			封包修改(packetData, packetLength);
+			ModifyPacket(packetData, packetLength);
 			if (GiaoDich != null && GiaoDich.DangGiaoDich)
 			{
 				return;
@@ -57726,7 +57726,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	{
 		try
 		{
-			封包修改(packetData, packetLength);
+			ModifyPacket(packetData, packetLength);
 			if (base.HP_NhanVat <= 0 || base.PlayerDeath || DangThoat || GiaoDich.DangGiaoDich || 打开仓库中 || DangVaoCuaHang)
 			{
 				return;
