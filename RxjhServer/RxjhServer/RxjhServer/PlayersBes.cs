@@ -7584,7 +7584,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public double 得到气功加成值(int job, int index, int type)
+	// Nghiệp vụ: tính bonus khí công theo nghề, vị trí và loại hiệu ứng.
+	public double GetQiGongBonus(int job, int index, int type)
 	{
 		try
 		{
@@ -7603,11 +7604,12 @@ public class PlayersBes : 气功属性
 		return 0.0;
 	}
 
-	public double 得到反制气功加成值(int PID)
+	// Nghiệp vụ: tính bonus khí công phản chế theo ID khí công.
+	public double GetCounterQiGongBonus(int pid)
 	{
 		try
 		{
-			if (World.反制气功List.TryGetValue(PID, out var value))
+			if (World.反制气功List.TryGetValue(pid, out var value))
 			{
 				return value.FLD_每点加成比率值;
 			}
@@ -7619,11 +7621,12 @@ public class PlayersBes : 气功属性
 		return 0.0;
 	}
 
-	public double 得到升天气功加成值(int PID)
+	// Nghiệp vụ: tính bonus khí công thăng thiên theo ID khí công.
+	public double GetAscensionQiGongBonus(int pid)
 	{
 		try
 		{
-			if (World.升天气功List.TryGetValue(PID, out var value))
+			if (World.升天气功List.TryGetValue(pid, out var value))
 			{
 				return value.FLD_每点加成比率值;
 			}
@@ -7635,7 +7638,8 @@ public class PlayersBes : 气功属性
 		return 0.0;
 	}
 
-	public double 得到单项气功增加值(int id)
+	// Nghiệp vụ: tính lượng tăng của một khí công cụ thể trên nhân vật.
+	public double GetSingleQiGongBonus(int id)
 	{
 		switch (id)
 		{
@@ -7898,13 +7902,13 @@ public class PlayersBes : 气功属性
 				{
 					continue;
 				}
-				double num2 = num + (double)FLD_TrangBi_Them_KhiCong + (double)FLD_NhanVat_Them_KhiCong + (double)NhanVat_WX_BUFF_KhiCong + 得到单项气功增加值(i) + (double)FLD_Thuoc_Them_KhiCong;
+			double num2 = num + (double)FLD_TrangBi_Them_KhiCong + (double)FLD_NhanVat_Them_KhiCong + (double)NhanVat_WX_BUFF_KhiCong + GetSingleQiGongBonus(i) + (double)FLD_Thuoc_Them_KhiCong;
 				if (num2 > (double)World.GioiHanDiemKhiCong)
 				{
 					num2 = (double)World.GioiHanDiemKhiCong + (num2 - (double)World.GioiHanDiemKhiCong) * World.GioiHanTyLePhanTramKhiCong;
 				}
-				double num3 = 得到气功加成值(Player_Job, i, 1);
-				double num4 = 得到气功加成值(Player_Job, i, 2);
+		double num3 = GetQiGongBonus(Player_Job, i, 1);
+		double num4 = GetQiGongBonus(Player_Job, i, 2);
 				switch (Player_Job)
 				{
 				case 1:
@@ -8364,7 +8368,7 @@ public class PlayersBes : 气功属性
 						break;
 					case 10:
 						base.拳师_会心一击 = 5.0 + num2 * num3;
-						base.拳师_会心一击威力 = 得到气功加成值(Player_Job, i, 2);
+						base.拳师_会心一击威力 = GetQiGongBonus(Player_Job, i, 2);
 						break;
 					case 11:
 						base.拳师_末日狂舞 = num2 * num3;
@@ -8533,12 +8537,12 @@ public class PlayersBes : 气功属性
 					{
 						continue;
 					}
-					double num11 = (double)(value.气功量 + FLD_TrangBi_Them_KhiCong + FLD_NhanVat_Them_KhiCong + NhanVat_WX_BUFF_KhiCong) + 得到单项气功增加值(value.气功ID) + (double)FLD_Thuoc_Them_KhiCong;
+						double num11 = (double)(value.气功量 + FLD_TrangBi_Them_KhiCong + FLD_NhanVat_Them_KhiCong + NhanVat_WX_BUFF_KhiCong) + GetSingleQiGongBonus(value.气功ID) + (double)FLD_Thuoc_Them_KhiCong;
 					if (num11 > (double)World.GioiHanDiemKhiCong)
 					{
 						num11 = (double)World.GioiHanDiemKhiCong + (num11 - (double)World.GioiHanDiemKhiCong) * World.GioiHanTyLePhanTramKhiCong;
 					}
-					double num12 = 得到升天气功加成值(value.气功ID);
+						double num12 = GetAscensionQiGongBonus(value.气功ID);
 					switch (value.气功ID)
 					{
 					case 25:
@@ -8932,7 +8936,7 @@ public class PlayersBes : 气功属性
 					if (value2.反制气功量 > 0)
 					{
 						double num13 = value2.反制气功量;
-						double num14 = 得到反制气功加成值(value2.反制气功ID);
+						double num14 = GetCounterQiGongBonus(value2.反制气功ID);
 						switch (value2.反制气功ID)
 						{
 						case 2001:
@@ -17233,7 +17237,7 @@ public class PlayersBes : 气功属性
 				{
 					if (KhiCong[i].气功量 != 0)
 					{
-						发包类.Write2(KhiCong[i].气功量 + FLD_TrangBi_Them_KhiCong + FLD_NhanVat_Them_KhiCong + NhanVat_WX_BUFF_KhiCong + (int)得到单项气功增加值(i) + FLD_Thuoc_Them_KhiCong);
+						发包类.Write2(KhiCong[i].气功量 + FLD_TrangBi_Them_KhiCong + FLD_NhanVat_Them_KhiCong + NhanVat_WX_BUFF_KhiCong + (int)GetSingleQiGongBonus(i) + FLD_Thuoc_Them_KhiCong);
 					}
 					else
 					{
@@ -18096,7 +18100,7 @@ public class PlayersBes : 气功属性
 					{
 						if (KhiCong[i].气功量 != 0)
 						{
-							发包类.Write2(KhiCong[i].气功量 + FLD_TrangBi_Them_KhiCong + FLD_NhanVat_Them_KhiCong + NhanVat_WX_BUFF_KhiCong + (int)得到单项气功增加值(i) + FLD_Thuoc_Them_KhiCong);
+							发包类.Write2(KhiCong[i].气功量 + FLD_TrangBi_Them_KhiCong + FLD_NhanVat_Them_KhiCong + NhanVat_WX_BUFF_KhiCong + (int)GetSingleQiGongBonus(i) + FLD_Thuoc_Them_KhiCong);
 						}
 						else
 						{
@@ -18253,7 +18257,7 @@ public class PlayersBes : 气功属性
 					发包类.Write2(value.气功ID);
 					if (value.气功量 != 0)
 					{
-						发包类.Write2(value.气功量 + FLD_TrangBi_Them_KhiCong + FLD_NhanVat_Them_KhiCong + NhanVat_WX_BUFF_KhiCong + (int)得到单项气功增加值(value.气功ID) + FLD_Thuoc_Them_KhiCong);
+							发包类.Write2(value.气功量 + FLD_TrangBi_Them_KhiCong + FLD_NhanVat_Them_KhiCong + NhanVat_WX_BUFF_KhiCong + (int)GetSingleQiGongBonus(value.气功ID) + FLD_Thuoc_Them_KhiCong);
 					}
 					else
 					{
@@ -25259,13 +25263,17 @@ public class PlayersBes : 气功属性
 	public bool HasWeaponAttributeCharm() => 检查武器属性符();
 	// Nghiệp vụ: cung cấp các phép tính và truy vấn chỉ số nhân vật bằng tên English.
 	// Nghiệp vụ: lấy bonus khí công theo loại và cấp nhân vật.
-	public double GetQiGongBonus(int job, int index, int type) => 得到气功加成值(job, index, type);
+	// wrapper tương thích cho API Chinese lấy bonus khí công.
+	public double 得到气功加成值(int job, int index, int type) => GetQiGongBonus(job, index, type);
 	// Nghiệp vụ: lấy bonus khí công phản chế của nhân vật.
-	public double GetCounterQiGongBonus(int pid) => 得到反制气功加成值(pid);
+	// wrapper tương thích cho API Chinese lấy bonus khí công phản chế.
+	public double 得到反制气功加成值(int pid) => GetCounterQiGongBonus(pid);
 	// Nghiệp vụ: lấy bonus khí công thăng thiên của nhân vật.
-	public double GetAscensionQiGongBonus(int pid) => 得到升天气功加成值(pid);
+	// wrapper tương thích cho API Chinese lấy bonus khí công thăng thiên.
+	public double 得到升天气功加成值(int pid) => GetAscensionQiGongBonus(pid);
 	// Nghiệp vụ: lấy giá trị tăng của một khí công cụ thể.
-	public double GetSingleQiGongBonus(int id) => 得到单项气功增加值(id);
+	// wrapper tương thích cho API Chinese lấy bonus một khí công.
+	public double 得到单项气功增加值(int id) => GetSingleQiGongBonus(id);
 	// Nghiệp vụ: tra cứu ID khí công theo nghề và vị trí.
 	// wrapper tương thích cho API Chinese tra cứu ID khí công.
 	public int 得到气功ID(int index, int job) => GetQiGongId(index, job);

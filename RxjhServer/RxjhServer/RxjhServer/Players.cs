@@ -42560,7 +42560,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				if ((double)xNG.Next(1, 110) <= base.破甲几率)
 				{
-					num2 *= 得到气功加成值(1, 5, 2);
+					num2 *= GetQiGongBonus(1, 5, 2);
 					显示大字(base.ID_ToanServerCuaNhanVat, 16);
 				}
 			}
@@ -42580,12 +42580,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						base.剑_乘胜追击 = 0.5;
 					}
 					显示大字(base.ID_ToanServerCuaNhanVat, 120);
-					num2 *= 得到气功加成值(2, 9, 2) - base.剑_乘胜追击 * 0.01;
+					num2 *= GetQiGongBonus(2, 9, 2) - base.剑_乘胜追击 * 0.01;
 				}
 			}
 			else if (base.Player_Job == 8 && (double)xNG.Next(1, 110) <= base.破甲几率)
 			{
-				num2 *= 得到气功加成值(8, 7, 2);
+				num2 *= GetQiGongBonus(8, 7, 2);
 				显示大字(base.ID_ToanServerCuaNhanVat, 16);
 			}
 			double num7 = num3;
@@ -42657,14 +42657,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				if ((double)xNG.Next(1, 100) < base.暗影绝杀)
 				{
 					显示大字(base.ID_ToanServerCuaNhanVat, 18);
-					num9 *= 得到气功加成值(1, 9, 2);
+					num9 *= GetQiGongBonus(1, 9, 2);
 				}
 			}
 			else if (base.Player_Job == 2)
 			{
 				if ((double)xNG.Next(1, 110) < base.剑_怒海狂澜)
 				{
-					num9 *= 得到气功加成值(2, 7, 2);
+					num9 *= GetQiGongBonus(2, 7, 2);
 					显示大字(base.ID_ToanServerCuaNhanVat, 82);
 				}
 				if (base.剑_破天一剑 != 0.0)
@@ -42677,7 +42677,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				if ((double)xNG.Next(1, 130) <= base.弓_心神凝聚)
 				{
 					num12 = 136;
-					num9 *= 得到气功加成值(4, 7, 2);
+					num9 *= GetQiGongBonus(4, 7, 2);
 				}
 				else if ((double)xNG.Next(1, 130) <= base.弓_流星三矢)
 				{
@@ -42724,7 +42724,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if ((double)xNG.Next(1, 130) <= base.弓_致命绝杀)
 				{
-					num9 *= 得到气功加成值(4, 11, 2);
+					num9 *= GetQiGongBonus(4, 11, 2);
 					显示大字(base.ID_ToanServerCuaNhanVat, 140);
 					KichHoatTuyetChieuChiMangCungThu = true;
 				}
@@ -42751,7 +42751,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				if ((double)xNG.Next(1, 130) <= num17)
 				{
 					num12 = 136;
-					num9 *= 得到气功加成值(6, 3, 2);
+					num9 *= GetQiGongBonus(6, 3, 2);
 					if (base.刺_致手绝命 != 0.0)
 					{
 						num9 += num9 * base.刺_致手绝命;
@@ -42761,7 +42761,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					显示大字(base.ID_ToanServerCuaNhanVat, 372);
 					num12 = 134;
-					num9 *= 得到气功加成值(6, 6, 2);
+					num9 *= GetQiGongBonus(6, 6, 2);
 					if ((double)xNG.Next(1, 100) <= base.刺_一招残杀)
 					{
 						显示大字(base.ID_ToanServerCuaNhanVat, 1022);

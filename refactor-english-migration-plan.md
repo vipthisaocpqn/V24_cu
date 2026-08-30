@@ -4719,3 +4719,8 @@ Exit criteria:
 - Scope: canonicalized `HasRedMoonStormStatus`, `HasCrippledStatus`, and `HasEclipseStormStatus`; migrated 11 additional combat/status callers.
 - Compatibility: Chinese status APIs remain one-way `wrapper tương thích`; effect IDs, combat predicates, packet/protocol, SQL/schema and Lua surfaces are unchanged.
 - Verification: caller inventory, comments, recursion, overload/collision audits passed; paired Debug|x86 builds passed.
+\n+### GS qi-gong bonus caller migration I
+
+- Scope: canonicalized `GetQiGongBonus`, `GetCounterQiGongBonus`, `GetAscensionQiGongBonus`, and `GetSingleQiGongBonus`; migrated 20 calculation/combat callers.
+- Compatibility: four Chinese bonus APIs remain one-way `wrapper tương thích`; parameter values and bonus lookup tables are unchanged.
+- Verification: fixed and audited two renamed local parameter references (`PID` to `pid`), then paired GS/LoginServer Debug|x86 builds passed; packet/protocol/SQL/schema/Lua surfaces unchanged.

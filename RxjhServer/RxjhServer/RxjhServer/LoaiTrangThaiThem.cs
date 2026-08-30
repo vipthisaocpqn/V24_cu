@@ -422,7 +422,7 @@ public class LoaiTrangThaiThem : IDisposable
 						{
 							Play.delFLD_追加百分比_攻击(vale);
 							Play.delFLD_追加百分比_防御(vale);
-							Play.拳师_会心一击威力 = Play.得到气功加成值(10, 10, 2);
+							Play.拳师_会心一击威力 = Play.GetQiGongBonus(10, 10, 2);
 						}
 						else if (Play.Player_Job == 11)
 						{

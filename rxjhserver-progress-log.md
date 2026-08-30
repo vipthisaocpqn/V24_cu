@@ -2539,3 +2539,4 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 \n+- GS effect-status caller migration II: migrated 26 additional combat callers to the English status APIs, retained Chinese wrappers for remaining legacy branches, and passed paired Debug|x86 builds.
 \n+- GS effect-status caller migration III: canonicalized three additional status APIs, migrated 17 callers, completed the prior legacy status callers, retained one-way Chinese wrappers, and passed paired Debug|x86 builds.
 \n+- GS effect-status caller migration IV: canonicalized three additional status APIs, migrated 11 combat callers, retained one-way Chinese wrappers, and passed paired Debug|x86 builds.
+\n+- GS qi-gong bonus caller migration I: canonicalized four bonus APIs, migrated 20 calculation/combat callers, fixed two renamed parameter references found by compiler, retained Chinese wrappers, and passed paired Debug|x86 builds.
