@@ -5409,6 +5409,11 @@ Exit criteria:
 - Scope: canonicalized `Wedding` mode/stage state to `CeremonyMode` and `CeremonyStage` and migrated internal workflow references.
 - Compatibility: preserved `婚礼模式` and `婚礼进程` storage and player-side `WeddingMode`; map, timer and event behavior remain unchanged.
 - Verification: type collision across `Wedding` and `Players` was corrected; final audit and paired Debug|x86 builds passed.
+### GS Wedding timer state aliases I
+
+- Scope: added 12 English aliases for wedding preparation, ceremony phases, guest thanks and end timers, and migrated internal timer operations to them.
+- Compatibility: preserved Chinese timer fields and event callbacks; intervals, lifecycle, map state, packet behavior, SQL/schema and Lua exports are unchanged.
+- Verification: readonly assignment collision was corrected to retain the original field initialization; final type/recursion/collision audit and paired builds passed.
 ### GS shop cooldown caller migration I
 
 - Scope: migrated nine internal shop and treasure-store cooldown callers to `LastShopUseTime` and `LastTreasureItemUseTime`.
