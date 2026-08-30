@@ -9,14 +9,14 @@ namespace loginServer
 
 		private ATRemoveClientDelegate removeFromTheServerList;
 
-		private byte[] dataReceive;
+		private byte[] receiveBuffer;
 
-		private bool disposed;
+		private bool isDisposed;
 
 		public ATSockClient(Socket from, ATRemoveClientDelegate rftsl)
 		{
-			dataReceive = new byte[1024 * World.ReceiveBufferMultiplier];
-			disposed = false;
+			receiveBuffer = new byte[1024 * World.ReceiveBufferMultiplier];
+			isDisposed = false;
 			removeFromTheServerList = rftsl;
 			clientSocket = from;
 		}
@@ -25,9 +25,9 @@ namespace loginServer
 	// Nghiệp vụ: giải phóng socket và trạng thái kết nối AT của LoginServer.
 	public void Dispose()
 		{
-			if (!disposed)
+			if (!isDisposed)
 			{
-				disposed = true;
+				isDisposed = true;
 				try
 				{
 					clientSocket.Shutdown(SocketShutdown.Both);
@@ -52,7 +52,7 @@ namespace loginServer
 		{
 			try
 			{
-				if (disposed)
+				if (isDisposed)
 				{
 					return;
 				}
@@ -62,14 +62,14 @@ namespace loginServer
 					Dispose();
 					return;
 				}
-				byte[] array = ((World.aaaaaa != 1) ? DataReceived2(dataReceive, num) : ProcessDataReceived(dataReceive, num));
+				byte[] array = ((World.aaaaaa != 1) ? DataReceived2(receiveBuffer, num) : ProcessDataReceived(receiveBuffer, num));
 				if (array != null)
 				{
 					clientSocket.BeginSend(array, 0, array.Length, SocketFlags.None, OnSended, this);
 				}
 				else
 				{
-					clientSocket.BeginReceive(dataReceive, 0, dataReceive.Length, SocketFlags.None, OnReceiveData, this);
+					clientSocket.BeginReceive(receiveBuffer, 0, receiveBuffer.Length, SocketFlags.None, OnReceiveData, this);
 				}
 			}
 			catch (Exception ex)
@@ -85,10 +85,10 @@ namespace loginServer
 		{
 			try
 			{
-				if (!disposed)
+				if (!isDisposed)
 				{
 					clientSocket.EndSend(ar);
-					clientSocket.BeginReceive((ar.AsyncState as ATSockClient).dataReceive, 0, (ar.AsyncState as ATSockClient).dataReceive.Length, SocketFlags.None, OnReceiveData, ar.AsyncState);
+					clientSocket.BeginReceive((ar.AsyncState as ATSockClient).receiveBuffer, 0, (ar.AsyncState as ATSockClient).receiveBuffer.Length, SocketFlags.None, OnReceiveData, ar.AsyncState);
 				}
 			}
 			catch
@@ -139,7 +139,7 @@ namespace loginServer
 		{
 			try
 			{
-				if (!disposed)
+				if (!isDisposed)
 				{
 					clientSocket.EndSend(ar);
 				}
@@ -153,7 +153,7 @@ namespace loginServer
 	// Nghiệp vụ: khởi động vòng nhận dữ liệu của kết nối AT.
 	public void Start()
 		{
-			clientSocket.BeginReceive(dataReceive, 0, dataReceive.Length, SocketFlags.None, OnReceiveData, this);
+			clientSocket.BeginReceive(receiveBuffer, 0, receiveBuffer.Length, SocketFlags.None, OnReceiveData, this);
 		}
 	}
 }

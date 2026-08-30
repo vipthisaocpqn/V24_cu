@@ -4918,3 +4918,9 @@ Exit criteria:
 - Scope: audited 20 receive/dispatch/login/logout/hand-off methods across `SockClient` and `Connect`; normalized GS `SendText`/`发送` transport parameters to `message`.
 - Compatibility: Chinese wrapper remains explicit `wrapper tương thích`; command strings, frame headers, packet payloads/opcodes/lengths, SQL/schema and Lua exports are unchanged.
 - Verification: checked comments, caller direction, recursion, overloads, substring collisions and cross-server method parity; paired Debug|x86 builds passed.
+
+### LoginServer AT socket state identifier migration I
+
+- Scope: renamed private `dataReceive`/`disposed` fields to `receiveBuffer`/`isDisposed` across the AT socket receive, send and dispose lifecycle.
+- Compatibility: public callbacks and methods remain unchanged; buffer sizing, socket callbacks, frame payloads, commands, SQL/schema and Lua exports are unchanged.
+- Verification: audited all 16 state references, callback flow, collision risks and comments; paired Debug|x86 builds passed.
