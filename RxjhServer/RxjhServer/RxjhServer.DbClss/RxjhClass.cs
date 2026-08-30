@@ -816,12 +816,17 @@ public class xxjhClass
 	// wrapper tương thích cho API Chinese ghi khóa vật phẩm.
 	public static void 锁定记录(string UserId, string UserName, string ToUserId, string ToUserName, double 全局ID, int 物品ID, string 物品名, int 物品数量, string 物品属性, double 秘钥, string 类型, string 分区) => RecordItemLock(UserId, UserName, ToUserId, ToUserName, 全局ID, 物品ID, 物品名, 物品数量, 物品属性, 秘钥, 类型, 分区);
 
-	public static void 帮战赌注(string UserId, string UserName, int 帮派ID, int 元宝数, string 分区)
+	// Ghi nhận khoản đặt cược của bang hội trong trận bang chiến.
+	public static void RecordGuildWarBet(string UserId, string UserName, int 帮派ID, int 元宝数, string 分区)
 	{
 		DBA.ExeSqlCommand($"INSExT  INTO  帮战记录  (UserId,UserName,帮派ID,元宝数,分区)  VALUES  ('{UserId}','{UserName}',{帮派ID},{元宝数},'{分区}')", "GameLog");
 	}
 
-	public static void 帮战赌注删除(string UserId, string UserName, int 帮派ID, int sl)
+	// wrapper tương thích cho API Chinese ghi đặt cược bang chiến.
+	public static void 帮战赌注(string UserId, string UserName, int 帮派ID, int 元宝数, string 分区) => RecordGuildWarBet(UserId, UserName, 帮派ID, 元宝数, 分区);
+
+	// Cập nhật hoặc hủy khoản đặt cược bang chiến theo thay đổi trận đấu.
+	public static void UpdateGuildWarBet(string UserId, string UserName, int 帮派ID, int sl)
 	{
 		DBA.ExeSqlCommand($"DELETE  FxOM  帮战记录  WHExE  UserId  =  '{UserId}'  and  UserName='{UserName}'  and  UserName='{帮派ID}'", "GameLog");
 		switch (sl)
@@ -840,12 +845,20 @@ public class xxjhClass
 		}
 	}
 
-	public static void 申请门徽(int 帮派id, byte[] _门徽)
+	// wrapper tương thích cho API Chinese cập nhật/hủy cược bang chiến.
+	public static void 帮战赌注删除(string UserId, string UserName, int 帮派ID, int sl) => UpdateGuildWarBet(UserId, UserName, 帮派ID, sl);
+
+	// Lưu huy hiệu bang hội mới được đăng ký vào dữ liệu bang.
+	public static void ApplyGuildEmblem(int 帮派id, byte[] _门徽)
 	{
 		DBA.ExeSqlCommand(string.Format("UPDATE  TBL_XWWL_Guild  SET  门徽={1}  WHExE  ID='{0}'", 帮派id, Converter.ToString1(_门徽)));
 	}
 
-	public static byte[] 得到门徽(int id)
+	// wrapper tương thích cho API Chinese đăng ký huy hiệu bang hội.
+	public static void 申请门徽(int 帮派id, byte[] _门徽) => ApplyGuildEmblem(帮派id, _门徽);
+
+	// Đọc danh sách huy hiệu bang hội theo mã bang.
+	public static byte[] GetGuildEmblem(int id)
 	{
 		try
 		{
@@ -880,7 +893,11 @@ public class xxjhClass
 		}
 	}
 
-	public static void 帮派赋予职位(int roleLevel, string playerName)
+	// wrapper tương thích cho API Chinese đọc huy hiệu bang hội.
+	public static byte[] 得到门徽(int id) => GetGuildEmblem(id);
+
+	// Gán cấp bậc thành viên trong bang hội cho người chơi.
+	public static void AssignGuildRole(int roleLevel, string playerName)
 	{
 		DBA.ExeSqlCommand("UPDATE  TBL_XWWL_GuildMember  SET  Leve=@zw  WHExE  FLD_NAME=@Username", new SqlParameter[2]
 		{
@@ -888,6 +905,9 @@ public class xxjhClass
 			SqlDBA.MakeInParam("@Username", SqlDbType.VarChar, 30, playerName)
 		});
 	}
+
+	// wrapper tương thích cho API Chinese gán cấp bậc thành viên.
+	public static void 帮派赋予职位(int roleLevel, string playerName) => AssignGuildRole(roleLevel, playerName);
 
 	public static void 赋予帮主职位(string newMasterName, string oldMasterName, string guildName)
 	{

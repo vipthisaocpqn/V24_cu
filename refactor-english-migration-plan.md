@@ -5038,3 +5038,9 @@ Exit criteria:
 - Scope: migrated all 10 `Players` callers for item transaction and item-lock history to the English canonical APIs.
 - Compatibility: Chinese DB methods remain explicit one-way `wrapper tương thích`; arguments, transaction types, SQL/table/column names, schema and Lua exports are unchanged.
 - Verification: audited 10/10 caller references, signatures, wrapper direction/recursion and collision risk; paired Debug|x86 builds passed.
+
+### GS DB guild war/emblem API canonicalization I
+
+- Scope: canonicalized five DB APIs for guild-war betting, guild emblem application/query and guild role assignment.
+- Compatibility: retained Chinese APIs as explicit `wrapper tương thích`; SQL/table/column names, parameters, commands, packet data, schema and Lua exports are unchanged.
+- Verification: audited signatures, wrapper direction/recursion, overload/collision risk and SQL-literal invariance; paired Debug|x86 builds passed.
