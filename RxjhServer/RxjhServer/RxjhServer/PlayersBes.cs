@@ -7370,9 +7370,10 @@ public class PlayersBes : 气功属性
 	/// (chống hack/bug), rồi Client.Dispose() để kick. Chuỗi SQL không được đổi (schema legacy).
 	/// Liên quan: DBA.ExeSqlCommand, Players.Logout (kiểm tra tên bất thường → 封号), Players.QueryCashShopCurrency (ngân âm → 封号).
 	/// </summary>
-	public void 封号(int 时长, string 账号, string 原因)
+	// Nghiệp vụ: khóa tài khoản trong cơ sở dữ liệu và ngắt kết nối người chơi vi phạm.
+	public void BanAccount(int duration, string account, string reason)
 	{
-		DBA.ExeSqlCommand(string.Format("UPDATE TBL_ACCOUNT SET FLD_ZT={1},FLD_NAME='{2}',FLD_LOCK={3} WHExE  FLD_ID='{0}'", 账号, 时长, 原因, 10), "rxjhaccount");
+		DBA.ExeSqlCommand(string.Format("UPDATE TBL_ACCOUNT SET FLD_ZT={1},FLD_NAME='{2}',FLD_LOCK={3} WHExE  FLD_ID='{0}'", account, duration, reason, 10), "rxjhaccount");
 		Client.Dispose();
 	}
 
@@ -7528,7 +7529,7 @@ public class PlayersBes : 气功属性
 			}
 			else if (World.查非法物品操作 == 2)
 			{
-				封号(720, Userid, "查非法物品操作2-6");
+				BanAccount(720, Userid, "查非法物品操作2-6");
 			}
 		}
 	}
@@ -19413,7 +19414,7 @@ public class PlayersBes : 气功属性
 		元宝数据保存中 = true;
 		if (gold < 0)
 		{
-			封号(720, Userid, "元宝操作出现负数");
+			BanAccount(720, Userid, "元宝操作出现负数");
 			return;
 		}
 		if (gold > 0)
@@ -19428,7 +19429,7 @@ public class PlayersBes : 气功属性
 					case 1:
 						return;
 					case 2:
-						封号(720, Userid, "元宝检测操作2-1");
+						BanAccount(720, Userid, "元宝检测操作2-1");
 						break;
 					}
 				}
@@ -19447,7 +19448,7 @@ public class PlayersBes : 气功属性
 						LuuDuLieuCash();
 						return;
 					case 2:
-						封号(720, Userid, "元宝检测操作2-2");
+						BanAccount(720, Userid, "元宝检测操作2-2");
 						break;
 					}
 				}
@@ -19458,7 +19459,7 @@ public class PlayersBes : 气功属性
 				if (FLD_xXPIONT < 0)
 				{
 					FLD_xXPIONT = 0;
-					封号(720, Userid, "元宝为负数");
+					BanAccount(720, Userid, "元宝为负数");
 				}
 				SendSystemMessage("ÐaÞ duÌng " + gold + " @Cash [" + DateTime.Now.ToString() + "].", 22, source ?? "");
 				xxjhClass.元宝记录(Userid, UserName, "减少", source, "元宝", gold, World.MaPhanKhu);
@@ -19600,7 +19601,7 @@ public class PlayersBes : 气功属性
 			if (FLD_xXPIONTX < 0)
 			{
 				FLD_xXPIONTX = 0;
-				封号(720, Userid, "钻石为负数");
+			BanAccount(720, Userid, "钻石为负数");
 			}
 			钻石消费存档(diamond, 1);
 			SendSystemMessage("消费" + diamond + "个钻石[" + DateTime.Now.ToString() + "]。", 22, source ?? "");
@@ -25269,8 +25270,8 @@ public class PlayersBes : 气功属性
 	public void SendPickupItemPrompt(int id, long globalItemId) => 捡物品提示(id, globalItemId);
 	// Nghiệp vụ: gửi thông báo đếm ngược cho người chơi.
 	public void SendCountdownPrompt(int seconds) => 倒计时提示(seconds);
-	// Nghiệp vụ: khóa tài khoản người chơi theo thời hạn và lý do.
-	public void BanAccount(int duration, string account, string reason) => 封号(duration, account, reason);
+	// wrapper tương thích cho API Chinese khóa tài khoản.
+	public void 封号(int duration, string account, string reason) => BanAccount(duration, account, reason);
 	// Nghiệp vụ: khóa tài khoản bằng lệnh quản trị truyền vào.
 	public void BanAccountByCommand(Players player, string command) => 口令封号(player, command);
 	// Nghiệp vụ: kiểm tra và dọn item bị nhân bản khỏi nhân vật.

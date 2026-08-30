@@ -4665,3 +4665,9 @@ Exit criteria:
 - Scope: migrated 20 additional runtime callers to `AdjustMartialMerit`, covering merit pills, activity rewards, guild war, item exchange and likes.
 - Compatibility: `武勋加减` remains a one-way `wrapper tương thích`; merit values, history logging, packet data, SQL/schema, protocol and script surfaces are unchanged.
 - Verification: paired builds passed; only wrapper/protected/documentation references remain in the legacy inventory.
+
+### GS account-ban caller migration I
+
+- Scope: canonicalized `BanAccount(...)` and migrated 20 runtime ban callers across item validation, currency validation, login validation, packet integrity and character validation.
+- Compatibility: `封号(...)` remains a one-way `wrapper tương thích`; the SQL update, lock duration, reason fields and client disconnect behavior are unchanged.
+- Verification: paired builds passed; wrapper direction, recursion, overloads, collisions and caller inventory were audited.

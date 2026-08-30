@@ -884,7 +884,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				if (base.UserName != base.KiemTraTen)
 				{
 					xxjhClass.RecordStuckAccountEvent(base.Userid, base.UserName, "名字异常", base.Player_Job, World.MaPhanKhu);
-					封号(720, base.Userid, "名字异常封号");
+					BanAccount(720, base.Userid, "名字异常封号");
 				}
 				base.FLD_KiemTraVang = base.Player_Money;
 				if (base.TaiKhoanCoPhaiDangOnline > 0)
@@ -1502,12 +1502,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		if (base.FLD_xXPIONT < 0)
 		{
 			base.FLD_xXPIONT = 0;
-			封号(720, base.Userid, "元宝为负数");
+			BanAccount(720, base.Userid, "元宝为负数");
 		}
 		if (base.FLD_xXPIONTX < 0)
 		{
 			base.FLD_xXPIONTX = 0;
-			封号(720, base.Userid, "钻石为负数");
+			BanAccount(720, base.Userid, "钻石为负数");
 		}
 		if (base.FLD_Coin < 0)
 		{
@@ -1516,12 +1516,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		if (base.NapCash < 0)
 		{
 			base.NapCash = 0;
-			封号(720, base.Userid, "元宝充值为负数");
+			BanAccount(720, base.Userid, "元宝充值为负数");
 		}
 		if (base.NapBonus < 0)
 		{
 			base.NapBonus = 0;
-			封号(720, base.Userid, "钻石充值为负数");
+			BanAccount(720, base.Userid, "钻石充值为负数");
 		}
 		if (base.FLD_TongSoTienNap < 0)
 		{
@@ -1537,7 +1537,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				LuuDuLieuCash();
 				break;
 			case 2:
-				封号(720, base.Userid, "元宝总数超出系统允许数量");
+				BanAccount(720, base.Userid, "元宝总数超出系统允许数量");
 				break;
 			}
 		}
@@ -11052,7 +11052,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			int num = BitConverter.ToInt32(array, 0);
 			if (num != base.ID_ToanServerCuaNhanVat && num != base.ID_ToanServerCuaPetNhanVat && World.KhoaGioiVaTaiKhoan == 1)
 			{
-				封号(720, base.Userid, "非法修改封包封号");
+			BanAccount(720, base.Userid, "非法修改封包封号");
 			}
 		}
 		catch (Exception ex)
@@ -25069,7 +25069,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								}
 								else
 								{
-									封号(720, base.Userid, "首饰分解.非法修改封包封号");
+								BanAccount(720, base.Userid, "首饰分解.非法修改封包封号");
 								}
 							}
 							else
@@ -28950,7 +28950,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						return;
 					}
 					DBA.ExeSqlCommand("  Insert  into  封IP表  (FLD_BANEDIP) values  (  '" + base.Client.ToString() + "')", "rxjhaccount");
-					封号(720, base.Userid, "发过滤文字");
+			BanAccount(720, base.Userid, "发过滤文字");
 					return;
 				}
 				if (base.Client != null)
@@ -33837,7 +33837,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			if (base.Userid.Length != 0)
 			{
-				封号(720, base.Userid, "非法人物名");
+			BanAccount(720, base.Userid, "非法人物名");
 				Form1.WriteLine(99, "非法修改封包封号_连接登陆[" + base.Userid + "][" + base.UserName + "] 人物全服ID=[" + base.ID_ToanServerCuaNhanVat + "] [" + base.Client.ToString() + "]");
 				return;
 			}
@@ -35402,7 +35402,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				num = 49;
 				if (base.Player_Job < 1 || base.Player_Job > 13)
 				{
-					封号(720, base.Userid, "非法人物登陆");
+			BanAccount(720, base.Userid, "非法人物登陆");
 				}
 				num = 50;
 				if (base.HP_NhanVat <= 0)
@@ -35951,13 +35951,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				case 12:
 					if (b == 2)
 					{
-						封号(72, base.Userid, "非法人物职业");
+			BanAccount(72, base.Userid, "非法人物职业");
 					}
 					break;
 				case 13:
 					if (b == 1)
 					{
-						封号(72, base.Userid, "非法人物职业");
+				BanAccount(72, base.Userid, "非法人物职业");
 					}
 					break;
 				}
@@ -36001,7 +36001,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			else
 			{
-				封号(720, base.Userid, "非法人物性别");
+				BanAccount(720, base.Userid, "非法人物性别");
 			}
 		}
 		catch (Exception ex)
@@ -37569,7 +37569,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						if ((num3 == 12 && 人物模板类2.性别 != 1) || (num3 == 13 && 人物模板类2.性别 != 2))
 						{
 							base.Client.Dispose();
-							封号(720, base.Userid, "创建男神女女卢风郎");
+							BanAccount(720, base.Userid, "创建男神女女卢风郎");
 						}
 						for (int j = 0; j < 15; j++)
 						{
@@ -39063,7 +39063,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			loginTime = DateTime.Now;
 			if (World.allConnectedChars.TryGetValue(base.ID_ToanServerCuaNhanVat, out var _))
 			{
-				封号(720, base.Userid, "非法修改封包封号_人物登陆1");
+						BanAccount(720, base.Userid, "非法修改封包封号_人物登陆1");
 				return;
 			}
 			num = 2;
