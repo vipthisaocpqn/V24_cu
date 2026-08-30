@@ -550,7 +550,8 @@ public class NetState : IDisposable
 		Dispose(flush: true);
 	}
 
-	public void Offline()
+	// Nghiệp vụ: ngắt socket và chuyển phiên sang chế độ luyện công offline của GS.
+	public void EnableOfflineTrainingMode()
 	{
 		if (CInfo.Server.Disconnect(CInfo.ConnId))
 		{
@@ -577,6 +578,9 @@ public class NetState : IDisposable
 		}
 	}
 
+	// wrapper tương thích cho API legacy chuyển sang luyện công offline.
+	public void Offline() => EnableOfflineTrainingMode();
+
 	// wrapper tương thích cho API Chinese bật chế độ bot offline legacy.
 	public void 离线挂机() => EnableBotOfflineMode();
 
@@ -597,7 +601,8 @@ public class NetState : IDisposable
 	// wrapper tương thích cho API legacy chuyển phiên sang cloud offline.
 	public void TreoMatTrenDamMayKhiOffline() => EnableCloudOfflineMode();
 
-	public void DisposedOffline()
+	// Nghiệp vụ: giải phóng toàn bộ state của phiên offline và dọn đăng ký GS.
+	public void DisposeOfflineSession()
 	{
 		try
 		{
@@ -754,6 +759,9 @@ public class NetState : IDisposable
 		{
 		}
 	}
+
+	// wrapper tương thích cho API legacy giải phóng phiên offline.
+	public void DisposedOffline() => DisposeOfflineSession();
 
 	// wrapper tương thích cho callback socket logout legacy.
 	public void logout(SocketOperation enOperation, int errorCode) => HandleSocketLogout(enOperation, errorCode);

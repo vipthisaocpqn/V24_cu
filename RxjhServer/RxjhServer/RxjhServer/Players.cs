@@ -31665,7 +31665,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			World.离线数量++;
 				World.conn.SendText("离线挂机|" + base.Userid);
 			SaveCharacterDataStoredProcedure();
-			base.Client.Offline();
+			base.Client.EnableOfflineTrainingMode();
 			return true;
 		}
 		if (array.Length >= 1 && array[0] == "!treomaychuahoatdong")

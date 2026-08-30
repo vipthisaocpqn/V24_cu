@@ -2757,7 +2757,7 @@ public class SendItem : Form
 			}
 			World.conn.SendText("离线挂机|" + Player.Userid);
 			Player.SaveCharacterDataStoredProcedure();
-			Player.Client.Offline();
+			Player.Client.EnableOfflineTrainingMode();
 		}
 	}
 
