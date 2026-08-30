@@ -9200,7 +9200,7 @@ public class PlayersBes : 气功属性
 			{
 				DBA.ExeSqlCommand("UPDATE [TBL_XWWL_Char]  SET  角色是否在线=1  WHExE  FLD_ID='" + Userid + "'", "GameServer");
 				NhanVatCoHayKhongOnline = 1;
-				DataTable dataTable = xxjhClass.得到帮派在线人数(UserName);
+				DataTable dataTable = xxjhClass.GetOnlineGuildMembers(UserName);
 				if (dataTable != null)
 				{
 					DBA.ExeSqlCommand("UPDATE [TBL_XWWL_GuildMember]  SET  是否在线=1  WHExE  FLD_NAME='" + UserName + "'", "GameServer");

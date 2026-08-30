@@ -2596,3 +2596,4 @@ GS DB mail/relationship canonicalization II: inverted six APIs to English implem
 GS DB honor update canonicalization I: four APIs now use English implementations, five callers migrated, Chinese wrappers preserved, and paired Debug|x86 builds passed.
 GS DB honor create/query caller migration I: migrated 10 GS callers across eight APIs, retained Chinese compatibility wrappers, and paired builds passed.
 GS DB daily-task caller migration I: migrated seven caller sites to English APIs; remaining sites are queued, wrappers/contracts preserved, and paired builds passed.
+GS DB daily-task and guild-query caller migration II: migrated remaining daily-task callers and 16 guild-query/custom-stage callers; audit and paired builds passed.

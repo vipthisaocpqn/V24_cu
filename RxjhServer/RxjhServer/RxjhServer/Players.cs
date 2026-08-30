@@ -3128,7 +3128,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		Players players = 得到人物数据(Encoding.Default.GetString(array).Replace("\0", string.Empty).Trim());
 		if (players != null)
 		{
-			DataTable dataTable = xxjhClass.得到帮派数据(base.TenBangHoi);
+			DataTable dataTable = xxjhClass.GetGuildData(base.TenBangHoi);
 			if (dataTable != null)
 			{
 				int num3 = int.Parse(dataTable.Rows[0]["门派武勋"].ToString());
@@ -8354,7 +8354,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 		if (base.CapDo_NhanVat_TrongBangHoi == 6)
 		{
-			DataTable dataTable = xxjhClass.得到帮派数据(base.TenBangHoi);
+			DataTable dataTable = xxjhClass.GetGuildData(base.TenBangHoi);
 			if (dataTable == null)
 			{
 				return;
@@ -13048,7 +13048,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Buffer.BlockCopy(bytes9, 0, array11, 29, bytes9.Length);
 				Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array11, 4, 2);
 				Buffer.BlockCopy(BitConverter.GetBytes(players5.ID_ToanServerCuaNhanVat), 0, array11, 10, 2);
-				DataTable dataTable2 = xxjhClass.得到帮派人数(base.TenBangHoi);
+				DataTable dataTable2 = xxjhClass.GetGuildMembers(base.TenBangHoi);
 				if (dataTable2.Rows.Count >= 100)
 				{
 					Buffer.BlockCopy(BitConverter.GetBytes(18), 0, array11, 28, 1);
@@ -13225,7 +13225,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				byte[] array2 = new byte[14];
 				Buffer.BlockCopy(packetData, 29, array2, 0, 14);
 				string text = Encoding.Default.GetString(array2).Replace("\0", string.Empty).Trim();
-				DataTable dataTable = xxjhClass.得到帮派数据(base.TenBangHoi);
+				DataTable dataTable = xxjhClass.GetGuildData(base.TenBangHoi);
 				if (dataTable == null)
 				{
 					break;
@@ -13430,7 +13430,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 		try
 		{
-			DataTable dataTable = xxjhClass.得到帮派数据(base.TenBangHoi);
+			DataTable dataTable = xxjhClass.GetGuildData(base.TenBangHoi);
 			if (dataTable != null)
 			{
 				int.Parse(dataTable.Rows[0]["Leve"].ToString());
@@ -13443,7 +13443,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				base.BangChuLienMinhMonPhai = dataTable.Rows[0]["联盟盟主"].ToString();
 				base.CongBoTanCongThanh = int.Parse(dataTable.Rows[0]["宣告攻城"].ToString());
 				string 帮派公告 = dataTable.Rows[0]["G_Notice"].ToString();
-				DataTable dataTable2 = xxjhClass.得到帮派人数(base.TenBangHoi);
+			DataTable dataTable2 = xxjhClass.GetGuildMembers(base.TenBangHoi);
 				发送查帮派数据(this, 帮派名声, 胜场, 败场, 门派财产, 帮派公告, dataTable2);
 				dataTable2.Dispose();
 				dataTable.Dispose();
@@ -31438,7 +31438,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				if (dataTable != null)
 				{
 					int num9 = (int)dataTable.Rows[0]["FLD_xY"];
-					DataTable dataTable2 = xxjhClass.得到帮派数据(base.TenBangHoi);
+					DataTable dataTable2 = xxjhClass.GetGuildData(base.TenBangHoi);
 					if (dataTable2 != null)
 					{
 				DataTable dataTable3 = xxjhClass.GetCharacterNames(dataTable2.Rows[0]["G_Master"].ToString());
@@ -31454,7 +31454,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				else
 				{
-					DataTable dataTable4 = xxjhClass.得到帮派数据(base.TenBangHoi);
+					DataTable dataTable4 = xxjhClass.GetGuildData(base.TenBangHoi);
 					if (dataTable4 != null)
 					{
 						if (dataTable4.Rows.Count > 0)
@@ -31814,7 +31814,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 		if (array.Length >= 1 && array[0] == World.LenhDangNhap)
 		{
-			DataTable dataTable6 = xxjhClass.得到玩家每日任务(base.Userid, base.UserName, 200, isAccountDaily: true);
+			DataTable dataTable6 = xxjhClass.GetPlayerDailyTask(base.Userid, base.UserName, 200, isAccountDaily: true);
 			if (dataTable6 != null && ((DateTime)dataTable6.Rows[0]["FLD_LastTime"]).Day == DateTime.Now.Day)
 			{
 				SendSystemMessage("今天已签到,明天再来签到!");
@@ -31828,12 +31828,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				SendSystemMessage("领取每日签到：" + World.SoLuongVoHuanThuongKhiDangNhap + "武勋");
 				if (dataTable6 == null)
 				{
-					xxjhClass.添加玩家每日任务完成(base.Userid, base.UserName, 200, World.MaPhanKhu);
+					xxjhClass.AddPlayerDailyTaskCompletion(base.Userid, base.UserName, 200, World.MaPhanKhu);
 				}
 				else
 				{
 					int id = (int)dataTable6.Rows[0]["ID"];
-					xxjhClass.更新玩家每日任务完成(id, base.UserName);
+					xxjhClass.UpdatePlayerDailyTaskCompletion(id, base.UserName);
 				}
 			}
 			else
@@ -54031,7 +54031,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Buffer.BlockCopy(array, 0, array3, 18, 2);
 				Buffer.BlockCopy(array2, 0, array3, 10, 2);
 				Buffer.BlockCopy(array2, 0, array3, 14, 2);
-				DataTable dataTable = xxjhClass.得到玩家每日任务(base.Userid, base.UserName, 163, isAccountDaily: false);
+				DataTable dataTable = xxjhClass.GetPlayerDailyTask(base.Userid, base.UserName, 163, isAccountDaily: false);
 				if (dataTable != null && ((DateTime)dataTable.Rows[0]["FLD_LastTime"]).Day == DateTime.Now.Day)
 				{
 					SendSystemMessage("今日已恢复,明日再来");
@@ -54044,12 +54044,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					SendSystemMessage("你的精力已得到恢复");
 					if (dataTable == null)
 					{
-						xxjhClass.添加玩家每日任务完成(base.Userid, base.UserName, 163, World.MaPhanKhu);
+						xxjhClass.AddPlayerDailyTaskCompletion(base.Userid, base.UserName, 163, World.MaPhanKhu);
 					}
 					else
 					{
 						int id = (int)dataTable.Rows[0]["ID"];
-						xxjhClass.更新玩家每日任务完成(id, base.UserName);
+						xxjhClass.UpdatePlayerDailyTaskCompletion(id, base.UserName);
 					}
 				}
 				else
@@ -54838,7 +54838,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				SendSystemMessage("有人已经开启" + World.HeSoTruVoHuanGapDoi + "倍扣武勋！无需重复开启。", 10, "系统提示");
 				return;
 			}
-			DataTable dataTable = xxjhClass.得到玩家每日任务(base.Userid, base.UserName, 164, isAccountDaily: false);
+			DataTable dataTable = xxjhClass.GetPlayerDailyTask(base.Userid, base.UserName, 164, isAccountDaily: false);
 			if (dataTable != null && ((DateTime)dataTable.Rows[0]["FLD_LastTime"]).Day == DateTime.Now.Day)
 			{
 				SendSystemMessage("每人每日开启一次,明天再来开启");
@@ -54856,11 +54856,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if (dataTable == null)
 				{
-					xxjhClass.添加玩家每日任务完成(base.Userid, base.UserName, 164, World.MaPhanKhu);
+					xxjhClass.AddPlayerDailyTaskCompletion(base.Userid, base.UserName, 164, World.MaPhanKhu);
 					return;
 				}
 				int id = (int)dataTable.Rows[0]["ID"];
-				xxjhClass.更新玩家每日任务完成(id, base.UserName);
+				xxjhClass.UpdatePlayerDailyTaskCompletion(id, base.UserName);
 			}
 			else
 			{
@@ -78294,7 +78294,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			SendSystemMessage("自己无法点赞自己...", 10, "系统提示");
 			return;
 		}
-		DataTable dataTable = xxjhClass.得到玩家每日任务(base.Userid, base.UserName, 199, isAccountDaily: true);
+		DataTable dataTable = xxjhClass.GetPlayerDailyTask(base.Userid, base.UserName, 199, isAccountDaily: true);
 		if (dataTable != null && ((DateTime)dataTable.Rows[0]["FLD_LastTime"]).Day == DateTime.Now.Day)
 		{
 			SendSystemMessage("今天已点赞,明天再来点赞!");
@@ -78306,11 +78306,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		World.BroadcastRoseNotice(string.Format("玩家[" + base.UserName + "]在泫勃派,向土豪玩家[" + World.充值榜第一名 + "]点赞.获得武勋[2000]奖励.."));
 		if (dataTable == null)
 		{
-			xxjhClass.添加玩家每日任务完成(base.Userid, base.UserName, 199, World.MaPhanKhu);
+			xxjhClass.AddPlayerDailyTaskCompletion(base.Userid, base.UserName, 199, World.MaPhanKhu);
 			return;
 		}
 		int id = (int)dataTable.Rows[0]["ID"];
-		xxjhClass.更新玩家每日任务完成(id, base.UserName);
+			xxjhClass.UpdatePlayerDailyTaskCompletion(id, base.UserName);
 	}
 
 	public void 转生系统()

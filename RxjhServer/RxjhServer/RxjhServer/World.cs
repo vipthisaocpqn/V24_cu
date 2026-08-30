@@ -7328,7 +7328,7 @@ public class World
                     任务类2.xequiredItemQuantity = (int)dBToDataTable.Rows[i]["FLD_WPSL"];
                     int num2 = (int)dBToDataTable.Rows[i]["FLD_ZDHD"];
                     任务类2.IsPartyxewardEnabled = ((num2 != 0) ? true : false);
-                    DataTable dataTable = xxjhClass.得到自定义任务阶段(rwpid);
+                    DataTable dataTable = xxjhClass.GetCustomTaskStages(rwpid);
                     if (dataTable != null)
                     {
                         for (int j = 0; j < dataTable.Rows.Count; j++)

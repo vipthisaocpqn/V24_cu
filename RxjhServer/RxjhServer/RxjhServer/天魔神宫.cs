@@ -169,7 +169,7 @@ public class 天魔神宫
 			array[i] = 封包数据[i + 10];
 		}
 		string name = Encoding.Default.GetString(array).Replace("\0", "");
-		DataTable dataTable = xxjhClass.得到帮派数据(name);
+		DataTable dataTable = xxjhClass.GetGuildData(name);
 		string hex = "AA552D000400C8042700B9000000000000000000000000000000D70000000000000000000000000000010000000100000055AA";
 		byte[] array2 = Converter.hexStringToByte(hex);
 		if (dataTable != null)
@@ -181,7 +181,7 @@ public class 天魔神宫
 			Buffer.BlockCopy(array3, 0, array2, 26, array3.Length);
 			Buffer.BlockCopy(BitConverter.GetBytes((int)dataTable.Rows[0]["Leve"]), 0, array2, 45, 4);
 			dataTable.Dispose();
-			dataTable = xxjhClass.得到帮派人数(name);
+			dataTable = xxjhClass.GetGuildMembers(name);
 			Buffer.BlockCopy(BitConverter.GetBytes(dataTable.Rows.Count), 0, array2, 41, 4);
 			dataTable.Dispose();
 		}

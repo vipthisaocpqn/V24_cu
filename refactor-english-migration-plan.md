@@ -5084,3 +5084,9 @@ Exit criteria:
 - Scope: migrated seven daily-task caller sites to `GetPlayerDailyTask`, `AddPlayerDailyTaskCompletion` and `UpdatePlayerDailyTaskCompletion`; remaining caller sites are queued for the next micro-step.
 - Compatibility: Chinese methods remain one-way `wrapper tương thích`; SQL/schema, protocol and packet contracts are unchanged.
 - Verification: paired GS/LoginServer Debug|x86 builds passed and diff check is clean.
+
+### GS DB daily-task and guild-query caller migration II
+
+- Scope: migrated remaining daily-task callers plus 16 guild-query/custom-stage callers to English APIs.
+- Compatibility: Chinese methods remain one-way `wrapper tương thích`; SQL/schema, protocol, packet and Lua contracts are unchanged.
+- Verification: no targeted Chinese caller residue, diff check clean, and paired Debug|x86 builds passed.
