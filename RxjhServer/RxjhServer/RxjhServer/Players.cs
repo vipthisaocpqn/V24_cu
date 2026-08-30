@@ -46579,7 +46579,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						}
 						if (base.Player_Job == 10 && (double)xNG.Next(1, 100) <= base.拳_升天二气功_电光石火 - num25)
 						{
-							显示大字(base.ID_ToanServerCuaNhanVat, 562);
+							DisplayLargeText(base.ID_ToanServerCuaNhanVat, 562);
 							if (!value2.GetAbnormalState(4))
 							{
 								LoaiTrangThaiBatThuong value17 = new LoaiTrangThaiBatThuong(value2, 3000, 4, 0.0);
@@ -46614,7 +46614,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						}
 						if (base.Player_Job == 10 && (double)xNG.Next(1, 100) <= base.拳_升天二气功_电光石火 - num25)
 						{
-							显示大字(base.ID_ToanServerCuaNhanVat, 562);
+							DisplayLargeText(base.ID_ToanServerCuaNhanVat, 562);
 							if (!value2.GetAbnormalState(4))
 							{
 								LoaiTrangThaiBatThuong value18 = new LoaiTrangThaiBatThuong(value2, 3000, 4, 0.0);
@@ -46739,7 +46739,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						}
 						if ((double)xNG.Next(1, 100) <= base.剑_移花接木)
 						{
-							显示大字(base.ID_ToanServerCuaNhanVat, 26);
+							DisplayLargeText(base.ID_ToanServerCuaNhanVat, 26);
 							RestoreCharacterHealth((int)(num76 * 0.5));
 						}
 					}
@@ -46747,12 +46747,12 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					{
 						if ((double)xNG.Next(1, 110) <= base.谭_冲冠一怒 && !ConThinhNo)
 						{
-							显示大字(base.ID_ToanServerCuaNhanVat, 29);
+							DisplayLargeText(base.ID_ToanServerCuaNhanVat, 29);
 							base.NhanVat_SP += (int)((double)base.NhanVat_SP * base.谭_冲冠一怒 * 0.005);
 						}
 						if ((double)xNG.Next(1, 100) <= base.谭_移花接木)
 						{
-							显示大字(base.ID_ToanServerCuaNhanVat, 26);
+							DisplayLargeText(base.ID_ToanServerCuaNhanVat, 26);
 							RestoreCharacterHealth((int)(num76 * 0.5));
 						}
 					}
@@ -46832,7 +46832,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			if ((double)xNG.Next(1, 100) <= base.医_升天二气功_万物回春)
 			{
 				num2 *= 2.0;
-				显示大字(base.ID_ToanServerCuaNhanVat, 150);
+				DisplayLargeText(base.ID_ToanServerCuaNhanVat, 150);
 			}
 			value4.RestoreCharacterHealth((int)num2);
 			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
@@ -46847,7 +46847,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			if ((double)xNG.Next(1, 100) <= base.医_升天二气功_万物回春)
 			{
 				num25 *= 2.0;
-				显示大字(base.ID_ToanServerCuaNhanVat, 150);
+				DisplayLargeText(base.ID_ToanServerCuaNhanVat, 150);
 			}
 			value4.RestoreCharacterHealth((int)num25);
 			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
@@ -46867,7 +46867,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			if ((double)xNG.Next(1, 100) <= base.医_升天二气功_万物回春)
 			{
 				num16 *= 2.0;
-				显示大字(base.ID_ToanServerCuaNhanVat, 150);
+				DisplayLargeText(base.ID_ToanServerCuaNhanVat, 150);
 			}
 			double num17 = 0.0;
 			double num18 = 0.0;
@@ -48163,7 +48163,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				value4.NhanVatThemToiDa_HP += 1000;
 				value4.UpdateHealthManaSp();
 				value4.DisplayLargeText(人物ID, 354);
-				显示大字(人物ID, 354);
+				DisplayLargeText(人物ID, 354);
 			}
 			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			break;
@@ -48206,7 +48206,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				value4.NhanVatThemToiDa_HP += 1000;
 				value4.UpdateHealthManaSp();
 				value4.DisplayLargeText(人物ID, 614);
-				显示大字(人物ID, 614);
+				DisplayLargeText(人物ID, 614);
 			}
 			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			break;
@@ -48404,7 +48404,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			if ((double)num2 < base.升天四式_悬丝诊脉 && base.Player_Job == 7)
 			{
 				num = 1;
-				显示大字(base.ID_ToanServerCuaNhanVat, 394);
+				DisplayLargeText(base.ID_ToanServerCuaNhanVat, 394);
 				if (VoCongMoi[1, 13] != null)
 				{
 					if (组队id != 0)
@@ -48462,7 +48462,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			if ((double)new Random().Next(1, 500) < base.升天四式_望梅添花)
 			{
-				显示大字(base.ID_ToanServerCuaNhanVat, 354);
+				DisplayLargeText(base.ID_ToanServerCuaNhanVat, 354);
 				if (组队id != 0)
 				{
 					if (World.W组队.TryGetValue(组队id, out var value3))
@@ -48511,7 +48511,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			if ((double)num2 < base.升天四式_烈日炎炎)
 			{
-				显示大字(base.ID_ToanServerCuaNhanVat, 344);
+				DisplayLargeText(base.ID_ToanServerCuaNhanVat, 344);
 				if ((double)xNG.Next(1, 100) <= Playe.神女抗击身法)
 				{
 					Playe.DisplayLargeText(Playe.ID_ToanServerCuaNhanVat, 582);
@@ -48533,7 +48533,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			if ((double)num2 < base.升天四式_红月狂风)
 			{
-				显示大字(base.ID_ToanServerCuaNhanVat, 313);
+				DisplayLargeText(base.ID_ToanServerCuaNhanVat, 313);
 				if (PlayList != null)
 				{
 					foreach (Players value15 in PlayList.Values)
@@ -48576,7 +48576,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			if ((double)num2 < base.升天四式_毒蛇出洞 && !Playe.HasViperOutStatus())
 			{
-				显示大字(base.ID_ToanServerCuaNhanVat, 314);
+				DisplayLargeText(base.ID_ToanServerCuaNhanVat, 314);
 				if ((double)xNG.Next(1, 100) <= Playe.神女抗击身法)
 				{
 					Playe.DisplayLargeText(Playe.ID_ToanServerCuaNhanVat, 582);
@@ -48597,10 +48597,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			if ((double)num2 < base.升天四式_满月狂风 && 组队id != 0)
 			{
-				显示大字(base.ID_ToanServerCuaNhanVat, 353);
+				DisplayLargeText(base.ID_ToanServerCuaNhanVat, 353);
 				if (World.W组队.TryGetValue(组队id, out var value8))
 				{
-					显示大字(base.ID_ToanServerCuaNhanVat, 343);
+					DisplayLargeText(base.ID_ToanServerCuaNhanVat, 343);
 					foreach (Players value16 in value8.组队列表.Values)
 					{
 						if (value16.HP_NhanVat > 0 && !value16.PlayerDeath && !value16.Client.IsOfflineTraining && IsPlayerWithinRange(World.PhamViHoTroNhomHoacDoi, value16) && !value16.HasFullMoonStormStatus() && !value16.ConThinhNo)
@@ -48621,7 +48621,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			if ((double)num2 < base.升天四式_哀鸿遍野)
 			{
-				显示大字(base.ID_ToanServerCuaNhanVat, 604);
+				DisplayLargeText(base.ID_ToanServerCuaNhanVat, 604);
 				if ((double)xNG.Next(1, 100) <= Playe.神女抗击身法)
 				{
 					Playe.DisplayLargeText(Playe.ID_ToanServerCuaNhanVat, 582);
@@ -48672,7 +48672,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			if ((double)num2 < base.升天四式_长虹贯天)
 			{
-				显示大字(base.ID_ToanServerCuaNhanVat, 603);
+				DisplayLargeText(base.ID_ToanServerCuaNhanVat, 603);
 				if (PlayList == null)
 				{
 					return;
@@ -48720,7 +48720,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				return;
 			}
-			显示大字(base.ID_ToanServerCuaNhanVat, 333);
+			DisplayLargeText(base.ID_ToanServerCuaNhanVat, 333);
 			if (!HasEclipseStormStatus() && !ConThinhNo && !base.PlayerDeath && !base.Client.IsOfflineTraining)
 			{
 				ConThinhNo = true;
