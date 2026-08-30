@@ -5859,3 +5859,9 @@ Exit criteria:
 - Scope: migrated 20 additional callers to the existing `SendPlayerAttackData` English bridge.
 - Compatibility: preserved the single eight-argument signature, combat values, payload ordering, opcode behavior, Chinese implementation and wrapper compatibility; no SQL/schema, protocol command or Lua changes.
 - Verification: audited caller count, overload resolution, recursion, substring collisions and paired Debug|x86 builds.
+
+### GS player-attack packet caller canonicalization III
+
+- Scope: migrated the final 20 remaining direct callers of the existing `SendPlayerAttackData` bridge for the single eight-argument signature.
+- Compatibility: preserved target IDs, skill IDs, damage/type/health values, payload ordering, opcode behavior, Chinese implementation and wrapper compatibility; no SQL/schema, protocol command or Lua changes.
+- Verification: confirmed zero Chinese direct callers outside the implementation and wrapper, audited overload/recursion/collision risks and passed paired Debug|x86 builds.

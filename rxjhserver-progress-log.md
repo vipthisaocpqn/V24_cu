@@ -2747,3 +2747,4 @@ GS map-leave and mentor-support caller canonicalization I: added LeaveCurrentMap
 GS player-attack packet caller canonicalization I: added SendPlayerAttackData and migrated 20 callers while preserving all packet arguments; paired GS/LS Debug|x86 builds passed.
 GS skill-mana consumption caller canonicalization I: added ConsumeManaForSkill and migrated 20 callers of 魔法使用(double); paired GS/LS Debug|x86 builds passed.
 GS player-attack packet caller canonicalization II: migrated 20 additional callers to SendPlayerAttackData; preserved packet arguments and paired GS/LS Debug|x86 builds passed.
+GS player-attack packet caller canonicalization III: migrated the final 20 direct callers of SendPlayerAttackData; preserved packet arguments and paired GS/LS Debug|x86 builds passed.

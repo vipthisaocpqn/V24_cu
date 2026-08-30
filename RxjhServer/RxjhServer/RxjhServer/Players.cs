@@ -47133,7 +47133,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				value4.FLD_NhanVat_Them_ChinhXac -= 20;
 				value4.FLD_NhanVat_Them_NeTranh += 40;
 				value4.UpdateSkillsAndStatus();
-				发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
+				SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 				UpdateHealthManaSp();
 			}
 			break;
@@ -47239,7 +47239,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				value4.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, (int)num14);
 				value4.addFLD_追加百分比_防御(num15);
 				value4.UpdateSkillsAndStatus();
-				发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
+				SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			}
 			ConsumeManaForSkill(value3.FLD_MP);
 			UpdateHealthManaSp();
@@ -47300,7 +47300,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				value4.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, (int)num26);
 				value4.addFLD_追加百分比_攻击(num27);
 				value4.UpdateSkillsAndStatus();
-				发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
+				SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			}
 			ConsumeManaForSkill(value3.FLD_MP);
 			UpdateHealthManaSp();
@@ -47378,7 +47378,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				value4.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, (int)num9);
 				value4.FLD_ThemPhanTram_HP_Max += num10;
 				value4.UpdateHealthManaSp();
-				发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
+				SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			}
 			ConsumeManaForSkill(value3.FLD_MP);
 			UpdateHealthManaSp();
@@ -47439,7 +47439,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				value4.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, (int)num11);
 				value4.FLD_ThemPhanTram_ChinhXac += num12;
 				value4.UpdateSkillsAndStatus();
-				发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
+				SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			}
 			ConsumeManaForSkill(value3.FLD_MP);
 			UpdateHealthManaSp();
@@ -47504,7 +47504,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				value4.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, (int)num34);
 				value4.FLD_NhanVat_ThemPhanTram_NeTranh += num35;
 				value4.UpdateSkillsAndStatus();
-				发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
+				SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			}
 			ConsumeManaForSkill(value3.FLD_MP);
 			UpdateHealthManaSp();
@@ -47538,7 +47538,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				else
 				{
 					魔法使用(value3.FLD_MP);
-					发送攻击人物数据(this, 人物ID, 武功ID, 1, 126, base.HP_NhanVat, 0, 0);
+					SendPlayerAttackData(this, 人物ID, 武功ID, 1, 126, base.HP_NhanVat, 0, 0);
 					UpdateHealthManaSp();
 				}
 			}
@@ -47559,7 +47559,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			if (base.ID_ToanServerCuaNhanVat == 人物ID)
 			{
 				魔法使用(value3.FLD_MP);
-				发送攻击人物数据(this, 人物ID, 武功ID, 1, 126, base.HP_NhanVat, 0, 0);
+				SendPlayerAttackData(this, 人物ID, 武功ID, 1, 126, base.HP_NhanVat, 0, 0);
 				if (base.NhanVat_AP < base.NhanVatToiDa_AP)
 				{
 					base.NhanVat_AP += value3.FLD_AT;
@@ -47694,7 +47694,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				value4.TrangThaiBatThuongCuaThanNu.TryAdd(37, value8);
 				value4.UpdateHealthManaSp();
 				value4.UpdateSkillsAndStatus();
-				发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
+				SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			}
 			UpdateHealthManaSp();
 			break;
@@ -47718,7 +47718,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						value72.TrangThaiBatThuongCuaThanNu.TryAdd(38, value41);
 						value72.UpdateHealthManaSp();
 						value72.UpdateSkillsAndStatus();
-						发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
+				SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 					}
 				}
 			}
@@ -48123,7 +48123,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					value4.GoddessWeaknessId = base.ID_ToanServerCuaNhanVat;
 					value4.UpdateHealthManaSp();
 					value4.UpdateSkillsAndStatus();
-					发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
+				SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 				}
 			}
 			else
@@ -49395,7 +49395,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						攻击类2 = new LoaiTanCong(人物ID, 武功ID, 攻击力, value.FLD_EFFExT);
 						num = 7;
-						发送攻击人物数据(Play, 人物ID, 武功ID, 攻击力, value.FLD_EFFExT, 最后血量, 障力吸收, 宠物攻击力);
+					SendPlayerAttackData(Play, 人物ID, 武功ID, 攻击力, value.FLD_EFFExT, 最后血量, 障力吸收, 宠物攻击力);
 					}
 					num = 8;
 					DanhSachTanCong.Clear();
@@ -49477,7 +49477,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						宠物攻击力 = 人物灵兽.灵兽基本攻击 + 人物灵兽.灵兽基本命中 + num2;
 					}
 					num = 13;
-					发送攻击人物数据(Play, 人物ID, 武功ID, 攻击力, value.FLD_EFFExT, 最后血量, 障力吸收, 宠物攻击力);
+					SendPlayerAttackData(Play, 人物ID, 武功ID, 攻击力, value.FLD_EFFExT, 最后血量, 障力吸收, 宠物攻击力);
 					if (World.BatKyNangKhoa == 0)
 					{
 						DanhSachTanCong.Clear();
@@ -49512,7 +49512,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				AttackConfirmationCount = 3;
 			}
 			num = 17;
-			发送攻击人物数据(Play, 人物ID, 武功ID, 攻击力, 攻击类型, 最后血量, 障力吸收, 宠物攻击力);
+			SendPlayerAttackData(Play, 人物ID, 武功ID, 攻击力, 攻击类型, 最后血量, 障力吸收, 宠物攻击力);
 			DanhSachTanCong.Clear();
 			using (new Lock(DanhSachTanCong, "攻击列表"))
 			{
@@ -51757,7 +51757,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					LoaiTrangThaiThem value9 = new LoaiTrangThaiThem(this, num5, value.FLD_PID, 0);
 					DanhSachTrangThaiThem.TryAdd(value.FLD_PID, value9);
 					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, num5);
-					发送攻击人物数据(this, base.ID_ToanServerCuaNhanVat, value.FLD_PID, 1, 0, 0, 0, 0);
+					SendPlayerAttackData(this, base.ID_ToanServerCuaNhanVat, value.FLD_PID, 1, 0, 0, 0, 0);
 					UpdateSkillsAndStatus();
 					base.SoLuot_NgocLienHoan = 0;
 					break;
@@ -51851,7 +51851,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					LoaiTrangThaiThem value21 = new LoaiTrangThaiThem(this, num12, num11, 0);
 					DanhSachTrangThaiThem.TryAdd(num11, value21);
 					ApplyStatusEffect(BitConverter.GetBytes(num11), 1, num12);
-					发送攻击人物数据(this, base.ID_ToanServerCuaNhanVat, num11, 1, 0, 0, 0, 0);
+					SendPlayerAttackData(this, base.ID_ToanServerCuaNhanVat, num11, 1, 0, 0, 0, 0);
 					UpdateSkillsAndStatus();
 					break;
 				}
@@ -51939,7 +51939,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					LoaiTrangThaiThem value18 = new LoaiTrangThaiThem(this, num9, value.FLD_PID, 0);
 					DanhSachTrangThaiThem.TryAdd(value.FLD_PID, value18);
 					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, num9);
-					发送攻击人物数据(this, base.ID_ToanServerCuaNhanVat, value.FLD_PID, 1, 0, 0, 0, 0);
+					SendPlayerAttackData(this, base.ID_ToanServerCuaNhanVat, value.FLD_PID, 1, 0, 0, 0, 0);
 					base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.05;
 					base.KichHoatThucTinhHoaLong = 1;
 					UpdateSkillsAndStatus();
@@ -51966,7 +51966,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					LoaiTrangThaiThem value12 = new LoaiTrangThaiThem(this, num7, value.FLD_PID, 0);
 					DanhSachTrangThaiThem.TryAdd(value.FLD_PID, value12);
 					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, num7);
-					发送攻击人物数据(this, base.ID_ToanServerCuaNhanVat, value.FLD_PID, 1, 0, 0, 0, 0);
+					SendPlayerAttackData(this, base.ID_ToanServerCuaNhanVat, value.FLD_PID, 1, 0, 0, 0, 0);
 					base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.1;
 					base.KichHoatThucTinhHoaLong = 2;
 					UpdateSkillsAndStatus();
@@ -51987,7 +51987,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					LoaiTrangThaiThem value8 = new LoaiTrangThaiThem(this, num4, value.FLD_PID, 0);
 					DanhSachTrangThaiThem.TryAdd(value.FLD_PID, value8);
 					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, num4);
-					发送攻击人物数据(this, base.ID_ToanServerCuaNhanVat, value.FLD_PID, 1, 0, 0, 0, 0);
+					SendPlayerAttackData(this, base.ID_ToanServerCuaNhanVat, value.FLD_PID, 1, 0, 0, 0, 0);
 					base.FLD_NhanVat_PhanTramSucTanCongVoCong += 0.15;
 					base.KichHoatThucTinhHoaLong = 3;
 					UpdateSkillsAndStatus();
@@ -52024,7 +52024,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					addFLD_追加百分比_攻击(0.03);
 					UpdateSkillsAndStatus();
 					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 1, 1800000);
-					发送攻击人物数据(this, base.ID_ToanServerCuaNhanVat, value.FLD_PID, 1, 0, 0, 0, 0);
+					SendPlayerAttackData(this, base.ID_ToanServerCuaNhanVat, value.FLD_PID, 1, 0, 0, 0, 0);
 					break;
 				}
 				}
