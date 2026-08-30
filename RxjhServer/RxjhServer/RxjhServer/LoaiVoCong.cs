@@ -374,7 +374,7 @@ public class LoaiVoCong : IDisposable
 	public LoaiVoCong(int FLD_PID_)
 	{
 		FLD_PID = FLD_PID_;
-		初始化武功(FLD_PID);
+		InitializeSkill(FLD_PID);
 	}
 
 	public void Dispose()

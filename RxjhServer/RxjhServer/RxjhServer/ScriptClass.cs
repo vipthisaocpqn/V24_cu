@@ -1198,7 +1198,7 @@ public class ScriptClass
 		}
 		else if (World.allConnectedChars.TryGetValue(userWorldId, out value))
 		{
-			LoaiVoCong.学习武功书(value, skillType, skillIndex);
+			LoaiVoCong.LearnSkillFromBook(value, skillType, skillIndex);
 		}
 	}
 

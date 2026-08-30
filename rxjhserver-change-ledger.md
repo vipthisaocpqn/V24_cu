@@ -3099,3 +3099,4 @@ GS guild model type canonicalization I: canonicalized `GuildRanking` and `GuildB
 GS mission promotion caller migration I: migrated 16 mission-stage callers to `SetMissionStage`; preserved `设置任务` wrapper, mission IDs/stages, packet opcodes/payloads, SQL/schema and Lua surfaces.
 GS abnormal status caller migration I: migrated 10 callers to English abnormal-status APIs; preserved Chinese overload wrappers, effect IDs, durations, packet behavior, SQL/schema and Lua surfaces.
 GS status lifecycle caller migration I: migrated six typed cleanup callers to English lifecycle APIs; preserved Chinese event compatibility, status IDs, disposal order, packet behavior, SQL/schema and Lua surfaces.
+GS skill API caller migration I: migrated internal `InitializeSkill` and `LearnSkillFromBook` callers; preserved Chinese compatibility entrypoints, skill IDs/rules, packet behavior, SQL/schema and Lua surfaces.

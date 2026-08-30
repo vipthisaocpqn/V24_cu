@@ -2638,3 +2638,4 @@ GS guild model type canonicalization I: canonicalized `GuildRanking` and `GuildB
 GS mission promotion caller migration I: migrated 16 internal callers from `设置任务` to `SetMissionStage`; retained the legacy wrapper and preserved mission packet/stage behavior; paired builds passed.
 GS abnormal status caller migration I: migrated 10 internal status/Combat callers to English APIs; Chinese overload wrappers remain and effect IDs/durations are unchanged; paired builds passed.
 GS status lifecycle caller migration I: migrated six typed cleanup callers to English status lifecycle APIs; retained Chinese event wrappers and preserved disposal/order behavior; paired builds passed.
+GS skill API caller migration I: migrated internal skill initialization and book-learning callers to English APIs; retained Chinese wrappers and preserved skill rules/data; paired builds passed.

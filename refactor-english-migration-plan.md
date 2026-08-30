@@ -5284,3 +5284,8 @@ Exit criteria:
 - Scope: migrated six typed status cleanup callers in `Players.cs` and `RWSXB.cs` to `ClearExpiredStatus`, `ClearNewStatus` and `ClearAdditionalStatus`.
 - Compatibility: retained timer/event Chinese methods for framework and legacy dispatch; status IDs, disposal order and gameplay behavior remain unchanged.
 - Verification: typed caller audit, overload/collision review and paired Debug|x86 builds passed.
+### GS skill API caller migration I
+
+- Scope: migrated internal `InitializeSkill` and `LearnSkillFromBook` callers to English canonical APIs.
+- Compatibility: retained Chinese skill entrypoints for legacy/reflection use; skill IDs, learning rules and persistence behavior remain unchanged.
+- Verification: caller residue, wrapper direction and paired Debug|x86 builds passed.
