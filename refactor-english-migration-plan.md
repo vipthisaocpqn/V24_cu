@@ -6652,6 +6652,11 @@ Exit criteria:
 - Scope: normalized managed parameter names and added Vietnamese business comments across 20 Sdk pull/pack listener, agent callback and server lifecycle declarations.
 - Compatibility: native entrypoint names, ABI/handle semantics, callback routing, lifecycle order, packet/protocol, SQL/schema and Lua/API surfaces are unchanged.
 - Verification: audited listener handle forwarding, delegate compatibility, lifecycle ordering, declaration parity and paired GS/LS Debug|x86 builds.
+
+## Batch DL: LoginServer socket callback and system helper parameter normalization
+- Scope: normalized managed parameter names and added Vietnamese business comments across 20 Sdk callback delegates, lifecycle declarations and Windows socket/system helpers.
+- Compatibility: native entrypoint names, ABI/types/order, callback routing, socket options, packet/protocol, SQL/schema and Lua/API surfaces are unchanged.
+- Verification: audited delegate signatures, socket handle forwarding, ref/out semantics, overload/collision safety and paired GS/LS Debug|x86 builds.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.

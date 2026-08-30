@@ -14,19 +14,26 @@ public class Sdk
 	// Nghiệp vụ: nhận callback khi có độ dài dữ liệu chờ đọc từ socket.
 	public delegate HandleResult OnPullReceive(IntPtr senderHandle, IntPtr connectionId, int dataLength);
 
-	public delegate HandleResult OnClose(IntPtr pSender, IntPtr connId, SocketOperation enOperation, int errorCode);
+	// Nghiệp vụ: nhận callback khi connection đóng và ghi nhận nguyên nhân.
+	public delegate HandleResult OnClose(IntPtr senderHandle, IntPtr connectionId, SocketOperation operation, int errorCode);
 
-	public delegate HandleResult OnHandShake(IntPtr pSender, IntPtr connId);
+	// Nghiệp vụ: nhận callback hoàn tất bắt tay socket.
+	public delegate HandleResult OnHandShake(IntPtr senderHandle, IntPtr connectionId);
 
-	public delegate HandleResult OnShutdown(IntPtr pSender);
+	// Nghiệp vụ: nhận callback khi listener native shutdown.
+	public delegate HandleResult OnShutdown(IntPtr senderHandle);
 
-	public delegate HandleResult OnPrepareConnect(IntPtr pSender, IntPtr connId, IntPtr socket);
+	// Nghiệp vụ: nhận callback trước khi tạo connection outbound.
+	public delegate HandleResult OnPrepareConnect(IntPtr senderHandle, IntPtr connectionId, IntPtr socketHandle);
 
-	public delegate HandleResult OnConnect(IntPtr pSender, IntPtr connId);
+	// Nghiệp vụ: nhận callback khi connection outbound thành công.
+	public delegate HandleResult OnConnect(IntPtr senderHandle, IntPtr connectionId);
 
-	public delegate HandleResult OnPrepareListen(IntPtr pSender, IntPtr soListen);
+	// Nghiệp vụ: nhận callback trước khi listener bắt đầu listen.
+	public delegate HandleResult OnPrepareListen(IntPtr senderHandle, IntPtr listenerSocket);
 
-	public delegate HandleResult OnAccept(IntPtr pSender, IntPtr connId, IntPtr pClient);
+	// Nghiệp vụ: nhận callback khi listener chấp nhận client mới.
+	public delegate HandleResult OnAccept(IntPtr senderHandle, IntPtr connectionId, IntPtr clientSocket);
 
 	public const string HPSOCKET_DLL_PATH = "HPSocket4C_U.dll";
 
@@ -63,7 +70,8 @@ public class Sdk
 	public static extern IntPtr Create_HP_TcpPackAgent(IntPtr listenerHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern IntPtr Create_HP_TcpPackClient(IntPtr pListener);
+	// Nghiệp vụ: tạo TCP pack client native từ listener.
+	public static extern IntPtr Create_HP_TcpPackClient(IntPtr listenerHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
 	// Nghiệp vụ: tạo đối tượng UDP server native.
@@ -866,7 +874,8 @@ public class Sdk
 	public static extern uint HP_Agent_GetWorkerThreadCount(IntPtr agentHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Agent_IsMarkSilence(IntPtr pAgent);
+	// Nghiệp vụ: đọc trạng thái đánh dấu connection im lặng của agent.
+	public static extern bool HP_Agent_IsMarkSilence(IntPtr agentHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
 	// Nghiệp vụ: bật hoặc tắt tùy chọn tái sử dụng địa chỉ TCP agent.
@@ -1002,34 +1011,44 @@ public class Sdk
 	public static extern int SYS_IoctlSocket(IntPtr sock, long cmd, IntPtr arg);
 
 	[DllImport("HPSocket4C_U.dll", SetLastError = true)]
-	public static extern int SYS_WSAIoctl(IntPtr sock, uint dwIoControlCode, IntPtr lpvInBuffer, uint cbInBuffer, IntPtr lpvOutBuffer, uint cbOutBuffer, uint lpcbBytesReturned);
+	// Nghiệp vụ: thực hiện ioctl native để cấu hình socket Windows.
+	public static extern int SYS_WSAIoctl(IntPtr socketHandle, uint ioControlCode, IntPtr inputBuffer, uint inputLength, IntPtr outputBuffer, uint outputLength, uint bytesReturned);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern int SYS_SSO_NoDelay(IntPtr sock, bool bNoDelay);
+	// Nghiệp vụ: bật hoặc tắt TCP no-delay cho socket.
+	public static extern int SYS_SSO_NoDelay(IntPtr socketHandle, bool noDelay);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern int SYS_SSO_DontLinger(IntPtr sock, bool bDont);
+	// Nghiệp vụ: cấu hình không giữ socket khi đóng.
+	public static extern int SYS_SSO_DontLinger(IntPtr socketHandle, bool disableLinger);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern int SYS_SSO_Linger(IntPtr sock, ushort l_onoff, ushort l_linger);
+	// Nghiệp vụ: cấu hình thời gian linger khi đóng socket.
+	public static extern int SYS_SSO_Linger(IntPtr socketHandle, ushort lingerEnabled, ushort lingerSeconds);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern int SYS_SSO_RecvBuffSize(IntPtr sock, int size);
+	// Nghiệp vụ: cấu hình kích thước buffer nhận socket.
+	public static extern int SYS_SSO_RecvBuffSize(IntPtr socketHandle, int bufferSize);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern int SYS_SSO_SendBuffSize(IntPtr sock, int size);
+	// Nghiệp vụ: cấu hình kích thước buffer gửi socket.
+	public static extern int SYS_SSO_SendBuffSize(IntPtr socketHandle, int bufferSize);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern int SYS_SSO_ReuseAddress(IntPtr sock, bool bReuse);
+	// Nghiệp vụ: bật hoặc tắt tái sử dụng địa chỉ socket.
+	public static extern int SYS_SSO_ReuseAddress(IntPtr socketHandle, bool reuseAddress);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool SYS_GetSocketLocalAddress(IntPtr pSocket, [MarshalAs(UnmanagedType.LPWStr)] StringBuilder lpszAddress, ref int piAddressLen, ref ushort pusPort);
+	// Nghiệp vụ: đọc địa chỉ local và cổng của socket.
+	public static extern bool SYS_GetSocketLocalAddress(IntPtr socketHandle, [MarshalAs(UnmanagedType.LPWStr)] StringBuilder address, ref int addressLength, ref ushort port);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Server_GetRemoteAddress(IntPtr pSocket, [MarshalAs(UnmanagedType.LPWStr)] StringBuilder lpszAddress, ref int piAddressLen, ref ushort pusPort);
+	// Nghiệp vụ: đọc địa chỉ remote và cổng của socket server.
+	public static extern bool HP_Server_GetRemoteAddress(IntPtr socketHandle, [MarshalAs(UnmanagedType.LPWStr)] StringBuilder address, ref int addressLength, ref ushort port);
 
 	[DllImport("HPSocket4C_U.dll", CharSet = CharSet.Unicode)]
-	public static extern uint SYS_GetIPv4InAddr(string lpszAddress);
+	// Nghiệp vụ: chuyển địa chỉ IPv4 dạng chuỗi sang giá trị native.
+	public static extern uint SYS_GetIPv4InAddr(string address);
 
 	[DllImport("HPSocket4C_U.dll", CharSet = CharSet.Unicode)]
 	public static extern bool SYS_IsIPAddress(string lpszAddress);
