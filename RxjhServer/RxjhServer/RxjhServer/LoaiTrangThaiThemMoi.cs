@@ -316,7 +316,7 @@ public class LoaiTrangThaiThemMoi : IDisposable
 				{
 					Play.DanhSachTrangThaiThemMoi.TryRemove(FLD_PID, out var _);
 				}
-				Play.状态效果New(FLD_PID, 0, FLD_sj, 数量, 数量类型);
+				Play.ApplyNewStatusEffect(FLD_PID, 0, FLD_sj, 数量, 数量类型);
 				Dispose();
 				return;
 			}

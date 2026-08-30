@@ -3104,3 +3104,4 @@ GS bloodstone qigong bonus caller migration I: migrated 68 equipment callers to 
 GS item accessor caller migration I: migrated nine internal item accessor calls to English APIs; preserved Chinese wrappers, item bytes/IDs/weights, packet behavior, SQL/schema and Lua surfaces.
 GS player status packet API canonicalization I: canonicalized `Players.ApplyStatusEffect(byte[],int,int)` and preserved Chinese wrapper/parameters; retained opcode 34560, payload order/offsets, SQL/schema, protocol and Lua surfaces.
 GS player status caller migration II: migrated 330 callers to `ApplyStatusEffect`; preserved Chinese wrapper, opcode 34560, payload/order/offsets, SQL/schema and Lua surfaces.
+GS extended status packet API canonicalization I: canonicalized `Players.ApplyNewStatusEffect` and migrated two callers; preserved `状态效果New`, opcode 35328, payload/order/offsets, SQL/schema and Lua surfaces.

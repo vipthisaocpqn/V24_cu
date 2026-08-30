@@ -14621,7 +14621,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				break;
 			}
 			}
-			状态效果New(itemId, 1, duration, amount, amountType);
+			ApplyNewStatusEffect(itemId, 1, duration, amount, amountType);
 		}
 		catch (Exception ex)
 		{
@@ -75278,21 +75278,28 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		BroadcastDataToNearbyPlayers(发包类, 34560, base.ID_ToanServerCuaPetNhanVat);
 	}
 
-	public void 状态效果New(int 状态ID, int 开关, int 时间, int 数量, int 数量类型)
+	// Nghiệp vụ: gửi trạng thái mở rộng cùng số lượng và loại giá trị tới client.
+	public void ApplyNewStatusEffect(int statusId, int enabled, int duration, int amount, int amountType)
 	{
 		using 发包类 发包类 = new 发包类();
-		发包类.Write4(状态ID);
-		发包类.Write4(开关);
-		发包类.Write4(时间);
+		发包类.Write4(statusId);
+		发包类.Write4(enabled);
+		发包类.Write4(duration);
 		发包类.Write4(0);
-		发包类.Write4(数量);
-		发包类.Write4(数量类型);
+		发包类.Write4(amount);
+		发包类.Write4(amountType);
 		发包类.Write4(0);
 		发包类.Write4(0);
 		if (base.Client != null)
 		{
 			base.Client.SendPacket(发包类, 35328, base.ID_ToanServerCuaNhanVat);
 		}
+	}
+
+	// wrapper tương thích cho caller legacy gửi trạng thái mở rộng.
+	public void 状态效果New(int 状态ID, int 开关, int 时间, int 数量, int 数量类型)
+	{
+		ApplyNewStatusEffect(状态ID, 开关, 时间, 数量, 数量类型);
 	}
 
 	// Nghiệp vụ: gửi hiệu ứng trạng thái tới client và các người chơi lân cận.

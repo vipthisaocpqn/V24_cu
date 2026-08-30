@@ -5309,3 +5309,8 @@ Exit criteria:
 - Scope: migrated 330 internal `Players` status-effect callers to `ApplyStatusEffect`; the Chinese API is now declaration-only compatibility surface.
 - Compatibility: preserved `状态效果(byte[], int, int)` and legacy parameter names; opcode `34560`, payload order, offsets and broadcast behavior remain unchanged.
 - Verification: caller residue, receiver/overload, recursion, collision and paired Debug|x86 builds passed.
+### GS extended status packet API canonicalization I
+
+- Scope: canonicalized `Players.ApplyNewStatusEffect` and migrated its two internal callers.
+- Compatibility: retained `状态效果New` with legacy parameter names as a one-way `wrapper tương thích`; opcode `35328`, field order, payload values and offsets remain unchanged.
+- Verification: parameter mapping, recursion, collision and paired Debug|x86 builds passed.
