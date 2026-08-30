@@ -5090,3 +5090,9 @@ Exit criteria:
 - Scope: migrated remaining daily-task callers plus 16 guild-query/custom-stage callers to English APIs.
 - Compatibility: Chinese methods remain one-way `wrapper tương thích`; SQL/schema, protocol, packet and Lua contracts are unchanged.
 - Verification: no targeted Chinese caller residue, diff check clean, and paired Debug|x86 builds passed.
+
+### GS item-name caller migration I
+
+- Scope: migrated the remaining DB item-name caller from the Chinese compatibility method to `GetItemName`.
+- Compatibility: item byte layout, packet data, SQL parameters and Chinese wrapper remain unchanged.
+- Verification: diff check and paired Debug|x86 builds passed.

@@ -544,7 +544,7 @@ public class xxjhClass
 				SqlDBA.MakeInParam("@UserName", SqlDbType.VarChar, 30, userName),
 				SqlDBA.MakeInParam("@qjid", SqlDbType.Int, 4, (int)item.Get物品全局ID),
 				SqlDBA.MakeInParam("@pid", SqlDbType.Int, 4, (int)item.Get物品ID),
-				SqlDBA.MakeInParam("@iname", SqlDbType.VarChar, 30, item.得到物品名称()),
+				SqlDBA.MakeInParam("@iname", SqlDbType.VarChar, 30, item.GetItemName()),
 				SqlDBA.MakeInParam("@magic0", SqlDbType.Int, 4, item.FLD_MAGIC0),
 				SqlDBA.MakeInParam("@magic1", SqlDbType.Int, 4, item.FLD_MAGIC1),
 				SqlDBA.MakeInParam("@magic2", SqlDbType.Int, 4, item.FLD_MAGIC2),

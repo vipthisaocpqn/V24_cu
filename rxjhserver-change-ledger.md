@@ -3058,3 +3058,4 @@ GS DB honor update canonicalization I: migrated four honor-update APIs and five 
 GS DB honor create/query caller migration I: moved 10 callers to English APIs; preserved stored procedures, SQL/schema, protocol, packet and Lua contracts.
 GS DB daily-task caller migration I: migrated seven Players caller sites to English daily-task methods; no SQL/schema/protocol/packet/Lua changes.
 GS DB daily-task and guild-query caller migration II: moved remaining targeted callers to English APIs; preserved wrappers and all SQL/schema/protocol/packet/Lua contracts.
+GS item-name caller migration I: replaced one Chinese getter caller with English `GetItemName`; no item layout, SQL/schema, protocol or packet changes.
