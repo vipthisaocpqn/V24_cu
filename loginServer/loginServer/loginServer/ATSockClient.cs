@@ -65,7 +65,7 @@ namespace loginServer
 				byte[] array = ((World.aaaaaa != 1) ? DataReceived2(receiveBuffer, num) : ProcessDataReceived(receiveBuffer, num));
 				if (array != null)
 				{
-					clientSocket.BeginSend(array, 0, array.Length, SocketFlags.None, OnSended, this);
+					clientSocket.BeginSend(array, 0, array.Length, SocketFlags.None, OnSendCompleted, this);
 				}
 				else
 				{
@@ -80,8 +80,8 @@ namespace loginServer
 		}
 
 	// Hoàn tất callback gửi dữ liệu tới client AT.
-	// Nghiệp vụ: xử lý hoàn tất gửi packet AT tới game server.
-	public void OnSended(IAsyncResult ar)
+	// Nghiệp vụ: xử lý hoàn tất gửi packet AT và tiếp tục vòng nhận dữ liệu.
+	public void OnSendCompleted(IAsyncResult ar)
 		{
 			try
 			{
@@ -95,6 +95,9 @@ namespace loginServer
 			{
 			}
 		}
+
+	// wrapper tương thích cho callback gửi dữ liệu AT legacy.
+	public void OnSended(IAsyncResult ar) => OnSendCompleted(ar);
 
 	// Phân tích frame AT trước khi chuyển tới xử lý nghiệp vụ.
 	public virtual byte[] ProcessDataReceived(byte[] data, int length)
@@ -121,7 +124,7 @@ namespace loginServer
 				Buffer.BlockCopy(packetData, 0, array, 6, packetLength);
 				if (clientSocket != null)
 				{
-					clientSocket.BeginSend(array, 0, packetLength + 6, SocketFlags.None, OnSended2, this);
+					clientSocket.BeginSend(array, 0, packetLength + 6, SocketFlags.None, OnAuxiliarySendCompleted, this);
 				}
 			}
 			catch (SocketException ex)
@@ -133,9 +136,9 @@ namespace loginServer
 	// wrapper tương thích cho API legacy gửi payload nhị phân AT.
 	public virtual void Sendbyte(byte[] packetData, int packetLength) => SendBinaryPayload(packetData, packetLength);
 
-	// Hoàn tất callback gửi payload AT thứ hai.
-	// Nghiệp vụ: xử lý hoàn tất gửi packet AT biến thể thứ hai.
-	public void OnSended2(IAsyncResult ar)
+	// Hoàn tất callback gửi payload AT phụ.
+	// Nghiệp vụ: xác nhận hoàn tất gửi frame AT phụ trên socket.
+	public void OnAuxiliarySendCompleted(IAsyncResult ar)
 		{
 			try
 			{
@@ -148,6 +151,9 @@ namespace loginServer
 			{
 			}
 		}
+
+	// wrapper tương thích cho callback gửi payload AT phụ legacy.
+	public void OnSended2(IAsyncResult ar) => OnAuxiliarySendCompleted(ar);
 
 	// Khởi động vòng đời socket client AT.
 	// Nghiệp vụ: khởi động vòng nhận dữ liệu của kết nối AT.

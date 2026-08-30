@@ -4924,3 +4924,9 @@ Exit criteria:
 - Scope: renamed private `dataReceive`/`disposed` fields to `receiveBuffer`/`isDisposed` across the AT socket receive, send and dispose lifecycle.
 - Compatibility: public callbacks and methods remain unchanged; buffer sizing, socket callbacks, frame payloads, commands, SQL/schema and Lua exports are unchanged.
 - Verification: audited all 16 state references, callback flow, collision risks and comments; paired Debug|x86 builds passed.
+
+### LoginServer AT send callback canonicalization I
+
+- Scope: canonicalized `OnSended` and both `OnSended2` implementations to `OnSendCompleted` and `OnAuxiliarySendCompleted`; active `BeginSend` registrations now use English names.
+- Compatibility: retained one-way legacy callbacks marked `wrapper tương thích`; frame bytes, payload lengths, socket completion behavior, commands, SQL/schema and Lua exports are unchanged.
+- Verification: audit comments, wrapper direction/recursion, overloads, substring collisions and callback registrations; paired Debug|x86 builds required.

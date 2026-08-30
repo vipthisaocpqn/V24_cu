@@ -83,8 +83,7 @@ namespace loginServer
 
 	// Hoàn tất gửi dữ liệu trên kết nối máy chủ xác thực.
 	// Nghiệp vụ: xử lý hoàn tất gửi dữ liệu điều khiển liên server.
-	// Nghiệp vụ: hoàn tất callback gửi dữ liệu trên kênh AT.
-	public void OnSended2(IAsyncResult ar)
+	public void OnSendCompleted(IAsyncResult ar)
 		{
 			try
 			{
@@ -96,13 +95,16 @@ namespace loginServer
 			}
 		}
 
+	// wrapper tương thích cho callback gửi dữ liệu liên server legacy.
+	public void OnSended2(IAsyncResult ar) => OnSendCompleted(ar);
+
 	// Gửi payload byte tới máy chủ xác thực qua socket hiện tại.
 	// Nghiệp vụ: gửi packet đã mã hóa từ LoginServer tới GameServer.
 		public virtual void Send(byte[] packetData, int packetLength)
 		{
 			try
 			{
-				listenSocket.BeginSend(packetData, 0, packetLength, SocketFlags.None, OnSended2, this);
+				listenSocket.BeginSend(packetData, 0, packetLength, SocketFlags.None, OnSendCompleted, this);
 			}
 			catch (SocketException ex)
 			{
