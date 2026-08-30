@@ -5871,3 +5871,9 @@ Exit criteria:
 - Scope: added the Vietnamese-documented `GetSetItemIdForProfile` bridge and migrated 20 callers of the single five-argument set-item selection signature.
 - Compatibility: preserved job, level, branch, sex and faction values and selection behavior; kept the Chinese implementation/wrapper and changed no SQL/schema, protocol, packet or Lua surface.
 - Verification: audited signature matching, overload/collision risk, recursion, exact caller count and paired Debug|x86 builds.
+
+### GS combat-state safety caller canonicalization I
+
+- Scope: added Vietnamese-documented `IsPoisonBlockedInSafeZone` and `UpdateStealthState` bridges and migrated 40 callers (21 safe-zone poison checks, 19 stealth updates).
+- Compatibility: preserved safe-zone rules, state values, Chinese implementations and wrapper compatibility; no SQL/schema, protocol command, packet payload/opcode or Lua changes.
+- Verification: audited signatures, caller residue, recursion, overload/collision risks and paired Debug|x86 builds.

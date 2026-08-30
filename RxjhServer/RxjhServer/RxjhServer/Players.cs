@@ -28757,7 +28757,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 					}
 					num = 27;
-					if (players.CheDoOfflineAutoDanhQuai == 1 && !players.安全区禁止下毒(this))
+					if (players.CheDoOfflineAutoDanhQuai == 1 && !players.IsPoisonBlockedInSafeZone(this))
 					{
 						if (World.W组队.TryGetValue(组队id, out var value2))
 						{
@@ -42136,7 +42136,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			if (CheDoAnThan == 1)
 			{
-				潜行状态(0);
+				UpdateStealthState(0);
 			}
 			byte[] array = new byte[4];
 			Buffer.BlockCopy(data, 4, array, 0, 2);
@@ -43536,12 +43536,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						value.CheDoAnToan = 1;
 					}
-					if (value.CheDoAnToan == 1 && !value.安全区禁止下毒(this))
+					if (value.CheDoAnToan == 1 && !value.IsPoisonBlockedInSafeZone(this))
 					{
 						SendSystemMessage("对方处于安全模式中,禁止物理攻击。");
 						return;
 					}
-					if (CheDoAnToan == 1 && !安全区禁止下毒(this))
+					if (CheDoAnToan == 1 && !IsPoisonBlockedInSafeZone(this))
 					{
 						SendSystemMessage("自己处于安全模式中,禁止物理攻击。");
 						return;
@@ -45561,12 +45561,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					value2.CheDoAnToan = 1;
 				}
-				if (value2.CheDoAnToan == 1 && !value2.安全区禁止下毒(this))
+				if (value2.CheDoAnToan == 1 && !value2.IsPoisonBlockedInSafeZone(this))
 				{
 					SendSystemMessage("对方处于安全模式中,禁止技能攻击。");
 					return;
 				}
-				if (CheDoAnToan == 1 && !安全区禁止下毒(this))
+				if (CheDoAnToan == 1 && !IsPoisonBlockedInSafeZone(this))
 				{
 					SendSystemMessage("自己处于安全模式中,禁止技能攻击。");
 					return;
@@ -51510,7 +51510,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					if (CheDoAnThan == 1)
 					{
-						潜行状态(0);
+						UpdateStealthState(0);
 					}
 					LoaiTrangThaiThem value6 = new LoaiTrangThaiThem(this, 300000, value.FLD_PID, 0);
 					DanhSachTrangThaiThem.TryAdd(value.FLD_PID, value6);
@@ -51523,7 +51523,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				case 601102:
 					if (CheDoAnThan == 1)
 					{
-						潜行状态(0);
+						UpdateStealthState(0);
 					}
 					if (GetAddState(601101))
 					{
@@ -51546,7 +51546,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				case 601103:
 					if (CheDoAnThan == 1)
 					{
-						潜行状态(0);
+						UpdateStealthState(0);
 					}
 					if (GetAddState(601101))
 					{
@@ -51628,11 +51628,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (CheDoAnThan == 0)
 					{
 						SendSystemMessage("背包没空位了。");
-						潜行状态(1);
+						UpdateStealthState(1);
 					}
 					else
 					{
-						潜行状态(0);
+						UpdateStealthState(0);
 					}
 					ApplyStatusEffect(BitConverter.GetBytes(value.FLD_PID), 0, 0);
 					行走状态(BitConverter.GetBytes(value.FLD_PID), 0);
@@ -64997,7 +64997,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				break;
 			case 1000000841:
 			{
-				if (安全区禁止下毒(this))
+				if (IsPoisonBlockedInSafeZone(this))
 				{
 					SendSystemMessage("泫勃派安全区禁止使用毒药", 10, "下毒提示");
 					return;
@@ -65015,7 +65015,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			case 1000000842:
 			{
-				if (安全区禁止下毒(this))
+				if (IsPoisonBlockedInSafeZone(this))
 				{
 					SendSystemMessage("泫勃派安全区禁止使用毒药", 10, "下毒提示");
 					return;
@@ -65033,7 +65033,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			case 1000000843:
 			{
-				if (安全区禁止下毒(this))
+				if (IsPoisonBlockedInSafeZone(this))
 				{
 					SendSystemMessage("泫勃派安全区禁止使用毒药", 10, "下毒提示");
 					return;
@@ -65051,7 +65051,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			case 1000000844:
 			{
-				if (安全区禁止下毒(this))
+				if (IsPoisonBlockedInSafeZone(this))
 				{
 					SendSystemMessage("泫勃派安全区禁止使用毒药", 10, "下毒提示");
 					return;
@@ -65070,7 +65070,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			case 1000000845:
 			{
-				if (安全区禁止下毒(this))
+				if (IsPoisonBlockedInSafeZone(this))
 				{
 					SendSystemMessage("泫勃派安全区禁止使用毒药", 10, "下毒提示");
 					return;
@@ -65088,7 +65088,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			case 1000000846:
 			{
-				if (安全区禁止下毒(this))
+				if (IsPoisonBlockedInSafeZone(this))
 				{
 					SendSystemMessage("泫勃派安全区禁止使用毒药", 10, "下毒提示");
 					return;
@@ -65116,7 +65116,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			case 1000000847:
 			{
-				if (安全区禁止下毒(this))
+				if (IsPoisonBlockedInSafeZone(this))
 				{
 					SendSystemMessage("泫勃派安全区禁止使用毒药", 10, "下毒提示");
 					return;
@@ -65144,7 +65144,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			case 1000000848:
 			{
-				if (安全区禁止下毒(this))
+				if (IsPoisonBlockedInSafeZone(this))
 				{
 					SendSystemMessage("泫勃派安全区禁止使用毒药", 10, "下毒提示");
 					return;
@@ -65163,7 +65163,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			case 1000000849:
 			{
-				if (安全区禁止下毒(this))
+				if (IsPoisonBlockedInSafeZone(this))
 				{
 					SendSystemMessage("泫勃派安全区禁止使用毒药", 10, "下毒提示");
 					return;
@@ -65180,7 +65180,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			case 1000000850:
 			{
-				if (安全区禁止下毒(this))
+				if (IsPoisonBlockedInSafeZone(this))
 				{
 					SendSystemMessage("泫勃派安全区禁止使用毒药", 10, "下毒提示");
 					return;
@@ -65196,7 +65196,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			case 1000000909:
 			{
-				if (安全区禁止下毒(this))
+				if (IsPoisonBlockedInSafeZone(this))
 				{
 					SendSystemMessage("泫勃派安全区禁止使用解除符", 50, "系统提示");
 					return;
@@ -65218,7 +65218,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			case 1000000851:
 			{
-				if (安全区禁止下毒(this))
+				if (IsPoisonBlockedInSafeZone(this))
 				{
 					SendSystemMessage("泫勃派安全区禁止使用毒药", 10, "下毒提示");
 					return;
@@ -65247,7 +65247,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			case 1000000852:
 			{
-				if (安全区禁止下毒(this))
+				if (IsPoisonBlockedInSafeZone(this))
 				{
 					SendSystemMessage("泫勃派安全区禁止使用毒药", 10, "下毒提示");
 					return;
@@ -66118,7 +66118,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				return;
 			}
 			case 1008000110:
-				if (安全区禁止下毒(this))
+				if (IsPoisonBlockedInSafeZone(this))
 				{
 					SendSystemMessage("泫勃派安全区禁止使用桃木枝", 10, "系统提示");
 					return;
@@ -66130,7 +66130,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			case 1008000127:
 			case 1008001735:
 			{
-				if (安全区禁止下毒(this))
+				if (IsPoisonBlockedInSafeZone(this))
 				{
 					SendSystemMessage("泫勃派安全区禁止使用桃木枝", 10, "系统提示");
 					return;
@@ -71042,7 +71042,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						if (CheDoAnThan == 1)
 						{
-							潜行状态(0);
+							UpdateStealthState(0);
 						}
 						DanhSachTrangThaiThem[1001101].ClearAdditionalStatus();
 						DanhSachTrangThaiThem.TryAdd(1001101, new LoaiTrangThaiThem(this, 300000, 1001101, 0));
@@ -71058,7 +71058,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						if (CheDoAnThan == 1)
 						{
-							潜行状态(0);
+							UpdateStealthState(0);
 						}
 						DanhSachTrangThaiThem[1001102].ClearAdditionalStatus();
 						DanhSachTrangThaiThem.TryAdd(1001102, new LoaiTrangThaiThem(this, 300000, 1001102, 0));
@@ -71074,7 +71074,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						if (CheDoAnThan == 1)
 						{
-							潜行状态(0);
+							UpdateStealthState(0);
 						}
 						DanhSachTrangThaiThem[1001201].ClearAdditionalStatus();
 						DanhSachTrangThaiThem.TryAdd(1001201, new LoaiTrangThaiThem(this, 300000, 1001201, 0));
@@ -71090,7 +71090,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						if (CheDoAnThan == 1)
 						{
-							潜行状态(0);
+							UpdateStealthState(0);
 						}
 						DanhSachTrangThaiThem[1001202].ClearAdditionalStatus();
 						DanhSachTrangThaiThem.TryAdd(1001202, new LoaiTrangThaiThem(this, 300000, 1001202, 0));
@@ -71261,7 +71261,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						if (CheDoAnThan == 1)
 						{
-							潜行状态(0);
+							UpdateStealthState(0);
 						}
 						DanhSachTrangThaiThem[1001101].ClearAdditionalStatus();
 						DanhSachTrangThaiThem.TryAdd(1001101, new LoaiTrangThaiThem(this, 300000, 1001101, 0));
@@ -71276,7 +71276,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						if (CheDoAnThan == 1)
 						{
-							潜行状态(0);
+							UpdateStealthState(0);
 						}
 						DanhSachTrangThaiThem[1001102].ClearAdditionalStatus();
 						DanhSachTrangThaiThem.TryAdd(1001102, new LoaiTrangThaiThem(this, 300000, 1001102, 0));
@@ -71291,7 +71291,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						if (CheDoAnThan == 1)
 						{
-							潜行状态(0);
+							UpdateStealthState(0);
 						}
 						DanhSachTrangThaiThem[1001201].ClearAdditionalStatus();
 						DanhSachTrangThaiThem.TryAdd(1001201, new LoaiTrangThaiThem(this, 300000, 1001201, 0));
@@ -71306,7 +71306,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						if (CheDoAnThan == 1)
 						{
-							潜行状态(0);
+							UpdateStealthState(0);
 						}
 						DanhSachTrangThaiThem[1001202].ClearAdditionalStatus();
 						DanhSachTrangThaiThem.TryAdd(1001202, new LoaiTrangThaiThem(this, 300000, 1001202, 0));
@@ -71562,7 +71562,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							if (CheDoAnThan == 1)
 							{
-								潜行状态(0);
+								UpdateStealthState(0);
 							}
 							DanhSachTrangThaiThem[1001101].ClearAdditionalStatus();
 							DanhSachTrangThaiThem.TryAdd(1001101, new LoaiTrangThaiThem(this, 300000, 1001101, 0));
@@ -71577,7 +71577,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							if (CheDoAnThan == 1)
 							{
-								潜行状态(0);
+								UpdateStealthState(0);
 							}
 							DanhSachTrangThaiThem[1001102].ClearAdditionalStatus();
 							DanhSachTrangThaiThem.TryAdd(1001102, new LoaiTrangThaiThem(this, 300000, 1001102, 0));
@@ -71592,7 +71592,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							if (CheDoAnThan == 1)
 							{
-								潜行状态(0);
+								UpdateStealthState(0);
 							}
 							DanhSachTrangThaiThem[1001201].ClearAdditionalStatus();
 							DanhSachTrangThaiThem.TryAdd(1001201, new LoaiTrangThaiThem(this, 300000, 1001201, 0));
@@ -71607,7 +71607,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							if (CheDoAnThan == 1)
 							{
-								潜行状态(0);
+								UpdateStealthState(0);
 							}
 							DanhSachTrangThaiThem[1001202].ClearAdditionalStatus();
 							DanhSachTrangThaiThem.TryAdd(1001202, new LoaiTrangThaiThem(this, 300000, 1001202, 0));
@@ -79451,7 +79451,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 				}
 				num = 27;
-				if (players.CheDoOfflineAutoDanhQuai == 1 && !players.安全区禁止下毒(this))
+					if (players.CheDoOfflineAutoDanhQuai == 1 && !players.IsPoisonBlockedInSafeZone(this))
 				{
 					if (World.W组队.TryGetValue(组队id, out var value2))
 					{
@@ -84653,6 +84653,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
     // Nghiệp vụ: chọn ID vật phẩm bộ trang bị theo nghề, cấp độ, nhánh, giới tính và phe.
     public int GetSetItemIdForProfile(int job, int level, int branch, int sex, int faction) => 取套装物品ID2(job, level, branch, sex, faction);
+
+    // Nghiệp vụ: xác định việc hạ độc có bị chặn khi nhân vật ở vùng an toàn.
+    public bool IsPoisonBlockedInSafeZone(Players player) => 安全区禁止下毒(player);
+
+    // Nghiệp vụ: cập nhật trạng thái ẩn thân của nhân vật theo trạng thái chiến đấu.
+    public void UpdateStealthState(int state) => 潜行状态(state);
 
     public void MoveCharacter(float x, float y, float z, int map) => 移动(x, y, z, map);
     // Nghiệp vụ: nạp dữ liệu chiến tranh môn phái vào trạng thái nhân vật.

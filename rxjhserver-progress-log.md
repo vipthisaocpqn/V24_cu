@@ -2749,3 +2749,4 @@ GS skill-mana consumption caller canonicalization I: added ConsumeManaForSkill a
 GS player-attack packet caller canonicalization II: migrated 20 additional callers to SendPlayerAttackData; preserved packet arguments and paired GS/LS Debug|x86 builds passed.
 GS player-attack packet caller canonicalization III: migrated the final 20 direct callers of SendPlayerAttackData; preserved packet arguments and paired GS/LS Debug|x86 builds passed.
 GS equipment-set item selection caller canonicalization I: added GetSetItemIdForProfile and migrated 20 callers; preserved selection inputs and paired GS/LS Debug|x86 builds passed.
+GS combat-state safety caller canonicalization I: added IsPoisonBlockedInSafeZone and UpdateStealthState, migrating 40 callers; paired GS/LS Debug|x86 builds passed.
