@@ -166,7 +166,7 @@ public class EvePVPClass : IDisposable
 			}
 			else if (!PlayerA.Client.xunning)
 			{
-				PlayerB.检察元宝数据(num, 1, "个人赛");
+				PlayerB.AuditGoldData(num, 1, "个人赛");
 				xxjhClass.RecordTreasureShopTransaction(PlayerB.Userid, PlayerB.UserName, 0.0, "擂台赛P胜利", 1, num, World.MaPhanKhu);
 				foreach (Players value2 in World.allConnectedChars.Values)
 				{
@@ -180,7 +180,7 @@ public class EvePVPClass : IDisposable
 			}
 			else if (!PlayerB.Client.xunning)
 			{
-				PlayerA.检察元宝数据(num, 1, "个人赛");
+				PlayerA.AuditGoldData(num, 1, "个人赛");
 				xxjhClass.RecordTreasureShopTransaction(PlayerA.Userid, PlayerA.UserName, 0.0, "擂台赛胜利", 1, num, World.MaPhanKhu);
 				foreach (Players value3 in World.allConnectedChars.Values)
 				{
@@ -194,7 +194,7 @@ public class EvePVPClass : IDisposable
 			}
 			else if (PlayerA.PVPScore > PlayerB.PVPScore)
 			{
-				PlayerA.检察元宝数据(num, 1, "个人赛");
+				PlayerA.AuditGoldData(num, 1, "个人赛");
 				xxjhClass.RecordTreasureShopTransaction(PlayerA.Userid, PlayerA.UserName, 0.0, "擂台赛胜利", 1, num, World.MaPhanKhu);
 				foreach (Players value4 in World.allConnectedChars.Values)
 				{
@@ -211,7 +211,7 @@ public class EvePVPClass : IDisposable
 			{
 				if (PlayerA.SoLanChayTronTrongPVP > PlayerB.SoLanChayTronTrongPVP)
 				{
-					PlayerB.检察元宝数据(num, 1, "个人赛");
+					PlayerB.AuditGoldData(num, 1, "个人赛");
 					xxjhClass.RecordTreasureShopTransaction(PlayerB.Userid, PlayerB.UserName, 0.0, "擂台赛胜利", 1, num, World.MaPhanKhu);
 					foreach (Players value5 in World.allConnectedChars.Values)
 					{
@@ -226,9 +226,9 @@ public class EvePVPClass : IDisposable
 				}
 				else if (PlayerA.SoLanChayTronTrongPVP == PlayerB.SoLanChayTronTrongPVP)
 				{
-					PlayerA.检察元宝数据((int)((double)World.PhiToiThieuDeVaoTran * (1.0 - World.TyLeHoaHongCuaSan)), 1, "个人赛");
+							PlayerA.AuditGoldData((int)((double)World.PhiToiThieuDeVaoTran * (1.0 - World.TyLeHoaHongCuaSan)), 1, "个人赛");
 					xxjhClass.RecordTreasureShopTransaction(PlayerA.Userid, PlayerA.UserName, 0.0, "擂台赛返还", 1, (int)((double)World.PhiToiThieuDeVaoTran * (1.0 - World.TyLeHoaHongCuaSan)), World.MaPhanKhu);
-					PlayerB.检察元宝数据((int)((double)World.PhiToiThieuDeVaoTran * (1.0 - World.TyLeHoaHongCuaSan)), 1, "个人赛");
+							PlayerB.AuditGoldData((int)((double)World.PhiToiThieuDeVaoTran * (1.0 - World.TyLeHoaHongCuaSan)), 1, "个人赛");
 					xxjhClass.RecordTreasureShopTransaction(PlayerB.Userid, PlayerB.UserName, 0.0, "擂台赛返还", 1, (int)((double)World.PhiToiThieuDeVaoTran * (1.0 - World.TyLeHoaHongCuaSan)), World.MaPhanKhu);
 					foreach (Players value6 in World.allConnectedChars.Values)
 					{
@@ -243,7 +243,7 @@ public class EvePVPClass : IDisposable
 				}
 				else
 				{
-					PlayerA.检察元宝数据(num, 1, "个人赛");
+				PlayerA.AuditGoldData(num, 1, "个人赛");
 					xxjhClass.RecordTreasureShopTransaction(PlayerA.Userid, PlayerA.UserName, 0.0, "擂台赛获得", 1, num, World.MaPhanKhu);
 					foreach (Players value7 in World.allConnectedChars.Values)
 					{
@@ -259,7 +259,7 @@ public class EvePVPClass : IDisposable
 			}
 			else
 			{
-				PlayerB.检察元宝数据(num, 1, "个人赛");
+				PlayerB.AuditGoldData(num, 1, "个人赛");
 				xxjhClass.RecordTreasureShopTransaction(PlayerB.Userid, PlayerB.UserName, 0.0, "擂台赛获得", 1, num, World.MaPhanKhu);
 				foreach (Players value8 in World.allConnectedChars.Values)
 				{
@@ -371,7 +371,7 @@ public class EvePVPClass : IDisposable
 					{
 						if (PlayerA.FLD_xXPIONT >= World.SauKhiTruHetDiemSeTruCash)
 						{
-							PlayerA.检察元宝数据(World.SauKhiTruHetDiemSeTruCash, 0, "个人赛");
+							PlayerA.AuditGoldData(World.SauKhiTruHetDiemSeTruCash, 0, "个人赛");
 							xxjhClass.RecordTreasureShopTransaction(PlayerA.Userid, PlayerA.UserName, 0.0, "擂台赛逃跑扣除", 1, World.SauKhiTruHetDiemSeTruCash, World.MaPhanKhu);
 							PlayerA.SendSystemMessage("你当前分数为零且已累计逃跑" + PlayerA.SoLanChayTronTrongPVP + "次,超过系统限制的" + World.允许逃跑次数 + "次,扣除" + World.SauKhiTruHetDiemSeTruCash + "元宝！", 13, "系统警告");
 						}
@@ -410,7 +410,7 @@ public class EvePVPClass : IDisposable
 					{
 						if (PlayerB.FLD_xXPIONT >= World.SauKhiTruHetDiemSeTruCash)
 						{
-							PlayerB.检察元宝数据(World.SauKhiTruHetDiemSeTruCash, 0, "个人赛");
+							PlayerB.AuditGoldData(World.SauKhiTruHetDiemSeTruCash, 0, "个人赛");
 							xxjhClass.RecordTreasureShopTransaction(PlayerB.Userid, PlayerB.UserName, 0.0, "擂台赛逃跑扣除", 1, World.SauKhiTruHetDiemSeTruCash, World.MaPhanKhu);
 							PlayerB.SendSystemMessage("你当前分数为零且已累计逃跑" + PlayerB.SoLanChayTronTrongPVP + "次,超过系统限制的" + World.允许逃跑次数 + "次,扣除" + World.SauKhiTruHetDiemSeTruCash + "元宝！", 13, "警告");
 						}

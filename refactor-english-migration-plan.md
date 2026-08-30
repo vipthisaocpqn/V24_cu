@@ -4635,3 +4635,9 @@ Exit criteria:
 - Scope: migrated the final 18 runtime gold-operation callers across betting, recharge, guild war, Lucky, guessing, and equipment workflows.
 - Compatibility: only the Chinese compatibility wrapper, the protected ScriptClass call, and documentation references remain; no SQL/schema, stored procedure, protocol, packet or Lua export changed.
 - Verification: paired `Debug|x86` builds passed and legacy inventory is 6 total, with runtime caller inventory clear.
+
+### GS diamond-operation caller migration I
+
+- Scope: canonicalized `PlayersBes.AuditDiamondData(...)` and migrated 20 diamond-operation callers, including the previously uncheckpointed PvP caller changes.
+- Compatibility: `检察钻石数据(...)` remains a one-way `wrapper tương thích`; diamond persistence, operation values, SQL/stored procedure, protocol, packet and script surfaces are unchanged.
+- Verification: paired builds passed; wrapper direction, parameter order, recursion, overloads, collisions and caller inventory were audited.

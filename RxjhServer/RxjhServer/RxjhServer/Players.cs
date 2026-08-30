@@ -1577,7 +1577,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if (value.Diamond != 0)
 				{
-					检察钻石数据(value.Diamond, 1, "比武泡点");
+					AuditDiamondData(value.Diamond, 1, "比武泡点");
 				}
 				if (value.Money != "")
 				{
@@ -1640,7 +1640,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if (value.Diamond != 0)
 				{
-					检察钻石数据(value.Diamond, 1, "大乱斗");
+					AuditDiamondData(value.Diamond, 1, "大乱斗");
 					SendSystemMessage("大乱斗第" + value.Placement + "排名,获得到" + value.Diamond + "个钻石！", 20, "大乱斗");
 				}
 				if (value.Money != "")
@@ -12072,7 +12072,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				if (num7 >= 0)
 				{
 					base.NapTichLuy = num10;
-					检察钻石数据(num9 * int.Parse(World.TyLeXepHangNapThe[1]), 1, "充值");
+				AuditDiamondData(num9 * int.Parse(World.TyLeXepHangNapThe[1]), 1, "充值");
 					base.NapBonus = num8;
 				}
 			}
@@ -25953,7 +25953,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 										SendSystemMessage("钻石不够了,提真此装备需花费" + World.装备提真数量 + "钻石。");
 										return;
 									}
-									检察钻石数据(World.装备提真数量, 0, "提真");
+								AuditDiamondData(World.装备提真数量, 0, "提真");
 									break;
 								}
 								合成手续费 = 2000000;
@@ -29985,7 +29985,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 		if (神器兑换.需要钻石 != 0)
 		{
-			检察钻石数据(神器兑换.需要钻石, 0, "神器兑换");
+			AuditDiamondData(神器兑换.需要钻石, 0, "神器兑换");
 			xxjhClass.RecordTreasureShopTransaction(base.Userid, base.UserName, 0.0, "神器兑换", 1, 神器兑换.需要钻石, World.MaPhanKhu);
 		}
 		if (神器兑换.需要充值点 != 0)
@@ -31400,7 +31400,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					if (value11.钻石 != 0 && base.FLD_xXPIONTX != World.帐号总元宝上限)
 					{
-						检察钻石数据(value11.钻石, 1, "命令回收");
+						AuditDiamondData(value11.钻石, 1, "命令回收");
 						SendSystemMessage("恭喜你获得" + value11.钻石 + "个钻石！", 10, "回收物品");
 					}
 					if (value11.累充 != 0 && base.NapTichLuy != World.帐号总元宝上限)
@@ -41377,7 +41377,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						if (World.BonusThuongAFKDanhChoHoiVien != 0)
 						{
-							检察钻石数据(Convert.ToInt32(World.BonusThuongAFKDanhChoHoiVien * num2), 1, "vip挂机");
+					AuditDiamondData(Convert.ToInt32(World.BonusThuongAFKDanhChoHoiVien * num2), 1, "vip挂机");
 						}
 						if (World.VoHuanThuongAFKDanhChoHoiVien != 0)
 						{
@@ -41400,7 +41400,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						if (World.BonusThuongAFKThongThuong != 0)
 						{
-							检察钻石数据(Convert.ToInt32(World.BonusThuongAFKThongThuong * num2), 1, "挂机");
+					AuditDiamondData(Convert.ToInt32(World.BonusThuongAFKThongThuong * num2), 1, "挂机");
 						}
 						if (World.VoHuanThuongAFKThongThuong != 0)
 						{
@@ -48176,7 +48176,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					else if (xNG.Next(1, 100) <= World.BOSS掉落钻石几率)
 					{
 						int num4 = xNG.Next(World.BOSS掉落钻石数量下限, World.BOSS掉落钻石数量上限);
-						检察钻石数据(num4, 1, "世界BOSS");
+				AuditDiamondData(num4, 1, "世界BOSS");
 						xxjhClass.RecordTreasureShopTransaction(base.Userid, base.UserName, 0.0, "BOSS获得", 1, num4, World.MaPhanKhu);
 						SendSystemMessage("恭喜你获取得：" + num4 + "钻石", 10, "世界BOSS");
 					}
@@ -55730,7 +55730,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					if (World.BatTatTinhNangDoiCashSangDiem == 1)
 					{
-						检察钻石数据(num2, 1, "百宝");
+				AuditDiamondData(num2, 1, "百宝");
 					}
 					if (World.BatTatBangXepHangTieuDungBachBaoCac == 1)
 					{
@@ -55752,7 +55752,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						return "钻石不够了";
 					}
-					检察钻石数据(num2, 0, "百宝");
+				AuditDiamondData(num2, 0, "百宝");
 					break;
 				default:
 					return "类型错误";
@@ -55953,7 +55953,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Players players = World.FindPlayerByUserId(寄存物品类2.PlayID);
 				if (players != null)
 				{
-					players.检察钻石数据(num2, 1, "寄售");
+					players.AuditDiamondData(num2, 1, "寄售");
 					flag = true;
 				}
 				else if (xxjhClass.ConsignDiamonds(寄存物品类2.PlayID, num2) != -1)
@@ -55964,7 +55964,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					return "购买错误4";
 				}
-				检察钻石数据(yuanbao, 0, "寄售");
+				AuditDiamondData(yuanbao, 0, "寄售");
 			}
 			AddItemWithAttributes(寄存物品类2.PID, num, sl, 寄存物品类2.MAGIC0, 寄存物品类2.MAGIC1, 寄存物品类2.MAGIC2, 寄存物品类2.MAGIC3, 寄存物品类2.MAGIC4, 寄存物品类2.初级附魂, 寄存物品类2.中级附魂, 寄存物品类2.进化, 寄存物品类2.绑定, 寄存物品类2.使用天数);
 			logo.寄售记录("购买寄卖装备-" + base.Userid + " " + base.UserName + " 寄存ID:" + id + " 物品PID:" + 寄存物品类2.PID + " 名称:" + 寄存物品类2.NAME + " 数量:" + sl + " 价格:" + yuanbao + " 属性:" + 寄存物品类2.MAGIC0 + " " + 寄存物品类2.MAGIC1 + " " + 寄存物品类2.MAGIC2 + " " + 寄存物品类2.MAGIC3 + " " + 寄存物品类2.MAGIC4);
@@ -62538,7 +62538,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				if (World.是否开启银票兑换元宝 == 1)
 				{
 					SuDungVatPham(num2, num3, 1);
-					检察钻石数据(World.银票兑换元宝, 1, "银票");
+					AuditDiamondData(World.银票兑换元宝, 1, "银票");
 					xxjhClass.RecordTreasureShopTransaction(base.Userid, base.UserName, 0.0, "银票兑换元宝", 1, World.银票兑换元宝, World.MaPhanKhu);
 				}
 				return;
@@ -69484,7 +69484,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 		if (物品兑换.积分 != 0)
 		{
-			检察钻石数据(物品兑换.积分, 物品兑换.增加, "兑换");
+			AuditDiamondData(物品兑换.积分, 物品兑换.增加, "兑换");
 			xxjhClass.RecordTreasureShopTransaction(base.Userid, base.UserName, 0.0, "兑换积分", 1, 物品兑换.积分, World.MaPhanKhu);
 		}
 		if (物品兑换.套装 != 0)
@@ -70273,7 +70273,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			if (num2 != 0)
 			{
-				检察钻石数据(num2, 1, "一键回收");
+				AuditDiamondData(num2, 1, "一键回收");
 				SendCharacterGlow();
 			}
 			if (num3 != 0)
@@ -71518,7 +71518,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if ((long)int.Parse(array11[2]) != 0)
 				{
-					检察钻石数据(int.Parse(array11[2]), 1, "仙魔");
+				AuditDiamondData(int.Parse(array11[2]), 1, "仙魔");
 				}
 				if (long.Parse(array11[3]) != 0)
 				{
@@ -71573,7 +71573,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if ((long)int.Parse(array9[2]) != 0)
 				{
-					检察钻石数据(int.Parse(array9[2]), 1, "仙魔");
+				AuditDiamondData(int.Parse(array9[2]), 1, "仙魔");
 				}
 				if (long.Parse(array9[3]) != 0)
 				{
@@ -71628,7 +71628,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if ((long)int.Parse(array8[2]) != 0)
 				{
-					检察钻石数据(int.Parse(array8[2]), 1, "攻城");
+				AuditDiamondData(int.Parse(array8[2]), 1, "攻城");
 				}
 				if (long.Parse(array8[3]) != 0)
 				{
@@ -71683,7 +71683,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if ((long)int.Parse(array2[2]) != 0)
 				{
-					检察钻石数据(int.Parse(array2[2]), 1, "攻城");
+				AuditDiamondData(int.Parse(array2[2]), 1, "攻城");
 				}
 				if (long.Parse(array2[3]) != 0)
 				{

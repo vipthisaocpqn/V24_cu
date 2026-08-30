@@ -19587,29 +19587,30 @@ public class PlayersBes : 气功属性
 		dataTable.Dispose();
 	}
 
-	public void 检察钻石数据(int 元宝, int 类型, string 来源)
+	// Nghiệp vụ: kiểm tra, áp dụng và lưu giao dịch kim cương của người chơi.
+	public void AuditDiamondData(int diamond, int type, string source)
 	{
-		if (元宝 <= 0)
+		if (diamond <= 0)
 		{
 			return;
 		}
-		if (类型 == 0)
+		if (type == 0)
 		{
-			FLD_xXPIONTX -= 元宝;
+			FLD_xXPIONTX -= diamond;
 			if (FLD_xXPIONTX < 0)
 			{
 				FLD_xXPIONTX = 0;
 				封号(720, Userid, "钻石为负数");
 			}
-			钻石消费存档(元宝, 1);
-			SendSystemMessage("消费" + 元宝 + "个钻石[" + DateTime.Now.ToString() + "]。", 22, 来源 ?? "");
-			xxjhClass.元宝记录(Userid, UserName, "减少", 来源, "钻石", 元宝, World.MaPhanKhu);
+			钻石消费存档(diamond, 1);
+			SendSystemMessage("消费" + diamond + "个钻石[" + DateTime.Now.ToString() + "]。", 22, source ?? "");
+			xxjhClass.元宝记录(Userid, UserName, "减少", source, "钻石", diamond, World.MaPhanKhu);
 		}
 		else
 		{
-			FLD_xXPIONTX += 元宝;
-			SendSystemMessage("获得" + 元宝 + "个钻石 [" + DateTime.Now.ToString() + "]。", 22, 来源 ?? "");
-			xxjhClass.元宝记录(Userid, UserName, "增加", 来源, "钻石", 元宝, World.MaPhanKhu);
+			FLD_xXPIONTX += diamond;
+			SendSystemMessage("获得" + diamond + "个钻石 [" + DateTime.Now.ToString() + "]。", 22, source ?? "");
+			xxjhClass.元宝记录(Userid, UserName, "增加", source, "钻石", diamond, World.MaPhanKhu);
 		}
 		LuuDuLieuCash();
 	}
@@ -25299,8 +25300,8 @@ public class PlayersBes : 气功属性
 	public void 检察元宝数据(int gold, int type, string source) => AuditGoldData(gold, type, source);
 	// Nghiệp vụ: ghi nhận dữ liệu nguyên bảo hoàn trả.
 	public void RecordGoldRebate(int gold, string source) => 返利元宝数据(gold, source);
-	// Nghiệp vụ: kiểm tra và lưu dữ liệu kim cương phát sinh.
-	public void AuditDiamondData(int diamond, int type, string source) => 检察钻石数据(diamond, type, source);
+	// wrapper tương thích cho API Chinese kiểm tra dữ liệu kim cương.
+	public void 检察钻石数据(int diamond, int type, string source) => AuditDiamondData(diamond, type, source);
 	// Nghiệp vụ: lưu lịch sử tiêu hao nguyên bảo.
 	public void SaveGoldConsumption(int gold, int type) => 元宝消费存档(gold, type);
 	// Nghiệp vụ: cộng hoặc trừ võ huân và ghi nguồn thay đổi.
