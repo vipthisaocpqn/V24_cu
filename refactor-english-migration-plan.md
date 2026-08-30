@@ -5877,3 +5877,9 @@ Exit criteria:
 - Scope: added Vietnamese-documented `IsPoisonBlockedInSafeZone` and `UpdateStealthState` bridges and migrated 40 callers (21 safe-zone poison checks, 19 stealth updates).
 - Compatibility: preserved safe-zone rules, state values, Chinese implementations and wrapper compatibility; no SQL/schema, protocol command, packet payload/opcode or Lua changes.
 - Verification: audited signatures, caller residue, recursion, overload/collision risks and paired Debug|x86 builds.
+
+### GS party packet caller canonicalization I
+
+- Scope: migrated 20 party packet callers from the Chinese wrapper to the existing `SendPartyData` English implementation.
+- Compatibility: preserved inviter, result, prompt, distribution rule, marker values and packet ordering; no SQL/schema, protocol command, opcode/payload or Lua changes.
+- Verification: audited signature matching, wrapper direction, recursion, collision risk, exact 20-line diff and paired Debug|x86 builds.

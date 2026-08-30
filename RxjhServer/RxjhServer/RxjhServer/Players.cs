@@ -28630,7 +28630,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			if (base.CheDoPKCuaNhanVat != 0)
 			{
 				num = 3;
-				发送组队数据(base.UserName, 2, 12, 0, 1);
+				SendPartyData(base.UserName, 2, 12, 0, 1);
 			}
 			else if (!base.PlayerDeath && base.HP_NhanVat > 0)
 			{
@@ -28638,19 +28638,19 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				if (DangThoat)
 				{
 					num = 5;
-					发送组队数据(base.UserName, 2, 2, 0, 1);
+					SendPartyData(base.UserName, 2, 2, 0, 1);
 					return;
 				}
 				if (DangVaoCuaHang)
 				{
 					num = 6;
-					发送组队数据(base.UserName, 2, 13, 0, 1);
+					SendPartyData(base.UserName, 2, 13, 0, 1);
 					return;
 				}
 				if (打开仓库中)
 				{
 					num = 7;
-					发送组队数据(base.UserName, 2, 13, 0, 1);
+					SendPartyData(base.UserName, 2, 13, 0, 1);
 					return;
 				}
 				num = 8;
@@ -28663,12 +28663,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				if (!玩家是否在指定范围内(1000, players))
 				{
 					num = 10;
-					发送组队数据(base.UserName, 2, 4, 0, 1);
+					SendPartyData(base.UserName, 2, 4, 0, 1);
 				}
 				else if (players.组队id != 0)
 				{
 					num = 11;
-					发送组队数据(base.UserName, 2, 8, 0, 1);
+					SendPartyData(base.UserName, 2, 8, 0, 1);
 				}
 				else if (!players.PlayerDeath && players.HP_NhanVat > 0)
 				{
@@ -28676,43 +28676,43 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (players.DangThoat)
 					{
 						num = 13;
-						发送组队数据(base.UserName, 2, 2, 0, 1);
+						SendPartyData(base.UserName, 2, 2, 0, 1);
 						return;
 					}
 					if (players.DangVaoCuaHang)
 					{
 						num = 14;
-						发送组队数据(base.UserName, 2, 13, 0, 1);
+						SendPartyData(base.UserName, 2, 13, 0, 1);
 						return;
 					}
 					if (players.打开仓库中)
 					{
 						num = 15;
-						发送组队数据(base.UserName, 2, 13, 0, 1);
+						SendPartyData(base.UserName, 2, 13, 0, 1);
 						return;
 					}
 					if (players.个人商店 != null && players.个人商店.个人商店是否开启)
 					{
 						num = 16;
-						发送组队数据(base.UserName, 2, 13, 0, 1);
+						SendPartyData(base.UserName, 2, 13, 0, 1);
 						return;
 					}
 					if (players.UserName == base.UserName)
 					{
 						num = 17;
-						发送组队数据(base.UserName, 2, 13, 0, 1);
+						SendPartyData(base.UserName, 2, 13, 0, 1);
 						return;
 					}
 					if (players.Config.PartyEnabled == 0)
 					{
 						num = 18;
-						发送组队数据(base.UserName, 2, 13, 0, 1);
+						SendPartyData(base.UserName, 2, 13, 0, 1);
 						return;
 					}
 					if (组队id == 0 && Math.Abs(base.Player_Level - players.Player_Level) > World.GioiHanCapKhiToDoi)
 					{
 						num = 19;
-						发送组队数据(base.UserName, 2, 6, 0, 1);
+						SendPartyData(base.UserName, 2, 6, 0, 1);
 						SendSystemMessage("等级相差" + World.GioiHanCapKhiToDoi + "级以上不能组队。");
 						return;
 					}
@@ -28735,14 +28735,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						if (value.离线队长.ID_ToanServerCuaNhanVat != base.ID_ToanServerCuaNhanVat)
 						{
 							num = 24;
-							发送组队数据(base.UserName, 2, 5, 0, 1);
+							SendPartyData(base.UserName, 2, 5, 0, 1);
 						}
 						else
 						{
 							if (Math.Abs(value.队伍级别 - players.Player_Level) > World.GioiHanCapKhiToDoi)
 							{
 								num = 25;
-								发送组队数据(base.UserName, 2, 6, 0, 1);
+								SendPartyData(base.UserName, 2, 6, 0, 1);
 								SendSystemMessage("当前队伍级别为" + value.队伍级别 + "级。", 50, "系统提示");
 								return;
 							}
@@ -28774,21 +28774,21 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					else
 					{
-						players.发送组队数据(base.UserName, 1, 1, value.道具分配规则, 0);
-						发送组队数据(base.UserName, 1, 1, value.道具分配规则, 1);
+							players.SendPartyData(base.UserName, 1, 1, value.道具分配规则, 0);
+							SendPartyData(base.UserName, 1, 1, value.道具分配规则, 1);
 					}
 					num = 28;
 				}
 				else
 				{
 					num = 29;
-					发送组队数据(base.UserName, 2, 13, 0, 1);
+							SendPartyData(base.UserName, 2, 13, 0, 1);
 				}
 			}
 			else
 			{
 				num = 30;
-				发送组队数据(base.UserName, 2, 13, 0, 1);
+						SendPartyData(base.UserName, 2, 13, 0, 1);
 			}
 		}
 		catch (Exception ex)
@@ -79357,7 +79357,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			if (!玩家是否在指定范围内(1000, players))
 			{
 				num = 10;
-				发送组队数据(base.UserName, 2, 4, 0, 1);
+						SendPartyData(base.UserName, 2, 4, 0, 1);
 			}
 			else if (players.组队id != 0)
 			{
