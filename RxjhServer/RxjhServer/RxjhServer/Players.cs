@@ -79504,78 +79504,78 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	{
 		if (player.GetInventoryItemPosition(1008000533) != -1)
 		{
-			自动吃药(player, 1008000533);
+			UseAutomaticMedicine(player, 1008000533);
 		}
 		if (player.GetInventoryItemPosition(1008000524) != -1)
 		{
-			自动吃药(player, 1008000524);
+			UseAutomaticMedicine(player, 1008000524);
 			内挂穿戴装备(player);
 		}
 		if (player.GetInventoryItemPosition(1008000131) != -1 && player.CoMangTheoTuiDoHayKhong != 2)
 		{
-			自动吃药(player, 1008000131);
+			UseAutomaticMedicine(player, 1008000131);
 		}
 		if (player.GetInventoryItemPosition(1008001508) != -1 && !player.CoMangTheoAoChoangTrongTuiDoHayKhong)
 		{
-			自动吃药(player, 1008001508);
+			UseAutomaticMedicine(player, 1008001508);
 		}
 		else if (player.GetInventoryItemPosition(1008000522) != -1)
 		{
-			自动吃药(player, 1008000522);
+			UseAutomaticMedicine(player, 1008000522);
 		}
 		if (player.GetInventoryItemPosition(1008000535) != -1 && player.Player_Job_leve == 4)
 		{
-			自动吃药(player, 1008000535);
+			UseAutomaticMedicine(player, 1008000535);
 			内挂穿戴装备(player);
 		}
 		if (player.GetInventoryItemPosition(1008000555) != -1 && player.Player_Job_leve == 4)
 		{
-			自动吃药(player, 1008000555);
+			UseAutomaticMedicine(player, 1008000555);
 			内挂穿戴装备(player);
 		}
 		if (player.GetInventoryItemPosition(1008000554) != -1 && player.Player_Job_leve == 5)
 		{
-			自动吃药(player, 1008000554);
+			UseAutomaticMedicine(player, 1008000554);
 			内挂穿戴装备(player);
 		}
 		if (player.GetInventoryItemPosition(1008000520) != -1)
 		{
-			自动吃药(player, 1008000520);
+			UseAutomaticMedicine(player, 1008000520);
 			内挂穿戴装备(player);
 		}
 		if (player.GetInventoryItemPosition(1008000521) != -1 && player.Player_Job_leve == 6)
 		{
-			自动吃药(player, 1008000521);
+			UseAutomaticMedicine(player, 1008000521);
 			内挂穿戴装备(player);
 		}
 		if (player.GetInventoryItemPosition(1008000534) != -1 && player.Player_Job_leve == 7)
 		{
-			自动吃药(player, 1008000534);
+			UseAutomaticMedicine(player, 1008000534);
 			内挂穿戴装备(player);
 		}
 		if (player.GetInventoryItemPosition(1008000515) != -1 && player.Player_Job_leve == 8)
 		{
-			自动吃药(player, 1008000515);
+			UseAutomaticMedicine(player, 1008000515);
 			内挂穿戴装备(player);
 		}
 		if (player.GetInventoryItemPosition(1008000526) != -1 && player.Player_Job_leve == 9)
 		{
-			自动吃药(player, 1008000526);
+			UseAutomaticMedicine(player, 1008000526);
 			内挂穿戴装备(player);
 		}
 		if (player.GetInventoryItemPosition(1008000539) != -1 && player.Player_Job_leve == 10)
 		{
-			自动吃药(player, 1008000539);
+			UseAutomaticMedicine(player, 1008000539);
 			内挂穿戴装备(player);
 		}
 		if (player.GetInventoryItemPosition(1000000251) != -1 && player.TrangBiDaMacTrongO[11].Get物品ID == 0)
 		{
-			自动吃药(player, 1000000251);
+			UseAutomaticMedicine(player, 1000000251);
 			内挂穿戴装备(player);
 		}
 		if (player.GetInventoryItemPosition(1008000532) != -1)
 		{
-			自动吃药(player, 1008000532);
+			UseAutomaticMedicine(player, 1008000532);
 		}
 		if (!player.检查符() && player.GetInventoryItemPosition(1008000058) != -1)
 		{
@@ -79591,7 +79591,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public void 自动吃药(Players player, int PID)
+	// Nghiệp vụ: sử dụng vật phẩm hồi phục phù hợp cho nhân vật trong chế độ tự động.
+	public void UseAutomaticMedicine(Players player, int PID)
 	{
 		int num = player.GetInventoryItemPosition(PID);
 		if (num >= 0)
@@ -81921,89 +81922,89 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			case 1:
 				if (player.GetInventoryItemPosition(1000000349) != -1)
 				{
-					自动吃药(player, 1000000349);
+					UseAutomaticMedicine(player, 1000000349);
 				}
 				if (player.GetInventoryItemPosition(1000000358) != -1)
 				{
-					自动吃药(player, 1000000358);
+					UseAutomaticMedicine(player, 1000000358);
 				}
 				if (player.GetInventoryItemPosition(1000000359) != -1)
 				{
-					自动吃药(player, 1000000359);
+					UseAutomaticMedicine(player, 1000000359);
 				}
 				if (player.GetInventoryItemPosition(1000000360) != -1)
 				{
-					自动吃药(player, 1000000360);
+					UseAutomaticMedicine(player, 1000000360);
 				}
 				if (player.GetInventoryItemPosition(1000000361) != -1)
 				{
-					自动吃药(player, 1000000361);
+					UseAutomaticMedicine(player, 1000000361);
 				}
 				if (player.GetInventoryItemPosition(1000000363) != -1)
 				{
-					自动吃药(player, 1000000363);
+					UseAutomaticMedicine(player, 1000000363);
 				}
 				break;
 			case 2:
 				if (player.GetInventoryItemPosition(1000000350) != -1)
 				{
-					自动吃药(player, 1000000350);
+					UseAutomaticMedicine(player, 1000000350);
 				}
 				if (player.GetInventoryItemPosition(1000000357) != -1)
 				{
-					自动吃药(player, 1000000357);
+					UseAutomaticMedicine(player, 1000000357);
 				}
 				if (player.GetInventoryItemPosition(1000000359) != -1)
 				{
-					自动吃药(player, 1000000359);
+					UseAutomaticMedicine(player, 1000000359);
 				}
 				if (player.GetInventoryItemPosition(1000000360) != -1)
 				{
-					自动吃药(player, 1000000360);
+					UseAutomaticMedicine(player, 1000000360);
 				}
 				if (player.GetInventoryItemPosition(1000000361) != -1)
 				{
-					自动吃药(player, 1000000361);
+					UseAutomaticMedicine(player, 1000000361);
 				}
 				if (player.GetInventoryItemPosition(1000000362) != -1)
 				{
-					自动吃药(player, 1000000362);
+					UseAutomaticMedicine(player, 1000000362);
 				}
 				break;
 			case 3:
 				if (player.GetInventoryItemPosition(1000000352) != -1)
 				{
-					自动吃药(player, 1000000352);
+					UseAutomaticMedicine(player, 1000000352);
 				}
 				if (player.GetInventoryItemPosition(1000000357) != -1)
 				{
-					自动吃药(player, 1000000357);
+					UseAutomaticMedicine(player, 1000000357);
 				}
 				if (player.GetInventoryItemPosition(1000000358) != -1)
 				{
-					自动吃药(player, 1000000358);
+					UseAutomaticMedicine(player, 1000000358);
 				}
 				if (player.GetInventoryItemPosition(1000000360) != -1)
 				{
-					自动吃药(player, 1000000360);
+					UseAutomaticMedicine(player, 1000000360);
 				}
 				if (player.GetInventoryItemPosition(1000000361) != -1)
 				{
-					自动吃药(player, 1000000361);
+					UseAutomaticMedicine(player, 1000000361);
 				}
 				if (player.GetInventoryItemPosition(1000000363) != -1)
 				{
-					自动吃药(player, 1000000363);
+					UseAutomaticMedicine(player, 1000000363);
 				}
 				break;
 			case 4:
 				if (player.GetInventoryItemPosition(1000000353) != -1)
 				{
-					自动吃药(player, 1000000353);
+					UseAutomaticMedicine(player, 1000000353);
 				}
 				if (player.GetInventoryItemPosition(1000000358) != -1)
 				{
-					自动吃药(player, 1000000358);
+					UseAutomaticMedicine(player, 1000000358);
 				}
 				if (player.GetInventoryItemPosition(1000000359) != -1)
 				{
@@ -82872,7 +82873,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				if (player.GetInventoryItemPosition(1000001471) != -1)
 				{
-					自动吃药(player, 1000001471);
+					UseAutomaticMedicine(player, 1000001471);
 				}
 				break;
 			}
@@ -83820,7 +83821,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	}
 
 	// Nghiệp vụ: dùng một vật phẩm hồi phục hoặc hỗ trợ trong chế độ tự động.
-	public void UseAutoPlayMedicine(Players player, int itemId) => 自动吃药(player, itemId);
+    public void UseAutoPlayMedicine(Players player, int itemId) => UseAutomaticMedicine(player, itemId);
 
 	// Nghiệp vụ: tự động trang bị các vật phẩm phù hợp cho nhân vật.
 	public void EquipAutoPlayEquipment(Players player) => 内挂穿戴装备(player);
@@ -84642,6 +84643,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
     // Nghiệp vụ: phát sinh đòn đánh kỹ năng lên quái vật theo mã kỹ năng và mục tiêu.
     public void HandleMonsterSkillAttack(int skillId, int targetId) => 魔法攻击(skillId, targetId);
+
+    // wrapper tương thích cho API sử dụng thuốc tự động legacy.
+    public void 自动吃药(Players player, int itemId) => UseAutomaticMedicine(player, itemId);
 
     // wrapper tương thích cho API xử lý trợ thủ giang hồ legacy.
     public void 江湖小助手(byte[] data, int length) => HandleJianghuAssistantPacket(data, length);

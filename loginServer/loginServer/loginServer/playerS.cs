@@ -393,6 +393,7 @@ namespace loginServer
 		// wrapper tương thích cho thuộc tính thời lượng phiên legacy.
 		public TimeSpan 在线时间 => OnlineTime;
 
+		// wrapper tương thích cho trạng thái khóa thực thi kỹ năng legacy.
 		public bool 是否卡技能
 		{
 			get

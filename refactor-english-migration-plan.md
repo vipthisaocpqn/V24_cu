@@ -6126,3 +6126,8 @@ Exit criteria:
 - Scope: canonicalized Jianghu assistant, drop-item, pickup-item, and both shop packet/operation overloads to English implementations; migrated direct packet and hand-off callers without changing packet bytes or opcodes.
 - Compatibility: retained Chinese wrappers as one-way `wrapper tương thích`; preserved overload routing, protocol strings, SQL/schema, and Lua/export surfaces.
 - Verification: audit wrapper direction, recursion, overloads, collision and caller residue; paired GS/LS Debug|x86 builds required before commit.
+### GS automatic medicine caller canonicalization I
+
+- Scope: renamed the GS automatic medicine implementation to `UseAutomaticMedicine` and migrated 37 fixed-item callers, including the auto-play bridge.
+- Compatibility: retained `自动吃药` as a one-way `wrapper tương thích`; preserved item IDs, inventory logic, packet/protocol strings, SQL/schema and Lua surfaces.
+- Verification: audit caller residue, wrapper direction/recursion, overload and collision risks; paired GS/LS Debug|x86 builds passed.
