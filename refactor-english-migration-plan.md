@@ -5054,3 +5054,9 @@ Exit criteria:
 - Scope: renamed guild member/data and daily-task query/update APIs to English canonical names with Vietnamese business comments.
 - Compatibility: retained Chinese methods as one-way `wrapper tương thích`; SQL/schema, protocol commands, packet payloads/opcodes/lengths and Lua exports are unchanged.
 - Verification: paired GS/LoginServer Debug|x86 builds passed; caller migration remains the next sub-step for this API group.
+
+### GS DB honor/mail English facade batch I
+
+- Scope: added 17 English-named entrypoints for honor, mail, marital and character-name operations with Vietnamese business comments.
+- Compatibility: existing Chinese implementations and all SQL/stored-procedure, schema, protocol, packet and Lua surfaces remain unchanged; next step is to invert implementation direction and migrate callers.
+- Verification: audited English names for Chinese-character residue and collisions; paired GS/LoginServer Debug|x86 builds passed.

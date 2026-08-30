@@ -3052,3 +3052,4 @@ Purpose: line-level audit trail for every meaningful planning, environment, and 
 \n+- GS DB item transaction/lock caller migration I: migrated all 10 Players callers to English methods; preserved wrappers, transaction arguments, SQL/schema, protocol and packet contracts.
 \n+- GS DB guild lifecycle API canonicalization I: renamed five guild lifecycle DB methods and migrated 15 callers; retained explicit compatibility wrappers and preserved SQL/schema, protocol, packet and Lua surfaces.
 GS DB guild query and daily-task API canonicalization I: renamed seven DB APIs, preserved SQL/schema/protocol/packet contracts, and retained Chinese `wrapper tương thích` entrypoints.
+GS DB honor/mail English facade batch I: added 17 English facade methods with Vietnamese business comments; no SQL/schema/protocol/packet/Lua changes, and caller migration plus wrapper inversion remains queued.

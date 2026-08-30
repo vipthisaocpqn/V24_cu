@@ -2102,7 +2102,44 @@ public class xxjhClass
 	// wrapper tương thích: giữ API Chinese cũ cho caller chưa chuyển đổi.
 	public static 寄存物品类 得到寄售物品(int globalItemId) => GetConsignedItem(globalItemId);
 
-    public static void BachBaoCacxecord(string string_0, string string_1, double double_0, string string_2, int int_0, int int_1)
+	// Nghiệp vụ: cập nhật điểm danh dự môn phái của nhân vật.
+	public static void UpdateFactionHonor(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId) => 更新门派荣誉(characterName, guildName, faction, level, job, jobLevel, honor, regionId);
+	// Nghiệp vụ: cập nhật danh dự võ lâm của nhân vật.
+	public static void UpdateMartialHonor(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId) => 更新武林荣誉(characterName, guildName, faction, level, job, jobLevel, honor, regionId);
+	// Nghiệp vụ: cập nhật danh dự thế lực của nhân vật.
+	public static void UpdateFactionPowerHonor(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId) => 更新势力荣誉(characterName, guildName, faction, level, job, jobLevel, honor, regionId);
+	// Nghiệp vụ: cập nhật danh dự truy nã của nhân vật.
+	public static void UpdateSubjugationHonor(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId) => 更新讨伐荣誉(characterName, guildName, faction, level, job, jobLevel, honor, regionId);
+	// Nghiệp vụ: tải danh sách thư trong hộp thư nhân vật.
+	public static DataTable GetMailList(string playerName) => 得到传书列表(playerName);
+	// Nghiệp vụ: đánh dấu một thư đã được đọc.
+	public static void MarkMailAsRead(int id, int isRead) => 设置传书已读(id, isRead);
+	// Nghiệp vụ: cập nhật trạng thái hôn nhân của nhân vật.
+	public static void UpdateMaritalStatus(string playerName, int maritalStatus) => 变更婚姻状态(playerName, maritalStatus);
+	// Nghiệp vụ: hủy liên kết quan hệ đôi lứa của nhân vật.
+	public static void RemoveCoupleRelation(string playerName) => 解除情侣关系(playerName);
+	// Nghiệp vụ: tạo thư mới gửi từ một nhân vật đến nhân vật khác.
+	public static void CreateMail(string fromName, string toName, int npcId, string message, int messageType, string regionId) => 创建传书(fromName, toName, npcId, message, messageType, regionId);
+	// Nghiệp vụ: truy vấn tên nhân vật theo tên định danh.
+	public static DataTable GetCharacterNames(string playerName) => 得到人物名字(playerName);
+	// Nghiệp vụ: tạo bản ghi danh dự môn phái cho nhân vật.
+	public static void CreateFactionHonor(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId) => 创建门派荣誉(characterName, guildName, faction, level, job, jobLevel, honor, regionId);
+	// Nghiệp vụ: tạo bản ghi danh dự võ lâm cho nhân vật.
+	public static void CreateMartialHonor(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId) => 创建武林荣誉(characterName, guildName, faction, level, job, jobLevel, honor, regionId);
+	// Nghiệp vụ: tạo bản ghi danh dự truy nã cho nhân vật.
+	public static void CreateSubjugationHonor(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId) => 创建讨伐荣誉(characterName, guildName, faction, level, job, jobLevel, honor, regionId);
+	// Nghiệp vụ: tạo bản ghi danh dự thế lực cho nhân vật.
+	public static void CreateFactionPowerHonor(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId) => 创建势力荣誉(characterName, guildName, faction, level, job, jobLevel, honor, regionId);
+	// Nghiệp vụ: tải dữ liệu danh dự môn phái của guild.
+	public static DataTable GetFactionHonorData(string guildName, string regionId) => 得到门派荣誉数据(guildName, regionId);
+	// Nghiệp vụ: tải dữ liệu danh dự võ lâm của nhân vật.
+	public static DataTable GetMartialHonorData(string characterName, string regionId) => 得到武林荣誉数据(characterName, regionId);
+	// Nghiệp vụ: tải dữ liệu danh dự truy nã của nhân vật.
+	public static DataTable GetSubjugationHonorData(string characterName, string regionId) => 得到讨伐荣誉数据(characterName, regionId);
+	// Nghiệp vụ: tải dữ liệu danh dự thế lực của nhân vật.
+	public static DataTable GetFactionPowerHonorData(string characterName, string regionId) => 得到势力荣誉数据(characterName, regionId);
+
+	public static void BachBaoCacxecord(string string_0, string string_1, double double_0, string string_2, int int_0, int int_1)
     {
         DBA.ExeSqlCommand(string.Format("INSExT  INTO  BachBaoCacxecord (UserId,UserName,VatPham_ID,VatPhamTen,VatPhamSoLuong, NguyenBaoSoLuong)  VALUES  ('{0}','{1}','{2}','{3}',{4},{5})", string_0, string_1, double_0, string_2, int_0, int_1));
     }
