@@ -3397,3 +3397,5 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 GS DisplayLargeText caller continuation: migrated 20 additional `显示大字` call-sites to `DisplayLargeText`; retained the Chinese method as a `wrapper tương thích`, preserved message IDs and packet/protocol/SQL/schema/Lua surfaces, and audited build scope.
 
 GS DisplayLargeText caller continuation II: migrated 20 additional `显示大字` call-sites to `DisplayLargeText`; retained the Chinese method as a `wrapper tương thích`, preserved message IDs and packet/protocol/SQL/schema/Lua surfaces, and audited recursion, overloads and collisions.
+
+GS DisplayLargeText caller continuation III: migrated 20 additional `显示大字` call-sites to `DisplayLargeText`; retained the Chinese method as a `wrapper tương thích` and preserved message IDs and packet/protocol/SQL/schema/Lua surfaces.

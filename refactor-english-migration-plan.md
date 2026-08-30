@@ -6306,6 +6306,11 @@ Exit criteria:
 - Scope: migrated 20 GS reads/writes from `DangVaoCuaHang` to `IsInsidePersonalShop`.
 - Compatibility: retained the Chinese backing field as a `wrapper tương thích`; preserved boolean lifecycle, shop blocking rules, packet/protocol, SQL/schema and Lua surfaces.
 - Verification: audited receiver qualification, state read/write symmetry and collision; paired GS/LS Debug|x86 builds passed.
+
+## Batch AU: DisplayLargeText caller continuation III
+- Scope: migrated 20 additional GS callers from `显示大字` to `DisplayLargeText`.
+- Compatibility: retained the Chinese method as a `wrapper tương thích`; preserved message IDs and protocol/data surfaces.
+- Verification: audited wrapper direction, overloads and collisions.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.
