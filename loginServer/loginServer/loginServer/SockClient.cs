@@ -61,6 +61,7 @@ namespace loginServer
 			}
 		}
 
+		// wrapper tương thích cho số người chơi online theo server legacy.
 		public int 当前在线 => World.CountOnlinePlayers(ServerId);
 
 		// Nghiệp vụ: cho biết kết nối LoginServer-GS còn đang hoạt động.

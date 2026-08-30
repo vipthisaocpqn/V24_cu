@@ -3409,3 +3409,5 @@ GS DisplayLargeText caller continuation VI: migrated 20 additional `显示大字
 GS DisplayLargeText caller continuation VII: migrated 20 additional `显示大字` call-sites to `DisplayLargeText`; retained the Chinese method as a `wrapper tương thích` and preserved message IDs and packet/protocol/SQL/schema/Lua surfaces.
 
 GS DisplayLargeText caller cleanup: migrated the final 9 runtime `显示大字` call-sites to `DisplayLargeText`; retained the Chinese method as a `wrapper tương thích` and preserved message IDs and packet/protocol/SQL/schema/Lua surfaces.
+
+LoginServer wrapper comment normalization: added adjacent Vietnamese business/compatibility comments for 11 Chinese legacy delegate/property wrappers; no runtime, packet, protocol, SQL/schema or Lua behavior changed.

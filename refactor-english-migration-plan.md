@@ -6336,6 +6336,11 @@ Exit criteria:
 - Scope: migrated the final 9 GS runtime callers from `显示大字` to `DisplayLargeText`.
 - Compatibility: retained the Chinese method as a `wrapper tương thích`; preserved message IDs and protocol/data surfaces.
 - Verification: audited wrapper direction, overloads and collisions.
+
+## Batch BA: LoginServer wrapper comment normalization
+- Scope: normalized 11 LoginServer legacy Chinese delegate/property wrappers with adjacent Vietnamese business/compatibility comments.
+- Compatibility: no runtime symbol, packet, protocol, SQL/schema or Lua surface changed.
+- Verification: audited wrapper direction, recursion, overloads and comment adjacency.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.

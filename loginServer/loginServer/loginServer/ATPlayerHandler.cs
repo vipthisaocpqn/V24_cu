@@ -17,7 +17,8 @@ namespace loginServer
 		}
 
 		// Xử lý packet vật lý tấn công người chơi theo độ trễ chiến đấu.
-// Nghiệp vụ: Xử lý packet đòn đánh vật lý lên người chơi.
+		// Nghiệp vụ: Xử lý packet đòn đánh vật lý lên người chơi.
+		// wrapper tương thích được giữ ngay trên API delegate legacy.
 	// Nghiệp vụ: xử lý packet tấn công vật lý của người chơi tại LoginServer.
 	// Nghiệp vụ: xử lý packet đòn đánh vật lý nhằm vào người chơi.
 	// Nghiệp vụ: xử lý packet đòn đánh vật lý lên người chơi qua kênh AT.
@@ -36,7 +37,8 @@ namespace loginServer
 		}
 
 		// Xử lý packet vật lý tấn công quái vật theo độ trễ chiến đấu.
-// Nghiệp vụ: Xử lý packet đòn đánh vật lý lên quái vật.
+		// Nghiệp vụ: Xử lý packet đòn đánh vật lý lên quái vật.
+		// wrapper tương thích được giữ ngay trên API delegate legacy.
 	// Nghiệp vụ: xử lý packet tấn công vật lý lên quái vật.
 	// Nghiệp vụ: xử lý packet đòn đánh vật lý nhằm vào quái vật.
 	// Nghiệp vụ: xử lý packet đòn đánh vật lý lên quái vật qua kênh AT.
@@ -55,7 +57,8 @@ namespace loginServer
 		}
 
 		// Xử lý biến thể packet vật lý tấn công quái vật thứ nhất.
-// Nghiệp vụ: Xử lý biến thể packet đòn đánh vật lý lên quái vật.
+		// Nghiệp vụ: Xử lý biến thể packet đòn đánh vật lý lên quái vật.
+		// wrapper tương thích được giữ ngay trên API delegate legacy.
 	// Nghiệp vụ: xử lý biến thể thứ nhất của packet tấn công vật lý lên quái vật.
 	// Nghiệp vụ: xử lý biến thể thứ nhất của packet đòn đánh vật lý lên quái vật.
 	// Nghiệp vụ: xử lý biến thể thứ nhất của đòn đánh vật lý lên quái vật.
@@ -74,7 +77,8 @@ namespace loginServer
 		}
 
 		// Xử lý packet phép tấn công quái vật theo độ trễ chiến đấu.
-// Nghiệp vụ: Xử lý packet đòn đánh phép lên quái vật.
+		// Nghiệp vụ: Xử lý packet đòn đánh phép lên quái vật.
+		// wrapper tương thích được giữ ngay trên API delegate legacy.
 	// Nghiệp vụ: xử lý packet tấn công khí công lên quái vật.
 	// Nghiệp vụ: xử lý packet đòn đánh phép nhằm vào quái vật.
 	// Nghiệp vụ: xử lý packet đòn đánh phép lên quái vật qua kênh AT.
@@ -93,7 +97,8 @@ namespace loginServer
 		}
 
 		// Xử lý biến thể packet phép tấn công quái vật thứ nhất.
-// Nghiệp vụ: Xử lý biến thể phép thứ nhất lên quái vật.
+		// Nghiệp vụ: Xử lý biến thể phép thứ nhất lên quái vật.
+		// wrapper tương thích được giữ ngay trên API delegate legacy.
 	// Nghiệp vụ: xử lý biến thể thứ nhất của packet tấn công khí công lên quái vật.
 	// Nghiệp vụ: xử lý biến thể phép thứ nhất nhằm vào quái vật.
 	// Nghiệp vụ: xử lý biến thể phép thứ nhất lên quái vật.
@@ -112,7 +117,8 @@ namespace loginServer
 		}
 
 		// Xử lý biến thể packet phép tấn công quái vật thứ hai.
-// Nghiệp vụ: Xử lý biến thể phép thứ hai lên quái vật.
+		// Nghiệp vụ: Xử lý biến thể phép thứ hai lên quái vật.
+		// wrapper tương thích được giữ ngay trên API delegate legacy.
 		// Nghiệp vụ: xử lý biến thể thứ hai của packet tấn công khí công lên quái vật.
 		// Nghiệp vụ: xử lý biến thể phép thứ hai nhằm vào quái vật.
 		// Nghiệp vụ: xử lý biến thể phép thứ hai lên quái vật.
@@ -131,7 +137,8 @@ namespace loginServer
 		}
 
 		// Xử lý biến thể packet phép tấn công quái vật thứ ba.
-// Nghiệp vụ: Xử lý biến thể phép thứ ba lên quái vật.
+		// Nghiệp vụ: Xử lý biến thể phép thứ ba lên quái vật.
+		// wrapper tương thích được giữ ngay trên API delegate legacy.
 		// Nghiệp vụ: xử lý biến thể thứ ba của packet tấn công khí công lên quái vật.
 		// Nghiệp vụ: xử lý biến thể phép thứ ba nhằm vào quái vật.
 		// Nghiệp vụ: xử lý biến thể phép thứ ba lên quái vật.
@@ -150,7 +157,8 @@ namespace loginServer
 		}
 
 		// Xử lý biến thể packet phép tấn công quái vật thứ tư.
-// Nghiệp vụ: Xử lý biến thể phép thứ tư lên quái vật.
+		// Nghiệp vụ: Xử lý biến thể phép thứ tư lên quái vật.
+		// wrapper tương thích được giữ ngay trên API delegate legacy.
 		// Nghiệp vụ: xử lý biến thể thứ tư của packet tấn công khí công lên quái vật.
 		// Nghiệp vụ: xử lý biến thể phép thứ tư nhằm vào quái vật.
 		// Nghiệp vụ: xử lý biến thể phép thứ tư lên quái vật.
@@ -169,7 +177,8 @@ namespace loginServer
 		}
 
 		// Xử lý biến thể packet phép tấn công quái vật thứ năm.
-// Nghiệp vụ: Xử lý biến thể phép thứ năm lên quái vật.
+		// Nghiệp vụ: Xử lý biến thể phép thứ năm lên quái vật.
+		// wrapper tương thích được giữ ngay trên API delegate legacy.
 		// Nghiệp vụ: xử lý biến thể thứ năm của packet tấn công khí công lên quái vật.
 		// Nghiệp vụ: xử lý biến thể phép thứ năm nhằm vào quái vật.
 		// Nghiệp vụ: xử lý biến thể phép thứ năm lên quái vật.
@@ -188,7 +197,8 @@ namespace loginServer
 		}
 
 		// Xử lý packet phép tấn công người chơi và cập nhật thread chiến đấu.
-// Nghiệp vụ: Xử lý packet đòn đánh phép lên người chơi.
+		// Nghiệp vụ: Xử lý packet đòn đánh phép lên người chơi.
+		// wrapper tương thích được giữ ngay trên API delegate legacy.
 		// Nghiệp vụ: xử lý packet tấn công khí công của người chơi.
 		// Nghiệp vụ: xử lý packet đòn đánh phép nhằm vào người chơi.
 	// Nghiệp vụ: xử lý packet đòn đánh phép lên người chơi qua kênh AT.
