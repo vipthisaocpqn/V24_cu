@@ -3064,3 +3064,4 @@ GS DB ranking/login parameter canonicalization II: renamed implementation parame
 GS DB item transaction parameter canonicalization I: renamed transaction/lock implementation parameters only; SQL/schema/protocol/packet/Lua surfaces unchanged.
 GS DB store/guild parameter canonicalization I: renamed store and guild-war implementation parameters only; no persistence, protocol, packet or Lua contract changes.
 GS DB warehouse/guild-war parameter canonicalization II: renamed implementation parameters only; no SQL/schema/protocol/packet/Lua changes.
+GS guild emblem/master API canonicalization II: introduced English guild-master implementation and normalized emblem variables; preserved all SQL/schema/protocol/packet/Lua contracts.

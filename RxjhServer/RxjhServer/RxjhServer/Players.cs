@@ -12991,7 +12991,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (num == 6)
 					{
 						base.CapDo_NhanVat_TrongBangHoi = 5;
-						xxjhClass.赋予帮主职位(players.UserName, base.UserName, base.TenBangHoi);
+						xxjhClass.AssignGuildMasterRole(players.UserName, base.UserName, base.TenBangHoi);
 					}
 					xxjhClass.帮派赋予职位(num, players.UserName);
 					players.CapDo_NhanVat_TrongBangHoi = num;

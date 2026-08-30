@@ -5121,3 +5121,8 @@ Exit criteria:
 - Scope: normalized implementation parameters in `RecordWarehouseTransaction` and `UpdateGuildWarBet`.
 - Compatibility: Chinese wrappers, SQL literals/columns, schema, protocol, packet and Lua exports remain unchanged.
 - Verification: parameter audit, diff check and paired Debug|x86 builds passed.
+### GS guild emblem/master API canonicalization II
+
+- Scope: normalized emblem parameters and canonicalized guild-master transfer as `AssignGuildMasterRole`; migrated the active GS caller.
+- Compatibility: retained Chinese `wrapper tương thích`; SQL, schema, protocol, packet and Lua surfaces are unchanged.
+- Verification: wrapper/collision audit, diff check and paired Debug|x86 builds passed.

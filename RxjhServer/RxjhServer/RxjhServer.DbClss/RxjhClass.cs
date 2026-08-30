@@ -849,9 +849,9 @@ public class xxjhClass
 	public static void 帮战赌注删除(string UserId, string UserName, int 帮派ID, int sl) => UpdateGuildWarBet(UserId, UserName, 帮派ID, sl);
 
 	// Lưu huy hiệu bang hội mới được đăng ký vào dữ liệu bang.
-	public static void ApplyGuildEmblem(int 帮派id, byte[] _门徽)
+	public static void ApplyGuildEmblem(int guildId, byte[] emblemData)
 	{
-		DBA.ExeSqlCommand(string.Format("UPDATE  TBL_XWWL_Guild  SET  门徽={1}  WHExE  ID='{0}'", 帮派id, Converter.ToString1(_门徽)));
+		DBA.ExeSqlCommand(string.Format("UPDATE  TBL_XWWL_Guild  SET  门徽={1}  WHExE  ID='{0}'", guildId, Converter.ToString1(emblemData)));
 	}
 
 	// wrapper tương thích cho API Chinese đăng ký huy hiệu bang hội.
@@ -909,7 +909,8 @@ public class xxjhClass
 	// wrapper tương thích cho API Chinese gán cấp bậc thành viên.
 	public static void 帮派赋予职位(int roleLevel, string playerName) => AssignGuildRole(roleLevel, playerName);
 
-	public static void 赋予帮主职位(string newMasterName, string oldMasterName, string guildName)
+	// Nghiệp vụ: chuyển quyền bang chủ và cập nhật thành viên lãnh đạo mới.
+	public static void AssignGuildMasterRole(string newMasterName, string oldMasterName, string guildName)
 	{
 		string sqlCommand = "UPDATE  TBL_XWWL_GuildMember  SET  Leve=@zw  WHExE  FLD_NAME=@Username";
 		SqlParameter[] prams = new SqlParameter[2]
@@ -926,6 +927,9 @@ public class xxjhClass
 		DBA.ExeSqlCommand(sqlCommand, prams);
 		DBA.ExeSqlCommand(sqlCommand2, prams2);
 	}
+
+	// wrapper tương thích cho API Chinese chuyển quyền bang chủ.
+	public static void 赋予帮主职位(string newMasterName, string oldMasterName, string guildName) => AssignGuildMasterRole(newMasterName, oldMasterName, guildName);
 
 	// Kiểm tra tên guild có thể tạo mới trước khi ghi dữ liệu bang hội.
 	public static int ValidateGuildCreation(string guildName)
