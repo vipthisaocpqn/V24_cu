@@ -75295,9 +75295,10 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 	}
 
-	public void 状态效果(byte[] wg_id, int 开关int, int sj)
+	// Nghiệp vụ: gửi hiệu ứng trạng thái tới client và các người chơi lân cận.
+	public void ApplyStatusEffect(byte[] skillId, int enabled, int duration)
 	{
-		int num = BitConverter.ToInt32(wg_id, 0);
+		int num = BitConverter.ToInt32(skillId, 0);
 		if (num == 242)
 		{
 			return;
@@ -75305,14 +75306,20 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		using 发包类 发包类 = new 发包类();
 		发包类.Write8(num);
 		发包类.Write4(0);
-		发包类.Write4(开关int);
-		发包类.Write4(sj);
+		发包类.Write4(enabled);
+		发包类.Write4(duration);
 		发包类.Write4(0);
 		if (base.Client != null)
 		{
 			base.Client.SendPacket(发包类, 34560, base.ID_ToanServerCuaNhanVat);
 		}
 		BroadcastDataToNearbyPlayers(发包类, 34560, base.ID_ToanServerCuaNhanVat);
+	}
+
+	// wrapper tương thích cho caller legacy gửi hiệu ứng trạng thái.
+	public void 状态效果(byte[] wg_id, int 开关int, int sj)
+	{
+		ApplyStatusEffect(wg_id, 开关int, sj);
 	}
 
 	public void 增加属性(int 积分, int 武勋)

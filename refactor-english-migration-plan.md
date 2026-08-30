@@ -5299,3 +5299,8 @@ Exit criteria:
 - Scope: migrated nine internal item accessor calls to English canonical APIs for global ID, quantity, attributes, weight and item-name lookup.
 - Compatibility: retained Chinese accessor wrappers and legacy property names; item bytes, IDs, weights and lookup behavior remain unchanged.
 - Verification: caller, wrapper direction, collision and paired Debug|x86 builds passed.
+### GS player status packet API canonicalization I
+
+- Scope: canonicalized the high-fanout `Players` status API as `ApplyStatusEffect(byte[], int, int)` and renamed its implementation parameters to English.
+- Compatibility: retained `状态效果` with legacy parameter names as a one-way `wrapper tương thích`; opcode `34560`, payload order, offsets and nearby broadcast behavior are unchanged.
+- Verification: overload/recursion/parameter mapping audit and paired Debug|x86 builds passed; legacy caller migration remains queued.

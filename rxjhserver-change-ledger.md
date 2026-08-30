@@ -3102,3 +3102,4 @@ GS status lifecycle caller migration I: migrated six typed cleanup callers to En
 GS skill API caller migration I: migrated internal `InitializeSkill` and `LearnSkillFromBook` callers; preserved Chinese compatibility entrypoints, skill IDs/rules, packet behavior, SQL/schema and Lua surfaces.
 GS bloodstone qigong bonus caller migration I: migrated 68 equipment callers to `GetSingleQiGongBonusFromBloodstone`; preserved Chinese wrapper, qigong IDs/formulas, packet behavior, SQL/schema and Lua surfaces.
 GS item accessor caller migration I: migrated nine internal item accessor calls to English APIs; preserved Chinese wrappers, item bytes/IDs/weights, packet behavior, SQL/schema and Lua surfaces.
+GS player status packet API canonicalization I: canonicalized `Players.ApplyStatusEffect(byte[],int,int)` and preserved Chinese wrapper/parameters; retained opcode 34560, payload order/offsets, SQL/schema, protocol and Lua surfaces.
