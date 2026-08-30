@@ -27,33 +27,47 @@ public class 武林血战 : IDisposable
 	// wrapper tương thích cho timer kết thúc trận.
 	// Chinese wrapper tương thích cho timer kết thúc Blood War.
 	public void 结束对战记时器结束事件(object source, ElapsedEventArgs e) => HandleBloodWarEndTimer(source, e);
-	private readonly System.Timers.Timer 准备记时器;
+	// Bộ định thời giai đoạn chuẩn bị Võ Lâm Huyết Chiến.
+	private readonly System.Timers.Timer _preparationTimer;
 
-	private System.Timers.Timer 开始对战记时器1;
+	// Bộ định thời bắt đầu hiệp 1.
+	private System.Timers.Timer _roundStartTimer1;
 
-	private System.Timers.Timer 开始对战记时器2;
+	// Bộ định thời bắt đầu hiệp 2.
+	private System.Timers.Timer _roundStartTimer2;
 
-	private System.Timers.Timer 开始对战记时器3;
+	// Bộ định thời bắt đầu hiệp 3.
+	private System.Timers.Timer _roundStartTimer3;
 
-	private System.Timers.Timer 休息记时器1;
+	// Bộ định thời nghỉ giữa hiệp 1 và hiệp 2.
+	private System.Timers.Timer _roundBreakTimer1;
 
-	private System.Timers.Timer 休息记时器2;
+	// Bộ định thời nghỉ giữa hiệp 2 và hiệp 3.
+	private System.Timers.Timer _roundBreakTimer2;
 
-	private System.Timers.Timer 结束计时器;
+	// Bộ định thời kết thúc trận Võ Lâm Huyết Chiến.
+	private System.Timers.Timer _battleEndTimer;
 
-	private readonly DateTime 准备时间;
+	// Mốc thời gian kết thúc giai đoạn chuẩn bị.
+	private readonly DateTime _preparationDeadline;
 
-	private DateTime 开始对战1;
+	// Mốc thời gian bắt đầu hiệp 1.
+	private DateTime _round1StartTime;
 
-	private DateTime 中间休息1;
+	// Mốc thời gian kết thúc hiệp 1 và bắt đầu nghỉ.
+	private DateTime _round1BreakTime;
 
-	private DateTime 开始对战2;
+	// Mốc thời gian bắt đầu hiệp 2.
+	private DateTime _round2StartTime;
 
-	private DateTime 中间休息2;
+	// Mốc thời gian kết thúc hiệp 2 và bắt đầu nghỉ.
+	private DateTime _round2BreakTime;
 
-	private DateTime 开始对战3;
+	// Mốc thời gian bắt đầu hiệp 3.
+	private DateTime _round3StartTime;
 
-	private DateTime 结束对战;
+	// Mốc thời gian kết thúc trận đấu.
+	private DateTime _battleEndTime;
 
 	public 武林血战()
 	{
@@ -73,11 +87,11 @@ public class 武林血战 : IDisposable
 					World.conn.SendText("全线公告|" + 3 + "|" + text2 + "|武林血战");
 				}
 			}
-			准备时间 = DateTime.Now.AddMinutes(World.ThoiGianChuanBiVoLamHuyetChien);
-			准备记时器 = new System.Timers.Timer(20000.0);
-			准备记时器.Elapsed += HandleBloodWarPreparationTimer;
-			准备记时器.Enabled = true;
-			准备记时器.AutoReset = true;
+			_preparationDeadline = DateTime.Now.AddMinutes(World.ThoiGianChuanBiVoLamHuyetChien);
+			_preparationTimer = new System.Timers.Timer(20000.0);
+			_preparationTimer.Elapsed += HandleBloodWarPreparationTimer;
+			_preparationTimer.Enabled = true;
+			_preparationTimer.AutoReset = true;
 			HandleBloodWarPreparationTimer(null, null);
 			World.武林血战进程 = 1;
 		}
@@ -97,7 +111,7 @@ public class 武林血战 : IDisposable
 		}
 		try
 		{
-			int num = (int)准备时间.Subtract(DateTime.Now).TotalSeconds;
+			int num = (int)_preparationDeadline.Subtract(DateTime.Now).TotalSeconds;
 			if (World.PhatThongBaoTheLucChienSangMayChuKhac == 1)
 			{
 				if (World.IDMayChu == 28)
@@ -127,9 +141,9 @@ public class 武林血战 : IDisposable
 			{
 				return;
 			}
-			准备记时器.Enabled = false;
-			准备记时器.Close();
-			准备记时器.Dispose();
+			_preparationTimer.Enabled = false;
+			_preparationTimer.Close();
+			_preparationTimer.Dispose();
 			int num2 = 0;
 			string[] array = World.PhanThuongThamGiaVoLamHuyetChien.Split(',');
 			foreach (Players value2 in World.allConnectedChars.Values)
@@ -165,11 +179,11 @@ public class 武林血战 : IDisposable
 				}
 				World.武林血战进程 = 2;
 				World.武林血战人数 = num2;
-				开始对战1 = DateTime.Now.AddMinutes(World.ThoiGianVong1VoLamHuyetChien);
-				开始对战记时器1 = new System.Timers.Timer(1000.0);
-				开始对战记时器1.Elapsed += HandleBloodWarRoundStartTimer1;
-				开始对战记时器1.Enabled = true;
-				开始对战记时器1.AutoReset = true;
+				_round1StartTime = DateTime.Now.AddMinutes(World.ThoiGianVong1VoLamHuyetChien);
+				_roundStartTimer1 = new System.Timers.Timer(1000.0);
+				_roundStartTimer1.Elapsed += HandleBloodWarRoundStartTimer1;
+				_roundStartTimer1.Enabled = true;
+				_roundStartTimer1.AutoReset = true;
 			}
 			else
 			{
@@ -193,7 +207,7 @@ public class 武林血战 : IDisposable
 		}
 		try
 		{
-			int num = (int)开始对战1.Subtract(DateTime.Now).TotalSeconds;
+			int num = (int)_round1StartTime.Subtract(DateTime.Now).TotalSeconds;
 			int num2 = 0;
 			foreach (Players value in World.allConnectedChars.Values)
 			{
@@ -205,14 +219,14 @@ public class 武林血战 : IDisposable
 			if (num2 < World.NhanVatVong1VoLamHuyetChien)
 			{
 				World.武林血战进程 = 3;
-				开始对战记时器1.Enabled = false;
-				开始对战记时器1.Close();
-				开始对战记时器1.Dispose();
-				中间休息1 = DateTime.Now.AddMinutes(1.0);
-				休息记时器1 = new System.Timers.Timer(1000.0);
-			休息记时器1.Elapsed += HandleBloodWarRoundBreakTimer1;
-				休息记时器1.Enabled = true;
-				休息记时器1.AutoReset = true;
+				_roundStartTimer1.Enabled = false;
+				_roundStartTimer1.Close();
+				_roundStartTimer1.Dispose();
+				_round1BreakTime = DateTime.Now.AddMinutes(1.0);
+				_roundBreakTimer1 = new System.Timers.Timer(1000.0);
+			_roundBreakTimer1.Elapsed += HandleBloodWarRoundBreakTimer1;
+				_roundBreakTimer1.Enabled = true;
+				_roundBreakTimer1.AutoReset = true;
 				string[] array = World.PhanThuongVong1VoLamHuyetChien.Split(',');
 				{
 					foreach (Players value2 in World.allConnectedChars.Values)
@@ -264,7 +278,7 @@ public class 武林血战 : IDisposable
 		}
 		try
 		{
-			if ((int)中间休息1.Subtract(DateTime.Now).TotalSeconds > 0)
+			if ((int)_round1BreakTime.Subtract(DateTime.Now).TotalSeconds > 0)
 			{
 				return;
 			}
@@ -277,14 +291,14 @@ public class 武林血战 : IDisposable
 					value.切换PK模式(2);
 				}
 			}
-			休息记时器1.Enabled = false;
-			休息记时器1.Close();
-			休息记时器1.Dispose();
-			开始对战2 = DateTime.Now.AddMinutes(World.ThoiGianVong2VoLamHuyetChien);
-			开始对战记时器2 = new System.Timers.Timer(1000.0);
-			开始对战记时器2.Elapsed += HandleBloodWarRoundStartTimer2;
-			开始对战记时器2.Enabled = true;
-			开始对战记时器2.AutoReset = true;
+			_roundBreakTimer1.Enabled = false;
+			_roundBreakTimer1.Close();
+			_roundBreakTimer1.Dispose();
+			_round2StartTime = DateTime.Now.AddMinutes(World.ThoiGianVong2VoLamHuyetChien);
+			_roundStartTimer2 = new System.Timers.Timer(1000.0);
+			_roundStartTimer2.Elapsed += HandleBloodWarRoundStartTimer2;
+			_roundStartTimer2.Enabled = true;
+			_roundStartTimer2.AutoReset = true;
 		}
 		catch (Exception ex)
 		{
@@ -302,7 +316,7 @@ public class 武林血战 : IDisposable
 		}
 		try
 		{
-			int num = (int)开始对战2.Subtract(DateTime.Now).TotalSeconds;
+			int num = (int)_round2StartTime.Subtract(DateTime.Now).TotalSeconds;
 			int num2 = 0;
 			foreach (Players value in World.allConnectedChars.Values)
 			{
@@ -314,14 +328,14 @@ public class 武林血战 : IDisposable
 			if (num2 < World.NhanVatVong2VoLamHuyetChien)
 			{
 				World.武林血战进程 = 3;
-				开始对战记时器2.Enabled = false;
-				开始对战记时器2.Close();
-				开始对战记时器2.Dispose();
-				中间休息2 = DateTime.Now.AddMinutes(1.0);
-				休息记时器2 = new System.Timers.Timer(1000.0);
-			休息记时器2.Elapsed += HandleBloodWarRoundBreakTimer2;
-				休息记时器2.Enabled = true;
-				休息记时器2.AutoReset = true;
+				_roundStartTimer2.Enabled = false;
+				_roundStartTimer2.Close();
+				_roundStartTimer2.Dispose();
+				_round2BreakTime = DateTime.Now.AddMinutes(1.0);
+				_roundBreakTimer2 = new System.Timers.Timer(1000.0);
+			_roundBreakTimer2.Elapsed += HandleBloodWarRoundBreakTimer2;
+				_roundBreakTimer2.Enabled = true;
+				_roundBreakTimer2.AutoReset = true;
 				string[] array = World.PhanThuongVong2VoLamHuyetChien.Split(',');
 				{
 					foreach (Players value2 in World.allConnectedChars.Values)
@@ -373,7 +387,7 @@ public class 武林血战 : IDisposable
 		}
 		try
 		{
-			if ((int)中间休息2.Subtract(DateTime.Now).TotalSeconds > 0)
+			if ((int)_round2BreakTime.Subtract(DateTime.Now).TotalSeconds > 0)
 			{
 				return;
 			}
@@ -385,14 +399,14 @@ public class 武林血战 : IDisposable
 					value.SendSystemMessage("第三回合开始", 22, "武林血战");
 				}
 			}
-			休息记时器2.Enabled = false;
-			休息记时器2.Close();
-			休息记时器2.Dispose();
-			开始对战3 = DateTime.Now.AddMinutes(World.ThoiGianVong3VoLamHuyetChien);
-			开始对战记时器3 = new System.Timers.Timer(1000.0);
-			开始对战记时器3.Elapsed += HandleBloodWarRoundStartTimer3;
-			开始对战记时器3.Enabled = true;
-			开始对战记时器3.AutoReset = true;
+			_roundBreakTimer2.Enabled = false;
+			_roundBreakTimer2.Close();
+			_roundBreakTimer2.Dispose();
+			_round3StartTime = DateTime.Now.AddMinutes(World.ThoiGianVong3VoLamHuyetChien);
+			_roundStartTimer3 = new System.Timers.Timer(1000.0);
+			_roundStartTimer3.Elapsed += HandleBloodWarRoundStartTimer3;
+			_roundStartTimer3.Enabled = true;
+			_roundStartTimer3.AutoReset = true;
 		}
 		catch (Exception ex)
 		{
@@ -410,7 +424,7 @@ public class 武林血战 : IDisposable
 		}
 		try
 		{
-			if ((int)开始对战3.Subtract(DateTime.Now).TotalSeconds <= 0)
+			if ((int)_round3StartTime.Subtract(DateTime.Now).TotalSeconds <= 0)
 			{
 				Dispose();
 			}
@@ -427,14 +441,14 @@ public class 武林血战 : IDisposable
 				return;
 			}
 			World.武林血战进程 = 2;
-			开始对战记时器3.Enabled = false;
-			开始对战记时器3.Close();
-			开始对战记时器3.Dispose();
-			结束对战 = DateTime.Now.AddMinutes(World.ThoiGianVong3VoLamHuyetChien);
-			结束计时器 = new System.Timers.Timer(1000.0);
-			结束计时器.Elapsed += HandleBloodWarEndTimer;
-			结束计时器.Enabled = true;
-			结束计时器.AutoReset = true;
+			_roundStartTimer3.Enabled = false;
+			_roundStartTimer3.Close();
+			_roundStartTimer3.Dispose();
+			_battleEndTime = DateTime.Now.AddMinutes(World.ThoiGianVong3VoLamHuyetChien);
+			_battleEndTimer = new System.Timers.Timer(1000.0);
+			_battleEndTimer.Elapsed += HandleBloodWarEndTimer;
+			_battleEndTimer.Enabled = true;
+			_battleEndTimer.AutoReset = true;
 			string[] array = World.PhanThuongVong3VoLamHuyetChien.Split(',');
 			foreach (Players value2 in World.allConnectedChars.Values)
 			{
@@ -501,7 +515,7 @@ public class 武林血战 : IDisposable
 		}
 		try
 		{
-			if ((int)结束对战.Subtract(DateTime.Now).TotalSeconds > 0)
+			if ((int)_battleEndTime.Subtract(DateTime.Now).TotalSeconds > 0)
 			{
 				return;
 			}
@@ -525,9 +539,9 @@ public class 武林血战 : IDisposable
 					value.切换PK模式(0);
 				}
 			}
-			结束计时器.Enabled = false;
-			结束计时器.Close();
-			结束计时器.Dispose();
+			_battleEndTimer.Enabled = false;
+			_battleEndTimer.Close();
+			_battleEndTimer.Dispose();
 			Dispose();
 		}
 		catch (Exception ex)
@@ -542,35 +556,35 @@ public class 武林血战 : IDisposable
 		try
 		{
 			World.武林血战进程 = 0;
-			if (准备记时器 != null)
+			if (_preparationTimer != null)
 			{
-				准备记时器.Enabled = false;
-				准备记时器.Close();
-				准备记时器.Dispose();
+				_preparationTimer.Enabled = false;
+				_preparationTimer.Close();
+				_preparationTimer.Dispose();
 			}
-			if (开始对战记时器1 != null)
+			if (_roundStartTimer1 != null)
 			{
-				开始对战记时器1.Enabled = false;
-				开始对战记时器1.Close();
-				开始对战记时器1.Dispose();
+				_roundStartTimer1.Enabled = false;
+				_roundStartTimer1.Close();
+				_roundStartTimer1.Dispose();
 			}
-			if (开始对战记时器2 != null)
+			if (_roundStartTimer2 != null)
 			{
-				开始对战记时器2.Enabled = false;
-				开始对战记时器2.Close();
-				开始对战记时器2.Dispose();
+				_roundStartTimer2.Enabled = false;
+				_roundStartTimer2.Close();
+				_roundStartTimer2.Dispose();
 			}
-			if (开始对战记时器3 != null)
+			if (_roundStartTimer3 != null)
 			{
-				开始对战记时器3.Enabled = false;
-				开始对战记时器3.Close();
-				开始对战记时器3.Dispose();
+				_roundStartTimer3.Enabled = false;
+				_roundStartTimer3.Close();
+				_roundStartTimer3.Dispose();
 			}
-			if (结束计时器 != null)
+			if (_battleEndTimer != null)
 			{
-				结束计时器.Enabled = false;
-				结束计时器.Close();
-				结束计时器.Dispose();
+				_battleEndTimer.Enabled = false;
+				_battleEndTimer.Close();
+				_battleEndTimer.Dispose();
 			}
 			foreach (Players value in World.allConnectedChars.Values)
 			{

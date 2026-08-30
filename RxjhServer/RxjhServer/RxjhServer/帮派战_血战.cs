@@ -8,13 +8,17 @@ public class 帮派战_血战
 {
 	private readonly object AsyncLock = new object();
 
-	private readonly System.Timers.Timer 准备记时器;
+	// Bộ định thời giai đoạn chuẩn bị bang chiến huyết chiến.
+	private readonly System.Timers.Timer _preparationTimer;
 
-	private System.Timers.Timer 开始对战记时器;
+	// Bộ định thời chờ bắt đầu giao chiến bang chiến huyết chiến.
+	private System.Timers.Timer _battleStartTimer;
 
-	private readonly DateTime 准备时间;
+	// Mốc thời gian kết thúc giai đoạn chuẩn bị.
+	private readonly DateTime _preparationDeadline;
 
-	private DateTime 开始对战;
+	// Mốc thời gian bắt đầu giao chiến.
+	private DateTime _battleStartTime;
 
 	public 帮战Class 帮战主方;
 
@@ -51,11 +55,11 @@ public class 帮派战_血战
 					value2.SendGuildWarMatchSuccessAnnouncement(0);
 				}
 			}
-			准备时间 = DateTime.Now.AddMinutes(1.0);
-			准备记时器 = new System.Timers.Timer(60000.0);
-			准备记时器.Elapsed += HandleBloodGuildWarPreparationTimer;
-			准备记时器.Enabled = true;
-			准备记时器.AutoReset = true;
+			_preparationDeadline = DateTime.Now.AddMinutes(1.0);
+			_preparationTimer = new System.Timers.Timer(60000.0);
+			_preparationTimer.Elapsed += HandleBloodGuildWarPreparationTimer;
+			_preparationTimer.Enabled = true;
+			_preparationTimer.AutoReset = true;
 			HandleBloodGuildWarPreparationTimer(null, null);
 		}
 		catch (Exception ex)
@@ -69,7 +73,7 @@ public class 帮派战_血战
 	{
 		try
 		{
-			TimeSpan timeSpan = 准备时间.Subtract(DateTime.Now);
+			TimeSpan timeSpan = _preparationDeadline.Subtract(DateTime.Now);
 			int num = (int)timeSpan.TotalSeconds;
 			using (new Lock(帮战主方.申请人物列表, "帮战客方.申请人物列表"))
 			{
@@ -89,14 +93,14 @@ public class 帮派战_血战
 			{
 				return;
 			}
-			准备记时器.Enabled = false;
-			准备记时器.Close();
-			准备记时器.Dispose();
-			开始对战 = DateTime.Now.AddMinutes(10.0);
-			开始对战记时器 = new System.Timers.Timer(1000.0);
-			开始对战记时器.Elapsed += HandleBloodGuildWarTimer;
-			开始对战记时器.Enabled = true;
-			开始对战记时器.AutoReset = true;
+			_preparationTimer.Enabled = false;
+			_preparationTimer.Close();
+			_preparationTimer.Dispose();
+			_battleStartTime = DateTime.Now.AddMinutes(10.0);
+			_battleStartTimer = new System.Timers.Timer(1000.0);
+			_battleStartTimer.Elapsed += HandleBloodGuildWarTimer;
+			_battleStartTimer.Enabled = true;
+			_battleStartTimer.AutoReset = true;
 			using (new Lock(帮战主方.申请人物列表, "帮战客方.申请人物列表"))
 			{
 				foreach (Players value3 in 帮战主方.申请人物列表.Values)
@@ -149,12 +153,12 @@ public class 帮派战_血战
 					value2.UpdateGuildWarScore(主方分数, 客方分数);
 				}
 			}
-			if ((int)开始对战.Subtract(DateTime.Now).TotalSeconds <= 0)
+			if ((int)_battleStartTime.Subtract(DateTime.Now).TotalSeconds <= 0)
 			{
 				结束 = 1;
-				开始对战记时器.Enabled = false;
-				开始对战记时器.Close();
-				开始对战记时器.Dispose();
+				_battleStartTimer.Enabled = false;
+				_battleStartTimer.Close();
+				_battleStartTimer.Dispose();
 				Dispose();
 			}
 		}
@@ -320,17 +324,17 @@ public class 帮派战_血战
 			}
 			Form1.WriteLine(88, "帮战结束 地图ID:7101 结束ID:" + 结束 + " 主帮派ID:" + 帮战主方.申请帮派ID + " 主帮派名字:" + 帮战主方.申请帮派名称 + " 帮主:" + 帮战主方.帮主名称 + " 人数:" + 帮战主方.申请人物列表.Count + " 分数:" + 主方分数 + " ---- 客帮派ID:" + 帮战客方.申请帮派ID + " 客帮派名字:" + 帮战客方.申请帮派名称 + " 帮主:" + 帮战客方.帮主名称 + " 人数:" + 帮战客方.申请人物列表.Count + " 分数:" + 客方分数);
 			结束2 = 1;
-			if (准备记时器 != null)
+			if (_preparationTimer != null)
 			{
-				准备记时器.Enabled = false;
-				准备记时器.Close();
-				准备记时器.Dispose();
+				_preparationTimer.Enabled = false;
+				_preparationTimer.Close();
+				_preparationTimer.Dispose();
 			}
-			if (开始对战记时器 != null)
+			if (_battleStartTimer != null)
 			{
-				开始对战记时器.Enabled = false;
-				开始对战记时器.Close();
-				开始对战记时器.Dispose();
+				_battleStartTimer.Enabled = false;
+				_battleStartTimer.Close();
+				_battleStartTimer.Dispose();
 			}
 			if (帮战主方 != null)
 			{
