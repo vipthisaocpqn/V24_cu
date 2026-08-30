@@ -54744,10 +54744,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				MoveCharacter(0f, -10f, 15f, 23600);
 				break;
 			case 79:
-				移动(0f, -10f, 15f, 23800);
+				MoveCharacter(0f, -10f, 15f, 23800);
 				break;
 			case 80:
-				移动(0f, -10f, 15f, 23700);
+				MoveCharacter(0f, -10f, 15f, 23700);
 				break;
 			case 81:
 				移动(0f, -10f, 15f, 23900);
@@ -54756,13 +54756,13 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				移动(0f, -10f, 15f, 23800);
 				break;
 			case 92:
-				移动(0f, -10f, 15f, 23050);
+				MoveCharacter(0f, -10f, 15f, 23050);
 				break;
 			case 94:
-				移动(-900f, 145f, 15f, 6001);
+				MoveCharacter(-900f, 145f, 15f, 6001);
 				break;
 			case 150:
-				移动(1884f, -1635f, 15f, 25100);
+				MoveCharacter(1884f, -1635f, 15f, 25100);
 				break;
 			case 153:
 			{
@@ -54789,10 +54789,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 			}
 			case 154:
-				移动(280f, 315f, 15f, 25202);
+				MoveCharacter(280f, 315f, 15f, 25202);
 				break;
 			case 156:
-				移动(3f, 59f, 15f, 25301);
+				MoveCharacter(3f, 59f, 15f, 25301);
 				break;
 			case 157:
 			{
@@ -54800,46 +54800,46 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				switch (num3)
 				{
 				case 2:
-					移动(280f, 315f, 15f, 25200 + num3);
+					MoveCharacter(280f, 315f, 15f, 25200 + num3);
 					break;
 				case 3:
-					移动(-181f, -371f, 15f, 25200 + num3);
+					MoveCharacter(-181f, -371f, 15f, 25200 + num3);
 					break;
 				case 4:
-					移动(64f, -274f, 15f, 25200 + num3);
+					MoveCharacter(64f, -274f, 15f, 25200 + num3);
 					break;
 				case 5:
-					移动(255f, -305f, 15f, 25200 + num3);
+					MoveCharacter(255f, -305f, 15f, 25200 + num3);
 					break;
 				case 6:
-					移动(158f, 256f, 15f, 25200 + num3);
+					MoveCharacter(158f, 256f, 15f, 25200 + num3);
 					break;
 				case 7:
-					移动(300f, 92f, 15f, 25200 + num3);
+					MoveCharacter(300f, 92f, 15f, 25200 + num3);
 					break;
 				case 8:
-					移动(154f, -283f, 15f, 25200 + num3);
+					MoveCharacter(154f, -283f, 15f, 25200 + num3);
 					break;
 				case 9:
-					移动(36f, 66f, 15f, 25200 + num3);
+					MoveCharacter(36f, 66f, 15f, 25200 + num3);
 					break;
 				case 10:
-					移动(154f, 30f, 15f, 25200 + num3);
+					MoveCharacter(154f, 30f, 15f, 25200 + num3);
 					break;
 				}
 				break;
 			}
 			case 158:
-				移动(296f, 270f, 15f, 25201);
+				MoveCharacter(296f, 270f, 15f, 25201);
 				break;
 			case 161:
-				移动(130f, 904f, 15f, 29000);
+				MoveCharacter(130f, 904f, 15f, 29000);
 				break;
 			case 173:
-				移动(-1567f, 1586f, 15f, 26000);
+				MoveCharacter(-1567f, 1586f, 15f, 26000);
 				break;
 			case 243:
-				移动(-2080f, -2093f, 15f, 26100);
+				MoveCharacter(-2080f, -2093f, 15f, 26100);
 				break;
 			case 303:
 				移动(-422f, -960f, 15f, 42101);
