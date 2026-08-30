@@ -7814,7 +7814,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					array[14] = 物品类2.EvolutionLevel.ToString();
 					string 物品属性 = string.Concat(array);
 					int num6 = (int)(value.价格 * num4);
-					xxjhClass.物品记录(userid, userName, userid2, userName2, 全局ID, 物品ID, 物品名, 物品数量, 物品属性, num6, "元宝商店", World.MaPhanKhu);
+					xxjhClass.RecordItemTransaction(userid, userName, userid2, userName2, 全局ID, 物品ID, 物品名, 物品数量, 物品属性, num6, "元宝商店", World.MaPhanKhu);
 					using (发包类 发包类 = new 发包类())
 					{
 						发包类.Write(2);
@@ -33583,7 +33583,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					int 物品数量 = num5;
 					string 物品属性 = 物品类2.FLD_MAGIC0 + "-" + 物品类2.FLD_MAGIC1 + "-" + 物品类2.FLD_MAGIC2 + "-" + 物品类2.FLD_MAGIC3 + "-" + 物品类2.FLD_MAGIC4 + "初" + 物品类2.AwakeningState + "中" + 物品类2.IntermediateSoulAttachment + "进" + 物品类2.EvolutionLevel;
 					int num7 = (int)(value.价格 * num5);
-					xxjhClass.物品记录(userid, userName, userid2, userName2, 全局ID, 物品ID, 物品名, 物品数量, 物品属性, num7, "个人店铺", World.MaPhanKhu);
+					xxjhClass.RecordItemTransaction(userid, userName, userid2, userName2, 全局ID, 物品ID, 物品名, 物品数量, 物品属性, num7, "个人店铺", World.MaPhanKhu);
 					using (发包类 发包类 = new 发包类())
 					{
 						发包类.Write(2);
@@ -33644,7 +33644,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (物品职业是否锁定(物品类2.FLD_xESIDE2, 物品类2.FLD_强化数量, 物品类2.FLD_DEAL_LOCK))
 					{
 						num8 = base.FLD_ThoiGianKhoaDaoCu;
-						xxjhClass.锁定记录(userid, userName, userid2, userName2, 全局ID, 物品ID, 物品名, 物品数量, 物品属性, num8, "个人店铺锁定", World.MaPhanKhu);
+						xxjhClass.RecordItemLock(userid, userName, userid2, userName2, 全局ID, 物品ID, 物品名, 物品数量, 物品属性, num8, "个人店铺锁定", World.MaPhanKhu);
 					}
 					个人店铺AddItem(物品类2.物品全局ID, 物品类2.物品ID, num6, BitConverter.GetBytes(num5), 物品类2.物品属性, num8);
 					players.xemoveItem(物品类2.物品位置, num5);
@@ -52088,7 +52088,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Playe.GiaoDich.交易人.UpdateMoneyAndWeight();
 				Playe.Player_Money -= Playe.GiaoDich.交易钱;
 				Form1.WriteLine(5, "交易金钱[" + Playe.Userid + "][" + Playe.UserName + "]和[" + Playe.GiaoDich.交易人.Userid + "][" + Playe.GiaoDich.交易人.UserName + "](" + Playe.GiaoDich.交易钱 + ")");
-				xxjhClass.物品记录(Playe.Userid, Playe.UserName, Playe.GiaoDich.交易人.Userid, Playe.GiaoDich.交易人.UserName, 0.0, 0, string.Empty, 0, string.Empty, Playe.GiaoDich.交易钱, "交易金钱", World.MaPhanKhu);
+				xxjhClass.RecordItemTransaction(Playe.Userid, Playe.UserName, Playe.GiaoDich.交易人.Userid, Playe.GiaoDich.交易人.UserName, 0.0, 0, string.Empty, 0, string.Empty, Playe.GiaoDich.交易钱, "交易金钱", World.MaPhanKhu);
 			}
 			foreach (交易物品类 value2 in Playe.GiaoDich.交易物品1.Values)
 			{
@@ -52202,7 +52202,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					string text = 物品2.GetItemName();
 					int 物品数量 = value2.物品数量;
 					string 物品属性 = 物品2.FLD_MAGIC0 + "-" + 物品2.FLD_MAGIC1 + "-" + 物品2.FLD_MAGIC2 + "-" + 物品2.FLD_MAGIC3 + "-" + 物品2.FLD_MAGIC4 + "初" + 物品2.AwakeningState + "中" + 物品2.IntermediateSoulAttachment + "进" + 物品2.EvolutionLevel;
-					xxjhClass.物品记录(userid, userName, userid2, userName2, 全局ID, 物品ID, text, 物品数量, 物品属性, 0.0, "交易物品", World.MaPhanKhu);
+					xxjhClass.RecordItemTransaction(userid, userName, userid2, userName2, 全局ID, 物品ID, text, 物品数量, 物品属性, 0.0, "交易物品", World.MaPhanKhu);
 					Playe.GiaoDich.交易人.ValidateInventoryItem("交易物品", ref 物品2);
 					if (IsPet(BitConverter.ToInt32(物品2.物品ID, 0)))
 					{
@@ -52217,7 +52217,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					else if (物品职业是否锁定(value.FLD_xESIDE2, 物品2.FLD_强化数量, value.FLD_DEAL_LOCK))
 					{
 						num2 = base.FLD_ThoiGianKhoaDaoCu;
-						xxjhClass.锁定记录(userid, userName, userid2, userName2, 全局ID, 物品ID, text, 物品数量, 物品属性, num2, "交易物品锁定", World.MaPhanKhu);
+						xxjhClass.RecordItemLock(userid, userName, userid2, userName2, 全局ID, 物品ID, text, 物品数量, 物品属性, num2, "交易物品锁定", World.MaPhanKhu);
 					}
 					Playe.GiaoDich.交易人.AddTradeCompletionItem(物品2.物品全局ID, 物品2.物品ID, num, BitConverter.GetBytes(value2.物品数量), 物品2.物品属性, num2);
 					Playe.xemoveItem(物品2.物品位置, value2.物品数量);
@@ -60845,7 +60845,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Form1.WriteLine(2, "打开物品触发器1出错--" + ex.Message);
 			}
 			Form1.WriteLine(5, "打开脚本" + num2 + "---" + base.UserName);
-			xxjhClass.物品记录(base.Userid, base.UserName, base.Userid, base.UserName, 0.0, num2, ItmeClass.GetItemName(num2), 1, string.Empty, 0.0, "打开脚本", World.MaPhanKhu);
+			xxjhClass.RecordItemTransaction(base.Userid, base.UserName, base.Userid, base.UserName, 0.0, num2, ItmeClass.GetItemName(num2), 1, string.Empty, 0.0, "打开脚本", World.MaPhanKhu);
 		}
 		catch (Exception ex2)
 		{
@@ -69837,7 +69837,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				AddItemWithAttributes(1008000569, GetBagEmptySlotCount(), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 				break;
 			}
-			xxjhClass.物品记录(base.Userid, base.UserName, base.Userid, base.UserName, globalItemId, itemId, itemName, 1, string.Empty, type, "打开套装", World.MaPhanKhu);
+			xxjhClass.RecordItemTransaction(base.Userid, base.UserName, base.Userid, base.UserName, globalItemId, itemId, itemName, 1, string.Empty, type, "打开套装", World.MaPhanKhu);
 		}
 		catch (Exception ex)
 		{
@@ -70239,7 +70239,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					AddItemWithAttributes(itemId2, num, 1, item.Magic0 + item.Magic1, item.Magic2, item.Magic3, item.Magic4, item.Magic5, item.觉醒, item.中级附魂, item.进化, item.BD, item.DAYS);
 				}
 			}
-			xxjhClass.物品记录(base.Userid, base.UserName, base.Userid, base.UserName, globalItemId, itemId, itemName, 1, string.Empty, type, "打开套装2", World.MaPhanKhu);
+			xxjhClass.RecordItemTransaction(base.Userid, base.UserName, base.Userid, base.UserName, globalItemId, itemId, itemName, 1, string.Empty, type, "打开套装2", World.MaPhanKhu);
 		}
 		catch (Exception ex)
 		{

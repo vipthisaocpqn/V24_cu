@@ -3049,3 +3049,4 @@ Purpose: line-level audit trail for every meaningful planning, environment, and 
 \n+- GS DB recharge ranking API canonicalization I: renamed two ranking DB methods, retained Chinese wrappers and preserved ranking SQL/schema, protocol and packet contracts.
 \n+- GS DB recharge ranking caller migration I: migrated all 20 `Form2` callers to English methods; retained Chinese wrappers and preserved ranking SQL/schema, protocol and packet contracts.
 \n+- GS DB item transaction/lock API canonicalization I: renamed two item-history DB methods, retained Chinese wrappers and changed no SQL/schema, protocol or packet surface.
+\n+- GS DB item transaction/lock caller migration I: migrated all 10 Players callers to English methods; preserved wrappers, transaction arguments, SQL/schema, protocol and packet contracts.
