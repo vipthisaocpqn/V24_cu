@@ -3139,3 +3139,4 @@ GS compatibility wrapper documentation batch II: documented 21 Chinese wrappers 
 GS drop and event state English aliases I: added 22 English state aliases for drop configuration and faction-war/PVP timing; preserved Chinese storage, packet/protocol, SQL/schema and Lua surfaces.
 GS drop and faction-war caller migration I: migrated drop counters/eligibility and faction-war timer/victory callers; preserved Chinese storage, SQL column strings, packet/protocol and Lua surfaces.
 GS PVP and event callback wrapper documentation I: documented 20 PVP/event/drop callbacks as compatibility wrappers; preserved timer order, packet/protocol, SQL/schema and Lua surfaces.
+GS PVP timer state canonicalization I: migrated six PVP timer backing fields and constructor parameters to English; preserved Chinese callback wrappers, timer order, packet/protocol, SQL/schema and Lua surfaces.

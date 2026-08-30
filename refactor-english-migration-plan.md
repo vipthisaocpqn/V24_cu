@@ -5484,3 +5484,8 @@ Exit criteria:
 - Scope: documented 20 PVP/event/drop callback compatibility APIs with Vietnamese business comments.
 - Compatibility: retained callback names, timer registration order, event state, packet/protocol, SQL/schema and Lua exports.
 - Verification: audited wrapper direction, timer overloads, collision risk and paired Debug|x86 builds.
+### GS PVP timer state canonicalization I
+
+- Scope: renamed six private PVP timer backing fields to `_pvpTimer1.._pvpTimer6` and English participant constructor parameters; migrated all internal timer lifecycle references.
+- Compatibility: retained Chinese timer callback wrappers, callback registration order, packet/log output, SQL schema and gameplay behavior.
+- Verification: audited timer residue, alias direction, disposal lifecycle, overloads and paired Debug|x86 builds.

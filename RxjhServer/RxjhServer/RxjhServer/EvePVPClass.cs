@@ -6,32 +6,32 @@ namespace xxjhServer;
 
 public class EvePVPClass : IDisposable
 {
-	private readonly System.Timers.Timer 时间1;
+	private readonly System.Timers.Timer _pvpTimer1;
 
-	private System.Timers.Timer 时间2;
+	private System.Timers.Timer _pvpTimer2;
 
-	private System.Timers.Timer 时间3;
+	private System.Timers.Timer _pvpTimer3;
 
-	private System.Timers.Timer 时间4;
+	private System.Timers.Timer _pvpTimer4;
 
-	private System.Timers.Timer 时间5;
+	private System.Timers.Timer _pvpTimer5;
 
-	private System.Timers.Timer 时间6;
+	private System.Timers.Timer _pvpTimer6;
 
 	private readonly DateTime kssj;
 
 	// Nghiệp vụ: timer thứ nhất điều phối vòng đấu PVP.
-	private System.Timers.Timer PvpTimer1 { get => 时间1; }
+	private System.Timers.Timer PvpTimer1 { get => _pvpTimer1; }
 	// Nghiệp vụ: timer thứ hai điều phối vòng đấu PVP.
-	private System.Timers.Timer PvpTimer2 { get => 时间2; }
+	private System.Timers.Timer PvpTimer2 { get => _pvpTimer2; }
 	// Nghiệp vụ: timer thứ ba điều phối vòng đấu PVP.
-	private System.Timers.Timer PvpTimer3 { get => 时间3; }
+	private System.Timers.Timer PvpTimer3 { get => _pvpTimer3; }
 	// Nghiệp vụ: timer thứ tư điều phối vòng đấu PVP.
-	private System.Timers.Timer PvpTimer4 { get => 时间4; }
+	private System.Timers.Timer PvpTimer4 { get => _pvpTimer4; }
 	// Nghiệp vụ: timer thứ năm điều phối vòng đấu PVP.
-	private System.Timers.Timer PvpTimer5 { get => 时间5; }
+	private System.Timers.Timer PvpTimer5 { get => _pvpTimer5; }
 	// Nghiệp vụ: timer thứ sáu điều phối vòng đấu PVP.
-	private System.Timers.Timer PvpTimer6 { get => 时间6; }
+	private System.Timers.Timer PvpTimer6 { get => _pvpTimer6; }
 
 	private DateTime kssjgj;
 
@@ -41,22 +41,23 @@ public class EvePVPClass : IDisposable
 
 	private Players PlayerB;
 
-	public EvePVPClass(Players 甲方, Players 乙方)
+	// Nghiệp vụ: khởi tạo một trận PVP giữa hai người chơi được ghép cặp.
+	public EvePVPClass(Players playerA, Players playerB)
 	{
 		try
 		{
-			PlayerA = 甲方;
+			PlayerA = playerA;
 			PlayerA.PVPScore = 0;
 			PlayerA.SoLanChayTronTrongPVP = 0;
-			PlayerB = 乙方;
+			PlayerB = playerB;
 			PlayerB.PVPScore = 0;
 			PlayerB.SoLanChayTronTrongPVP = 0;
 			kssj = DateTime.Now.AddMinutes(2.0);
 			World.Eve90进程 = 1;
-			时间1 = new System.Timers.Timer(10000.0);
-			时间1.Elapsed += HandlePvpTimer1;
-			时间1.Enabled = true;
-			时间1.AutoReset = true;
+			_pvpTimer1 = new System.Timers.Timer(10000.0);
+			_pvpTimer1.Elapsed += HandlePvpTimer1;
+			_pvpTimer1.Enabled = true;
+			_pvpTimer1.AutoReset = true;
 			HandlePvpTimer1(null, null);
 		}
 		catch (Exception ex)
@@ -102,19 +103,19 @@ public class EvePVPClass : IDisposable
 				}
 				PlayerA.SendSystemMessage("开始计分...", 6, "公告");
 				PlayerB.SendSystemMessage("开始计分...", 6, "公告");
-				时间1.Enabled = false;
-				时间1.Close();
-				时间1.Dispose();
+				_pvpTimer1.Enabled = false;
+				_pvpTimer1.Close();
+				_pvpTimer1.Dispose();
 				World.Eve90进程 = 3;
 				kssjgj = DateTime.Now.AddMinutes(5.0);
-				时间2 = new System.Timers.Timer(60000.0);
-				时间2.Elapsed += HandlePvpTimer2;
-				时间2.Enabled = true;
-				时间2.AutoReset = true;
-				时间6 = new System.Timers.Timer(1000.0);
-				时间6.Elapsed += HandlePvpTimer6;
-				时间6.Enabled = true;
-				时间6.AutoReset = true;
+				_pvpTimer2 = new System.Timers.Timer(60000.0);
+				_pvpTimer2.Elapsed += HandlePvpTimer2;
+				_pvpTimer2.Enabled = true;
+				_pvpTimer2.AutoReset = true;
+				_pvpTimer6 = new System.Timers.Timer(1000.0);
+				_pvpTimer6.Elapsed += HandlePvpTimer6;
+				_pvpTimer6.Enabled = true;
+				_pvpTimer6.AutoReset = true;
 			}
 		}
 		catch (Exception ex)
@@ -140,17 +141,17 @@ public class EvePVPClass : IDisposable
 			}
 			if (num <= 0 || !PlayerA.Client.xunning || !PlayerB.Client.xunning)
 			{
-				时间2.Enabled = false;
-				时间2.Close();
-				时间2.Dispose();
-				时间6.Enabled = false;
-				时间6.Close();
-				时间6.Dispose();
+				_pvpTimer2.Enabled = false;
+				_pvpTimer2.Close();
+				_pvpTimer2.Dispose();
+				_pvpTimer6.Enabled = false;
+				_pvpTimer6.Close();
+				_pvpTimer6.Dispose();
 				World.Eve90进程 = 4;
-				时间3 = new System.Timers.Timer(10000.0);
-				时间3.Elapsed += HandlePvpTimer3;
-				时间3.Enabled = true;
-				时间3.AutoReset = false;
+				_pvpTimer3 = new System.Timers.Timer(10000.0);
+				_pvpTimer3.Elapsed += HandlePvpTimer3;
+				_pvpTimer3.Enabled = true;
+				_pvpTimer3.AutoReset = false;
 			}
 		}
 		catch (Exception ex)
@@ -295,20 +296,20 @@ public class EvePVPClass : IDisposable
 			}
 			World.Eve90进程 = 5;
 			kssjgj = DateTime.Now.AddMinutes(1.0);
-			时间3.Enabled = false;
-			时间3.Close();
-			时间3.Dispose();
-			时间4 = new System.Timers.Timer(30000.0);
-			时间4.Elapsed += HandlePvpTimer4;
-			时间4.Enabled = true;
-			时间4.AutoReset = true;
-			时间5 = new System.Timers.Timer(30000.0);
-			时间5.Elapsed += HandlePvpTimer5;
-			时间5.Enabled = true;
-			时间5.AutoReset = true;
-			时间6.Enabled = false;
-			时间6.Close();
-			时间6.Dispose();
+			_pvpTimer3.Enabled = false;
+			_pvpTimer3.Close();
+			_pvpTimer3.Dispose();
+			_pvpTimer4 = new System.Timers.Timer(30000.0);
+			_pvpTimer4.Elapsed += HandlePvpTimer4;
+			_pvpTimer4.Enabled = true;
+			_pvpTimer4.AutoReset = true;
+			_pvpTimer5 = new System.Timers.Timer(30000.0);
+			_pvpTimer5.Elapsed += HandlePvpTimer5;
+			_pvpTimer5.Enabled = true;
+			_pvpTimer5.AutoReset = true;
+			_pvpTimer6.Enabled = false;
+			_pvpTimer6.Close();
+			_pvpTimer6.Dispose();
 		}
 		catch (Exception ex)
 		{
@@ -325,9 +326,9 @@ public class EvePVPClass : IDisposable
 		{
 			if ((World.Eve90时间 = (int)kssjgj.Subtract(DateTime.Now).TotalSeconds) <= 0 || !PlayerA.Client.xunning || !PlayerB.Client.xunning)
 			{
-				时间4.Enabled = false;
-				时间4.Close();
-				时间4.Dispose();
+				_pvpTimer4.Enabled = false;
+				_pvpTimer4.Close();
+				_pvpTimer4.Dispose();
 				World.Eve90进程 = 6;
 				Dispose();
 			}
@@ -344,9 +345,9 @@ public class EvePVPClass : IDisposable
 	{
 		try
 		{
-			时间5.Enabled = false;
-			时间5.Close();
-			时间5.Dispose();
+			_pvpTimer5.Enabled = false;
+			_pvpTimer5.Close();
+			_pvpTimer5.Dispose();
 		}
 		catch (Exception ex)
 		{
@@ -461,35 +462,35 @@ public class EvePVPClass : IDisposable
 	{
 		World.Eve90进程 = 0;
 		World.Eve90时间 = 0;
-		if (时间1 != null)
+		if (_pvpTimer1 != null)
 		{
-			时间1.Enabled = false;
-			时间1.Close();
-			时间1.Dispose();
+			_pvpTimer1.Enabled = false;
+			_pvpTimer1.Close();
+			_pvpTimer1.Dispose();
 		}
-		if (时间2 != null)
+		if (_pvpTimer2 != null)
 		{
-			时间2.Enabled = false;
-			时间2.Close();
-			时间2.Dispose();
+			_pvpTimer2.Enabled = false;
+			_pvpTimer2.Close();
+			_pvpTimer2.Dispose();
 		}
-		if (时间3 != null)
+		if (_pvpTimer3 != null)
 		{
-			时间3.Enabled = false;
-			时间3.Close();
-			时间3.Dispose();
+			_pvpTimer3.Enabled = false;
+			_pvpTimer3.Close();
+			_pvpTimer3.Dispose();
 		}
-		if (时间4 != null)
+		if (_pvpTimer4 != null)
 		{
-			时间4.Enabled = false;
-			时间4.Close();
-			时间4.Dispose();
+			_pvpTimer4.Enabled = false;
+			_pvpTimer4.Close();
+			_pvpTimer4.Dispose();
 		}
-		if (时间6 != null)
+		if (_pvpTimer6 != null)
 		{
-			时间6.Enabled = false;
-			时间6.Close();
-			时间6.Dispose();
+			_pvpTimer6.Enabled = false;
+			_pvpTimer6.Close();
+			_pvpTimer6.Dispose();
 		}
 		foreach (Players value in World.allConnectedChars.Values)
 		{
