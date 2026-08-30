@@ -47,7 +47,7 @@ public class 攻城战 : IDisposable
 			当前进程结束时间 = 准备时间;
 			World.攻城战进程 = 1;
 			timer_0 = new System.Timers.Timer(10000.0);
-			timer_0.Elapsed += 时间结束事件1;
+		timer_0.Elapsed += HandleSiegeTimer1;
 			timer_0.Enabled = true;
 			timer_0.AutoReset = true;
 			NpcClass npcClass = World.AddNpc(16430, -430f, -393f, 42001, 0, 0, isOneTimeMonster: true, 600);
@@ -93,7 +93,8 @@ public class 攻城战 : IDisposable
 		}
 	}
 
-	public void 时间结束事件1(object sender, ElapsedEventArgs e)
+	// Hoàn tất giai đoạn chuẩn bị của sự kiện công thành theo timer.
+	public void HandleSiegeTimer1(object sender, ElapsedEventArgs e)
 	{
 		if (World.jlMsg == 1)
 		{
@@ -114,7 +115,7 @@ public class 攻城战 : IDisposable
 			预备时间 = DateTime.Now.AddMinutes(World.ThoiGianChuanBiCongThanhChien);
 			当前进程结束时间 = 预备时间;
 			timer_1 = new System.Timers.Timer(10000.0);
-			timer_1.Elapsed += 时间结束事件2;
+			timer_1.Elapsed += HandleSiegeTimer2;
 			timer_1.Enabled = true;
 			timer_1.AutoReset = true;
 			foreach (Players value in World.allConnectedChars.Values)
@@ -135,7 +136,8 @@ public class 攻城战 : IDisposable
 		}
 	}
 
-	public void 时间结束事件2(object sender, ElapsedEventArgs e)
+	// Chuyển sự kiện công thành từ chuẩn bị sang trạng thái chiến đấu.
+	public void HandleSiegeTimer2(object sender, ElapsedEventArgs e)
 	{
 		if (World.jlMsg == 1)
 		{
@@ -160,7 +162,7 @@ public class 攻城战 : IDisposable
 			进行时间 = DateTime.Now.AddMinutes(World.ThoiLuongCongThanhChien);
 			当前进程结束时间 = 进行时间;
 			timer_2 = new System.Timers.Timer(10000.0);
-			timer_2.Elapsed += 时间结束事件3;
+			timer_2.Elapsed += HandleSiegeTimer3;
 			timer_2.Enabled = true;
 			timer_2.AutoReset = true;
 			foreach (Players value in World.allConnectedChars.Values)
@@ -186,7 +188,8 @@ public class 攻城战 : IDisposable
 		}
 	}
 
-	public void 时间结束事件3(object sender, ElapsedEventArgs e)
+	// Xử lý tick timer trong giai đoạn chiến đấu của công thành.
+	public void HandleSiegeTimer3(object sender, ElapsedEventArgs e)
 	{
 		if (World.jlMsg == 1)
 		{
@@ -271,7 +274,7 @@ public class 攻城战 : IDisposable
 				}
 				World.攻城战进程 = 4;
 				timer_3 = new System.Timers.Timer(60000.0);
-				timer_3.Elapsed += 时间结束事件4;
+				timer_3.Elapsed += HandleSiegeTimer4;
 				timer_3.Enabled = true;
 				timer_3.AutoReset = true;
 			}
@@ -290,7 +293,7 @@ public class 攻城战 : IDisposable
 				进行时间 = DateTime.Now.AddMinutes(10.0);
 				当前进程结束时间 = 进行时间;
 				timer_2 = new System.Timers.Timer(10000.0);
-				timer_2.Elapsed += 时间结束事件3;
+				timer_2.Elapsed += HandleSiegeTimer3;
 				timer_2.Enabled = true;
 				timer_2.AutoReset = true;
 				{
@@ -324,7 +327,8 @@ public class 攻城战 : IDisposable
 		}
 	}
 
-	public void 时间结束事件4(object sender, ElapsedEventArgs e)
+	// Kết thúc vòng đời sự kiện công thành và dọn timer liên quan.
+	public void HandleSiegeTimer4(object sender, ElapsedEventArgs e)
 	{
 		if (World.jlMsg == 1)
 		{
@@ -396,4 +400,13 @@ public class 攻城战 : IDisposable
 		World.delNpc(42001, 16431);
 		World.delNpc(42001, 16435);
 	}
+
+	// wrapper tương thích cho callback timer công thành legacy.
+	public void 时间结束事件1(object sender, ElapsedEventArgs e) => HandleSiegeTimer1(sender, e);
+	// wrapper tương thích cho callback timer công thành legacy.
+	public void 时间结束事件2(object sender, ElapsedEventArgs e) => HandleSiegeTimer2(sender, e);
+	// wrapper tương thích cho callback timer công thành legacy.
+	public void 时间结束事件3(object sender, ElapsedEventArgs e) => HandleSiegeTimer3(sender, e);
+	// wrapper tương thích cho callback timer công thành legacy.
+	public void 时间结束事件4(object sender, ElapsedEventArgs e) => HandleSiegeTimer4(sender, e);
 }

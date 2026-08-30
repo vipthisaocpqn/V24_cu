@@ -2572,3 +2572,4 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 \n+- GS socket logout callback canonicalization I: renamed the canonical callback to `HandleSocketLogout`, migrated `Listener`, retained `logout` wrapper and preserved cleanup behavior; paired builds passed.
 \n+- LoginServer AT send callback canonicalization I: GS and LoginServer Debug|x86 builds passed; callback implementations and registrations use English names, legacy wrappers remain one-way and frame behavior is unchanged.
 \n+- LoginServer connection model state identifier migration I: completed; renamed three private Chinese backing fields, preserved Chinese properties and English aliases, and paired Debug|x86 builds passed.
+\n+- GS siege timer callback canonicalization I: completed; all four timer registrations including restart path use English handlers, Chinese callbacks remain one-way `wrapper tương thích`, and paired Debug|x86 builds passed.

@@ -4936,3 +4936,9 @@ Exit criteria:
 - Scope: renamed private backing fields `_绑定帐号`, `_离线挂机` and `m_线Id` to `boundAccount`, `offlineTraining` and `lineId`.
 - Compatibility: public Chinese properties remain unchanged and English aliases continue to map to the same state; protocol commands, packet data, SQL/schema and Lua exports are unchanged.
 - Verification: audited all 9 field references and property mappings; paired Debug|x86 builds passed.
+
+### GS siege timer callback canonicalization I
+
+- Scope: canonicalized four siege timer callbacks to `HandleSiegeTimer1` through `HandleSiegeTimer4`, including restart-path registrations.
+- Compatibility: retained Chinese timer callbacks as explicit `wrapper tương thích`; diagnostic text, timer intervals, event order, command strings, packet data, SQL/schema and Lua exports are unchanged.
+- Verification: audited all timer registrations, wrapper direction, recursion, collisions and comments; paired Debug|x86 builds passed.
