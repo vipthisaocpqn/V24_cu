@@ -6166,3 +6166,8 @@ Exit criteria:
 - Scope: added `IsPersonalShopEnabled` and migrated 20 GS personal-shop state callers from `个人商店是否开启`.
 - Compatibility: retained the Chinese property as a `wrapper tương thích`; preserved open/close state, shop behavior, packet/protocol, SQL/schema and Lua surfaces.
 - Verification: audited nested shop receivers, read/write symmetry, property collision and caller residue; paired GS/LS Debug|x86 builds passed.
+### GS personal shop usage and inventory aliases I
+
+- Scope: added `IsPersonalShopInUse`, `ShopNameBytes`, and `ShopItems`; migrated the confirmed personal-shop usage callers without changing collection/state semantics.
+- Compatibility: retained Chinese properties as `wrapper tương thích`; preserved shop item IDs, packet serialization, protocol strings, SQL/schema and Lua surfaces.
+- Verification: audited receiver ambiguity, wrapper direction and build; paired GS/LS Debug|x86 builds passed.

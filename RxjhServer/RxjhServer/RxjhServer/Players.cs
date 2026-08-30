@@ -7823,12 +7823,12 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						进元宝个人商店功能包(1, 12, num, 0, null, null);
 						break;
 					}
-					if (players2.个人商店.个人商店是否使用中)
+					if (players2.个人商店.IsPersonalShopInUse)
 					{
 						进元宝个人商店功能包(1, 13, num, 0, null, null);
 						break;
 					}
-					players2.个人商店.个人商店是否使用中 = true;
+				players2.个人商店.IsPersonalShopInUse = true;
 					players2.个人商店.进入人 = this;
 					DangVaoCuaHang = true;
 					进店中ID = num;
@@ -8043,7 +8043,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		Players players = 得到人物数据(人物ID);
 		if (players != null && players.个人商店 != null)
 		{
-			players.个人商店.个人商店是否使用中 = false;
+			players.个人商店.IsPersonalShopInUse = false;
 			players.个人商店.进入人 = null;
 			players.进元宝个人商店功能包(3, 3, players.ID_ToanServerCuaNhanVat, base.ID_ToanServerCuaNhanVat, null, null);
 		}
@@ -33145,7 +33145,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		{
 			if (Playe.个人商店.进入人 == null)
 			{
-				Playe.个人商店.个人商店是否使用中 = true;
+				Playe.个人商店.IsPersonalShopInUse = true;
 				PersonalShopTime = DateTime.Now.AddMinutes(3.0);
 			}
 			DangVaoCuaHang = true;
@@ -33494,7 +33494,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					SendStoreClosedPrompt(num2);
 					break;
 				}
-				if (players2.个人商店.个人商店是否使用中)
+				if (players2.个人商店.IsPersonalShopInUse)
 				{
 					商店提示(13);
 					SendStoreClosedPrompt(num2);
