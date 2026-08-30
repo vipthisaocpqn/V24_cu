@@ -2682,3 +2682,4 @@ GS PVP timer state canonicalization I: renamed six private timer backing fields 
 GS faction-war event state canonicalization I: renamed EventClass deadlines, timers and NPC list to English backing state; preserved callback behavior and paired builds passed.
 GS Boss event timer state canonicalization I: renamed three Nanlin Zhongli timers and countdown deadline to English; retained Chinese callbacks and paired builds passed.
 GS Immortal-Demon event state canonicalization I: renamed five event timers and battle/countdown state plus ThreadWithState combat fields; preserved callbacks and paired builds passed.
+GS world-boss and Fumo-instance timer state canonicalization I: renamed instance timers and countdown state to English backing fields; retained Chinese callbacks and paired builds passed.

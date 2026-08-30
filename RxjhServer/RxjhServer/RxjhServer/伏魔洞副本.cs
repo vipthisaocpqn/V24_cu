@@ -7,17 +7,17 @@ namespace xxjhServer;
 
 public class 伏魔洞副本 : IDisposable
 {
-	private readonly System.Timers.Timer 时间1;
+	private readonly System.Timers.Timer _fumoPreparationTimer;
 
-	private System.Timers.Timer 时间2;
+	private System.Timers.Timer _fumoCompletionTimer;
 
-	private readonly DateTime kssj;
+	private readonly DateTime _preparationDeadline;
 
-	private int kssjint = 0;
+	private int _preparationCountdownSeconds = 0;
 
 	public DateTime bossgcsj;
 
-	private int bossgcsjint = 0;
+	private int _completionCountdownSeconds = 0;
 
 	private readonly ConcurrentDictionary<int, NpcClass> 副本怪物;
 
@@ -39,11 +39,11 @@ public class 伏魔洞副本 : IDisposable
 			副本怪物 = new ConcurrentDictionary<int, NpcClass>();
 			副本怪物.Clear();
 			World.伏魔洞副怪是否死亡 = 0;
-			kssj = DateTime.Now.AddMinutes(1.0);
-			时间1 = new System.Timers.Timer(20000.0);
-			时间1.Elapsed += HandleFumoPreparationTimer;
-			时间1.Enabled = true;
-			时间1.AutoReset = true;
+			_preparationDeadline = DateTime.Now.AddMinutes(1.0);
+			_fumoPreparationTimer = new System.Timers.Timer(20000.0);
+			_fumoPreparationTimer.Elapsed += HandleFumoPreparationTimer;
+			_fumoPreparationTimer.Enabled = true;
+			_fumoPreparationTimer.AutoReset = true;
 		}
 		catch (Exception ex)
 		{
@@ -60,18 +60,18 @@ public class 伏魔洞副本 : IDisposable
 		}
 		try
 		{
-			int num = (kssjint = (int)kssj.Subtract(DateTime.Now).TotalSeconds);
+			int num = (_preparationCountdownSeconds = (int)_preparationDeadline.Subtract(DateTime.Now).TotalSeconds);
 			foreach (Players value in 参加队伍.组队列表.Values)
 			{
-					value.SendOtherActivityCountdown(kssjint);
+					value.SendOtherActivityCountdown(_preparationCountdownSeconds);
 			}
-			if (kssjint > 0)
+			if (_preparationCountdownSeconds > 0)
 			{
 				return;
 			}
-			时间1.Enabled = false;
-			时间1.Close();
-			时间1.Dispose();
+			_fumoPreparationTimer.Enabled = false;
+			_fumoPreparationTimer.Close();
+			_fumoPreparationTimer.Dispose();
 			foreach (Players value2 in 参加队伍.组队列表.Values)
 			{
 				if (value2.HoiPhucTheLuc >= 20)
@@ -102,10 +102,10 @@ public class 伏魔洞副本 : IDisposable
 				Form1.WriteLine(1, "伏魔洞副本出错3：" + ex);
 			}
 			bossgcsj = DateTime.Now.AddMinutes(30.0);
-			时间2 = new System.Timers.Timer(30000.0);
-			时间2.Elapsed += HandleFumoCompletionTimer;
-			时间2.Enabled = true;
-			时间2.AutoReset = true;
+			_fumoCompletionTimer = new System.Timers.Timer(30000.0);
+			_fumoCompletionTimer.Elapsed += HandleFumoCompletionTimer;
+			_fumoCompletionTimer.Enabled = true;
+			_fumoCompletionTimer.AutoReset = true;
 		}
 		catch
 		{
@@ -123,19 +123,19 @@ public class 伏魔洞副本 : IDisposable
 		}
 		try
 		{
-			int num = (bossgcsjint = (int)bossgcsj.Subtract(DateTime.Now).TotalSeconds);
+			int num = (_completionCountdownSeconds = (int)bossgcsj.Subtract(DateTime.Now).TotalSeconds);
 			foreach (Players value in 参加队伍.组队列表.Values)
 			{
 				if (value.NhanVatToaDo_BanDo == 21001)
 				{
-					value.SendOtherActivityCountdown(bossgcsjint);
+					value.SendOtherActivityCountdown(_completionCountdownSeconds);
 				}
 			}
-			if (bossgcsjint <= 0)
+			if (_completionCountdownSeconds <= 0)
 			{
-				时间2.Enabled = false;
-				时间2.Close();
-				时间2.Dispose();
+				_fumoCompletionTimer.Enabled = false;
+				_fumoCompletionTimer.Close();
+				_fumoCompletionTimer.Dispose();
 				Dispose();
 			}
 		}
@@ -166,17 +166,17 @@ public class 伏魔洞副本 : IDisposable
 			list.Clear();
 		}
 		副本怪物.Clear();
-		if (时间1 != null)
+		if (_fumoPreparationTimer != null)
 		{
-			时间1.Enabled = false;
-			时间1.Close();
-			时间1.Dispose();
+			_fumoPreparationTimer.Enabled = false;
+			_fumoPreparationTimer.Close();
+			_fumoPreparationTimer.Dispose();
 		}
-		if (时间2 != null)
+		if (_fumoCompletionTimer != null)
 		{
-			时间2.Enabled = false;
-			时间2.Close();
-			时间2.Dispose();
+			_fumoCompletionTimer.Enabled = false;
+			_fumoCompletionTimer.Close();
+			_fumoCompletionTimer.Dispose();
 		}
 		foreach (Players value2 in World.allConnectedChars.Values)
 		{

@@ -5505,3 +5505,8 @@ Exit criteria:
 - Scope: renamed five event timer backing fields plus battle deadline/countdown/event-time state in `仙魔大战Class`; renamed combat thread state in `ThreadWithState` and migrated callers.
 - Compatibility: preserved Chinese public class/callback APIs, event command strings, timer intervals/order, packet/protocol, SQL/schema and Lua exports.
 - Verification: audited old-name residue, timer disposal lifecycle, overloads, thread argument mapping and paired Debug|x86 builds.
+### GS world-boss and Fumo-instance timer state canonicalization I
+
+- Scope: renamed world-boss spawn/despawn timers and countdown state, plus Fumo-instance preparation/completion timers and countdown state, to English backing fields.
+- Compatibility: retained Chinese class/callback APIs, public Fumo deadline field, timer intervals/order, event messages, packet/protocol, SQL/schema and Lua exports.
+- Verification: audited old-name residue, public compatibility boundary, timer disposal lifecycle and paired Debug|x86 builds.
