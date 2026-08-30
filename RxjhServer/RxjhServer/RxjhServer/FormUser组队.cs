@@ -150,7 +150,7 @@ public class FormUser组队 : Form
 			Players players = World.FindPlayerByWorldId(int.Parse(s2));
 			if (World.W组队.TryGetValue(int.Parse(s), out var value))
 			{
-				value.退出(players, 0);
+				value.RemovePartyMember(players, 0);
 			}
 			Form1.WriteLine(2, "队伍id:[" + int.Parse(s) + "]人物：(" + players.UserName + ") 被踢出。");
 		}

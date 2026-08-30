@@ -12,7 +12,7 @@ public class 云挂机系统
 			{
 				if (player.CoHayKhongNguoiGia != 0)
 				{
-					player.内挂出售(player);
+					player.SellAutoPlayItems(player);
 				}
 				player.ThoiGianTuDongLuuVaoKho = DateTime.Now;
 			}

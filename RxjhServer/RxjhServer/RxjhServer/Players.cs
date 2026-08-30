@@ -1153,7 +1153,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				num = 12;
 				if (PartyId != 0 && World.W组队.TryGetValue(PartyId, out var value2))
 				{
-					value2.退出(this, 1);
+					value2.RemovePartyMember(this, 1);
 				}
 				num = 4;
 				if (个人商店 != null && 个人商店.个人商店是否开启)
@@ -28228,7 +28228,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	{
 		if (World.W组队.TryGetValue(组队id, out var value))
 		{
-			value.退出(this, 0);
+			value.RemovePartyMember(this, 0);
 		}
 	}
 
@@ -28264,13 +28264,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Players players3 = 得到人物数据(num2);
 				if (players3 != null)
 				{
-					value2.委任队长(this, players3);
+					value2.TransferPartyLeader(this, players3);
 					break;
 				}
 				Players players4 = 得到人物数据(人物名);
 				if (players4 != null)
 				{
-					value2.委任队长(this, players4);
+					value2.TransferPartyLeader(this, players4);
 				}
 				break;
 			}
@@ -28291,13 +28291,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				Players players = 得到人物数据(num2);
 				if (players != null)
 				{
-					value.退出(players, 2);
+					value.RemovePartyMember(players, 2);
 					break;
 				}
 				Players players2 = 得到人物数据(人物名);
 				if (players2 != null)
 				{
-					value.委任队长(this, players2);
+				value.TransferPartyLeader(this, players2);
 				}
 				break;
 			}
@@ -28527,14 +28527,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (!value3.组队列表.ContainsKey(base.ID_ToanServerCuaNhanVat))
 					{
 						value3.组队列表.TryAdd(base.ID_ToanServerCuaNhanVat, this);
-						value3.加入队员提示(this);
+						value3.AddPartyMemberPrompt(this);
 						GiaiDoanToDoi = 2;
 						value3.离线队长.GiaiDoanToDoi = 2;
 						players2.GiaiDoanToDoi = 2;
 					}
 					else if (GiaiDoanToDoi == 2)
 					{
-						value3.退出(this, 3);
+						value3.RemovePartyMember(this, 3);
 					}
 				}
 				else
@@ -28582,7 +28582,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				if (GiaiDoanToDoi == 2)
 				{
-					value.退出(this, 3);
+					value.RemovePartyMember(this, 3);
 				}
 				break;
 			}
@@ -28765,7 +28765,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							if (value2.组队列表.Count < 8 && !value2.组队列表.ContainsKey(players.ID_ToanServerCuaNhanVat))
 							{
 								value2.组队列表.TryAdd(players.ID_ToanServerCuaNhanVat, players);
-								value2.加入队员提示(players);
+								value2.AddPartyMemberPrompt(players);
 								players.GiaiDoanToDoi = 2;
 								value2.离线队长.GiaiDoanToDoi = 2;
 								GiaiDoanToDoi = 2;
@@ -31733,7 +31733,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			if (组队id != 0 && World.W组队.TryGetValue(组队id, out var value2))
 			{
-				value2.退出(this, 0);
+				value2.RemovePartyMember(this, 0);
 			}
 			StopAutoAttack();
 			if (攻击器 != null)
@@ -79204,7 +79204,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			if (!value.组队列表.TryGetValue(base.ID_ToanServerCuaNhanVat, out var _))
 			{
 				value.组队列表.TryAdd(base.ID_ToanServerCuaNhanVat, this);
-				value.加入队员提示(this);
+				value.AddPartyMemberPrompt(this);
 				GiaiDoanToDoi = 2;
 				players.GiaiDoanToDoi = 2;
 				value.离线队长.GiaiDoanToDoi = 2;
@@ -79459,7 +79459,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						if (value2.组队列表.Count < 8 && !value2.组队列表.ContainsKey(players.ID_ToanServerCuaNhanVat))
 						{
 							value2.组队列表.TryAdd(players.ID_ToanServerCuaNhanVat, players);
-							value2.加入队员提示(players);
+							value2.AddPartyMemberPrompt(players);
 							GiaiDoanToDoi = 2;
 							value2.离线队长.GiaiDoanToDoi = 2;
 							players.GiaiDoanToDoi = 2;

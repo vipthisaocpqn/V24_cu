@@ -231,7 +231,7 @@ public class 组队Class : IDisposable
 						{
 							退出(value5, 0);
 						}
-						value5.显示队员();
+						value5.DisplayPartyMembers();
 						if (红包 && 红包时间 > 0)
 						{
 							if (value5.DanhSachTrangThaiThem != null && !value5.GetAddState(1000000050))
@@ -309,7 +309,7 @@ public class 组队Class : IDisposable
 			foreach (Players value in 组队列表.Values)
 			{
 				value.委任队长提示(本人, 队长类);
-				value.显示队员();
+				value.DisplayPartyMembers();
 			}
 		}
 		catch (Exception ex)
@@ -344,7 +344,7 @@ public class 组队Class : IDisposable
 					value3.加入组队提示(队员);
 					队员.加入组队提示(value3);
 				}
-				value3.显示队员();
+				value3.DisplayPartyMembers();
 			}
 			if (组队列表.Count >= 2)
 			{
@@ -512,7 +512,7 @@ public class 组队Class : IDisposable
 					foreach (Players value3 in 组队列表.Values)
 					{
 						value3.退出组队提示(队员);
-						value3.显示队员();
+						value3.DisplayPartyMembers();
 					}
 				}
 				else
@@ -529,7 +529,7 @@ public class 组队Class : IDisposable
 						}
 						value4.委任队长提示(队员, toPlaye);
 						value4.退出组队提示(队员);
-						value4.显示队员();
+						value4.DisplayPartyMembers();
 					}
 				}
 				计算方天灵盾组队加成();
@@ -575,4 +575,13 @@ public class 组队Class : IDisposable
 		}
 		return null;
 	}
+
+	// Nghiệp vụ: xử lý thông báo và cập nhật hiệu ứng khi thêm thành viên vào party.
+	public void AddPartyMemberPrompt(Players member) => 加入队员提示(member);
+
+	// Nghiệp vụ: dọn hiệu ứng và trạng thái khi thành viên rời party.
+	public void RemovePartyMember(Players member, int leaveId) => 退出(member, leaveId);
+
+	// Nghiệp vụ: chuyển quyền trưởng party và đồng bộ hiển thị thành viên.
+	public void TransferPartyLeader(Players member, Players newLeader) => 委任队长(member, newLeader);
 }
