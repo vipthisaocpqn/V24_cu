@@ -4948,3 +4948,9 @@ Exit criteria:
 - Scope: redirected world-boss spawn/despawn unregister paths, player invincibility expiry registration, and global boss timer registration to English handlers.
 - Compatibility: retained the Chinese player callback as an explicit `wrapper tương thích`; diagnostic strings, timer behavior, commands, packets, SQL/schema and Lua exports are unchanged.
 - Verification: audited callback registration/unregistration, wrapper direction, recursion and collision; paired Debug|x86 builds passed.
+
+### GS wedding preparation timer canonicalization I
+
+- Scope: redirected all three wedding preparation timer registrations to `HandleWeddingPreparationTimerExpired`.
+- Compatibility: retained `预备时间结束事件` as a one-way `wrapper tương thích`; wedding timing, movement, messages, commands, packet data, SQL/schema and Lua exports are unchanged.
+- Verification: audited all registrations, wrapper direction, recursion, overload/collision risk and Vietnamese business comment; paired Debug|x86 builds passed.

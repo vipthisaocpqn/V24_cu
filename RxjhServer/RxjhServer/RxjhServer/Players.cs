@@ -9169,7 +9169,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						players6.移动(0f, 280f, 15f, 婚礼地图);
 						eventPreparationDeadline = DateTime.Now.AddMinutes(1.0);
 						预备申请仪式计时器 = new System.Timers.Timer(30000.0);
-						预备申请仪式计时器.Elapsed += 预备时间结束事件;
+						预备申请仪式计时器.Elapsed += HandleWeddingPreparationTimerExpired;
 						预备申请仪式计时器.Enabled = true;
 						预备申请仪式计时器.AutoReset = true;
 						打开商店(168, 2, 0);
@@ -9222,7 +9222,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						players3.移动(73f, -50f, 15f, 婚礼地图);
 						eventPreparationDeadline = DateTime.Now.AddMinutes(3.0);
 						预备申请仪式计时器 = new System.Timers.Timer(30000.0);
-						预备申请仪式计时器.Elapsed += 预备时间结束事件;
+						预备申请仪式计时器.Elapsed += HandleWeddingPreparationTimerExpired;
 						预备申请仪式计时器.Enabled = true;
 						预备申请仪式计时器.AutoReset = true;
 						打开商店(168, 2, 0);
@@ -9275,7 +9275,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						players4.移动(-48f, -104f, 15f, 婚礼地图);
 						eventPreparationDeadline = DateTime.Now.AddMinutes(3.0);
 						预备申请仪式计时器 = new System.Timers.Timer(30000.0);
-						预备申请仪式计时器.Elapsed += 预备时间结束事件;
+						预备申请仪式计时器.Elapsed += HandleWeddingPreparationTimerExpired;
 						预备申请仪式计时器.Enabled = true;
 						预备申请仪式计时器.AutoReset = true;
 						打开商店(168, 2, 0);
@@ -9676,7 +9676,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		return true;
 	}
 
-	public void 预备时间结束事件(object source, ElapsedEventArgs e)
+	// Kết thúc thời gian chuẩn bị để đưa người chơi ra khỏi khu vực lễ cưới.
+	public void HandleWeddingPreparationTimerExpired(object source, ElapsedEventArgs e)
 	{
 		try
 		{
@@ -9737,6 +9738,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		{
 		}
 	}
+
+	// wrapper tương thích cho callback chuẩn bị lễ cưới legacy.
+	public void 预备时间结束事件(object source, ElapsedEventArgs e) => HandleWeddingPreparationTimerExpired(source, e);
 
 	// Nghiệp vụ: tiếp nhận packet sử dụng Trường Bạch Đan.
 	public void HandleChangbaiPill(byte[] packetData, int packetLength) { 长白丹(packetData, packetLength); }

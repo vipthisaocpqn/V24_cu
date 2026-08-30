@@ -2574,3 +2574,4 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 \n+- LoginServer connection model state identifier migration I: completed; renamed three private Chinese backing fields, preserved Chinese properties and English aliases, and paired Debug|x86 builds passed.
 \n+- GS siege timer callback canonicalization I: completed; all four timer registrations including restart path use English handlers, Chinese callbacks remain one-way `wrapper tương thích`, and paired Debug|x86 builds passed.
 \n+- GS world-boss timer callback canonicalization I: completed; redirected four world-boss/invincibility timer paths to English handlers, retained the Chinese player wrapper, and paired Debug|x86 builds passed.
+\n+- GS wedding preparation timer canonicalization I: completed; all three registrations use the English handler, the Chinese callback remains a one-way `wrapper tương thích`, and paired Debug|x86 builds passed.
