@@ -43352,7 +43352,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					if ((double)xNG.Next(1, 100) <= base.剑_移花接木)
 					{
 						DisplayLargeText(base.ID_ToanServerCuaNhanVat, 26);
-						加血((int)(num29 * 0.5));
+						RestoreCharacterHealth((int)(num29 * 0.5));
 					}
 				}
 				if (base.Player_Job == 9)
@@ -43365,7 +43365,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					if ((double)xNG.Next(1, 100) <= base.谭_移花接木)
 					{
 						显示大字(base.ID_ToanServerCuaNhanVat, 26);
-						加血((int)(num29 * 0.5));
+						RestoreCharacterHealth((int)(num29 * 0.5));
 					}
 				}
 			}
@@ -44494,7 +44494,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						if ((double)xNG.Next(1, 100) <= base.剑_移花接木)
 						{
 							显示大字(base.ID_ToanServerCuaNhanVat, 26);
-							加血((int)(num73 * 0.5));
+							RestoreCharacterHealth((int)(num73 * 0.5));
 						}
 					}
 					if (base.Player_Job == 9)
@@ -44507,7 +44507,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						if ((double)xNG.Next(1, 100) <= base.谭_移花接木)
 						{
 							显示大字(base.ID_ToanServerCuaNhanVat, 26);
-							加血((int)(num73 * 0.5));
+							RestoreCharacterHealth((int)(num73 * 0.5));
 						}
 					}
 				}
@@ -45265,7 +45265,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					if ((double)xNG.Next(1, 100) <= base.剑_移花接木)
 					{
 						显示大字(base.ID_ToanServerCuaNhanVat, 26);
-						加血((int)(num34 * 0.5));
+						RestoreCharacterHealth((int)(num34 * 0.5));
 					}
 				}
 				if (base.Player_Job == 9)
@@ -45278,7 +45278,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					if ((double)xNG.Next(1, 100) <= base.谭_移花接木)
 					{
 						显示大字(base.ID_ToanServerCuaNhanVat, 26);
-						加血((int)(num34 * 0.5));
+						RestoreCharacterHealth((int)(num34 * 0.5));
 					}
 				}
 			}
@@ -46738,7 +46738,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						if ((double)xNG.Next(1, 100) <= base.剑_移花接木)
 						{
 							显示大字(base.ID_ToanServerCuaNhanVat, 26);
-							加血((int)(num76 * 0.5));
+							RestoreCharacterHealth((int)(num76 * 0.5));
 						}
 					}
 					if (base.Player_Job == 9)
@@ -46751,7 +46751,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						if ((double)xNG.Next(1, 100) <= base.谭_移花接木)
 						{
 							显示大字(base.ID_ToanServerCuaNhanVat, 26);
-							加血((int)(num76 * 0.5));
+							RestoreCharacterHealth((int)(num76 * 0.5));
 						}
 					}
 				}
@@ -63119,19 +63119,19 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				_potionUseTime = DateTime.Now;
 				if (DanhSachTrangThaiThem.ContainsKey(1000000833))
 				{
-					加血(140);
+					RestoreCharacterHealth(140);
 				}
 				else if (DanhSachTrangThaiThem.ContainsKey(1000000834))
 				{
-					加血(105);
+					RestoreCharacterHealth(105);
 				}
 				else if (TrangThaiBatThuong.ContainsKey(20))
 				{
-					加血(56);
+					RestoreCharacterHealth(56);
 				}
 				else
 				{
-					加血(70);
+					RestoreCharacterHealth(70);
 				}
 				SuDungVatPham(num2, num3, 1);
 				ApplyCharacterPotionEffect(num5);
@@ -63194,15 +63194,15 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				_potionUseTime = DateTime.Now;
 				if (DanhSachTrangThaiThem.ContainsKey(1000000834))
 				{
-					加魔(105);
+					RestoreCharacterMana(105);
 				}
 				else if (TrangThaiBatThuong.ContainsKey(20))
 				{
-					加魔(56);
+					RestoreCharacterMana(56);
 				}
 				else
 				{
-					加魔(70);
+					RestoreCharacterMana(70);
 				}
 				SuDungVatPham(num2, num3, 1);
 				ApplyCharacterPotionEffect(num5);
@@ -63215,15 +63215,15 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				_potionUseTime = DateTime.Now;
 				if (DanhSachTrangThaiThem.ContainsKey(1000000834))
 				{
-					加魔(240);
+					RestoreCharacterMana(240);
 				}
 				else if (TrangThaiBatThuong.ContainsKey(20))
 				{
-					加魔(128);
+					RestoreCharacterMana(128);
 				}
 				else
 				{
-					加魔(160);
+					RestoreCharacterMana(160);
 				}
 				SuDungVatPham(num2, num3, 1);
 				ApplyCharacterPotionEffect(num5);
@@ -63236,15 +63236,15 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				_potionUseTime = DateTime.Now;
 				if (DanhSachTrangThaiThem.ContainsKey(1000000834))
 				{
-					加魔(450);
+					RestoreCharacterMana(450);
 				}
 				else if (TrangThaiBatThuong.ContainsKey(20))
 				{
-					加魔(240);
+					RestoreCharacterMana(240);
 				}
 				else
 				{
-					加魔(300);
+					RestoreCharacterMana(300);
 				}
 				SuDungVatPham(num2, num3, 1);
 				ApplyCharacterPotionEffect(num5);

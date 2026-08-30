@@ -57,6 +57,11 @@ Refactor the `loginServer` and `RxjhServer` source code to use English identifie
 - Retained the four Chinese names as one-way compatibility wrappers; lock keys, formulas, clamping, and all callers remain behavior-compatible.
 - The group has more than 200 combined direct callers and both server builds passed.
 
+## Batch AL: character recovery caller migration
+
+- Migrated 20 GS character HP/MP recovery callers from Chinese wrappers to `RestoreCharacterHealth` and `RestoreCharacterMana`.
+- Remaining Chinese recovery wrappers are retained for compatibility, and pet recovery APIs were not conflated with character recovery.
+
 - The workspace contains later source changes outside the earlier rename batches; because neither source tree is a Git repository, those changes are treated as authoritative working state and are not reverted.
 - All six runtime databases are online in the local SQL Server instance.
 - Login Server `Debug|x86` builds with 2 existing warnings and 0 errors.

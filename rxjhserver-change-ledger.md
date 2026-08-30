@@ -77,6 +77,14 @@ Purpose: line-level audit trail for every meaningful planning, environment, and 
 - Description: promoted four attack/defense percentage bonus implementations to English names with Vietnamese business comments; Chinese methods now delegate one-way.
 - Verification: more than 200 combined callers; lock strings/formulas preserved; no packet/protocol/SQL/schema/Lua changes; GS and LoginServer builds passed.
 
+### Batch AL
+
+- Date: 2026-08-30
+- File: `RxjhServer/RxjhServer/RxjhServer/Players.cs`
+- Change type: caller migration
+- Description: migrated 20 character HP/MP recovery call sites to `RestoreCharacterHealth` and `RestoreCharacterMana`.
+- Verification: pet recovery calls remain separate; Chinese wrappers retained; remaining residue audited; GS and LoginServer builds passed; protected data/protocol surfaces unchanged.
+
 ### Batch DOC-001
 
 - Date: 2026-08-28

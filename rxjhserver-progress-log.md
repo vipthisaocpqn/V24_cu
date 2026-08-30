@@ -54,6 +54,13 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 - Summary: promoted four attack/defense percentage bonus methods to documented English cores and retained Chinese compatibility wrappers.
 - Audit: more than 200 combined callers; wrapper direction/recursion passed; lock keys and formulas preserved; GS and LoginServer builds passed with exit code 0.
 
+### Entry 0XE - Batch AL
+
+- Status: completed
+- Topic: character recovery caller migration
+- Summary: migrated 20 GS callers to the English HP/MP recovery cores while preserving Chinese compatibility wrappers and separate pet recovery behavior.
+- Audit: remaining Chinese calls are explicitly tracked; no packet/protocol/SQL/Lua changes; GS and LoginServer builds passed with exit code 0.
+
 ### Entry 001
 
 - Status: completed
