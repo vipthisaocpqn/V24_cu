@@ -3055,4 +3055,8 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 ### Entry 0YU - Batch BY
 - Normalized English parameters in 20 GS database compatibility wrappers across transaction, guild, ranking, mail and relation workflows.
 - Preserved method names, SQL/schema and argument order; paired build audit completed.
+
+### Entry 0YV - Batch BZ
+- Normalized English parameters in 21 GS Players quest, skill-book, activity and crafting wrappers.
+- Preserved Chinese APIs, packet values/order and Lua surfaces; paired build audit completed.
 - Preserved drop/event values and protocol/data surfaces; caller residue and collision audits completed.

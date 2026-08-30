@@ -84469,41 +84469,41 @@ MoveCharacter(1022f, -695f, 15f, 30100);
     // Chinese wrapper tương thích cho API gửi sách kỹ năng chuyển chức lần sáu.
     public void 发送六转技能书(int 空位) => SendSixthTurnSkillBook(空位);
     // Chinese wrapper tương thích cho API gửi sách kỹ năng chuyển chức lần bảy.
-    public void 发送七转技能书(int 空位) => SendSeventhTurnSkillBook(空位);
+    public void 发送七转技能书(int inventorySlot) => SendSeventhTurnSkillBook(inventorySlot);
     // Chinese wrapper tương thích cho API gửi sách kỹ năng chuyển chức lần tám.
-    public void 发送八转技能书(int 空位) => SendEighthTurnSkillBook(空位);
+    public void 发送八转技能书(int inventorySlot) => SendEighthTurnSkillBook(inventorySlot);
     // Chinese wrapper tương thích cho API gửi sách kỹ năng chuyển chức lần chín.
-    public void 发送九转技能书(int 空位) => SendNinthTurnSkillBook(空位);
+    public void 发送九转技能书(int inventorySlot) => SendNinthTurnSkillBook(inventorySlot);
     // Chinese wrapper tương thích cho API gửi sách kỹ năng chuyển chức lần mười.
-    public void 发送十转技能书(int 空位) => SendTenthTurnSkillBook(空位);
+    public void 发送十转技能书(int inventorySlot) => SendTenthTurnSkillBook(inventorySlot);
     // Chinese wrapper tương thích cho API gửi sách kỹ năng chuyển chức lần mười một.
-    public void 发送十一转技能书(int 空位) => SendEleventhTurnSkillBook(空位);
+    public void 发送十一转技能书(int inventorySlot) => SendEleventhTurnSkillBook(inventorySlot);
     // Chinese wrapper tương thích cho API gửi sách kỹ năng chuyển chức lần mười hai.
-    public void 发送十二转技能书(int 空位) => SendTwelfthTurnSkillBook(空位);
+    public void 发送十二转技能书(int inventorySlot) => SendTwelfthTurnSkillBook(inventorySlot);
     // Chinese wrapper tương thích cho API gửi sách kỹ năng chuyển chức lần bốn.
-    public void 发送四转技能书(int 空位) => SendFourthTurnSkillBook(空位);
+    public void 发送四转技能书(int inventorySlot) => SendFourthTurnSkillBook(inventorySlot);
 
     // wrapper tương thích cho API di chuyển nhiệm vụ legacy.
-    public void 任务移动(byte[] d, int n) => HandleTaskMovement(d, n);
+    public void 任务移动(byte[] packetData, int packetLength) => HandleTaskMovement(packetData, packetLength);
     // wrapper tương thích cho API hệ thống nhiệm vụ legacy.
-    public void 任务系统(byte[] d, int n) => HandleTaskSystem(d, n);
+    public void 任务系统(byte[] packetData, int packetLength) => HandleTaskSystem(packetData, packetLength);
     public static void 放弃任务删除任务道具(Players p, int id) => xemoveAbandonedTaskItems(p, id);
 // Nghiệp vụ: Xác thực điều kiện quest và chi phí kèm theo.
     public static bool 任务特殊要求判断(Players p, QuestDefinition q, bool remove) => ValidateTaskSpecialRequirement(p, q, remove);
 // Nghiệp vụ: Thực hiện trao phần thưởng vật phẩm quest.
     public static void 奖励任务道具(Players p, QuestxewardItem item) => GrantTaskItemReward(p, item);
     // wrapper tương thích cho API chuyển line trong nhiệm vụ legacy.
-    public void 任务换线(int id, int n, int stage, int server) => HandleTaskServerSwitch(id, n, stage, server);
+    public void 任务换线(int taskId, int operationId, int stage, int serverId) => HandleTaskServerSwitch(taskId, operationId, stage, serverId);
     // wrapper tương thích cho API nhận phần thưởng trợ thủ giang hồ legacy.
-    public void 领取江湖小助手(int n, int n2, int n3) => ClaimJianghuAssistant(n, n2, n3);
-    public void 兑换地下密路结界符咒(int n, int n2, int n3) => ExchangeUndergroundSeal(n, n2, n3);
-    public void 领取春花1(int n, int n2, int n3) => ClaimSpringFlower1(n, n2, n3);
-    public void 领取春花2(int n, int n2, int n3) => ClaimSpringFlower2(n, n2, n3);
-    public void 领取春花3(int n, int n2, int n3) => ClaimSpringFlower3(n, n2, n3);
-    public void 领取呆萌小鸡1(int n, int n2, int n3) => ClaimCuteChick1(n, n2, n3);
-    public void 领取呆萌小鸡2(int n, int n2, int n3) => ClaimCuteChick2(n, n2, n3);
-    public void 领取呆萌小鸡3(int n, int n2, int n3) => ClaimCuteChick3(n, n2, n3);
-    public void 领取呆萌小鸡4(int n, int n2, int n3) => ClaimCuteChick4(n, n2, n3);
+    public void 领取江湖小助手(int taskId, int itemId, int quantity) => ClaimJianghuAssistant(taskId, itemId, quantity);
+    public void 兑换地下密路结界符咒(int taskId, int itemId, int quantity) => ExchangeUndergroundSeal(taskId, itemId, quantity);
+    public void 领取春花1(int taskId, int itemId, int quantity) => ClaimSpringFlower1(taskId, itemId, quantity);
+    public void 领取春花2(int taskId, int itemId, int quantity) => ClaimSpringFlower2(taskId, itemId, quantity);
+    public void 领取春花3(int taskId, int itemId, int quantity) => ClaimSpringFlower3(taskId, itemId, quantity);
+    public void 领取呆萌小鸡1(int taskId, int itemId, int quantity) => ClaimCuteChick1(taskId, itemId, quantity);
+    public void 领取呆萌小鸡2(int taskId, int itemId, int quantity) => ClaimCuteChick2(taskId, itemId, quantity);
+    public void 领取呆萌小鸡3(int taskId, int itemId, int quantity) => ClaimCuteChick3(taskId, itemId, quantity);
+    public void 领取呆萌小鸡4(int taskId, int itemId, int quantity) => ClaimCuteChick4(taskId, itemId, quantity);
     public void 呆萌设置任务(int id, int stage) => ConfigureCuteTask(id, stage);
     public void 英雄职业武器任务(int n, int n2, int n3) => HandleHeroWeaponTask(n, n2, n3);
     public void 兑换封印宝箱(int id, int czid, int stage) => ExchangeSealedChest(id, czid, stage);
@@ -84512,9 +84512,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
     public void 每日天池神丹任务(int n, int n2, int n3) => HandleDailyHeavenPoolTask(n, n2, n3);
     public void 武皇币兑换任务(int n, int n2, int n3) => ExchangeWuhuangCoinsTask(n, n2, n3);
 
-    public void 制作系统制作(byte[] d, int n) => HandleCraftingSystemLegacy(d, n);
+    public void 制作系统制作(byte[] packetData, int packetLength) => HandleCraftingSystemLegacy(packetData, packetLength);
     public void 制作减去数量(int p, int q, int type) => DeductCraftingQuantity(p, q, type);
-    public void 学习制作技能(byte[] d, int n) => LearnCraftingSkill(d, n);
+    public void 学习制作技能(byte[] packetData, int packetLength) => LearnCraftingSkill(packetData, packetLength);
     public void 潜行(byte[] d, int n) => HandleStealth(d, n);
     public void 异口同声处理程序(byte[] d, int n) => HandleGroupVoice(d, n);
     public void 异口同声提示信息发送(string text) => SendGroupVoicePrompt(text);
