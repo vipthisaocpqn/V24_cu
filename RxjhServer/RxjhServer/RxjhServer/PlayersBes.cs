@@ -15341,7 +15341,7 @@ public class PlayersBes : 气功属性
 			}
 			if (num2 >= 2)
 			{
-				计算星套装追加属性(num2);
+				CalculateStarSetAttributes(num2);
 			}
 			HasWeaponAttributeCharm();
 			CalculatePvpAccessoryBonus();
@@ -18253,7 +18253,7 @@ public class PlayersBes : 气功属性
 			发包类.Write4(FLD_NhanVatVoCong_PhongThu);
 			if (Player_WuXun > 0 && !Client.IsOfflineTraining)
 			{
-				发送PVP战斗力减少图标(0, 0);
+				SendPvpPowerChangeIcon(0, 0);
 			}
 			发包类.Write4(Player_WuXun);
 			发包类.Write4(NhanVatChinhTa);

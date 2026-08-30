@@ -40550,35 +40550,35 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				if (base.Player_WuXun <= -25000)
 				{
 					base.FLD_SoAmVoHuanGiamSatThuong = 0.5;
-					发送PVP战斗力减少图标(1, 5);
+					SendPvpPowerChangeIcon(1, 5);
 				}
 				else if (base.Player_WuXun <= -20000)
 				{
 					base.FLD_SoAmVoHuanGiamSatThuong = 0.4;
-					发送PVP战斗力减少图标(1, 4);
+					SendPvpPowerChangeIcon(1, 4);
 				}
 				else if (base.Player_WuXun <= -15000)
 				{
 					base.FLD_SoAmVoHuanGiamSatThuong = 0.3;
-					发送PVP战斗力减少图标(1, 3);
+					SendPvpPowerChangeIcon(1, 3);
 				}
 				else if (base.Player_WuXun <= -10000)
 				{
 					base.FLD_SoAmVoHuanGiamSatThuong = 0.2;
-					发送PVP战斗力减少图标(1, 2);
+					SendPvpPowerChangeIcon(1, 2);
 				}
 				else if (base.Player_WuXun <= -5000)
 				{
 					base.FLD_SoAmVoHuanGiamSatThuong = 0.1;
-					发送PVP战斗力减少图标(1, 1);
+					SendPvpPowerChangeIcon(1, 1);
 				}
 				else if (base.Player_WuXun <= 0)
 				{
-					发送PVP战斗力减少图标(1, 0);
+					SendPvpPowerChangeIcon(1, 0);
 				}
 				else
 				{
-					发送PVP战斗力减少图标(0, 0);
+					SendPvpPowerChangeIcon(0, 0);
 				}
 			}
 		}

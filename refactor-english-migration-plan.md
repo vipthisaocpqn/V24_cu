@@ -5692,6 +5692,12 @@ Exit criteria:
 - Scope: migrated remaining runtime callers for PK/event reward, startup loaders and promotion skill-book delivery to English canonical methods across event, UI and script flows.
 - Compatibility: preserved Chinese implementations/wrappers, reward IDs, skill-book arguments, protocol commands, packet payloads, SQL/schema and Lua exports.
 - Verification: audited caller residue, wrapper direction, overloads, collisions and paired Debug|x86 builds.
+
+### GS PlayersBes residual caller cleanup I
+
+- Scope: migrated the remaining 9 verified callers for PVP power icons, star-set calculation and QiGong refresh in `Players`, `PlayersBes` and the item tool.
+- Compatibility: preserved Chinese implementations/wrappers, numeric values, item behavior, packet payloads, SQL/schema and Lua exports.
+- Verification: treated as a follow-up to the prior 20+ caller batch; audited residue, wrapper direction, overloads and paired Debug|x86 builds.
 ### LoginServer ticket red-text state canonicalization I
 
 - Scope: introduced English canonical storage/property `TicketRedTextEnabled` and migrated all four LoginServer runtime callers.

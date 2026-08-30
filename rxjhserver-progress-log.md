@@ -2720,3 +2720,4 @@ GS immortal-war/guild-war/boss caller canonicalization I: migrated 30 related ev
 GS connection/event/status caller canonicalization I: migrated 25+ Connect/event/status callers to English canonical methods; paired GS/LS builds passed.
 GS combat respawn caller canonicalization I: migrated 20+ remaining PK-mode and death-movement callers to English methods; paired GS/LS builds passed.
 GS runtime reward/loader/skill caller canonicalization I: migrated remaining runtime callers for event reward, loaders and promotion skills; paired GS/LS builds passed.
+GS PlayersBes residual caller cleanup I: migrated 9 verified PVP/star-set/QiGong callers as a follow-up; paired GS/LS Debug|x86 builds passed.

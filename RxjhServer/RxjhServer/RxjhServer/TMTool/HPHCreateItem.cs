@@ -4967,7 +4967,7 @@ namespace ToolGM
                 //players.ThayDoiVatPhamTheoJob();
                 players.ThongBaoHeThong("Chuyển char thành công!", 7);
                 players.SaveCharacterDataStoredProcedure();
-                players.更新气功();
+                players.RecalculateQiGongStatsCanonical();
                 players.CharacterRelog(null, 0);
                 MessageBox.Show("Đổi char thành công!");
             }
