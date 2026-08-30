@@ -314,7 +314,7 @@ public class frmRobot : Form
 						netState.Player.HandleRobotConnectionLogin(uid);
 						netState.Player.HandleRobotCharacterLogin(empty);
 						netState.Player.Config.PartyEnabled = 1;
-						netState.Player.是否人物离线挂机 = true;
+						netState.Player.IsOfflineTrainingCharacter = true;
 						if (netState.Player.Player_Level < initLv)
 						{
 							netState.Player.Player_Level = initLv;

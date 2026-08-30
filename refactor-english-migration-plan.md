@@ -5429,3 +5429,8 @@ Exit criteria:
 - Scope: migrated internal callers for the 19 newly added movement/attack/session properties to English names.
 - Compatibility: retained Chinese fields and aliases; packet/reflection behavior and state values are unchanged.
 - Verification: audit caught and corrected the `怒气` substring collision inside method name `清除怒气`; final caller/residue audit and paired Debug|x86 builds passed.
+### GS offline training caller migration I
+
+- Scope: migrated the external robot control caller in `frmRobot` from `是否人物离线挂机` to `IsOfflineTrainingCharacter`.
+- Compatibility: retained the Chinese field and English alias over identical storage; offline-training state and protocol behavior are unchanged.
+- Verification: external caller residue audit passed; no additional safe callers exist in the selected combat-state group.
