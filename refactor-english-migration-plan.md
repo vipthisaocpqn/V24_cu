@@ -4251,3 +4251,9 @@ Exit criteria:
 - Scope: migrated the `Players` self-owned `StartAutoAttackCore`, `StopAutoAttackCore` and coordinate-stop timer accesses to `AutoAttackTimer`/`AutoCoordinateTimer` English properties.
 - Compatibility: Chinese timer fields and event names remain available; combat target objects are not touched unless their declared type provides the English alias.
 - Verification: owner-type caller audit, recursion/collision/overload checks and paired `Debug|x86` builds passed; timer interval, enabled state and callbacks are unchanged.
+
+### Batch GS automatic attack timer lifecycle callers
+
+- Scope: migrated 12 additional `Players` self-owned attack-timer disposal/state accesses in logout, disconnect and combat lifecycle paths to `AutoAttackTimer`.
+- Compatibility: `NpcClass` target accesses, Chinese event names and legacy timer fields remain unchanged; timer disposal order, enabled state, packet/protocol, SQL/schema and Lua/reflection surfaces are preserved.
+- Verification: member-owner audit leaves only compatibility/event references, with no wrapper recursion or collision; paired `Debug|x86` builds passed.

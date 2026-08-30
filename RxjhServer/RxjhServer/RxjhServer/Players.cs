@@ -42222,12 +42222,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					npcTemp.NPC死亡 = false;
 					npcTemp.更新死亡数据();
 					npcTemp.xxjh_HP = 0;
-					if (自动攻击 != null)
+					if (AutoAttackTimer != null)
 					{
-						自动攻击.Enabled = false;
-						自动攻击.Close();
-						自动攻击.Dispose();
-						自动攻击 = null;
+						AutoAttackTimer.Enabled = false;
+						AutoAttackTimer.Close();
+						AutoAttackTimer.Dispose();
+						AutoAttackTimer = null;
 					}
 				}
 				return false;
@@ -42494,12 +42494,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				value.UpdateNpcDeathData();
 				value.xxjh_HP = 0;
-				if (自动攻击 != null)
+				if (AutoAttackTimer != null)
 				{
-					自动攻击.Enabled = false;
-					自动攻击.Close();
-					自动攻击.Dispose();
-					自动攻击 = null;
+					AutoAttackTimer.Enabled = false;
+					AutoAttackTimer.Close();
+					AutoAttackTimer.Dispose();
+					AutoAttackTimer = null;
 				}
 				return;
 			}
@@ -48050,12 +48050,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				value.UpdateNpcDeathData();
 				value.xxjh_HP = 0;
-				if (自动攻击 != null)
+				if (AutoAttackTimer != null)
 				{
-					自动攻击.Enabled = false;
-					自动攻击.Close();
-					自动攻击.Dispose();
-					自动攻击 = null;
+					AutoAttackTimer.Enabled = false;
+					AutoAttackTimer.Close();
+					AutoAttackTimer.Dispose();
+					AutoAttackTimer = null;
 				}
 			}
 			else
