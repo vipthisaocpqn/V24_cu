@@ -2556,3 +2556,4 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 \n+- GS receive/disconnect callback canonicalization I: renamed two private callbacks and routed world cleanup through `RemoveWorldRegistration`, retaining `delWorldIdd` wrapper; paired builds passed.
 \n+- GS logout notification canonicalization I: introduced English `NotifyLoginServerLogout`, redirected two internal callers, retained `IDout` wrapper and preserved `用户登出` protocol behavior; paired builds passed.
 \n+- GS bot-offline mode canonicalization I: renamed the bot-offline implementation to `EnableBotOfflineMode`, migrated two callers, retained `离线挂机` wrapper and preserved bot/socket behavior; paired builds passed.
+\n+- GS cloud-offline mode canonicalization I: renamed the cloud-offline implementation to `EnableCloudOfflineMode`, migrated one caller, retained the legacy wrapper and preserved cloud/socket behavior; paired builds passed.

@@ -580,7 +580,8 @@ public class NetState : IDisposable
 	// wrapper tương thích cho API Chinese bật chế độ bot offline legacy.
 	public void 离线挂机() => EnableBotOfflineMode();
 
-	public void TreoMatTrenDamMayKhiOffline()
+	// Nghiệp vụ: ngắt socket và chuyển phiên sang chế độ cloud offline của GS.
+	public void EnableCloudOfflineMode()
 	{
 		if (CInfo.Server.Disconnect(CInfo.ConnId))
 		{
@@ -592,6 +593,9 @@ public class NetState : IDisposable
 			Form1.WriteLine(3, CInfo.WorldId + " 云挂机错误 " + ToString());
 		}
 	}
+
+	// wrapper tương thích cho API legacy chuyển phiên sang cloud offline.
+	public void TreoMatTrenDamMayKhiOffline() => EnableCloudOfflineMode();
 
 	public void DisposedOffline()
 	{

@@ -4823,6 +4823,12 @@ Exit criteria:
 - Compatibility: `离线挂机` remains a one-way `wrapper tương thích`; the distinct `Offline` training path, bot flag, socket disconnect, logs, commands, SQL/schema and Lua exports are unchanged.
 - Verification: audited semantic distinction between offline training and bot mode, callers, recursion and comments; paired Debug|x86 builds passed.
 
+### GS cloud-offline mode canonicalization I
+
+- Scope: made `EnableCloudOfflineMode` the English canonical implementation and migrated the internal player caller.
+- Compatibility: `TreoMatTrenDamMayKhiOffline` remains a one-way `wrapper tương thích`; cloud flag, socket disconnect, logs, commands, SQL/schema and Lua exports are unchanged.
+- Verification: audited caller direction, wrapper recursion and state semantics; paired Debug|x86 builds passed.
+
 ### GS/LoginServer receive-dispatch transport audit I
 
 - Scope: audited 20 receive/dispatch/login/logout/hand-off methods across `SockClient` and `Connect`; normalized GS `SendText`/`发送` transport parameters to `message`.

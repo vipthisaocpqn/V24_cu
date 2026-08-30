@@ -31715,7 +31715,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					LuuDuLieuCash();
 					LuuDuLieuNhanVat();
 					World.SoLuongTreoMayTrenDamMay++;
-					base.Client.TreoMatTrenDamMayKhiOffline();
+					base.Client.EnableCloudOfflineMode();
 					Form1.WriteLine(1, "[" + base.UserName + "]Vào chế độ treo máy đám mây: Tọa độ X :" + ToaDoKhiTreoMayTuDong_X + " Tọa độ Y :" + ToaDoKhiTreoMayTuDong_Y);
 					return true;
 				}
