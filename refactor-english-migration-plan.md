@@ -6710,6 +6710,7 @@ Exit criteria:
 
 ## Batch DX: GS experience and timed-PK alias comments
 - Scope: documented 22 existing English canonical aliases for experience thresholds, timed-PK maps and offline-hunt settings.
+- Batch DY checkpoint: reviewed remaining Chinese parameters across GS and LoginServer connection/authentication/character/hand-off paths. Keep protocol/data types unchanged unless a complete cross-project mapping is available; paired Debug|x86 builds passed.
 - Compatibility: no implementation, field, configuration key, protocol, SQL/schema or Lua/API surface changed.
 - Verification: audited comment placement and direct field mapping; paired GS/LS Debug|x86 builds required.
 

@@ -3245,3 +3245,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 ### Entry 117 - Batch DX
 - Documented 22 GS World English canonical aliases for experience thresholds, timed-PK maps and offline hunting.
 - Preserved implementation and all compatibility/configuration/protocol/data surfaces; comment audit completed before build.
+### Entry 118 - Cross-server residue audit
+- Audited remaining Chinese parameters in GS/LS connection, authentication, character and hand-off surfaces; no safe LoginServer batch of 20+ English public methods was found without touching protocol/data types.
+- Preserved Chinese API, packet payload/opcode/length/read-write state, SQL/schema and Lua/reflection surfaces; avoided unrelated dirty files.
+- Verification: GS and LoginServer Debug|x86 builds passed with exit code 0.
