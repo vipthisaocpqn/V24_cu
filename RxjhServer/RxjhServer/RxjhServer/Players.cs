@@ -678,7 +678,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	{
 		if (自动坐标 != null)
 		{
-			自动坐标.Stop();
+			AutoCoordinateTimer.Stop();
 		}
 	}
 
@@ -34589,12 +34589,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				x = 假人本次目标X;
 				y = 假人本次目标Y;
 				当前移动距离 = 0.0;
-				if (自动坐标 != null)
+				if (AutoCoordinateTimer != null)
 				{
-					自动坐标.Enabled = false;
-					自动坐标.Close();
-					自动坐标.Dispose();
-					自动坐标 = null;
+					AutoCoordinateTimer.Enabled = false;
+					AutoCoordinateTimer.Close();
+					AutoCoordinateTimer.Dispose();
+					AutoCoordinateTimer = null;
 				}
 			}
 		}
