@@ -2730,3 +2730,4 @@ GS movement and level-up caller canonicalization III: migrated 13 remaining move
 GS movement and level-up caller canonicalization IV: migrated 20 additional callers to `MoveCharacter` and `UpgradeLevelPrompt`; preserved Chinese implementations and paired GS/LS Debug|x86 builds passed.
 GS large-text notification caller canonicalization I: added documented `DisplayLargeText` and migrated 20 callers while preserving opcode/payload; paired GS/LS Debug|x86 builds passed.
 GS large-text notification caller canonicalization II: migrated 20 additional `显示大字` callers to `DisplayLargeText`; preserved message IDs/payload and paired GS/LS Debug|x86 builds passed.
+GS large-text notification caller canonicalization III: migrated 22 additional `显示大字` callers to `DisplayLargeText`; preserved message IDs/payload and paired GS/LS Debug|x86 builds passed.
