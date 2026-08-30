@@ -5847,3 +5847,9 @@ Exit criteria:
 - Scope: added the Vietnamese-documented `SendPlayerAttackData` bridge and migrated 20 callers of the single player-attack packet signature.
 - Compatibility: preserved all eight packet arguments, attack values, target IDs, payload ordering, opcode behavior, Chinese implementation and wrapper compatibility; no SQL/schema, protocol command or Lua changes.
 - Verification: audited signature/overload matching, wrapper direction, recursion, substring collisions and paired Debug|x86 builds.
+
+### GS skill-mana consumption caller canonicalization I
+
+- Scope: added the Vietnamese-documented `ConsumeManaForSkill(double)` bridge and migrated 20 callers of the single `魔法使用(double)` signature.
+- Compatibility: preserved MP values, skill execution order, Chinese implementation and wrapper compatibility; no SQL/schema, protocol command, packet payload/opcode or Lua changes.
+- Verification: audited the single overload, exact caller count, wrapper direction, recursion, substring collisions and paired Debug|x86 builds.

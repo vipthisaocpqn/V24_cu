@@ -42958,7 +42958,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							return;
 						}
 						num20 = value2.FLD_AT + (VoCongMoi[3, value2.FLD_INDEX].武功_等级 - 1) * value2.FLD_每级加危害;
-						魔法使用(num19);
+						ConsumeManaForSkill(num19);
 					}
 					else
 					{
@@ -42968,7 +42968,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							return;
 						}
 						num20 = value2.FLD_AT;
-						魔法使用(value2.FLD_MP);
+						ConsumeManaForSkill(value2.FLD_MP);
 					}
 					num9 = ((base.ID_KyNangDangKichHoat == 830401 || base.ID_KyNangDangKichHoat == 840401) ? (num9 + (double)num20 * 0.5) : (num9 + (double)num20 * 0.25));
 				}
@@ -43949,7 +43949,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								return;
 							}
 							num57 = value2.FLD_AT + (VoCongMoi[3, value2.FLD_INDEX].武功_等级 - 1) * value2.FLD_每级加危害;
-							魔法使用(num56);
+						ConsumeManaForSkill(num56);
 						}
 						else
 						{
@@ -43959,7 +43959,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								return;
 							}
 							num57 = value2.FLD_AT;
-							魔法使用(value2.FLD_MP);
+						ConsumeManaForSkill(value2.FLD_MP);
 						}
 						num39 = ((base.ID_KyNangDangKichHoat == 830401 || base.ID_KyNangDangKichHoat == 840401) ? (num39 + (double)num57 * 0.5) : (num39 + (double)num57 * 0.2));
 					}
@@ -45596,7 +45596,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					魔法不足提示();
 					return;
 				}
-				魔法使用(num5);
+					ConsumeManaForSkill(num5);
 			}
 			else if (value.FLD_武功类型 == 2 && base.Player_Job != 13)
 			{
@@ -45614,7 +45614,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					魔法不足提示();
 					return;
 				}
-				魔法使用(value.FLD_MP);
+					ConsumeManaForSkill(value.FLD_MP);
 			}
 			UpdateHealthManaSp();
 			double num6 = value2.反剑攻_无坚不摧;
@@ -46816,7 +46816,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		{
 		case 501201:
 		{
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			double num2 = (110.0 + base.医_妙手回春) * (1.0 + base.医_九天真气 * 10.0);
 			if ((double)xNG.Next(1, 100) <= base.医_升天二气功_万物回春)
 			{
@@ -46831,7 +46831,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 		case 501202:
 		{
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			double num25 = (140.0 + base.医_妙手回春) * (1.0 + base.医_九天真气 * 10.0);
 			if ((double)xNG.Next(1, 100) <= base.医_升天二气功_万物回春)
 			{
@@ -46851,7 +46851,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				SendSystemMessage("你武勋为负数无法使用.....");
 				break;
 			}
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			double num16 = (160.0 + base.医_妙手回春) * (1.0 + base.医_九天真气 * 10.0);
 			if ((double)xNG.Next(1, 100) <= base.医_升天二气功_万物回春)
 			{
@@ -47025,7 +47025,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				value4.DanhSachTrangThaiThem[401303].ClearAdditionalStatus();
 			}
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			LoaiTrangThaiThem value48 = new LoaiTrangThaiThem(value4, 185000 + (int)base.弓_回流真气, 武功ID, 0);
 			value4.DanhSachTrangThaiThem.TryAdd(武功ID, value48);
 			value4.ApplyStatusEffect(BitConverter.GetBytes(武功ID), 1, 185000 + (int)base.弓_回流真气);
@@ -47040,7 +47040,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			break;
 		}
 		case 401201:
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			UpdateHealthManaSp();
 			break;
@@ -47160,7 +47160,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					value4.DanhSachTrangThaiThem[501303].ClearAdditionalStatus();
 				}
 			}
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			double num21 = 180000.0 + base.医_吸星大法;
 			double num22 = 0.05;
 			if (base.医_九天真气 > 0.0)
@@ -47241,7 +47241,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				value4.UpdateSkillsAndStatus();
 				发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			}
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			UpdateHealthManaSp();
 			break;
 		}
@@ -47302,7 +47302,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				value4.UpdateSkillsAndStatus();
 				发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			}
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			UpdateHealthManaSp();
 			break;
 		}
@@ -47319,7 +47319,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			value4.CalculateCharacterEquipmentData();
 			value4.UpdateSkillsAndStatus();
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			UpdateHealthManaSp();
 			break;
 		}
@@ -47380,7 +47380,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				value4.UpdateHealthManaSp();
 				发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			}
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			UpdateHealthManaSp();
 			break;
 		}
@@ -47441,7 +47441,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				value4.UpdateSkillsAndStatus();
 				发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			}
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			UpdateHealthManaSp();
 			break;
 		}
@@ -47506,7 +47506,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				value4.UpdateSkillsAndStatus();
 				发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			}
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			UpdateHealthManaSp();
 			break;
 		}
@@ -48258,7 +48258,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						魔法不足提示();
 						return;
 					}
-					魔法使用(base.CongLucVoCong_VoChong_MP);
+					ConsumeManaForSkill(base.CongLucVoCong_VoChong_MP);
 				}
 				else if (value2.武功_等级 == 3)
 				{
@@ -84647,6 +84647,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
     // Nghiệp vụ: gửi packet kết quả tấn công nhân vật, giữ nguyên dữ liệu sát thương và opcode.
     public void SendPlayerAttackData(Players player, int targetPlayerId, int skillId, int damage, int attackType, int remainingHealth, int barrierAbsorb, int petDamage) => 发送攻击人物数据(player, targetPlayerId, skillId, damage, attackType, remainingHealth, barrierAbsorb, petDamage);
+
+    // Nghiệp vụ: trừ MP theo chi phí kỹ năng trước khi thực hiện phép hoặc võ công.
+    public void ConsumeManaForSkill(double mana) => 魔法使用(mana);
 
     public void MoveCharacter(float x, float y, float z, int map) => 移动(x, y, z, map);
     // Nghiệp vụ: nạp dữ liệu chiến tranh môn phái vào trạng thái nhân vật.

@@ -2745,3 +2745,4 @@ GS nearby-player refresh caller canonicalization I: migrated 20 internal Players
 GS NPC and ground-item refresh caller canonicalization I: added documented English bridges and migrated 20 internal callers; preserved refresh ordering and paired GS/LS Debug|x86 builds passed.
 GS map-leave and mentor-support caller canonicalization I: added LeaveCurrentMap and migrated 23 map, mentor and assist callers; preserved Chinese wrappers and paired GS/LS Debug|x86 builds passed.
 GS player-attack packet caller canonicalization I: added SendPlayerAttackData and migrated 20 callers while preserving all packet arguments; paired GS/LS Debug|x86 builds passed.
+GS skill-mana consumption caller canonicalization I: added ConsumeManaForSkill and migrated 20 callers of 魔法使用(double); paired GS/LS Debug|x86 builds passed.
