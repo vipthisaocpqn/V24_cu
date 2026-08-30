@@ -5,11 +5,14 @@ using loginServer;
 
 public class Sdk
 {
-	public delegate HandleResult OnSend(IntPtr pSender, IntPtr connId, IntPtr pData, int length);
+	// Nghiệp vụ: nhận callback khi thư viện native gửi dữ liệu mạng.
+	public delegate HandleResult OnSend(IntPtr senderHandle, IntPtr connectionId, IntPtr dataPointer, int dataLength);
 
-	public delegate HandleResult OnReceive(IntPtr pSender, IntPtr connId, IntPtr pData, int length);
+	// Nghiệp vụ: nhận callback khi thư viện native nhận dữ liệu mạng.
+	public delegate HandleResult OnReceive(IntPtr senderHandle, IntPtr connectionId, IntPtr dataPointer, int dataLength);
 
-	public delegate HandleResult OnPullReceive(IntPtr pSender, IntPtr connId, int length);
+	// Nghiệp vụ: nhận callback khi có độ dài dữ liệu chờ đọc từ socket.
+	public delegate HandleResult OnPullReceive(IntPtr senderHandle, IntPtr connectionId, int dataLength);
 
 	public delegate HandleResult OnClose(IntPtr pSender, IntPtr connId, SocketOperation enOperation, int errorCode);
 
@@ -238,22 +241,28 @@ public class Sdk
 	public static extern bool HP_Server_Destroying(IntPtr pServer);
 
 	[DllImport("HPSocket4C_U.dll", CharSet = CharSet.Ansi, SetLastError = true)]
-	public static extern bool HP_Server_Send(IntPtr pServer, IntPtr connId, byte[] pBuffer, int length);
+	// Nghiệp vụ: gửi buffer byte tới một kết nối GS qua server native.
+	public static extern bool HP_Server_Send(IntPtr serverHandle, IntPtr connectionId, byte[] buffer, int bufferLength);
 
 	[DllImport("HPSocket4C_U.dll", SetLastError = true)]
-	public static extern bool HP_Server_Send(IntPtr pServer, IntPtr connId, IntPtr pBuffer, int length);
+	// Nghiệp vụ: gửi vùng nhớ native tới một kết nối GS.
+	public static extern bool HP_Server_Send(IntPtr serverHandle, IntPtr connectionId, IntPtr bufferPointer, int bufferLength);
 
 	[DllImport("HPSocket4C_U.dll", CharSet = CharSet.Ansi, SetLastError = true)]
-	public static extern bool HP_Server_SendPart(IntPtr pServer, IntPtr connId, byte[] pBuffer, int length, int iOffset);
+	// Nghiệp vụ: gửi một phần buffer byte tới kết nối GS theo offset.
+	public static extern bool HP_Server_SendPart(IntPtr serverHandle, IntPtr connectionId, byte[] buffer, int bufferLength, int bufferOffset);
 
 	[DllImport("HPSocket4C_U.dll", SetLastError = true)]
-	public static extern bool HP_Server_SendPart(IntPtr pServer, IntPtr connId, IntPtr pBuffer, int length, int iOffset);
+	// Nghiệp vụ: gửi một phần vùng nhớ native tới kết nối GS theo offset.
+	public static extern bool HP_Server_SendPart(IntPtr serverHandle, IntPtr connectionId, IntPtr bufferPointer, int bufferLength, int bufferOffset);
 
 	[DllImport("HPSocket4C_U.dll", SetLastError = true)]
-	public static extern bool HP_Server_SendPackets(IntPtr pServer, IntPtr connId, WSABUF[] pBuffers, int iCount);
+	// Nghiệp vụ: gửi tập hợp buffer đã đóng gói tới kết nối GS.
+	public static extern bool HP_Server_SendPackets(IntPtr serverHandle, IntPtr connectionId, WSABUF[] buffers, int bufferCount);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_Server_Disconnect(IntPtr pServer, IntPtr connId, bool bForce);
+	// Nghiệp vụ: ngắt kết nối client khỏi server native.
+	public static extern bool HP_Server_Disconnect(IntPtr serverHandle, IntPtr connectionId, bool forceDisconnect);
 
 	[DllImport("HPSocket4C_U.dll")]
 	public static extern bool HP_Server_DisconnectLongConnections(IntPtr pServer, uint dwPeriod, bool bForce);
@@ -427,19 +436,24 @@ public class Sdk
 	public static extern bool HP_Client_Stop(IntPtr pClient);
 
 	[DllImport("HPSocket4C_U.dll", CharSet = CharSet.Ansi, SetLastError = true)]
-	public static extern bool HP_Client_Send(IntPtr pClient, byte[] pBuffer, int length);
+	// Nghiệp vụ: gửi buffer byte từ client native tới GS/LoginServer.
+	public static extern bool HP_Client_Send(IntPtr clientHandle, byte[] buffer, int bufferLength);
 
 	[DllImport("HPSocket4C_U.dll", SetLastError = true)]
-	public static extern bool HP_Client_Send(IntPtr pClient, IntPtr pBuffer, int length);
+	// Nghiệp vụ: gửi vùng nhớ native từ client tới GS/LoginServer.
+	public static extern bool HP_Client_Send(IntPtr clientHandle, IntPtr bufferPointer, int bufferLength);
 
 	[DllImport("HPSocket4C_U.dll", CharSet = CharSet.Ansi, SetLastError = true)]
-	public static extern bool HP_Client_SendPart(IntPtr pClient, byte[] pBuffer, int length, int iOffset);
+	// Nghiệp vụ: gửi một phần buffer client theo offset.
+	public static extern bool HP_Client_SendPart(IntPtr clientHandle, byte[] buffer, int bufferLength, int bufferOffset);
 
 	[DllImport("HPSocket4C_U.dll", SetLastError = true)]
-	public static extern bool HP_Client_SendPart(IntPtr pClient, IntPtr pBuffer, int length, int iOffset);
+	// Nghiệp vụ: gửi một phần vùng nhớ client theo offset.
+	public static extern bool HP_Client_SendPart(IntPtr clientHandle, IntPtr bufferPointer, int bufferLength, int bufferOffset);
 
 	[DllImport("HPSocket4C_U.dll", SetLastError = true)]
-	public static extern bool HP_Client_SendPackets(IntPtr pClient, WSABUF[] pBuffers, int iCount);
+	// Nghiệp vụ: gửi tập hợp buffer từ client native.
+	public static extern bool HP_Client_SendPackets(IntPtr clientHandle, WSABUF[] buffers, int bufferCount);
 
 	[DllImport("HPSocket4C_U.dll")]
 	public static extern void HP_Client_SetExtra(IntPtr pClient, IntPtr pExtra);
@@ -535,19 +549,24 @@ public class Sdk
 	public static extern bool HP_Agent_Connect(IntPtr pAgent, string pszBindAddress, ushort usPort, ref IntPtr pconnId);
 
 	[DllImport("HPSocket4C_U.dll", CharSet = CharSet.Ansi, SetLastError = true)]
-	public static extern bool HP_Agent_Send(IntPtr pAgent, IntPtr connId, byte[] pBuffer, int length);
+	// Nghiệp vụ: gửi buffer byte qua agent native tới kết nối server.
+	public static extern bool HP_Agent_Send(IntPtr agentHandle, IntPtr connectionId, byte[] buffer, int bufferLength);
 
 	[DllImport("HPSocket4C_U.dll", SetLastError = true)]
-	public static extern bool HP_Agent_Send(IntPtr pAgent, IntPtr connId, IntPtr pBuffer, int length);
+	// Nghiệp vụ: gửi vùng nhớ native qua agent tới kết nối server.
+	public static extern bool HP_Agent_Send(IntPtr agentHandle, IntPtr connectionId, IntPtr bufferPointer, int bufferLength);
 
 	[DllImport("HPSocket4C_U.dll", SetLastError = true)]
-	public static extern bool HP_Agent_SendPart(IntPtr pAgent, IntPtr connId, byte[] pBuffer, int length, int iOffset);
+	// Nghiệp vụ: gửi một phần buffer agent theo offset.
+	public static extern bool HP_Agent_SendPart(IntPtr agentHandle, IntPtr connectionId, byte[] buffer, int bufferLength, int bufferOffset);
 
 	[DllImport("HPSocket4C_U.dll", SetLastError = true)]
-	public static extern bool HP_Agent_SendPart(IntPtr pAgent, IntPtr connId, IntPtr pBuffer, int length, int iOffset);
+	// Nghiệp vụ: gửi một phần vùng nhớ agent theo offset.
+	public static extern bool HP_Agent_SendPart(IntPtr agentHandle, IntPtr connectionId, IntPtr bufferPointer, int bufferLength, int bufferOffset);
 
 	[DllImport("HPSocket4C_U.dll", SetLastError = true)]
-	public static extern bool HP_Agent_SendPackets(IntPtr pAgent, IntPtr connId, WSABUF[] pBuffers, int iCount);
+	// Nghiệp vụ: gửi tập hợp buffer agent tới kết nối server.
+	public static extern bool HP_Agent_SendPackets(IntPtr agentHandle, IntPtr connectionId, WSABUF[] buffers, int bufferCount);
 
 	[DllImport("HPSocket4C_U.dll")]
 	public static extern bool HP_Agent_Disconnect(IntPtr pAgent, IntPtr connId, bool bForce);
@@ -685,10 +704,12 @@ public class Sdk
 	public static extern uint HP_TcpAgent_GetKeepAliveInterval(IntPtr pAgent);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern FetchResult HP_TcpPullServer_Fetch(IntPtr pServer, IntPtr connId, IntPtr pBuffer, int length);
+	// Nghiệp vụ: lấy dữ liệu đang chờ từ kết nối TCP server native.
+	public static extern FetchResult HP_TcpPullServer_Fetch(IntPtr serverHandle, IntPtr connectionId, IntPtr bufferPointer, int bufferLength);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern FetchResult HP_TcpPullServer_Peek(IntPtr pServer, IntPtr connId, IntPtr pBuffer, int length);
+	// Nghiệp vụ: xem trước dữ liệu chờ đọc từ kết nối TCP server.
+	public static extern FetchResult HP_TcpPullServer_Peek(IntPtr serverHandle, IntPtr connectionId, IntPtr bufferPointer, int bufferLength);
 
 	[DllImport("HPSocket4C_U.dll")]
 	public static extern FetchResult HP_TcpPullClient_Fetch(IntPtr pClient, IntPtr pBuffer, int length);

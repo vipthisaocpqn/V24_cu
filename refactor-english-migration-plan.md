@@ -6592,6 +6592,11 @@ Exit criteria:
 - Compatibility: legacy property names, timer behavior, message rendering categories, protocol strings, SQL/schema and Lua/API surfaces are unchanged.
 - Exception: focused residual batch covers 4 unmigrated properties; no unrelated protocol/config properties were changed.
 - Verification: audited alias direction, timer lifecycle, UI message routing and caller residue; paired GS/LS Debug|x86 builds passed.
+
+## Batch CZ: LoginServer native transport parameter normalization
+- Scope: normalized English parameter names and added Vietnamese business comments across 21 Sdk network send/receive/fetch delegates and P/Invoke declarations.
+- Compatibility: native entrypoint names, ABI types/order, buffer lengths/offsets, packet payloads, protocol commands, SQL/schema and Lua/API surfaces are unchanged.
+- Verification: audited positional call-sites, overload boundaries, native declaration collisions and packet parameter forwarding; paired GS/LS Debug|x86 builds passed.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.

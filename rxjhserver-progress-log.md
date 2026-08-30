@@ -3152,6 +3152,10 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Added English canonical message/timer properties and migrated internal `Form1` and `Player` callers to `MessageType`, `MessageText` and `ExpirationTime`.
 - Preserved legacy aliases, timer lifecycle, message rendering behavior and all protocol/data surfaces; focused residual batch had 4 properties, and paired builds passed.
 
+### Entry 0ZT - Batch CZ
+- Normalized English parameter names and comments across 21 LoginServer Sdk network send/receive/fetch delegates and native declarations.
+- Preserved native names, ABI/order, buffer lengths/offsets, packet/protocol/data surfaces; positional call-site and collision audits passed, with paired builds green.
+
 ### Entry 0ZN - Batch CS
 - Normalized English parameter names across 20 GS PlayersBes combat-bonus, inventory, equipment, resource-restore and rose-ranking wrappers.
 - Preserved Chinese wrapper names, canonical targets, argument order and packet/protocol/data surfaces; paired builds passed.
