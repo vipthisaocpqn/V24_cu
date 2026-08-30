@@ -4750,3 +4750,9 @@ Exit criteria:
 - Scope: renamed remaining non-English/inconsistent locals in `HandleRobotConnectionLoginCore`, `SendCharacterDeletionResultCore`, and `DeleteCharacterByNameCore` to English business names.
 - Compatibility: Chinese packet entrypoints and wrappers remain unchanged; SQL text, database names/fields, packet bytes and inter-server command strings are unchanged.
 - Verification: audited wrapper direction, protocol-string/packet invariance and paired GS/LoginServer Debug|x86 builds.
+
+### GS/LoginServer connection command caller migration II
+
+- Scope: audited 20 related connection, login, hand-off, kick and broadcast methods across GS `Connect` and LoginServer command surfaces; migrated the GS packet dispatcher to `ApplyCharacterConfigurationCore` and normalized kick-handler locals.
+- Compatibility: Chinese command entrypoints remain one-way `wrapper tương thích`; LoginServer command strings, SQL/schema, packet payload/opcodes/lengths and Lua exports are unchanged.
+- Verification: checked caller direction, wrapper recursion, overloads, substring collisions and cross-server name parity; paired Debug|x86 builds are required before commit.

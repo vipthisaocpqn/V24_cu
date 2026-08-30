@@ -1906,7 +1906,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					break;
 				case 22:
-					更新配置(data, length);
+					ApplyCharacterConfigurationCore(data, length);
 					break;
 				case 23:
 					HandleBattleGodTitleActivation(data, length);

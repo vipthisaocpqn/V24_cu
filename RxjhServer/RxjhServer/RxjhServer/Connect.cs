@@ -913,14 +913,14 @@ public class Connect
 		try
 		{
 			Players players = World.FindPlayerByUserId(userId);
-			string empty = string.Empty;
-			string empty2 = string.Empty;
-			string empty3 = string.Empty;
+			string unusedAccountField = string.Empty;
+			string unusedCharacterField = string.Empty;
+			string unusedSessionField = string.Empty;
 			if (players == null)
 			{
 				return;
 			}
-			string userid2 = players.Userid;
+			string playerUserId = players.Userid;
 			string userName = players.UserName;
 			players.Client.ToString();
 			if (players.Client.IsBot)
