@@ -2563,11 +2563,11 @@ MoveCharacter(415f, 1528f, 15f, 101);
 				int num2 = 0;
 				foreach (组队Class value in World.W组队.Values)
 				{
-					if (value.组队列表.Count >= 8)
+					if (value.PartyMembers.Count >= 8)
 					{
 						continue;
 					}
-					foreach (Players value2 in value.组队列表.Values)
+					foreach (Players value2 in value.PartyMembers.Values)
 					{
 						if (!value2.UserName.Equals(value.队长))
 						{
@@ -2597,7 +2597,7 @@ MoveCharacter(415f, 1528f, 15f, 101);
 							发包类.Write1(value.队伍级别);
 						}
 						发包类.WriteString(value2.UserName, 15);
-						发包类.Write1(value.组队列表.Count);
+					发包类.Write1(value.PartyMembers.Count);
 						发包类.Write4(0);
 						发包类.Write4(value2.NhanVatToaDo_BanDo);
 						for (int i = 0; i < 10; i++)
@@ -28253,7 +28253,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					break;
 				}
-				if (!value2.组队列表.ContainsKey(num2))
+				if (!value2.PartyMembers.ContainsKey(num2))
 				{
 					if (World.是否开启票红字2 == 1)
 					{
@@ -28280,7 +28280,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					break;
 				}
-				if (!value.组队列表.ContainsKey(num2))
+				if (!value.PartyMembers.ContainsKey(num2))
 				{
 					if (World.是否开启票红字2 == 1)
 					{
@@ -28330,8 +28330,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				发包类.Write(value.道具分配规则);
 				发包类.Write(value.队伍级别);
 				发包类.Write(0);
-				发包类.Write(value.组队列表.Count);
-				foreach (Players value2 in value.组队列表.Values)
+				发包类.Write(value.PartyMembers.Count);
+				foreach (Players value2 in value.PartyMembers.Values)
 				{
 					if (value2.Player_Job == World.GioiHanNgheNghiep1 && value2.Player_Level >= World.CapDoGioiHanNgheNghiep1)
 					{
@@ -28363,7 +28363,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					发包类.Write(0);
 					发包类.Write4(0);
 				}
-				for (int i = 0; i < value.组队列表.Count; i++)
+				for (int i = 0; i < value.PartyMembers.Count; i++)
 				{
 					if (base.Client != null)
 					{
@@ -28483,7 +28483,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				value.邀请人 = null;
 			}
-			if (value.组队列表.Count <= 1)
+			if (value.PartyMembers.Count <= 1)
 			{
 				value.Dispose();
 				World.W组队.TryRemove(组队id, out var _);
@@ -28522,9 +28522,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					break;
 				}
-				if (value3.组队列表.Count < 8)
+			if (value3.PartyMembers.Count < 8)
 				{
-					if (!value3.组队列表.ContainsKey(base.ID_ToanServerCuaNhanVat))
+				if (!value3.PartyMembers.ContainsKey(base.ID_ToanServerCuaNhanVat))
 					{
 						value3.组队列表.TryAdd(base.ID_ToanServerCuaNhanVat, this);
 						value3.AddPartyMemberPrompt(this);
@@ -28563,7 +28563,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						value.离线队长.Client.Send(array3, array3.Length);
 					}
 					value.邀请人 = null;
-					if (value.组队列表.Count <= 1)
+				if (value.PartyMembers.Count <= 1)
 					{
 						value.离线队长.组队id = 0;
 						value.离线队长.GiaiDoanToDoi = 0;
@@ -79460,7 +79460,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							SendSystemMessage("当前队伍级别为" + value.队伍级别 + "级。", 50, "系统提示");
 							return;
 						}
-						if (value.组队列表.Count < 8 && value.组队列表.Count != 1)
+						if (value.PartyMembers.Count < 8 && value.PartyMembers.Count != 1)
 						{
 							num = 26;
 							value.邀请人 = players;
@@ -79476,7 +79476,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					if (World.W组队.TryGetValue(组队id, out var value2))
 					{
 						value2.邀请人 = null;
-						if (value2.组队列表.Count < 8 && !value2.组队列表.ContainsKey(players.ID_ToanServerCuaNhanVat))
+						if (value2.PartyMembers.Count < 8 && !value2.PartyMembers.ContainsKey(players.ID_ToanServerCuaNhanVat))
 						{
 							value2.组队列表.TryAdd(players.ID_ToanServerCuaNhanVat, players);
 							value2.AddPartyMemberPrompt(players);

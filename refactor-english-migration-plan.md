@@ -6151,3 +6151,8 @@ Exit criteria:
 - Scope: migrated 20 GS callers from `显示大字` to the existing `DisplayLargeText` method while preserving every receiver and message ID.
 - Compatibility: retained the Chinese API as a `wrapper tương thích`; preserved client notification payloads, protocol/opcodes, SQL/schema and Lua exports.
 - Verification: audited caller residue, wrapper direction, collision and receiver/message-ID integrity; paired GS/LS Debug|x86 builds passed.
+### GS party member property caller canonicalization I
+
+- Scope: added the English `PartyMembers` property for the GS party member collection and migrated 20 callers from `组队列表`.
+- Compatibility: retained the Chinese field as a `wrapper tương thích`; preserved collection type, party membership behavior, packet payloads, protocol/opcodes, SQL/schema and Lua surfaces.
+- Verification: audited receiver qualification, collection read/write semantics, collision and caller residue; paired GS/LS Debug|x86 builds passed.

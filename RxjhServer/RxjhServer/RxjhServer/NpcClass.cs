@@ -2639,7 +2639,7 @@ public class NpcClass : IDisposable
 				DistributeDeathDrop(yxqplayer, isParty: false);
 				return;
 			}
-			foreach (Players value2 in value.组队列表.Values)
+				foreach (Players value2 in value.PartyMembers.Values)
 			{
 				if (IsPlayerWithinRange(1000, value2) && value2.HP_NhanVat > 0 && !value2.PlayerDeath)
 				{
@@ -3158,7 +3158,7 @@ public class NpcClass : IDisposable
 						return;
 					}
 					ConcurrentDictionary<int, Players> concurrentDictionary = new ConcurrentDictionary<int, Players>();
-					foreach (Players value2 in value.组队列表.Values)
+				foreach (Players value2 in value.PartyMembers.Values)
 					{
 						if (IsPlayerWithinRange(700, value2))
 						{

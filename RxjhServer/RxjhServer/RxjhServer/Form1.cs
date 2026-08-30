@@ -2392,8 +2392,8 @@ public class Form1 : Form
             }
             foreach (组队Class value3 in World.W组队.Values)
             {
-                WriteLine(2, "组队:" + value3.组队id + "人物：" + value3.组队列表.Count);
-                foreach (Players value4 in value3.组队列表.Values)
+                WriteLine(2, "组队:" + value3.组队id + "人物：" + value3.PartyMembers.Count);
+                foreach (Players value4 in value3.PartyMembers.Values)
                 {
                     WriteLine(2, "组队员:" + value4.Userid + "人物:" + value4.UserName);
                 }

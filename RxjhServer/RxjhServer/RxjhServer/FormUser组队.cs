@@ -76,7 +76,7 @@ public class FormUser组队 : Form
 			try
 			{
 				array[0] = value.组队id.ToString();
-				array[1] = value.组队列表.Count.ToString();
+			array[1] = value.PartyMembers.Count.ToString();
 				array[2] = value.队长;
 				listView1.Items.Insert(listView1.Items.Count, new ListViewItem(array));
 			}
@@ -93,7 +93,7 @@ public class FormUser组队 : Form
 			return;
 		}
 		listView2.Items.Clear();
-		foreach (Players value2 in value.组队列表.Values)
+		foreach (Players value2 in value.PartyMembers.Values)
 		{
 			string[] array = new string[18];
 			try

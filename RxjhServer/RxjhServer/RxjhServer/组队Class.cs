@@ -10,7 +10,11 @@ public class 组队Class : IDisposable
 {
 	public List<Players> tem = new List<Players>();
 
+	// wrapper tương thích cho field danh sách thành viên party legacy.
 	public ConcurrentDictionary<int, Players> 组队列表;
+
+	// Nghiệp vụ: quản lý danh sách nhân vật thuộc cùng một nhóm để broadcast và điều phối party.
+	public ConcurrentDictionary<int, Players> PartyMembers { get => 组队列表; set => 组队列表 = value; }
 
 	private ConcurrentDictionary<string, 离线队员> 离线队员列表;
 
