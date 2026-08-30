@@ -5865,3 +5865,9 @@ Exit criteria:
 - Scope: migrated the final 20 remaining direct callers of the existing `SendPlayerAttackData` bridge for the single eight-argument signature.
 - Compatibility: preserved target IDs, skill IDs, damage/type/health values, payload ordering, opcode behavior, Chinese implementation and wrapper compatibility; no SQL/schema, protocol command or Lua changes.
 - Verification: confirmed zero Chinese direct callers outside the implementation and wrapper, audited overload/recursion/collision risks and passed paired Debug|x86 builds.
+
+### GS equipment-set item selection caller canonicalization I
+
+- Scope: added the Vietnamese-documented `GetSetItemIdForProfile` bridge and migrated 20 callers of the single five-argument set-item selection signature.
+- Compatibility: preserved job, level, branch, sex and faction values and selection behavior; kept the Chinese implementation/wrapper and changed no SQL/schema, protocol, packet or Lua surface.
+- Verification: audited signature matching, overload/collision risk, recursion, exact caller count and paired Debug|x86 builds.

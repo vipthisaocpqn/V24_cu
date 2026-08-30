@@ -69786,10 +69786,10 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						itemId2 = 取套装物品ID(job, 10, 1, sex, zx);
 						break;
 					case 1502:
-						itemId2 = 取套装物品ID2(job, 169, 1, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 169, 1, sex, zx);
 						break;
 					case 1503:
-						itemId2 = 取套装物品ID2(job, 169, 1, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 169, 1, sex, zx);
 						break;
 					}
 					break;
@@ -69800,10 +69800,10 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						itemId2 = ((job != 11) ? 500002 : 500102);
 						break;
 					case 1502:
-						itemId2 = 取套装物品ID2(job, 169, 2, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 169, 2, sex, zx);
 						break;
 					case 1503:
-						itemId2 = 取套装物品ID2(job, 169, 2, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 169, 2, sex, zx);
 						break;
 					}
 					break;
@@ -69855,10 +69855,10 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						break;
 					case 1502:
-						itemId2 = 取套装物品ID2(job, 169, 4, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 169, 4, sex, zx);
 						break;
 					case 1503:
-						itemId2 = 取套装物品ID2(job, 169, 4, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 169, 4, sex, zx);
 						break;
 					}
 					break;
@@ -69869,10 +69869,10 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						itemId2 = ((job != 11) ? 800003 : 800103);
 						break;
 					case 1502:
-						itemId2 = 取套装物品ID2(job, 169, 5, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 169, 5, sex, zx);
 						break;
 					case 1503:
-						itemId2 = 取套装物品ID2(job, 169, 5, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 169, 5, sex, zx);
 						break;
 					}
 					break;
@@ -69883,10 +69883,10 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						itemId2 = ((job != 11) ? 400001 : 400101);
 						break;
 					case 1502:
-						itemId2 = 取套装物品ID2(job, 169, 6, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 169, 6, sex, zx);
 						break;
 					case 1503:
-						itemId2 = 取套装物品ID2(job, 169, 6, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 169, 6, sex, zx);
 						break;
 					}
 					break;
@@ -70051,37 +70051,37 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					switch (type)
 					{
 					case 80:
-						itemId2 = 取套装物品ID2(job, 79, 1, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 79, 1, sex, zx);
 						break;
 					case 90:
 						itemId2 = ((base.Player_Job <= 7) ? 取套装物品ID2(job, 89, 1, sex, zx) : 取套装物品ID2(job, 79, 1, sex, zx));
 						break;
 					case 100:
-						itemId2 = 取套装物品ID2(job, 99, 1, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 99, 1, sex, zx);
 						break;
 					case 120:
-						itemId2 = 取套装物品ID2(job, 119, 1, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 119, 1, sex, zx);
 						break;
 					case 130:
-						itemId2 = 取套装物品ID2(job, 129, 1, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 129, 1, sex, zx);
 						break;
 					case 140:
-						itemId2 = 取套装物品ID2(job, 139, 1, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 139, 1, sex, zx);
 						break;
 					case 150:
-						itemId2 = 取套装物品ID2(job, 149, 1, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 149, 1, sex, zx);
 						break;
 					case 1501:
-						itemId2 = 取套装物品ID2(job, 169, 1, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 169, 1, sex, zx);
 						break;
 					case 1601:
-						itemId2 = 取套装物品ID2(job, 229, 1, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 229, 1, sex, zx);
 						break;
 					case 1602:
-						itemId2 = 取套装物品ID2(job, 219, 1, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 219, 1, sex, zx);
 						break;
 					case 1603:
-						itemId2 = 取套装物品ID2(job, 219, 1, sex, zx);
+						itemId2 = GetSetItemIdForProfile(job, 219, 1, sex, zx);
 						break;
 					}
 					break;
@@ -84650,6 +84650,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
     // Nghiệp vụ: trừ MP theo chi phí kỹ năng trước khi thực hiện phép hoặc võ công.
     public void ConsumeManaForSkill(double mana) => 魔法使用(mana);
+
+    // Nghiệp vụ: chọn ID vật phẩm bộ trang bị theo nghề, cấp độ, nhánh, giới tính và phe.
+    public int GetSetItemIdForProfile(int job, int level, int branch, int sex, int faction) => 取套装物品ID2(job, level, branch, sex, faction);
 
     public void MoveCharacter(float x, float y, float z, int map) => 移动(x, y, z, map);
     // Nghiệp vụ: nạp dữ liệu chiến tranh môn phái vào trạng thái nhân vật.
