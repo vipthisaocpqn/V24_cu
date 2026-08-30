@@ -43702,7 +43702,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					if (value.Player_Job == 10 && (double)xNG.Next(1, 100) <= value.拳师_转攻为守)
 					{
-						value.显示大字(value.ID_ToanServerCuaNhanVat, 130);
+						value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 130);
 						num35 += (double)value.FLD_TanCong * value.拳师_转攻为守 * 0.005;
 					}
 				}
@@ -44301,7 +44301,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						if ((double)xNG.Next(1, 110) <= value.剑_升天一气功_护身罡气 - num6)
 						{
 							num39 *= 0.5;
-							value.显示大字(value.ID_ToanServerCuaNhanVat, 25);
+							value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 25);
 						}
 					}
 					else if (value.Player_Job == 4)
@@ -44321,13 +44321,13 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							num39 = 0.0;
 							flag = true;
-							value.显示大字(value.ID_ToanServerCuaNhanVat, 1018);
+							value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 1018);
 						}
 						if ((double)xNG.Next(1, 100) <= value.医生云心月性 && !value.GetAddState(700574) && (int)DateTime.Now.Subtract(value.ThoiGianChoPhatDongKyNang云心月性).TotalSeconds > 10)
 						{
 							num39 = 0.0;
 							flag = true;
-							value.显示大字(value.ID_ToanServerCuaNhanVat, 574);
+							value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 574);
 							value.ThoiGianChoPhatDongKyNangBang = DateTime.Now;
 							LoaiTrangThaiThem value8 = new LoaiTrangThaiThem(value, 5000, 700574, 0);
 							value.DanhSachTrangThaiThem.TryAdd(700574, value8);
@@ -44350,12 +44350,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						if ((double)xNG.Next(1, 110) <= value.刺_升天一气功_夜魔缠身)
 						{
 							num39 *= 0.7;
-							value.显示大字(value.ID_ToanServerCuaNhanVat, 370);
+							value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 370);
 						}
 						if ((double)xNG.Next(1, 100) <= value.刺_升天二气功_顺水推舟)
 						{
 							value.加血((int)(num39 * 0.2));
-							value.显示大字(value.ID_ToanServerCuaNhanVat, 371);
+							value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 371);
 						}
 					}
 					else if (value.Player_Job == 9)
@@ -44363,11 +44363,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						if ((double)xNG.Next(1, 100) <= value.谭_护身罡气)
 						{
 							num39 *= 0.5;
-							value.显示大字(value.ID_ToanServerCuaNhanVat, 25);
+							value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 25);
 						}
 						if ((double)xNG.Next(1, 100) <= value.谭_升天三气功_以柔克刚 + value.升天五式_惊涛骇浪)
 						{
-							value.显示大字(value.ID_ToanServerCuaNhanVat, 700);
+							value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 700);
 							num39 *= 1.0 - value.谭_升天三气功_以柔克刚 * 0.01;
 							if (xNG.Next(1, 6) <= 2 && value.GetAddState(1008001198))
 							{
@@ -44387,7 +44387,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					{
 						if (num39 > (double)(value.HP_NhanVat / 2) && (double)xNG.Next(1, 110) <= value.拳师_金刚不坏)
 						{
-							value.显示大字(value.ID_ToanServerCuaNhanVat, 554);
+							value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 554);
 							num39 *= 1.0 - value.拳师_金刚不坏 * 0.01;
 						}
 					}
@@ -44397,12 +44397,12 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							double num71 = num39 * (GetQiGongBonus(value.Player_Job, 9, 2) / 2.0);
 							num39 -= num71;
-							value.显示大字(value.ID_ToanServerCuaNhanVat, 808);
+							value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 808);
 						}
 						if (value.梅_障力恢复 > 0.0 && value.NhanVat_AP * 2 < value.NhanVatToiDa_AP && (double)xNG.Next(1, 100) <= value.梅_障力恢复)
 						{
 							value.NhanVat_AP = value.NhanVatToiDa_AP;
-							value.显示大字(value.ID_ToanServerCuaNhanVat, 801);
+							value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 801);
 						}
 						if (value.梅_愤怒爆发 - num23 > 0.0 && xNG.Next(1, 100) <= 40 && value.RagePoints < 3)
 						{
@@ -44417,7 +44417,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								num72 = 2000;
 							}
 							value.加血(num72);
-							value.显示大字(value.ID_ToanServerCuaNhanVat, 804);
+							value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 804);
 							value.UpdateHealthManaSp();
 						}
 					}
@@ -44445,7 +44445,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				if (value.全职业气功防御 + value.装备气功防御 + value.大魔神添加全职业气功防御几率 >= (double)xNG.Next(1, 100) && value.Player_Level >= 120)
 				{
 					num39 *= 0.7;
-					value.显示大字(value.ID_ToanServerCuaNhanVat, 701);
+					value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 701);
 				}
 				升天四气功触发(value);
 				double num73 = xNG.Next((int)num39 - 15, (int)num39 + 15);
@@ -44460,11 +44460,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						显示大字(base.ID_ToanServerCuaNhanVat, 1014);
 						if ((double)xNG.Next(1, 100) <= value.神女抗击身法)
 						{
-							value.显示大字(value.ID_ToanServerCuaNhanVat, 582);
+							value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 582);
 						}
 						else if ((double)xNG.Next(1, 100) <= value.剑百毒不侵)
 						{
-							value.显示大字(value.ID_ToanServerCuaNhanVat, 571);
+							value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 571);
 						}
 						else
 						{
@@ -45665,7 +45665,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 				num38 += num38 * ((double)value2.TrangBiDaMacTrongO[0].AttributeStageCount * 0.005 * 2.0);
 					value2.TangThuocTinhTrangPhuc = 2;
-					value2.显示大字(value2.ID_ToanServerCuaNhanVat, 1010);
+					value2.DisplayLargeText(value2.ID_ToanServerCuaNhanVat, 1010);
 				}
 			}
 			if (base.陵劲淬砺 > 0.0)
@@ -45698,17 +45698,17 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				if (value2.Player_Job == 3 && (double)xNG.Next(1, 100) <= value2.枪_转攻为守)
 				{
-					value2.显示大字(value2.ID_ToanServerCuaNhanVat, 130);
+					value2.DisplayLargeText(value2.ID_ToanServerCuaNhanVat, 130);
 					num38 += (double)value2.FLD_TanCong * 0.2;
 				}
 				if (value2.Player_Job == 10 && (double)xNG.Next(1, 100) <= value2.拳师_转攻为守)
 				{
-					value2.显示大字(value2.ID_ToanServerCuaNhanVat, 130);
+					value2.DisplayLargeText(value2.ID_ToanServerCuaNhanVat, 130);
 					num38 += (double)value2.FLD_TanCong * 0.2;
 				}
 				if (value2.Player_Job == 12 && (double)xNG.Next(1, 100) <= value2.卢_转攻为守 - num29)
 				{
-					value2.显示大字(value2.ID_ToanServerCuaNhanVat, 130);
+					value2.DisplayLargeText(value2.ID_ToanServerCuaNhanVat, 130);
 					num38 += (double)value2.FLD_TanCong * 0.2;
 				}
 			}
@@ -45855,7 +45855,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					num48 = 0.0;
 					flag = true;
-					value2.显示大字(value2.ID_ToanServerCuaNhanVat, 402);
+					value2.DisplayLargeText(value2.ID_ToanServerCuaNhanVat, 402);
 				}
 				if (xNG.Next(1, 1000) <= base.NhanVatVoCongChinhXac - value2.NhanVatVoCongNeTranh)
 				{

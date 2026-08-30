@@ -5746,6 +5746,12 @@ Exit criteria:
 - Scope: added the Vietnamese-documented `DisplayLargeText` English bridge and migrated 20 direct callers in `NpcClass` and `Players`.
 - Compatibility: preserved `显示大字` implementation, opcode `35072`, `Write4` order and payload; no SQL/schema, protocol command or Lua export changes.
 - Verification: confirmed 20 English callers, 73 remaining Chinese callers, one-way bridge direction and paired Debug|x86 builds.
+
+### GS large-text notification caller canonicalization II
+
+- Scope: migrated 20 additional `显示大字` callers in the player gameplay workflow to `DisplayLargeText`.
+- Compatibility: preserved opcode `35072`, `Write4` order, message IDs and payload; no SQL/schema, protocol command or Lua export changes.
+- Verification: confirmed 40 English callers, 53 remaining Chinese callers, documented bridge direction and paired Debug|x86 builds.
 ### LoginServer ticket red-text state canonicalization I
 
 - Scope: introduced English canonical storage/property `TicketRedTextEnabled` and migrated all four LoginServer runtime callers.
