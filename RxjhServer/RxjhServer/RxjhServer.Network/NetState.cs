@@ -203,9 +203,9 @@ public class NetState : IDisposable
 		{
 			CInfo = Ci;
 			Ljtime = DateTime.Now;
-			挂机 = false;
-			假人 = false;
-			云挂机 = false;
+			IsOfflineTraining = false;
+			IsBot = false;
+			IsCloudTraining = false;
 			m_Buffer = new ByteQueue();
 			m_xunning = false;
 			if (!InList(CInfo.WorldId))
@@ -611,9 +611,9 @@ public class NetState : IDisposable
 			int num2 = 1;
 			string text = ToString();
 			num2 = 2;
-			挂机 = false;
-			假人 = false;
-			云挂机 = false;
+			IsOfflineTraining = false;
+			IsBot = false;
+			IsCloudTraining = false;
 			m_xunning = false;
 			if (m_Buffer != null)
 			{
@@ -693,7 +693,7 @@ public class NetState : IDisposable
 				return;
 			}
 			num = 2;
-			if (挂机 || 假人 || 云挂机)
+			if (IsOfflineTraining || IsBot || IsCloudTraining)
 			{
 				return;
 			}
@@ -701,9 +701,9 @@ public class NetState : IDisposable
 			int num2 = CInfo.ConnId.ToInt32();
 			int worldId = CInfo.WorldId;
 			string text = ToString() + ":" + CInfo.Port;
-			挂机 = false;
-			假人 = false;
-			云挂机 = false;
+			IsOfflineTraining = false;
+			IsBot = false;
+			IsCloudTraining = false;
 			m_xunning = false;
 			num = 4;
 			if (m_Buffer != null)
@@ -720,7 +720,7 @@ public class NetState : IDisposable
 				自动断开 = null;
 			}
 			num = 6;
-			if (在线)
+			if (IsOnline)
 			{
 				NotifyLoginServerLogout();
 				num = 7;

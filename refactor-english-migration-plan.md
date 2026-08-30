@@ -4865,6 +4865,12 @@ Exit criteria:
 - Compatibility: `DisposedOffline` remains only as a public one-way `wrapper tương thích`; all internal GS cleanup callers now use English canonical APIs.
 - Verification: audited repository caller inventory, recursion, overload/collision and comments; paired Debug|x86 builds passed.
 
+### GS session flag caller migration I
+
+- Scope: migrated internal constructor, offline cleanup and socket-logout flag reads/writes to English aliases (`IsOfflineTraining`, `IsBot`, `IsCloudTraining`, `IsOnline`).
+- Compatibility: Chinese backing fields remain unchanged; state values, cleanup order, command strings, packet payloads, SQL/schema and Lua exports are unchanged.
+- Verification: audited alias direction, callers, recursion, overload/collision and comments; paired Debug|x86 builds passed.
+
 ### GS/LoginServer receive-dispatch transport audit I
 
 - Scope: audited 20 receive/dispatch/login/logout/hand-off methods across `SockClient` and `Connect`; normalized GS `SendText`/`发送` transport parameters to `message`.
