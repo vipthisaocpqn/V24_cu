@@ -3289,3 +3289,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Mapped 20 LoginServer `World` English canonical members and corresponding Chinese compatibility surfaces covering registry, broadcasts, port notifications, kick/disconnect, multi-login and restrictions.
 - No runtime rename was forced: protected Chinese config keys and protocol strings remain unchanged, and the mapped canonical APIs already serve internal English logic.
 - Next batch remains focused on unmapped LoginServer/GS connection and hand-off residues with direct caller evidence.
+### Entry 129 - Mapping batch EI
+- Audited 20+ LoginServer `playerS` Chinese hand-off/session/attack-thread properties against their English canonical properties; no direct Chinese caller remains outside declarations/wrappers.
+- Preserved command strings, configuration keys, packet state and native coupling; no runtime rename was forced without callers.
+- Next focus: `SevConnClass` and `SockClient` legacy state properties cross-checked with GS `Connect` consumers.

@@ -48,6 +48,12 @@ The current LS-GS transport is framed text/binary handling around the existing `
 
 The following are protected in every batch: SQL/schema/table/column/procedure names, configuration keys, Chinese protocol command strings, packet opcodes, payload bytes, field order, length calculations, read/write offsets, Lua exports, reflection names and user-facing text.
 
+## LoginServer Residue Audit
+
+- `playerS` hand-off properties (`原服务器序号`, `原服务器IP`, `封包换线`, `原服务器端口`, `原服务器ID`, `银币广场服务器IP`, `银币广场服务器端口`, `绑定账号`, `离线挂机`, `换线中`, `在线时间`, `是否卡技能` and attack-thread properties) have English canonical properties and no direct Chinese callers outside their declarations in the current LoginServer source.
+- `SevConnClass.绑定帐号`, `SevConnClass.离线挂机`, `SockClient.最大在线` and `SockClient.当前在线` remain mapped legacy surfaces; inspect their callers and native/config coupling before any rename.
+- Chinese command strings in `SockClient` and Chinese configuration keys in `World` are data contracts and remain unchanged.
+
 ## Batch Policy
 
 1. Broad batches target 20 or more related methods/identifiers.
