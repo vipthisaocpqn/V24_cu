@@ -29025,34 +29025,34 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				switch (num2)
 				{
 				case 1:
-					萌犬表情数据包(1);
+					SendCuteDogEmotePacket(1);
 					return;
 				case 2:
-					萌犬表情数据包(2);
+					SendCuteDogEmotePacket(2);
 					return;
 				case 3:
-					萌犬表情数据包(3);
+					SendCuteDogEmotePacket(3);
 					return;
 				case 4:
-					萌犬表情数据包(4);
+					SendCuteDogEmotePacket(4);
 					return;
 				case 5:
-					萌犬表情数据包(5);
+					SendCuteDogEmotePacket(5);
 					return;
 				case 6:
-					萌犬表情数据包(6);
+					SendCuteDogEmotePacket(6);
 					return;
 				case 7:
-					萌犬表情数据包(7);
+					SendCuteDogEmotePacket(7);
 					return;
 				case 8:
-					萌犬表情数据包(8);
+					SendCuteDogEmotePacket(8);
 					return;
 				case 9:
-					萌犬表情数据包(9);
+					SendCuteDogEmotePacket(9);
 					return;
 				case 10:
-					萌犬表情数据包(10);
+					SendCuteDogEmotePacket(10);
 					return;
 				}
 			}
@@ -79617,46 +79617,46 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					switch (value.FLD_xESIDE2)
 					{
 					case 1:
-						自动穿戴装备(player, i, 0, num);
+					EquipAutoPlayEquipment(player, i, 0, num);
 						break;
 					case 2:
-						自动穿戴装备(player, i, 1, num);
-						自动穿戴装备(player, i, 2, num);
+					EquipAutoPlayEquipment(player, i, 1, num);
+					EquipAutoPlayEquipment(player, i, 2, num);
 						break;
 					case 4:
-						自动穿戴装备(player, i, 3, num);
+					EquipAutoPlayEquipment(player, i, 3, num);
 						break;
 					case 5:
-						自动穿戴装备(player, i, 4, num);
+					EquipAutoPlayEquipment(player, i, 4, num);
 						break;
 					case 6:
-						自动穿戴装备(player, i, 5, num);
+					EquipAutoPlayEquipment(player, i, 5, num);
 						break;
 					case 7:
-						自动穿戴装备(player, i, 6, num);
+					EquipAutoPlayEquipment(player, i, 6, num);
 						break;
 					case 8:
-						自动穿戴装备(player, i, 7, num);
-						自动穿戴装备(player, i, 8, num);
+					EquipAutoPlayEquipment(player, i, 7, num);
+					EquipAutoPlayEquipment(player, i, 8, num);
 						break;
 					case 10:
-						自动穿戴装备(player, i, 9, num);
-						自动穿戴装备(player, i, 10, num);
+					EquipAutoPlayEquipment(player, i, 9, num);
+					EquipAutoPlayEquipment(player, i, 10, num);
 						break;
 					case 12:
-						自动穿戴装备(player, i, 11, num);
+					EquipAutoPlayEquipment(player, i, 11, num);
 						break;
 					case 13:
-						自动穿戴装备(player, i, 12, num);
+					EquipAutoPlayEquipment(player, i, 12, num);
 						break;
 					case 14:
-						自动穿戴装备(player, i, 13, num);
+					EquipAutoPlayEquipment(player, i, 13, num);
 						break;
 					case 15:
-						自动穿戴装备(player, i, 14, num);
+					EquipAutoPlayEquipment(player, i, 14, num);
 						break;
 					case 16:
-						自动穿戴装备(player, i, 15, num);
+					EquipAutoPlayEquipment(player, i, 15, num);
 						break;
 					}
 				}
@@ -83810,6 +83810,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
 	// Nghiệp vụ: tự động trang bị các vật phẩm phù hợp cho nhân vật.
 	public void EquipAutoPlayEquipment(Players player) => 内挂穿戴装备(player);
+
+	// Nghiệp vụ: trang bị vật phẩm auto-play vào đúng vị trí từ túi đồ.
+	public void EquipAutoPlayEquipment(Players player, int inventoryPosition, int equipmentPosition, int itemId) => 自动穿戴装备(player, inventoryPosition, equipmentPosition, itemId);
 
 	// Nghiệp vụ: chạy chu kỳ tự động dùng thuốc và vật phẩm hỗ trợ.
 	public void RunAutoPlayMedicine(Players player) => 内挂自动吃药(player);

@@ -6066,3 +6066,8 @@ Exit criteria:
 - Scope: migrated 20 direct callers using the 13-parameter item-attribute signature to `AddItemWithAttributes`.
 - Compatibility: preserved item IDs, quantities, five attribute values, soul/evolution/binding/day values, packet behavior, SQL/schema, inter-server commands and Lua exports; the 14-parameter overload remains separate.
 - Verification: audited exact 13-parameter mapping, overload boundaries, wrapper direction and collision risk; paired GS/LS Debug|x86 builds passed.
+### GS auto-equip and emote caller canonicalization I
+
+- Scope: added the documented four-parameter `EquipAutoPlayEquipment` bridge and migrated 16 auto-equip callers plus 10 emote packet callers to English APIs.
+- Compatibility: preserved equipment slots, item IDs, emote IDs, packet bytes/opcodes, Chinese wrappers, SQL/schema, inter-server commands and Lua exports.
+- Verification: audited overload resolution, wrapper direction, declaration residue and substring collisions; paired GS/LS Debug|x86 builds passed.
