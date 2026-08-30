@@ -4954,3 +4954,9 @@ Exit criteria:
 - Scope: redirected all three wedding preparation timer registrations to `HandleWeddingPreparationTimerExpired`.
 - Compatibility: retained `预备时间结束事件` as a one-way `wrapper tương thích`; wedding timing, movement, messages, commands, packet data, SQL/schema and Lua exports are unchanged.
 - Verification: audited all registrations, wrapper direction, recursion, overload/collision risk and Vietnamese business comment; paired Debug|x86 builds passed.
+
+### GS NPC/form/party timer handler canonicalization I
+
+- Scope: canonicalized seven private timer handlers across `NpcClass`, `Form1` and `组队Class`, and redirected all active registrations to English names.
+- Compatibility: private legacy names had no external API surface; diagnostic Chinese log text, timer behavior, commands, packets, SQL/schema and Lua exports are unchanged.
+- Verification: audited every registration and handler reference, comments, recursion, overload/collision risk; paired Debug|x86 builds passed.

@@ -809,11 +809,11 @@ public class NpcClass : IDisposable
 		PlayList = new ConcurrentDictionary<int, Players>();
 		double interval = xan.Next(5000, 15000);
 		自动移动 = new System.Timers.Timer(interval);
-		自动移动.Elapsed += 自动移动事件;
+		自动移动.Elapsed += HandleAutomaticMovementTimer;
 		自动移动.AutoReset = true;
 		自动移动.Enabled = true;
 		自动攻击 = new System.Timers.Timer(1000.0);
-		自动攻击.Elapsed += 自动攻击事件;
+		自动攻击.Elapsed += HandleAutomaticAttackTimer;
 		自动攻击.AutoReset = true;
 		异常状态 = new ConcurrentDictionary<int, LoaiTrangThaiBatThuong>();
 		是否绝命技死亡 = false;
@@ -1062,7 +1062,8 @@ public class NpcClass : IDisposable
 		}
 	}
 
-	private void 自动移动事件(object source, ElapsedEventArgs e)
+	// Cập nhật vị trí tự động của NPC theo chu kỳ timer.
+	private void HandleAutomaticMovementTimer(object source, ElapsedEventArgs e)
 	{
 		int num = 0;
 		if (World.jlMsg == 1)
@@ -1087,7 +1088,7 @@ public class NpcClass : IDisposable
 				else
 				{
 					自动移动 = new System.Timers.Timer(num2);
-					自动移动.Elapsed += 自动移动事件;
+						自动移动.Elapsed += HandleAutomaticMovementTimer;
 					自动移动.AutoReset = true;
 					自动移动.Enabled = true;
 				}
@@ -1110,7 +1111,7 @@ public class NpcClass : IDisposable
 				{
 					num = 3;
 					自动移动 = new System.Timers.Timer(num3);
-					自动移动.Elapsed += 自动移动事件;
+						自动移动.Elapsed += HandleAutomaticMovementTimer;
 					自动移动.AutoReset = true;
 					自动移动.Enabled = true;
 				}
@@ -1139,7 +1140,8 @@ public class NpcClass : IDisposable
 		}
 	}
 
-	private void 自动复活事件(object source, ElapsedEventArgs e)
+	// Xử lý hồi sinh tự động của NPC sau thời gian chờ.
+	private void HandleAutomaticRevivalTimer(object source, ElapsedEventArgs e)
 	{
 		try
 		{
@@ -1199,7 +1201,8 @@ public class NpcClass : IDisposable
 		}
 	}
 
-	private void 自动攻击事件(object source, ElapsedEventArgs e)
+	// Xử lý lượt tấn công tự động của NPC theo trạng thái chiến đấu.
+	private void HandleAutomaticAttackTimer(object source, ElapsedEventArgs e)
 	{
 		int num = 0;
 		try
@@ -2368,7 +2371,7 @@ public class NpcClass : IDisposable
 			{
 				num = 12;
 				自动复活 = new System.Timers.Timer(FLD_NEWTIME * 1000);
-				自动复活.Elapsed += 自动复活事件;
+					自动复活.Elapsed += HandleAutomaticRevivalTimer;
 				自动复活.Enabled = true;
 			}
 			num = 13;
@@ -2402,7 +2405,7 @@ public class NpcClass : IDisposable
 			else
 			{
 				自动复活 = new System.Timers.Timer(FLD_NEWTIME * 1000);
-				自动复活.Elapsed += 自动复活事件;
+					自动复活.Elapsed += HandleAutomaticRevivalTimer;
 				自动复活.Enabled = true;
 			}
 			PlayCw = null;
@@ -2848,7 +2851,7 @@ public class NpcClass : IDisposable
 			else
 			{
 				自动复活 = new System.Timers.Timer(FLD_NEWTIME * 1000);
-				自动复活.Elapsed += 自动复活事件;
+					自动复活.Elapsed += HandleAutomaticRevivalTimer;
 				自动复活.Enabled = true;
 			}
 			num = 11;
@@ -4795,7 +4798,7 @@ public class NpcClass : IDisposable
 		else
 		{
 			自动复活 = new System.Timers.Timer(FLD_NEWTIME * 1000);
-			自动复活.Elapsed += 自动复活事件;
+			自动复活.Elapsed += HandleAutomaticRevivalTimer;
 			自动复活.Enabled = true;
 		}
 	}

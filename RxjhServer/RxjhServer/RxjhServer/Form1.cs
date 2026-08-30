@@ -1751,11 +1751,11 @@ public class Form1 : Form
                 Timer.DelayCall(TimeSpan.FromMilliseconds(World.ThoiGianLamMoiThongBao * 1000), TimeSpan.FromMilliseconds(World.ThoiGianLamMoiThongBao * 1000), 自动公告事件);
                 Timer.DelayCall(TimeSpan.FromMilliseconds(World.ThoiGianLamMoiBangXepHang * 1000), TimeSpan.FromMilliseconds(World.ThoiGianLamMoiBangXepHang * 1000), 自动更新荣誉);
                 狮子吼 = new System.Timers.Timer(21000.0);
-                狮子吼.Elapsed += 狮子吼事件;
+                狮子吼.Elapsed += HandleLionRoarTimer;
                 狮子吼.AutoReset = true;
                 狮子吼.Enabled = true;
                 复查IP用户 = new System.Timers.Timer(60000.0);
-                复查IP用户.Elapsed += 复查IP用户事件;
+                复查IP用户.Elapsed += HandleIpUserReviewTimer;
                 复查IP用户.AutoReset = true;
                 复查IP用户.Enabled = true;
                 Connsend.Send(World.sql, "启动成功", "启动成功", "0");
@@ -1790,7 +1790,8 @@ public class Form1 : Form
     // wrapper tương thích cho timer làm mới vinh dự legacy.
     public void 自动更新荣誉() => RefreshHonorRankings();
 
-    private void 复查IP用户事件(object source, ElapsedEventArgs e)
+    // Kiểm tra định kỳ các phiên người chơi theo chính sách IP.
+    private void HandleIpUserReviewTimer(object source, ElapsedEventArgs e)
     {
         try
         {
@@ -1848,7 +1849,8 @@ public class Form1 : Form
         WriteLine(2, "Dung_may_chu  true");
     }
 
-    private void 狮子吼事件(object source, ElapsedEventArgs e)
+    // Phát các thông báo sư tử hống đang chờ tới người chơi.
+    private void HandleLionRoarTimer(object source, ElapsedEventArgs e)
     {
         World.ProcessServerShoutQueue();
     }

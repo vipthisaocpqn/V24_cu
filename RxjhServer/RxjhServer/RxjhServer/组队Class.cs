@@ -43,7 +43,7 @@ public class 组队Class : IDisposable
 	public 组队Class(Players 队长_)
 	{
 		自动显示 = new System.Timers.Timer(2000.0);
-		自动显示.Elapsed += 自动显示事件;
+		自动显示.Elapsed += HandleAutomaticPartyDisplayTimer;
 		自动显示.AutoReset = true;
 		道具分配规则 = 0;
 		当前分配 = 0;
@@ -136,7 +136,8 @@ public class 组队Class : IDisposable
 		}
 	}
 
-	private void 自动显示事件(object source, ElapsedEventArgs e)
+	// Cập nhật hiển thị trạng thái tổ đội theo chu kỳ timer.
+	private void HandleAutomaticPartyDisplayTimer(object source, ElapsedEventArgs e)
 	{
 		if (World.jlMsg == 1)
 		{
@@ -274,7 +275,8 @@ public class 组队Class : IDisposable
 		}
 	}
 
-	private void 自动显示事件2(object sender, ElapsedEventArgs e)
+	// Xử lý lượt cập nhật hiển thị tổ đội phụ theo chu kỳ timer.
+	private void HandleSecondaryPartyDisplayTimer(object sender, ElapsedEventArgs e)
 	{
 		try
 		{

@@ -2575,3 +2575,4 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 \n+- GS siege timer callback canonicalization I: completed; all four timer registrations including restart path use English handlers, Chinese callbacks remain one-way `wrapper tương thích`, and paired Debug|x86 builds passed.
 \n+- GS world-boss timer callback canonicalization I: completed; redirected four world-boss/invincibility timer paths to English handlers, retained the Chinese player wrapper, and paired Debug|x86 builds passed.
 \n+- GS wedding preparation timer canonicalization I: completed; all three registrations use the English handler, the Chinese callback remains a one-way `wrapper tương thích`, and paired Debug|x86 builds passed.
+\n+- GS NPC/form/party timer handler canonicalization I: completed; canonicalized seven private handlers and all active registrations, preserved diagnostic text and paired Debug|x86 builds passed.
