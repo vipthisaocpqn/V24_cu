@@ -830,35 +830,43 @@ public class Sdk
 	public static extern bool HP_Agent_IsMarkSilence(IntPtr pAgent);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_TcpAgent_SetReuseAddress(IntPtr pAgent, bool bReuseAddress);
+	// Nghiệp vụ: bật hoặc tắt tùy chọn tái sử dụng địa chỉ TCP agent.
+	public static extern void HP_TcpAgent_SetReuseAddress(IntPtr agentHandle, bool reuseAddress);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern bool HP_TcpAgent_IsReuseAddress(IntPtr pAgent);
+	// Nghiệp vụ: đọc trạng thái tái sử dụng địa chỉ TCP agent.
+	public static extern bool HP_TcpAgent_IsReuseAddress(IntPtr agentHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_TcpAgent_SetSocketBufferSize(IntPtr pAgent, uint dwSocketBufferSize);
+	// Nghiệp vụ: cấu hình kích thước buffer socket TCP agent.
+	public static extern void HP_TcpAgent_SetSocketBufferSize(IntPtr agentHandle, uint socketBufferSize);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_TcpAgent_SetKeepAliveTime(IntPtr pAgent, uint dwKeepAliveTime);
+	// Nghiệp vụ: cấu hình thời gian keep-alive TCP agent.
+	public static extern void HP_TcpAgent_SetKeepAliveTime(IntPtr agentHandle, uint keepAliveTime);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_TcpAgent_SetKeepAliveInterval(IntPtr pAgent, uint dwKeepAliveInterval);
+	// Nghiệp vụ: cấu hình chu kỳ keep-alive TCP agent.
+	public static extern void HP_TcpAgent_SetKeepAliveInterval(IntPtr agentHandle, uint keepAliveInterval);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern uint HP_TcpAgent_GetSocketBufferSize(IntPtr pAgent);
+	// Nghiệp vụ: đọc kích thước buffer socket TCP agent.
+	public static extern uint HP_TcpAgent_GetSocketBufferSize(IntPtr agentHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern uint HP_TcpAgent_GetKeepAliveTime(IntPtr pAgent);
+	// Nghiệp vụ: đọc thời gian keep-alive TCP agent.
+	public static extern uint HP_TcpAgent_GetKeepAliveTime(IntPtr agentHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern uint HP_TcpAgent_GetKeepAliveInterval(IntPtr pAgent);
+	// Nghiệp vụ: đọc chu kỳ keep-alive TCP agent.
+	public static extern uint HP_TcpAgent_GetKeepAliveInterval(IntPtr agentHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	// Nghiệp vụ: lấy dữ liệu đang chờ từ kết nối TCP server native.
+	// Nghiệp vụ: lấy dữ liệu đang chờ từ TCP pull server theo buffer đích.
 	public static extern FetchResult HP_TcpPullServer_Fetch(IntPtr serverHandle, IntPtr connectionId, IntPtr bufferPointer, int bufferLength);
 
 	[DllImport("HPSocket4C_U.dll")]
-	// Nghiệp vụ: xem trước dữ liệu chờ đọc từ kết nối TCP server.
+	// Nghiệp vụ: xem trước dữ liệu từ TCP pull server mà chưa tiêu thụ buffer.
 	public static extern FetchResult HP_TcpPullServer_Peek(IntPtr serverHandle, IntPtr connectionId, IntPtr bufferPointer, int bufferLength);
 
 	[DllImport("HPSocket4C_U.dll")]
@@ -882,37 +890,48 @@ public class Sdk
 	public static extern void HP_TcpPackServer_SetMaxPackSize(IntPtr serverHandle, uint maxPacketSize);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_TcpPackServer_SetPackHeaderFlag(IntPtr pServer, ushort usPackHeaderFlag);
+	// Nghiệp vụ: cấu hình cờ header packet của TCP pack server.
+	public static extern void HP_TcpPackServer_SetPackHeaderFlag(IntPtr serverHandle, ushort packetHeaderFlag);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern uint HP_TcpPackServer_GetMaxPackSize(IntPtr pServer);
+	// Nghiệp vụ: đọc kích thước packet tối đa của TCP pack server.
+	public static extern uint HP_TcpPackServer_GetMaxPackSize(IntPtr serverHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern ushort HP_TcpPackServer_GetPackHeaderFlag(IntPtr pServer);
+	// Nghiệp vụ: đọc cờ header packet của TCP pack server.
+	public static extern ushort HP_TcpPackServer_GetPackHeaderFlag(IntPtr serverHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_TcpPackAgent_SetMaxPackSize(IntPtr pAgent, uint dwMaxPackSize);
+	// Nghiệp vụ: cấu hình kích thước packet tối đa của TCP pack agent.
+	public static extern void HP_TcpPackAgent_SetMaxPackSize(IntPtr agentHandle, uint maxPacketSize);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_TcpPackAgent_SetPackHeaderFlag(IntPtr pAgent, ushort usPackHeaderFlag);
+	// Nghiệp vụ: cấu hình cờ header packet của TCP pack agent.
+	public static extern void HP_TcpPackAgent_SetPackHeaderFlag(IntPtr agentHandle, ushort packetHeaderFlag);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern uint HP_TcpPackAgent_GetMaxPackSize(IntPtr pAgent);
+	// Nghiệp vụ: đọc kích thước packet tối đa của TCP pack agent.
+	public static extern uint HP_TcpPackAgent_GetMaxPackSize(IntPtr agentHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern ushort HP_TcpPackAgent_GetPackHeaderFlag(IntPtr pAgent);
+	// Nghiệp vụ: đọc cờ header packet của TCP pack agent.
+	public static extern ushort HP_TcpPackAgent_GetPackHeaderFlag(IntPtr agentHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_TcpPackClient_SetMaxPackSize(IntPtr pClient, uint dwMaxPackSize);
+	// Nghiệp vụ: cấu hình kích thước packet tối đa của TCP pack client.
+	public static extern void HP_TcpPackClient_SetMaxPackSize(IntPtr clientHandle, uint maxPacketSize);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern void HP_TcpPackClient_SetPackHeaderFlag(IntPtr pClient, ushort usPackHeaderFlag);
+	// Nghiệp vụ: cấu hình cờ header packet của TCP pack client.
+	public static extern void HP_TcpPackClient_SetPackHeaderFlag(IntPtr clientHandle, ushort packetHeaderFlag);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern uint HP_TcpPackClient_GetMaxPackSize(IntPtr pClient);
+	// Nghiệp vụ: đọc kích thước packet tối đa của TCP pack client.
+	public static extern uint HP_TcpPackClient_GetMaxPackSize(IntPtr clientHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
-	public static extern ushort HP_TcpPackClient_GetPackHeaderFlag(IntPtr pClient);
+	// Nghiệp vụ: đọc cờ header packet của TCP pack client.
+	public static extern ushort HP_TcpPackClient_GetPackHeaderFlag(IntPtr clientHandle);
 
 	[DllImport("HPSocket4C_U.dll")]
 	public static extern uint HP_GetHPSocketVersion();
