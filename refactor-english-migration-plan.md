@@ -6586,6 +6586,12 @@ Exit criteria:
 - Compatibility: shout command strings, field order, payload values, SQL/schema and Lua/API surfaces are unchanged.
 - Exception: this is a focused residual data-model batch with 2 previously unmigrated public properties; expanding it artificially would risk unrelated protocol/data changes.
 - Verification: audited subtype construction, wrapper direction, field order and payload equality; paired GS/LS Debug|x86 builds passed.
+
+## Batch CY: LoginServer message and kick-timer property canonicalization
+- Scope: introduced English canonical properties for message type/text and kick-session expiration state, and migrated internal `Form1`/`Player` callers.
+- Compatibility: legacy property names, timer behavior, message rendering categories, protocol strings, SQL/schema and Lua/API surfaces are unchanged.
+- Exception: focused residual batch covers 4 unmigrated properties; no unrelated protocol/config properties were changed.
+- Verification: audited alias direction, timer lifecycle, UI message routing and caller residue; paired GS/LS Debug|x86 builds passed.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.

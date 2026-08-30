@@ -7,7 +7,13 @@ namespace loginServer
 	{
 		public Timer npcyd = new Timer(300000.0);
 
+		// Nghiệp vụ: timer kiểm soát thời điểm kết thúc phiên chờ kick.
+		public Timer ExpirationTimer { get => npcyd; set => npcyd = value; }
+
 		public DateTime time;
+
+		// Nghiệp vụ: thời điểm hết hạn của phiên đang bị theo dõi.
+		public DateTime ExpirationTime { get => time; set => time = value; }
 
 		private string userId;
 

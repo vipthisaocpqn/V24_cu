@@ -92,31 +92,31 @@ namespace loginServer
 				int num = 0;
 				foreach (TxtClass item in txt)
 				{
-					switch (item.type)
+					switch (item.MessageType)
 					{
 					case 0:
-						graphics.DrawString(item.Txt, Control.DefaultFont, Brushes.Black, new Point(5, num += 17));
+						graphics.DrawString(item.MessageText, Control.DefaultFont, Brushes.Black, new Point(5, num += 17));
 						break;
 					case 1:
-						graphics.DrawString(item.Txt, Control.DefaultFont, Brushes.Red, new Point(5, num += 17));
+						graphics.DrawString(item.MessageText, Control.DefaultFont, Brushes.Red, new Point(5, num += 17));
 						break;
 					case 2:
-						graphics.DrawString(item.Txt, Control.DefaultFont, Brushes.Black, new Point(5, num += 17));
+						graphics.DrawString(item.MessageText, Control.DefaultFont, Brushes.Black, new Point(5, num += 17));
 						break;
 					case 3:
-						graphics.DrawString(item.Txt, Control.DefaultFont, Brushes.Green, new Point(5, num += 17));
+						graphics.DrawString(item.MessageText, Control.DefaultFont, Brushes.Green, new Point(5, num += 17));
 						break;
 					case 4:
-						graphics.DrawString(item.Txt, Control.DefaultFont, Brushes.Teal, new Point(5, num += 17));
+						graphics.DrawString(item.MessageText, Control.DefaultFont, Brushes.Teal, new Point(5, num += 17));
 						break;
 					case 5:
-						graphics.DrawString(item.Txt, Control.DefaultFont, Brushes.DodgerBlue, new Point(5, num += 17));
+						graphics.DrawString(item.MessageText, Control.DefaultFont, Brushes.DodgerBlue, new Point(5, num += 17));
 						break;
 					case 6:
-						graphics.DrawString(item.Txt, Control.DefaultFont, Brushes.Blue, new Point(5, num += 17));
+						graphics.DrawString(item.MessageText, Control.DefaultFont, Brushes.Blue, new Point(5, num += 17));
 						break;
 					default:
-						graphics.DrawString(item.Txt, Control.DefaultFont, Brushes.Black, new Point(5, num += 17));
+						graphics.DrawString(item.MessageText, Control.DefaultFont, Brushes.Black, new Point(5, num += 17));
 						break;
 					}
 				}

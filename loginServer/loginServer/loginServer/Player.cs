@@ -242,7 +242,7 @@ namespace loginServer
 						}
 						else
 						{
-							value3.time = DateTime.Now.AddMinutes(5.0);
+							value3.ExpirationTime = DateTime.Now.AddMinutes(5.0);
 							Form1.WriteLine(2, "用户登陆IP[" + Client.ToString() + "]账号不存在-3");
 							byte[] array20 = SetMsg("你输入的帐号不存在多次，请5分钟以后再试。");
 							Client.Send(array20, array20.Length);
@@ -273,7 +273,7 @@ namespace loginServer
 						}
 						else
 						{
-							value4.time = DateTime.Now.AddMinutes(5.0);
+							value4.ExpirationTime = DateTime.Now.AddMinutes(5.0);
 							Form1.WriteLine(2, "用户登陆[" + text2 + "]-[" + text3 + "]密码错误");
 							byte[] array22 = SetMsg("你输入的帐号密码错误多次，请5分钟以后再试。");
 							Client.Send(array22, array22.Length);
