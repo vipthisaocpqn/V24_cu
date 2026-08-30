@@ -10,7 +10,7 @@ namespace loginServer
 {
 	public class AtServerConnect
 	{
-		private int Atport;
+		private int atPort;
 
 		private Socket listenSocket;
 
@@ -21,7 +21,7 @@ namespace loginServer
 	// Nghiệp vụ: khởi tạo kết nối LoginServer tới dịch vụ AT của GameServer.
 	public AtServerConnect(int port)
 		{
-			Atport = port;
+			atPort = port;
 			automaticConnectionTimer = new System.Timers.Timer(5000.0);
 			automaticConnectionTimer.Elapsed += HandleAutomaticServerConnection;
 			automaticConnectionTimer.AutoReset = true;
@@ -52,7 +52,7 @@ namespace loginServer
 				((Socket)ar.AsyncState).EndConnect(ar);
 				try
 				{
-					Form1.WriteLine(2, "攻击伺服器连接成功 IP " + World.GameServerIp.ToString() + " 端口 " + Atport);
+					Form1.WriteLine(2, "攻击伺服器连接成功 IP " + World.GameServerIp.ToString() + " 端口 " + atPort);
 					Thread.Sleep(10);
 					byte[] buff = Converter.hexStringToByte("AA551A002C0114200C00CF070000A102000024010000000000000000000055AA");
 					if (World.EncryptionEnabled == 1)
@@ -117,11 +117,11 @@ namespace loginServer
 		// Thiết lập kết nối AT tới cổng server được cấu hình.
 		// Nghiệp vụ: thiết lập kết nối và cổng liên lạc với game server.
 		// Nghiệp vụ: thiết lập hoặc khởi động lại kết nối AT tới GameServer.
-		public void Sestup(int Port)
+		public void Sestup(int port)
 		{
 			try
 			{
-				IPEndPoint remoteEP = new IPEndPoint(IPAddress.Parse(World.GameServerIp), Port);
+				IPEndPoint remoteEP = new IPEndPoint(IPAddress.Parse(World.GameServerIp), port);
 				listenSocket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
 				listenSocket.UseOnlyOverlappedIO = true;
 				listenSocket.LingerState.Enabled = false;
@@ -141,7 +141,7 @@ namespace loginServer
 		{
 			if (listenSocket != null && !listenSocket.Connected)
 			{
-				Sestup(Atport);
+				Sestup(atPort);
 			}
 		}
 	}

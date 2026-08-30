@@ -4889,6 +4889,12 @@ Exit criteria:
 - Compatibility: `Sendbyte` remains a one-way `wrapper tương thích`; AT frame header, payload length/offset, callback, commands, SQL/schema and Lua exports are unchanged.
 - Verification: audited 10 caller references, wrapper recursion, overload/collision and frame invariance; paired Debug|x86 builds passed.
 
+### LoginServer AT connection identifier migration I
+
+- Scope: normalized private field `Atport` to `atPort` and setup parameter `Port` to `port` in `AtServerConnect`.
+- Compatibility: endpoint selection, configured port value, timer/callback behavior, commands, packets, SQL/schema and Lua exports are unchanged.
+- Verification: audited all identifier references and case-collision risks; paired Debug|x86 builds passed.
+
 ### GS activity-time state alias migration I
 
 - Scope: added the English `LastActivityTime` state alias and routed GS connection initialization through it.
