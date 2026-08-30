@@ -4383,3 +4383,9 @@ Exit criteria:
 - Scope: migrated the remaining two runtime accesses to the server-shout queue from the Chinese backing identifier to the existing `LionRoarQueue` English property.
 - Compatibility: INI keys, log text, protocol commands, packet payloads/opcodes and Chinese backing fields remain unchanged.
 - Verification: diff audit caught and reverted an attempted string-literal collision; final diff contains identifiers only, and paired `Debug|x86` builds passed with zero errors.
+
+### LoginServer session-state property usage continuation I
+
+- Scope: migrated six `userlist.cs` display/report accesses from `在线时间` to the existing `OnlineTime` property.
+- Compatibility: `在线时间` remains available as a wrapper property; formatting, session timing semantics, protocol fields and persistence contracts remain unchanged.
+- Verification: property-only diff audit passed and paired LoginServer/GS `Debug|x86` builds passed with zero errors.

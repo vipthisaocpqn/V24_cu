@@ -655,7 +655,7 @@ namespace loginServer
 							text,
 							RxjhClass.GetUserIpadds(item.PlayerIp),
 							item.ServerId + "线",
-							item.在线时间.ToString().Remove(item.在线时间.ToString().Length - 8, 8),
+							item.OnlineTime.ToString().Remove(item.OnlineTime.ToString().Length - 8, 8),
 							item.ConnectionState.ToString(),
 							(!(item.GoldTalisman == "0")) ? "有" : "无",
 							null,
@@ -835,8 +835,8 @@ namespace loginServer
 				array[4] = text;
 				array[5] = RxjhClass.GetUserIpadds(value.PlayerIp);
 				array[6] = value.ServerId + "线";
-				string text4 = value.在线时间.ToString();
-				int startIndex = value.在线时间.ToString().Length - 8;
+				string text4 = value.OnlineTime.ToString();
+				int startIndex = value.OnlineTime.ToString().Length - 8;
 				array[7] = text4.Remove(startIndex, 8);
 				array[8] = value.ConnectionState.ToString();
 				array[9] = text3;
@@ -1084,8 +1084,8 @@ namespace loginServer
 						null,
 						null
 					};
-					string text4 = value.在线时间.ToString();
-					int startIndex = value.在线时间.ToString().Length - 8;
+					string text4 = value.OnlineTime.ToString();
+					int startIndex = value.OnlineTime.ToString().Length - 8;
 					array[7] = text4.Remove(startIndex, 8);
 					array[8] = value.ConnectionState.ToString();
 					array[9] = text3;
