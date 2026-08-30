@@ -82,6 +82,13 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 - Summary: synchronized byte and structured area broadcast base methods and `Players` overrides under English `BroadcastCurrentRange` overloads.
 - Audit: more than 80 callers; Chinese virtual wrappers preserve inheritance dispatch; packet/protocol/data surfaces unchanged; GS and LoginServer builds passed.
 
+### Entry 0XJ - Batch AP
+
+- Status: completed
+- Topic: broadcast caller continuation audit
+- Summary: verified English broadcast callers resolve through the synchronized virtual path and Chinese names remain compatibility/diagnostic surfaces.
+- Audit: separate NPC overload preserved; no packet/protocol changes; GS and LoginServer builds passed.
+
 ### Entry 001
 
 - Status: completed

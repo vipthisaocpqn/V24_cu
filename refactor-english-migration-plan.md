@@ -80,6 +80,11 @@ Refactor the `loginServer` and `RxjhServer` source code to use English identifie
 - Chinese virtual entry points remain compatibility delegates; inheritance dispatch, packet payloads, opcodes, offsets, and NPC overloads were preserved.
 - More than 80 direct callers were covered and both server builds passed.
 
+## Batch AP: broadcast caller continuation
+
+- Kept existing English `BroadcastDataToNearbyPlayers` callers on the English virtual path after base/override synchronization.
+- Audited remaining Chinese broadcast names as compatibility/diagnostic surfaces, including the separate NPC overload; no packet or protocol identifiers were changed.
+
 - The workspace contains later source changes outside the earlier rename batches; because neither source tree is a Git repository, those changes are treated as authoritative working state and are not reverted.
 - All six runtime databases are online in the local SQL Server instance.
 - Login Server `Debug|x86` builds with 2 existing warnings and 0 errors.
