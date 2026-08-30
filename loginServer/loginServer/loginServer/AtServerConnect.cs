@@ -1,0 +1,147 @@
+using System;
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
+using System.Threading;
+using System.Timers;
+using loginServer.HelperTools;
+
+namespace loginServer
+{
+	public class AtServerConnect
+	{
+		private int Atport;
+
+		private Socket listenSocket;
+
+		private System.Timers.Timer automaticConnectionTimer;
+
+		public byte[] g_cur_key = new byte[8] { 54, 50, 51, 203, 80, 71, 40, 233 };
+
+	// Nghiệp vụ: khởi tạo kết nối LoginServer tới dịch vụ AT của GameServer.
+	public AtServerConnect(int port)
+		{
+			Atport = port;
+			automaticConnectionTimer = new System.Timers.Timer(5000.0);
+			automaticConnectionTimer.Elapsed += HandleAutomaticServerConnection;
+			automaticConnectionTimer.AutoReset = true;
+			automaticConnectionTimer.Enabled = true;
+		}
+
+	// Giải mã dữ liệu kết nối máy chủ xác thực theo cơ chế hiện hữu.
+	// Nghiệp vụ: giải mã dữ liệu kết nối giữa LoginServer và game server.
+	// Nghiệp vụ: giải mã buffer packet nhận từ kênh AT trước khi xử lý.
+	private void Decrypta(ref byte[] buff)
+		{
+			byte b = 0;
+			for (int i = 0; i < buff.Length - 7; i++)
+			{
+				buff[5 + i] = (byte)(buff[5 + i] ^ g_cur_key[i % 8] ^ b);
+				b = buff[5 + i];
+			}
+		}
+
+	// Hoàn tất kết nối bất đồng bộ tới máy chủ xác thực.
+	// Nghiệp vụ: hoàn tất callback sau khi LoginServer kết nối tới game server.
+	// Nghiệp vụ: hoàn tất bắt tay bất đồng bộ và xác nhận kết nối AT.
+	private void ConnectCallback(IAsyncResult ar)
+		{
+			try
+			{
+				((Socket)ar.AsyncState).EndConnect(ar);
+				try
+				{
+					Form1.WriteLine(2, "攻击伺服器连接成功 IP " + World.GameServerIp.ToString() + " 端口 " + Atport);
+					Thread.Sleep(10);
+					byte[] buff = Converter.hexStringToByte("AA551A002C0114200C00CF070000A102000024010000000000000000000055AA");
+					if (World.EncryptionEnabled == 1)
+					{
+						Decrypta(ref buff);
+					}
+					Send(buff, buff.Length);
+					Thread.Sleep(10);
+					byte[] bytes = Encoding.Default.GetBytes("ATport" + new Random(World.GetRandomSeed()).Next(13000, 65535));
+					byte[] buff2 = Converter.hexStringToByte("AA557200000001006400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005D1201003139322E3136382E302E32353400000035304535343945414142464400000000000000000000000055AA");
+					Buffer.BlockCopy(bytes, 0, buff2, 10, bytes.Length);
+					if (World.EncryptionEnabled == 1)
+					{
+						Decrypta(ref buff2);
+					}
+					Send(buff2, buff2.Length);
+				}
+				catch (Exception ex)
+				{
+					Form1.WriteLine(1, "攻击伺服器ConnectCallback出错：" + ex.Message);
+				}
+			}
+			catch (Exception ex2)
+			{
+				Form1.WriteLine(1, "攻击伺服器连接出错：" + ex2.Message);
+			}
+		}
+
+	// Hoàn tất gửi dữ liệu trên kết nối máy chủ xác thực.
+	// Nghiệp vụ: xử lý hoàn tất gửi dữ liệu điều khiển liên server.
+	// Nghiệp vụ: hoàn tất callback gửi dữ liệu trên kênh AT.
+	public void OnSended2(IAsyncResult ar)
+		{
+			try
+			{
+				listenSocket.EndSend(ar);
+			}
+			catch (Exception ex)
+			{
+				Form1.WriteLine(1, "攻击伺服器发送出错2：" + ex.Message);
+			}
+		}
+
+	// Gửi payload byte tới máy chủ xác thực qua socket hiện tại.
+	// Nghiệp vụ: gửi packet đã mã hóa từ LoginServer tới GameServer.
+	public virtual void Send(byte[] toSendBuff, int len)
+		{
+			try
+			{
+				listenSocket.BeginSend(toSendBuff, 0, len, SocketFlags.None, OnSended2, this);
+			}
+			catch (SocketException ex)
+			{
+				Form1.WriteLine(1, "攻击伺服器发送出错SocketException：" + ex.Message);
+			}
+			catch (Exception ex2)
+			{
+				Form1.WriteLine(1, "攻击伺服器发送出错Exception：" + ex2.Message);
+			}
+		}
+
+		// Thiết lập kết nối AT tới cổng server được cấu hình.
+		// Nghiệp vụ: thiết lập kết nối và cổng liên lạc với game server.
+		// Nghiệp vụ: thiết lập hoặc khởi động lại kết nối AT tới GameServer.
+		public void Sestup(int Port)
+		{
+			try
+			{
+				IPEndPoint remoteEP = new IPEndPoint(IPAddress.Parse(World.GameServerIp), Port);
+				listenSocket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
+				listenSocket.UseOnlyOverlappedIO = true;
+				listenSocket.LingerState.Enabled = false;
+				listenSocket.ExclusiveAddressUse = false;
+				listenSocket.BeginConnect(remoteEP, ConnectCallback, listenSocket);
+			}
+			catch (Exception ex)
+			{
+				Form1.WriteLine(2, "连接攻击伺服器出错    IP  " + World.GameServerIp.ToString() + "  " + ex.Message);
+			}
+		}
+
+		// Tự động duy trì kết nối giữa LoginServer và dịch vụ máy chủ đích.
+		// Nghiệp vụ: tự động duy trì và khôi phục kết nối tới game server.
+		// Nghiệp vụ: tự động thử kết nối lại khi kênh AT bị gián đoạn.
+		private void HandleAutomaticServerConnection(object sender, ElapsedEventArgs e)
+		{
+			if (listenSocket != null && !listenSocket.Connected)
+			{
+				Sestup(Atport);
+			}
+		}
+	}
+}

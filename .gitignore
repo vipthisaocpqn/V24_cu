@@ -1,0 +1,33 @@
+# Build output and generated IDE state
+**/bin/
+**/obj/
+**/.vs/
+*.user
+*.suo
+
+# Runtime logs and temporary snapshots
+*.log
+_gs_*
+_ls_*
+_tmp_*
+tmp/
+**/tmp/
+
+# Runtime configuration may contain credentials, private endpoints, or local paths
+*.config
+*.ini
+accounts.xml
+BridgeConfig.json
+
+# Archives and compiled/distributed binaries
+*.7z
+*.rar
+*.zip
+*.exe
+*.dll
+*.pdb
+*.msi
+
+# OS metadata
+Thumbs.db
+Desktop.ini

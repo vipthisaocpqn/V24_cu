@@ -1,0 +1,767 @@
+using System;
+using System.Threading;
+using System.Timers;
+using loginServer.DbClss;
+
+namespace loginServer
+{
+	public class playerS
+	{
+		public System.Timers.Timer npcyd = new System.Timers.Timer(600000.0);
+
+		public System.Timers.Timer 换线timer = new System.Timers.Timer(15000.0);
+
+		// Quản lý timer timeout cho quy trình hand-off chuyển line của LoginServer.
+		public System.Timers.Timer ServerSwitchTimer { get => 换线timer; set => 换线timer = value; }
+		// Nghiệp vụ: quản lý timer theo dõi thời gian hoạt động của phiên đăng nhập.
+		public System.Timers.Timer SessionActivityTimer { get => npcyd; set => npcyd = value; }
+
+		private string _boundAccount = string.Empty;
+
+		public DateTime time;
+
+		private string userId;
+
+		private int _originalServerIndex;
+
+		private string _originalServerIp;
+
+		private string _originalServerPort;
+
+		private int _originalServerId;
+
+		private string _silverSquareServerIp;
+
+		private string _silverSquareServerPort;
+
+		private string userName;
+
+		private bool _loginout;
+
+		private string _offlineTraining;
+
+		private int _isServerSwitching;
+
+		private string _UserIp;
+
+		private string _ServerID;
+
+		private string _WorldID;
+
+		private string _goldTalisman;
+
+		private string _profession;
+
+		private int _conn;
+
+		private bool _skillStuck;
+
+		private Thread _magicMonsterAttack;
+
+		private ParameterizedThreadStart _startMagicMonsterAttack;
+
+		private Thread _magicMonsterAttack1;
+
+		private ParameterizedThreadStart _startMagicMonsterAttack1;
+
+		private Thread _magicMonsterAttack2;
+
+		private ParameterizedThreadStart _startMagicMonsterAttack2;
+
+		private Thread _magicMonsterAttack3;
+
+		private ParameterizedThreadStart _startMagicMonsterAttack3;
+
+		private Thread _magicMonsterAttack4;
+
+		private ParameterizedThreadStart _startMagicMonsterAttack4;
+
+		private Thread _physicalMonsterAttack;
+
+		private ParameterizedThreadStart _startPhysicalMonsterAttack;
+
+		private Thread _magicPlayerAttack;
+
+		private ParameterizedThreadStart _startMagicPlayerAttack;
+
+		private Thread _physicalPlayerAttack;
+
+		private ParameterizedThreadStart _startPhysicalPlayerAttack;
+
+		private Thread _physicalMonsterAttack1;
+
+		private ParameterizedThreadStart _startPhysicalMonsterAttack1;
+
+		public int _封包换线;
+
+		public string UserId
+		{
+			get
+			{
+				return userId;
+			}
+			set
+			{
+				userId = value;
+			}
+		}
+
+		public int 原服务器序号
+		{
+			get
+			{
+				return _originalServerIndex;
+			}
+			set
+			{
+				_originalServerIndex = value;
+			}
+		}
+
+		public string 原服务器IP
+		{
+			get
+			{
+				return _originalServerIp;
+			}
+			set
+			{
+				_originalServerIp = value;
+			}
+		}
+
+		public int 封包换线
+		{
+			get
+			{
+				return _封包换线;
+			}
+			set
+			{
+				_封包换线 = value;
+			}
+		}
+
+		public string 原服务器端口
+		{
+			get
+			{
+				return _originalServerPort;
+			}
+			set
+			{
+				_originalServerPort = value;
+			}
+		}
+
+		public int 原服务器ID
+		{
+			get
+			{
+				return _originalServerId;
+			}
+			set
+			{
+				_originalServerId = value;
+			}
+		}
+
+		public string 银币广场服务器IP
+		{
+			get
+			{
+				return _silverSquareServerIp;
+			}
+			set
+			{
+				_silverSquareServerIp = value;
+			}
+		}
+
+		public string 银币广场服务器端口
+		{
+			get
+			{
+				return _silverSquareServerPort;
+			}
+			set
+			{
+				_silverSquareServerPort = value;
+			}
+		}
+
+		public string UserNmae
+		{
+			get
+			{
+				return userName;
+			}
+			set
+			{
+				userName = value;
+			}
+		}
+
+		public bool LoginOut
+		{
+			get
+			{
+				return _loginout;
+			}
+			set
+			{
+				_loginout = value;
+			}
+		}
+
+		// Nghiệp vụ: English aliases cho state phiên, giữ field legacy làm backing state.
+		// Nghiệp vụ: trạng thái packet yêu cầu chuyển server của phiên người chơi.
+		public int PacketServerSwitch { get => 封包换线; set => 封包换线 = value; }
+		// Nghiệp vụ: tên nhân vật/tài khoản dùng trong các bước hand-off.
+		public string UserName { get => UserNmae; set => UserNmae = value; }
+		// Nghiệp vụ: định danh tài khoản dùng xuyên suốt phiên LoginServer.
+		public string AccountId { get => UserId; set => UserId = value; }
+		// Nghiệp vụ: thời điểm bắt đầu phiên để tính timeout hoạt động.
+		public DateTime SessionStartTime { get => time; set => time = value; }
+		// Nghiệp vụ: xác định phiên đã đăng xuất hoặc đóng hay chưa.
+		public bool IsLoggedOut { get => LoginOut; set => LoginOut = value; }
+		// Nghiệp vụ: trạng thái luyện công offline của người chơi.
+		public string OfflineTraining { get => 离线挂机; set => 离线挂机 = value; }
+		// Nghiệp vụ: cờ phiên đang thực hiện chuyển server.
+		public int IsServerSwitching { get => 换线中; set => 换线中 = value; }
+		// Nghiệp vụ: địa chỉ IP dùng để kiểm tra và theo dõi phiên.
+		public string PlayerIp { get => UserIp; set => UserIp = value; }
+		// Nghiệp vụ: mã server hiện tại của người chơi.
+		public string ServerId { get => ServerID; set => ServerID = value; }
+		// Nghiệp vụ: mã world hiện tại của người chơi.
+		public string WorldId { get => WorldID; set => WorldID = value; }
+		// Nghiệp vụ: định danh server hiện tại trong quá trình hand-off.
+		public string CurrentServerIdentifier { get => ServerID; set => ServerID = value; }
+		// Nghiệp vụ: định danh world hiện tại trao đổi giữa LoginServer và GS.
+		public string CurrentWorldIdentifier { get => WorldID; set => WorldID = value; }
+		// Nghiệp vụ: trạng thái bùa vàng được đồng bộ trong phiên.
+		public string GoldTalisman { get => 金符; set => 金符 = value; }
+		// Nghiệp vụ: nghề nghiệp nhân vật dùng khi chọn và chuyển server.
+		public string Profession { get => 职业; set => 职业 = value; }
+		// Nghiệp vụ: trạng thái kết nối hiện tại của phiên người chơi.
+		public int ConnectionState { get => conn; set => conn = value; }
+
+
+		public string 绑定账号
+		{
+			get
+			{
+				return _boundAccount;
+			}
+			set
+			{
+				_boundAccount = value;
+			}
+		}
+
+		public string 离线挂机
+		{
+			get
+			{
+				return _offlineTraining;
+			}
+			set
+			{
+				_offlineTraining = value;
+			}
+		}
+
+		public int 换线中
+		{
+			get
+			{
+				return _isServerSwitching;
+			}
+			set
+			{
+				_isServerSwitching = value;
+			}
+		}
+
+		public string UserIp
+		{
+			get
+			{
+				return _UserIp;
+			}
+			set
+			{
+				_UserIp = value;
+			}
+		}
+
+		public string ServerID
+		{
+			get
+			{
+				return _ServerID;
+			}
+			set
+			{
+				_ServerID = value;
+			}
+		}
+
+		public string WorldID
+		{
+			get
+			{
+				return _WorldID;
+			}
+			set
+			{
+				_WorldID = value;
+			}
+		}
+
+		public string 金符
+		{
+			get
+			{
+				return _goldTalisman;
+			}
+			set
+			{
+				_goldTalisman = value;
+			}
+		}
+
+		public string 职业
+		{
+			get
+			{
+				return _profession;
+			}
+			set
+			{
+				_profession = value;
+			}
+		}
+
+		public int conn
+		{
+			get
+			{
+				return _conn;
+			}
+			set
+			{
+				_conn = value;
+			}
+		}
+
+		// Cung cấp thời lượng phiên hiện tại để kiểm tra trạng thái kết nối.
+		public TimeSpan OnlineTime => GetSessionElapsedTime();
+
+		// wrapper tương thích cho thuộc tính thời lượng phiên legacy.
+		public TimeSpan 在线时间 => OnlineTime;
+
+		public bool 是否卡技能
+		{
+			get
+			{
+				return _skillStuck;
+			}
+			set
+			{
+				_skillStuck = value;
+			}
+		}
+
+		public Thread 魔法攻击怪物
+		{
+			get
+			{
+				return _magicMonsterAttack;
+			}
+			set
+			{
+				_magicMonsterAttack = value;
+			}
+		}
+
+		public ParameterizedThreadStart 启动魔法攻击怪物
+		{
+			get
+			{
+				return _startMagicMonsterAttack;
+			}
+			set
+			{
+				_startMagicMonsterAttack = value;
+			}
+		}
+
+		public Thread 魔法攻击怪物1
+		{
+			get
+			{
+				return _magicMonsterAttack1;
+			}
+			set
+			{
+				_magicMonsterAttack1 = value;
+			}
+		}
+
+		public ParameterizedThreadStart 启动魔法攻击怪物1
+		{
+			get
+			{
+				return _startMagicMonsterAttack1;
+			}
+			set
+			{
+				_startMagicMonsterAttack1 = value;
+			}
+		}
+
+		public Thread 魔法攻击怪物2
+		{
+			get
+			{
+				return _magicMonsterAttack2;
+			}
+			set
+			{
+				_magicMonsterAttack2 = value;
+			}
+		}
+
+		public ParameterizedThreadStart 启动魔法攻击怪物2
+		{
+			get
+			{
+				return _startMagicMonsterAttack2;
+			}
+			set
+			{
+				_startMagicMonsterAttack2 = value;
+			}
+		}
+
+		public Thread 魔法攻击怪物3
+		{
+			get
+			{
+				return _magicMonsterAttack3;
+			}
+			set
+			{
+				_magicMonsterAttack3 = value;
+			}
+		}
+
+		public ParameterizedThreadStart 启动魔法攻击怪物3
+		{
+			get
+			{
+				return _startMagicMonsterAttack3;
+			}
+			set
+			{
+				_startMagicMonsterAttack3 = value;
+			}
+		}
+
+		public Thread 魔法攻击怪物4
+		{
+			get
+			{
+				return _magicMonsterAttack4;
+			}
+			set
+			{
+				_magicMonsterAttack4 = value;
+			}
+		}
+
+		public ParameterizedThreadStart 启动魔法攻击怪物4
+		{
+			get
+			{
+				return _startMagicMonsterAttack4;
+			}
+			set
+			{
+				_startMagicMonsterAttack4 = value;
+			}
+		}
+
+		public Thread 物理攻击怪物
+		{
+			get
+			{
+				return _physicalMonsterAttack;
+			}
+			set
+			{
+				_physicalMonsterAttack = value;
+			}
+		}
+
+		public ParameterizedThreadStart 启动物理攻击怪物
+		{
+			get
+			{
+				return _startPhysicalMonsterAttack;
+			}
+			set
+			{
+				_startPhysicalMonsterAttack = value;
+			}
+		}
+
+		public Thread 魔法攻击人物
+		{
+			get
+			{
+				return _magicPlayerAttack;
+			}
+			set
+			{
+				_magicPlayerAttack = value;
+			}
+		}
+
+		public ParameterizedThreadStart 启动魔法攻击人物
+		{
+			get
+			{
+				return _startMagicPlayerAttack;
+			}
+			set
+			{
+				_startMagicPlayerAttack = value;
+			}
+		}
+
+		public Thread 物理攻击人物
+		{
+			get
+			{
+				return _physicalPlayerAttack;
+			}
+			set
+			{
+				_physicalPlayerAttack = value;
+			}
+		}
+
+		public ParameterizedThreadStart 启动物理攻击人物
+		{
+			get
+			{
+				return _startPhysicalPlayerAttack;
+			}
+			set
+			{
+				_startPhysicalPlayerAttack = value;
+			}
+		}
+
+		public Thread 物理攻击怪物1
+		{
+			get
+			{
+				return _physicalMonsterAttack1;
+			}
+			set
+			{
+				_physicalMonsterAttack1 = value;
+			}
+		}
+
+		public ParameterizedThreadStart 启动物理攻击怪物1
+		{
+			get
+			{
+				return _startPhysicalMonsterAttack1;
+			}
+			set
+			{
+				_startPhysicalMonsterAttack1 = value;
+			}
+		}
+
+		// Quản lý thread MagicMonsterAttackThread phục vụ luồng tự động chiến đấu LoginServer.
+		public Thread MagicMonsterAttackThread { get => _magicMonsterAttack; set => _magicMonsterAttack = value; }
+
+		// Quản lý thread StartMagicMonsterAttack phục vụ luồng tự động chiến đấu LoginServer.
+		public ParameterizedThreadStart StartMagicMonsterAttack { get => _startMagicMonsterAttack; set => _startMagicMonsterAttack = value; }
+
+		// Quản lý thread MagicMonsterAttackThread1 phục vụ luồng tự động chiến đấu LoginServer.
+		public Thread MagicMonsterAttackThread1 { get => _magicMonsterAttack1; set => _magicMonsterAttack1 = value; }
+
+		// Quản lý thread StartMagicMonsterAttack1 phục vụ luồng tự động chiến đấu LoginServer.
+		public ParameterizedThreadStart StartMagicMonsterAttack1 { get => _startMagicMonsterAttack1; set => _startMagicMonsterAttack1 = value; }
+
+		// Quản lý thread MagicMonsterAttackThread2 phục vụ luồng tự động chiến đấu LoginServer.
+		public Thread MagicMonsterAttackThread2 { get => _magicMonsterAttack2; set => _magicMonsterAttack2 = value; }
+
+		// Quản lý thread StartMagicMonsterAttack2 phục vụ luồng tự động chiến đấu LoginServer.
+		public ParameterizedThreadStart StartMagicMonsterAttack2 { get => _startMagicMonsterAttack2; set => _startMagicMonsterAttack2 = value; }
+
+		// Quản lý thread MagicMonsterAttackThread3 phục vụ luồng tự động chiến đấu LoginServer.
+		public Thread MagicMonsterAttackThread3 { get => _magicMonsterAttack3; set => _magicMonsterAttack3 = value; }
+
+		// Quản lý thread StartMagicMonsterAttack3 phục vụ luồng tự động chiến đấu LoginServer.
+		public ParameterizedThreadStart StartMagicMonsterAttack3 { get => _startMagicMonsterAttack3; set => _startMagicMonsterAttack3 = value; }
+
+		// Quản lý thread MagicMonsterAttackThread4 phục vụ luồng tự động chiến đấu LoginServer.
+		public Thread MagicMonsterAttackThread4 { get => _magicMonsterAttack4; set => _magicMonsterAttack4 = value; }
+
+		// Quản lý thread StartMagicMonsterAttack4 phục vụ luồng tự động chiến đấu LoginServer.
+		public ParameterizedThreadStart StartMagicMonsterAttack4 { get => _startMagicMonsterAttack4; set => _startMagicMonsterAttack4 = value; }
+
+		// Quản lý thread PhysicalMonsterAttackThread phục vụ luồng tự động chiến đấu LoginServer.
+		public Thread PhysicalMonsterAttackThread { get => _physicalMonsterAttack; set => _physicalMonsterAttack = value; }
+
+		// Quản lý thread StartPhysicalMonsterAttack phục vụ luồng tự động chiến đấu LoginServer.
+		public ParameterizedThreadStart StartPhysicalMonsterAttack { get => _startPhysicalMonsterAttack; set => _startPhysicalMonsterAttack = value; }
+
+		// Quản lý thread MagicPlayerAttackThread phục vụ luồng tự động chiến đấu LoginServer.
+		public Thread MagicPlayerAttackThread { get => _magicPlayerAttack; set => _magicPlayerAttack = value; }
+
+		// Quản lý thread StartMagicPlayerAttack phục vụ luồng tự động chiến đấu LoginServer.
+		public ParameterizedThreadStart StartMagicPlayerAttack { get => _startMagicPlayerAttack; set => _startMagicPlayerAttack = value; }
+
+		// Quản lý thread PhysicalPlayerAttackThread phục vụ luồng tự động chiến đấu LoginServer.
+		public Thread PhysicalPlayerAttackThread { get => _physicalPlayerAttack; set => _physicalPlayerAttack = value; }
+
+		// Quản lý thread StartPhysicalPlayerAttack phục vụ luồng tự động chiến đấu LoginServer.
+		public ParameterizedThreadStart StartPhysicalPlayerAttack { get => _startPhysicalPlayerAttack; set => _startPhysicalPlayerAttack = value; }
+
+		// Quản lý thread PhysicalMonsterAttackThread1 phục vụ luồng tự động chiến đấu LoginServer.
+		public Thread PhysicalMonsterAttackThread1 { get => _physicalMonsterAttack1; set => _physicalMonsterAttack1 = value; }
+
+		// Quản lý thread StartPhysicalMonsterAttack1 phục vụ luồng tự động chiến đấu LoginServer.
+		public ParameterizedThreadStart StartPhysicalMonsterAttack1 { get => _startPhysicalMonsterAttack1; set => _startPhysicalMonsterAttack1 = value; }
+
+		public playerS()
+		{
+			LoginOut = false;
+			time = DateTime.Now;
+			npcyd.Elapsed += HandleSessionTimeout;
+			npcyd.Enabled = true;
+		}
+
+		// Bắt đầu trạng thái chuyển line và hẹn thời gian timeout hand-off.
+		// Nghiệp vụ: bắt đầu chuyển phiên người chơi sang server game khác.
+		public void BeginServerSwitch()
+		{
+			IsServerSwitching = 1;
+			ServerSwitchTimer = new System.Timers.Timer(15000.0);
+			ServerSwitchTimer.Elapsed += HandleServerSwitchTimeout;
+			ServerSwitchTimer.Enabled = true;
+			ServerSwitchTimer.AutoReset = false;
+		}
+
+		// Hoàn tất chuyển line và dọn phiên cũ khỏi bảng LoginServer.
+		// Nghiệp vụ: hoàn tất chuyển phiên sau khi server đích xác nhận.
+		public void CompleteServerSwitch()
+		{
+			IsServerSwitching = 0;
+			if (RxjhClass.IsEquals(WorldID, "0"))
+			{
+				RxjhClass.SetUserIdONLINE(UserId);
+				lock (World.Players)
+				{
+					World.Players.Remove(UserId);
+				}
+			}
+			if (ServerSwitchTimer != null)
+			{
+				ServerSwitchTimer.Enabled = false;
+				ServerSwitchTimer.Close();
+				ServerSwitchTimer.Dispose();
+				ServerSwitchTimer = null;
+			}
+		}
+
+		// Dọn phiên LoginServer khi timer hoạt động của người chơi hết hạn.
+		// Nghiệp vụ: xử lý timeout của phiên người chơi đang đăng nhập.
+		public void HandleSessionTimeout(object source, ElapsedEventArgs e)
+		{
+			if (conn == 1)
+			{
+				RxjhClass.SetUserIdONLINE(UserId);
+				World.Players.Remove(UserId);
+			}
+			npcyd.Close();
+			npcyd.Dispose();
+		}
+
+		// Dọn phiên chuyển line khi hand-off không hoàn tất đúng hạn.
+		// Nghiệp vụ: xử lý timeout khi chuyển người chơi giữa các line.
+		public void HandleServerSwitchTimeout(object source, ElapsedEventArgs e)
+		{
+			if (IsServerSwitching == 1)
+			{
+				RxjhClass.SetUserIdONLINE(UserId);
+				lock (World.Players)
+				{
+					World.Players.Remove(UserId);
+				}
+			}
+			if (ServerSwitchTimer != null)
+			{
+				ServerSwitchTimer.Enabled = false;
+				ServerSwitchTimer.Close();
+				ServerSwitchTimer.Dispose();
+				ServerSwitchTimer = null;
+			}
+		}
+
+		// Theo dõi trạng thái khóa kỹ năng để điều phối thread chiến đấu tự động.
+		public bool SkillExecutionBlocked { get => _skillStuck; set => _skillStuck = value; }
+
+		// Nghiệp vụ: lưu số thứ tự server nguồn trong quy trình chuyển line.
+		public int OriginalServerIndex { get => 原服务器序号; set => 原服务器序号 = value; }
+		// Nghiệp vụ: lưu địa chỉ IP server nguồn để hoàn tất hand-off.
+		public string OriginalServerIp { get => 原服务器IP; set => 原服务器IP = value; }
+		// Nghiệp vụ: lưu cổng kết nối của server nguồn.
+		public string OriginalServerPort { get => 原服务器端口; set => 原服务器端口 = value; }
+		// Nghiệp vụ: lưu ID server nguồn trong phiên đăng nhập.
+		public int OriginalServerId { get => 原服务器ID; set => 原服务器ID = value; }
+		// Nghiệp vụ: lưu IP quảng trường bạc được dùng khi chuyển server.
+		public string SilverSquareServerIp { get => 银币广场服务器IP; set => 银币广场服务器IP = value; }
+		// Nghiệp vụ: lưu cổng quảng trường bạc trong phiên hand-off.
+		public string SilverSquareServerPort { get => 银币广场服务器端口; set => 银币广场服务器端口 = value; }
+		// Nghiệp vụ: liên kết tài khoản gốc với nhân vật đang hand-off.
+		public string BoundAccount { get => 绑定账号; set => 绑定账号 = value; }
+		// Nghiệp vụ: lưu trạng thái treo máy/offline của phiên người chơi.
+		public string OfflineMode { get => 离线挂机; set => 离线挂机 = value; }
+		// Nghiệp vụ: lưu trạng thái đang chuyển server của phiên hand-off.
+		public int ServerSwitchState { get => 换线中; set => 换线中 = value; }
+		// Nghiệp vụ: lưu cờ packet chuyển server theo hợp đồng giao tiếp hiện hữu.
+		public int PacketServerSwitchFlag { get => 封包换线; set => 封包换线 = value; }
+
+		// wrapper tương thích cho caller legacy bắt đầu chuyển line.
+		// wrapper tương thích cho API bắt đầu chuyển line legacy.
+		public void 换线() { BeginServerSwitch(); }
+
+		// wrapper tương thích cho caller legacy hoàn tất chuyển line.
+		// wrapper tương thích cho API hoàn tất chuyển line legacy.
+		public void 换线完成() { CompleteServerSwitch(); }
+
+		// wrapper tương thích cho callback timer legacy hết hạn.
+		// wrapper tương thích cho callback timeout phiên legacy.
+		public void 时间结束事件(object timerSource, ElapsedEventArgs timerEvent) { HandleSessionTimeout(timerSource, timerEvent); }
+
+		// wrapper tương thích cho callback timeout chuyển line legacy.
+		// wrapper tương thích cho callback timeout chuyển line legacy.
+		public void 换线时间结束事件(object timerSource, ElapsedEventArgs timerEvent) { HandleServerSwitchTimeout(timerSource, timerEvent); }
+
+		// Tính khoảng thời gian phiên đăng nhập đã tồn tại để xử lý timeout.
+		private TimeSpan GetSessionElapsedTime()
+		{
+			return DateTime.Now.Subtract(time);
+		}
+	}
+}

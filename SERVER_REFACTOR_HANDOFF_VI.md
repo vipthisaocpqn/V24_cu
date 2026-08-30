@@ -1,0 +1,109 @@
+# Bàn giao refactor Server Game
+
+Ngày cập nhật: 2026-08-29
+
+## Mục tiêu
+
+Chuyển dần tên hàm C# tiếng Trung sang English trong game server, ưu tiên `Players.cs` của GS, nhưng không phá liên kết giữa GS, LoginServer, database, client packet và Lua/script.
+
+## Workspace
+
+- GS source: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
+- GS project: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer.csproj`
+- LoginServer: `D:\V24 cu\loginServer\loginServer`
+- Database backup/artifacts: `D:\V24 cu\DB\DB`
+- Kế hoạch: `D:\V24 cu\refactor-english-migration-plan.md`
+- Nhật ký: `D:\V24 cu\rxjhserver-progress-log.md`
+- Change ledger: `D:\V24 cu\rxjhserver-change-ledger.md`
+- Quy tắc chi tiết: `D:\V24 cu\rxjhserver-refactor-rules.md`
+
+## Trạng thái xác nhận
+
+- Mốc hoàn tất gần nhất: `REF-149`.
+- GS build `Debug|x86`: 0 errors, 134 warnings nền.
+- LoginServer từng build pass với 0 errors, 2 warnings nền.
+- Không có git repository ở các thư mục GS/LS trong lần rà soát trước; không dùng lệnh reset/checkout phá huỷ.
+- DB đã được rà soát/khôi phục trước đó; không đổi schema hoặc runtime database names trong refactor tên C#.
+
+## Build GS
+
+```powershell
+& 'C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Current\Bin\MSBuild.exe' `
+  'D:\V24 cu\RxjhServer\RxjhServer\RxjhServer.csproj' `
+  /restore /t:Build /p:Configuration=Debug /p:Platform=x86 /m
+```
+
+Kết quả đúng hiện tại là `0 Error(s)` và khoảng `134 Warning(s)`. Không sửa cảnh báo cũ trong các batch đổi tên.
+
+## Các nguyên tắc bắt buộc
+
+1. Giữ hàm tiếng Trung cũ là implementation hoặc compatibility wrapper. Hàm English là API mới cho caller đã migrate.
+2. Không thay đổi SQL, bảng/cột DB, runtime DB names, packet strings/payload/opcode, Lua export names hoặc Script reflection names trừ khi có audit riêng.
+3. Không thay thế chuỗi bằng `Replace` mù quáng: tên ngắn có thể nằm trong tên API dài, static API hoặc log string.
+4. Với overload, tạo bridge theo đúng signature rồi đổi từng caller đúng kiểu tham số.
+5. Sau mọi batch phải audit recursion. Lỗi thường gặp: bulk replacement biến wrapper thành `EnglishMethod() { EnglishMethod(); }`.
+6. Sau mọi batch: build GS `Debug|x86`; cập nhật plan, progress log và change ledger.
+7. Batch nhỏ chỉ là sửa collision/build trong batch lớn; không chốt như một đợt độc lập.
+
+## Quy tắc batch lớn hiện hành
+
+- Mỗi batch nghiệp vụ mục tiêu: 5-12 public methods liên quan và ít nhất 50 direct callers tổng cộng.
+- Nếu một nhóm chưa đủ, gộp domain lân cận trong cùng workflow.
+- Ưu tiên workflow hoàn chỉnh thay vì chỉ đổi vài handler packet.
+- Khi build pass phải tiếp tục sang batch lớn kế tiếp trong cùng phiên nếu thời gian cho phép.
+- Chỉ dừng khi compiler/audit phát hiện collision, reflection, static API, overload hoặc protocol risk cụ thể.
+
+## Công việc đã làm đáng chú ý
+
+- Quest/script: English bridges cho quest state/prompt/data, giữ Lua exports và reflection compatibility.
+- Inventory/item/status: nhiều helper English cho item lookup, add/remove, slot, quest item, status.
+- Pet: HP/MP/SP, action/summon, status, progression, level-up prompt.
+- Guild/party/couple/wedding: prompt, state, request, honor, guild-war, guild administration.
+- Crafting: core crafting workflow lớn đã migrate 617 direct callers; đã từng phát hiện collision `合成提示` nằm trong API chuyên biệt và khôi phục `灵宠合成提示`, `炼金合成提示`.
+- Store/robot/character: store, security code, robot login/automation/movement, create/delete/rename/query character.
+- REF-146: job-change và quest-item, 43 callers.
+- REF-147: title medicine core, 66 callers.
+- REF-148: workflow quan sát thành viên bang hội và honor control; giữ `TBL_XWWL_GuildMember`, `World.门派成员list`, online filtering, broadcast.
+- REF-149: 10 hàm đồng bộ trạng thái: server time/scene, walk-run, pet count, timed/title items, martial merit item, Battle God title, server-switch configuration.
+
+## Rủi ro đã biết
+
+- Bulk replacement có thể sửa cả wrapper body, tên API dài chứa tên ngắn, static class call và log string.
+- `Players.cs` rất lớn; line number thay đổi thường xuyên. Luôn dùng `rg -n` lại trước khi sửa.
+- `NpcClass` không luôn kế thừa `PlayersBes`; không gọi bridge base một cách tổng quát nếu compiler chưa xác nhận.
+- Các SQL trực tiếp tiếng Trung có thể là schema legacy; không đổi trong refactor C#.
+- Cần phân biệt build pass với runtime protocol pass; packet opcode/payload phải giữ nguyên.
+
+## Ưu tiên tiếp theo
+
+### 1. LoginServer <-> GS
+
+- Rà luồng socket/auth/session giữa `D:\V24 cu\loginServer\loginServer` và GS.
+- Lập map: connection accepted, account auth, player selection, server switch, disconnect/reconnect, error path.
+- Chỉ refactor public C# handler names sau khi xác định message format, delimiter, serialization và caller hai phía.
+- Không đổi chuỗi command/message giữa LS-GS trong batch rename.
+
+### 2. GS <-> Game Client
+
+- Lập packet map cho các handler trong `Players.cs`: opcode, packet length, read offsets, payload writer, caller/client state.
+- Ưu tiên login/create/delete/character-list, line switch, config update, honor/title, inventory, pet.
+- Không đổi opcode, `Converter.hexStringToByte` strings, `SendPak` parameters, `Buffer.BlockCopy` offsets hoặc packet length.
+
+### 3. Cụm lớn C# kế tiếp
+
+- Chọn workflow sau đăng nhập/cập nhật nhân vật hoặc LoginServer protocol layer với ít nhất 5 methods và 50 callers.
+- Tránh làm một wrapper đơn lẻ nếu không phải sửa lỗi của batch lớn.
+
+## Quy trình batch
+
+1. Chọn workflow và inventory methods/callers bằng `rg -n -F`.
+2. Đọc signatures, overloads, static calls, reflection/Lua/script usage.
+3. Thêm English bridges bằng `apply_patch`.
+4. Đổi direct callers có kiểm soát; không sửa declarations, wrapper bodies, string literals, SQL hoặc packet construction.
+5. Audit: English wrapper phải gọi Chinese implementation, không tự gọi chính nó.
+6. Build GS; nếu lỗi, sửa collision nhỏ và build lại.
+7. Ghi đúng facts vào 3 file theo dõi.
+
+## Lưu ý về lịch sử hội thoại
+
+Toàn bộ hành vi có thể kiểm chứng đã được tóm tắt trong file này và 3 tài liệu ledger/plan/progress. Không thể xuất nguyên văn lịch sử UI chat thành file bằng công cụ workspace, vì vậy file này là hồ sơ bàn giao chuẩn để task mới tiếp tục mà không cần suy đoán.

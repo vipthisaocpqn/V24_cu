@@ -1,0 +1,2453 @@
+# RxjhServer Refactor Progress Log
+
+Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
+
+## 2026-08-28
+
+### Entry 001
+
+- Status: completed
+- Topic: initial reconnaissance
+- Summary: scanned `RxjhServer`, `loginServer`, and DB backup locations to estimate refactor scope and runtime dependencies.
+- Evidence:
+  - identified many Chinese identifiers across GS source
+  - identified related LS source and DB backups
+  - confirmed project is larger than a single-folder rename
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer.csproj`
+  - `D:\V24 cu\loginServer\loginServer\loginServer.csproj`
+  - `D:\V24 cu\DB\DB`
+
+### Entry 002
+
+- Status: completed
+- Topic: baseline environment checks
+- Summary: verified local SQL Server availability and initial build tooling status.
+- Evidence:
+  - SQL Server service `MSSQLSERVER` is running
+  - `sqlcmd -S .` connectivity works
+  - `.BAK` files are present
+  - `dotnet build` fails for both projects because of WinForms resource build requirements under the current toolchain
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer.csproj`
+  - `D:\V24 cu\loginServer\loginServer\loginServer.csproj`
+  - `D:\V24 cu\DB\DB\24game.BAK`
+
+### Entry 003
+
+- Status: completed
+- Topic: GS scope narrowing
+- Summary: confirmed the user-priority implementation area is the nested `RxjhServer` source folder and its directly related runtime modules.
+- Evidence:
+  - main implementation folder exists at `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
+  - related helper folders also exist alongside it
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
+
+### Entry 004
+
+- Status: completed
+- Topic: governance documentation setup
+- Summary: created the project-level rule set, progress log, and change ledger so future batches remain traceable for humans and other AI agents.
+- Artifacts created:
+  - `D:\V24 cu\rxjhserver-refactor-rules.md`
+  - `D:\V24 cu\rxjhserver-progress-log.md`
+  - `D:\V24 cu\rxjhserver-change-ledger.md`
+
+### Entry 005
+
+- Status: completed
+- Topic: scope and audit refinement
+- Summary: updated the master plan so the primary implementation scope is the nested GS source folder and tied future work to the governance files.
+- Evidence:
+  - plan now names `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer` as the main implementation scope
+  - plan now requires the rules, progress log, and change ledger to be updated per batch
+- Files reviewed:
+  - `D:\V24 cu\refactor-english-migration-plan.md`
+  - `D:\V24 cu\rxjhserver-refactor-rules.md`
+  - `D:\V24 cu\rxjhserver-progress-log.md`
+  - `D:\V24 cu\rxjhserver-change-ledger.md`
+
+### Entry 006
+
+- Status: completed
+- Topic: GS baseline build recovery
+- Summary: repaired the GS project file enough to support command-line baseline builds with Visual Studio MSBuild.
+- Evidence:
+  - corrected DLL hint paths to local files already present in `D:\V24 cu\RxjhServer\RxjhServer`
+  - enabled preserialized WinForms resource generation
+  - added `System.Resources.Extensions` package reference for the current build path
+  - `MSBuild.exe /restore /t:Build /p:Configuration=Debug /p:Platform=x86` now passes with warnings only
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer.csproj`
+
+### Entry 007
+
+- Status: completed
+- Topic: SQL restore and runtime DB alignment
+- Summary: restored the six server databases into the local SQL Server instance using the exact names expected by the GS runtime config.
+- Evidence:
+  - created and executed `D:\V24 cu\restore-rxjhserver-databases.sql`
+  - restored `rxjhaccount`, `PublicDB`, `rxjhgame`, `bbg`, `GameLog`, and `web`
+  - matched the restored names against `bin\\Debug\\net461\\config\\config.ini`
+- Files reviewed:
+  - `D:\V24 cu\restore-rxjhserver-databases.sql`
+  - `D:\V24 cu\RxjhServer\RxjhServer\bin\Debug\net461\config\config.ini`
+
+### Entry 008
+
+- Status: completed
+- Topic: DB compatibility mapping
+- Summary: created a dedicated dependency map showing which SQL names must remain unchanged while C# identifiers are translated to English.
+- Evidence:
+  - verified representative tables and stored procedures in `rxjhaccount`, `PublicDB`, `rxjhgame`, `GameLog`, and `web`
+  - identified `DbClss\\RxjhClass.cs`, `World.cs`, and `Players.cs` as high-risk SQL-coupled files
+  - documented the first safe pilot boundary around the `装备首爆` DTO mapping
+- Files reviewed:
+  - `D:\V24 cu\rxjhserver-db-dependency-map.md`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\DbClss\RxjhClass.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\World.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+
+### Entry 009
+
+- Status: completed
+- Topic: GS pilot rename batch A
+- Summary: translated the `装备首爆` C# DTO and all traced GS references to English while preserving the underlying SQL table and column names.
+- Evidence:
+  - renamed `首爆.cs` to `FirstDropRewardRecord.cs`
+  - updated `World.cs` loader and dictionary type to `FirstDropRewardRecord`
+  - updated `Players.cs` reward checks to use `ItemId`, `ItemAttribute`, and `Reward1..5`
+  - GS build still passes with warnings only after the batch
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\FirstDropRewardRecord.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\World.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+
+### Entry 010
+
+- Status: completed
+- Topic: GS pilot rename batch B
+- Summary: translated the `装备洗髓` C# DTO and its traced GS call sites to English while preserving the SQL schema names used by the loader.
+- Evidence:
+  - renamed `装备洗髓.cs` to `EquipmentAttributeRerollRule.cs`
+  - updated `World.cs` loader and dictionary type to `EquipmentAttributeRerollRule`
+  - updated `Players.cs` reroll logic to use `EquipmentId`, `Mode`, and `Attribute1..4` bounds
+  - GS build still passes with warnings only after the batch
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\EquipmentAttributeRerollRule.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\World.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+
+### Entry 011
+
+- Status: completed
+- Topic: GS pilot rename batch C
+- Summary: translated the `英雄职业武器` C# DTO and its traced GS call sites to English while preserving the SQL schema names used by the loader.
+- Evidence:
+  - renamed `英雄职业武器.cs` to `HeroClassWeaponRule.cs`
+  - updated `World.cs` loader and dictionary type to `HeroClassWeaponRule`
+  - updated `Players.cs` hero-weapon checks to use `EquipmentId`, `Job`, and `JobStage`
+  - GS build still passes with warnings only after the batch
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\HeroClassWeaponRule.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\World.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+
+### Entry 012
+
+- Status: completed
+- Topic: GS pilot rename batch D
+- Summary: translated the `累计充值礼包` C# DTO and its traced GS call sites to English while preserving the SQL schema names and recharge-table column names used by runtime code.
+- Evidence:
+  - renamed `累计充值礼包.cs` to `CumulativeRechargeRewardTier.cs`
+  - updated `World.cs` loader and dictionary type to `CumulativeRechargeRewardTier`
+  - updated `Players.cs` recharge lookup and announcement logic to use the English property names and `GetTitleName`
+  - GS build still passes with warnings only after the batch
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\CumulativeRechargeRewardTier.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\World.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+
+### Entry 013
+
+- Status: completed
+- Topic: GS pilot rename batch E
+- Summary: translated the level-reward and PVP reward DTO wrappers plus their traced GS call sites to English while preserving the SQL schema and runtime loader names.
+- Evidence:
+  - renamed `等级奖励类.cs` to `LevelRewardTier.cs`
+  - renamed `假人等级奖励.cs` to `BotLevelRewardTier.cs`
+  - renamed `比武泡点奖励.cs` to `ArenaPointRewardTier.cs`
+  - renamed `大乱斗奖励.cs` to `BattleRoyaleRewardTier.cs`
+  - updated `World.cs` loaders and dictionaries to the new DTO names
+  - updated `Players.cs` and `PlayersBes.cs` reward logic to use the translated property names
+  - first build caught 2 missed symbol references in `PlayersBes.cs`, then the follow-up build passed with warnings only
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\LevelRewardTier.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\BotLevelRewardTier.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\ArenaPointRewardTier.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\BattleRoyaleRewardTier.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\World.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\PlayersBes.cs`
+
+### Entry 014
+
+- Status: completed
+- Topic: GS pilot rename batch F
+- Summary: translated the `道具组合` helper wrapper and its traced GS call sites to English while preserving the underlying SQL table and column names.
+- Evidence:
+  - renamed `道具组合类.cs` to `ItemCombinationRule.cs`
+  - updated `World.cs` dictionary/list typing and combo-loader construction to use `ItemCombinationRule`
+  - updated `Players.cs` lookup logic to use `GetByNpcId` and `RequiredItems`
+  - GS build still passes with warnings only after the batch
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\ItemCombinationRule.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\World.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+
+### Entry 015
+
+- Status: completed
+- Topic: GS pilot rename batch G
+- Summary: translated the crafting/alchemy required-item helper classes and their traced GS call sites to English while preserving the recipe payload meaning used by runtime code.
+- Evidence:
+  - renamed `制作需要物品类.cs` to `CraftingRequiredItem.cs`
+  - renamed `制药需要物品类.cs` to `AlchemyRequiredItem.cs`
+  - updated `CraftingItemRecipe.cs` and `AlchemyItemRecipe.cs` to use the new helper types
+  - updated `World.cs` and `Players.cs` to use `ItemId` and `Quantity`
+  - GS build still passes with warnings only after the batch
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\CraftingRequiredItem.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\AlchemyRequiredItem.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\CraftingItemRecipe.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\AlchemyItemRecipe.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\World.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+
+### Entry 016
+
+- Status: completed
+- Topic: GS pilot rename batch H
+- Summary: translated the quest reward and quest requirement DTO wrappers to English, then updated the traced world-loading, NPC quest checks, and player reward/consumption paths while preserving DB payload compatibility.
+- Evidence:
+  - renamed `任务获得物品类.cs` to `QuestRewardItem.cs`
+  - renamed `任务需要物品类.cs` to `QuestRequiredItem.cs`
+  - renamed `阶段奖励物品类.cs` to `StageRewardItem.cs`
+  - renamed `阶段需要物品类.cs` to `StageRequiredItem.cs`
+  - updated `任务阶段类.cs` collection typing to the translated DTO names
+  - updated `World.cs`, `Players.cs`, and `NpcClass.cs` to the translated properties
+  - first build caught 2 missed `QuestRequiredItem` property references in `Players.cs`, then the follow-up build passed with warnings only
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\QuestRewardItem.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\QuestRequiredItem.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\StageRewardItem.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\StageRequiredItem.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\任务阶段类.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\World.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\NpcClass.cs`
+
+### Entry 017
+
+- Status: completed
+- Topic: GS pilot rename batch I
+- Summary: translated the core quest wrapper type from `LoaiNhiemVu` to `QuestDefinition` while intentionally preserving its existing property names for a low-risk incremental pass.
+- Evidence:
+  - renamed `LoaiNhiemVu.cs` to `QuestDefinition.cs`
+  - updated `World.cs` quest dictionary typing and quest loader construction to use `QuestDefinition`
+  - updated `Players.cs`, `PlayersBes.cs`, `NpcClass.cs`, and `MissionClass.cs` to the translated quest wrapper type
+
+## 2026-08-29
+
+### Entry 018
+
+- Status: completed
+- Topic: login and server-switch protocol mapping
+- Summary: re-audited the runtime boundary before changing names so the login/session refactor stays inside C# identifiers and outside protocol payloads.
+- Evidence:
+  - confirmed `Connect.cs` uses `CC 99 + Int32 length + Encoding.Default` framed text commands for `LoginServer <-> GS`
+  - confirmed `WGHandler.cs` uses `AA 66 + Int32 length + Encoding.Default` framed text commands for gateway handshakes
+  - confirmed `Players.cs` login, version, relog, and exit flows still use fixed `AA55 ... 55AA` packet templates and offset-based reads
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Connect.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+  - `D:\V24 cu\loginServer\loginServer\loginServer\WGHandler.cs`
+  - `D:\V24 cu\loginServer\loginServer\loginServer\World.cs`
+
+### Entry 019
+
+- Status: completed
+- Topic: GS batch REF-150 account and server-switch handshake wrappers
+- Summary: added English entry points for the GS-side account-login and line-switch handshake path, then migrated the traced C# callers without touching LS command strings or packet payloads.
+- Evidence:
+  - added `CompleteConnectionLogin(...)`, `HandleServerSwitchAccountLogin(...)`, `RecheckUserLoginState()`, and `HandleServerSwitchCharacterLogin(...)` in `Players.cs`
+  - added `HandleUserLogin(...)`, `HandleUserServerSwitchLogin(...)`, and `RecheckUserLogins()` in `Connect.cs`
+  - moved the traced hand-off callers in `Connect.cs` and `ThreadWithState.cs` onto the new English APIs
+  - wrapper-recursion audit passed; the Chinese methods remain the implementations
+  - GS `Debug|x86` build passed with `0 Error(s)` and `134 Warning(s)`
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Connect.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\ThreadWithState.cs`
+
+### Entry 020
+
+- Status: completed
+- Topic: GS batch REF-151 session teardown and relog wrapper migration
+- Summary: continued immediately into the next login/session batch by moving relog, exit, and LS kick dispatch onto English entry points while preserving the original Chinese implementations and packet bytes.
+- Evidence:
+  - routed opcode `3` packet dispatch through `HandleExitGame(...)`
+  - routed opcode `86` and traced gameplay relog call sites through `CharacterRelog(...)`
+  - added `HandleUserKick(...)` and `HandleUserKickByUserId(...)` in `Connect.cs` for LS-issued disconnect control
+  - preserved `用户踢出`, `用户踢出ID`, `退回到人物列表`, and `退出` as compatibility implementations
+  - GS `Debug|x86` build passed again with `0 Error(s)` and `134 Warning(s)`
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Connect.cs`
+  - GS build still passes with warnings only after the batch
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\QuestDefinition.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\World.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\PlayersBes.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\NpcClass.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\MissionClass.cs`
+
+### Entry 018
+
+- Status: completed
+- Topic: GS pilot rename batch J
+- Summary: translated the core quest identity and gating properties in `QuestDefinition` to English while preserving the underlying quest packet layout and SQL column names.
+- Evidence:
+  - updated `QuestDefinition.cs` to use `QuestId`, `QuestName`, `RequiredLevel`, and `AlignmentRequirement`
+  - updated `World.cs` loader assignments and quest dictionary keying
+  - updated `Players.cs` quest acceptance and alignment-gate checks
+  - GS build still passes with warnings only after the batch
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\QuestDefinition.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\World.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+
+### Entry 019
+
+- Status: completed
+- Topic: GS pilot rename batch K
+- Summary: translated the quest stage-count, stage-list, daily-account flag, and party-reward flag properties in `QuestDefinition` to English while preserving quest packet and SQL compatibility.
+- Evidence:
+  - updated `QuestDefinition.cs` to use `StageCount`, `Stages`, `IsAccountDaily`, and `IsPartyRewardEnabled`
+  - updated `World.cs` mission loader flag assignments and stage list population
+  - updated `Players.cs` daily-quest checks, stage traversal, and stage-count completion logic
+  - updated `NpcClass.cs` group reward gating to use the translated property
+  - GS build still passes with warnings only after the batch
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\QuestDefinition.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\World.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\NpcClass.cs`
+
+### Entry 020
+
+- Status: completed
+- Topic: GS pilot rename batch L
+- Summary: translated the quest NPC metadata and required-item gate properties in `QuestDefinition` to English while preserving the underlying quest packet layout and SQL mission columns.
+- Evidence:
+  - updated `QuestDefinition.cs` to use `JobId`, `NpcCoordinates`, `NpcName`, `RequiredStatusItemId`, `RequiredItemId`, and `RequiredItemQuantity`
+  - updated `World.cs` mission loader assignments for NPC metadata and requirement columns
+  - updated `Players.cs` quest special-requirement checks and prompt text to the translated property names
+  - GS build still passes with warnings only after the batch
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\QuestDefinition.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\World.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+
+### Entry 021
+
+- Status: completed
+- Topic: GS pilot rename batch M
+- Summary: translated the remaining low-risk quest metadata properties `NpcId`, `QuestSwitch`, and `QuestType` in `QuestDefinition`, then updated the traced world-loader and player quest-flow references.
+- Evidence:
+  - updated `QuestDefinition.cs` to use `NpcId`, `QuestSwitch`, and `QuestType`
+  - updated `World.cs` mission loader assignments for `FLD_NPCID`, `FLD_ON`, and `FLD_TYPE`
+  - updated `Players.cs` quest acceptance and completion branches to use `QuestType`
+  - GS build still passes with warnings only after the batch
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\QuestDefinition.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\World.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+
+### Entry 022
+
+- Status: completed
+- Topic: GS pilot rename batch N
+- Summary: translated the quest runtime state packet properties in `QuestDefinition` to English and updated the traced quest-state creation, serialization, and active-quest lookup paths.
+- Evidence:
+  - updated `QuestDefinition.cs` to use `QuestStateBytes`, `ActiveQuestId`, and `ActiveStageId`
+  - updated `MissionClass.cs`, `Players.cs`, `PlayersBes.cs`, and `NpcClass.cs` to the translated active-state property names
+  - preserved `QuestId` as the separate quest-definition identity property
+  - GS build still passes with warnings only after the batch
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\QuestDefinition.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\MissionClass.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\PlayersBes.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\NpcClass.cs`
+
+### Entry 023
+
+- Status: completed
+- Topic: GS pilot rename batch O
+- Summary: normalized the quest-stage NPC property to `NpcId` so the quest system now uses one consistent English NPC id naming style across both definition and stage wrappers.
+- Evidence:
+  - updated `QuestStage.cs` to use `NpcId`
+  - updated `World.cs` quest-stage loader assignment
+  - updated `Players.cs` quest hand-in NPC validation
+  - GS build still passes with warnings only after the batch
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\QuestStage.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\World.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+
+### Entry 024
+
+- Status: completed
+- Topic: GS pilot rename batch P
+- Summary: cleaned up the remaining quest-stage collection and lookup naming surface in `QuestStage` and `QuestDefinition`, then updated the traced world loader, NPC drop, and player quest-hand-in paths.
+- Evidence:
+  - updated `QuestStage.cs` to use `RequiredItems`, `RewardItems`, and `StageId`
+  - updated `QuestDefinition.cs` helper names to `GetByQuestId` and `GetStageById`
+  - updated `World.cs`, `Players.cs`, and `NpcClass.cs` to the translated stage and lookup names
+  - GS build still passes with warnings only after the batch
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\QuestStage.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\QuestDefinition.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\World.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\NpcClass.cs`
+
+### Entry 025
+
+- Status: completed
+- Topic: GS pilot rename batch Q
+- Summary: introduced English quest helper entrypoints in `Players` and `ScriptClass`, then used compatibility wrappers to keep the large legacy quest-call surface building cleanly while migration continues incrementally.
+- Evidence:
+  - added `GetQuestStage`, `SendQuestPrompt`, `SetQuestData`, and `SetQuestDataData` in `Players.cs`
+  - added matching English bridge methods in `ScriptClass.cs`
+  - updated the main quest dialogue path in `Players.cs` to call the new English helpers directly
+  - first validation build exposed many remaining old helper call sites, so compatibility wrappers were added before the final rebuild
+  - GS build still passes with warnings only after the batch
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\ScriptClass.cs`
+
+### Entry 026
+
+- Status: completed
+- Topic: GS pilot rename batch R
+- Summary: migrated the next low-risk contiguous `Players.cs` quest/event call-site block to the English quest helper name `SendQuestPrompt`, and introduced an English alias `SetCutePetQuestState` while keeping the Chinese compatibility wrapper in place.
+- Evidence:
+  - updated the line-switch quest branch to call `SendQuestPrompt(...)` directly
+  - updated the assistant, exchange, and spring-pet reward handlers to call `SendQuestPrompt(...)`
+  - added `SetCutePetQuestState(...)` and preserved `呆萌设置任务(...)` as a wrapper
+  - GS build still passes with warnings only after the batch
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+
+### Entry 027
+
+- Status: completed
+- Topic: GS pilot rename batch S
+- Summary: migrated the next contiguous `Players.cs` spring-event and cute-pet handler block to the English helper names, extending direct `SendQuestPrompt(...)` usage and swapping more local pet-state updates to `SetCutePetQuestState(...)`.
+- Evidence:
+  - updated the remaining spring-flower upgrade handlers in this region to call `SendQuestPrompt(...)`
+  - updated the cute-chicken event handlers in the same block to use `SendQuestPrompt(...)`
+  - replaced additional in-file `呆萌设置任务(...)` call sites with `SetCutePetQuestState(...)` while keeping the Chinese wrapper
+  - GS build still passes with warnings only after the batch
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+
+### Entry 028
+
+- Status: completed
+- Topic: GS pilot rename batch T
+- Summary: migrated the next contiguous `Players.cs` reward, exchange, daily, and currency task handler block to the English helper `SendQuestPrompt(...)`, keeping the deeper quest-state mutation calls for the next isolated pass.
+- Evidence:
+  - updated the hero-weapon reward handler to call `SendQuestPrompt(...)`
+  - updated the seal-box and faction-reputation exchange handlers to call `SendQuestPrompt(...)`
+  - updated the daily reward and martial-currency exchange handlers to call `SendQuestPrompt(...)`
+  - GS build still passes with warnings only after the batch
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+
+### Entry 029
+
+- Status: completed
+- Topic: GS pilot rename batch U
+- Summary: migrated the remaining traced mentor-quest helper calls in `Players.cs` to the English helper names, including the linked quest-state update calls and the traced completion prompt path inside `SetQuestDataData(...)`.
+- Evidence:
+  - updated `师徒任务2..5` to call `SendQuestPrompt(...)`
+  - updated the traced `设置任务数据_DATA(...)` calls in that block to `SetQuestDataData(...)`
+  - updated the traced pet-transfer quest completion prompts inside `SetQuestDataData(...)` to `SendQuestPrompt(...)`
+  - GS build still passes with warnings only after the batch
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+
+### Entry 030
+
+- Status: completed
+- Topic: GS pilot rename batch V
+- Summary: aligned the script reflection and bootstrap surface in `ScriptClass.cs` to the English helper names while preserving the existing Lua-visible API names and the Chinese compatibility wrappers.
+- Evidence:
+  - renamed the script reflection backing fields to `_GetQuestStage`, `_SendQuestPrompt`, and `_SetQuestData`
+  - updated initialization probes to `GetQuestStage(...)`, `SendQuestPrompt(...)`, and `SetQuestData(...)`
+  - updated Lua registration to resolve the English helper names without changing exported script function names
+  - GS build still passes with warnings only after the batch
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\ScriptClass.cs`
+
+### Entry 031
+
+- Status: completed
+- Topic: GS inventory helper batch W
+- Summary: migrated the first wide cross-module inventory and quest-item call-site group to English APIs, keeping the compatibility surface intact for remaining legacy code.
+- Evidence:
+  - reward, NPC, mission, wedding, event, automation, and World paths now call `GetInventoryItem(...)`, `GetInventoryEmptySlot(...)`, or `GetInventoryEmptySlotPosition(...)`
+  - all argument lists and downstream item-grant operations were preserved unchanged
+  - GS build passed with 134 warnings and 0 errors
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\GMGJ.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\MissionClass.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\NpcClass.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\PlayersBes.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\ScriptClass.cs`
+
+### Entry 032
+
+- Status: completed
+- Topic: GS inventory helper batch W continuation
+- Summary: completed the wide mechanical migration of standard inventory lookups in `Players.cs` after the external-module pass.
+- Evidence:
+  - migrated 473 call sites for item lookup, item position, free slot, free slot position, and free slot count to their English APIs
+  - compiler identified one separate `开盒得到包裹空位(...)` implementation; it was restored immediately and intentionally remains outside this rename group
+  - final GS build passed with 134 warnings and 0 errors
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+
+### Entry 033
+
+- Status: completed
+- Topic: GS inventory script reflection alignment
+- Summary: aligned inventory and quest-item reflection backing fields plus initialization probes in the scripting bridge to English API names.
+- Evidence:
+  - renamed eight private reflection backing fields, including inventory position/slot helpers and quest-item helpers
+  - initialization now probes the English bridge methods, while existing Lua-visible function names remain unchanged
+  - GS build passed with 134 warnings and 0 errors
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\ScriptClass.cs`
+
+### Entry 034
+
+- Status: completed
+- Topic: GS item operation batch X
+- Summary: introduced English item-operation APIs and migrated standard add, add-with-attributes, and remove item call sites across the GS project.
+- Evidence:
+  - added `AddItem(...)`, two `AddItemWithAttributes(...)` overloads, and `RemoveItem(...)` in `Players.cs`
+  - migrated 640 direct call sites across 15 files without changing item IDs, quantities, item attributes, or inventory positions
+  - original Chinese methods remain as compatibility implementations
+  - GS build passed with 134 warnings and 0 errors
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\MissionClass.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\NpcClass.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\PlayersBes.cs`
+
+### Entry 035
+
+- Status: completed
+- Topic: GS character-class change batch Y
+- Summary: introduced the English character-class transition API and migrated all located direct call sites.
+- Evidence:
+  - added `ChangeCharacterClass(...)` in both `Players.cs` and `ScriptClass.cs`
+  - migrated 51 call sites in `MissionClass.cs` and `Players.cs`
+  - retained `人物转职业(...)` wrappers for legacy callers and preserved the Lua export behavior through its reflection field
+  - GS build passed with 134 warnings and 0 errors
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\ScriptClass.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\MissionClass.cs`
+
+### Entry 036
+
+- Status: completed
+- Topic: GS player update batch Z
+- Summary: introduced English APIs for the three central player update paths and migrated their direct C# call sites project-wide.
+- Evidence:
+  - added `UpdateExperienceAndTraining(...)`, `UpdateMoneyAndWeight(...)`, and `UpdateSkillsAndStatus(...)` bridges in `PlayersBes.cs` and `ScriptClass.cs`
+  - migrated 1,273 call sites in 26 files
+  - packet construction and player-state calculations remain in the original Chinese implementations behind the wrappers
+  - GS build passed with 134 warnings and 0 errors
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\PlayersBes.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\ScriptClass.cs`
+
+### Entry 037
+
+- Status: completed
+- Topic: GS skill-learning batch AA
+- Summary: introduced the English skill-learning API and migrated all located direct C# call sites.
+- Evidence:
+  - added `LearnSkill(...)` bridges in `Players.cs` and `ScriptClass.cs`
+  - migrated 119 direct calls in `Players.cs`, `PlayersBes.cs`, and `MissionClass.cs`
+  - legacy `学习技能(...)` methods remain as compatibility wrappers
+  - GS build passed with 134 warnings and 0 errors
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\PlayersBes.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\ScriptClass.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\MissionClass.cs`
+
+### Entry 038
+
+- Status: completed
+- Topic: GS character calculation batch AB
+- Summary: introduced English calculation APIs for equipment and base character data, then migrated direct C# call sites.
+- Evidence:
+  - added `CalculateCharacterEquipmentData(...)`, `CalculateCharacterBaseData(...)`, and `CalculateCharacterBaseData3(...)` bridges
+  - migrated 162 direct calls across 8 files
+  - original Chinese calculation methods remain as compatibility implementations
+  - GS build passed with 134 warnings and 0 errors
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\PlayersBes.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\ScriptClass.cs`
+
+### Entry 039
+
+- Status: completed
+- Topic: GS equipped-item initialization batch AC
+- Summary: introduced the English equipped-item initialization API and migrated the direct C# call sites in character, mission, NPC, and reward flows.
+- Evidence:
+  - added `InitializeEquippedItems(...)` bridges in `PlayersBes.cs` and `ScriptClass.cs`
+  - migrated 59 direct call sites across 6 files
+  - Chinese methods remain as compatibility wrappers for legacy C# and Lua paths
+  - GS build passed with 134 warnings and 0 errors
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\PlayersBes.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\ScriptClass.cs`
+
+### Entry 040
+
+- Status: completed
+- Topic: full-project re-audit and compatibility baseline refresh
+- Summary: re-audited GS, Login Server, and the restored database set after later source changes, then restored missing legacy type aliases introduced by recent English class conversions.
+- Evidence:
+  - all six required databases are online: `rxjhaccount`, `PublicDB`, `rxjhgame`, `bbg`, `GameLog`, and `web`
+  - Login Server `Debug|x86` build passed with 2 existing unused-variable warnings and 0 errors
+  - initial GS baseline build found missing legacy types after `CounterSkillRecipe` and `SkillUpgradeMaterial` were added
+  - added compatibility aliases `LoaiKhiCongPhanChe` and `LoaiNangCapKhiCongThangThien`; final GS build passed with 134 warnings and 0 errors
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\LoaiKhiCongPhanChe.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\LoaiNangCapKhiCongThangThien.cs`
+  - `D:\V24 cu\loginServer\loginServer\loginServer.csproj`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer.csproj`
+
+### Entry 041
+
+- Status: completed
+- Topic: GS system-message migration after re-audit
+- Summary: added English system-message overloads and migrated the traced notification call sites after establishing the refreshed project baseline.
+- Evidence:
+  - added two `SendSystemMessage(...)` overloads in `PlayersBes.cs` and a script bridge in `ScriptClass.cs`
+  - migrated 1,769 direct call sites across 34 GS files
+  - original Chinese notification methods and Lua-visible names remain available
+  - GS build passed with 134 warnings and 0 errors
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\PlayersBes.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\ScriptClass.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+
+### Entry 042
+
+- Status: completed
+- Topic: GS prompt and announcement migration
+- Summary: introduced English APIs for player prompt text, per-player system announcements, and global announcements.
+- Evidence:
+  - added `SendPromptText(...)`, `SendSystemAnnouncement(...)`, `SendGlobalAnnouncement(...)`, and `SendAnnouncement(...)`
+  - migrated 19 direct call sites across `Players.cs`, `Connect.cs`, `Form1.cs`, `ScriptClass.cs`, and `天魔神宫.cs`
+  - original Chinese APIs remain as wrappers and packet payloads are unchanged
+  - GS build passed with 134 warnings and 0 errors
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\PlayersBes.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Connect.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\ScriptClass.cs`
+
+### Entry 043
+
+- Status: completed
+- Topic: GS specialized announcement migration
+- Summary: introduced English APIs for scrolling system, flower, and banner announcements.
+- Evidence:
+  - added `SendScrollingSystemAnnouncement(...)`, `SendFlowerAnnouncement(...)`, and `SendBannerAnnouncement(...)`
+  - migrated the three traced external call sites in `Connect.cs`, `RWSXB.cs`, and `World.cs`
+  - original Chinese packet helpers remain unchanged as compatibility wrappers
+  - GS build passed with 134 warnings and 0 errors
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\PlayersBes.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Connect.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\RWSXB.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\World.cs`
+
+### Entry 044
+
+- Status: completed
+- Topic: GS HP/MP/SP synchronization migration
+- Summary: added the English bridge for character HP, MP, and SP synchronization and migrated direct calls in the main GS source tree.
+- Evidence:
+  - added `UpdateHealthManaSp(...)` in `Players.cs` and `ScriptClass.cs`
+  - migrated 181 direct call sites across 22 main-source files
+  - original Chinese helper remains the packet implementation and is retained as a compatibility wrapper
+  - GS build passed with 134 warnings and 0 errors
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\ScriptClass.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\LoaiTrangThaiThem.cs`
+
+### Entry 045
+
+- Status: completed
+- Topic: GS additional item-status migration
+- Summary: introduced English player and scripting APIs for applying additional item status effects.
+- Evidence:
+  - added overloaded `ApplyAdditionalItemStatus(...)` bridges in `Players.cs`
+  - added `AddItemStatus(...)` script bridge in `ScriptClass.cs`
+  - migrated 53 direct `Set追加状态物品(...)` calls in `Players.cs`
+  - GS build passed with 134 warnings and 0 errors
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\ScriptClass.cs`
+
+### Entry 046
+
+- Status: completed
+- Topic: GS script item-operation migration
+- Summary: introduced English APIs for script-driven item grants and item attribute-quantity reduction.
+- Evidence:
+  - added `AddItemFromScript(...)` in player and script surfaces
+  - added `ReduceItemAttributeQuantity(...)` in the player surface
+  - migrated 64 direct calls in `Players.cs` and `ScriptClass.cs`
+  - GS build passed with 134 warnings and 0 errors
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\ScriptClass.cs`
+
+### Entry 047
+
+- Status: completed
+- Topic: GS character item-type lookup migration
+- Summary: added English overloads for item-type lookup and migrated all traced direct main-source callers.
+- Evidence:
+  - added `GetCharacterItemType(int itemId)` and `GetCharacterItemType(int itemId, int magic0)` in `PlayersBes.cs`
+  - migrated 17 direct call sites: 16 in `Players.cs` and 1 in `PlayersBes.cs`
+  - legacy `得到人物物品类型(...)` overloads remain the lookup implementations and compatibility surface
+  - GS build passed with 134 warnings and 0 errors
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\PlayersBes.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+
+### Entry 048
+
+- Status: completed
+- Topic: GS static item-name lookup migration
+- Summary: introduced the English static item-name lookup API and migrated every direct caller in the compiled GS tree.
+- Evidence:
+  - added `ItmeClass.GetItemName(int itemId)` in `ItmeClass.cs`
+  - migrated 77 direct calls across `Players.cs`, `PlayersBes.cs`, `GMGJ.cs`, `SELL.cs`, `SendItem.cs`, and `TMTool\\HPHCreateItem.cs`
+  - the legacy `ItmeClass.得到物品名称(...)` method remains the data lookup implementation and compatibility API
+  - GS build passed with 134 warnings and 0 errors
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\ItmeClass.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\TMTool\HPHCreateItem.cs`
+
+### Entry 049
+
+- Status: completed
+- Topic: GS item-instance name lookup migration
+- Summary: introduced the English item-instance name lookup API and migrated every traced instance caller in the compiled GS tree.
+- Evidence:
+  - added `LoaiVatPham.GetItemName()` in `LoaiVatPham.cs`
+  - migrated 73 direct calls across `Players.cs`, `PlayersBes.cs`, `RWSXB.cs`, `Form2.cs`, `SendItem.cs`, `全服叠加数.cs`, `灵兽类.cs`, and `TMTool\\HPHCreateItem.cs`
+  - the legacy instance `得到物品名称()` method remains the data lookup implementation and compatibility API
+  - GS build passed with 134 warnings and 0 errors
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\LoaiVatPham.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\TMTool\HPHCreateItem.cs`
+
+### Entry 050
+
+- Status: completed
+- Topic: GS item byte-array accessor migration
+- Summary: added English accessors for serialized item fields without changing the legacy storage layout.
+- Evidence:
+  - added `GetItemAttributes()`, `GetGlobalItemId()`, `GetItemId()`, `GetItemQuantity()`, and `SetItemQuantity(...)` in `LoaiVatPham.cs`
+  - migrated 9 direct calls in `Players.cs` and `LoaiVatPhamTrenMatDat.cs`
+  - Chinese methods and existing properties remain available; byte offsets and serialization implementation are unchanged
+  - GS build passed with 134 warnings and 0 errors
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\LoaiVatPham.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\LoaiVatPhamTrenMatDat.cs`
+
+### Entry 051
+
+- Status: completed
+- Topic: GS crafted-item attribute setup migration
+- Summary: introduced English APIs for the two crafted-item attribute setup stages and migrated all direct player-side callers.
+- Evidence:
+  - added `ConfigureAttributes()` and `ConfigureStageAttributes()` in `HcItimesClass.cs`
+  - migrated 63 direct calls in `Players.cs`
+  - Chinese methods remain unchanged as the item-generation implementations and compatibility APIs
+  - GS build passed with 134 warnings and 0 errors
+- Files reviewed:
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\HcItimesClass.cs`
+  - `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer\Players.cs`
+
+### Entry 052
+
+- Status: completed
+- Topic: GS crafted-item enhancement stage migration
+- Summary: introduced an English bridge for the crafted-item enhancement stage and migrated all direct callers.
+- Evidence:
+  - added `ApplyEnhancementAttributeStage()` in `HcItimesClass.cs`
+  - migrated 38 direct calls in `Players.cs`
+  - GS build passed with 134 warnings and 0 errors
+
+### Entry 053
+
+- Status: completed
+- Topic: GS NPC broadcast migration
+- Summary: introduced English NPC broadcast APIs while retaining legacy packet implementations.
+- Evidence:
+  - added `BroadcastData(...)`, `SendCurrentHealth()`, and `SendSpawnDataToNearbyPlayers()` in `NpcClass.cs`
+  - migrated 14 direct calls in `LoaiTrangThaiBatThuong.cs`, `LoaiTrangThaiBatThuongCuaThanNu.cs`, `World.cs`, and `Players.cs`
+  - packet payload construction and Chinese compatibility methods remain unchanged
+  - GS build passed with 134 warnings and 0 errors
+
+### Entry 054
+
+- Status: completed
+- Topic: GS item attribute calculation migration
+- Summary: introduced English APIs for constructed-item and item-instance attribute calculation.
+- Evidence:
+  - added `CalculateAttributes()` in `HcItimesClass.cs` and `CalculateItemAttributes(...)` in `LoaiVatPham.cs`
+  - migrated 34 direct calls: 26 in `Players.cs`, 7 in `PlayersBes.cs`, and 1 in `灵兽类.cs`
+  - legacy Chinese methods remain unchanged as compatibility APIs and implementations
+  - GS build passed with 134 warnings and 0 errors
+
+### Entry 055
+
+- Status: completed
+- Topic: GS character lifecycle migration
+- Summary: introduced English APIs for main character login, death, and class-skill initialization.
+- Evidence:
+  - added `HandleCharacterLogin(...)`, `HandleCharacterDeath(...)`, and `InitializeClassSkills()` in `Players.cs`
+  - migrated 16 direct calls across `Players.cs`, `NpcClass.cs`, and `LoaiTrangThaiBatThuong.cs`
+  - audit restored the unchanged Chinese names for robot and line-switch login APIs, and confirmed all English wrappers delegate to Chinese implementations without recursion
+  - GS build passed with 134 warnings and 0 errors
+
+### Entry 056
+
+- Status: completed
+- Topic: GS player trade workflow migration
+- Summary: introduced English APIs for the primary trade packet, completion, item placement, lock, buy/sell, and window-close paths.
+- Evidence:
+  - added `HandleTradePacket(...)`, `CompleteTrade(...)`, `HandleTradeItemPlacement(...)`, `SendTradeLockPacket(...)`, `HandleBuySellPacket(...)`, `ProcessBuySellItem(...)`, `AddTradeCompletionItem(...)`, and `CloseTradeWindow()`
+  - migrated 22 direct calls in `Players.cs`
+  - post-replacement audit confirmed every English bridge delegates to its Chinese implementation without recursion
+  - GS build passed with 134 warnings and 0 errors
+
+### Entry 057
+
+- Status: completed
+- Topic: GS player warehouse workflow migration
+- Summary: introduced English APIs for warehouse packet handling, item operations, pharmacy storage, and warehouse initialization.
+- Evidence:
+  - added `HandleWarehouseTransaction(...)`, `ProcessWarehouseItemOperation(...)`, `HandleWarehousePharmacy(...)`, `InitializePersonalWarehouse()`, `InitializeSharedWarehouse()`, `InitializeCompanionWarehouse()`, and `InitializePetWarehouse()`
+  - migrated 60 direct calls in `Players.cs`, `ItemInfo.cs`, `PlayersBes.cs`, `RWSXB.cs`, and `全服叠加数.cs`
+  - post-replacement audit confirmed every English bridge delegates to its Chinese implementation without recursion
+  - GS build passed with 134 warnings and 0 errors
+
+### Entry 058
+
+- Status: completed
+- Topic: GS player crafting workflow migration
+- Summary: introduced English APIs for all traced crafting and disassembly packet paths.
+- Evidence:
+  - added `HandleCraftAction(...)`, `ValidateCraftDisassembly(...)`, `HandleCraftDisassembly(...)`, `ValidateCraftCreation(...)`, `CreateCraftedItem(...)`, `HandleCraftCreation(...)`, and `RemoveCraftingIngredientQuantity(...)`
+  - migrated 16 direct calls in `Players.cs`
+  - post-replacement audit confirmed every English bridge delegates to its Chinese implementation without recursion
+  - GS build passed with 134 warnings and 0 errors
+
+### Entry 059
+
+- Status: completed
+- Topic: GS player inventory deletion and Earth Talisman migration
+- Summary: introduced English APIs for traced inventory deletion, Earth Talisman packet handlers, and item recycling.
+- Evidence:
+  - added `HandleDeleteInventoryItem(...)`, `HandleDeleteEarthTalisman(...)`, `HandleSaveEarthTalisman(...)`, `HandleUseEarthTalisman(...)`, and `RecycleItems()`
+  - migrated 10 direct calls in `Players.cs`
+  - post-replacement audit confirmed every English bridge delegates to its Chinese implementation without recursion
+  - GS build passed with 134 warnings and 0 errors
+
+### Entry 060
+
+- Status: completed
+- Topic: GS player movement, PvP, and emote migration
+- Summary: introduced English APIs for the traced movement, position, PvP, emote, and visual-effect packet paths.
+- Evidence:
+  - added `HandlePositionPacket(...)`, `SetPvpMode(...)`, `HandleQuestMovement(...)`, `HandleCharacterMovement(...)`, `HandleTeleportPointMovement(...)`, `HandleEmotePacket(...)`, `SendEmote(...)`, `HandlePvpToggle(...)`, and `SendCharacterGlow()`
+  - migrated 50 direct calls in `Players.cs` and linked GS modules
+  - post-replacement audit fixed the overloaded `SendEmote(...)` bridge to delegate to the legacy integer overload without recursion
+  - GS build passed with 134 warnings and 0 errors
+
+### Entry 061
+
+- Status: completed
+- Topic: GS player auto-combat and nearby broadcast migration
+- Summary: introduced English APIs for traced auto-combat controls, item-use prompts, and nearby multi-packet broadcasts.
+- Evidence:
+  - added `StartAutoAttack(...)`, `StopAutoAttack()`, `StopAutoCoordinate()`, `SendItemUsePrompt(...)`, and `BroadcastMultiplePacketsToNearbyPlayers(...)`
+  - migrated 90 direct calls in `Players.cs`, `NpcClass.cs`, status modules, `World.cs`, and linked tool code
+  - post-replacement audit confirmed every English bridge delegates to its Chinese implementation without recursion
+  - GS build passed with 134 warnings and 0 errors
+
+### Entry 062
+
+- Status: completed
+- Topic: GS player reward and additional-status migration
+- Evidence:
+  - added `ClearNewAdditionalStatusList()`, `ClearAdditionalStatusList()`, `GrantLevelingReward()`, `GrantBotLevelingReward()`, and `QueryCashShopCurrency()`
+  - migrated 12 direct calls in `Players.cs`, `PlayersBes.cs`, and `RWSXB.cs`
+  - GS build passed with 134 warnings and 0 errors
+
+### Entry 063
+
+- Status: completed
+- Topic: GS player job skill-book migration
+- Evidence:
+  - added `SendSixthJobSkillBook(...)` through `SendTwelfthJobSkillBook(...)` in `Players.cs`
+  - migrated 11 direct `Players` callers in `MissionClass.cs` and `ScriptClass.cs`
+  - Script/Lua APIs with the same legacy Chinese names were intentionally retained
+  - GS build passed with 134 warnings and 0 errors
+
+### Entry 064
+
+- Status: completed
+- Topic: GS player connection-handshake migration
+- Evidence:
+  - added English bridges for heartbeat, dynamic packet encryption, and ID login verification
+  - migrated 3 direct packet-dispatch callers in `Players.cs`
+  - GS build passed with 134 warnings and 0 errors
+
+### Entry 065
+
+- Status: completed
+- Topic: GS player party and rose-gift migration
+- Evidence:
+  - added English bridges for marker emotes, party packets, and rose-gift overloads
+  - migrated 7 signature-specific direct callers in `Players.cs`
+  - GS build passed with 134 warnings and 0 errors
+
+### Entry 066
+
+- Status: completed
+- Topic: GS player guild property and training-ground migration
+- Evidence: added three English packet bridges, migrated their dispatch callers, and built GS with 134 warnings and 0 errors.
+
+### Entry 067
+
+- Status: completed
+- Topic: GS player auxiliary-equipment and Honor Hall migration
+- Evidence: added four English bridges, migrated their callers, and built GS with 134 warnings and 0 errors.
+
+### Entry 068
+
+- Status: completed
+- Topic: GS player nearby broadcast migration
+- Evidence: added overloaded player-side broadcast bridges, migrated 57 compatible callers, retained 5 `NpcClass` callers under legacy names due to separate inheritance, and built GS with 134 warnings and 0 errors.
+
+### Entry 069
+
+- Status: completed
+- Topic: GS player quest server-switch migration
+- Evidence: added `HandleQuestServerSwitch(...)`, migrated 20 dispatcher branches, and built GS with 134 warnings and 0 errors.
+
+### Entry 070
+
+- Status: completed
+- Topic: GS player quest system helper migration
+- Evidence: added four English quest helpers, migrated 5 direct callers, and built GS with 134 warnings and 0 errors.
+
+### Entry 071
+
+- Status: completed
+- Topic: GS player new-qigong migration
+- Evidence: added `LearnNewQigong(...)`, migrated 21 player-side callers, corrected a declaration collision during audit, and built GS with 134 warnings and 0 errors.
+
+### Entry 072
+
+- Status: completed
+- Topic: GS player fourth-job skill-book and counter-qigong migration
+- Evidence: added two English bridges, migrated 3 Mission callers, and built GS with 134 warnings and 0 errors.
+
+### Entry 073
+
+- Status: completed
+- Topic: GS player couple-prompt migration
+- Evidence: added overloaded `SendCouplePrompt(...)`, migrated 128 direct callers in `Players.cs`, and built GS with 134 warnings and 0 errors.
+
+### Entry 074
+
+- Status: completed
+- Topic: GS player couple-system state migration
+- Evidence: added `UpdateCoupleSystem(...)`, migrated 16 player-side callers, and built GS with 134 warnings and 0 errors.
+
+### Entry 075
+
+- Status: completed
+- Topic: GS player couple request migration
+- Evidence: added two English request bridges, migrated 2 direct callers, and built GS with 134 warnings and 0 errors.
+
+### Entry 076
+
+- Status: completed
+- Topic: GS player wedding eligibility migration
+- Evidence: added two English eligibility bridges, migrated 4 direct checks, and built GS with 134 warnings and 0 errors.
+
+### Entry 077
+
+- Status: completed
+- Topic: GS player special consumable and crafting-skill migration
+- Evidence: added five English bridges, migrated 6 direct callers, and built GS with 134 warnings and 0 errors.
+
+### Entry 078
+
+- Status: completed
+- Topic: GS player pet HP/MP/SP synchronization migration
+- Evidence: added `UpdatePetHealthManaSp()`, migrated 44 direct callers across GS source, and built GS with 134 warnings and 0 errors.
+
+### Entry 079
+
+- Status: completed
+- Topic: GS player pet action and summon migration
+- Evidence: added eight English pet bridges, migrated 21 direct callers in `Players.cs`, and built GS with 134 warnings and 0 errors.
+
+### Entry 080
+
+- Status: completed
+- Topic: GS player pet status cleanup migration
+- Evidence: added two English pet status cleanup bridges, migrated 12 direct callers, and built GS with 134 warnings and 0 errors.
+
+### Entry 081
+
+- Status: completed
+- Topic: GS player pet progression synchronization migration
+- Evidence: added `UpdatePetExperienceAndTraining()`, `UpdatePetSkillsAndStatus()`, and `UpdatePetWeight()`, migrated 57 direct callers across the GS source, audited bridges for recursion, and built GS with 134 warnings and 0 errors.
+
+### Entry 082
+
+- Status: completed
+- Topic: GS player combat metrics, pet prompt, and recharge ranking migration
+- Evidence: added four English bridges, migrated 9 direct callers across `Players`, `NpcClass`, and `灵兽类`, audited bridges for recursion, and built GS with 134 warnings and 0 errors.
+
+### Entry 083
+
+- Status: completed
+- Topic: GS player guild-war workflow migration
+- Evidence: added nine English guild-war bridges, migrated 35 direct callers across `Players`, `帮派战_血战`, and `帮派战_门战`, audited bridges for recursion, and built GS with 134 warnings and 0 errors.
+
+### Entry 084
+
+- Status: completed
+- Topic: GS player artifact equipment and countdown migration
+- Evidence: added five English bridges, migrated 20 direct callers across `Players` and `帮派战_门战`, audited bridges for recursion, and built GS with 134 warnings and 0 errors.
+
+### Entry 085
+
+- Status: completed
+- Topic: GS player guild administration and appearance migration
+- Evidence: added eight English bridges, migrated 16 direct callers in `Players`, audited bridges for recursion, and built GS with 134 warnings and 0 errors.
+
+### Entry 086
+
+- Status: completed
+- Topic: GS player guild identity and Earth Talisman data migration
+- Evidence: added six English bridges, migrated 8 direct `Players` callers while preserving `RxjhClass` APIs, audited bridges for recursion, and built GS with 134 warnings and 0 errors.
+
+### Entry 087
+
+- Status: completed
+- Topic: GS player consumable state and talisman workflow migration
+- Evidence: added eight English consumable-state bridges, migrated 26 direct callers in `Players`, preserved the pre-existing Earth Talisman use bridge, audited bridges for recursion, and built GS with 134 warnings and 0 errors.
+
+### Entry 088
+
+- Status: completed
+- Topic: GS player crafting unlock and revival migration
+- Evidence: added three English bridges, migrated 81 direct callers in `Players`, audited bridges for recursion, and built GS with 134 warnings and 0 errors.
+
+### Entry 089
+
+- Status: completed
+- Topic: GS player core crafting workflow migration
+- Evidence: added eleven English crafting bridges, migrated 617 direct callers across `Players` and `离线打架系统`, restored four accidental partial replacements of specialized APIs, audited bridges for recursion, and built GS with 134 warnings and 0 errors.
+
+### Entry 090
+
+- Status: completed
+- Topic: GS player pet and alchemy crafting prompt migration
+- Evidence: added two English crafting-result bridges, migrated 4 direct callers in `Players`, audited bridges for recursion, and built GS with 134 warnings and 0 errors.
+
+### Entry 091
+
+- Status: completed
+- Topic: GS player standard store and security-code migration
+- Evidence: added seven English bridges, migrated 46 direct callers across `Players` and `SendItem`, preserved Yuan Bao personal-store APIs, corrected packet-overload dispatch, and built GS with 134 warnings and 0 errors.
+
+### Entry 092
+
+- Status: completed
+- Topic: GS player connection and robot-login migration
+- Evidence: added four English bridges, migrated 5 direct callers across `Players` and `frmRobot` without altering log strings, and built GS with 134 warnings and 0 errors.
+
+### Entry 093
+
+- Status: completed
+- Topic: GS player robot automation migration
+- Evidence: added five English bridges, migrated 8 direct callers across `Players`, `frmRobot`, and `World`, and built GS with 134 warnings and 0 errors.
+
+### Entry 094
+
+- Status: completed
+- Topic: GS player robot movement migration
+- Evidence: added three English bridges, migrated 5 direct callers in `Players`, and built GS with 134 warnings and 0 errors.
+
+### Entry 095
+
+- Status: completed
+- Topic: GS player trade transfer and validation migration
+- Evidence: added three English packet bridges, migrated 3 direct callers, removed a duplicate pre-existing `CloseTradeWindow()` declaration found by build, and built GS with 134 warnings and 0 errors.
+
+### Entry 096
+
+- Status: completed
+- Topic: GS player character-deletion workflow migration
+- Evidence: added six English bridges, migrated 7 direct callers without changing SQL commands or packet payloads, and built GS with 134 warnings and 0 errors.
+
+### Entry 097
+
+- Status: completed
+- Topic: GS player character-creation packet migration
+- Evidence: added `HandleCharacterCreation()`, migrated the dispatcher, and built GS with 134 warnings and 0 errors.
+
+### Entry 098
+
+- Status: completed
+- Topic: GS player rename and character-query packet migration
+- Evidence: added four English bridges, migrated 6 packet dispatchers without modifying SQL or packet payloads, and built GS with 134 warnings and 0 errors.
+
+### Entry 099
+
+- Status: completed
+- Topic: GS player job-change and quest-item workflow migration
+- Evidence: added nine English bridges, migrated 43 direct callers across `Players` and `MissionClass`, and built GS with 134 warnings and 0 errors.
+
+### Entry 100
+
+- Status: completed
+- Topic: GS player title-medicine core migration
+- Evidence: added three English bridges, migrated 66 direct callers in `Players`, and built GS with 134 warnings and 0 errors.
+
+### Entry 101
+
+- Status: completed
+- Topic: GS guild-member observation and honor-control workflow
+- Evidence: added two English entry bridges, preserved SQL/cache/broadcast behavior, and built GS with 134 warnings and 0 errors.
+
+### Entry 102
+
+- Status: completed
+- Topic: GS player state synchronization workflow
+- Evidence: added ten English bridges, migrated direct callers, audited recursion, and built GS with 134 warnings and 0 errors.
+
+### Entry 103
+
+- Status: completed
+- Topic: login and server-switch protocol mapping
+- Evidence: confirmed `Connect.cs` frames LS `<->` GS messages as `CC 99 + Int32 length + Encoding.Default` text commands, confirmed `WGHandler.cs` frames gateway handshakes as `AA 66 + Int32 length + Encoding.Default`, and confirmed `Players.cs` keeps login/session packets on fixed `AA55 ... 55AA` payload templates and offsets.
+
+### Entry 104
+
+- Status: completed
+- Topic: GS account and server-switch handshake wrapper migration
+- Evidence: added `CompleteConnectionLogin(...)`, `HandleServerSwitchAccountLogin(...)`, `RecheckUserLoginState()`, `HandleServerSwitchCharacterLogin(...)`, `HandleUserLogin(...)`, `HandleUserServerSwitchLogin(...)`, and `RecheckUserLogins()`, migrated traced callers in `Connect.cs` and `ThreadWithState.cs`, audited wrappers for recursion, and built GS with 134 warnings and 0 errors.
+
+### Entry 105
+
+- Status: completed
+- Topic: GS session teardown and relog wrapper migration
+- Evidence: routed opcode `3` through `HandleExitGame(...)`, routed opcode `86` and traced gameplay relog callers through `CharacterRelog(...)`, added `HandleUserKick(...)` plus `HandleUserKickByUserId(...)` in `Connect.cs`, preserved all legacy packet payloads and LS command strings, and built GS again with 134 warnings and 0 errors.
+
+### Entry 106
+
+- Status: completed
+- Topic: LoginServer mirrored login/session wrapper migration
+- Evidence: added English wrappers in `loginServer\\World.cs` for port-change notice, player server-switch notification/completion, login registration, logout, kick lookup, login-kick marking, server kick dispatch, and login recheck; added `WGHandler.HandleServerConnectionLogin(...)`; migrated traced callers in `Form1.cs`, `Listener.cs`, `Player.cs`, `SockClient.cs`, and `userlist.cs`; preserved LS/GS text commands and built LoginServer with 2 warnings and 0 errors, then rebuilt GS with 2 incremental warnings and 0 errors.
+
+### Entry 107
+
+- Status: completed
+- Topic: LoginServer dispatcher and query-path synchronization
+- Evidence: added and used `DisconnectServer(...)`, `QueryServer(...)`, `QueryPlayer(...)`, `QueryAccountPlayer(...)`, and `UpdateAccountOfflineFlag(...)` in `loginServer\\World.cs`; added `SockClient.HandleUserLogout(...)` and `SockClient.HandleServerConnectionLogin(...)`; migrated more session/auth callers in `SockClient.cs`, `Form1.cs`, `Player.cs`, and `userlist.cs`; preserved protocol command strings and built LoginServer with 2 warnings and 0 errors, then rebuilt GS with 2 incremental warnings and 0 errors.
+
+### Entry 108
+
+- Status: completed
+- Topic: Canonical English LoginServer World and GS Connect session paths
+- Evidence: English is canonical for LS register/logout/query/kick/recheck and GS login/hand-off/recheck/kick; Chinese APIs remain compatibility wrappers; protocol strings, SQL, framing, payloads, opcodes, and Lua exports unchanged.
+- Verification: paired Debug|x86 builds passed with 0 errors; LoginServer final incremental build had 0 warnings.
+
+### Entry 109
+
+- Status: completed
+- Topic: GS Players canonical login and server-switch account entrypoints
+- Evidence: moved `CompleteConnectionLogin(...)` and `HandleServerSwitchAccountLogin(...)` implementations to English canonical methods; Chinese `连接登陆2(...)` and `换线账号登陆(...)` remain compatibility wrappers; preserved account SQL, packet payloads, opcodes, and LS command strings.
+- Verification: paired Debug|x86 builds passed; GS 0 errors with existing warnings, LoginServer 0 errors and 0 warnings.
+
+### Entry 110
+
+- Status: completed
+- Topic: GS character hand-off, relog, and exit canonicalization
+- Evidence: moved `RecheckUserLoginState(...)`, `HandleServerSwitchCharacterLogin(...)`, and `HandleExitGame(...)` implementations to English canonical methods; Chinese APIs remain compatibility wrappers; client packet bytes and logout protocol strings unchanged.
+- Verification: paired Debug|x86 builds passed; GS 0 errors with existing warnings, LoginServer 0 errors and 0 warnings.
+
+### Entry 111
+
+- Status: completed
+- Topic: Cross-project caller audit for synchronized session APIs
+- Evidence: confirmed Chinese names in GS `Connect` and `Players` are compatibility declarations only; migrated the remaining LoginServer registry caller from `World.查询玩家(...)` to `World.QueryPlayer(...)`; protocol literals and external surfaces unchanged.
+- Verification: paired Debug|x86 builds passed with 0 errors.
+
+### Entry 117
+
+- Status: completed
+- Topic: LoginServer TCP transport and thread-safe collection documentation
+- Evidence: documented 20 existing English methods in `TcpServer.cs` and `ThreadSafeDictionary.cs`; no signatures, callers, protocol framing, or payload behavior changed.
+- Verification: paired Debug|x86 builds passed with 0 errors; LoginServer 2 existing warnings and GS 2 existing warnings.
+
+### Entry 118
+
+- Status: completed
+- Topic: LoginServer/GS session and inter-server message canonicalization
+- Evidence: canonicalized 20 related methods across both `World.cs` files and migrated internal callers; retained Chinese wrappers explicitly labeled `wrapper tương thích`.
+- Verification: paired Debug|x86 builds passed with 0 errors; LoginServer 0 warnings and GS 134 existing warnings.
+
+### Entry 121
+
+- Status: completed
+- Topic: GS reward, ranking, event, and data-loader canonicalization
+- Evidence: canonicalized 20 related implementations, migrated safe parameters, and retained Chinese entry points as one-way `wrapper tương thích`.
+- Verification: paired Debug|x86 builds passed with 0 errors; LoginServer 0 warnings and GS 134 existing warnings.
+
+### Entry 119
+
+- Status: in progress
+- Topic: LoginServer kick/session helper continuation
+- Evidence: canonicalized `MarkLoginKickPlayerCore`, `CountOnlinePlayers`, `KickPlayerByUserId`, `AddRestrictedUser`, `GetAccountNetworkState`, and `CountMultiLoginUsers`; Chinese wrappers retained and callers updated where verified.
+- Verification: LoginServer and GS Debug|x86 builds passed with 0 errors; LoginServer 2 warnings and GS 134 existing warnings.
+
+### Entry 120
+
+- Status: in progress
+- Topic: GS kick-by-user canonical implementation
+- Evidence: moved the full `用户踢出ID` logic into `HandleUserKickByUserIdCore`, migrated variables to English, and made both the English public method and Chinese compatibility wrapper call the same core.
+- Verification: paired Debug|x86 builds passed with 0 errors; LoginServer 0 warnings and GS 134 existing warnings.
+
+### Entry 121
+
+- Status: completed
+- Topic: GS and LoginServer connection/session documentation alignment
+- Evidence: added Vietnamese business comments to 20 English connection methods in `Connect.cs` and `WGSockClient.cs`; protocol and wrapper behavior unchanged.
+- Verification: paired Debug|x86 builds passed with 0 errors; LoginServer 2 existing warnings and GS 134 existing warnings.
+
+### Entry 122
+
+- Status: in progress
+- Topic: GS server-switch hand-off wrapper alignment
+- Evidence: replaced duplicate `用户换线登陆` implementation with a one-way `wrapper tương thích` to `HandleUserServerSwitchLogin`, preserving all 13 arguments and call order.
+- Verification: paired Debug|x86 builds passed with 0 errors; LoginServer 0 warnings and GS 134 existing warnings.
+
+### Entry 123
+
+- Status: in progress
+- Topic: GS world-id kick duplicate removal
+- Evidence: replaced duplicate `用户踢出` implementation with a one-way `wrapper tương thích` calling `HandleUserKick`; duplicate kick logic is no longer maintained separately.
+- Verification: paired Debug|x86 builds passed with 0 errors; LoginServer 0 warnings and GS 134 existing warnings.
+
+### Entry 124
+
+- Status: completed
+- Topic: synchronized kick, session lookup, and hand-off canonicalization
+- Evidence: completed the related 20-method batch across LoginServer and GS; canonical English implementations are used by verified internal callers, with Chinese compatibility wrappers retained where required.
+- Verification: paired Debug|x86 builds passed with 0 errors; LoginServer 2 existing warnings and GS 134 existing warnings.
+
+### Entry 125
+
+- Status: in progress
+- Topic: LoginServer player session timer canonicalization
+- Evidence: moved four `playerS` switch/timeout implementations to English canonical methods, updated event subscriptions and verified callers, and retained Chinese entry points as `wrapper tương thích`.
+- Verification: paired Debug|x86 builds passed with 0 errors; LoginServer 2 existing warnings and GS 2 existing warnings in incremental build.
+
+### Entry 126
+
+- Status: completed
+- Topic: LoginServer socket teardown and callback documentation
+- Evidence: added Vietnamese business comments to 20 English methods across `ATSockClient`, `BbdServer`, `BbcServer`, `AtServerConnect`, `Listener`, and `NetState`.
+- Verification: paired Debug|x86 builds passed with 0 errors; LoginServer 2 existing warnings and GS 2 existing warnings.
+
+### Entry 127
+
+- Status: completed
+- Topic: LoginServer AT attack-handler English canonicalization
+- Evidence: canonicalized 10 attack packet handlers, migrated their parameter references to English, and retained 10 Chinese methods as `wrapper tương thích` for existing delegates.
+- Verification: paired Debug|x86 builds passed with 0 errors; LoginServer 2 existing warnings and GS 2 existing warnings.
+
+### Entry 128
+
+- Status: completed
+- Topic: GS player lookup and global broadcast canonicalization
+- Evidence: canonicalized 10 related implementations and retained 10 Chinese entry points as one-way `wrapper tương thích`; parameters were migrated to English where safe.
+- Verification: paired Debug|x86 builds passed with 0 errors; LoginServer 0 warnings and GS 134 existing warnings.
+
+### Entry 129
+
+- Status: completed
+- Topic: GS event startup English canonicalization
+- Evidence: canonicalized 10 event startup implementations and retained 10 Chinese entry points as one-way `wrapper tương thích`; timer/form callers remain compatible.
+- Verification: paired Debug|x86 builds passed with 0 errors; LoginServer 0 warnings and GS 134 existing warnings.
+
+### Entry 140
+
+- Status: completed
+- Topic: LoginServer TCP native and thread-safe collection documentation
+- Evidence: documented 20 English native TCP callback/address/serialization and thread-safe collection methods.
+- Audit: callback/API signatures, framing and payload surfaces unchanged.
+- Verification: LoginServer Debug|x86 passed with 0 errors/0 warnings; GS Debug|x86 passed with 0 errors and existing warnings.
+
+### Entry 136
+
+- Status: completed
+- Topic: GS core lifecycle, packet, combat, and status documentation
+- Evidence: added Vietnamese business comments immediately above 20 English methods for connection cleanup, movement, auto combat, inventory, PvP, rewards, heartbeat, encryption, identity verification, and packet dispatch.
+- Audit: declaration/comment pairing passed; signatures, overloads, packet surfaces, protocol strings, SQL/schema, wrappers, and Lua exports unchanged.
+- Verification: LoginServer Debug|x86 passed with 0 errors/0 warnings; GS Debug|x86 passed with 0 errors/134 existing warnings.
+
+### Entry 116
+
+- Status: completed
+- Topic: GS mandatory Vietnamese comments for character and status English methods
+- Evidence: documented 20 English methods in `Players.cs` immediately above their declarations; comments describe business purpose and preserve the existing Chinese compatibility surface.
+- Safety: no packet bytes, opcodes, offsets, SQL/schema, or Lua exports changed.
+- Verification: LoginServer Debug|x86 passed with 0 errors and 0 warnings; GS Debug|x86 passed with 0 errors and 134 existing warnings.
+
+### Entry 117
+
+- Status: completed
+- Topic: LoginServer authentication and session English documentation alignment
+- Evidence: added Vietnamese purpose comments immediately above 22 English methods in `Player.cs` and `World.cs`, covering login, server selection, session tracking, kick, disconnect, query, and hand-off.
+- Safety: Chinese compatibility wrappers and all wire/database surfaces were preserved.
+- Verification: LoginServer Debug|x86 passed with 0 errors/0 warnings; GS Debug|x86 passed with 0 errors/2 existing warnings.
+
+### Entry 118
+
+- Status: completed
+- Topic: LoginServer session and hand-off canonical caller migration
+- Evidence: moved `CompletePlayerServerSwitch` and `QueryServer` implementations to English, migrated internal kick/disconnect callers, and labeled affected Chinese methods as `wrapper tương thích`.
+- Audit: no English-to-Chinese recursion remained in the migrated canonical methods; protocol command strings were unchanged.
+- Verification: LoginServer Debug|x86 passed with 0 errors/2 existing warnings; GS Debug|x86 passed with 0 errors/2 existing warnings.
+
+### Entry 119
+
+- Status: completed
+- Topic: GS LoginServer command dispatcher canonical caller migration
+- Evidence: six GS notification dispatch callers now use English canonical methods; auth, hand-off, broadcast, and kick English methods have Vietnamese business comments; touched Chinese entry points are labeled compatibility wrappers.
+- Safety: protocol command cases, outgoing command strings, packet payloads, opcodes, SQL/schema, and Lua exports unchanged.
+- Verification: LoginServer Debug|x86 passed with 0 errors/0 warnings; GS Debug|x86 passed with 0 errors/134 existing warnings.
+
+### Entry 120
+
+- Status: completed
+- Topic: GS trade, shop, warehouse, and item caller migration
+- Evidence: migrated 14 internal callers to English canonical trade, shop, warehouse, and item methods; added Vietnamese purpose comments to the related English declarations.
+- Audit: overloaded `AddItemWithAttributes` signatures were preserved and the existing 13-argument overload was selected; Chinese wrappers remain available.
+- Safety: packet payloads/opcodes/offsets, SQL/schema, protocol strings, and Lua exports unchanged.
+- Verification: LoginServer Debug|x86 passed with 0 errors/0 warnings; GS Debug|x86 passed with 0 errors/134 existing warnings.
+
+### Entry 121
+
+- Status: completed
+- Topic: GS character packet comment audit
+- Evidence: added Vietnamese business comments for character login, movement, and teleport English handlers and marked the touched Chinese entry points as `wrapper tương thích`.
+- Note: this was a safety documentation follow-up, not counted as a standalone 20-method rename batch.
+- Verification: LoginServer Debug|x86 passed with 0 errors/0 warnings; GS Debug|x86 passed with 0 errors/134 existing warnings.
+
+### Entry 122
+
+- Status: completed
+- Topic: GS pet and guild-war English documentation alignment
+- Evidence: added Vietnamese business comments immediately above 20 English methods for pet bonuses, guild-war state, guild lifecycle, and hair customization.
+- Safety: signatures, overloads, packets, SQL/schema, protocol strings, wrappers, and Lua exports unchanged.
+- Verification: LoginServer Debug|x86 passed with 0 errors/0 warnings; GS Debug|x86 passed with 0 errors/134 existing warnings.
+
+### Entry 123
+
+- Status: completed
+- Topic: LoginServer framed transport canonicalization
+- Evidence: `SendFramedPacket` is now the English canonical implementation; `Sendd` calls it directly and Chinese `发送` remains a compatibility wrapper.
+- Audit: framing bytes `CC 99`, length encoding, payload encoding, and command strings were preserved.
+- Verification: LoginServer Debug|x86 passed with 0 errors/0 warnings; GS Debug|x86 passed with 0 errors/2 existing warnings.
+
+### Entry 124
+
+- Status: completed
+- Topic: GS timed-item effect canonical implementation
+- Evidence: moved `HieuQuaMoiCuaThuoc` implementation to English `ApplyTimedItemEffect` and retained the Chinese entry point as a `wrapper tương thích`; 48 traced callers remain behaviorally compatible through that wrapper.
+- Audit: method parameters were aligned to English names; packet opcode `17153` and field ordering were unchanged.
+- Verification: LoginServer Debug|x86 passed with 0 errors/0 warnings; GS Debug|x86 passed with 0 errors/134 existing warnings.
+
+### Entry 125
+
+- Status: completed
+- Topic: GS title medicine canonical implementations
+- Evidence: `AddTitleMedicine` and `ExtendTitleMedicine` now own the title medicine implementations with English parameters/local variables; Chinese entry points remain labeled compatibility wrappers.
+- Audit: duration semantics and calls to `ApplyTimedItemEffect` were preserved; no protocol or packet surface changed.
+- Verification: LoginServer Debug|x86 passed with 0 errors/0 warnings; GS Debug|x86 passed with 0 errors/134 existing warnings.
+
+### Entry 126
+
+- Status: completed
+- Topic: GS store, security, connection, and robot English documentation
+- Evidence: added Vietnamese business comments immediately above 20 English methods in the store, security, connection, and robot automation flows.
+- Safety: method logic, packet surfaces, SQL/schema, protocol strings, compatibility wrappers, and Lua exports unchanged.
+- Verification: LoginServer Debug|x86 passed with 0 errors/0 warnings; GS Debug|x86 passed with 0 errors/134 existing warnings.
+
+### Entry 127
+
+- Status: completed
+- Topic: GS walk/run and pet-count canonical implementations
+- Evidence: moved the implementations behind `CheckWalkRunMode` and `SendPetCount` to English; Chinese methods remain labeled compatibility wrappers.
+- Safety: packet opcode `1536`, payload layout, SQL/schema, protocol strings, and Lua exports unchanged.
+- Verification: LoginServer Debug|x86 passed with 0 errors/0 warnings; GS Debug|x86 passed with 0 errors/134 existing warnings.
+
+### Entry 129
+
+- Status: completed
+- Topic: GS title-type packet canonicalization
+- Evidence: `GetTitleType` now routes to English `GetTitleTypeCore`; Chinese `获取称号类型` remains a compatibility wrapper.
+- Audit: title item IDs, state values, opcode `17153`, and packet field order were preserved; no recursion introduced.
+- Verification: LoginServer Debug|x86 passed with 0 errors; GS Debug|x86 passed with 0 errors and existing warnings only.
+
+### Entry 130
+
+- Status: completed
+- Topic: GS title lifecycle canonical implementations
+- Evidence: title restoration and martial-merit application now execute through English cores; Chinese entry points remain compatibility wrappers.
+- Audit: core calls use `ApplyTimedItemEffect`; no recursive English-to-Chinese implementation path was introduced.
+- Verification: LoginServer Debug|x86 passed with 0 errors; GS Debug|x86 passed with 0 errors and existing warnings only.
+
+### Entry 131
+
+- Status: completed
+- Topic: GS honor-update canonical implementation
+- Evidence: `HandleHonorUpdateCore` now owns honor packet processing; `HandleHonorUpdate` uses the English core and `更新荣誉` is a compatibility wrapper.
+- Audit: packet offsets `10/14` and honor state behavior were preserved; no wrapper recursion introduced.
+- Verification: LoginServer Debug|x86 passed with 0 errors; GS Debug|x86 passed with 0 errors and existing warnings only.
+
+### Entry 132
+
+- Status: completed
+- Topic: GS server-time and scene canonical implementation
+- Evidence: `UpdateServerTimeAndSceneCore` now owns time/scene packet construction; the Chinese entry point is a compatibility wrapper.
+- Audit: English-to-Chinese recursion absent; time values, scene flags, packet offsets, and payload unchanged.
+- Verification: LoginServer Debug|x86 passed with 0 errors; GS Debug|x86 passed with 0 errors and existing warnings only.
+
+### Entry 128
+
+- Status: completed
+- Topic: LoginServer connection and queue documentation alignment
+- Evidence: added Vietnamese business comments to 20 English methods across `SockClient.cs`, `WGHandler.cs`, and `World.cs`.
+- Safety: framing, commands, packets, SQL/schema, compatibility wrappers, and Lua exports unchanged.
+- Verification: LoginServer Debug|x86 passed with 0 errors; GS Debug|x86 passed with 0 errors and existing warnings only.
+
+### Entry 133
+
+- Status: completed
+- Topic: GS skill, combat, emote, and pet-crafting documentation
+- Evidence: added Vietnamese business comments immediately above 20 English methods across trade, validation, item, skill, combat, emote, PvP, class, and pet-crafting flows.
+- Audit: declaration/comment pairing passed; signatures and overloads were not changed.
+- Safety: packet payloads/opcodes, SQL/schema, protocol strings, wrappers, and Lua exports unchanged.
+- Verification: LoginServer Debug|x86 passed with 0 errors/0 warnings; GS Debug|x86 passed with 0 errors/134 existing warnings.
+
+### Entry 134
+
+- Status: completed
+- Topic: GS character lifecycle and job-change documentation
+- Evidence: added Vietnamese business comments to 20 English methods covering deletion, creation, rename, job change, quest rewards, trade closure, and validation.
+- Audit: declaration/comment pairing passed; signatures, overloads, and packet surfaces were unchanged.
+- Verification: LoginServer Debug|x86 passed with 0 errors; GS Debug|x86 passed with 0 errors and 134 existing warnings.
+
+### Entry 137
+
+- Status: completed
+- Topic: GS foundational player and packet documentation
+- Evidence: added Vietnamese business comments immediately above 20 English player lifecycle, position, auto combat, inventory, PvP, reward, heartbeat, encryption, identity, and emote methods.
+- Audit: declaration/comment pairing passed; no signatures, overloads, wrappers, packet surfaces, or protocol strings changed.
+- Verification: LoginServer Debug|x86 passed with 0 errors/0 warnings; GS Debug|x86 passed with 0 errors/134 existing warnings.
+
+### Entry 138
+
+- Status: completed
+- Topic: LoginServer gateway transport documentation
+- Evidence: added Vietnamese business comments to 20 English methods across gateway listener, socket client, async I/O, startup, and authentication connection flows.
+- Audit: gateway framing and command/payload surfaces unchanged.
+- Verification: LoginServer Debug|x86 passed with 0 errors; GS Debug|x86 passed with 0 errors and existing warnings only.
+
+### Entry 139
+
+- Status: completed
+- Topic: LoginServer TCP server API documentation
+- Evidence: added Vietnamese business comments immediately above 20 English TCP listener, send-buffer, file-transfer, disconnect, and address methods.
+- Audit: API signatures and framing/payload surfaces were unchanged.
+- Verification: LoginServer Debug|x86 passed with 0 errors/0 warnings; GS Debug|x86 passed with 0 errors and existing warnings.
+
+### Entry 135
+
+- Status: completed
+- Topic: GS item, talisman, timed-status, and crafting documentation
+- Evidence: added Vietnamese business comments immediately above 20 English methods across item status, talisman, timed items, crafting, revival, and enhancement flows.
+- Audit: overload signatures and packet surfaces remained unchanged.
+- Verification: LoginServer Debug|x86 passed with 0 errors; GS Debug|x86 passed with 0 errors and 134 existing warnings.
+
+### Entry 119
+
+- Status: completed
+- Topic: GS guild, talisman, and crafting batch, 20 methods
+- Evidence: canonicalized guild, talisman, inventory, revive, and crafting-enhancement methods under English names; Chinese wrappers retained; collisions resolved with explicit names.
+- Verification: paired Debug|x86 builds passed with 0 errors.
+
+### Entry 120
+
+- Status: completed
+- Topic: GS party, mentor-task, shout-thread, and chat batch, 22 methods
+- Evidence: canonicalized party transport/management/prompts/data, mentor tasks, shout thread, cute-dog emote helpers, and chat packet handling under English names; Chinese wrappers retained.
+- Verification: paired Debug|x86 builds passed with 0 errors.
+
+### Entry 116
+
+- Status: completed
+- Topic: GS Players gameplay helper batch, 21 methods
+- Evidence: canonicalized party, rose-gift, faction, medicine, auxiliary-equipment, honor, item-script, and skill-book methods under English names; retained Chinese compatibility wrappers and resolved two existing English-name collisions with packet-specific names.
+- Verification: paired Debug|x86 builds passed with 0 errors.
+
+### Entry 116
+
+- Status: completed
+- Topic: GS Players gameplay helper batch, 21 methods
+- Evidence: canonicalized party, rose-gift, faction, medicine, auxiliary-equipment, honor, item-script, and skill-book methods under English names; retained Chinese compatibility wrappers and resolved two existing English-name collisions with packet-specific names.
+- Verification: paired Debug|x86 builds passed with 0 errors; GS existing warnings only, LoginServer 0 warnings.
+
+### Entry 117
+
+- Status: completed
+- Topic: GS task and reward batch, 20 methods
+- Evidence: canonicalized task movement/system, task reward helpers, task server switch, assistant/quest claims, seasonal claims, faction rewards, and progression tasks under English names; Chinese compatibility wrappers preserved.
+- Verification: paired Debug|x86 builds passed with 0 errors; LoginServer 0 warnings, GS existing warnings only.
+
+### Entry 118
+
+- Status: completed
+- Topic: GS crafting, gathering, pet, and spirit-beast batch, 20 methods
+- Evidence: canonicalized crafting, stealth, group-voice, alchemy, gathering, title, packet modification, spirit-beast, and pet handlers under English names; Chinese compatibility wrappers retained; three existing English-name collisions were resolved with `Legacy` suffixes.
+- Verification: paired Debug|x86 builds passed with 0 errors.
+
+### Entry 112
+
+- Status: completed
+- Topic: GS server-shout dispatcher canonicalization
+- Evidence: added `BroadcastServerShout(...)` as the canonical implementation and retained `狮吼功(...)` as a compatibility wrapper; message text and wire command routing unchanged.
+- Verification: GS Debug|x86 passed with 0 errors and existing warnings; LoginServer remains passing from the paired audit build.
+
+### Entry 113
+
+- Status: completed
+- Topic: GS notification dispatcher English canonicalization
+- Evidence: canonicalized six LoginServer-to-GS notification handlers as `BroadcastDropNotice`, `BroadcastLineNotice`, `BroadcastCoupleNotice`, `BroadcastPkNotice`, `BroadcastBoxNotice`, and `BroadcastLotteryNotice`; Chinese compatibility wrappers retained; command routing and message payload behavior unchanged.
+- Verification: paired Debug|x86 builds passed with 0 errors.
+
+### Entry 114
+
+- Status: completed
+- Topic: LoginServer client login and server-list handlers
+- Evidence: canonicalized `HandleLoginCredentials`, `HandleVersionVerification`, `HandleServerSelection`, and `HandleServerListRequest`; migrated the packet dispatcher to English and retained Chinese compatibility wrappers; packet bytes, offsets, SQL, and client protocol behavior unchanged.
+- Verification: paired Debug|x86 builds passed with 0 errors; LoginServer 2 existing warnings, GS 2 existing warnings.
+
+### Entry 115
+
+- Status: completed
+- Topic: LoginServer authentication, server-list, and line-packet batch
+- Evidence: canonicalized six `Player` methods for login credentials, version verification, server selection, server-list request, line packet construction, and region packet construction; internal callers now use English; Chinese wrappers retained; packet bytes/offsets unchanged.
+- Verification: paired Debug|x86 builds passed with 0 errors.
+
+### Entry 116
+
+- Status: completed
+- Topic: GS party, rose, faction, medicine, equipment, and skill-item documentation
+- Evidence: added Vietnamese business comments to 21 existing English methods; Chinese compatibility wrappers, callers, protocol routing, packet payloads, and overloads were preserved.
+- Verification: paired Debug|x86 builds passed with 0 errors; LoginServer 0 warnings and GS 134 existing warnings.
+
+### Entry 117
+
+- Status: completed
+- Topic: GS PlayersBes.cs Vietnamese documentation batch (56 methods)
+- Evidence: added 56 Vietnamese `<summary>` doc comments to `PlayersBes.cs` covering: core lifecycle (Clear, PlayersBes constructor), state lookups (GetSTQG, GetAddState, GetAddStateNew, GetAbnormalState, GetFZQG, PrivateState), buff add/remove helpers (addFLD_/delFLD_ 追加百分比/装备强化), ban helpers (封号, 口令封号), item duplication/expiry checks (检查复制删除, 检查物品系统), character calculators + English bridges (CalculateCharacterEquipmentData/计算人物装备数据, CalculateCharacterBaseData/3 + ZH), experience/money/skill updaters + bridges (UpdateExperienceAndTraining, UpdateMoneyAndWeight, UpdateSkillsAndStatus + ZH), DB persistence (LuuDuLieuCash, LuuDuLieuNhanVat), Get*Codesbyte serializers (9 methods), inventory helpers (GetInventoryItem, GetInventoryEmptySlot, GetInventoryItemPosition, GetInventoryEmptySlotPosition, Find_Package_Empty, GetInventoryEmptySlotPositions, GetInventoryEmptySlotCount, GetCharacterItemType x2), ThongBaoSuDungThuocMoi, SendFlowerAnnouncement, kickidlog, DUOC_KIEN_HANG_RONG_VI_TRI.
+- Compatibility: comment-only; no signatures, logic, packet opcodes/payloads, offsets, SQL, protocol strings, wrappers, or Lua exports changed.
+- Verification: GS Debug|x86 build passed with 0 errors / 133 baseline warnings after batch.
+- Note: worked on PlayersBes.cs only, because Players.cs was being concurrently edited by another session (avoided write conflicts).
+
+### Entry 118
+
+- Status: completed
+- Topic: GS World.cs Vietnamese documentation batch (34 methods)
+- Evidence: added 34 Vietnamese `<summary>` doc comments to `World.cs` in 3 sub-batches: (1) lifecycle/config — World constructor timers, SetScript, ReadIntFromConfig, SetConfig, SetConfig2; (2) data loaders + NPC — SetWxLever, SetJianc, SetLjcz, SetQG, SetKill, SetLever, SetMover, SetKONGFU, SetBbgItem, SetItme, SetShop, SetDrop, Set_GSDrop, SetBossDrop, SetOpen, SetMonSter, SetNpc, delNpc, delBoss, AddBossEveNpc, AddNpc; (3) spawn/infra — AddNpcboss, SerNpc, ProcessSqlQueue, ZRape, GetRandomSeed, WorldEventTimer1minute, ChrW, CP1258ToUni.
+- Compatibility: comment-only; no signatures, logic, packet opcodes/payloads, offsets, SQL (TBL_XWWL_NPC insert string documented as immutable), protocol strings, wrappers, or Lua exports changed.
+- Verification: GS Debug|x86 build passed with 0 errors / 133 baseline warnings after each sub-batch.
+
+### Entry 119
+
+- Status: completed
+- Topic: GS extended event startup English canonicalization
+- Evidence: canonicalized 10 event startup methods and retained Chinese entry points as one-way `wrapper tương thích`.
+- Verification: paired Debug|x86 builds passed with 0 errors; LoginServer 0 warnings and GS 134 existing warnings.
+- Note: applied LastWriteTime conflict-guard before each sub-batch because World.cs had been concurrently edited at 10:38 by another session (REF-189); no conflicts occurred.
+
+### Entry 120
+
+- Status: completed
+- Topic: GS reward, ranking, and event helper canonicalization
+- Evidence: canonicalized 10 implementations, migrated safe method parameters, and retained 10 Chinese entry points as `wrapper tương thích`.
+- Verification: paired Debug|x86 builds passed with 0 errors; LoginServer 0 warnings and GS 134 existing warnings.
+### Entry 122
+
+- Status: completed
+- Topic: GS item getter and attribute API synchronization
+- Evidence: migrated 12 canonical English item APIs and retained 12 Chinese compatibility wrappers; updated GS callers and added Vietnamese comments above English methods.
+- Verification: LoginServer Debug|x86 passed with 0 errors; GS Debug|x86 passed with 0 errors and 2 existing `System.Resources.Extensions` net461 warnings.
+- Safety: item byte layout, offsets, packet behavior, SQL/schema, and Lua exports unchanged; wrappers are one-way.
+### Entry 123
+
+- Status: completed
+- Topic: GS composite-item attribute API canonicalization
+- Evidence: moved 10 implementations behind English canonical APIs and retained 10 one-way Chinese compatibility wrappers; no caller contract or payload layout changed.
+- Verification: LoginServer Debug|x86 passed with 0 errors; GS Debug|x86 passed with 0 errors and 133 existing warnings.
+- Audit: comments, wrapper direction, overloads, collisions, and class structure checked.
+### Entry 124
+
+- Status: completed
+- Topic: GS faction-war and Nanlin Zhongli timer callback canonicalization
+- Evidence: migrated 8 timer callbacks and their registrations to English; retained 8 one-way Chinese compatibility wrappers with Vietnamese comments.
+- Verification: LoginServer Debug|x86 passed with 0 errors; GS Debug|x86 passed with 0 errors and 133 existing warnings.
+- Audit: callback signatures, overloads, collisions, wrapper direction, and timer callers checked.
+### Entry 125
+
+- Status: completed
+- Topic: GS PvP and abnormal-status timer API canonicalization
+- Evidence: migrated 10 canonical methods, updated timer registrations, and retained 10 one-way Chinese compatibility wrappers with Vietnamese comments.
+- Verification: LoginServer Debug|x86 passed with 0 errors; GS Debug|x86 passed with 0 errors and 133 existing warnings.
+- Audit: comments, delegate signatures, overloads, collisions, wrapper direction, and timer callers checked.
+### Entry 126
+
+- Status: completed
+- Topic: GS status lifecycle and PvP callback expansion
+- Evidence: migrated 18 canonical methods across status/PvP classes, updated timer registrations, and retained 18 one-way Chinese compatibility wrappers.
+- Verification: LoginServer Debug|x86 passed with 0 errors; GS Debug|x86 passed with 0 errors and 133 existing warnings.
+- Audit: Vietnamese comments, overloads, collisions, recursion, delegate signatures, and callers checked.
+
+### Entry 127
+
+- Status: completed
+- Topic: GS GM-tool forms Vietnamese documentation batch (124 methods across RWSXB.cs and TMTool\HPHCreateItem.cs)
+- Evidence: added 124 Vietnamese `<summary>` doc comments: RWSXB.cs (67 - GM player-editor form: view/edit/add/subtract player data, send items with attribute codes via 属性选择/附加属性选择, view bag/warehouses via button6-14, kick by ID, banner/raw-packet senders), HPHCreateItem.cs (57 - item-creator tool: option tables CreateList*, SendItems building magic1-4, inventory grid builders HamTao*/Get*Item for 7 container types, ItemInfo dialogs HienThiInfo*, typed GetItem* getters).
+- Compatibility: comment-only; designer code (InitializeComponent) annotated as auto-generated; 8-space indentation matched in HPHCreateItem.cs.
+- Verification: GS Debug|x86 build passed with 0 errors / 133 baseline warnings after both files.
+- Note: conflict-guard applied (both files untouched since 28/8 by other sessions); no conflicts occurred. Ledger entry: DOC-VI-003.
+### Entry 127
+
+- Status: completed
+- Topic: GS drop, skill, CDK, and attack-confirmation API canonicalization
+- Evidence: migrated 10 English canonical methods and retained 10 one-way Chinese compatibility wrappers with Vietnamese business comments.
+- Verification: LoginServer Debug|x86 passed with 0 errors; GS Debug|x86 passed with 0 errors and 133 existing warnings.
+- Audit: static/instance signatures, overloads, collisions, recursion, callers, and wrapper direction checked.
+### Entry 128
+
+- Status: completed
+- Topic: GS NPC broadcast and range API canonicalization
+- Evidence: migrated 10 canonical NPC APIs and retained 10 one-way Chinese compatibility wrappers with Vietnamese business comments.
+- Verification: LoginServer Debug|x86 passed with 0 errors; GS Debug|x86 passed with 0 errors and 133 existing warnings.
+- Audit: return types, overloads, collisions, recursion, callers, and wrapper direction checked.
+### Entry 129
+
+- Status: completed
+- Topic: GS NPC lifecycle and combat packet API canonicalization
+- Evidence: migrated 10 canonical NPC APIs and retained 10 one-way Chinese compatibility wrappers with Vietnamese business comments.
+- Verification: LoginServer Debug|x86 passed with 0 errors; GS Debug|x86 passed with 0 errors and 133 existing warnings.
+- Audit: overloads, static/instance resolution, collisions, recursion, callers, and wrapper direction checked.
+### Entry 130
+
+- Status: completed
+- Topic: GS NPC death-drop and ground-item API canonicalization
+- Evidence: migrated 13 canonical methods and retained 13 one-way Chinese compatibility wrappers; preserved overloads and existing callers.
+- Verification: LoginServer Debug|x86 passed with 0 errors; GS Debug|x86 passed with 0 errors and 133 existing warnings.
+- Audit: comments, overloads, static/instance resolution, collisions, recursion, callers, and wrapper direction checked.
+### Entry 131
+
+- Status: completed
+- Topic: GS NPC drop, range, status, and broadcast API expansion
+- Evidence: migrated 10 canonical NPC methods and retained 10 one-way Chinese compatibility wrappers with Vietnamese business comments.
+- Verification: LoginServer Debug|x86 passed with 0 errors; GS Debug|x86 passed with 0 errors and 133 existing warnings.
+- Audit: callers, overloads, return types, collisions, recursion, and wrapper direction checked.
+### Entry 132
+
+- Status: completed
+- Topic: GS dungeon NPC and status/trade lifecycle API canonicalization
+- Evidence: migrated 10 canonical methods and retained 10 one-way Chinese compatibility wrappers with Vietnamese business comments.
+- Verification: LoginServer Debug|x86 passed with 0 errors; GS Debug|x86 passed with 0 errors and 133 existing warnings.
+- Audit: overloads, static/instance resolution, collisions, recursion, callers, and wrapper direction checked.
+### Entry 133
+
+- Status: completed
+- Topic: GS mission promotion API canonicalization
+- Evidence: migrated 10 canonical mission APIs and retained 10 one-way Chinese compatibility wrappers with Vietnamese business comments.
+- Verification: LoginServer Debug|x86 passed with 0 errors; GS Debug|x86 passed with 0 errors and 133 existing warnings.
+- Audit: mission callers, signatures, overloads, collisions, recursion, payload preservation, and wrapper direction checked.
+### Entry 134
+
+- Status: completed
+- Topic: GS mission promotion phase API expansion
+- Evidence: migrated 10 canonical promotion methods and retained 10 one-way Chinese compatibility wrappers with Vietnamese business comments.
+- Verification: LoginServer Debug|x86 passed with 0 errors; GS Debug|x86 passed with 0 errors and 133 existing warnings.
+- Audit: nested mission callers, signatures, overloads, collisions, recursion, and wrapper direction checked.
+### Entry 135
+
+- Status: completed
+- Topic: GS mission, item, BOSS, and operations API synchronization
+- Evidence: migrated 12 canonical methods, updated internal callers, and retained 12 one-way Chinese compatibility wrappers with Vietnamese business comments.
+- Verification: LoginServer Debug|x86 passed with 0 errors; GS Debug|x86 passed with 0 errors and 133 existing warnings.
+- Audit: symbol resolution, overloads, collisions, recursion, callers, and wrapper placement checked.
+### Entry 136
+
+- Status: completed
+- Topic: GS mission, BOSS, item, and NPC lifecycle synchronization
+- Evidence: migrated 12 canonical methods, added one-way Chinese compatibility wrappers, and fixed caller symbol resolution after collision audit.
+- Verification: LoginServer Debug|x86 passed with 0 errors; GS Debug|x86 passed with 0 errors and 133 existing warnings.
+- Audit: comments, overloads, static/instance resolution, collisions, recursion, callers, and wrapper placement checked.
+### Entry 137
+
+- Status: completed
+- Topic: GS expedition-team packet handler canonicalization
+- Evidence: migrated 10 packet handlers for team creation, management, joining, entry, leader assignment, removal, movement, and panels; retained 10 one-way Chinese compatibility wrappers.
+- Verification: LoginServer Debug|x86 passed with 0 errors; GS Debug|x86 passed with 0 errors and 133 existing warnings.
+- Audit: overloads, packet arguments/lengths, collisions, recursion, callers, and wrapper direction checked.
+### Entry 138
+
+- Status: completed
+- Topic: GS expedition-team packet continuation API canonicalization
+- Evidence: migrated 10 handlers for leaving teams, listing/details, joining/canceling, management, mercenary hall, and member refresh; retained 10 one-way Chinese compatibility wrappers.
+- Verification: LoginServer Debug|x86 passed with 0 errors; GS Debug|x86 passed with 0 errors and 133 existing warnings.
+- Audit: packet argument/length preservation, overloads, collisions, recursion, callers, and wrapper direction checked.
+### Entry 139
+
+- Status: completed
+- Topic: GS expedition-instance lifecycle API canonicalization
+- Evidence: migrated 10 expedition/dungeon methods, retained 10 one-way Chinese compatibility wrappers, and preserved named-argument compatibility.
+- Verification: LoginServer Debug|x86 passed with 0 errors; GS Debug|x86 passed with 0 errors and 133 existing warnings.
+- Audit: callbacks, overloads, named arguments, collisions, recursion, callers, and packet invariants checked.
+### Entry 141
+
+- Status: completed
+- Topic: LoginServer/GS hand-off state and Connect protocol continuation
+- Evidence: added 10 English session-state properties in LoginServer and canonicalized 6 Connect/Players hand-off methods with one-way Chinese compatibility aliases/wrappers.
+- Verification: LoginServer Debug|x86 passed with 0 errors and 2 existing warnings; GS Debug|x86 passed with 0 errors and existing warnings.
+- Audit: wrapper direction, recursion, signatures, caller resolution, named arguments, and protocol payload invariants checked.
+- Note: the next expansion must migrate the remaining direct callers in one larger hand-off workflow rather than create duplicate wrappers.
+### Entry 142
+
+- Status: completed
+- Topic: GS connection-login and server-time canonicalization
+- Evidence: migrated connection login, robot connection login, robot character login, secondary connection login, and world-time send implementations to English cores with 5 one-way Chinese compatibility wrappers.
+- Verification: LoginServer Debug|x86 passed with 0 errors and 2 existing warnings; GS Debug|x86 passed with 0 errors and existing warnings.
+- Audit: comments, wrapper direction, recursion, overloads, collisions, caller dispatch, and packet invariants checked.
+### Entry 143
+
+- Status: completed
+- Topic: GS connection and world-time implementation cores
+- Evidence: migrated 5 implementation methods for normal connection login, robot connection/character login, secondary login, and server-time dispatch; retained 5 one-way Chinese compatibility wrappers.
+- Verification: LoginServer Debug|x86 passed with 0 errors and 2 existing warnings; GS Debug|x86 passed with 0 errors and existing warnings.
+- Audit: English comments, wrapper direction, recursion, overloads, collisions, dispatcher callers, and packet invariants checked.
+### Entry 144
+
+- Status: completed
+- Topic: GS login validation, character login, and switch configuration cores
+- Evidence: migrated 6 Chinese implementation handlers to English cores and retained 6 one-way Chinese compatibility wrappers; dispatch paths remain compatible.
+- Verification: LoginServer Debug|x86 passed with 0 errors and 2 existing warnings; GS Debug|x86 passed with 0 errors and existing warnings.
+- Audit: comments, recursion, overloads, collisions, caller resolution, and packet invariants checked.
+### Entry 145
+
+- Status: completed
+- Topic: GS login handler English core continuation
+- Evidence: moved 6 remaining login/configuration implementations behind English cores and retained 6 one-way Chinese compatibility wrappers; existing dispatchers continue to resolve.
+- Verification: LoginServer Debug|x86 passed with 0 errors and 2 existing warnings; GS Debug|x86 passed with 0 errors and existing warnings.
+- Audit: Vietnamese comments, wrapper direction, recursion, overloads, collisions, caller resolution, and packet invariants checked.
+### Entry 146
+
+- Status: completed
+- Topic: GS character lifecycle English core migration
+- Evidence: migrated 6 implementations for character deletion, deletion result, creation, existence checking, and return-to-list; retained 6 one-way Chinese compatibility wrappers and preserved delete overloads.
+- Verification: LoginServer Debug|x86 passed with 0 errors and 2 existing warnings; GS Debug|x86 passed with 0 errors and existing warnings.
+- Audit: comments, wrapper direction, recursion, overloads, collisions, dispatcher callers, and character packet invariants checked.
+### Entry 147
+
+- Status: completed
+- Topic: GS character-list and rename continuation
+- Evidence: migrated list loading and rename implementations to English cores, added Vietnamese business comments, and routed English dispatchers while retaining Chinese compatibility wrappers.
+- Verification: LoginServer Debug|x86 passed with 0 errors and 2 existing warnings; GS Debug|x86 passed with 0 errors and existing warnings.
+- Audit: wrapper direction, recursion, overloads, collisions, callers, and character packet invariants checked.
+### Entry 140
+
+- Status: completed
+- Topic: GS faction-war messaging and blood-war timer synchronization
+- Evidence: migrated 8 faction-war client messaging APIs and 7 blood-war timer callbacks; retained 15 one-way Chinese compatibility wrappers and moved internal registrations/callers to English.
+- Rule: added adjacent Vietnamese business comments to every English method; preserved original wrapper parameters and packet/timer behavior.
+- Verification: LoginServer Debug|x86 passed with 0 errors; GS Debug|x86 passed with 0 errors and existing warnings only.
+- Audit: wrapper direction, recursion, overloads, named parameters, caller resolution, packet bytes/opcodes/offsets, and timer registrations checked.
+### Entry 148
+
+- Status: completed
+- Topic: GS character deletion rejection and list-exit notifications
+- Evidence: migrated 3 implementations to English cores, retained 3 one-way Chinese compatibility wrappers, and routed list-exit callers to English.
+- Verification: LoginServer Debug|x86 passed with 0 errors and 2 existing warnings; GS Debug|x86 passed with 0 errors and existing warnings.
+- Audit: comments, wrapper direction, recursion, overloads, collisions, callers, and packet invariants checked.
+### Entry 149
+
+- Status: completed
+- Topic: GS packet and player-status English cores
+- Evidence: migrated 6 packet/status implementations to English cores with 6 one-way Chinese compatibility wrappers; packet dispatchers now call the English cores.
+- Verification: LoginServer Debug|x86 passed with 0 errors and 2 existing warnings; GS Debug|x86 passed with 0 errors and existing warnings.
+- Audit: Vietnamese comments, wrapper direction, recursion, overloads, collisions, caller routing, and packet invariants checked.
+### Entry 150
+
+- Status: completed
+- Topic: GS player timers and status cleanup cores
+- Evidence: migrated 5 Chinese timer/status implementations to English cores with 5 one-way Chinese compatibility wrappers; preserved timer registrations and state cleanup behavior.
+- Verification: LoginServer Debug|x86 passed with 0 errors and 2 existing warnings; GS Debug|x86 passed with 0 errors and existing warnings.
+- Audit: comments, wrapper direction, recursion, overloads, collisions, callers, and timer/state invariants checked.
+
+### Entry 151
+
+- Status: completed
+- Topic: GS party/rose/faction/training/equipment/honor English caller synchronization
+- Evidence: updated 13 dispatchers to call English canonical methods, added Vietnamese business comments to the 13 implementations, and preserved Chinese compatibility wrappers including overloads.
+- Verification: LoginServer Debug|x86 and GS Debug|x86 both passed with 0 errors; GS warnings are pre-existing.
+- Audit: checked wrapper direction, recursion, overloads, collisions, caller paths, and packet argument preservation.
+
+### Entry 152
+
+- Status: completed
+- Topic: GS fourth-to-twelfth job skill-book API synchronization
+- Evidence: 8 English canonical APIs now serve 61 direct references; all 8 Chinese compatibility wrappers remain and are explicitly labeled.
+- Verification: LoginServer Debug|x86 and GS Debug|x86 passed with 0 errors; GS warnings are pre-existing.
+- Audit: checked comments, wrapper direction, overload/signature collisions, caller routing, and absence of self-recursive wrappers.
+
+### Entry 153
+
+- Status: completed
+- Topic: GS MissionClass promotion workflow parameter synchronization
+- Evidence: synchronized English parameter names in 20 related quest/promotion methods; retained local compatibility aliases so existing quest logic and positional callers remain unchanged.
+- Verification: LoginServer Debug|x86 and GS Debug|x86 passed with 0 errors; GS warnings are pre-existing.
+- Audit: checked method comments, Chinese wrapper preservation, positional caller compatibility, overloads, collisions, and unchanged quest/protocol data.
+
+### Entry 154
+
+- Status: completed
+- Topic: GS Players packet/item/party/honor/skill-book parameter synchronization
+- Evidence: synchronized English parameter names in 20 related methods while retaining local compatibility aliases and existing Chinese wrappers.
+- Verification: LoginServer Debug|x86 and GS Debug|x86 passed with 0 errors; GS warnings are pre-existing.
+- Audit: checked comments, wrapper direction, overload/signature collisions, caller routing, and packet argument preservation.
+
+### Entry 155
+
+- Status: completed
+- Topic: LoginServer/GS connection broadcast and character hand-off parameter synchronization
+- Evidence: synchronized 20 related English API signatures/parameters across Connect, Players, World and OpenClass; preserved legacy wrappers, positional calls, and packet state.
+- Verification: LoginServer Debug|x86 and GS Debug|x86 passed with 0 errors; GS warnings are pre-existing.
+- Audit: checked Vietnamese comments, wrapper direction, recursion, overloads, collisions, caller routing, protocol strings, and packet argument preservation.
+
+### Entry 156
+
+- Status: completed
+- Topic: GS item/crafting/pet/title/task parameter synchronization
+- Evidence: synchronized English parameter names in 20 related methods while preserving local aliases and Chinese compatibility wrappers.
+- Verification: LoginServer Debug|x86 and GS Debug|x86 passed with 0 errors; GS warnings are pre-existing.
+- Audit: checked comments, wrapper direction, recursion, overload/signature collisions, caller routing, and unchanged packet/item behavior.
+
+### Entry 157
+
+- Status: completed
+- Topic: GS guild/teleport/party/enhancement/talisman parameter synchronization
+- Evidence: synchronized English parameter names in 20 related methods while preserving local aliases, Chinese compatibility wrappers, and packet layout.
+- Verification: LoginServer Debug|x86 and GS Debug|x86 passed with 0 errors; GS warnings are pre-existing.
+- Audit: checked comments, wrapper direction, recursion, overload/signature collisions, caller routing, and unchanged packet/item behavior.
+
+### Entry 158
+
+- Status: completed
+- Topic: GS auxiliary drop/status/skill/NPC combat parameter synchronization
+- Evidence: synchronized English parameter names in 20 related APIs across drop, faction-war, status, skill, and NPC combat classes.
+- Verification: LoginServer Debug|x86 and GS Debug|x86 passed with 0 errors; GS warnings are pre-existing.
+- Audit: checked Vietnamese comments, Chinese wrapper direction, recursion, overloads, collisions, caller routing, and unchanged protocol/data behavior.
+
+### Entry 159
+
+- Status: completed
+- Topic: GS World configuration API English canonicalization
+- Evidence: added 21 commented English canonical entrypoints for configuration loading and initialization, targeting unchanged legacy Chinese implementations.
+- Verification: LoginServer Debug|x86 and GS Debug|x86 passed with 0 errors; GS warnings are pre-existing.
+- Audit: checked comment placement, one-way wrapper direction, recursion, collisions, static/instance signatures, and unchanged configuration/protocol data.
+
+### Entry 160
+
+- Status: completed
+- Topic: World configuration caller migration
+- Evidence: migrated all targeted Form1 initialization/tool call-sites to 21 English World configuration entrypoints; order and behavior preserved.
+- Verification: LoginServer Debug|x86 and GS Debug|x86 passed with 0 errors; targeted Chinese World calls no longer remain in Form1.
+- Audit: checked caller routing, canonical method existence, recursion direction, and unchanged configuration/protocol behavior.
+
+### Entry 161
+
+- Status: completed
+- Topic: World configuration residual caller cleanup
+- Evidence: migrated the final 7 helper/tool call-sites in FormCreateCdk, Players, and stone-attribute adjustment to English canonical APIs; no targeted legacy calls remain.
+- Verification: LoginServer Debug|x86 and GS Debug|x86 passed with 0 errors; existing GS warnings remain.
+- Note: continuation of Batch CP, not a separate business batch.
+
+### Entry 162
+
+- Status: completed
+- Topic: World configuration implementation canonicalization continuation
+- Evidence: moved 5 World configuration implementations to English canonical names and retained explicit Chinese `wrapper tương thích` methods; existing English loaders now target the new implementations.
+- Verification: LoginServer Debug|x86 and GS Debug|x86 passed with 0 errors; GS warnings are pre-existing.
+- Note: continuation of Batch CO, not a separate sub-20 business batch.
+
+### Entry 163
+
+- Status: completed
+- Topic: World reward/exchange implementation canonicalization
+- Evidence: moved 5 World implementations for battle-royale rewards, stone attributes, item combinations, item exchange, and artifact exchange to English canonical names; retained explicit Chinese `wrapper tương thích` methods.
+- Verification: LoginServer Debug|x86 and GS Debug|x86 passed with 0 errors; existing GS warnings remain.
+- Audit: checked wrapper direction, recursion, duplicate names, caller routing, and unchanged configuration data.
+
+### Entry 164
+
+- Status: completed
+- Topic: World mission/medicine/movement/redemption/drop implementation canonicalization
+- Evidence: moved 11 World implementations to English canonical names and retained explicit Chinese `wrapper tương thích` methods; existing English loaders now target canonical implementations.
+- Verification: LoginServer Debug|x86 and GS Debug|x86 passed with 0 errors; GS warnings are pre-existing.
+- Audit: checked comment placement, wrapper direction, recursion, duplicate/static-instance collisions, callers, and unchanged configuration data.
+
+### Entry 165
+
+- Status: completed
+- Topic: GS World and expedition initialization English entrypoints
+- Evidence: added 20 commented English entrypoints across World configuration and expedition lifecycle/reward initialization; preserved legacy Chinese APIs and contracts.
+- Verification: final LoginServer Debug|x86 and GS Debug|x86 passed with 0 errors; fixed two intermediate static/instance errors before final build.
+- Audit: checked comment placement, recursion, collisions, static/instance signatures, caller compatibility, and unchanged protocol/data behavior.
+
+### Entry 166
+
+- Status: completed
+- Topic: GS status-lifecycle caller synchronization
+- Evidence: migrated status expiration callers in four status classes to the matching English cleanup APIs; Chinese compatibility entrypoints remain available.
+- Verification: LoginServer Debug|x86 and GS Debug|x86 passed with 0 errors; targeted residual audit is clean.
+- Audit: checked caller routing, wrapper direction, recursion, overloads, and unchanged timer/expiry behavior.
+
+### Entry 167
+
+- Status: completed
+- Topic: GS Wedding lifecycle English canonicalization
+- Evidence: moved 14 wedding online-state, timeout, ceremony-stage, auxiliary-timer, and reward implementations to English canonical names; retained explicit Chinese `wrapper tương thích` methods.
+- Verification: LoginServer Debug|x86 and GS Debug|x86 passed with 0 errors; existing GS warnings are unchanged.
+- Audit: checked callback signatures, wrapper direction, recursion, collisions, timer routing, and unchanged wedding behavior.
+- Note: continuation of lifecycle migration, to be combined with remaining status/pet methods for the next >=20 batch.
+
+### Entry 168
+
+- Status: completed
+- Topic: GS wedding and pet lifecycle canonicalization
+- Evidence: canonicalized 21 wedding/pet lifecycle methods with English implementations as the execution path and explicit Chinese compatibility wrappers.
+- Verification: LoginServer Debug|x86 and GS Debug|x86 passed with 0 errors; GS warnings are pre-existing.
+- Audit: checked comments, wrapper direction, recursion, callback signatures, overloads, collisions, caller routing, and unchanged packet/timer behavior.
+
+### Entry 128
+
+- Status: completed
+- Topic: GS GM forms + Lua script bridge Vietnamese documentation batch (225 methods across 5 files)
+- Evidence: added 225 Vietnamese `<summary>` doc comments: GMGJ.cs (48 - GM main form), SendItem.cs (42 - item/shop/force-drop form), ItemEdit.cs (28 - TBL_XWWL_ITEM DB editor), frmRobot.cs (23 - robot bulk register/login/kick/guild), ScriptClass.cs (84 - Lua bridge with full reflection mechanism documented: marker-call pattern fills _Xxx method-name fields, RegisterFunction Lua-to-C# mapping table, per-API Lua names).
+- Compatibility: comment-only; Lua reflection contract flagged immutable; original 系统提示 hardcoded-message bug documented (not fixed - behavior preserved).
+- Verification: GS Debug|x86 build passed with 0 errors / 132 baseline warnings after the batch.
+- Note: intermediate build failure (18 errors) was another session mid-refactor of 势力战系统.cs/EventClass.cs - verified unrelated, resolved itself when that session completed. Ledger entry: DOC-VI-004.
+### Entry 169
+
+- Status: completed
+- Topic: Wedding lifecycle canonicalization verification and documentation rule hardening.
+- Evidence: Wedding English implementations are the execution path; Chinese timer/event names remain one-way compatibility wrappers.
+- Verification: LoginServer Debug|x86 and GS Debug|x86 builds passed with 0 errors; GS retains only the known net461 package support warning.
+- New hard rule: every new/renamed English method gets an immediate Vietnamese business comment, checked in both GS and LoginServer.
+### Entry 170
+
+- Status: completed
+- Topic: GS PlayersBes canonical English API comment coverage.
+- Evidence: 20 English methods in inventory, character-item, status, cleanup, and announcement paths now carry immediate Vietnamese business comments.
+- Verification: LoginServer and GS Debug|x86 builds passed with 0 errors; GS warnings remain pre-existing.
+- Next: continue with Chinese implementation renames in pet/inventory utilities after caller and overload mapping.
+### Entry 171
+
+- Status: completed
+- Topic: PlayersBes inventory/pet/ranking/routing canonicalization.
+- Evidence: cumulative 20+ related APIs now expose English canonical implementations, including `FindPlayerById`, `FindPlayerByName`, `FindQuestInventoryItem`, inventory slot/item APIs, pet APIs, ranking APIs, and `UpdateServerList`.
+- Verification: LoginServer and GS Debug|x86 passed with 0 errors; known GS net461 warnings remain. No protocol, SQL/schema, packet, or Lua contract changed.
+- Audit: Chinese wrappers are one-way and labeled `wrapper tương thích`; overloads and caller resolution checked.
+### Entry 172
+
+- Status: completed
+- Topic: PlayersBes inventory/pet/ranking/routing second canonicalization wave.
+- Evidence: 20 related methods now have English canonical implementations, including pet data overloads, `IsPet`, recovery methods, inventory/kho lookup, ranking, routing, and connected-player lookup.
+- Verification: LoginServer and GS Debug|x86 passed with 0 errors; existing GS net461 warnings remain.
+- Audit: verified Vietnamese business comments, one-way Chinese wrappers labeled `wrapper tương thích`, overload preservation, caller resolution, and unchanged protocol/SQL/Lua contracts.
+- Next: continue migrating remaining high-volume callers in `Players.cs`, then inspect LoginServer connection/session counterparts.
+### Entry 173
+
+- Status: completed
+- Topic: LoginServer session-state English alias caller alignment.
+- Evidence: 20+ state assignments/readers now use English aliases while Chinese properties remain compatibility backing state.
+- Verification: LoginServer and GS Debug|x86 passed with 0 errors; only known warnings remain.
+- Audit: hand-off literals and field order preserved; no SQL/schema, packet/opcode, or Lua/reflection changes.
+- Next: continue remaining `userlist` and GS connection/session callers.
+- Continuation: `userlist.cs` now uses English state aliases for the repeated kick/display/account-filter paths; paired Debug|x86 builds passed with 0 errors.
+- Hard rule verified: renamed/canonical English APIs retain immediate Vietnamese business-purpose comments; Chinese compatibility wrappers remain one-way and labeled.
+- Batch CY completed: 40 LoginServer restricted-user menu callers now use `AddRestrictedUser` with English server/world aliases; paired builds passed with 0 errors.
+- Batch CZ completed: LoginServer client-operation implementation and callers now use `SendClientOperation`; `OpClient|` wire text and opcode values were preserved. Paired builds passed with 0 errors.
+- Batch DA completed: 20+ LoginServer `World.cs` player-session state accesses now use English aliases across multi-login, hand-off, registration, lookup, and kick paths. Paired builds passed with 0 errors.
+- Batch DB completed: added 20 English two-way aliases for LoginServer connection and multi-login configuration while preserving all Chinese INI keys and backing fields. Paired builds passed with 0 errors.
+- Batch DC completed: migrated 20+ LoginServer configuration callers to English aliases across listener startup, reconnect limits, socket state, and attack-server connection. Paired builds passed with 0 errors.
+- Batch DC continuation: migrated remaining `Form1.cs` listener-restart and status callers to English configuration aliases; residual audit was clean and paired builds passed with 0 errors.
+- Batch DD completed: migrated 20+ GS `Connect.cs` lookup, login/kick, broadcast, chat, and packet callers to English canonical APIs; protocol dispatch and payload contracts preserved. Paired builds passed with 0 errors.
+- Batch DE completed: canonicalized GS player client-operation API to `SendClientOperation` and migrated 20+ callers; retained one-way `OpClient` compatibility wrapper and preserved packet layout. Paired builds passed with 0 errors.
+- Batch DF completed: migrated 20+ GS connection text-send callers to `SendText`, preserving every protocol command/payload string and retaining the legacy `发送` wrapper. Paired builds passed with 0 errors.
+- Batch DF continuation: migrated 15 additional GS event-war text-send callers to `SendText`; paired builds passed with 0 errors and remaining legacy callers were inventoried without changing payloads.
+- Batch DF final continuation: migrated the remaining 23 GS text-send callers; only the documented `发送 -> SendText` compatibility wrapper remains, and paired builds passed with 0 errors.
+- Batch DG completed: synchronized 20+ GS broadcast message parameters across canonical English methods and Chinese compatibility wrappers; protocol/payload contracts were preserved and paired Debug|x86 builds passed with 0 errors.
+- Batch DH completed: LoginServer `SockClient.Sendd` implementation and 50+ internal callers now use canonical `SendText`; only the labeled compatibility wrapper remains. CC99 framing and every protocol command/payload were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch DI completed: added 18 English canonical LoginServer `playerS` combat-thread properties and migrated `ATPlayerHandler` accesses; Chinese properties/backing state and all protocol contracts were preserved. Paired Debug|x86 builds passed with 0 errors.
+- Batch DJ completed: migrated 27 GS wedding timer registrations/internal calls to English canonical handlers while retaining 15 labeled Chinese compatibility wrappers; timer ordering and protocol contracts were preserved. Paired Debug|x86 builds passed with 0 errors.
+- Batch DK completed: canonicalized 14 GS PvP/field-event timer handlers and migrated their internal registrations/startup calls; retained 14 labeled Chinese compatibility wrappers and preserved event/protocol contracts. Paired Debug|x86 builds passed with 0 errors.
+- Batch DL completed: aligned GS expedition, ice-palace, and Blood War timer APIs/callers to English canonical handlers, retained Chinese compatibility wrappers, and passed paired Debug|x86 builds with 0 errors.
+- Batch DM completed: migrated the large GS status-expiration caller group to typed English clear methods, corrected receiver-specific overloads, retained Chinese wrappers, and passed paired Debug|x86 builds with 0 errors.
+- Batch DN completed: fixed the GS `HandleWarehouseTransaction` self-recursion by introducing `HandleWarehouseTransactionCore` and restoring the labeled `仓库存取` compatibility wrapper. Added the hard rule that every English canonical public handler must carry an adjacent Vietnamese business-purpose comment. Paired Debug|x86 builds passed with 0 errors.
+- Batch DO completed: finalized the 20-property English LoginServer hand-off/session state alias group with Vietnamese business comments, preserving Chinese backing fields and all GS/LS protocol contracts. Duplicate and wrapper audits passed; paired Debug|x86 builds passed with 0 errors.
+- Batch DP completed: documented all 20 related LoginServer `World` English configuration aliases with individual Vietnamese business comments. Chinese backing fields and configuration keys were preserved; audits passed and paired Debug|x86 builds passed with 0 errors.
+- Batch DQ completed: canonicalized GS `Connect` socket callbacks to English names, migrated the remaining internal receive callback registration, and retained one-way legacy bridges with Vietnamese comments. CC99/protocol/payload contracts were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch DR completed: verified the 20-method LoginServer `World` session-management group uses English canonical callers, with Chinese names restricted to labeled compatibility wrappers. Comment/residual/wrapper audits passed; paired Debug|x86 builds passed with 0 errors.
+- Batch DS completed: migrated LoginServer hand-off payload callers to English `OriginalServer*` and `SilverSquareServer*` properties; targeted Chinese residuals are zero. Protocol field order and payload content were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch DT completed: added 20 English aliases across GS configuration and LoginServer connection models with per-alias Vietnamese business comments. Chinese backing fields and all protocol/configuration contracts were preserved; audits passed and paired Debug|x86 builds passed with 0 errors.
+- Batch DU completed: migrated independent GS configuration callers to English `HairStyleEnabled`, `OriginalClothingEnabled`, and `PetExperienceRate` aliases; packet-layout state remained unchanged. Audits passed and paired Debug|x86 builds passed with 0 errors.
+- Batch DV completed: migrated 20+ GS title/appearance configuration callers to English martial-honor, hairstyle, and vegetable-weapon aliases. Targeted Chinese caller residuals are zero; packet/configuration contracts were preserved and paired Debug|x86 builds passed with 0 errors.
+- Batch DW completed: migrated independent GS confession, trading, and voice-message callers to English configuration aliases. Packet-reader Chinese assignments were preserved intentionally; audits passed and paired Debug|x86 builds passed with 0 errors.
+- Batch DX completed: added 10 English LoginServer `NetState` connection-state aliases and migrated the world-removal caller to `RemoveWorldId`; legacy method wrappers remain one-way. Native connection typing was preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch DY completed: canonicalized LoginServer `NetState` startup and packet processing to `StartNetworkProcessing` and `ProcessReceivedPacket`, with receiver-specific caller audit and compatibility wrappers. Paired Debug|x86 builds passed with 0 errors.
+- Batch DZ completed: migrated the remaining GS non-packet runtime configuration callers to English party and martial-honor aliases. Chinese residuals outside packet-reader assignments are zero; paired Debug|x86 builds passed with 0 errors.
+- Batch EA completed: migrated LoginServer session callers in `World`, `SockClient`, and `userlist` to `BoundAccount` and `OfflineTraining`; Chinese receiver-field residuals are zero. Protocol inputs were preserved and paired Debug|x86 builds passed with 0 errors.
+- Batch EB completed: continued receiver-typed LoginServer session migration for `SevConnClass` and `playerS` English properties; preserved `KillClass.conn` after type audit. Paired Debug|x86 builds passed with 0 errors.
+- Batch EC completed: finalized 20+ related English aliases across LoginServer connection models and migrated valid session callers to canonical names. Legacy backing fields and native/protocol contracts were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch ED completed: migrated `NetState` construction to English `ClientInfo` aliases for network state, IP address, and world routing. Native/map/packet contracts were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch EE completed: synchronized remaining `ClientInfo`/`NetState` callers to English network-state aliases and confirmed zero legacy field access in callers. Native socket and packet contracts were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch EF completed: documented six LoginServer `Player` Chinese compatibility wrappers for authentication, version, server-list, and packet-builder APIs. Wrapper direction and comments passed; paired Debug|x86 builds passed with 0 errors.
+- Batch EG completed: added six English LoginServer `SockClient` connection-state aliases with Vietnamese business comments, retaining legacy backing fields and all wire contracts. Paired Debug|x86 builds passed with 0 errors.
+- Batch EH completed: canonicalized LoginServer `SockClient` frame/command dispatch and migrated `BbcServer`; legacy processing names remain labeled wrappers. CC99 and payload contracts were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch EI completed: renamed LoginServer `SockClient.Start` to `StartConnectionProcessing`, migrated its caller, and retained the labeled compatibility wrapper. Paired Debug|x86 builds passed with 0 errors.
+- Batch EJ completed: renamed LoginServer `SockClient.Logout(IntPtr)` to `DisconnectSession`, migrated `BbcServer`, and preserved the distinct `WGHandler.Logout()` overload. Paired Debug|x86 builds passed with 0 errors.
+- Batch EK completed: added three English LoginServer `Player` session-state aliases and migrated the listener session check. Legacy backing fields and protocol/login values were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch EL completed: added `KillClass` English retry-state aliases and migrated all LoginServer `Player` callers from `conn/move`. Legacy backing state and timer behavior were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch EM completed: synchronized LoginServer `ServerInfo` metadata through five English aliases and migrated connection lifecycle callers. Native handles and socket contracts were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch EN completed: completed Vietnamese business comments for remaining public English `SockClient` state properties and revalidated the API surface. No behavior or wire contract changed; paired Debug|x86 builds passed with 0 errors.
+- Batch EO completed: canonicalized LoginServer `TcpServer` lifecycle methods and migrated listener callers, retaining labeled compatibility wrappers. Socket behavior and wire contracts were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch EP completed: added Vietnamese-documented English `RunMoreClass` session-limit aliases and migrated LoginServer callers. Legacy backing properties and multi-login behavior were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch EQ completed: canonicalized GS `Connect.SendGlobalAnnouncement` and migrated GS `Connect.SendText` callers. Chinese compatibility wrappers remained one-way; protocol strings and payloads were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch ER completed: added English NPC range aliases with Vietnamese business comments and migrated 20 GS NPC/lifecycle callers. Chinese wrappers and gameplay behavior were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch ES completed: migrated 20 additional GS NPC combat/lifecycle callers to existing English APIs. Chinese wrappers, arguments, gameplay calculations, and wire behavior were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch ET completed: migrated 20 additional GS NPC combat/range callers to English APIs, including party and PK systems. Chinese wrappers and gameplay/wire behavior were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch EU completed: canonicalized GS `PlayersBes.UpdatePlayerData` and migrated 20+ player-state synchronization callers. The Chinese compatibility wrapper and packet layout were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch EV completed: migrated 20 additional GS player-state synchronization callers to `UpdatePlayerData`. Legacy wrapper and packet behavior were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch EW completed: migrated 20 additional GS status, mission, and RWSXB callers to `UpdatePlayerData`. The compatibility wrapper and packet behavior were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch EX completed: migrated 20 additional GS player-state callers to `UpdatePlayerData`, including Players self-call flows. Packet helper, compatibility wrapper, and wire behavior were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch EZ completed: migrated 20 additional `Players` self-call sites to `UpdatePlayerData`. The Chinese compatibility wrapper and packet behavior were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch FA completed: migrated 35 additional `Players` self-call synchronization sites to `UpdatePlayerData`. Legacy wrapper and packet behavior were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch FB completed: migrated 20 additional `Players` self-call sites to `UpdatePlayerData`; 60 English self-calls are now confirmed. Compatibility wrapper and packet behavior were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch FC completed: migrated 20 additional `Players` self-call sites to `UpdatePlayerData`; 80 English self-calls are now confirmed. Compatibility wrapper and packet behavior were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch FD completed: migrated 20 additional `Players` self-call sites to `UpdatePlayerData`; 100 English self-calls are now confirmed and 15 legacy self-calls remain. Compatibility wrapper and packet behavior were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch FE completed: migrated 20 additional direct `Players`/`base` synchronization callers to `UpdatePlayerData`. Compatibility wrapper and packet behavior were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch FF completed: canonicalized GS QiGong recalculation as `RecalculateQiGongStats` and migrated 20+ callers. Chinese wrapper, skill calculations, packet data, and protocol strings were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch FH completed: migrated 20 additional GS QiGong recalculation callers to `RecalculateQiGongStats`. Compatibility wrapper and skill/packet behavior were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch FI completed: migrated 20 additional GS QiGong callers to `RecalculateQiGongStats`. Compatibility wrapper, lock/log text, skill calculations, and packet behavior were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch FJ completed: migrated 20 additional GS `player.更新气功()` callers to `RecalculateQiGongStats`. Compatibility wrapper and skill/packet behavior were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch FK completed: migrated 20 additional GS `player.更新气功()` callers to `RecalculateQiGongStats`. Compatibility wrapper and skill/packet behavior were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch FL completed: migrated 20 additional GS QiGong callers to `RecalculateQiGongStats`. Compatibility wrapper and skill/packet behavior were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch FM completed: migrated 20 additional GS QiGong callers to `RecalculateQiGongStats`. Compatibility wrapper and skill/packet behavior were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch FN completed: migrated 20 additional GS `player.更新气功()` callers to `RecalculateQiGongStats`. Compatibility wrapper and skill/packet behavior were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch FO completed: migrated 20 additional GS `player.更新气功()` callers to `RecalculateQiGongStats`. Compatibility wrapper and skill/packet behavior were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch FP completed: migrated 20 additional GS `player.更新气功()` callers; English QiGong callers reached 202 and residual dot-calls reduced to 151. Compatibility wrapper and skill/packet behavior were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch FR completed: migrated 20 additional GS `player.更新气功()` callers; English player callers reached 183 and residual player calls reduced to 128. Compatibility wrapper and skill/packet behavior were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch FS completed: migrated 20 additional GS `player.更新气功()` callers; English player callers reached 203 and residual player calls reduced to 108. Compatibility wrapper and skill/packet behavior were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch FT completed: migrated 20 additional GS `player.更新气功()` callers to `RecalculateQiGongStats`; English player callers reached 223 and residual player calls reduced to 88. Compatibility wrapper and skill/packet behavior were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch FU completed: migrated 20 additional GS `player.更新气功()` callers to `RecalculateQiGongStats`; English player callers reached 243 and residual player calls reduced to 68. Compatibility wrapper and skill/packet behavior were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch FV completed: migrated 20 additional GS `player.更新气功()` callers to `RecalculateQiGongStats`; English player callers reached 263 and residual player calls reduced to 48. Compatibility wrapper and skill/packet behavior were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch FW completed: migrated 20 additional GS `player.更新气功()` callers to `RecalculateQiGongStats`; English player callers reached 283 and residual player calls reduced to 28. Compatibility wrapper and skill/packet behavior were preserved; paired Debug|x86 builds passed with 0 errors.
+- Batch FX completed: migrated the final 28 GS `player.更新气功()` callers to `RecalculateQiGongStats`; English player callers reached 311 and residual direct player calls reached 0. The labeled compatibility wrapper remains; paired Debug|x86 builds passed with 0 errors.
+- Batch FY completed: canonicalized both GS couple-prompt payload overloads under English `SendCouplePromptCore`, renamed their local parameters, and migrated 16 Wedding callers to English overloads. Chinese wrappers remain labeled; packet behavior was preserved and paired Debug|x86 builds passed with 0 errors.
+- Batch FZ completed: synchronized 21 GS event-timer callbacks under English canonical names across faction war, PvP, world/field BOSS, immortal-demon war, and rock-paper-scissors. Chinese wrappers remain labeled; paired LoginServer and GS Debug|x86 builds passed with 0 errors. Remaining Chinese timer APIs are tracked for the next batch.
+- Batch GAA completed: synchronized GS guild-gate war, Fumo dungeon, global experience, and double-honor timer APIs under English canonical implementations; retained labeled Chinese wrappers and preserved gameplay/protocol/data contracts. Paired LoginServer and GS Debug|x86 builds passed with 0 errors.
+- Batch GAB completed: added 20 English GS item-state accessors and aligned the blood guild-war timer callbacks to English implementations. Chinese compatibility surfaces remain available; item bytes/offsets and protocol/data contracts were preserved. Paired LoginServer and GS Debug|x86 builds passed with 0 errors.
+- Batch GAC completed: added 20 English GS item combat/enhancement accessors with Vietnamese business comments, preserving Chinese backing properties and all item byte/protocol contracts. Paired LoginServer and GS Debug|x86 builds passed with 0 errors.
+- Batch GAD completed: added 20 English GS item combat-bonus and enhancement accessors, preserving Chinese backing properties and item/protocol/data contracts. Audit found no collisions; paired LoginServer and GS Debug|x86 builds passed with 0 errors.
+- Batch GAE completed: added 20 English GS `FLD_*` item metadata accessors, preserving Chinese backing properties and read-only semantics. A setter mismatch was caught by build and corrected before verification; paired LoginServer and GS Debug|x86 builds passed with 0 errors.
+- Batch GAF completed: added 20 English GS item auxiliary-enhancement accessors, preserving Chinese backing properties, read/write semantics, and item/protocol/data contracts. Paired LoginServer and GS Debug|x86 builds passed with 0 errors.
+- Batch GAG completed: migrated more than 20 `PlayersBes` equipment-stat callers from Chinese item properties to English accessors while preserving formulas and data contracts. Paired LoginServer and GS Debug|x86 builds passed with 0 errors.
+- Batch GAH completed: migrated more than 20 equipped-item stat reads in `PlayersBes.cs` to English accessors, preserving formulas and item/protocol/data contracts. Paired LoginServer and GS Debug|x86 builds passed with 0 errors.
+- Batch GAI completed: migrated more than 20 equipped-item and pet-equipment property reads to English accessors, preserving receiver-specific formulas and item/protocol/data contracts. Paired LoginServer and GS Debug|x86 builds passed with 0 errors.
+- Batch GAJ completed: migrated more than 20 direct `PlayersBes` item deletion and warehouse callers to `ItemId`, `ItemType`, and `GlobalItemId`, preserving audit text, item-byte reset, warehouse initialization, and item/protocol/data contracts. Paired LoginServer and GS Debug|x86 builds passed with 0 errors.
+- Batch GAK completed: migrated more than 20 remaining shared equipment combat-stat callers in `PlayersBes.cs` and `Players.cs` to English accessors, preserving formulas, item-byte decoding, validation, and item/protocol/data contracts. Paired LoginServer and GS Debug|x86 builds passed with 0 errors.
+- Batch GAL completed: migrated more than 20 LoginServer attack-dispatcher delegate/task callers to canonical English handlers while retaining labeled Chinese compatibility wrappers and preserving packet/thread behavior. Paired LoginServer and GS Debug|x86 builds passed with 0 errors.
+- Batch GAM completed: migrated more than 20 GS consumable-item byte-state callers to `ItemBytes` and `ItemQuantityBytes`, preserving numeric/byte distinctions, packet offsets, quantity behavior, and item/protocol/data contracts. Paired LoginServer and GS Debug|x86 builds passed with 0 errors.
+- Batch GAN completed: migrated more than 20 GS expedition-team packet dispatcher and internal team-update callers to English implementations, retaining labeled Chinese compatibility wrappers and preserving packet, command, SQL/schema, and Lua contracts. Paired LoginServer and GS Debug|x86 builds passed with 0 errors.
+- Batch GAO completed: canonicalized the GS expedition-team lookup method as `GetExpeditionTeamInfo`, migrated all internal callers, and retained the labeled Chinese compatibility wrapper. Paired LoginServer and GS Debug|x86 builds passed with 0 errors.
+- Batch GAP completed: migrated more than 20 GS expedition initialization/state callers to English accessors, preserving NPC order, timers, map data, and item/protocol/data contracts. Paired LoginServer and GS Debug|x86 builds passed with 0 errors.
+- Batch GAQ completed: migrated more than 20 internal and cross-class GS expedition state callers to English accessors, preserving NPC lifecycle, timers, map data, and item/protocol/data contracts. Paired LoginServer and GS Debug|x86 builds passed with 0 errors.
+- Batch GAR completed: migrated more than 20 GS `PlayersBes` item validation and combat-threshold callers to English accessors, preserving formulas, audit strings, item/protocol/data contracts. Paired LoginServer and GS Debug|x86 builds passed with 0 errors.
+- Batch GAS completed: migrated more than 20 GS special-equipment recognition and enhancement callers from `Get物品ID` to `ItemId`, preserving literal IDs, branch behavior, packet data, and item/protocol/data contracts. Paired LoginServer and GS Debug|x86 builds passed with 0 errors.
+- Batch GAT completed: migrated more than 20 GS equipment byte-state and packet assembly callers to `ItemBytes` and `ItemQuantityBytes`, preserving byte semantics, offsets, payload, and item/protocol/data contracts. Paired LoginServer and GS Debug|x86 builds passed with 0 errors.
+- Batch GAU completed: migrated more than 20 `LoaiVatPham` enhancement formula callers from `物品属性强` to `EnhancementLevel`, preserving arithmetic, thresholds, item/protocol/data contracts, and wrapper backing. Paired LoginServer and GS Debug|x86 builds passed with 0 errors.
+- Batch GAW completed: migrated more than 20 `LoaiVatPham` enhancement-stage callers to `AttributeStageType`, `AttributeStageCount`, and `EnhancementAttributeType`, preserving formulas and contracts. Paired LoginServer and GS Debug|x86 builds passed with 0 errors.
+- Batch GAY completed: migrated more than 20 GS awakening/stage callers to English item accessors, preserving the separate awakening-attachment field, packet layout, formulas, and item/protocol/data contracts. Paired LoginServer and GS Debug|x86 builds passed with 0 errors.
+- Batch GAZ completed: migrated more than 20 GS awakening/evolution/intermediate-soul callers to English accessors across packet, combat, audit, and storage flows. Preserved the distinct awakening-attachment field, packet layout, formulas, and item/protocol/data contracts; paired LoginServer and GS Debug|x86 builds passed with 0 errors. Vietnamese business-purpose comments are now a hard requirement for English APIs.
+- Batch GBA completed: migrated 24 LoginServer configuration and connection-state callers to canonical English accessors and methods, preserving Chinese configuration keys, protocol commands, packet behavior, and compatibility wrappers. Both LoginServer and GS Debug|x86 builds passed with 0 errors; Vietnamese business-purpose comments were audited.
+- Batch GBB completed: migrated more than 20 GS `LoaiVatPham` evolution/awakening/soul-attachment callers in `Players.cs` to English accessors. Excluded `HcItimesClass` fields after type audit; preserved packet layout, formulas, SQL/schema, Lua exports, and compatibility behavior. Both builds passed with 0 errors.
+- Batch GBC completed: migrated more than 20 remaining GS `LoaiVatPham` item-audit, expiration, validation, enhancement-formula, and recreation callers to English accessors. Both Debug|x86 builds passed with 0 errors; protocol, data, wrapper, and comment rules were audited.
+- Batch GBD completed: migrated more than 20 remaining GS `LoaiVatPham` soul-attachment threshold/formula callers in `PlayersBes.cs` to `IntermediateSoulAttachment`. Both Debug|x86 builds passed with 0 errors; data distinctions and protocol contracts were preserved.
+- Batch GBE completed: migrated more than 20 GS `LoaiVatPham` magic-attribute audit/serialization reads to `MagicAttribute0..4`, preserving item state, audit text, packet/protocol, SQL/schema, Lua exports, and wrappers. Both builds passed with 0 errors.
+- Batch GBF completed: migrated more than 20 GS `LoaiVatPham` magic-attribute recognition and packet callers to English accessors, preserving literal IDs, byte widths, offsets, payload ordering, and all data/protocol contracts. Both builds passed with 0 errors.
+- Batch GBG completed: migrated more than 20 GS `LoaiVatPham` magic validation, crafting-threshold, and attribute-packet callers to `MagicAttribute1..4`, preserving conditions, offsets, payload order, and data/protocol contracts. Both builds passed with 0 errors.
+- Batch GBH completed: migrated more than 20 GS `LoaiVatPham` personal-shop, crafting, recreation, and packet magic-attribute callers to `MagicAttribute0..4`, preserving byte order/widths, offsets, payload, SQL/schema, protocol commands, and Lua exports. Both builds passed with 0 errors.
+- Batch GBI completed: migrated more than 20 GS `LoaiVatPham` soul-absorption magic-progress reads/writes to English accessors, preserving item IDs, formulas, replacement behavior, packet offsets/widths/order, and all data/protocol contracts. Both builds passed with 0 errors.
+- Batch GBJ completed: migrated more than 20 GS `LoaiVatPham` experience-gem, item-sale, and absorption magic callers to `MagicAttribute0..4`, preserving formulas, sale parameters, item IDs, packet layout, SQL/schema, protocol, Lua exports, and wrappers. Both builds passed with 0 errors.
+- Batch GBK completed: renamed the `LoaiVatPham` accessory enhancement recovery implementation to `GetAccessoryEnhancementBarrierRecovery`, added a Vietnamese business comment, and migrated more than 20 formula callers. The Chinese name remains an explicit compatibility wrapper; both builds passed with 0 errors.
+- Batch GBL completed: renamed three `灵兽类` implementations to `CalculateBaseStats`, `CalculatePetEquipmentStats`, and `SavePetData`, added Vietnamese business comments, retained Chinese compatibility wrappers, and migrated 20 direct callers. Both builds passed with 0 errors.
+- Batch GBM completed: migrated 20+ GS `NpcClass` movement, attack, health, visibility, revive, area-broadcast, and NPC refresh callers to English canonical methods. Chinese compatibility wrappers were retained and English methods remain annotated with Vietnamese business-purpose comments. Both builds passed with 0 errors; only pre-existing warnings remain.
+- Batch GBN completed: made `IsPlayerWithinRange(int, Players)` canonical and migrated 20+ GS group/support/combat/visibility callers; retained `查找范围玩家` as a labeled compatibility wrapper, preserved overload boundaries and all protocol/data contracts. Both builds passed with 0 errors.
+- Batch GBO completed: converted 20 related `Players` guild-war, artifact-battle, guild-state, PK, reward, currency, ranking, enhancement, cape, countdown, and score implementations to English canonical `Core` methods with Vietnamese business comments. Chinese compatibility wrappers were retained; both builds passed with 0 errors.
+- Batch GBP completed: migrated 20+ LoginServer `World.SetConfig`/`SetConfig3` assignments to typed English configuration aliases while preserving Chinese INI keys, defaults, legacy fields, and all contracts. Both builds passed with 0 errors.
+- Ongoing GS connection-session audit: changed two verified character-session initialization callers from Chinese wrappers to `RecalculateQiGongStats()` and `InitializeEquippedItems()`. No protocol/data contract changed. LoginServer and GS Debug|x86 builds passed with 0 errors; existing warnings remain.
+- Ongoing LoginServer DB/auth alignment: introduced canonical `UpdateLoginIp` and `GetRegionId`, migrated the two real `Player.cs` callers, and added Vietnamese business comments to the English DB/auth APIs. Chinese compatibility wrappers remain; SQL/schema and protocol contracts are unchanged. Both builds passed with 0 errors.
+- Batch GBQ completed: synchronized 20+ GS hand-off callers to English `SwitchToServer`, `MoveDuringServerSwitch`, `ConfirmServerSwitch`, and `ClearAbnormalStatusListCore`; only wrapper definitions retain Chinese names. Both Debug|x86 builds passed with 0 errors.
+- Batch GBR increment: migrated 8 GS event/dungeon callers from `World.发送特殊公告` to `World.BroadcastSystemNotice`; preserved all notice text and parameters. Both builds passed with 0 errors.
+- Batch GBS completed: moved three Lua-facing stat update implementations to English `Core` methods, retained Chinese compatibility wrappers, preserved callback markers, and passed both Debug|x86 builds with 0 errors.
+- Batch GBT completed: moved three GS Lua-facing character-state implementations to English `Core` methods, retained Chinese compatibility wrappers and Lua callback behavior, and passed both Debug|x86 builds with 0 errors.
+- Ongoing GBU increment: moved 8 GS Lua-facing player property implementations (`GetPlayer_Sex`, `GetPlayer_Name`, `GetPlayer_Qigong_Point`, `SetPlayer_Money`, `GetPlayer_Level`, `GetPlayer_Job`, `GetPlayer_Zx`, `GetPlayer_Job_Level`) into English `Core` methods. Callback names remain compatible via `nameof`; both Debug|x86 builds passed with 0 errors.
+- Ongoing GBU increment: added English canonical APIs `LearnSkillPrompt`, `SetPlayerPremiumCurrency`, `SetPlayerMembership`, and `SetPlayerLevel`; retained Chinese `wrapper tương thích`, added Vietnamese business comments, and preserved Lua exports and behavior. Both Debug|x86 builds passed with 0 errors.
+- Batch GBU continuation: audited 40 LoginServer `playerS` English session, hand-off, combat-thread, and packet-state members over unchanged Chinese backing fields; added missing Vietnamese business comments without changing protocol layout. Both Debug|x86 builds passed with 0 errors.
+- Batch GBU continuation: audited 6 LoginServer `Player.cs` English packet handlers/builders and their Chinese `wrapper tương thích`; preserved opcode, packet length, payload layout, and Lua/API contracts. Both Debug|x86 builds passed with 0 errors.
+- Batch GBU continuation: added 6 English `playerS` session-state aliases (`SessionActivityTimer`, `AccountId`, `SessionStartTime`, `IsLoggedOut`, `CurrentServerIdentifier`, `CurrentWorldIdentifier`) over unchanged legacy backing fields. Collision audit and both Debug|x86 builds passed with 0 errors.
+- Batch GBU continuation: normalized 21 Chinese parameter names to English in GS `Connect.cs` hand-off wrappers `用户登陆` and `用户换线登陆`; preserved command names, ordering, parsing, and protocol payload. Both Debug|x86 builds passed with 0 errors.
+- Batch GBU continuation: normalized remaining Chinese wrapper parameters in GS `Connect.cs` kick/shout commands to English; preserved command names and protocol behavior. Both Debug|x86 builds passed with 0 errors.
+- Batch GBU continuation: introduced `NetState.IsServerSwitching` and migrated 3 GS hand-off callers from direct `换线中` access; preserved Chinese backing compatibility and protocol behavior. Both Debug|x86 builds passed with 0 errors.
+- Batch GBU continuation: added 8 English `NetState` connection-state aliases and migrated remaining GS `Connect.cs`/`Listener.cs` callers from direct Chinese state access. Preserved backing fields and protocol behavior; both Debug|x86 builds passed with 0 errors.
+- Batch GBU continuation: migrated remaining GS `Players.cs` authentication/handoff callers from direct Chinese `NetState` state to English aliases, including binding, online, version, bot, and cloud/offline flags. SQL, command strings, and packets unchanged; both builds passed with 0 errors.
+- Batch GBU continuation: migrated 12 GS Event/PVP offline-state caller conditions to English `NetState` aliases; preserved event rules, rewards, compatibility backing fields, and protocol behavior. Both Debug|x86 builds passed with 0 errors.
+- Batch GBU continuation: migrated 24 GS `UserList.cs` offline/bot/cloud display and management callers to English `NetState` aliases; preserved admin behavior and backing compatibility. Both Debug|x86 builds passed with 0 errors.
+- Batch GBU continuation: migrated 24 GS `World.cs`/`NpcClass.cs` offline, bot, cloud, broadcast, cleanup, and visibility callers to English aliases; preserved game/protocol behavior. Both Debug|x86 builds passed with 0 errors.
+- Batch GBU continuation: migrated 7 residual GS administrative/support callers in `Form1`, `全体跨线`, `SendItem`, and `HPHCreateItem` to English state aliases. Both Debug|x86 builds passed with 0 errors.
+- Batch GBU continuation: migrated 21 residual GS `Players.cs` authentication, hand-off, offline, bot, cloud, party, and PVP state accesses to English aliases; preserved SQL/command/packet behavior. Both Debug|x86 builds passed with 0 errors.
+- Batch GBU continuation: migrated 12 residual GS `frmRobot`, `PlayersBes`, and `FormUser组队` offline/bot/cloud accesses to English aliases; preserved robot/team/reward behavior. Both Debug|x86 builds passed with 0 errors.
+- Batch GBU continuation: migrated final 3 GS direct offline-state callers to English aliases; workspace-wide residual audit is clean for the tracked NetState flags. Both Debug|x86 builds passed with 0 errors.
+- Batch GBU continuation: normalized parameters in 8 shared `RxjhClass` account/log APIs to English while preserving Chinese method compatibility and exact SQL/schema behavior. Both Debug|x86 builds passed with 0 errors.
+- Batch GBU continuation: normalized parameters in 8 shared `RxjhClass` guild APIs to English, retaining Chinese method compatibility and exact stored-procedure/SQL behavior. Both Debug|x86 builds passed with 0 errors.
+- Batch GBU continuation: normalized parameters in 8 warehouse and 3 daily-quest shared DB APIs, updating 5 GS named callsites; preserved Chinese methods and SQL/schema. Both Debug|x86 builds passed with 0 errors.
+- Batch GBU continuation: normalized parameters in 6 shared mail/marriage/character lookup APIs; preserved Chinese methods and exact SQL/table behavior. Both Debug|x86 builds passed with 0 errors.
+- Batch GBU continuation: normalized 32 parameters across 4 shared guild-honor update APIs, retaining Chinese methods and local mappings; SQL/stored procedures unchanged. Both Debug|x86 builds passed with 0 errors.
+- Batch GBU continuation: normalized 16 parameters across 2 shared honor-result APIs with local legacy mappings; preserved SQL/schema, stored procedures, and callers. Both Debug|x86 builds passed with 0 errors.
+- Batch GBU continuation: normalized 32 parameters across 4 shared honor-creation APIs with local mappings; preserved Chinese methods, stored procedures, SQL/schema, and callers. Both Debug|x86 builds passed with 0 errors.
+- Batch GBU continuation: normalized parameters across 8 shared honor lookup and mentor/apprentice APIs; preserved Chinese methods and exact SQL/table behavior. Both Debug|x86 builds passed with 0 errors.
+- Batch GBV: added 5 English canonical guild-alliance siege DB APIs with Vietnamese business-purpose comments, retained Chinese compatibility wrappers, and migrated the main World caller. SQL/schema/columns and protocol behavior unchanged; GS and LoginServer Debug|x86 builds passed with 0 errors.
+- Batch GBW in progress: converted 7 `RxjhClass` consignment DB operations to English canonical methods with Vietnamese comments and one-way Chinese compatibility wrappers. Fixed a parameter-reference compile issue; paired GS/LoginServer Debug|x86 builds now pass with 0 errors.
+- Batch GBW completed: migrated the primary `Players.cs` consignment callers to `ConsignDiamonds`, `UpdateConsignmentType`, `UpdateConsignmentTime`, `GetConsignedItem`, and `CancelConsignment`; legacy Chinese callsites audit is clean. Wrapper/comment/recursion audit passed and paired Debug|x86 builds pass with 0 errors.
+- Trade safety audit: fixed self-recursion in `HandleTradeItemPlacement`, `HandleTradePacket`, and `AddTradeCompletionItem` by routing to the existing Chinese handlers; packet bytes and opcodes unchanged. Paired builds pass with 0 errors; Core extraction remains in the active trade batch.
+- Trade Core continuation: extracted `交易放东西` and `交易大类` bodies behind private English Core methods; English public entrypoints now call Core and Chinese names are explicit `wrapper tương thích`. No packet behavior changed; paired builds pass with 0 errors.
+- Batch GBX in progress: added English trade request/accept/cancel entrypoints with Vietnamese business comments and migrated 8 internal dispatch callers; Chinese handlers remain compatibility-preserving behavior sources pending Core extraction. Caller/collision audit and paired Debug|x86 builds pass with 0 errors.
+- Trade Core continuation: extracted `AcceptTradeRequestCore`, `HandleOpponentTradeCancellationCore`, and `HandleSelfTradeCancellationCore`; Chinese methods are now one-way `wrapper tương thích`, internal callers use English, and paired builds pass with 0 errors.
+- Trade/item safety audit: fixed self-recursion in `AddItem` and marked `增加物品` as a compatibility-preserved implementation during Core extraction. Packet behavior unchanged; paired builds pass with 0 errors.
+- Item overload audit: fixed self-recursion in the 13-argument `AddItemWithAttributes`; verified the separate 14-argument overload and both paired builds pass with 0 errors.
+- Trade Core continuation: moved the close-trade packet body to `CloseTradeWindowCore`, migrated the English path, and retained `关闭交易窗口` as a one-way `wrapper tương thích`; paired builds pass with 0 errors.
+- Item/warehouse safety audit: fixed recursion in `HandleBuySellPacket`, `ProcessWarehouseItemOperation`, four warehouse initializers, `RemoveItem`, and `ReduceItemAttributeQuantity`; Chinese handlers marked compatibility-preserved. Recursion scan and paired builds pass with 0 errors.
+- Cross-server contract audit: compared LoginServer session/server-switch/kick English APIs with GS connection callers; no direct mismatch found, and paired Debug|x86 builds pass with 0 errors.
+- LoginServer broadcast pass: normalized four Chinese wrapper parameter sets (`发送传音消息`, `发送帮派消息`, `发送同盟消息`, `发送活动消息`) to English; wrapper direction, command strings, and paired builds remain valid with 0 errors.
+- GS network pass: introduced `NetState.SendPacket` as the English canonical packet sender and retained `SendPak` as `wrapper tương thích`; collision audit and paired Debug|x86 builds pass with 0 errors.
+- GS network continuation: added `SendMultiPacket` and `SendSinglePacket` with Vietnamese business comments; Chinese send methods remain compatibility-preserved and paired builds pass with 0 errors.
+- GS network framing pass: English `SendMultiPacketEncrypted` and `SendSinglePacketFramed` now own the unchanged framing logic; stale-variable compile errors were fixed, reference audit passed, and paired builds pass with 0 errors.
+- GS caller pass: migrated 6 `NpcClass.cs` packet-send callers to `SendPacket`; workspace audit reports 135 legacy `SendPak` callsites remaining, including 32 in `PlayersBes.cs`. Paired builds pass with 0 errors.
+- GS caller batch complete: migrated all 32 `PlayersBes.cs` packet-send callers; `PlayersBes`/`NpcClass` legacy caller audit is clean, workspace counts are 38 English versus 103 legacy calls, and paired builds pass with 0 errors.
+- GS caller continuation: migrated 2 siege-system and 1 item-send caller to `SendPacket`; packet IDs unchanged, counts are 41 English versus 100 legacy calls, and paired builds pass with 0 errors.
+- GS caller batch: migrated 20 `Players.cs` callers to `SendPacket`; audit confirms unchanged packet IDs/world IDs, counts are 61 English versus 80 legacy `Players.cs` calls, and paired builds pass with 0 errors.
+- GS caller batch continuation: migrated another 20 `Players.cs` callers to `SendPacket`; counts are now 40 English versus 60 legacy calls in that file, packet IDs unchanged, and paired builds pass with 0 errors.
+- GS caller batch continuation: migrated another 20 `Players.cs` callers; counts are now 60 English versus 40 legacy calls in that file, packet IDs unchanged, and paired builds pass with 0 errors.
+- GS caller batch continuation: migrated another 20 `Players.cs` callers; counts are now 80 English versus 20 legacy calls in that file, packet IDs unchanged, and paired builds pass with 0 errors.
+- GS caller batch complete: migrated the final 20 `Players.cs` callers; workspace audit reports 141 `SendPacket` callers and zero legacy `SendPak` callers outside the compatibility declaration. Paired builds pass with 0 errors.
+- Mission wrapper batch: normalized 19 promotion/pet-promotion wrapper parameter sets in `MissionClass.cs`; Chinese method names and Lua compatibility remain unchanged, and paired builds pass with 0 errors.
+- NPC wrapper batch: normalized 20 broadcast/combat wrapper parameter sets in `NpcClass.cs`; fixed one named-argument mismatch, verified static/instance overloads, and paired builds pass with 0 errors.
+- ScriptClass wrapper batch: normalized 20 quest/item/stat/inventory/skill/class-transfer wrapper parameter sets to English names, kept Vietnamese business comments and Chinese compatibility exports, and paired GS/LoginServer Debug|x86 builds returned exit 0.
+- LoginServer wrapper batch: normalized 20 auth/selection/combat/hand-off/DB/send parameter sets to English names; packet payloads, lengths, commands, SQL and compatibility exports were unchanged. Correct paired Debug|x86 builds returned `LOGIN_EXIT=0` and `GS_EXIT=0`.
+- LoginServer follow-up: normalized five auxiliary wrapper parameter sets for announcement, timeout, text-send and framed-send; audit found no recursion/collision and paired builds returned `LOGIN_EXIT=0`, `GS_EXIT=0`.
+- ScriptClass continuation: normalized English variables in eight related inventory/skill/state methods; Chinese/Lua exports and gameplay operations stayed unchanged, paired GS/LoginServer Debug|x86 builds returned exit 0.
+- ScriptClass continuation 2: normalized 10 qigong/inventory/quest/player lookup methods, preserved Chinese/Lua compatibility and unchanged operations; paired builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- ScriptClass batch continuation complete: normalized 22 related method variable sets across qigong/inventory/quest/item/player paths; eight remaining Chinese-parameter declarations were isolated for the next batch, with paired builds `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- ScriptClass residual batch: normalized eight item-attribute lookup declarations to English `itemId`; Lua/export/item behavior unchanged, paired GS/LoginServer Debug|x86 builds returned exit 0.
+- ScriptClass status/quest/skill batch: normalized 10 related method variable sets, preserved Chinese/Lua compatibility and operations, corrected one transient compile collision, and paired builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- ScriptClass player-stat continuation: normalized 8 experience, martial-merit, sex, and character-name declarations; callbacks and behavior unchanged, paired builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- ScriptClass player-stat batch: normalized 10 qigong, money, level, job, and alignment canonical/Core methods; Lua callbacks and behavior unchanged, paired builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- NpcClass combat/broadcast continuation: normalized 9 wrapper parameter sets and corrected one named-argument caller; no packet/protocol change, paired builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- PlayersBes message/broadcast batch: normalized 10 related message and nearby-broadcast parameter sets; corrected two context-specific log-variable references found by build, with payloads and overloads unchanged. Paired builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- PlayersBes pet follow-up: normalized local pet-data variables across both `SendPetData` overloads; SQL and packet layout unchanged, paired builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- PlayersBes wrapper continuation: normalized five residual player/item/rose/pet variables; no protocol or export changes, paired builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS status-model continuation: normalized five status-effect and attack-confirmation wrapper parameter sets; overloads and behavior unchanged, paired builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS status-model constructor continuation: normalized three `LoaiTrangThaiThem` overloads to English parameters; timer behavior and overloads unchanged, paired builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS abnormal-status constructor batch: normalized five player/NPC status constructors to English parameters; timer/status behavior unchanged, paired builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS status/skill continuation: normalized one Goddess-status constructor and two skill wrappers; damage/skill behavior and compatibility exports unchanged, paired builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS status/attack/trade model batch: normalized four constructors and one `Players.cs` named caller; model behavior and compatibility unchanged, paired builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS item-model continuation: normalized four `LoaiVatPham` canonical/wrapper parameter sets; buffer offsets, attributes and compatibility unchanged, paired builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS item-model constructor batch: normalized five item/item-drop constructors to English parameters; serialization and flags unchanged, paired builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS drop-model continuation: normalized four boss/elite drop methods to English map/monster variables; conditions and exports unchanged, paired builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS Players quest batch: normalized 10 quest stage/prompt/item/data methods and wrappers; restored one required local legacy bridge found by compiler, with quest opcodes/data unchanged. Paired builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS quest cleanup: removed the scoped Chinese local bridge from `SetQuestDataData`; residual audit is clean and paired builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS quest wrapper comment audit: added adjacent Vietnamese compatibility comments to 9 Chinese quest wrappers; no runtime/protocol changes, paired builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS item caller continuation: migrated six `RWSXB.cs` item-display property accesses to English aliases; payload/output behavior unchanged, paired builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS item display batch: migrated 24 repeated accesses in `RWSXB.cs` handlers `button6_Click` through `button14_Click` to English item aliases; scoped Chinese-property residual is zero, paired Debug|x86 builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS item caller batch: migrated 21 `PlayersBes.cs` `Get物品ID` accesses to `ItemId` across bag/warehouse/equipment flows; scoped residual zero, paired Debug|x86 builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS equipment validation batch: migrated 25 `PlayersBes.cs` item-ID callers in equipment/PVP and warehouse comparison flows to `ItemId`; scoped residual zero, paired Debug|x86 builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS packet-state item batch: migrated 20 `PlayersBes.cs` item-ID accesses to `ItemId` across equipment selection, HP/MP calculations, and packet-state paths; packet write ordering/opcodes/payload unchanged, paired builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS item bind/unbind continuation: migrated 6 `RWSXB.cs` `Get物品数量` getter callers to `ItemQuantity`; raw byte serialization and bind/unbind behavior unchanged, paired builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS item-consumption continuation: migrated 8 `Players.cs` item-ID/quantity callers in the experience-item consumption flow to `ItemId`/`ItemQuantity`; scoped residual zero, paired builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS sale-flow continuation: migrated 8 `Players.cs` item quantity/global-ID getter callers in the sale flow to English aliases; scoped residual zero, payload parameters unchanged, paired builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS equipment-set continuation: migrated 7 `Players.cs` global-ID getter callers in equipment-set dispatch to `GlobalItemId`; scoped audit found 2 remaining entries in the same region, paired builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS World broadcast parameter batch: normalized 3 canonical English method parameter sets in `World.cs`; scoped Chinese parameter residual zero, packet offsets/opcodes unchanged, paired Debug|x86 builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS World compatibility-parameter batch: normalized 5 Chinese wrapper parameter sets to English locals; wrapper names and canonical call direction preserved, paired Debug|x86 builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS NPC/faction parameter batch: normalized 2 canonical method parameter sets and 18 `AddNpc2` named callers; `一次性怪:` residual zero, Vietnamese business comment added for `AddNpc2`, paired Debug|x86 builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS NPC spawn parameter batch: normalized `AddNpc` parameters and added Vietnamese business comment; all named callers now use `isOneTimeMonster`, NPC registration/spawn behavior unchanged, paired Debug|x86 builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS NPC persistence parameter batch: normalized `SerNpc` parameters to `monsterId/mapId`; scoped compiler residual fixed, SQL/schema and persistence behavior unchanged, paired Debug|x86 builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS persistent NPC API batch: added canonical `SpawnPersistentNpc`, retained `SerNpc刷怪` as a one-way `wrapper tương thích`, and migrated `NPCADD.cs`; wrapper/caller audit passed and paired builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS user lookup caller batch: migrated 14 `World.检查玩家` user-ID callers to `FindPlayerByUserId`; Chinese wrapper retained, lookup semantics unchanged, paired Debug|x86 builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS world-ID lookup caller batch: migrated 20 `World.检查玩家世界ID` callers to `FindPlayerByWorldId`; wrapper retained and world-ID semantics unchanged, paired Debug|x86 builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS name lookup caller batch: migrated 20 `GMGJ.cs` name lookup callers to `FindPlayerByName`; 13 legacy calls remain in the form for next continuation, wrapper retained, paired builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS name lookup expansion batch: migrated 13 remaining `GMGJ.cs` calls and 20 `SendItem.cs` callers to `FindPlayerByName`; 4 `SendItem.cs` legacy calls remain, paired Debug|x86 builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS name lookup tools batch: migrated 20 `RWSXB.cs`, 1 `Form4.cs`, and 4 remaining `SendItem.cs` callers to `FindPlayerByName`; workspace residuals remain in other modules/wrapper declarations, paired builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS name lookup cleanup batch: remaining `RWSXB.cs` and final `SendItem.cs` callers now use `FindPlayerByName`; wrapper retained, paired Debug|x86 builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS gameplay name lookup batch: migrated 31 `Players.cs` callers to `FindPlayerByName`; one residual remains, wrapper retained, paired Debug|x86 builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS gameplay name lookup completion: cleared remaining `Players.cs` `World.检查玩家name` callers; file residual zero, wrapper retained, paired Debug|x86 builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS tool/game name lookup batch: migrated 21 executable callers to `FindPlayerByName`; two remaining references are comments only, paired Debug|x86 builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS world-ID cleanup batch: migrated 8 remaining executable callers to `FindPlayerByWorldId`; wrapper retained, paired Debug|x86 builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- LoginServer multi-login wrapper cleanup: normalized `查询多开数量` parameters to English locals; wrapper direction and multi-login semantics unchanged, paired Debug|x86 builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- LoginServer account-session UI batch: renamed `查数量` to `CountBoundAccountSessions` with adjacent Vietnamese business comment; residual old symbol zero, paired Debug|x86 builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- LoginServer timer handler batch: renamed 4 private `Elapsed` handlers across `Form1.cs` and `AtServerConnect.cs` to English names and added Vietnamese business-purpose comments immediately above each method; public/protocol APIs unchanged, old handler references zero, paired `Debug|x86` builds passed with `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- LoginServer player administration batch: renamed 23 private WinForms menu handlers across `Form1.cs`, `userlist.cs`, and `FormIpList.cs` to English names with adjacent Vietnamese business comments; direct event registrations synchronized, legacy callback references zero, paired `Debug|x86` builds passed with `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS account online-state batch: added documented canonical `SetAccountOnlineStatus`, migrated 28 callers in connection/admin/player/robot flows, retained `设置账号在线状态` as a one-way `wrapper tương thích`; SQL/schema and online-state behavior unchanged, paired `Debug|x86` builds passed with `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS locked-item owner batch: added documented `GetCharacterNameByItemTimeKey`, migrated 25 callers across `Players.cs`, `RWSXB.cs`, and `全服叠加数.cs`, retained `取得到人物名字` as a one-way `wrapper tương thích`; SQL/lock behavior unchanged, paired `Debug|x86` builds passed with `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS consumable usage batch: renamed the DB implementation to documented `RecordMedicineUsage`, migrated 111 GS callers, retained `药品记录` as a one-way `wrapper tương thích`; GameLog SQL/schema and feature behavior unchanged, paired `Debug|x86` builds passed with `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS treasure-shop logging batch: renamed the DB implementation to documented `RecordTreasureShopTransaction`, normalized parameters, migrated 36 external and 2 internal callers, retained `百宝记录` as a one-way `wrapper tương thích`; GameLog SQL/schema unchanged, paired `Debug|x86` builds passed with `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS item synthesis logging batch: renamed the DB implementation to documented `RecordItemSynthesis`, normalized eight parameters, migrated 35 callers, retained `合成记录` as a one-way `wrapper tương thích`; GameLog SQL/schema and synthesis behavior unchanged, paired `Debug|x86` builds passed with `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS equipment-set completion: migrated 12 additional `Players.cs` global-ID callers in remaining set-dispatch branches; region residual is zero, paired Debug|x86 builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS DB audit/recovery batch: normalized four canonical logging APIs to `RecordItemEvolution`, `RecordItemDuplication`, `RecordStuckAccountEvent`, and `RecordTreasureShopTransaction`; migrated executable GS callers while preserving Chinese wrappers and SQL table/schema/payload strings. Added/retained adjacent Vietnamese business-purpose comments for canonical methods and explicit `wrapper tương thích` comments for legacy methods. Wrapper direction and Chinese-caller residual audit passed; paired Debug|x86 builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- LoginServer connection/session caller batch: migrated 22 qualified `World` calls covering account state, inter-server messaging, server hand-off, login/logout, kick, disconnect, and player/server lookup to existing English canonical APIs. Chinese wrappers, command strings, serialization, and protocol payloads were preserved; wrapper/collision audit passed and paired Debug|x86 builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS auth/character handler canonical batch: normalized 20 English canonical handler identifiers across connection login, robot login, version/configuration, character-list create/delete/rename, hand-off, guild/trade request, rewards, and recharge ranking flows; preserved Chinese packet entry wrappers and packet bytes. Added Vietnamese business comments above renamed English declarations, audited overloads/recursion/collisions/callers, and intentionally left packet factory `SpParticipationxecords` deferred pending protocol map. Paired Debug|x86 builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS Extreme Arena packet-factory batch: normalized the selected 12 English factory identifiers for registration, revive status, exit reminder, podium, ranking list and participation records; updated callers while preserving opcode 346/790/323, framing, packet lengths, write order and payload bytes. Added Vietnamese business comments above canonical factory methods, audited caller/recursion/collision residuals, and paired Debug|x86 builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS Extreme Arena operation batch: normalized 10 malformed English operation handlers for revive, registration, exit, top-ranking and operation dispatch; all callers were synchronized and Vietnamese business comments added above declarations. Opcode constants 323/346/790, packet lengths and writes remained unchanged; residual/collision/recursion audit passed and paired Debug|x86 builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- Cross-server combat dispatch documentation batch: added Vietnamese business-purpose comments to 20 canonical English attack/login packet handlers across LoginServer `ATPlayerHandler.cs` and GS `Players.cs`; Chinese delegate/packet wrappers remain compatibility entrypoints. No packet bytes, opcodes, offsets, lengths or command strings changed; both Debug|x86 builds returned exit code 0.
+- GS packet parameter batch: normalized `封包数据`/`封包大小` identifiers to `packetData`/`packetLength` across the auth, guild, party, quest, craft and status packet-handler workflow. A compiler collision from pre-existing local names was corrected by removing only redundant self-assignment declarations; packet read/write operations, offsets, lengths and payloads remained unchanged. Comment/wrapper/caller/recursion audit passed and paired Debug|x86 builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS trade/guild parameter batch: normalized `包ID`, `人物的ID`, and `操作ID` to `packetId`, `targetPlayerId`, and `operationId` across trade, guild and crafting operation handlers/callers. Two redundant self-assignment collisions were removed with a minimal patch; Chinese wrappers, packet reads/writes, opcodes, offsets, SQL/schema and protocol strings were preserved. Residual and recursion audit passed; paired Debug|x86 builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS status/skill/title/trade parameter batch: normalized English and compatibility-wrapper parameters across 20 related methods to names such as `slot`, `duration`, `amount`, `amountType`, `serverId`, `medicineId`, `lockType`, and `securityCodeOperationId`. Scope was declaration-specific; Chinese wrappers, overloads, packet operations, SQL/schema and protocol values were preserved. Final collision/residual/recursion audit passed; paired Debug|x86 builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS gameplay handler naming batch: normalized 26 malformed English method identifiers across leveling rewards, rose/couple interactions, guild requests, honor ranking, experience/death recovery, crafting and robot workflows; synchronized callers and added adjacent Vietnamese business comments. Chinese wrappers and packet behavior were preserved; residual/collision/recursion audit passed and paired Debug|x86 builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS character/quest handler naming batch: normalized 12 malformed English identifiers for quest condition/reward, character rename/list/relog, emote transfer and range-check workflows; synchronized callers and added Vietnamese business comments. Chinese wrappers, packet data and protocol contracts were preserved; residual/collision/recursion audit passed and paired Debug|x86 builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS faction/expedition/NPC/pet parameter batch: normalized 21 related English-method parameters covering packet analysis, faction-war messages, expedition results, NPC combat/drop and pet/item attribute calculations. Several substring collisions were repaired against actual member/type declarations; packet writes, SQL/schema, wrappers and protocol values were preserved. Residual/collision/overload/recursion audit passed and paired Debug|x86 builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS World/NPC/faction naming batch: normalized 34 malformed English method identifiers across world initialization/reward/exchange, faction-war records, expedition rewards, NPC revive/removal/combat and rose notices; synchronized all workspace callers and added Vietnamese business comments. Legacy wrappers and protocol/database contracts were preserved; residual/collision/recursion audit passed and paired Debug|x86 builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS-LS connection/event continuation batch: normalized 21 malformed English identifiers across receive/dispatch and packet reader flow, expedition timers/team operations, wedding timeout/rewards, bleeding effects, crafting recipes and accessory recovery; synchronized callers and added adjacent Vietnamese business comments. Chinese compatibility wrappers, packet/protocol/database/Lua contracts were preserved; selected residual audit passed and paired Debug|x86 builds returned `GS_EXIT=0`, `LOGIN_EXIT=0`.
+- GS residual utility/state batch: normalized 22 malformed English identifiers across ranking, faction filtering, CRC, robot/form, cryptographic, crafting, skill, range, lock, NPC, Qi Gong/pet and rose workflows; callers synchronized and both Debug|x86 builds passed.
+- LoginServer session/UI state batch: normalized 20 private Chinese fields for attack threads, connection timers and administration menu state; all same-file callers were synchronized after collision audit. Public Chinese properties and UI text remained intact; paired `Debug|x86` builds passed.
+- LoginServer session backing-field batch: normalized 20 private Chinese backing fields in `playerS.cs` for server hand-off, switching, offline training, profession/talisman state and attack threads. Public Chinese properties remained compatibility surfaces; paired `Debug|x86` builds returned `LS_EXIT=0`, `GS_EXIT=0`.
+- LoginServer World-state alias batch: added 20 English canonical properties for shout, region/IP restrictions, socket policy and multi-login configuration while retaining Chinese fields as compatibility surfaces. Configuration keys and protocol values were unchanged; paired `Debug|x86` builds passed.
+- GS Demon Palace compatibility batch: added 20 English canonical entrypoints for occupation data, gate enhancement, alliance management, siege registration, buffs and siege notices in `天魔神宫.cs`. Existing Chinese entrypoints remain compatibility routes; packet bytes, offsets, lengths, SQL and protocol strings were unchanged. Recursion/overload audit passed and paired `Debug|x86` builds passed.
+- GS Players state-alias batch: added 20 English canonical properties for gold-save, quickbar, guild emblems, movement/skill state, shop/trade/warehouse state, party, ascension and rose-title state. Chinese fields remain compatibility surfaces; paired `Debug|x86` builds passed.
+- GS Players combat-state alias batch: added 20 English canonical properties for security, movement distance, combat triggers, soul attributes, critical strike, equipment defense, damage reduction and title medicine state. Chinese fields remain compatibility surfaces; read-only semantics were preserved and paired `Debug|x86` builds passed.
+- GS Players status/inventory entrypoint batch: added 20 English canonical methods for effect-state checks, package/inventory slot lookup and equipment charm checks. Existing Chinese methods remain compatibility routes; packet/data behavior was unchanged and paired `Debug|x86` builds passed.
+- GS Players calculation/query entrypoint batch: added 20 English canonical methods for Qi Gong bonuses, equipment checks, four-deity calculations, honor/martial-merit queries, character data and player prompts. Existing Chinese methods remain compatibility routes; paired `Debug|x86` builds passed.
+- GS Players item/account batch: added 20 non-conflicting English canonical methods for account bans, duplicate/item validation, recharge records, guild/equipment/pet calculations, currency audits and martial-merit adjustment. Existing Chinese methods remain compatibility routes; one pre-existing `UpdateCoupleSystem` collision was removed; paired `Debug|x86` builds passed.
+- GS World expedition/BOSS state batch: added 20 English canonical properties for expedition size/duration, auto-save and offline hunting, robot shops, occupation state and outdoor BOSS timing. Chinese fields remain compatibility surfaces; paired `Debug|x86` builds passed.
+- GS World siege/world-BOSS state batch: added 20 English canonical properties for outdoor/siege/world-BOSS schedule, timing, enable flags, runtime state, map and coordinates. Chinese fields remain compatibility surfaces; packet/protocol/database contracts were preserved and paired `Debug|x86` builds passed.
+- GS World reward/trade-policy state batch: added 20 English canonical properties for lucky rewards, port synchronization, gameplay protection and trade/shop level policies. Original fields remain compatibility surfaces; paired `Debug|x86` builds passed without protocol or packet changes.
+- GS World gameplay-policy state batch: added 20 English canonical properties for activity, anti-cheat/attack limits, guild-war halls, administrator commands, weekend merit, PK drops and snow scenes. Chinese fields remain compatibility surfaces; paired `Debug|x86` builds passed.
+- GS World merit/event configuration batch: added 20 English canonical properties for promotion merit caps, quest compensation, voice event and lucky-player scheduling/messages. Original fields remain compatibility surfaces; paired `Debug|x86` builds passed.
+- GS World experience/PK configuration batch: added 20 English canonical properties for level-based experience multipliers, custom experience and timed/weekend PK maps. Original fields remain compatibility surfaces; paired `Debug|x86` builds passed.
+- GS World runtime/event configuration batch: added 20 English canonical properties for auto-save, offline hunting, dummy shops, event timestamps, occupation names and global event states. Original Chinese fields remain compatibility surfaces; Vietnamese business-purpose comments were added and paired `Debug|x86` builds passed.
+- GS MissionClass documentation batch: added Vietnamese business-purpose comments immediately above 20 English canonical mission/promotion methods covering character and pet promotion stages, mission packet dispatch and mission-stage updates. Chinese entrypoints remain `wrapper tương thích`; paired `Debug|x86` builds passed.
+- GS NpcClass documentation batch: added Vietnamese business-purpose comments immediately above 20 English canonical NPC health, effect, target-list, range, spawn/despawn and disposal methods. Packet layout and Chinese compatibility routes remain unchanged; paired `Debug|x86` builds passed.
+- GS NpcClass combat/drop batch: added Vietnamese business-purpose comments immediately above 20 English canonical methods for area targeting, NPC visibility updates, movement/attack broadcasts, death drops, rewards and combat effects. Packet contracts and Chinese compatibility routes remain unchanged; paired `Debug|x86` builds passed.
+- GS NpcClass reward/status batch: added Vietnamese business-purpose comments immediately above 20 English canonical methods for death data, reward/drop processing, abnormal status, range checks and area broadcasts. Packet contracts and Chinese compatibility routes remain unchanged; paired `Debug|x86` builds passed.
+- GS Players session/combat batch: added Vietnamese business-purpose comments immediately above 20 English canonical methods for position packets, auto-attack, inventory deletion, login/PK state, item prompts, logout and status cleanup. Packet contracts and Chinese compatibility routes remain unchanged; paired `Debug|x86` builds passed.
+- GS Players packet/party batch: added Vietnamese business-purpose comments immediately above 20 English canonical methods for nearby broadcasts, leveling rewards, cash-shop currency, heartbeat/encryption, ID verification, packet dispatch and party marker/search/join flows. Chinese wrappers remain compatibility routes; paired `Debug|x86` builds passed.
+- GS Players party/rose/warehouse batch: added Vietnamese business-purpose comments immediately above 20 English canonical methods for party search/join/dialog, rose gifts, warehouse actions, faction property/honor distribution, medicine checks and training-ground movement. Chinese wrappers remain compatibility routes; paired `Debug|x86` builds passed.
+- GS Players equipment/honor/skill batch: added Vietnamese business-purpose comments immediately above 20 English canonical methods for auxiliary equipment switching, honor-hall/ranking packets, script item operations, item checks and sixth-to-tenth promotion skill books. Chinese wrappers remain compatibility routes; paired `Debug|x86` builds passed.
+- GS Players skill/task batch: added Vietnamese business-purpose comments immediately above 20 English canonical methods for tenth-to-twelfth/fourth promotion skill books, counter-Qigong, quest/task packets, abandoned-item cleanup, special requirements, task rewards and quest server switching. Chinese wrappers remain compatibility routes; paired `Debug|x86` builds passed.
+- GS Players quest/event batch: added Vietnamese business-purpose comments immediately above 20 English canonical methods for task hand-off, Jianghu/underground exchanges, seasonal and pet rewards, hero weapon, faction-honor exchange, daily tasks, Wuhuang coins and mentor tasks. Chinese wrappers remain compatibility routes; paired `Debug|x86` builds passed.
+- GS Players quest/couple/crafting batch: added Vietnamese business-purpose comments immediately above 20 English canonical methods for quest items/data, couple prompts/requests, ceremony checks, special pills and crafting-skill deletion. Chinese wrappers remain compatibility routes; overload and paired `Debug|x86` builds passed.
+- GS Players crafting/event/pet batch: added Vietnamese business-purpose comments immediately above 20 English canonical methods for crafting creation/quantity/skills, stealth, group voice, alchemy, herb gathering, titles, name style, packet modification and pet-status cleanup. Chinese wrappers remain compatibility routes; paired `Debug|x86` builds passed.
+- GS Players pet/recharge batch: added Vietnamese business-purpose comments immediately above 20 English canonical methods for pet summon/naming/actions, pet HP/MP, bonuses, experience, skills, weight, combat stats, level-up notices and recharge rankings. Chinese wrappers remain compatibility routes; paired `Debug|x86` builds passed.
+- GS Players guild-war batch: added Vietnamese business-purpose comments immediately above 20 English canonical methods for guild-war preparation/start, artifact/cape effects, countdown/score updates, guild uniform and badge request/query flows. Chinese wrappers remain compatibility routes; paired `Debug|x86` builds passed.
+- GS Players guild/talisman batch: added Vietnamese business-purpose comments immediately above 20 English canonical methods for guild announcements/query, hair appearance, earth-talisman save/delete/use, saved positions and experience-penalty recovery. Chinese wrappers remain compatibility routes; paired `Debug|x86` builds passed.
+- GS Players party/chat/store batch: added Vietnamese business-purpose comments immediately above 20 English canonical methods for party teleport/leave/leadership, prompts/cancel/invite, chat command parsing, shout/emote handling and store entry. Chinese wrappers remain compatibility routes; paired `Debug|x86` builds passed.
+- GS Players robot/hand-off/trade batch: added Vietnamese business-purpose comments immediately above 20 English canonical methods for robot login/AFK/combat/shop, connection login, server-switch hand-off/confirmation/state checks and trade-window closure. Chinese wrappers remain compatibility routes; paired `Debug|x86` builds passed.
+- GS Players character lifecycle batch: added Vietnamese business-purpose comments immediately above 20 English canonical methods for deletion validation, character creation/rename, rename-talisman flow, promotion weapons/outfits/equipment/alignment and seasonal-pet rewards. Chinese wrappers remain compatibility routes; paired `Debug|x86` builds passed.
+- GS Players time/title/hand-off batch: added Vietnamese business-purpose comments immediately above 20 English canonical methods for server-time/scene, movement mode, pet count, timed/title medicine, battle title, hand-off configuration, guild members and honor updates. Chinese wrappers remain compatibility routes; paired `Debug|x86` builds passed.
+- GS Players trade/warehouse/item batch: added Vietnamese business-purpose comments immediately above 20 English canonical methods for trade requests/cancellation, buy-sell, login-IP lookup, warehouse operations, warehouse initialization, item insertion, trade completion, medicine and health/mana updates. Chinese wrappers remain compatibility routes; paired `Debug|x86` builds passed.
+- GS Players skill/emote/PVP batch: added Vietnamese business-purpose comments immediately above 20 English canonical methods for emotes, PVP toggle, character death/class/glow, range checks, class skills, crafting prompts, client operations and server-switch movement. Chinese wrappers remain compatibility routes; paired `Debug|x86` builds passed.
+- GS ScriptClass player/item query batch: added Vietnamese business-purpose comments immediately above 20 English canonical methods for script URL configuration, world-item requirements, player experience and martial-merit reads/writes. Lua exports, Chinese registration and data contracts remain unchanged; paired `Debug|x86` builds passed.
+- GS ScriptClass player-stat batch: added Vietnamese business-purpose comments immediately above 20 English canonical methods for player sex/name, Qigong, money, level/job/promotion, quest-item removal, base-data and HP/MP/SP updates. Script APIs and Chinese registration remain unchanged; paired `Debug|x86` builds passed.
+- GS ScriptClass inventory/status batch: added Vietnamese business-purpose comments immediately above 20 English canonical methods for quest-item checks, item status, premium/membership/level updates, equipment initialization, stat synchronization and inventory-slot queries. Script APIs and Chinese registration remain unchanged; paired `Debug|x86` builds passed.
+- GS ScriptClass inventory/task API batch: documented 13 English inventory/task/player API methods and added 7 non-exported English aliases for promotion skill books, quest prompt, attributed item insertion and task-stage lookup. Chinese/Lua exports remain unchanged; paired `Debug|x86` builds passed.
+- GS LoaiVatPham item-core batch: added Vietnamese business-purpose comments immediately above 20 English canonical methods for item gender/Qigong, byte serialization, IDs, quantity, type, position, weight, name, pet attributes and new-item creation. Chinese bridges and data contracts remain unchanged; paired `Debug|x86` builds passed.
+- GS Expedition team batch: added Vietnamese business-purpose comments immediately above 20 English canonical methods for expedition team creation, management, rejoin/entry, rally, leader assignment, member removal, team panels, listing, joining, participation cancellation and mercenary hall flows. Packet contracts and Chinese/Lua surfaces remain unchanged; paired `Debug|x86` builds passed.
+- GS Expedition/faction-war system batch: added Vietnamese business-purpose comments immediately above 20 English canonical methods for expedition timers/rewards/boss cleanup/notices and faction-war packet analysis/start/score/record/PK/notice flows. Packet contracts and Chinese/Lua surfaces remain unchanged; paired `Debug|x86` builds passed.
+- GS Faction-war/timer batch: added Vietnamese business-purpose comments immediately above 20 English canonical methods for remaining faction-war notices plus timer pooling, priority changes, scheduling, slicing and delayed callbacks. Scheduler, packet contracts and Chinese/Lua surfaces remain unchanged; paired `Debug|x86` builds passed.
+- GS World communication/ranking batch: added Vietnamese business-purpose comments immediately above 20 English canonical methods for expedition rewards, ranking refresh, player lookup, system notices, shout/voice/alliance chat, faction packets and party registration. Message strings and packet contracts remain unchanged; paired `Debug|x86` builds passed.
+- GS World event lifecycle/PvP batch: added Vietnamese business-purpose comments immediately above 20 English methods covering map-PK/faction notices, weekday scheduling and boss, faction-war, PvP, tournament, siege and seasonal event starters. Event identifiers, packet contracts and Chinese/Lua surfaces remain unchanged; paired `Debug|x86` builds passed.
+- GS World configuration/data batch: added Vietnamese business-purpose comments immediately above 20 English methods for global notices, server configuration, faction-battle settings, database validation, safe zones, event cleanup, equipment and class-weapon data loading. Configuration/data contracts and Chinese/Lua surfaces remain unchanged; paired `Debug|x86` builds passed.
+- LoginServer connection/AT batch: added Vietnamese business-purpose comments to 20+ English connection, listener, send-completion, account-service and AT attack-dispatch methods. Socket framing, encryption, server commands, packet contracts and Chinese wrappers remain unchanged; paired `Debug|x86` builds passed.
+- LoginServer World compatibility batch: audited 24 Chinese World compatibility methods, added missing `wrapper tương thích` comments for port-change bridges, and renamed one local Chinese shout variable to `shoutEntry`. Wrapper signatures, command strings and packet contracts remain unchanged; paired `Debug|x86` builds passed.
+- LoginServer Player auth/hand-off batch: audited the English packet dispatcher, authentication, version/server selection, list builders and session hand-off timeout methods; renamed local `解地区` to `unbannedRegion`. Packet contracts, command strings and Chinese wrappers remain unchanged; paired `Debug|x86` builds passed.
+- LoginServer player-session state batch: documented English aliases for switching packet/state, identity, offline mode, server/world, profession, gold talisman and connection state while retaining Chinese backing properties. Alias direction and compatibility surfaces were audited; paired `Debug|x86` builds passed.
+- LoginServer player combat-thread batch: audited English physical/magic player/monster thread aliases and hand-off callbacks; renamed private backing fields `userid`/`username` to `userId`/`userName`. Public Chinese properties, delegate bindings and packet contracts remain unchanged; paired `Debug|x86` builds passed.
+- GS connection alignment batch: renamed private connection timer/callback `自动连接`/`自动连接事件` to `autoConnectTimer`/`HandleAutomaticConnectionTimerElapsed`; public Chinese send/configuration wrappers remain intact. Socket framing and protocol contracts unchanged; paired `Debug|x86` builds passed.
+- GS/LoginServer recheck-session batch: cross-checked `复查用户登陆`; both sides execute English `RecheckUserLogins` while retaining Chinese wrappers, and added the missing GS wrapper comment. Command string and session payload remain unchanged; paired `Debug|x86` builds passed.
+- GS hand-off parameter batch: normalized `userid` to `userId` in `ApplyServerSwitchConfiguration` and the legacy `更新配置` bridge. Hand-off payload, commands and wrapper surface remain unchanged; paired `Debug|x86` builds passed.
+- GS character hand-off batch: promoted `xecheckUserLoginState` to English `CheckUserLoginState`, retained Chinese/legacy wrappers, renamed `x/y` parameters to `characterX/characterY`, and fixed stale internal references. Packet/protocol contracts remain unchanged; paired `Debug|x86` builds passed after compiler correction.
+- LoginServer SockClient helper batch: documented connection membership/address-validation helpers and normalized private parameter `ipaddress` to `ipAddress`. CC99 framing, dispatch, encryption and wrappers remain unchanged; paired `Debug|x86` builds passed.
+- LoginServer SockClient online-count batch: renamed private backing field `_最大在线` to `_maxOnlinePlayers`, preserving Chinese property and English alias. Connection/protocol surfaces remain unchanged; paired `Debug|x86` builds passed.
+- GS movement-limit batch: renamed private counter `yxsl` to `movementExceedCount` across increment/reset points. Movement limit, packet/protocol and public compatibility surfaces remain unchanged; paired `Debug|x86` builds passed.
+- GS mission-state batch: renamed private field `Mission` to `missionState` across construction, disposal and task dispatch while retaining legacy method `任务`. Packet/protocol and compatibility surfaces remain unchanged; paired `Debug|x86` builds passed.
+- GS login-state batch: renamed private flags `人物是否登陆`/`连接成功` to `characterLoggedIn`/`connectionEstablished` across login, hand-off, relog and disconnect paths. Public wrappers and packet contracts remain unchanged; paired `Debug|x86` builds passed.
+- GS event-preparation batch: renamed private deadline `预备时间` to `eventPreparationDeadline` across event initialization and expiry checks. Event timing and public/protocol surfaces remain unchanged; paired `Debug|x86` builds passed.
+- GS personal-shop batch: renamed private shop flag `元宝个人商店是否开通` to `personalShopEnabled` across shop checks and reset logic. Shop behavior and compatibility/protocol surfaces remain unchanged; paired `Debug|x86` builds passed.
+- GS pet-naming batch: renamed private fields `名包宠物类型`/`名包宠物id` to `petNamingItemType`/`petNamingItemId` across pet-name item selection and persistence. SQL text and protocol surfaces remain unchanged; paired `Debug|x86` builds passed.
+- GS summon-pet packet batch: renamed private fields `召宠packetData`/`召宠packetLength` to `summonPetPacketData`/`summonPetPacketLength` across receive/dispatch. Packet content and protocol surfaces remain unchanged; paired `Debug|x86` builds passed.
+- GS crafting/trade/warehouse timing batch: renamed four private timestamps to English names across anti-spam and delay checks. Timing thresholds and packet/protocol surfaces remain unchanged; paired `Debug|x86` builds passed.
+- GS login/switch timing batch: renamed private timestamps `登陆时间`/`换线登陆时间` to `loginTime`/`serverSwitchLoginTime` across all internal checks and writes. Thresholds and compatibility surfaces remain unchanged; paired `Debug|x86` builds passed.
+- GS meditation timing batch: renamed private cooldown timestamp `打坐恢复time` to `meditationRecoveryTime` across initialization, validation and reset. Recovery behavior and protocol surfaces remain unchanged; paired `Debug|x86` builds passed.
+- GS couple/letter timing batch: renamed private timestamps `情侣移动time`/`传书时间` to `coupleMovementTime`/`letterSendTime` across cooldown and throttling logic. Thresholds and external data members remain unchanged; paired `Debug|x86` builds passed.
+- GS movement timestamp batch: renamed private `移动时间` to `movementTimestamp` across movement interval, diagnostics and reset points. Movement formulas and packet/protocol surfaces remain unchanged; paired `Debug|x86` builds passed.
+- GS previous-coordinate batch: renamed private `上次坐标X`/`上次坐标Y` to `previousCoordinateX`/`previousCoordinateY` across movement checks, diagnostics, resets and packet serialization. Coordinate behavior and packet contracts remain unchanged; paired `Debug|x86` builds passed.
+- GS character-lifecycle documentation batch: added Vietnamese business-purpose comments above 20 English character, job-change, quest-item and character-list methods. Signatures, wrappers and packet/protocol contracts remain unchanged; paired `Debug|x86` builds passed.
+- GS time/pet/title/config documentation batch: added Vietnamese business-purpose comments above 20 English methods covering server time, pet count, timed title effects, expiry cleanup, hand-off configuration, guild loading and honor updates. Contracts remain unchanged; paired `Debug|x86` builds passed.
+- GS hand-off/movement/trade documentation batch: added Vietnamese business-purpose comments above 20 English methods covering server-switch config, character login/movement, honor/guild, teleport and trade lifecycle. Contracts remain unchanged; paired `Debug|x86` builds passed.
+- GS trade/shop/warehouse documentation batch: added Vietnamese business-purpose comments above 20 English methods covering trade lifecycle, buy/sell, warehouse transactions, initialization and inventory operations. Contracts remain unchanged; paired `Debug|x86` builds passed.
+- GS inventory/medicine/skill documentation batch: added Vietnamese business-purpose comments above 20 English methods covering buy/sell, warehouse, item add/remove, medicine, cycling, HP/MP and skill learning. Contracts remain unchanged; paired `Debug|x86` builds passed.
+- GS skill/emote/PvP/hand-off documentation batch: added Vietnamese business-purpose comments above 20 English methods covering skills, emotes, PvP, death/class changes, range checks, crafting prompts, client operations and server switching. Contracts remain unchanged; paired `Debug|x86` builds passed.
+- GS PvP/automation/client-operation documentation batch: added Vietnamese business-purpose comments above 20 English methods covering PvP, death/class, range, crafting prompts, client operations, server switching, automatic job/skill and item creation. Contracts remain unchanged; paired `Debug|x86` builds passed.
+- GS ScriptClass item/player-stat documentation batch: added Vietnamese business-purpose comments above 20 English methods for script paths, world-item properties, experience and martial-merit APIs. Lua exports, reflection, packet/protocol and SQL/schema remain unchanged; paired `Debug|x86` builds passed.
+- GS ScriptClass identity/progression documentation batch: added Vietnamese business-purpose comments above 20 English methods for player identity, Qigong, money, level/job/faction, quest items, base stats and HP/MP/SP. Lua/reflection and protocol surfaces remain unchanged; paired `Debug|x86` builds passed.
+- GS ScriptClass inventory/status documentation batch: added Vietnamese business-purpose comments above 20 English methods for HP/MP/SP, quest items, item status, premium/membership/level, inventory lookup, equipment and player-state synchronization. Lua/reflection and protocol surfaces remain unchanged; paired `Debug|x86` builds passed.
+- GS ScriptClass quest/inventory utility documentation batch: added Vietnamese business-purpose comments above 20 English methods for inventory slots, quest state/items, world-item lookup, player messaging, skills, announcements and promotion skill books. Contracts remain unchanged; paired `Debug|x86` builds passed.
+- LoginServer World session/broadcast documentation batch: added Vietnamese business-purpose comments above 20 English methods for banned accounts, connections, login queues, broadcasts, server switching, disposed sessions and logout. Contracts remain unchanged; paired `Debug|x86` builds passed.
+- LoginServer World query/disconnect batch: added Vietnamese business-purpose comments above 12 English lookup, kick, online-count, server-disconnect, restricted-user, recheck and offline-flag methods. Contracts remain unchanged; paired `Debug|x86` builds passed.
+- GS ScriptClass final utility batch: documented 5 remaining English aliases for promotion books, quest prompt data, attributed items and task stages. Chinese Lua/API targets and contracts remain unchanged; paired `Debug|x86` builds passed.
+- GS World configuration comment batch: standardized Vietnamese `Nghiệp vụ` comments above 20 English configuration loaders for server, combat, item, shop, NPC, map and reward data. Method bodies and compatibility/protocol surfaces remain unchanged; paired `Debug|x86` builds passed.
+- LoginServer network-state comment batch: standardized Vietnamese `Nghiệp vụ` comments above 20 methods in `NetState`, `Player` and `SockClient` covering packet/frame handling, world registration, socket lifecycle and GS hand-off. Compatibility wrappers and protocol contracts remain unchanged; paired `Debug|x86` builds passed.
+- GS wedding/LoginServer AT batch: standardized Vietnamese `Nghiệp vụ` comments above 20 English methods covering wedding lifecycle timers/rewards and AT physical/magic attack handlers. Packet payload/opcodes, wrappers and protocol contracts remain unchanged; paired `Debug|x86` builds passed.
+- LoginServer AT/GS battle-event batch: standardized Vietnamese `Nghiệp vụ` comments above 20 English methods for AT attack/frame dispatch, Blood War rounds and Ice Palace timers. Packet contracts, wrappers and SQL/schema remain unchanged; paired `Debug|x86` builds passed.
+- Protocol-safe identifier audit: reviewed remaining Chinese identifiers in LoginServer `SockClient`; retained all LS-GS command strings and payload text unchanged, and isolated only non-protocol internal identifiers for future renames. Paired `Debug|x86` builds remain passed.
+- LoginServer TcpServer transport batch: standardized Vietnamese `Nghiệp vụ` comments across 20 lifecycle, send, packet, file and disconnect/address API overloads. Native calls, signatures and protocol surfaces remain unchanged; paired `Debug|x86` builds passed.
+- LoginServer TcpServer native callback batch: standardized Vietnamese `Nghiệp vụ` comments across 20 additional state/query, callback, serialization and listener declarations. Native calls, wrappers and protocol surfaces remain unchanged; paired `Debug|x86` builds passed.
+- GS ConfigClass state batch: renamed 11 private Chinese backing fields to English while preserving all public Chinese properties as compatibility/API surfaces. Old-field audit passed and paired `Debug|x86` builds passed.
+- GS HcItimesClass state batch: renamed 13 private Chinese item/enhancement backing fields to English while preserving public Chinese properties and serialization behavior. One typo was caught and fixed by build; old-field audit passed and paired builds passed.
+- GS item/drop/trade model batch: renamed 21 private Chinese backing fields across item, drop, trade, medicine and abnormal-status models while preserving public properties and data contracts. Old-field audit passed; paired `Debug|x86` builds passed.
+- GS letter/sell/ground-item batch: renamed 14 private Chinese backing fields across personal-letter, item-sale and ground-item models while preserving public properties and contracts. Final old-field audit passed; paired `Debug|x86` builds passed.
+- GS medicine/skill/drop batch: renamed 8 private backing fields across medicine, skill, item-sale and drop models while preserving public Chinese properties. Remaining Drop references were corrected by the build gate; old-field audit and paired builds passed.
+- GS LoaiVatPham core state batch: renamed 8 private backing fields for binding, slot, bytes, attributes and defense while preserving public Chinese properties. Old-field audit passed; paired `Debug|x86` builds passed.
+- GS LoaiVatPham combat-attribute batch: renamed 10 private Chinese backing fields for combat, hidden stats, weight and accuracy/evasion while preserving public properties. Old-field audit passed; paired `Debug|x86` builds passed.
+- GS LoaiVatPham enhancement batch: renamed 10 private Chinese backing fields for Qigong, attack offsets, enhancement lock/bonus and attribute stage while preserving public properties. Old-field audit passed; paired `Debug|x86` builds passed.
+- GS LoaiVatPham item-attribute batch: renamed 10 private Chinese backing fields for stage, combat attributes, recovery, accuracy/evasion and monster damage while preserving public properties. Old-field audit passed; paired `Debug|x86` builds passed.
+- GS LoaiVatPham percentage/rage batch: renamed 10 private Chinese backing fields for percentage modifiers, accuracy/evasion, rage and Qigong bonuses while preserving public properties. Old-field audit passed; paired `Debug|x86` builds passed.
+- GS LoaiVatPham damage/bonus batch: renamed 10 private Chinese backing fields for damage, poison, enhancement, skill defense, money, experience and Qigong bonuses while preserving public properties. Old-field audit passed; paired `Debug|x86` builds passed.
+- GS combat/drop/trade model batch: renamed 12 private Chinese backing fields across PVP, attack broadcast, trade item and monster level models. Intentional public monster-level properties remain unchanged; paired `Debug|x86` builds passed.
+- GS attack-confirmation batch: renamed 6 private Chinese backing fields for character/skill attack state while preserving public properties and the compatibility initialization wrapper. Old-field audit passed; paired `Debug|x86` builds passed.
+- GS quest/status/NPC batch: renamed 11 private Chinese backing fields for status quantities, quest identity, open-item settings and NPC death/combat bonuses. Public properties and compatibility APIs remain unchanged; paired `Debug|x86` builds passed.
+- GS NpcClass death-bonus batch: renamed 2 remaining private Chinese backing fields for martial-merit and money bonuses while preserving public properties and NPC behavior. Old-field audit passed; paired `Debug|x86` builds passed.
+- GS challenge-map batch: renamed the private Chinese map-name backing field while preserving the public property and map/item data contract. Old-field audit passed; paired `Debug|x86` builds passed.
+- GS server-list/quest-data batch: renamed 9 private Chinese backing fields for server endpoint identity and quest requirements while preserving public properties and contracts. Old-field audit passed; paired `Debug|x86` builds passed.
+- GS shop/exchange batch: renamed 13 private Chinese backing fields for shop currencies and exchange reward/requirement state while preserving public properties and command values. Old-field audit passed; paired `Debug|x86` builds passed.
+- GS coordinate/safe-zone/martial-honor batch: renamed 16 private Chinese backing fields across map coordinates, safe zones and martial-honor bonuses. One getter assignment was corrected by the build gate; paired `Debug|x86` builds passed.
+- GS exchange-code batch: renamed 9 private Chinese backing fields for exchange-code identity, reward, usage and region state while preserving public properties and data contracts. Old-field audit passed; paired `Debug|x86` builds passed.
+- GS personal-shop batch: renamed 4 private Chinese backing fields for shop lifecycle and item collection while preserving public properties and behavior. Old-field audit passed; paired `Debug|x86` builds passed.
+- GS Qigong attribute batch I: renamed 10 private Chinese backing fields for blade/Han/Tan/sword/spear and monster-reflect attributes while preserving public properties and combat mapping. Old-field audit passed; paired `Debug|x86` builds passed.
+- GS Qigong attribute batch II: renamed 10 private Chinese backing fields for armor break, critical strike, core stability, shadow strike, flowing light and sword Qigong attributes while preserving public properties and combat mapping. Old-field audit passed; paired `Debug|x86` builds passed.
+- GS Qigong attribute batch III: renamed 10 private Chinese backing fields for sword, spear, fist, meteor, spirit armor and bow Qigong attributes while preserving public properties and combat mapping. Exact old-field and substring-collision audits passed; paired `Debug|x86` builds passed.
+- GS Qigong attribute batch IV: renamed 7 private Chinese backing fields for bow and doctor Qigong attributes while preserving public properties and combat mapping. Exact old-field audit passed; paired `Debug|x86` builds passed.
+- LoginServer combat handler batch: added adjacent Vietnamese business comments to 10 English physical/magic combat packet handlers; retained 10 Chinese compatibility wrappers and existing delegates/packet contracts. Wrapper recursion/collision/caller audit passed; paired `Debug|x86` builds passed.
+- LoginServer AT connection batch: added adjacent Vietnamese business-purpose comments to 20 AT connection, authentication listener, socket lifecycle and packet lookup methods; signatures and protocol behavior unchanged. Caller/overload/collision/recursion audit passed; paired `Debug|x86` builds passed.
+- LoginServer account database API batch: added adjacent Vietnamese business-purpose comments to 10 English account/IP/status/region APIs; Chinese wrappers and SQL/schema remained unchanged. Wrapper/caller/overload/collision/recursion audit passed; paired `Debug|x86` builds passed.
+- LoginServer World session batch: added adjacent Vietnamese business-purpose comments to 20 English client-operation, session, messaging, server-switch, login/logout, lookup and kick APIs; Chinese wrappers and contracts unchanged. Full audit passed; paired `Debug|x86` builds passed.
+- LoginServer Player comment normalization: normalized comments for 6 English authentication and server-list packet APIs, removing duplicates while preserving wrappers and packet contracts. Audit passed; paired `Debug|x86` builds passed.
+- GS World packet caller migration: moved 2 internal callers to the English `SendMultiPacket` API; payload/opcode/length and compatibility surface unchanged. Caller/collision/recursion audit passed; paired `Debug|x86` builds passed.
+- LoginServer/GS network documentation batch: added Vietnamese business-purpose comments to 20 English receive/send/framing/lifecycle methods in `WGSockClient` and `NetState`; Chinese wrappers and packet contracts unchanged. Full audit passed; paired `Debug|x86` builds passed.
+- GS Players packet caller migration I: migrated 2 gameplay callers to English `SendMultiPacket` with identical buffers and lengths; compatibility wrapper and packet contract unchanged. Audit passed; paired `Debug|x86` builds passed.
+- GS Players packet caller migration II: migrated 10 additional gameplay callers to English `SendMultiPacket`; identical buffers/lengths and compatibility wrapper preserved. Audit passed; paired `Debug|x86` builds passed.
+- GS Players packet caller migration III: migrated 10 additional gameplay callers to English `SendMultiPacket`; exact overload and remaining-caller audit passed. Paired `Debug|x86` builds passed.
+- GS Players packet caller migration IV: migrated 10 additional gameplay/trade callers to English `SendMultiPacket` with identical buffers and lengths; remaining legacy calls isolated. Paired `Debug|x86` builds passed.
+- GS Players packet caller migration V: migrated the final 12 `Players` gameplay/trade callers; exact audit reports zero Chinese `Send多包` callers in `Players.cs`, with 44 English callers. Paired `Debug|x86` builds passed.
+- GS PlayersBes packet caller migration I: migrated 13 gameplay/target-player callers to English `SendMultiPacket`; exact file audit reports zero Chinese callers and 13 English callers. Paired `Debug|x86` builds passed.
+- GS remaining multi-packet callers: migrated 4 final runtime callers in `Form1` and abnormal-status handlers; workspace audit now shows no runtime Chinese `Send多包` callers outside the compatibility definition/comment. Paired `Debug|x86` builds passed.
+- GS single-packet caller migration: migrated 2 callers to English `SendSinglePacket`/`SendSinglePacketFramed`; framing and packet contracts unchanged, with only compatibility definitions/comments remaining. Paired `Debug|x86` builds passed.
+- GS inter-server text caller migration: migrated 5 connection/event callers from `发送` to English `SendText`; command strings unchanged and no runtime `World.conn.发送` callers remain. Paired `Debug|x86` builds passed.
+- GS Connect documentation batch: added adjacent Vietnamese business-purpose comments to 20 English socket, hand-off, login, broadcast and kick APIs; wrappers and protocol contracts unchanged. Full audit passed; paired `Debug|x86` builds passed.
+- GS PlayersBes status/inventory documentation: added immediate Vietnamese business-purpose comments to 20 English status, inventory and equipment APIs; wrappers and contracts unchanged. Full audit passed; paired `Debug|x86` builds passed.
+- GS packet writer/reader documentation: added immediate Vietnamese business-purpose comments to 20 English serialization and parsing methods in `发包类` and `PacketReader`; byte layout and protocol behavior unchanged. Audit passed; paired `Debug|x86` builds passed.
+- GS ExtremeArena packet factory batch: added immediate Vietnamese business-purpose comments to 20 English registration/countdown/match/ranking packet methods; packet bytes and opcodes unchanged. Full audit passed; paired `Debug|x86` builds passed.
+- GS ExtremeArena/WebShop documentation batch: added immediate Vietnamese business-purpose comments to 20 English arena, WebShop and packet-writer APIs; packet contracts unchanged. Full audit passed; paired `Debug|x86` builds passed.
+- GS item-check batch: renamed 2 private Chinese backing fields for item identity/type while preserving public properties and data contract. Old-field audit passed; paired `Debug|x86` builds passed.
+- GS coordinate/status/player batch: renamed 8 private Chinese backing fields across villa coordinates, item recycle and player martial-honor/drop-rate state. One missing declaration was corrected by the build gate; old-field audit and paired builds passed.

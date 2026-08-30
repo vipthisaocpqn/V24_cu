@@ -1,0 +1,247 @@
+using System;
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
+
+namespace loginServer
+{
+	public class WGSockClient : IDisposable
+	{
+		public Socket clientSocket;
+
+		private RemoveWGClientDelegate removeFromTheServerList;
+
+		private byte[] dataReceive;
+
+		private bool disposed;
+
+		public IPAddress IP
+		{
+			get
+			{
+				try
+				{
+					return disposed ? null : ((IPEndPoint)clientSocket.RemoteEndPoint).Address;
+				}
+				catch
+				{
+					Dispose();
+				}
+				return null;
+			}
+		}
+
+		public WGSockClient(Socket from, RemoveWGClientDelegate rftsl)
+		{
+			dataReceive = new byte[102400];
+			disposed = false;
+			removeFromTheServerList = rftsl;
+			clientSocket = from;
+		}
+
+	// Đóng kết nối gateway và giải phóng socket client.
+	// Đóng và giải phóng kết nối gateway tới game server.
+	// Nghiệp vụ: giải phóng socket và trạng thái phiên GameServer.
+	public void Dispose()
+		{
+			if (!disposed)
+			{
+				disposed = true;
+				if (clientSocket != null)
+				{
+					clientSocket.Close();
+				}
+				clientSocket = null;
+				if (removeFromTheServerList != null)
+				{
+					removeFromTheServerList(this);
+				}
+			}
+		}
+
+	// Hoàn tất nhận dữ liệu bất đồng bộ từ gateway.
+	// Nhận frame dữ liệu bất đồng bộ từ game server.
+	// Nghiệp vụ: tiếp nhận dữ liệu bất đồng bộ từ GameServer.
+	public virtual void OnReceiveData(IAsyncResult ar)
+		{
+			try
+			{
+				if (disposed)
+				{
+					return;
+				}
+				int num = clientSocket.EndReceive(ar);
+				if (num <= 0)
+				{
+					Dispose();
+					return;
+				}
+				byte[] array = ProcessDataReceived(dataReceive, num);
+				if (array != null)
+				{
+					clientSocket.BeginSend(array, 0, array.Length, SocketFlags.None, OnSended, this);
+				}
+				else
+				{
+					clientSocket.BeginReceive(dataReceive, 0, dataReceive.Length, SocketFlags.None, OnReceiveData, this);
+				}
+			}
+			catch (Exception ex)
+			{
+				Console.WriteLine("{0}", ex.Message);
+				Dispose();
+			}
+		}
+
+	// Hoàn tất thao tác gửi dữ liệu tới gateway.
+	// Hoàn tất callback gửi dữ liệu gateway.
+	// Nghiệp vụ: hoàn tất gửi packet trên kết nối GameServer.
+	public void OnSended(IAsyncResult ar)
+		{
+			try
+			{
+				if (!disposed)
+				{
+					clientSocket.EndSend(ar);
+					clientSocket.BeginReceive((ar.AsyncState as WGSockClient).dataReceive, 0, (ar.AsyncState as WGSockClient).dataReceive.Length, SocketFlags.None, OnReceiveData, ar.AsyncState);
+				}
+			}
+			catch
+			{
+			}
+		}
+
+	// Hoàn tất thao tác gửi dữ liệu phụ tới gateway.
+	// Hoàn tất callback gửi dữ liệu phiên thứ hai của gateway.
+	// Nghiệp vụ: hoàn tất gửi dữ liệu dạng callback thứ hai.
+	public void OnSended2(IAsyncResult ar)
+		{
+			try
+			{
+				if (!disposed)
+				{
+					clientSocket.EndSend(ar);
+				}
+			}
+			catch (Exception)
+			{
+			}
+		}
+
+	// Phân tích dữ liệu nhận được trước khi điều phối command gateway.
+	// Chuẩn hóa dữ liệu nhận trước khi chuyển vào packet handler.
+	// Nghiệp vụ: giải mã và chuẩn hóa dữ liệu nhận từ GameServer.
+	public virtual byte[] ProcessDataReceived(byte[] data, int length)
+		{
+			return null;
+		}
+
+	// Điều phối frame gateway theo luồng xử lý dữ liệu thứ hai.
+	// Xử lý frame nhận thứ hai của gateway theo cơ chế tương thích.
+	// Nghiệp vụ: xử lý biến thể thứ hai của dữ liệu nhận liên server.
+	public virtual byte[] DataReceived2(byte[] data, int length)
+		{
+			return null;
+		}
+
+	// Gửi command text tới gateway qua kết nối hiện tại.
+	// Gửi command text đã framing tới game server.
+	// Nghiệp vụ: gửi lệnh text điều khiển tới GameServer.
+	public virtual void SendText(string str)
+		{
+			byte[] bytes = Encoding.Default.GetBytes(str);
+			SendFramedBytes(bytes, bytes.Length);
+		}
+
+		// Gửi frame nhị phân tới gateway LoginServer theo header độ dài hiện hữu.
+		// Nghiệp vụ: đóng khung và gửi packet bytes tới GameServer.
+		public virtual void SendFramedBytes(byte[] toSendBuff, int len)
+		{
+			try
+			{
+				byte[] array = new byte[len + 6];
+				array[0] = 170;
+				array[1] = 102;
+				Buffer.BlockCopy(BitConverter.GetBytes(len), 0, array, 2, 4);
+				Buffer.BlockCopy(toSendBuff, 0, array, 6, len);
+				clientSocket.BeginSend(array, 0, len + 6, SocketFlags.None, OnSended2, this);
+			}
+			catch (SocketException ex)
+			{
+				Form1.WriteLine(1, "帐号服务器 发送出错：" + ex.Message);
+			}
+			catch (Exception ex2)
+			{
+				Form1.WriteLine(1, "帐号服务器 发送出错：" + ex2.Message);
+			}
+		}
+
+		// wrapper tương thích cho caller legacy gửi frame gateway.
+		public virtual void 发送(byte[] packetData, int packetLength) => SendFramedBytes(packetData, packetLength);
+
+	// Gửi payload byte tới gateway theo độ dài chỉ định.
+	// Gửi payload nhị phân qua kết nối gateway tới game server.
+	// Nghiệp vụ: gửi buffer bytes theo kênh socket liên server.
+	public virtual void Send(byte[] toSendBuff, int len)
+		{
+			try
+			{
+				if (!disposed)
+				{
+					byte[] array = new byte[len];
+					Buffer.BlockCopy(toSendBuff, 0, array, 0, len);
+					clientSocket.BeginSend(array, 0, len, SocketFlags.None, OnSended2, this);
+				}
+			}
+			catch (Exception)
+			{
+			}
+		}
+
+	// Gửi payload ký tự tới gateway theo encoding hiện hữu.
+	// Nghiệp vụ: chuyển mảng ký tự thành dữ liệu và gửi qua socket.
+	public virtual void Send(char[] toSendBuff, int len)
+		{
+			try
+			{
+				if (!disposed)
+				{
+					byte[] array = new byte[len];
+					Buffer.BlockCopy(toSendBuff, 0, array, 0, len);
+					clientSocket.BeginSend(array, 0, len, SocketFlags.None, OnSended2, this);
+				}
+			}
+			catch (Exception)
+			{
+			}
+		}
+
+	// Gửi một đoạn payload byte tới gateway từ offset chỉ định.
+	// Nghiệp vụ: gửi một đoạn buffer với offset và độ dài chỉ định.
+	public virtual void Send(byte[] toSendBuff, int offset, int len)
+		{
+			try
+			{
+				if (!disposed)
+				{
+					byte[] array = new byte[len];
+					Buffer.BlockCopy(toSendBuff, offset, array, 0, len);
+					if (!disposed)
+					{
+						clientSocket.BeginSend(array, 0, len, SocketFlags.None, OnSended2, this);
+					}
+				}
+			}
+			catch (Exception)
+			{
+			}
+		}
+
+	// Bật trạng thái hoạt động của gateway client.
+	// Nghiệp vụ: khởi động nhận dữ liệu trên kết nối GameServer.
+	public void Start()
+		{
+			clientSocket.BeginReceive(dataReceive, 0, dataReceive.Length, SocketFlags.None, OnReceiveData, this);
+		}
+	}
+}

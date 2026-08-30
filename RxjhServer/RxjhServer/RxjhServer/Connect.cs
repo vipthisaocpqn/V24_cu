@@ -1,0 +1,991 @@
+using System;
+using System.Net;
+using System.Net.Sockets;
+using System.Text;
+using System.Threading;
+using System.Timers;
+using xxjhServer.DbClss;
+using xxjhServer.HelperTools;
+using xxjhServer.Network;
+
+namespace xxjhServer;
+
+public class Connect
+{
+	// wrapper tương thích cho gửi command text legacy.
+	public void 发送(string msg) => SendText(msg);
+	// wrapper tương thích cho cập nhật cấu hình hand-off legacy.
+	public void 更新配置(string userId, string date) => ApplyServerSwitchConfiguration(userId, date);
+	private System.Timers.Timer autoConnectTimer;
+
+	private Socket listenSocket;
+
+	private byte[] dataxeceive;
+
+	// Nghiệp vụ: khởi tạo kết nối GS tới LoginServer.
+	public Connect()
+	{
+		dataxeceive = new byte[102400];
+		autoConnectTimer = new System.Timers.Timer(5000.0);
+		autoConnectTimer.Elapsed += HandleAutomaticConnectionTimerElapsed;
+		autoConnectTimer.AutoReset = true;
+		autoConnectTimer.Enabled = true;
+	}
+
+	// Nghiệp vụ: tự động khôi phục kết nối GS tới LoginServer khi socket mất.
+	private void HandleAutomaticConnectionTimerElapsed(object source, ElapsedEventArgs e)
+	{
+		if (!listenSocket.Connected)
+		{
+			Setup();
+		}
+	}
+
+	// Khởi tạo socket kết nối GS với LoginServer.
+	// Nghiệp vụ: thiết lập socket và bắt đầu kết nối liên server.
+	public void Setup()
+	{
+		try
+		{
+			IPEndPoint remoteEP = new IPEndPoint(IPAddress.Parse(World.IPMayChuXacThucTaiKhoan), World.PortMayChuXacThucTaiKhoan);
+			listenSocket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
+			listenSocket.BeginConnect(remoteEP, ConnectCallback, listenSocket);
+		}
+		catch (Exception ex)
+		{
+			Form1.WriteLine(2, "连接帐号验证服务器出错 " + World.PortMayChuXacThucTaiKhoan + " IP " + World.IPMayChuXacThucTaiKhoan.ToString() + " " + ex.Message);
+		}
+	}
+
+	// Giải phóng socket và tài nguyên kết nối liên server.
+	// Nghiệp vụ: giải phóng socket và tài nguyên kết nối liên server.
+	public void Dispose()
+	{
+		if (autoConnectTimer != null)
+		{
+			autoConnectTimer.Enabled = false;
+			autoConnectTimer.Close();
+			autoConnectTimer.Dispose();
+		}
+		try
+		{
+			listenSocket.Shutdown(SocketShutdown.Both);
+		}
+		catch
+		{
+		}
+		if (listenSocket != null)
+		{
+			listenSocket.Close();
+		}
+		listenSocket = null;
+	}
+
+	// Gửi yêu cầu đối chiếu lại các phiên đăng nhập với LoginServer.
+	// Nghiệp vụ: kiểm tra lại các phiên đăng nhập đang kết nối tới LoginServer.
+	public void RecheckUserLogins()
+	{
+		try
+		{
+			StringBuilder stringBuilder = new StringBuilder();
+			foreach (NetState value11 in World.list.Values)
+			{
+				if (value11.IsServerSwitching)
+				{
+					continue;
+				}
+				string value = "NULL";
+				int value2 = 0;
+				if (value11.IsOfflineTraining)
+				{
+					value2 = 1;
+				}
+				else if (value11.IsBot)
+				{
+					value2 = 2;
+				}
+				else if (value11.IsCloudTraining)
+				{
+					value2 = 3;
+				}
+				int value3 = 0;
+				string value4 = string.Empty;
+				string value5 = string.Empty;
+				int value6 = 0;
+				string value7 = string.Empty;
+				string value8 = string.Empty;
+				int value9 = 0;
+				int value10 = 0;
+				Players players = World.FindPlayerByWorldId(value11.WorldId);
+				if (players != null)
+				{
+					value = players.UserName;
+					value3 = players.SoThuTu_MayChuGoc;
+					value4 = players.IP_MayChuGoc;
+					value5 = players.Port_MayChuGoc.ToString();
+					value6 = players.ID_MayChuGoc;
+					value7 = players.IP_MayChuQuangTruongBac;
+					value8 = players.Port_MayChuQuangTruongBac.ToString();
+					if (players.FLD_VIP == 1)
+					{
+						value9 = 1;
+					}
+					value10 = players.Player_Job;
+				}
+				stringBuilder.Append(value11.Player.Userid);
+				stringBuilder.Append("-");
+				stringBuilder.Append(value11.ToString());
+				stringBuilder.Append("-");
+				stringBuilder.Append(value11.BoundAccount);
+				stringBuilder.Append("-");
+				stringBuilder.Append(value2);
+				stringBuilder.Append("-");
+				stringBuilder.Append(value);
+				stringBuilder.Append("-");
+				stringBuilder.Append(value3);
+				stringBuilder.Append("-");
+				stringBuilder.Append(value4);
+				stringBuilder.Append("-");
+				stringBuilder.Append(value5);
+				stringBuilder.Append("-");
+				stringBuilder.Append(value6);
+				stringBuilder.Append("-");
+				stringBuilder.Append(value7);
+				stringBuilder.Append("-");
+				stringBuilder.Append(value8);
+				stringBuilder.Append("-");
+				stringBuilder.Append(value11.WorldId);
+				stringBuilder.Append("-");
+				stringBuilder.Append(value9);
+				stringBuilder.Append("-");
+				stringBuilder.Append(value10);
+				stringBuilder.Append(",");
+			}
+			if (stringBuilder.Length > 0)
+			{
+				stringBuilder.Remove(stringBuilder.Length - 1, 1);
+			}
+			World.conn.SendText("复查用户登陆|" + stringBuilder);
+			if (World.AutGC != 0)
+			{
+				GC.Collect();
+			}
+		}
+		catch (Exception ex)
+		{
+			Form1.WriteLine(1, "复查用户登陆 错误" + ex.Message);
+		}
+	}
+
+	// wrapper tương thích cho command legacy kiểm tra lại phiên đăng nhập.
+	public void 复查用户登陆()
+	{
+		RecheckUserLogins();
+	}
+
+	private void ConnectCallback(IAsyncResult ar)
+	{
+		try
+		{
+			((Socket)ar.AsyncState).EndConnect(ar);
+			try
+			{
+				SendText("服务器连接登陆|" + World.IDMayChu + "|" + World.SoNguoiOnlineToiDa + "|" + CxC32.GetExecCRC32());
+				Form1.WriteLine(2, "Kết nối thành công với cổng máy chủ tài khoản : [" + World.PortMayChuXacThucTaiKhoan + "] IP：" + World.IPMayChuXacThucTaiKhoan);
+				listenSocket.BeginReceive(dataxeceive, 0, dataxeceive.Length, SocketFlags.None, ReceiveCallback, this);
+				Thread.Sleep(500);
+				SendText("更新服务器端口|" + World.IDMayChu + "|" + World.游戏服务器端口2);
+				RecheckUserLogins();
+			}
+			catch (Exception ex)
+			{
+				Form1.WriteLine(1, "验证服务器ConnectCallback出错：" + ex.Message);
+			}
+		}
+		catch (Exception ex2)
+		{
+			Form1.WriteLine(1, "帐号服务器连接出错：" + ex2.Message);
+		}
+	}
+
+	// wrapper tương thích cho tên khởi tạo socket legacy bị viết sai.
+	public void Sestup() => Setup();
+
+	// Nhận và phân tích dữ liệu bất đồng bộ từ LoginServer.
+	// Nghiệp vụ: tiếp nhận dữ liệu bất đồng bộ từ LoginServer.
+	public virtual void ReceiveCallback(IAsyncResult ar)
+	{
+		try
+		{
+			int num = listenSocket.EndReceive(ar);
+			if (num > 0 && listenSocket.Connected)
+			{
+				ProcessReceivedFrame(dataxeceive, num);
+				listenSocket.BeginReceive(dataxeceive, 0, dataxeceive.Length, SocketFlags.None, ReceiveCallback, this);
+			}
+		}
+		catch (Exception ex)
+		{
+			Form1.WriteLine(1, "帐号服务器 接收出错：" + ex.Message);
+		}
+	}
+
+	// Gửi command dạng text tới LoginServer qua socket liên server.
+	// Nghiệp vụ: gửi command text điều khiển từ GS tới LoginServer.
+	public void SendText(string msg)
+	{
+		try
+		{
+			if (listenSocket != null && listenSocket.Connected)
+			{
+				byte[] bytes = Encoding.Default.GetBytes(msg);
+				Send(bytes, bytes.Length);
+			}
+		}
+		catch (Exception ex)
+		{
+			Form1.WriteLine(1, "验证服务器发送出错：" + msg + ex.Message);
+		}
+	}
+
+	// wrapper tương thích cho callback nhận dữ liệu legacy.
+	public virtual void OnReceiveData(IAsyncResult ar) => ReceiveCallback(ar);
+
+	// Gửi payload nhị phân qua kết nối liên server.
+	public virtual void Send(byte[] toSendBuff, int len)
+	{
+		try
+		{
+			byte[] array = new byte[len + 6];
+			array[0] = 204;
+			array[1] = 153;
+			Buffer.BlockCopy(BitConverter.GetBytes(len), 0, array, 2, 4);
+			Buffer.BlockCopy(toSendBuff, 0, array, 6, len);
+			listenSocket.BeginSend(array, 0, len + 6, SocketFlags.None, SendCompletedCallback, this);
+		}
+		catch (SocketException ex)
+		{
+			Form1.WriteLine(1, "帐号服务器      发送出错：" + ex.Message);
+		}
+		catch (Exception ex2)
+		{
+			Form1.WriteLine(1, "帐号服务器      发送出错：" + ex2.Message);
+		}
+	}
+
+	// Hoàn tất callback gửi dữ liệu và xử lý lỗi socket nếu có.
+	// Nghiệp vụ: hoàn tất callback gửi dữ liệu liên server.
+	public void SendCompletedCallback(IAsyncResult ar)
+	{
+		try
+		{
+			listenSocket.EndSend(ar);
+		}
+		catch (Exception ex)
+		{
+			Form1.WriteLine(1, "帐号服务器      发送出错：" + ex.Message);
+		}
+	}
+
+	// Phân phối frame dữ liệu đã nhận tới handler tương ứng.
+	// Phân tích frame CC99 và chuyển payload tới bộ điều phối lệnh liên server.
+	// Nghiệp vụ: phân tích frame nhận được từ kênh kết nối liên server.
+	public void ProcessReceivedFrame(byte[] data, int length)
+	{
+		try
+		{
+			int num = 0;
+			if (204 == data[0] && 153 == data[1])
+			{
+				byte[] array = new byte[4];
+				Buffer.BlockCopy(data, 2, array, 0, 4);
+				int num2 = BitConverter.ToInt32(array, 0);
+				if (length < num2 + 6)
+				{
+					return;
+				}
+				while (true)
+				{
+					byte[] array2 = new byte[num2];
+					Buffer.BlockCopy(data, num + 6, array2, 0, num2);
+					num += num2 + 6;
+					DispatchReceivedData(array2, num2);
+					if (num < length && data[num] == 204 && data[num + 1] == 153)
+					{
+						Buffer.BlockCopy(data, num + 2, array, 0, 4);
+						num2 = BitConverter.ToInt16(array, 0);
+						continue;
+					}
+					break;
+				}
+			}
+			else
+			{
+				Form1.WriteLine(1, "LoginServer错包：" + data[0] + "      " + data[1]);
+			}
+		}
+		catch (Exception ex)
+		{
+			Form1.WriteLine(1, "出错：" + ex.Message);
+			Console.WriteLine(ex.Message);
+			Console.WriteLine(ex.Source);
+			Console.WriteLine(ex.StackTrace);
+		}
+	}
+
+	// Tiếp nhận frame và kích hoạt xử lý dữ liệu kết nối.
+	// Phân phối payload đã tách tới handler nghiệp vụ tương ứng của GS.
+	public void DispatchReceivedData(byte[] data, int length)
+	{
+		string @string = Encoding.Default.GetString(data);
+		try
+		{
+			string[] array = @string.Split('|');
+			switch (array[0])
+			{
+			case "查人物":
+			{
+				Players players4 = World.FindPlayerByWorldId(int.Parse(array[1]));
+				if (array[1] == "th")
+				{
+					if (int.TryParse(array[4], out var result))
+					{
+						HandleDuplicateLogin(array[2], array[3], result);
+					}
+				}
+				else if (players4 != null && array[2].Length > 0)
+				{
+				}
+				break;
+			}
+			case "帐号服务器断开连接":
+				if (listenSocket != null)
+				{
+					listenSocket.Close();
+				}
+				break;
+			case "PVP":
+			{
+				for (int i = 1; i < array.Length; i++)
+				{
+					Players players2 = World.FindPlayerByName(array[i]);
+					if (players2 != null)
+					{
+						players2.FLD_VIP = 1;
+						players2.UpdatePlayerData(players2);
+					}
+				}
+				break;
+			}
+			case "仙魔大战掉线":
+				if (World.仙魔大战掉线玩家 != null && !World.仙魔大战掉线玩家.ContainsKey(array[1]))
+				{
+					World.仙魔大战掉线玩家.TryAdd(array[1], array[2]);
+				}
+				break;
+			case "移除仙魔大战掉线":
+				if (World.仙魔大战掉线玩家 != null && World.仙魔大战掉线玩家.ContainsKey(array[1]))
+				{
+					World.仙魔大战掉线玩家.TryRemove(array[1], out var _);
+				}
+				break;
+			case "仙魔大战进程":
+				World.仙魔大战进程 = int.Parse(array[1]);
+				break;
+			case "仙魔大战人数":
+				World.仙魔大战正人数 = int.Parse(array[1]);
+				World.仙魔大战邪人数 = int.Parse(array[2]);
+				break;
+			case "获取服务器列表":
+			{
+				Players players3 = World.FindPlayerByUserId(array[1]);
+				if (players3 != null)
+				{
+					for (int j = 2; j < array.Length - 1; j++)
+					{
+						players3.UpdateServerList(array[j]);
+					}
+				}
+				break;
+			}
+			case "用户登陆":
+				HandleUserLogin(array[2], array[1], array[3], array[4], array[5], array[6], array[7], array[8], array[9]);
+				break;
+			case "更新配置":
+				ApplyServerSwitchConfiguration(array[1], array[2]);
+				break;
+			case "用户换线登陆":
+				Form1.WriteLine(1, "收到LS：" + @string);
+				HandleUserServerSwitchLogin(int.Parse(array[4]), array[1], array[2], array[3], array[7], array[8], array[9], array[10], array[11], array[12], array[13], array[6], array[14]);
+				break;
+			case "用户踢出":
+				if (array[1].Length != 0)
+				{
+					HandleUserKick(int.Parse(array[1]));
+				}
+				break;
+			case "用户踢出ID":
+				if (array[1].Length != 0)
+				{
+					HandleUserKickByUserId(array[1]);
+				}
+				break;
+			case "发送公告":
+				SendGlobalAnnouncement(int.Parse(array[1]), array[2]);
+				break;
+			case "狮吼功":
+				BroadcastServerShout(array[1], array[2], array[3]);
+				break;
+			case "刷怪掉宝":
+				if (int.Parse(World.CongTacThongBaoxoiDoMoHopGietNguoi[0]) == 1)
+				{
+					BroadcastDropNotice(array[1], array[2], array[3]);
+				}
+				break;
+			case "情侣提示":
+				if (int.Parse(World.CongTacThongBaoxoiDoMoHopGietNguoi[4]) == 1)
+				{
+					BroadcastCoupleNotice(array[1], array[2]);
+				}
+				break;
+			case "PK提示":
+				if (int.Parse(World.CongTacThongBaoxoiDoMoHopGietNguoi[2]) == 1)
+				{
+					BroadcastPkNotice(array[1], array[2]);
+				}
+				break;
+			case "开启宝盒":
+				if (int.Parse(World.CongTacThongBaoxoiDoMoHopGietNguoi[1]) == 1)
+				{
+					BroadcastBoxNotice(array[1], array[2], array[3]);
+				}
+				break;
+			case "百宝抽奖":
+				if (int.Parse(World.CongTacThongBaoxoiDoMoHopGietNguoi[5]) == 1)
+				{
+					BroadcastLotteryNotice(array[1], array[2], array[3]);
+				}
+				break;
+			case "狮子吼":
+			{
+				NetState value2;
+				if (array[1] == "OK")
+				{
+					World.BroadcastGlobalServerShoutPacket(int.Parse(array[2]), array[3], int.Parse(array[4]), array[5], int.Parse(array[6]), int.Parse(array[7]), int.Parse(array[8]));
+				}
+				else if (World.list.TryGetValue(int.Parse(array[2]), out value2))
+				{
+					value2.Player.SendSystemMessage("狮子吼列队以满请等待.....");
+				}
+				break;
+			}
+			case "同盟聊天":
+				if (array[1] == "OK")
+				{
+					World.SendAllianceChat(array[2], array[3], array[4], int.Parse(array[5]));
+				}
+				break;
+			case "传音消息":
+				World.SendVoiceMessage(int.Parse(array[1]), array[2], array[3], array[4], int.Parse(array[5]), array[6]);
+				break;
+			case "帮派消息":
+			{
+				byte[] array2 = StringToHexBytes(array[2]);
+				World.SendFactionPacket(array[1], array2, array2.Length);
+				break;
+			}
+			case "全线公告":
+				SendGlobalAnnouncement(int.Parse(array[1]), array[2]);
+				{
+					foreach (Players value3 in World.allConnectedChars.Values)
+					{
+						if (World.CoMoThiTruongTienBacDungChungKhong == 1 && int.Parse(array[1]) != 1)
+						{
+							if (array[3] == "势力战" && value3.Player_Job_leve >= 2)
+							{
+								value3.活动邀请银币市场();
+							}
+							if (array[3] == "攻城战" && value3.CongBoTanCongThanh != 0)
+							{
+								value3.活动邀请银币市场();
+							}
+							if (array[3] == "仙魔大战" && value3.Player_Job_leve >= 2)
+							{
+								value3.活动邀请银币市场();
+							}
+							if (array[3] == "帮派战" && value3.TenBangHoi != string.Empty)
+							{
+								value3.活动邀请银币市场();
+							}
+							if (array[3] == "武林血战" && value3.Player_Job_leve >= 3)
+							{
+								value3.SoNguoiBiGietTrongVoLam = 0;
+								value3.活动邀请银币市场();
+							}
+						}
+						World.活动开启中 = int.Parse(array[1]);
+					}
+					break;
+				}
+			case "全线提示":
+				if (int.Parse(World.CongTacThongBaoxoiDoMoHopGietNguoi[3]) == 1)
+				{
+					BroadcastLineNotice(array[1], array[2], array[3]);
+				}
+				break;
+			case "限制用户":
+			{
+				Players players = World.FindPlayerByWorldId(int.Parse(array[1]));
+				if (players != null)
+				{
+					if (array[2] == "0")
+					{
+						players.LS_Giam_PhanTram_TyLeChiMang = (double)int.Parse(array[3]) * 0.01;
+						players.SendSystemMessage("你的暴率被降低了" + players.LS_Giam_PhanTram_TyLeChiMang * 100.0 + "%.....");
+					}
+					if (array[2] == "1")
+					{
+						players.LS_Giam_PhanTram_KinhNghiem = (double)int.Parse(array[3]) * 0.01;
+						players.SendSystemMessage("你的经验被降低了" + players.LS_Giam_PhanTram_KinhNghiem * 100.0 + "%.....");
+					}
+					if (array[2] == "2")
+					{
+						players.LS_Giam_PhanTram_KyNang = (double)int.Parse(array[3]) * 0.01;
+						players.SendSystemMessage("你的历练被降低了" + players.LS_Giam_PhanTram_KyNang * 100.0 + "%.....");
+					}
+					if (array[2] == "3")
+					{
+						players.LS_Giam_PhanTram_Gold = (double)int.Parse(array[3]) * 0.01;
+						players.SendSystemMessage("你的金钱被降低了" + players.LS_Giam_PhanTram_Gold * 100.0 + "%.....");
+					}
+				}
+				break;
+			}
+			}
+		}
+		catch (Exception ex)
+		{
+			Form1.WriteLine(1, "验证服务器接收出错：" + @string + ex.Message);
+		}
+	}
+
+	// Nghiệp vụ: chuyển chuỗi biểu diễn hex thành dữ liệu byte cho giao thức kết nối.
+	private static byte[] StringToHexBytes(string hexString)
+	{
+		hexString = hexString.Replace("      ", string.Empty);
+		if (hexString.Length % 2 != 0)
+		{
+			hexString += "      ";
+		}
+		byte[] array = new byte[hexString.Length / 2];
+		for (int i = 0; i < array.Length; i++)
+		{
+			array[i] = Convert.ToByte(hexString.Substring(i * 2, 2), 16);
+		}
+		return array;
+	}
+
+	// Áp dụng packet cập nhật cấu hình hand-off cho nhân vật đang online.
+	// Nghiệp vụ: áp dụng cấu hình phiên khi nhân vật chuyển server.
+	public void ApplyServerSwitchConfiguration(string userId, string date)
+	{
+		Players players = World.FindPlayerByUserId(userId);
+		if (players != null)
+		{
+			if (players.快捷栏.Contains(1008000044))
+			{
+				players.NhanVatThemToiDa_HP += 300;
+			}
+			if (players.快捷栏.Contains(1008000045))
+			{
+				players.NhanVatThemToiDa_MP += 200;
+			}
+			if (!players.CoCapNhatCauHinhHayKhong)
+			{
+				byte[] array = Converter.hexStringToByte(date);
+				Buffer.BlockCopy(BitConverter.GetBytes(players.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
+				players.UpdateServerSwitchConfiguration(array, array.Length);
+			}
+			players.CaiDatMayKhach = date;
+			players.UpdateHealthManaSp();
+		}
+	}
+
+	// Xử lý trường hợp tài khoản đăng nhập trùng trên server game khác.
+	// Nghiệp vụ: xử lý tài khoản đăng nhập trùng trên các server.
+	public void HandleDuplicateLogin(string userId, string userName, int serverId)
+	{
+		if (World.IDMayChu != serverId)
+		{
+			Players players = World.FindPlayerByUserId(userId);
+			if (players != null)
+			{
+				logo.账号登陆记录("账号--" + userId + ",name-" + userName + " 重复登陆T出");
+				players?.Logout("重复登陆");
+				players?.SendClientOperation(1);
+				players?.Client.Dispose();
+				players?.Dispose();
+			}
+		}
+	}
+
+	// wrapper tương thích cho callback gửi dữ liệu legacy.
+	public void OnSended2(IAsyncResult ar) => SendCompletedCallback(ar);
+
+	// Hoàn tất đăng nhập người chơi từ LoginServer vào GS.
+	// Nghiệp vụ: hoàn tất đăng nhập người chơi và đồng bộ thông tin server.
+	public void HandleUserLogin(string serverId, string userId, string onlineState, string originalServerIp, string originalPort, string silverCoinIp, string silverCoinPort, string serverIndex, string serverInternalId)
+	{
+		try
+		{
+			if (World.list.TryGetValue(int.Parse(serverId), out var value))
+			{
+				value.Player.CompleteConnectionLogin(userId, onlineState, originalServerIp, originalPort, silverCoinIp, silverCoinPort, serverIndex, serverInternalId);
+			}
+		}
+		catch (Exception ex)
+		{
+			Form1.WriteLine(1, "验证服务器用户登陆出错：" + ex.Message);
+		}
+	}
+
+	// wrapper tương thích cho command đăng nhập người dùng từ LoginServer.
+	public void 用户登陆(int serverId, string userId, string onlineState, string originalServerIp, string originalPort, string silverCoinIp, string silverCoinPort, string serverIndex, string serverInternalId)
+	{
+		HandleUserLogin(serverId.ToString(), userId, onlineState, originalServerIp, originalPort, silverCoinIp, silverCoinPort, serverIndex, serverInternalId);
+	}
+
+	// Tiếp nhận hand-off đăng nhập khi người chơi chuyển line server.
+	// Nghiệp vụ: xử lý đăng nhập lại sau hand-off nhân vật sang server mới.
+	public void HandleUserServerSwitchLogin(int worldId, string userId, string serverId, string characterIndex, string boundAccount, string originalServerIp, string originalServerPort, string silverSquareIp, string silverSquarePort, string originalServerIndex, string originalServerId, string newServerId, string packetLoginFlag)
+	{
+		try
+		{
+			if (World.list.TryGetValue(worldId, out var value))
+			{
+				value.Player.HandleServerSwitchAccountLogin(userId, int.Parse(serverId), int.Parse(characterIndex), worldId, boundAccount, originalServerIp, originalServerPort, silverSquareIp, silverSquarePort, originalServerIndex, originalServerId, newServerId, packetLoginFlag);
+			}
+		}
+		catch (Exception ex)
+		{
+			Form1.WriteLine(1, "验证用户换线登陆：" + ex.Message);
+		}
+	}
+
+	// wrapper tương thích cho command legacy hand-off chuyển line.
+	// wrapper tương thích cho command hand-off chuyển line từ LoginServer.
+	public void 用户换线登陆(int worldId, string userId, string serverId, string characterIndex, string boundAccount, string originalServerIp, string originalServerPort, string silverSquareIp, string silverSquarePort, string originalServerIndex, string originalServerId, string newServerId, string packetLoginFlag)
+	{
+		HandleUserServerSwitchLogin(worldId, userId, serverId, characterIndex, boundAccount, originalServerIp, originalServerPort, silverSquareIp, silverSquarePort, originalServerIndex, originalServerId, newServerId, packetLoginFlag);
+	}
+
+	// Phát thông báo server shout tới các client đang kết nối.
+	// Nghiệp vụ: phát thông báo truyền âm tới người chơi trong line.
+	public void BroadcastServerShout(string name, string message, string lineId)
+	{
+		try
+		{
+			foreach (Players value in World.allConnectedChars.Values)
+			{
+				value?.SendSystemMessage(message, 21, name + "「" + lineId + "线」");
+			}
+		}
+		catch (Exception ex)
+		{
+			Form1.WriteLine(1, "发送狮吼功出错：" + ex.Message);
+		}
+	}
+
+	// Phát thông báo rơi đồ tới các client theo cấu hình server.
+	// Nghiệp vụ: phát thông báo vật phẩm rơi tới line server.
+	public void BroadcastDropNotice(string name, string message, string lineId)
+	{
+		try
+		{
+			string text = World.NoiDungThongBaoxoiDoMoHopGietNguoi[0];
+			int type = int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[0]);
+			World.BroadcastDropGlobalNotice(lineId + "线" + text, type, message);
+		}
+		catch (Exception ex)
+		{
+			Form1.WriteLine(1, "发送刷怪掉宝出错：" + ex.Message);
+		}
+	}
+
+	// Phát thông báo toàn line tới các client thuộc server này.
+	// Nghiệp vụ: phát thông báo chung tới người chơi trong line.
+	public void BroadcastLineNotice(string name, string message, string lineId)
+	{
+		try
+		{
+			string text = World.NoiDungThongBaoxoiDoMoHopGietNguoi[3];
+			int type = int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[3]);
+			World.BroadcastGlobalNotice(lineId + "线" + text, type, message);
+		}
+		catch (Exception ex)
+		{
+			Form1.WriteLine(1, "发送刷怪掉宝出错：" + ex.Message);
+		}
+	}
+
+	// Phát thông báo sự kiện đôi lứa tới người chơi.
+	// Nghiệp vụ: phát thông báo sự kiện đôi lứa tới client.
+	public void BroadcastCoupleNotice(string name, string message)
+	{
+		try
+		{
+			string text = World.NoiDungThongBaoxoiDoMoHopGietNguoi[4];
+			int type = int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[4]);
+			World.BroadcastGlobalNotice(text ?? "", type, message);
+		}
+		catch (Exception ex)
+		{
+			Form1.WriteLine(1, "发送情侣提示出错：" + ex.Message);
+		}
+	}
+
+	// Phát thông báo PK tới các client trong phạm vi server.
+	// Nghiệp vụ: phát thông báo PK tới người chơi liên quan.
+	public void BroadcastPkNotice(string name, string message)
+	{
+		try
+		{
+			string text = World.NoiDungThongBaoxoiDoMoHopGietNguoi[2];
+			int type = int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[2]);
+			World.BroadcastPkGlobalNotice(text ?? "", type, message);
+		}
+		catch (Exception ex)
+		{
+			Form1.WriteLine(1, "发送PK提示出错：" + ex.Message);
+		}
+	}
+
+	// Phát thông báo mở bảo rương tới client theo line.
+	// Nghiệp vụ: phát thông báo mở bảo hộp tới line server.
+	public void BroadcastBoxNotice(string name, string message, string lineId)
+	{
+		try
+		{
+			string text = World.NoiDungThongBaoxoiDoMoHopGietNguoi[1];
+			int type = int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[1]);
+			World.BroadcastBoxGlobalNotice(lineId + "线" + text, type, message);
+		}
+		catch (Exception ex)
+		{
+			Form1.WriteLine(1, "发送开启宝盒出错：" + ex.Message);
+		}
+	}
+
+	// Phát thông báo kết quả bách bảo抽奖 tới client theo line.
+	// Nghiệp vụ: phát thông báo kết quả quay thưởng tới line server.
+	public void BroadcastLotteryNotice(string name, string message, string lineId)
+	{
+		try
+		{
+			string text = World.NoiDungThongBaoxoiDoMoHopGietNguoi[5];
+			int type = int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[5]);
+			World.BroadcastBoxGlobalNotice(text ?? "", type, message);
+		}
+		catch (Exception ex)
+		{
+			Form1.WriteLine(1, "发送百宝抽奖提示出错：" + ex.Message);
+		}
+	}
+
+	// Chinese wrapper tương thích cho thông báo rơi đồ theo line.
+	public void 刷怪掉宝(string name, string message, string lineId) => BroadcastDropNotice(name, message, lineId);
+	// Chinese wrapper tương thích cho thông báo toàn line.
+	public void 全线提示(string name, string message, string lineId) => BroadcastLineNotice(name, message, lineId);
+	// Chinese wrapper tương thích cho thông báo sự kiện đôi lứa.
+	public void 情侣提示(string name, string message) => BroadcastCoupleNotice(name, message);
+	// Chinese wrapper tương thích cho thông báo PK.
+	public void PK提示(string name, string message) => BroadcastPkNotice(name, message);
+	// Chinese wrapper tương thích cho thông báo mở bảo rương.
+	public void 开启宝盒(string name, string message, string lineId) => BroadcastBoxNotice(name, message, lineId);
+	// Chinese wrapper tương thích cho thông báo bách bảo抽奖.
+	public void 百宝抽奖(string name, string message, string lineId) => BroadcastLotteryNotice(name, message, lineId);
+
+	// Gửi thông báo hệ thống toàn server theo mã nội dung.
+	// Nghiệp vụ: gửi thông báo hệ thống toàn server theo cấp độ.
+	public void SendGlobalAnnouncement(int announcementId, string message)
+	{
+		try
+		{
+			foreach (Players value in World.allConnectedChars.Values)
+			{
+				if (!value.Client.IsOfflineTraining && value != null)
+				{
+					switch (announcementId)
+					{
+					case 0: value.SendSystemAnnouncement(message); break;
+					case 1: value.SendBannerAnnouncement(message); break;
+					case 2: value.SendSystemMessage(message, 10, "系统提示"); break;
+					case 3: value.SendSystemMessage(message, 6, "公告"); break;
+					}
+				}
+			}
+		}
+		catch (Exception ex)
+		{
+			Form1.WriteLine(1, "发送公告出错：" + ex.Message);
+		}
+	}
+
+	// wrapper tương thích cho command legacy gửi thông báo toàn server.
+	public void 全线发送公告(int announcementId, string message) => SendGlobalAnnouncement(announcementId, message);
+
+	#if false // legacy implementation body moved to SendGlobalAnnouncement above
+	{
+		try
+		{
+			foreach (Players value in World.allConnectedChars.Values)
+			{
+				if (!value.Client.IsOfflineTraining && value != null)
+				{
+					switch (announcementId)
+					{
+					case 0:
+						value.SendSystemAnnouncement(message);
+						break;
+					case 1:
+						value.SendBannerAnnouncement(message);
+						break;
+					case 2:
+						value.SendSystemMessage(message, 10, "系统提示");
+						break;
+					case 3:
+						value.SendSystemMessage(message, 6, "公告");
+						break;
+					}
+				}
+			}
+		}
+		catch (Exception ex)
+		{
+		Form1.WriteLine(1, "发送公告出错：" + ex.Message);
+		}
+	}
+	#endif
+
+	// wrapper tương thích cho command legacy kick theo world id.
+	public void 用户踢出(int worldId)
+	{
+		HandleUserKick(worldId);
+	}
+
+	// wrapper tương thích cho command legacy phát broadcast server shout.
+	public void 狮吼功(string name, string message, string lineId) => BroadcastServerShout(name, message, lineId);
+
+	// Ngắt phiên người chơi theo world id do LoginServer yêu cầu.
+	// Nghiệp vụ: ngắt người chơi theo mã thế giới được yêu cầu.
+	public void HandleUserKick(int worldId)
+	{
+		try
+		{
+			Players players = World.FindPlayerByWorldId(worldId);
+			if (players != null)
+			{
+				if (players.Client.IsBot || players.Client.IsOfflineTraining || players.Client.IsCloudTraining)
+				{
+					players.Client.DisposedOffline();
+					if (players.Client.IsBot) World.假人数量 = Math.Max(0, World.假人数量 - 1);
+					if (players.Client.IsOfflineTraining) World.离线数量 = Math.Max(0, World.离线数量 - 1);
+					if (players.Client.IsCloudTraining) World.SoLuongTreoMayTrenDamMay = Math.Max(0, World.SoLuongTreoMayTrenDamMay - 1);
+					xxjhClass.SetAccountOnlineStatus(players.Userid, 0);
+				}
+				else players.Client.Dispose();
+			}
+			if (World.list.TryGetValue(worldId, out var value))
+			{
+				value.delWorldIdd();
+				value.Dispose();
+			}
+		}
+		catch (Exception ex)
+		{
+			Form1.WriteLine(1, "验证服务器用户踢出出错：" + worldId + " " + ex.Message);
+		}
+	}
+
+	// Ngắt phiên người chơi theo user id và đồng bộ trạng thái với LoginServer.
+	private void HandleUserKickByUserIdCore(string userId)
+	{
+		try
+		{
+			Players players = World.FindPlayerByUserId(userId);
+			string empty = string.Empty;
+			string empty2 = string.Empty;
+			string empty3 = string.Empty;
+			if (players == null)
+			{
+				return;
+			}
+			string userid2 = players.Userid;
+			string userName = players.UserName;
+			players.Client.ToString();
+			if (players.Client.IsBot)
+			{
+				players.Client.DisposedOffline();
+				World.假人数量--;
+				if (World.假人数量 < 0)
+				{
+					World.假人数量 = 0;
+				}
+				xxjhClass.SetAccountOnlineStatus(players.Userid, 0);
+			}
+			if (players.Client.IsCloudTraining)
+			{
+				players.Client.DisposedOffline();
+				World.SoLuongTreoMayTrenDamMay--;
+				if (World.SoLuongTreoMayTrenDamMay < 0)
+				{
+					World.SoLuongTreoMayTrenDamMay = 0;
+				}
+			}
+			if (players.Client.IsOfflineTraining)
+			{
+				players.Client.DisposedOffline();
+				World.离线数量--;
+				if (World.离线数量 < 0)
+				{
+					World.离线数量 = 0;
+				}
+				xxjhClass.SetAccountOnlineStatus(players.Userid, 0);
+			}
+			else
+			{
+				players.SendClientOperation(1);
+				players.kickidlog("玩家重复登陆 - 用户踢出ID()");
+				players.Logout(World.IDMayChu + "线退出1");
+				players.Client.Dispose();
+			}
+			World.conn.SendText("踢出玩家ID|" + World.IDMayChu + "|" + userId);
+			Form1.WriteLine(3, "玩家重复登陆-用户踢出ID [" + players.Userid + "]-[" + players.UserName + "]" + players.Client.ToString());
+		}
+		catch (Exception ex)
+		{
+			Form1.WriteLine(1, "验证服务器用户踢出出错：" + userId + " " + ex.Message);
+		}
+	}
+
+	// wrapper tương thích cho command legacy kick theo user id.
+	public void 用户踢出ID(string userId)
+	{
+		HandleUserKickByUserIdCore(userId);
+	}
+
+	// Ngắt phiên người chơi theo user id do LoginServer yêu cầu.
+	// Nghiệp vụ: ngắt người chơi theo mã tài khoản hoặc nhân vật.
+	public void HandleUserKickByUserId(string userId)
+	{
+		HandleUserKickByUserIdCore(userId);
+	}
+
+	// wrapper tương thích cho caller xử lý frame legacy.
+	// Nghiệp vụ: tiếp nhận frame dữ liệu từ kết nối và chuyển sang bộ xử lý frame.
+	public void ProcessDataReceived(byte[] data, int length) => ProcessReceivedFrame(data, length);
+
+	// wrapper tương thích cho caller dispatch payload legacy.
+	// Nghiệp vụ: chuyển payload đã nhận tới handler tương ứng của kết nối.
+	public void DataReceived(byte[] data, int length) => DispatchReceivedData(data, length);
+}

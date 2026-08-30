@@ -1,0 +1,517 @@
+using System;
+using System.Net.Sockets;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+
+namespace loginServer
+{
+	public class ATPlayerHandler : ATSockClient
+	{
+		private AtServerConnect AtSend;
+
+		// Nghiệp vụ: khởi tạo handler AT và gắn socket với cơ chế loại bỏ client.
+		public ATPlayerHandler(Socket from, ATRemoveClientDelegate rftsl)
+			: base(from, rftsl)
+		{
+		}
+
+		// Xử lý packet vật lý tấn công người chơi theo độ trễ chiến đấu.
+// Nghiệp vụ: Xử lý packet đòn đánh vật lý lên người chơi.
+	// Nghiệp vụ: xử lý packet tấn công vật lý của người chơi tại LoginServer.
+	// Nghiệp vụ: xử lý packet đòn đánh vật lý nhằm vào người chơi.
+	public void ProcessPhysicalPlayerAttack(object parameter)
+		{
+			try
+			{
+				byte[] databyte = ((ThreadParameter)parameter).Databyte;
+				Thread.Sleep(BitConverter.ToInt16(databyte, 18));
+				Sendbyte(databyte, 36);
+			}
+			catch (Exception)
+			{
+			}
+		}
+
+		// Xử lý packet vật lý tấn công quái vật theo độ trễ chiến đấu.
+// Nghiệp vụ: Xử lý packet đòn đánh vật lý lên quái vật.
+	// Nghiệp vụ: xử lý packet tấn công vật lý lên quái vật.
+	// Nghiệp vụ: xử lý packet đòn đánh vật lý nhằm vào quái vật.
+	public void ProcessPhysicalMonsterAttack(object parameter)
+		{
+			try
+			{
+				byte[] databyte = ((ThreadParameter)parameter).Databyte;
+				Thread.Sleep(BitConverter.ToInt16(databyte, 18));
+				Sendbyte(databyte, 36);
+			}
+			catch (Exception)
+			{
+			}
+		}
+
+		// Xử lý biến thể packet vật lý tấn công quái vật thứ nhất.
+// Nghiệp vụ: Xử lý biến thể packet đòn đánh vật lý lên quái vật.
+	// Nghiệp vụ: xử lý biến thể thứ nhất của packet tấn công vật lý lên quái vật.
+	// Nghiệp vụ: xử lý biến thể thứ nhất của packet đòn đánh vật lý lên quái vật.
+	public void ProcessPhysicalMonsterAttackVariant1(object parameter)
+		{
+			try
+			{
+				byte[] databyte = ((ThreadParameter)parameter).Databyte;
+				Thread.Sleep(BitConverter.ToInt16(databyte, 18));
+				Sendbyte(databyte, 36);
+			}
+			catch (Exception)
+			{
+			}
+		}
+
+		// Xử lý packet phép tấn công quái vật theo độ trễ chiến đấu.
+// Nghiệp vụ: Xử lý packet đòn đánh phép lên quái vật.
+	// Nghiệp vụ: xử lý packet tấn công khí công lên quái vật.
+	// Nghiệp vụ: xử lý packet đòn đánh phép nhằm vào quái vật.
+	public void ProcessMagicMonsterAttack(object parameter)
+		{
+			try
+			{
+				byte[] databyte = ((ThreadParameter)parameter).Databyte;
+				Thread.Sleep(BitConverter.ToInt16(databyte, 18));
+				Sendbyte(databyte, 36);
+			}
+			catch (Exception)
+			{
+			}
+		}
+
+		// Xử lý biến thể packet phép tấn công quái vật thứ nhất.
+// Nghiệp vụ: Xử lý biến thể phép thứ nhất lên quái vật.
+	// Nghiệp vụ: xử lý biến thể thứ nhất của packet tấn công khí công lên quái vật.
+	// Nghiệp vụ: xử lý biến thể phép thứ nhất nhằm vào quái vật.
+	public void ProcessMagicMonsterAttackVariant1(object parameter)
+		{
+			try
+			{
+				byte[] databyte = ((ThreadParameter)parameter).Databyte;
+				Thread.Sleep(BitConverter.ToInt16(databyte, 18));
+				Sendbyte(databyte, 36);
+			}
+			catch (Exception)
+			{
+			}
+		}
+
+		// Xử lý biến thể packet phép tấn công quái vật thứ hai.
+// Nghiệp vụ: Xử lý biến thể phép thứ hai lên quái vật.
+		// Nghiệp vụ: xử lý biến thể thứ hai của packet tấn công khí công lên quái vật.
+		// Nghiệp vụ: xử lý biến thể phép thứ hai nhằm vào quái vật.
+		public void ProcessMagicMonsterAttackVariant2(object parameter)
+		{
+			try
+			{
+				byte[] databyte = ((ThreadParameter)parameter).Databyte;
+				Thread.Sleep(BitConverter.ToInt16(databyte, 18));
+				Sendbyte(databyte, 36);
+			}
+			catch (Exception)
+			{
+			}
+		}
+
+		// Xử lý biến thể packet phép tấn công quái vật thứ ba.
+// Nghiệp vụ: Xử lý biến thể phép thứ ba lên quái vật.
+		// Nghiệp vụ: xử lý biến thể thứ ba của packet tấn công khí công lên quái vật.
+		// Nghiệp vụ: xử lý biến thể phép thứ ba nhằm vào quái vật.
+		public void ProcessMagicMonsterAttackVariant3(object parameter)
+		{
+			try
+			{
+				byte[] databyte = ((ThreadParameter)parameter).Databyte;
+				Thread.Sleep(BitConverter.ToInt16(databyte, 18));
+				Sendbyte(databyte, 36);
+			}
+			catch (Exception)
+			{
+			}
+		}
+
+		// Xử lý biến thể packet phép tấn công quái vật thứ tư.
+// Nghiệp vụ: Xử lý biến thể phép thứ tư lên quái vật.
+		// Nghiệp vụ: xử lý biến thể thứ tư của packet tấn công khí công lên quái vật.
+		// Nghiệp vụ: xử lý biến thể phép thứ tư nhằm vào quái vật.
+		public void ProcessMagicMonsterAttackVariant4(object parameter)
+		{
+			try
+			{
+				byte[] databyte = ((ThreadParameter)parameter).Databyte;
+				Thread.Sleep(BitConverter.ToInt16(databyte, 18));
+				Sendbyte(databyte, 36);
+			}
+			catch (Exception)
+			{
+			}
+		}
+
+		// Xử lý biến thể packet phép tấn công quái vật thứ năm.
+// Nghiệp vụ: Xử lý biến thể phép thứ năm lên quái vật.
+		// Nghiệp vụ: xử lý biến thể thứ năm của packet tấn công khí công lên quái vật.
+		// Nghiệp vụ: xử lý biến thể phép thứ năm nhằm vào quái vật.
+		public void ProcessMagicMonsterAttackVariant5(object parameter)
+		{
+			try
+			{
+				byte[] databyte = ((ThreadParameter)parameter).Databyte;
+				Thread.Sleep(BitConverter.ToInt16(databyte, 18));
+				Sendbyte(databyte, 36);
+			}
+			catch (Exception)
+			{
+			}
+		}
+
+		// Xử lý packet phép tấn công người chơi và cập nhật thread chiến đấu.
+// Nghiệp vụ: Xử lý packet đòn đánh phép lên người chơi.
+		// Nghiệp vụ: xử lý packet tấn công khí công của người chơi.
+		// Nghiệp vụ: xử lý packet đòn đánh phép nhằm vào người chơi.
+		public void ProcessMagicPlayerAttack(object parameter)
+		{
+			try
+			{
+				ThreadParameter threadParameter = (ThreadParameter)parameter;
+				byte[] databyte = threadParameter.Databyte;
+				playerS playerS2 = threadParameter.players;
+				int num = BitConverter.ToInt16(databyte, 18);
+				for (int i = 0; i < num / 6; i++)
+				{
+					Thread.Sleep(5);
+					if (playerS2.SkillExecutionBlocked)
+					{
+						return;
+					}
+				}
+				Sendbyte(databyte, 36);
+			}
+			catch (Exception)
+			{
+			}
+		}
+
+		// Nghiệp vụ: phân tích dữ liệu nhận từ AT server và tách các frame packet.
+		public override byte[] ProcessDataReceived(byte[] data, int length)
+		{
+			try
+			{
+				int num = 0;
+				if (170 == data[0] && 102 == data[1])
+				{
+					byte[] array = new byte[4];
+					Buffer.BlockCopy(data, 2, array, 0, 4);
+					int num2 = BitConverter.ToInt32(array, 0);
+					if (length < num2 + 6)
+					{
+						return null;
+					}
+					while (true)
+					{
+						byte[] array2 = new byte[num2];
+						Buffer.BlockCopy(data, num + 6, array2, 0, num2);
+						num += num2 + 6;
+						DataReceived(array2, num2);
+						if (num >= length || data[num] != 170 || data[num + 1] != 102)
+						{
+							break;
+						}
+						Buffer.BlockCopy(data, num + 2, array, 0, 4);
+						num2 = BitConverter.ToInt16(array, 0);
+					}
+				}
+				return null;
+			}
+			catch (Exception ex)
+			{
+				Form1.WriteLine(1, "ATServer出错：" + ex.Message);
+				return null;
+			}
+		}
+
+		// Nghiệp vụ: dispatch packet AT tới handler chiến đấu tương ứng.
+		public byte[] DataReceived(byte[] data, int length)
+		{
+			try
+			{
+				if (length != 20 && length != 19)
+				{
+					int num = data[20];
+					playerS playerS2 = FindPlayerFromPacket(data, 36);
+					if (playerS2 != null)
+					{
+						switch (num)
+						{
+						case 0:
+							if (playerS2.PhysicalPlayerAttackThread != null)
+							{
+								if ((playerS2.PhysicalPlayerAttackThread.ThreadState.ToString() == "Stopped" || playerS2.PhysicalPlayerAttackThread.ThreadState.ToString() == "Unstarted") && !playerS2.PhysicalPlayerAttackThread.ThreadState.ToString().Contains("StopRequested"))
+								{
+									ThreadParameter parameter13 = new ThreadParameter(data);
+									playerS2.StartPhysicalPlayerAttack = ProcessPhysicalPlayerAttack;
+									playerS2.PhysicalPlayerAttackThread = new Thread(playerS2.StartPhysicalPlayerAttack);
+									playerS2.PhysicalPlayerAttackThread.Start(parameter13);
+								}
+								else
+								{
+									Task.Factory.StartNew(ProcessPhysicalPlayerAttack, new ThreadParameter(data));
+								}
+							}
+							else
+							{
+								ThreadParameter parameter14 = new ThreadParameter(data);
+									playerS2.StartPhysicalPlayerAttack = ProcessPhysicalPlayerAttack;
+								playerS2.PhysicalPlayerAttackThread = new Thread(playerS2.StartPhysicalPlayerAttack);
+								playerS2.PhysicalPlayerAttackThread.IsBackground = true;
+								playerS2.PhysicalPlayerAttackThread.Start(parameter14);
+							}
+							break;
+						case 1:
+							if (playerS2.PhysicalMonsterAttackThread != null)
+							{
+								if ((playerS2.PhysicalMonsterAttackThread.ThreadState.ToString() == "Stopped" || playerS2.PhysicalMonsterAttackThread.ThreadState.ToString() == "Unstarted") && !playerS2.PhysicalMonsterAttackThread.ThreadState.ToString().Contains("StopRequested"))
+								{
+									ThreadParameter parameter15 = new ThreadParameter(data);
+									playerS2.StartPhysicalMonsterAttack = ProcessPhysicalMonsterAttack;
+									playerS2.PhysicalMonsterAttackThread = new Thread(playerS2.StartPhysicalMonsterAttack);
+									playerS2.PhysicalMonsterAttackThread.Start(parameter15);
+								}
+								else if (playerS2.PhysicalMonsterAttackThread1 == null)
+								{
+									ThreadParameter parameter16 = new ThreadParameter(data);
+									playerS2.StartPhysicalMonsterAttack1 = ProcessPhysicalMonsterAttackVariant1;
+									playerS2.PhysicalMonsterAttackThread1 = new Thread(playerS2.StartPhysicalMonsterAttack1);
+									playerS2.PhysicalMonsterAttackThread1.IsBackground = true;
+									playerS2.PhysicalMonsterAttackThread1.Start(parameter16);
+								}
+								else if ((playerS2.PhysicalMonsterAttackThread1.ThreadState.ToString() == "Stopped" || playerS2.PhysicalMonsterAttackThread1.ThreadState.ToString() == "Unstarted") && !playerS2.PhysicalMonsterAttackThread1.ThreadState.ToString().Contains("StopRequested"))
+								{
+									ThreadParameter parameter17 = new ThreadParameter(data);
+									playerS2.StartPhysicalMonsterAttack1 = ProcessPhysicalMonsterAttackVariant1;
+									playerS2.PhysicalMonsterAttackThread1 = new Thread(playerS2.StartPhysicalMonsterAttack1);
+									playerS2.PhysicalMonsterAttackThread1.Start(parameter17);
+								}
+								else
+								{
+									Task.Factory.StartNew(ProcessPhysicalMonsterAttack, new ThreadParameter(data));
+								}
+							}
+							else
+							{
+								ThreadParameter parameter18 = new ThreadParameter(data);
+									playerS2.StartPhysicalMonsterAttack = ProcessPhysicalMonsterAttack;
+								playerS2.PhysicalMonsterAttackThread = new Thread(playerS2.StartPhysicalMonsterAttack);
+								playerS2.PhysicalMonsterAttackThread.IsBackground = true;
+								playerS2.PhysicalMonsterAttackThread.Start(parameter18);
+							}
+							break;
+						case 2:
+							if (playerS2.MagicPlayerAttackThread != null)
+							{
+								if ((playerS2.MagicPlayerAttackThread.ThreadState.ToString() == "Stopped" || playerS2.MagicPlayerAttackThread.ThreadState.ToString() == "Unstarted") && !playerS2.MagicPlayerAttackThread.ThreadState.ToString().Contains("StopRequested"))
+								{
+									ThreadParameter parameter11 = new ThreadParameter(data, playerS2);
+									playerS2.StartMagicPlayerAttack = ProcessMagicPlayerAttack;
+									playerS2.MagicPlayerAttackThread = new Thread(playerS2.StartMagicPlayerAttack);
+									playerS2.MagicPlayerAttackThread.Start(parameter11);
+								}
+								else
+								{
+									Task.Factory.StartNew(ProcessMagicPlayerAttack, new ThreadParameter(data, playerS2));
+								}
+							}
+							else
+							{
+								ThreadParameter parameter12 = new ThreadParameter(data, playerS2);
+									playerS2.StartMagicPlayerAttack = ProcessMagicPlayerAttack;
+								playerS2.MagicPlayerAttackThread = new Thread(playerS2.StartMagicPlayerAttack);
+								playerS2.MagicPlayerAttackThread.IsBackground = true;
+								playerS2.MagicPlayerAttackThread.Start(parameter12);
+							}
+							break;
+						case 3:
+							if (playerS2.MagicMonsterAttackThread != null)
+							{
+								if ((playerS2.MagicMonsterAttackThread.ThreadState.ToString() == "Stopped" || playerS2.MagicMonsterAttackThread.ThreadState.ToString() == "Unstarted") && !playerS2.MagicMonsterAttackThread.ThreadState.ToString().Contains("StopRequested"))
+								{
+									ThreadParameter parameter = new ThreadParameter(data);
+									playerS2.StartMagicMonsterAttack = ProcessMagicMonsterAttack;
+									playerS2.MagicMonsterAttackThread = new Thread(playerS2.StartMagicMonsterAttack);
+									playerS2.MagicMonsterAttackThread.Start(parameter);
+								}
+								else if (playerS2.MagicMonsterAttackThread1 == null)
+								{
+									ThreadParameter parameter2 = new ThreadParameter(data);
+									playerS2.StartMagicMonsterAttack1 = ProcessMagicMonsterAttackVariant1;
+									playerS2.MagicMonsterAttackThread1 = new Thread(playerS2.StartMagicMonsterAttack1);
+									playerS2.MagicMonsterAttackThread1.IsBackground = true;
+									playerS2.MagicMonsterAttackThread1.Start(parameter2);
+								}
+								else if ((playerS2.MagicMonsterAttackThread1.ThreadState.ToString() == "Stopped" || playerS2.MagicMonsterAttackThread1.ThreadState.ToString() == "Unstarted") && !playerS2.MagicMonsterAttackThread1.ThreadState.ToString().Contains("StopRequested"))
+								{
+									ThreadParameter parameter3 = new ThreadParameter(data);
+									playerS2.StartMagicMonsterAttack1 = ProcessMagicMonsterAttackVariant1;
+									playerS2.MagicMonsterAttackThread1 = new Thread(playerS2.StartMagicMonsterAttack1);
+									playerS2.MagicMonsterAttackThread1.Start(parameter3);
+								}
+								else if (playerS2.MagicMonsterAttackThread2 == null)
+								{
+									ThreadParameter parameter4 = new ThreadParameter(data);
+									playerS2.StartMagicMonsterAttack2 = ProcessMagicMonsterAttackVariant2;
+									playerS2.MagicMonsterAttackThread2 = new Thread(playerS2.StartMagicMonsterAttack2);
+									playerS2.MagicMonsterAttackThread2.IsBackground = true;
+									playerS2.MagicMonsterAttackThread2.Start(parameter4);
+								}
+								else if ((playerS2.MagicMonsterAttackThread2.ThreadState.ToString() == "Stopped" || playerS2.MagicMonsterAttackThread2.ThreadState.ToString() == "Unstarted") && !playerS2.MagicMonsterAttackThread2.ThreadState.ToString().Contains("StopRequested"))
+								{
+									ThreadParameter parameter5 = new ThreadParameter(data);
+									playerS2.StartMagicMonsterAttack2 = ProcessMagicMonsterAttackVariant2;
+									playerS2.MagicMonsterAttackThread2 = new Thread(playerS2.StartMagicMonsterAttack2);
+									playerS2.MagicMonsterAttackThread2.Start(parameter5);
+								}
+								else if (playerS2.MagicMonsterAttackThread3 == null)
+								{
+									ThreadParameter parameter6 = new ThreadParameter(data);
+									playerS2.StartMagicMonsterAttack3 = ProcessMagicMonsterAttackVariant3;
+									playerS2.MagicMonsterAttackThread3 = new Thread(playerS2.StartMagicMonsterAttack3);
+									playerS2.MagicMonsterAttackThread3.IsBackground = true;
+									playerS2.MagicMonsterAttackThread3.Start(parameter6);
+								}
+								else if ((playerS2.MagicMonsterAttackThread3.ThreadState.ToString() == "Stopped" || playerS2.MagicMonsterAttackThread3.ThreadState.ToString() == "Unstarted") && !playerS2.MagicMonsterAttackThread3.ThreadState.ToString().Contains("StopRequested"))
+								{
+									ThreadParameter parameter7 = new ThreadParameter(data);
+									playerS2.StartMagicMonsterAttack3 = ProcessMagicMonsterAttackVariant3;
+									playerS2.MagicMonsterAttackThread3 = new Thread(playerS2.StartMagicMonsterAttack3);
+									playerS2.MagicMonsterAttackThread3.Start(parameter7);
+								}
+								else if (playerS2.MagicMonsterAttackThread4 == null)
+								{
+									ThreadParameter parameter8 = new ThreadParameter(data);
+									playerS2.StartMagicMonsterAttack4 = ProcessMagicMonsterAttackVariant4;
+									playerS2.MagicMonsterAttackThread4 = new Thread(playerS2.StartMagicMonsterAttack4);
+									playerS2.MagicMonsterAttackThread4.IsBackground = true;
+									playerS2.MagicMonsterAttackThread4.Start(parameter8);
+								}
+								else if ((playerS2.MagicMonsterAttackThread4.ThreadState.ToString() == "Stopped" || playerS2.MagicMonsterAttackThread4.ThreadState.ToString() == "Unstarted") && !playerS2.MagicMonsterAttackThread4.ThreadState.ToString().Contains("StopRequested"))
+								{
+									ThreadParameter parameter9 = new ThreadParameter(data);
+									playerS2.StartMagicMonsterAttack4 = ProcessMagicMonsterAttackVariant4;
+									playerS2.MagicMonsterAttackThread4 = new Thread(playerS2.StartMagicMonsterAttack4);
+									playerS2.MagicMonsterAttackThread4.Start(parameter9);
+								}
+								else
+								{
+									Task.Factory.StartNew(ProcessMagicMonsterAttackVariant5, new ThreadParameter(data));
+								}
+							}
+							else
+							{
+								ThreadParameter parameter10 = new ThreadParameter(data);
+									playerS2.StartMagicMonsterAttack = ProcessMagicMonsterAttack;
+								playerS2.MagicMonsterAttackThread = new Thread(playerS2.StartMagicMonsterAttack);
+								playerS2.MagicMonsterAttackThread.IsBackground = true;
+								playerS2.MagicMonsterAttackThread.Start(parameter10);
+							}
+							break;
+						case 4:
+							playerS2.SkillExecutionBlocked = true;
+							break;
+						case 5:
+							playerS2.SkillExecutionBlocked = false;
+							break;
+						default:
+							return null;
+						}
+					}
+					return null;
+				}
+				try
+				{
+					string[] array = Encoding.Default.GetString(data).Split('|');
+					AtSend = new AtServerConnect(int.Parse(array[1]));
+					AtSend.Sestup(int.Parse(array[1]));
+				}
+				catch (Exception ex)
+				{
+					Form1.WriteLine(1, "ATServer 出错1：" + ex.Message);
+				}
+				return null;
+			}
+			catch (Exception ex2)
+			{
+				Form1.WriteLine(1, "攻击伺服器包出错：" + ex2.Message);
+				return null;
+			}
+		}
+
+		// Tra cứu người chơi từ user ID nằm trong packet tấn công AT.
+		// Nghiệp vụ: tìm phiên player tương ứng từ định danh trong packet AT.
+		private playerS FindPlayerFromPacket(byte[] data, int length)
+		{
+			try
+			{
+				int num = 12;
+				for (int i = 0; i < 12; i++)
+				{
+					if (data[22 + i] == 0)
+					{
+						num = i;
+						break;
+					}
+				}
+				byte[] array = new byte[num];
+				Buffer.BlockCopy(data, 22, array, 0, array.Length);
+				string @string = Encoding.Default.GetString(array);
+				playerS value;
+				return World.Players.TryGetValue(@string, out value) ? value : null;
+			}
+			catch
+			{
+				return null;
+			}
+		}
+
+		// wrapper tương thích cho caller legacy tra cứu player trong packet.
+		// Nghiệp vụ: tra cứu player từ định danh nằm trong packet chiến đấu.
+		// Nghiệp vụ: tra cứu phiên người chơi từ định danh trong packet AT.
+		public playerS players(byte[] data, int lenght)
+		{
+			return FindPlayerFromPacket(data, lenght);
+		}
+		// wrapper tương thích cho delegate legacy tấn công vật lý người chơi.
+// Nghiệp vụ: Xử lý packet đòn đánh vật lý lên người chơi.
+		public void 物理攻击人物包(object attackContext) { ProcessPhysicalPlayerAttack(attackContext); }
+		// wrapper tương thích cho delegate legacy tấn công vật lý quái vật.
+// Nghiệp vụ: Xử lý packet đòn đánh vật lý lên quái vật.
+		public void 物理攻击怪物包(object attackContext) { ProcessPhysicalMonsterAttack(attackContext); }
+		// wrapper tương thích cho delegate legacy tấn công vật lý biến thể 1.
+// Nghiệp vụ: Xử lý biến thể packet đòn đánh vật lý lên quái vật.
+		public void 物理攻击怪物包1(object attackContext) { ProcessPhysicalMonsterAttackVariant1(attackContext); }
+		// wrapper tương thích cho delegate legacy tấn công phép quái vật.
+// Nghiệp vụ: Xử lý packet đòn đánh phép lên quái vật.
+		public void 魔法攻击怪物包(object attackContext) { ProcessMagicMonsterAttack(attackContext); }
+		// wrapper tương thích cho delegate legacy tấn công phép biến thể 1.
+// Nghiệp vụ: Xử lý biến thể phép thứ nhất lên quái vật.
+		public void 魔法攻击怪物包1(object attackContext) { ProcessMagicMonsterAttackVariant1(attackContext); }
+		// wrapper tương thích cho delegate legacy tấn công phép biến thể 2.
+// Nghiệp vụ: Xử lý biến thể phép thứ hai lên quái vật.
+		public void 魔法攻击怪物包2(object attackContext) { ProcessMagicMonsterAttackVariant2(attackContext); }
+		// wrapper tương thích cho delegate legacy tấn công phép biến thể 3.
+// Nghiệp vụ: Xử lý biến thể phép thứ ba lên quái vật.
+		public void 魔法攻击怪物包3(object attackContext) { ProcessMagicMonsterAttackVariant3(attackContext); }
+		// wrapper tương thích cho delegate legacy tấn công phép biến thể 4.
+// Nghiệp vụ: Xử lý biến thể phép thứ tư lên quái vật.
+		public void 魔法攻击怪物包4(object attackContext) { ProcessMagicMonsterAttackVariant4(attackContext); }
+		// wrapper tương thích cho delegate legacy tấn công phép biến thể 5.
+// Nghiệp vụ: Xử lý biến thể phép thứ năm lên quái vật.
+		public void 魔法攻击怪物包5(object attackContext) { ProcessMagicMonsterAttackVariant5(attackContext); }
+		// wrapper tương thích cho delegate legacy tấn công phép người chơi.
+// Nghiệp vụ: Xử lý packet đòn đánh phép lên người chơi.
+		public void 魔法攻击人物包(object attackContext) { ProcessMagicPlayerAttack(attackContext); }
+	}
+}

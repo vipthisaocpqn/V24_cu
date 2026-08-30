@@ -1,0 +1,1210 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Data;
+using System.Net;
+using System.Security.Cryptography;
+using System.Windows.Forms;
+using loginServer.DbClss;
+
+namespace loginServer
+{
+	public class World
+	{
+		public static ThreadSafeDictionary<int, NetState> ConnectLst = new ThreadSafeDictionary<int, NetState>();
+
+		public static ThreadSafeDictionary<IntPtr, SockClient> ServerLst = new ThreadSafeDictionary<IntPtr, SockClient>();
+
+		public static Dictionary<string, playerS> Players = new Dictionary<string, playerS>();
+
+		public static Dictionary<string, playerS> PlayersTemp = new Dictionary<string, playerS>();
+
+		public static Queue m_Disposed = Queue.Synchronized(new Queue());
+
+		public static Queue Connect = Queue.Synchronized(new Queue());
+
+		public static Queue 狮子吼List = Queue.Synchronized(new Queue());
+
+		public static int 狮子吼ID = 0;
+
+		public static int 狮子吼最大数 = 100;
+
+		public static Dictionary<string, DbClass> Db = new Dictionary<string, DbClass>();
+
+		public static List<ServerClass> ServerList = new List<ServerClass>();
+
+		public static List<IPAddress> BipList = new List<IPAddress>();
+
+		public static int ServerCount = 0;
+
+		public static int ServerIDStart = 1;
+
+		public static string SocketState = "Stoped";
+
+		public static Dictionary<string, int> PVPList = new Dictionary<string, int>();
+
+		public static Dictionary<string, KillClass> KillList = new Dictionary<string, KillClass>();
+
+		public static Dictionary<string, RunMoreClass> RunMoreClass = new Dictionary<string, RunMoreClass>();
+
+		public static int 转发器网关服务端口 = 50200;
+
+		public static int 帐号验证服务器端口 = 55970;
+
+		public static int AtPort = 55980;
+
+		public static int 游戏登陆服务器端口 = 1300;
+
+		public static int 游戏登陆服务器端口1 = 1300;
+
+		public static int 游戏登陆端口最大连接数 = 100;
+
+		public static int 游戏登陆端口最大连接时间数 = 1000;
+
+		public static string 分区号 = "";
+
+		public static int 封IP = 0;
+
+		public static int ver = 1;
+
+		public static int 真实线路切换 = 0;
+
+		public static string 封地区 = "";
+
+		public static string 封IP段 = "";
+
+		public static string 注册网站地址 = "http://rxjh.xwwl.net";
+
+		public static int[] 分区线路状态 = new int[20];
+
+		public static string 解地区 = "";
+
+		public static int 自动连接时间 = 10000;
+
+		public static bool 主Socket = false;
+
+		public static bool 断开连接 = true;
+
+		public static bool 加入过滤列表 = true;
+
+		public static bool 关闭连接 = true;
+
+		public static int 自动查询多开 = 0;
+
+		public static int 多开查询操作 = 0;
+
+		public static int 允许多开数量 = 0;
+
+		public static int 复查查询多开 = 0;
+
+		public static int 复查查询操作 = 0;
+
+		public static int 复查多开数量 = 0;
+
+		public static int 开启节点 = 0;
+
+		public static int 是否开启票红字 = 0;
+
+		public static Dictionary<int, string> NodeServer = new Dictionary<int, string>();
+
+		public static byte[] bNodeServer = null;
+
+		public static string 游戏服务器IP = "127.0.0.1";
+
+		public static int 缓冲区倍数 = 1000;
+
+		public static int aaaaaa = 1;
+
+		public static int 是否加密 = 1;
+
+		public static string 服务器名;
+
+		// Nghiệp vụ: hàng đợi và mã định danh thông báo server shout.
+		public static Queue LionRoarQueue { get => 狮子吼List; set => 狮子吼List = value; }
+		public static int LionRoarId { get => 狮子吼ID; set => 狮子吼ID = value; }
+		// Nghiệp vụ: số lượng shout tối đa được phép trong phiên.
+		public static int LionRoarMaxCount { get => 狮子吼最大数; set => 狮子吼最大数 = value; }
+		// Nghiệp vụ: trạng thái và thông tin tuyến LoginServer.
+		public static string RegionLineId { get => 分区号; set => 分区号 = value; }
+		public static int IpBlockMode { get => 封IP; set => 封IP = value; }
+		public static string RegionBlockList { get => 封地区; set => 封地区 = value; }
+		public static string IpBlockRange { get => 封IP段; set => 封IP段 = value; }
+		public static string UnblockedRegionList { get => 解地区; set => 解地区 = value; }
+		public static int[] RegionLineStates { get => 分区线路状态; set => 分区线路状态 = value; }
+		public static int ConnectionRetryMilliseconds { get => 自动连接时间; set => 自动连接时间 = value; }
+		// Nghiệp vụ: bật tắt các kênh socket và chính sách ngắt kết nối.
+		public static bool PrimarySocketEnabled { get => 主Socket; set => 主Socket = value; }
+		public static bool DisconnectOnInvalidSession { get => 断开连接; set => 断开连接 = value; }
+		public static bool AddToFilterList { get => 加入过滤列表; set => 加入过滤列表 = value; }
+		public static bool CloseSocketOnError { get => 关闭连接; set => 关闭连接 = value; }
+		// Nghiệp vụ: cấu hình kiểm tra và xử lý multi-login.
+		public static int AutoMultiLoginCheck { get => 自动查询多开; set => 自动查询多开 = value; }
+		public static int MultiLoginOperation { get => 多开查询操作; set => 多开查询操作 = value; }
+		public static int MultiLoginLimit { get => 允许多开数量; set => 允许多开数量 = value; }
+		public static int RecheckMultiLoginOperation { get => 复查查询操作; set => 复查查询操作 = value; }
+		public static int RecheckMultiLoginLimit { get => 复查多开数量; set => 复查多开数量 = value; }
+
+		// Nghiệp vụ: cổng gateway tiếp nhận kết nối điều phối.
+		public static int GatewayPort { get => 转发器网关服务端口; set => 转发器网关服务端口 = value; }
+		// Nghiệp vụ: cổng xác thực tài khoản của LoginServer.
+		public static int AccountValidationPort { get => 帐号验证服务器端口; set => 帐号验证服务器端口 = value; }
+		// Nghiệp vụ: cổng kết nối máy chủ AT.
+		public static int AtServerPort { get => AtPort; set => AtPort = value; }
+		// Nghiệp vụ: cổng đăng nhập game server chính.
+		public static int GameLoginPort { get => 游戏登陆服务器端口; set => 游戏登陆服务器端口 = value; }
+		// Nghiệp vụ: cổng đăng nhập game server phụ.
+		public static int SecondaryGameLoginPort { get => 游戏登陆服务器端口1; set => 游戏登陆服务器端口1 = value; }
+		// Nghiệp vụ: giới hạn số thông báo kiểu hét được phát trong hệ thống.
+		public static int LionRoarLimit { get => 狮子吼最大数; set => 狮子吼最大数 = value; }
+		// Nghiệp vụ: phiên bản cấu hình/protocol của LoginServer.
+		public static int ConfigurationVersion { get => ver; set => ver = value; }
+		// Nghiệp vụ: giới hạn số kết nối đồng thời tới cổng đăng nhập.
+		public static int GameLoginMaxConnections { get => 游戏登陆端口最大连接数; set => 游戏登陆端口最大连接数 = value; }
+		// Nghiệp vụ: thời gian tối đa duy trì kết nối đăng nhập.
+		public static int GameLoginMaxConnectionTime { get => 游戏登陆端口最大连接时间数; set => 游戏登陆端口最大连接时间数 = value; }
+		// Nghiệp vụ: mã khu vực dùng để chọn danh sách server.
+		public static string RegionId { get => 分区号; set => 分区号 = value; }
+		// Nghiệp vụ: bật hoặc tắt kiểm tra IP bị cấm.
+		public static int IpBanEnabled { get => 封IP; set => 封IP = value; }
+		// Nghiệp vụ: bật hoặc tắt chuyển line thực tế.
+		public static int RealLineSwitchEnabled { get => 真实线路切换; set => 真实线路切换 = value; }
+		// Nghiệp vụ: bật hoặc tắt node server trong LoginServer.
+		public static int NodeEnabled { get => 开启节点; set => 开启节点 = value; }
+		// Nghiệp vụ: thao tác xử lý khi phát hiện đăng nhập nhiều tài khoản.
+		public static int MultiLoginAction { get => 多开查询操作; set => 多开查询操作 = value; }
+		// Nghiệp vụ: danh sách khu vực bị hạn chế đăng nhập.
+		public static string BannedRegion { get => 封地区; set => 封地区 = value; }
+		// Nghiệp vụ: danh sách dải IP bị hạn chế đăng nhập.
+		public static string BannedIpRange { get => 封IP段; set => 封IP段 = value; }
+		// Nghiệp vụ: địa chỉ website đăng ký tài khoản.
+		public static string RegistrationWebsite { get => 注册网站地址; set => 注册网站地址 = value; }
+		// Nghiệp vụ: địa chỉ IP mặc định của game server.
+		public static string GameServerIp { get => 游戏服务器IP; set => 游戏服务器IP = value; }
+		// Nghiệp vụ: khoảng thời gian tự động kết nối lại server.
+		public static int ConnectionInterval { get => 自动连接时间; set => 自动连接时间 = value; }
+		// Nghiệp vụ: trạng thái socket chính của LoginServer.
+		public static bool MainSocketEnabled { get => 主Socket; set => 主Socket = value; }
+		// Nghiệp vụ: cho phép đóng kết nối khi phiên không hợp lệ.
+		public static bool DisconnectEnabled { get => 断开连接; set => 断开连接 = value; }
+		// Nghiệp vụ: cho phép thêm người chơi vào danh sách lọc.
+		public static bool FilterListEnabled { get => 加入过滤列表; set => 加入过滤列表 = value; }
+		// Nghiệp vụ: cho phép đóng socket khi xử lý lỗi kết nối.
+		public static bool CloseConnectionEnabled { get => 关闭连接; set => 关闭连接 = value; }
+		// Nghiệp vụ: bật kiểm tra đăng nhập nhiều tài khoản tự động.
+		public static int MultiLoginCheckEnabled { get => 自动查询多开; set => 自动查询多开 = value; }
+		// Nghiệp vụ: giới hạn số tài khoản được phép đăng nhập đồng thời.
+		public static int AllowedMultiLoginCount { get => 允许多开数量; set => 允许多开数量 = value; }
+		// Nghiệp vụ: tên hiển thị của cụm LoginServer.
+		public static string ServerName { get => 服务器名; set => 服务器名 = value; }
+		// Nghiệp vụ: bật kiểm tra lại các phiên đăng nhập nhiều tài khoản.
+		public static int RecheckMultiLoginEnabled { get => 复查查询多开; set => 复查查询多开 = value; }
+		// Nghiệp vụ: giới hạn số phiên trong lần kiểm tra lại multi-login.
+		public static int RecheckMultiLoginCount { get => 复查多开数量; set => 复查多开数量 = value; }
+		// Nghiệp vụ: thao tác xử lý khi phát hiện multi-login trong lần kiểm tra lại.
+		public static int RecheckMultiLoginAction { get => 复查查询操作; set => 复查查询操作 = value; }
+		// Nghiệp vụ: kiểm tra và xử lý các tài khoản đang bị cấm.
+		// Nghiệp vụ: kiểm tra và làm mới danh sách tài khoản bị cấm.
+		public static void QueryBannedAccounts() => RefreshBannedAccounts();
+		// Nghiệp vụ: hệ số cấp phát bộ đệm nhận dữ liệu mạng.
+		public static int ReceiveBufferMultiplier { get => 缓冲区倍数; set => 缓冲区倍数 = value; }
+		// Nghiệp vụ: bật mã hóa dữ liệu giữa LoginServer và máy chủ AT.
+		public static int EncryptionEnabled { get => 是否加密; set => 是否加密 = value; }
+		// Nghiệp vụ: danh sách khu vực được phép ngoại lệ khỏi lệnh cấm.
+		public static string UnbannedRegion { get => 解地区; set => 解地区 = value; }
+		// Nghiệp vụ: trạng thái line của từng khu vực server.
+		public static int[] RegionLineStatus { get => 分区线路状态; set => 分区线路状态 = value; }
+
+		// Nạp cấu hình chính của LoginServer từ nguồn cấu hình hiện tại.
+		public void SetConfig()
+		{
+			AccountValidationPort = ((Config.IniReadValue("LoginServer", "帐号验证服务器端口") == "") ? 55970 : int.Parse(Config.IniReadValue("LoginServer", "帐号验证服务器端口")));
+			GatewayPort = ((Config.IniReadValue("LoginServer", "转发器网关服务端口") == "") ? 50200 : int.Parse(Config.IniReadValue("LoginServer", "转发器网关服务端口")));
+			GameLoginPort = ((Config.IniReadValue("LoginServer", "游戏登陆服务器端口") == "") ? 1300 : int.Parse(Config.IniReadValue("LoginServer", "游戏登陆服务器端口")));
+			GameLoginMaxConnections = ((Config.IniReadValue("LoginServer", "游戏登陆端口最大连接数") == "") ? 10 : int.Parse(Config.IniReadValue("LoginServer", "游戏登陆端口最大连接数")));
+			GameLoginMaxConnectionTime = ((Config.IniReadValue("LoginServer", "游戏登陆端口最大连接时间数") == "") ? 1000 : int.Parse(Config.IniReadValue("LoginServer", "游戏登陆端口最大连接时间数")));
+			ConfigurationVersion = ((Config.IniReadValue("LoginServer", "ver") == "") ? ConfigurationVersion : int.Parse(Config.IniReadValue("LoginServer", "ver")));
+			ConnectionInterval = ((Config.IniReadValue("LoginServer", "自动连接时间") == "") ? ConnectionInterval : int.Parse(Config.IniReadValue("LoginServer", "自动连接时间")));
+			ServerName = Config.IniReadValue("LoginServer", "服务器名").Trim();
+			AtServerPort = ((Config.IniReadValue("LoginServer", "AtPort") == "") ? 55980 : int.Parse(Config.IniReadValue("LoginServer", "AtPort")));
+			ReceiveBufferMultiplier = ((Config.IniReadValue("LoginServer", "缓冲区倍数") == "") ? 1000 : int.Parse(Config.IniReadValue("LoginServer", "缓冲区倍数")));
+			RegionId = Config.IniReadValue("LoginServer", "分区号").Trim();
+			RegistrationWebsite = ((Config.IniReadValue("LoginServer", "注册网站地址") == "") ? RegistrationWebsite : Config.IniReadValue("LoginServer", "注册网站地址"));
+			AllowedMultiLoginCount = ((Config.IniReadValue("LoginServer", "允许多开数量") == "") ? AllowedMultiLoginCount : int.Parse(Config.IniReadValue("LoginServer", "允许多开数量")));
+			MultiLoginCheckEnabled = ((Config.IniReadValue("LoginServer", "自动查询多开") == "") ? MultiLoginCheckEnabled : int.Parse(Config.IniReadValue("LoginServer", "自动查询多开")));
+			MultiLoginAction = ((Config.IniReadValue("LoginServer", "多开查询操作") == "") ? MultiLoginAction : int.Parse(Config.IniReadValue("LoginServer", "多开查询操作")));
+			NodeEnabled = ((Config.IniReadValue("LoginServer", "开启节点") == "") ? NodeEnabled : int.Parse(Config.IniReadValue("LoginServer", "开启节点")));
+			RealLineSwitchEnabled = ((Config.IniReadValue("LoginServer", "真实线路切换") == "") ? RealLineSwitchEnabled : int.Parse(Config.IniReadValue("LoginServer", "真实线路切换")));
+			RecheckMultiLoginCount = ((Config.IniReadValue("LoginServer", "复查多开数量") == "") ? RecheckMultiLoginCount : int.Parse(Config.IniReadValue("LoginServer", "复查多开数量")));
+			RecheckMultiLoginEnabled = ((Config.IniReadValue("LoginServer", "复查查询多开") == "") ? RecheckMultiLoginEnabled : int.Parse(Config.IniReadValue("LoginServer", "复查查询多开")));
+			复查查询操作 = ((Config.IniReadValue("LoginServer", "复查查询操作") == "") ? 复查查询操作 : int.Parse(Config.IniReadValue("LoginServer", "复查查询操作")));
+			EncryptionEnabled = ((!(Config.IniReadValue("LoginServer", "是否加密") == "")) ? int.Parse(Config.IniReadValue("LoginServer", "是否加密")) : 0);
+			string[] array = Config.IniReadValue("LoginServer", "分区线路状态").Split(',');
+			for (int i = 0; i < 20; i++)
+			{
+				RegionLineStatus[i] = int.Parse(array[i]);
+			}
+			Db.Clear();
+			Config.Path = Application.StartupPath + "\\config.ini";
+			Db.Add("rxjhaccount", new DbClass
+			{
+				ServerDb = "rxjhaccount",
+				SqlConnect = "server=" + Config.IniReadValue("LoginServer", "Server").Trim() + ";uid=" + Config.IniReadValue("LoginServer", "UserName").Trim() + ";pwd=" + Config.IniReadValue("LoginServer", "PassWord").Trim() + ";database=" + Config.IniReadValue("LoginServer", "DataName").Trim()
+			});
+			NodeServer.Clear();
+			int num = int.Parse(Config.IniReadValue("NodeServer", "ServerCount").Trim());
+			for (int j = 0; j < num; j++)
+			{
+				NodeServer.Add(j, Config.IniReadValue("NodeServer", "ServerAddr" + (j + 1)).Trim());
+			}
+			ServerCount = int.Parse(Config.IniReadValue("LoginServer", "serverCount"));
+			ServerList.Clear();
+			for (int k = 0; k < ServerCount; k++)
+			{
+				ServerClass serverClass = new ServerClass();
+				serverClass.SERVER_NAME = Config.IniReadValue("server" + k, "servername");
+				serverClass.ServerCount = int.Parse(Config.IniReadValue("server" + k, "serverCount"));
+				for (int l = 0; l < serverClass.ServerCount; l++)
+				{
+					ServerXlClass serverXlClass = new ServerXlClass();
+					string[] array2 = Config.IniReadValue("server" + k, "server" + l).Split(',');
+					serverXlClass.SERVER_NAME = array2[0];
+					serverXlClass.ServerId = l;
+					serverXlClass.ServerZId = int.Parse(array2[4]);
+					serverXlClass.SERVER_IP = array2[2];
+					serverXlClass.SERVER_PORT = array2[3];
+					serverClass.ServerList.Add(serverXlClass);
+				}
+				ServerXlClass serverXlClass2 = new ServerXlClass();
+				string[] array3 = Config.IniReadValue("server" + k, "serverX").Split(',');
+				serverXlClass2.SERVER_NAME = array3[0];
+				serverXlClass2.ServerId = 20;
+				serverXlClass2.ServerZId = int.Parse(array3[4]);
+				serverXlClass2.SERVER_IP = array3[2];
+				serverXlClass2.SERVER_PORT = array3[3];
+				serverClass.ServerList.Add(serverXlClass2);
+				ServerList.Add(serverClass);
+			}
+			SetConfig3();
+			SetConfig4();
+			LoadMultiLoginUsers();
+			Form1.WriteLine(2, "加载配置文件完成");
+		}
+
+		// Nạp nhóm cấu hình kết nối và vận hành bổ sung.
+		public void SetConfig3()
+		{
+			IpBanEnabled = ((!(Config.IniReadValue("LoginServer", "封IP") == "")) ? int.Parse(Config.IniReadValue("LoginServer", "封IP")) : 0);
+			BannedRegion = Config.IniReadValue("LoginServer", "封地区");
+			UnbannedRegion = Config.IniReadValue("LoginServer", "解地区");
+			BannedIpRange = Config.IniReadValue("LoginServer", "封IP段");
+			Form1.WriteLine(2, "加载封IP完成");
+		}
+
+		// Sinh seed ngẫu nhiên dùng cho các hoạt động khởi tạo LoginServer.
+		// Nghiệp vụ: tạo seed ngẫu nhiên phục vụ xử lý server.
+		public static int GetRandomSeed()
+		{
+			byte[] array = new byte[4];
+			new RNGCryptoServiceProvider().GetBytes(array);
+			return BitConverter.ToInt32(array, 0);
+		}
+
+		// Nạp danh sách giới hạn đăng nhập nhiều tài khoản từ cơ sở dữ liệu.
+		public void LoadMultiLoginUsers()
+		{
+			RunMoreClass.Clear();
+			DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT    *    FROM    限制IP多开表", "rxjhaccount");
+			if (dBToDataTable == null)
+			{
+				return;
+			}
+			if (dBToDataTable.Rows.Count == 0)
+			{
+				Form1.WriteLine(2, "加载多开用户完成----没有数据");
+			}
+			else
+			{
+				for (int i = 0; i < dBToDataTable.Rows.Count; i++)
+				{
+					RunMoreClass runMoreClass = new RunMoreClass();
+					runMoreClass.ProcessIdentifier = dBToDataTable.Rows[i]["FLD_PID"].ToString();
+					runMoreClass.ExpirationTime = (DateTime)dBToDataTable.Rows[i]["FLD_TIME"];
+					runMoreClass.AllowedConcurrentSessions = (int)dBToDataTable.Rows[i]["FLD_NUMBER"];
+					if (!RunMoreClass.ContainsKey(runMoreClass.ProcessIdentifier))
+					{
+						RunMoreClass.Add(runMoreClass.ProcessIdentifier, runMoreClass);
+					}
+				}
+				Form1.WriteLine(2, "加载多开用户完成    数量:" + dBToDataTable.Rows.Count);
+			}
+			dBToDataTable.Dispose();
+		}
+
+		// wrapper tương thích cho caller legacy nạp danh sách multi-login.
+		public void 加载多开用户() => LoadMultiLoginUsers();
+
+		// Chuyển địa chỉ IPv4 dạng chuỗi sang số dùng trong quản lý kết nối.
+		// Nghiệp vụ: chuyển địa chỉ IPv4 sang số để so sánh mạng.
+		public static long IpToInt(string ip)
+		{
+			char[] separator = new char[1] { '.' };
+			string[] array = ip.Split(separator);
+			return (long.Parse(array[0]) << 24) | (long.Parse(array[1]) << 16) | (long.Parse(array[2]) << 8) | long.Parse(array[3]);
+		}
+
+		// Nạp nhóm cấu hình server và giới hạn hoạt động cuối cùng.
+		public void SetConfig4()
+		{
+			try
+			{
+				int num = 0;
+				if (开启节点 != 1)
+				{
+					return;
+				}
+				bNodeServer = new byte[(NodeServer.Count + 1) * 4 + 2];
+				bNodeServer[0] = (byte)开启节点;
+				foreach (string value in NodeServer.Values)
+				{
+					long num2;
+					try
+					{
+						num2 = IpToInt(value);
+					}
+					catch
+					{
+						try
+						{
+							num2 = IpToInt(Dns.GetHostEntry(value).AddressList[0].ToString());
+							goto end_IL_0068;
+						}
+						catch
+						{
+						}
+						continue;
+						end_IL_0068:;
+					}
+					if (num2 > 0)
+					{
+						Buffer.BlockCopy(BitConverter.GetBytes(num2), 0, bNodeServer, 2 + num * 4, 4);
+						num++;
+					}
+				}
+				Form1.WriteLine(2, "加载节点服务器完成    节点数量:" + NodeServer.Count);
+			}
+			catch (Exception ex)
+			{
+				Exception ex2 = ex;
+				Form1.WriteLine(2, "加载节点服务器出错:" + ex2.Message);
+			}
+		}
+
+		// Gửi lệnh điều khiển tới game client thông qua game server được chọn.
+		// Nghiệp vụ: gửi thao tác điều khiển tới client qua game server.
+		// Nghiệp vụ: chuyển yêu cầu vận hành từ LoginServer tới client qua GameServer.
+		public static void SendClientOperation(string serverId, string worldId, string operationCode)
+		{
+			if (worldId == null || worldId == "" || serverId == null)
+			{
+				return;
+			}
+			foreach (SockClient value in ServerLst.Values)
+			{
+				if (RxjhClass.IsEquals(value.ServerId, serverId))
+				{
+					value.SendText("OpClient|" + worldId + "|" + operationCode);
+					break;
+				}
+			}
+		}
+
+		// Tra cứu kết nối tài khoản theo mã world của LoginServer.
+		// Nghiệp vụ: tra cứu kết nối tài khoản theo world ID.
+		// Nghiệp vụ: lấy trạng thái kết nối của tài khoản theo máy chủ thế giới.
+		public static NetState GetAccountNetworkState(int worldId)
+		{
+			if (!ConnectLst.TryGetValue(worldId, out var value))
+			{
+				return null;
+			}
+			return value;
+		}
+
+		// wrapper tương thích cho caller legacy tra cứu dữ liệu tài khoản.
+		public static NetState 得到帐号数据(int wid)
+		{
+			return GetAccountNetworkState(wid);
+		}
+
+		// Xử lý hàng đợi đăng nhập người chơi từ các game server.
+		// Nghiệp vụ: xử lý hàng đợi đăng nhập từ các game server.
+		// Nghiệp vụ: xử lý hàng đợi yêu cầu máy chủ đang chờ điều phối.
+		public static void ProcessSerQueue()
+		{
+			try
+			{
+				int num = 0;
+				while (num < 200 && Connect.Count > 0)
+				{
+					num++;
+					SevConnClass sevConnClass = (SevConnClass)Connect.Dequeue();
+					try
+					{
+						if (sevConnClass.UserId.IndexOf(' ', sevConnClass.UserId.Length - 1) != -1)
+						{
+							Form1.WriteLine(1, "用户非法登陆[" + sevConnClass.UserId + "]" + sevConnClass.UserIp);
+						}
+						else
+						{
+							if (!TryKickPlayer(sevConnClass.UserId))
+							{
+								playerS playerS2 = QueryPlayer(sevConnClass.UserId);
+								if (playerS2 == null)
+								{
+									continue;
+								}
+								string smsg = string.Empty;
+								int num2 = CountMultiLoginUsers(sevConnClass.BoundAccount, out smsg);
+				Form1.WriteLine(100, "IP[" + sevConnClass.UserIp + "]  目前多开为：" + num2 + "  允许多开：" + AllowedMultiLoginCount);
+				if (num2 > AllowedMultiLoginCount)
+								{
+									bool flag = false;
+					if (RunMoreClass.TryGetValue(sevConnClass.BoundAccount, out var value) && DateTime.Now < value.ExpirationTime && num2 <= value.AllowedConcurrentSessions)
+									{
+										flag = true;
+									}
+									if (!flag)
+									{
+										Form1.WriteLine(6, "用户非法多开[" + sevConnClass.UserId + "]" + sevConnClass.BoundAccount + "其他多开账号：" + smsg);
+										switch (多开查询操作)
+										{
+										case 1:
+											RxjhClass.SetUserIdONLINE(playerS2.UserId);
+									KickPlayerOnServer(sevConnClass.ServerIdentifier, sevConnClass.WorldIdentifier);
+											lock (Players)
+											{
+												Players.Remove(playerS2.UserId);
+											}
+											playerS2.npcyd.Dispose();
+											return;
+										case 2:
+											lock (Players)
+											{
+												foreach (playerS item in (IEnumerable<playerS>)Players.Values)
+												{
+											if (RxjhClass.IsEquals(item.BoundAccount, sevConnClass.BoundAccount) && int.Parse(item.OfflineTraining) == 0)
+													{
+														RxjhClass.SetUserIdONLINE(playerS2.UserId);
+											KickPlayerOnServer(sevConnClass.ServerIdentifier, sevConnClass.WorldIdentifier);
+														lock (Players)
+														{
+															Players.Remove(item.UserId);
+														}
+														item.npcyd.Dispose();
+														break;
+													}
+												}
+											}
+										playerS2.ConnectionState = 0;
+										playerS2.ServerId = sevConnClass.ServerIdentifier;
+										playerS2.WorldId = sevConnClass.WorldIdentifier;
+										playerS2.BoundAccount = sevConnClass.BoundAccount;
+											sevConnClass.Server.SendText("用户登陆|" + sevConnClass.UserId + "|" + sevConnClass.WorldID + "|不在线|" + playerS2.OriginalServerIp + "|" + playerS2.OriginalServerPort + "|" + playerS2.SilverSquareServerIp + "|" + playerS2.SilverSquareServerPort + "|" + playerS2.OriginalServerIndex + "|" + playerS2.OriginalServerId);
+											break;
+										}
+									}
+									else
+									{
+										Form1.WriteLine(6, "白名单用户多开[" + sevConnClass.UserId + "]" + sevConnClass.BoundAccount + "其他多开账号：" + smsg);
+										playerS2.ConnectionState = 0;
+										playerS2.ServerId = sevConnClass.ServerIdentifier;
+										playerS2.WorldId = sevConnClass.WorldIdentifier;
+										playerS2.BoundAccount = sevConnClass.BoundAccount;
+										sevConnClass.Server.SendText("用户登陆|" + sevConnClass.UserId + "|" + sevConnClass.WorldID + "|不在线|" + playerS2.OriginalServerIp + "|" + playerS2.OriginalServerPort + "|" + playerS2.SilverSquareServerIp + "|" + playerS2.SilverSquareServerPort + "|" + playerS2.OriginalServerIndex + "|" + playerS2.OriginalServerId);
+									}
+								}
+								else
+								{
+									playerS2.ConnectionState = 0;
+									playerS2.ServerId = sevConnClass.ServerIdentifier;
+									playerS2.WorldId = sevConnClass.WorldIdentifier;
+									playerS2.BoundAccount = sevConnClass.BoundAccount;
+									sevConnClass.Server.SendText("用户登陆|" + sevConnClass.UserId + "|" + sevConnClass.WorldID + "|不在线|" + playerS2.OriginalServerIp + "|" + playerS2.OriginalServerPort + "|" + playerS2.SilverSquareServerIp + "|" + playerS2.SilverSquareServerPort + "|" + playerS2.OriginalServerIndex + "|" + playerS2.OriginalServerId);
+								}
+								continue;
+							}
+							lock (Players)
+							{
+								Players.Remove(sevConnClass.UserId);
+							}
+							KickPlayerOnServer(sevConnClass.ServerID, sevConnClass.WorldID);
+						}
+					}
+					catch (Exception ex)
+					{
+						Form1.WriteLine(1, "ProcessSerQueue()出错    " + ex.Message);
+					}
+				}
+			}
+			catch
+			{
+			}
+		}
+
+		// Đếm các phiên dùng chung tài khoản và tạo danh sách cảnh báo multi-login.
+		// Nghiệp vụ: đếm các phiên dùng chung tài khoản và tạo cảnh báo.
+		// Nghiệp vụ: đếm các phiên đăng nhập trùng và tạo thông báo kiểm tra.
+		public static int CountMultiLoginUsers(string accountName, out string message)
+		{
+			message = "";
+			if (MultiLoginCheckEnabled == 0)
+			{
+				return 0;
+			}
+			int num = 0;
+			foreach (playerS item in (IEnumerable<playerS>)Players.Values)
+			{
+				if (item != null && RxjhClass.IsEquals(item.BoundAccount, accountName) && item.OfflineTraining == "0")
+				{
+					message += item.UserId;
+					message += "        ";
+					num++;
+				}
+			}
+			message += accountName;
+			return num;
+		}
+
+		// wrapper tương thích cho caller legacy kiểm tra multi-login.
+		public static int 查询多开数量(string accountName, out string message)
+		{
+			return CountMultiLoginUsers(accountName, out message);
+		}
+
+		// Phát hàng đợi thông báo server shout tới các game server đang kết nối.
+		// Nghiệp vụ: phát hàng đợi shout tới các game server.
+		// Nghiệp vụ: phát các tin nhắn truyền âm đang chờ tới máy chủ đích.
+		public static void ProcessServerShoutQueue()
+		{
+			if (狮子吼List.Count <= 0)
+			{
+				return;
+			}
+			狮子吼Class shoutEntry = (狮子吼Class)狮子吼List.Dequeue();
+			foreach (SockClient value in ServerLst.Values)
+			{
+				value.SendText("狮子吼|OK|" + shoutEntry.FLD_INDEX + "|" + shoutEntry.UserName + "|" + shoutEntry.TxtId + "|" + shoutEntry.Txt + "|" + shoutEntry.线Id + "|" + shoutEntry.Map + "|" + shoutEntry.样式);
+			}
+		}
+
+		// wrapper tương thích cho caller legacy xử lý hàng đợi server shout.
+		public static void Process狮子吼Queue()
+		{
+			ProcessServerShoutQueue();
+		}
+
+		// Gửi thông báo truyền âm tới toàn bộ game server đang kết nối.
+		// Nghiệp vụ: gửi thông điệp truyền âm giữa các server.
+		// Nghiệp vụ: gửi tin nhắn truyền âm tới nhân vật hoặc nhóm đích.
+		public static void SendVoiceMessage(string characterGlobalId, string name, string targetName, string msg, int msgType, string stringHex)
+		{
+			foreach (SockClient value in ServerLst.Values)
+			{
+				value.SendText("传音消息|" + characterGlobalId + "|" + name + "|" + targetName + "|" + msg + "|" + msgType + "|" + stringHex);
+			}
+		}
+
+		// wrapper tương thích cho caller legacy gửi truyền âm.
+		public static void 发送传音消息(string characterGlobalId, string name, string targetName, string msg, int msgType, string stringHex)
+		{
+			SendVoiceMessage(characterGlobalId, name, targetName, msg, msgType, stringHex);
+		}
+
+		// Gửi thông báo bang hội tới toàn bộ game server đang kết nối.
+		// Nghiệp vụ: phát thông báo bang hội tới các server kết nối.
+		// Nghiệp vụ: phát thông báo tới thành viên bang hội.
+		public static void SendFactionMessage(string factionName, string stringHex)
+		{
+			foreach (SockClient value in ServerLst.Values)
+			{
+				value.SendText("帮派消息|" + factionName + "|" + stringHex);
+			}
+		}
+
+		// wrapper tương thích cho caller legacy gửi thông báo bang hội.
+		public static void 发送帮派消息(string factionName, string stringHex)
+		{
+			SendFactionMessage(factionName, stringHex);
+		}
+
+		// Gửi thông báo liên minh tới nhóm server được chỉ định.
+		// Nghiệp vụ: gửi tin nhắn liên minh tới nhóm server.
+		// Nghiệp vụ: phát thông báo tới các bang hội trong cùng liên minh.
+		public static void SendAllianceMessage(string factionName, string username, string msg, string serverGroup)
+		{
+			foreach (SockClient value in ServerLst.Values)
+			{
+				value.SendText("同盟聊天|OK|" + factionName + "|" + username + "|" + msg + "|" + int.Parse(serverGroup));
+			}
+		}
+
+		// wrapper tương thích cho caller legacy gửi thông báo liên minh.
+		public static void 发送同盟消息(string factionName, string username, string msg, string serverGroup)
+		{
+			SendAllianceMessage(factionName, username, msg, serverGroup);
+		}
+
+		// Gửi thông báo hoạt động tới nhóm server được chỉ định.
+		// Nghiệp vụ: phát thông báo hoạt động phe tới nhóm server.
+		// Nghiệp vụ: phát thông báo hoạt động tới người chơi thuộc nhóm máy chủ.
+		public static void SendActivityMessage(string factionName, string username, string msg, string serverGroup)
+		{
+			foreach (SockClient value in ServerLst.Values)
+			{
+				value.SendText("活动开启|势力战|" + factionName + "|" + username + "|" + msg + "|" + int.Parse(serverGroup));
+			}
+		}
+
+		// wrapper tương thích cho caller legacy gửi thông báo hoạt động.
+		public static void 发送活动消息(string factionName, string username, string msg, string serverGroup)
+		{
+			SendActivityMessage(factionName, username, msg, serverGroup);
+		}
+
+		// Thông báo thay đổi cổng tới các server game đang kết nối.
+		// Nghiệp vụ: thông báo thay đổi cổng cho toàn bộ game server.
+		// Nghiệp vụ: thông báo thay đổi cổng kết nối tới các máy chủ liên quan.
+		public static void NotifyPortChanged()
+		{
+			if (WGServer.clients == null)
+			{
+				return;
+			}
+			foreach (WGSockClient client in WGServer.clients)
+			{
+				client.SendText("更新服务器端口|" + SecondaryGameLoginPort);
+			}
+		}
+
+		// wrapper tương thích cho caller legacy thông báo đổi cổng toàn cụm.
+		public static void 端口更换通知()
+		{
+			NotifyPortChanged();
+		}
+
+		// Thông báo thay đổi cổng cho một server game cụ thể.
+		// Nghiệp vụ: thông báo thay đổi cổng cho một game server.
+		// Nghiệp vụ: thông báo thay đổi cổng của một máy chủ cụ thể.
+		public static void NotifyPortChanged(string serverId)
+		{
+			if (WGServer.clients == null)
+			{
+				return;
+			}
+			foreach (WGHandler client in WGServer.clients)
+			{
+				if (RxjhClass.IsEquals(client.ServerId, serverId))
+				{
+					client.SendText("更新服务器端口|" + SecondaryGameLoginPort);
+				}
+			}
+		}
+
+		// wrapper tương thích cho caller legacy thông báo đổi cổng theo server.
+		public static void 端口更换通知(string serverid)
+		{
+			NotifyPortChanged(serverid);
+		}
+
+		// Ghi nhận yêu cầu chuyển line của người chơi tại LoginServer.
+		// Nghiệp vụ: ghi nhận yêu cầu chuyển line của người chơi.
+		// Nghiệp vụ: yêu cầu chuyển nhân vật sang máy chủ hoặc line khác.
+		public static int NotifyPlayerServerSwitch(string userId)
+		{
+			int result = 0;
+			lock (Players)
+			{
+				foreach (playerS item in (IEnumerable<playerS>)Players.Values)
+				{
+					if (RxjhClass.IsEquals(item.UserId, userId) && item.ConnectionState == 0)
+					{
+						item.BeginServerSwitch();
+						return int.Parse(item.WorldId);
+					}
+				}
+				return result;
+			}
+		}
+
+		// wrapper tương thích cho caller legacy chuyển line.
+		public static int 玩家换线通知(string Userid)
+		{
+			return NotifyPlayerServerSwitch(Userid);
+		}
+
+		// wrapper tương thích cho xác nhận chuyển line legacy.
+		public static int 玩家换线完成(string Userid)
+		{
+			return CompletePlayerServerSwitch(Userid);
+		}
+
+		// Hoàn tất trạng thái chuyển line sau khi server đích xác nhận.
+		// Nghiệp vụ: hoàn tất trạng thái chuyển line của người chơi.
+		// Nghiệp vụ: hoàn tất trạng thái chuyển máy chủ của nhân vật.
+		public static int CompletePlayerServerSwitch(string userId)
+		{
+			int result = 0;
+			lock (Players)
+			{
+				foreach (playerS item in (IEnumerable<playerS>)Players.Values)
+				{
+					if (RxjhClass.IsEquals(item.UserId, userId) && item.ConnectionState == 0)
+					{
+						item.ServerSwitchState = 0;
+						return int.Parse(item.WorldId);
+					}
+				}
+				return result;
+			}
+		}
+
+		// Dọn các kết nối đã ngắt đang chờ giải phóng.
+		// Nghiệp vụ: dọn các phiên đã đóng khỏi hàng đợi quản lý.
+		// Nghiệp vụ: dọn các phiên và đối tượng đã được đánh dấu giải phóng.
+		public static void ProcessDisposedQueue()
+		{
+			try
+			{
+				int num = 0;
+				while (num < 200 && m_Disposed.Count > 0)
+				{
+					num++;
+					NetState netState = (NetState)m_Disposed.Dequeue();
+					try
+					{
+						netState.RemoveWorldId();
+					}
+					catch (Exception ex)
+					{
+						Form1.WriteLine(1, "ProcessDisposedQueue()出错    " + ex.Message);
+					}
+				}
+			}
+			catch
+			{
+			}
+		}
+
+		// Đăng ký tài khoản vào bảng theo dõi người chơi đang online.
+		// Nghiệp vụ: đăng ký người chơi vừa xác thực thành công.
+		// Nghiệp vụ: đăng ký nhân vật vừa xác thực vào danh sách online.
+		public static bool RegisterLoggedInPlayer(string userId)
+		{
+			try
+			{
+				if (QueryPlayer(userId) == null)
+				{
+					playerS playerS2 = new playerS();
+					playerS2.UserId = userId;
+					playerS2.ConnectionState = 1;
+					lock (Players)
+					{
+						Players.Add(userId, playerS2);
+					}
+				}
+				if (QueryAccountPlayer(userId) == null)
+				{
+					playerS playerS3 = new playerS();
+					playerS3.UserId = userId;
+					playerS3.ConnectionState = 1;
+					lock (PlayersTemp)
+					{
+						PlayersTemp.Add(userId, playerS3);
+					}
+				}
+				return true;
+			}
+			catch (Exception ex)
+			{
+				Form1.WriteLine(1, "World.RegisterLoggedInPlayer(id)    错误" + ex.Message);
+				return false;
+			}
+		}
+
+		// wrapper tương thích cho caller legacy đăng ký đăng nhập.
+		public static bool 登录玩家(string userId)
+		{
+			return RegisterLoggedInPlayer(userId);
+		}
+
+		// Đồng bộ trạng thái tài khoản bị khóa từ cơ sở dữ liệu.
+		// Nghiệp vụ: tải lại trạng thái tài khoản bị cấm.
+		// Nghiệp vụ: nạp lại danh sách tài khoản bị khóa từ nguồn dữ liệu quản trị.
+		public static void RefreshBannedAccounts()
+		{
+			RxjhClass.SetUserIdZT();
+		}
+
+		// wrapper tương thích cho caller legacy đồng bộ tài khoản bị khóa.
+		public static void 查询封号()
+		{
+			RefreshBannedAccounts();
+		}
+
+		// Xóa tài khoản khỏi trạng thái online khi kết thúc phiên.
+		// Nghiệp vụ: đăng xuất và giải phóng phiên người chơi.
+		// Nghiệp vụ: xử lý đăng xuất và giải phóng trạng thái nhân vật.
+		public static void LogoutPlayer(string userId)
+		{
+			if (QueryPlayer(userId) != null)
+			{
+				RxjhClass.SetUserIdONLINE(userId);
+				lock (Players)
+				{
+					Players.Remove(userId);
+				}
+			}
+		}
+
+		// wrapper tương thích cho caller legacy đăng xuất.
+		public static void 登出玩家(string userId)
+		{
+			LogoutPlayer(userId);
+		}
+
+		// Tra cứu bản ghi người chơi đang được LoginServer quản lý.
+		// Nghiệp vụ: tra cứu phiên người chơi theo user ID.
+		// Nghiệp vụ: tìm phiên nhân vật đang hoạt động theo mã người dùng.
+		public static playerS QueryPlayer(string userId)
+		{
+			lock (Players)
+			{
+				if (Players.TryGetValue(userId, out var value))
+				{
+					return value;
+				}
+			}
+			return null;
+		}
+
+		// Tra cứu người chơi trong bảng tài khoản tạm của LoginServer.
+		// Nghiệp vụ: tra cứu nhân vật thuộc tài khoản đang đăng nhập.
+		// Nghiệp vụ: tìm nhân vật theo bảng phiên tài khoản LoginServer.
+		public static playerS QueryAccountPlayer(string userId)
+		{
+			lock (PlayersTemp)
+			{
+				if (PlayersTemp.TryGetValue(userId, out var value))
+				{
+					return value;
+				}
+			}
+			return null;
+		}
+
+		// Thử yêu cầu ngắt phiên người chơi khỏi server đang phục vụ.
+		// Nghiệp vụ: thử ngắt phiên người chơi theo user ID.
+		// Nghiệp vụ: yêu cầu ngắt phiên nhân vật nếu người chơi đang trực tuyến.
+		public static bool TryKickPlayer(string userId)
+		{
+			lock (Players)
+			{
+				foreach (playerS item in (IEnumerable<playerS>)Players.Values)
+				{
+					if (RxjhClass.IsEquals(item.UserId, userId) && item.ConnectionState == 0)
+					{
+						KickPlayerOnServer(item.ServerId, item.WorldId);
+						if (string.Empty != userId)
+						{
+							Players.Remove(userId);
+						}
+						return true;
+					}
+				}
+			}
+			return false;
+		}
+
+		// wrapper tương thích cho caller legacy kiểm tra kick.
+		public static bool 查询踢出玩家(string userId)
+		{
+			return TryKickPlayer(userId);
+		}
+
+		// Đánh dấu người chơi cần bị kick khỏi phiên LoginServer hiện tại.
+		private static bool MarkLoginKickPlayerCore(string userId)
+		{
+			foreach (playerS item in (IEnumerable<playerS>)Players.Values)
+			{
+				if (RxjhClass.IsEquals(item.UserId, userId))
+				{
+					item.LoginOut = true;
+					return true;
+				}
+			}
+			return false;
+		}
+
+		// wrapper tương thích cho caller legacy đánh dấu kick LoginServer.
+		public static bool LOGIN踢出玩家(string Userid)
+		{
+			return MarkLoginKickPlayerCore(Userid);
+		}
+
+		// Đánh dấu tài khoản bị kick để chặn đăng nhập đồng thời.
+		// Nghiệp vụ: đánh dấu phiên cần bị kick trong quy trình đăng nhập.
+		public static bool MarkLoginKickPlayer(string userId)
+		{
+			return MarkLoginKickPlayerCore(userId);
+		}
+
+		// Đếm số người chơi đang online trên một game server cụ thể.
+		// Nghiệp vụ: đếm số người chơi online trên server chỉ định.
+		public static int CountOnlinePlayers(string serverId)
+		{
+			int num = 0;
+			foreach (playerS value in Players.Values)
+			{
+					if (value.ServerId == serverId)
+				{
+					num++;
+				}
+			}
+			return num;
+		}
+
+		// wrapper tương thích cho caller legacy đếm người chơi online.
+		public static int 在线人数(string serverid)
+		{
+			return CountOnlinePlayers(serverid);
+		}
+
+		// Đóng kết nối LoginServer tới một game server cụ thể.
+		// Nghiệp vụ: ngắt và dọn toàn bộ phiên của game server.
+		public static void DisconnectServer(string serverId)
+		{
+			try
+			{
+				if (Players == null)
+				{
+					return;
+				}
+				ArrayList arrayList = new ArrayList();
+				foreach (playerS item in (IEnumerable<playerS>)Players.Values)
+				{
+					if (RxjhClass.IsEquals(item.ServerId, serverId))
+					{
+						arrayList.Add(item);
+					}
+				}
+				foreach (playerS item2 in arrayList)
+				{
+					RxjhClass.SetUserIdONLINE(item2.UserId);
+					if (item2.npcyd != null)
+					{
+						item2.npcyd.Dispose();
+					}
+					Players.Remove(item2.UserId);
+				}
+			}
+			catch
+			{
+			}
+		}
+
+		// wrapper tương thích cho caller legacy ngắt game server.
+		public static void 服务器断开(string serverId)
+		{
+			DisconnectServer(serverId);
+		}
+
+		// wrapper tương thích cho caller legacy tra cứu game server.
+		public static SockClient 查询服务器(string serverid)
+		{
+			return QueryServer(serverid);
+		}
+
+		// Tra cứu kết nối game server theo mã server.
+		// Nghiệp vụ: tra cứu socket game server theo server ID.
+		public static SockClient QueryServer(string serverId)
+		{
+			foreach (SockClient value in ServerLst.Values)
+			{
+				if (RxjhClass.IsEquals(value.ServerId, serverId))
+				{
+					return value;
+				}
+			}
+			return null;
+		}
+
+		// wrapper tương thích cho caller legacy tra cứu người chơi.
+		public static playerS 查询玩家(string userId)
+		{
+			return QueryPlayer(userId);
+		}
+
+		// wrapper tương thích cho caller legacy tra cứu tài khoản.
+		public static playerS 查询账号总表(string userId)
+		{
+			return QueryAccountPlayer(userId);
+		}
+
+		// Gửi yêu cầu kick theo user ID tới các line server đang kết nối.
+		// Nghiệp vụ: kick người chơi theo user ID trên LoginServer.
+		public static void KickPlayerByUserId(string userId)
+		{
+			try
+			{
+				foreach (SockClient value in ServerLst.Values)
+				{
+					value.SendText("用户踢出ID|" + userId);
+				}
+			}
+			catch (Exception)
+			{
+			}
+		}
+
+		// Gửi yêu cầu kick người chơi tới đúng game server đang giữ phiên.
+		// Nghiệp vụ: kick người chơi khỏi một game server cụ thể.
+		public static void KickPlayerOnServer(string serverId, string userId)
+		{
+			try
+			{
+				if (userId == null || userId == "" || serverId == null)
+				{
+					return;
+				}
+				foreach (SockClient value in ServerLst.Values)
+				{
+					if (RxjhClass.IsEquals(value.ServerId, serverId))
+					{
+						value.SendText("用户踢出|" + userId);
+						break;
+					}
+				}
+			}
+			catch (Exception)
+			{
+			}
+		}
+
+		// wrapper tương thích cho caller legacy kick theo user ID ngoài line.
+		public static void 踢出非本线ID(string uid)
+		{
+			KickPlayerByUserId(uid);
+		}
+
+		// wrapper tương thích cho caller legacy kick theo server và người dùng.
+		public static void 服务器踢出ID(string serverId, string userId)
+		{
+			KickPlayerOnServer(serverId, userId);
+		}
+
+		// Gửi trạng thái hạn chế của người chơi tới game server đang phục vụ.
+		// Nghiệp vụ: thêm người chơi vào danh sách hạn chế theo server/world.
+		public static void AddRestrictedUser(string serverId, string worldId, int type, int value)
+		{
+			try
+			{
+				if (worldId == null || worldId == "" || !(serverId != string.Empty))
+				{
+					return;
+				}
+				foreach (SockClient value2 in ServerLst.Values)
+				{
+					if (RxjhClass.IsEquals(value2.ServerId, serverId))
+					{
+						value2.SendText("限制用户|" + worldId + "|" + type + "|" + value);
+						break;
+					}
+				}
+			}
+			catch (Exception)
+			{
+			}
+		}
+
+		// Đối chiếu lại các phiên đăng nhập sau khi game server kết nối lại.
+		// Nghiệp vụ: đối chiếu lại trạng thái đăng nhập nhận từ game server.
+		public static void RecheckUserLogins(string serverId, Dictionary<string, playerS> players)
+		{
+			try
+			{
+				new Dictionary<string, playerS>();
+				Dictionary<string, playerS> dictionary = new Dictionary<string, playerS>();
+				new Dictionary<string, playerS>();
+				List<playerS> list = new List<playerS>();
+				foreach (playerS value2 in players.Values)
+				{
+					string sqlCommand = "UPDATE   TBL_ACCOUNT   SET   FLD_ONLINE=1   where   FLD_ID='" + value2.UserId + "'";
+					DBA.ExeSqlCommand(sqlCommand);
+					playerS value;
+					if (!World.Players.ContainsKey(value2.UserId))
+					{
+						lock (World.Players)
+						{
+							World.Players.Add(value2.UserId, value2);
+						}
+					}
+			else if (World.Players.TryGetValue(value2.UserId, out value) && !(value.UserIp == "127.0.0.1") && !(value2.UserIp == "127.0.0.1") && !(value.UserIp == Hasher.GetIP()) && !(value2.UserIp == Hasher.GetIP()) && !(value.UserId == "") && !(value2.UserId == "") && value.ServerId != value2.ServerId)
+					{
+						if (value.UserId != "")
+						{
+							list.Add(value);
+						}
+						if (value2.UserId != "")
+						{
+							list.Add(value2);
+						}
+						Form1.WriteLine(6, "同进在线  ID：[" + value.UserId + "]  IP:[" + value.UserIp + "]  ServerID:[" + value.ServerId + "]  和  [" + value2.UserId + "]  IP:[" + value2.UserIp + "]  ServerID:[" + value2.ServerId + "]");
+					}
+				}
+				lock (World.Players)
+				{
+					foreach (playerS value3 in World.Players.Values)
+					{
+					if (value3.ServerId == serverId && !players.ContainsKey(value3.UserId) && value3.ConnectionState == 0)
+						{
+							dictionary.Add(value3.UserId, value3);
+						}
+					}
+				}
+				foreach (playerS value4 in dictionary.Values)
+				{
+					lock (World.Players)
+					{
+						World.Players.Remove(value4.UserId);
+					}
+				}
+				foreach (playerS item in list)
+				{
+						KickPlayerOnServer(item.ServerId, item.WorldId);
+				}
+			}
+			catch (Exception)
+			{
+			}
+		}
+
+		// wrapper tương thích cho caller legacy thêm người dùng bị hạn chế.
+		public static void 加入限制用户(string serverid, string worldid, int type, int value)
+		{
+			AddRestrictedUser(serverid, worldid, type, value);
+		}
+
+		// wrapper tương thích cho caller legacy kiểm tra lại phiên đăng nhập.
+		public static void 复查用户登陆(string serverId, Dictionary<string, playerS> players)
+		{
+			RecheckUserLogins(serverId, players);
+		}
+
+		// Đồng bộ cờ offline tài khoản sau khi kết thúc phiên.
+		// Nghiệp vụ: cập nhật cờ offline tài khoản sau khi logout.
+		public static void UpdateAccountOfflineFlag(string userId)
+		{
+			LogoutPlayer(userId);
+		}
+	}
+}

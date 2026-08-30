@@ -1,0 +1,86 @@
+using System;
+
+namespace xxjhServer;
+
+public class CounterSkillRecipe
+{
+    private byte[] _dataBytes;
+
+    public byte[] DataBytes
+    {
+        get
+        {
+            return _dataBytes;
+        }
+        set
+        {
+            _dataBytes = value;
+        }
+    }
+
+    public int CounterSkillId
+    {
+        get
+        {
+            return BitConverter.ToInt16(DataBytes, 0);
+        }
+        set
+        {
+            Buffer.BlockCopy(BitConverter.GetBytes(value), 0, DataBytes, 0, 2);
+        }
+    }
+
+    public int CounterSkillAmount
+    {
+        get
+        {
+            return BitConverter.ToInt16(DataBytes, 2);
+        }
+        set
+        {
+            Buffer.BlockCopy(BitConverter.GetBytes(value), 0, DataBytes, 2, 2);
+        }
+    }
+
+    // Chinese compatibility wrappers
+    public byte[] 反制气功_byte
+    {
+        get => DataBytes;
+        set => DataBytes = value;
+    }
+
+    public int 反制气功ID
+    {
+        get => CounterSkillId;
+        set => CounterSkillId = value;
+    }
+
+    public int 反制气功量
+    {
+        get => CounterSkillAmount;
+        set => CounterSkillAmount = value;
+    }
+
+    public CounterSkillRecipe()
+    {
+        DataBytes = new byte[4];
+    }
+
+    public CounterSkillRecipe(byte[] dataBytes)
+    {
+        DataBytes = dataBytes;
+    }
+}
+
+// xetains the legacy type name for existing game-server call sites.
+public class LoaiKhiCongPhanChe : CounterSkillRecipe
+{
+	public LoaiKhiCongPhanChe()
+	{
+	}
+
+	public LoaiKhiCongPhanChe(byte[] dataBytes)
+		: base(dataBytes)
+	{
+	}
+}
