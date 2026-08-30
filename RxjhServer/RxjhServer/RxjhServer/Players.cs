@@ -84551,12 +84551,12 @@ MoveCharacter(1022f, -695f, 15f, 30100);
     public void 创建门派(byte[] d, int n) => HandleGuildCreationPacket(d, n);
     public void 修改帮派公告(byte[] d, int n) => HandleGuildAnnouncementPacket(d, n);
     public void 查帮派() => QueryGuildData();
-    public static void 发送查帮派数据(Players p, int fame, int wins, int losses, long property, string announcement, DataTable table) => SendGuildQueryData(p, fame, wins, losses, property, announcement, table);
+    public static void 发送查帮派数据(Players player, int fame, int wins, int losses, long property, string announcement, DataTable guildTable) => SendGuildQueryData(player, fame, wins, losses, property, announcement, guildTable);
     public void 染发(byte[] d, int n) => HandleHairColorPacket(d, n);
     public void 美发(byte[] d, int n) => HandleHairstylePacket(d, n);
     public void 删除土灵符(byte[] d, int n) => HandleEarthTalismanDelete(d, n);
     public void 保存土灵符(byte[] d, int n) => HandleEarthTalismanSave(d, n);
-    public void 发送保存土灵符数据(byte[] name, byte[] id, 坐标Class position) => SendSavedEarthTalismanDataInternal(name, id, position);
+    public void 发送保存土灵符数据(byte[] nameData, byte[] idData, 坐标Class position) => SendSavedEarthTalismanDataInternal(nameData, idData, position);
     public void 发送土灵符数据() => SendEarthTalismanDataInternal();
     public void 经验惩罚恢复(byte[] d, int n) => HandleExperiencePenaltyRecoveryLegacy(d, n);
     public void 使用土灵符(byte[] d, int n) => HandleEarthTalismanUse(d, n);
@@ -84566,49 +84566,49 @@ MoveCharacter(1022f, -695f, 15f, 30100);
     public void 元宝合成(byte[] d, int n) => HandlePremiumCraftingPacket(d, n);
 // Nghiệp vụ: Xử lý packet lựa chọn hồi sinh của client.
     public void 死亡复活(byte[] d, int n) => HandleDeathRevivePacket(d, n);
-    public void 发送快报(string name, int stage, byte[] pid, int faction, int type) => SendEnhancementNewsInternal(name, stage, pid, faction, type);
+    public void 发送快报(string characterName, int stage, byte[] playerIdData, int faction, int type) => SendEnhancementNewsInternal(characterName, stage, playerIdData, faction, type);
     public int 计算合成强化费用(ItmeClass item, int position, int operationId) => CalculateCraftingEnhancementCostInternal(item, position, operationId);
     public int 计算武皇币强化费用(ItmeClass item, int position, int operationId) => CalculateWuhuangEnhancementCostInternal(item, position, operationId);
 
     // Wrapper tương thích: giữ API Chinese cũ cho packet dịch chuyển bang hội.
-    public void 帮派传送(byte[] d, int n) => HandleGuildTeleportPacket(d, n);
-    public void 组队传送(byte[] d, int n) => HandlePartyTeleportPacket(d, n);
-    public void 退出组队(byte[] d, int n) => HandlePartyLeavePacket(d, n);
-    public void 队长管理(byte[] d, int n) => HandlePartyLeaderManagement(d, n);
+    public void 帮派传送(byte[] packetData, int packetLength) => HandleGuildTeleportPacket(packetData, packetLength);
+    public void 组队传送(byte[] packetData, int packetLength) => HandlePartyTeleportPacket(packetData, packetLength);
+    public void 退出组队(byte[] packetData, int packetLength) => HandlePartyLeavePacket(packetData, packetLength);
+    public void 队长管理(byte[] packetData, int packetLength) => HandlePartyLeaderManagement(packetData, packetLength);
     public void 显示队员() => DisplayPartyMembers();
-    public void 委任队长提示(Players a, Players b) => SendPartyLeaderTransferPrompt(a, b);
+    public void 委任队长提示(Players sourcePlayer, Players targetPlayer) => SendPartyLeaderTransferPrompt(sourcePlayer, targetPlayer);
     // wrapper tương thích cho API thông báo giải tán tổ đội legacy.
     public void 解散组队提示() => SendPartyDisbandPrompt();
     // wrapper tương thích cho API thông báo người chơi rời tổ đội legacy.
     public void 本人退出组队提示() => SendSelfPartyLeavePrompt();
     // wrapper tương thích cho API thông báo thành viên rời tổ đội legacy.
-    public void 退出组队提示(Players p) => SendPartyLeavePrompt(p);
+    public void 退出组队提示(Players player) => SendPartyLeavePrompt(player);
     // wrapper tương thích cho API thông báo gia nhập tổ đội legacy.
-    public void 加入组队提示(Players p) => SendPartyJoinPrompt(p);
+    public void 加入组队提示(Players player) => SendPartyJoinPrompt(player);
     // wrapper tương thích cho API hủy tổ đội của bản thân legacy.
-    public void 本人取消组队(byte[] d, int n) => HandleSelfPartyCancel(d, n);
+    public void 本人取消组队(byte[] packetData, int packetLength) => HandleSelfPartyCancel(packetData, packetLength);
     // wrapper tương thích cho API xử lý đối phương hủy tổ đội legacy.
-    public void 对方取消组队(byte[] d, int n) => HandleOtherPartyCancel(d, n);
+    public void 对方取消组队(byte[] packetData, int packetLength) => HandleOtherPartyCancel(packetData, packetLength);
     // wrapper tương thích cho API gửi dữ liệu tổ đội legacy.
     public void 发送组队数据(string inviter, int result, int prompt, int rule, int flag) => SendPartyData(inviter, result, prompt, rule, flag);
     // wrapper tương thích cho API xử lý lời mời tổ đội legacy.
-    public void 发送组队(byte[] d, int n) => HandlePartyInvitePacket(d, n);
+    public void 发送组队(byte[] packetData, int packetLength) => HandlePartyInvitePacket(packetData, packetLength);
     // wrapper tương thích cho API nhiệm vụ sư đồ nhánh hai legacy.
-    public void 师徒任务2(int n, int n2, int n3) => HandleMentorTask2(n, n2, n3);
+    public void 师徒任务2(int taskId, int operationId, int stage) => HandleMentorTask2(taskId, operationId, stage);
     // wrapper tương thích cho API nhiệm vụ sư đồ nhánh ba legacy.
-    public void 师徒任务3(int n, int n2, int n3) => HandleMentorTask3(n, n2, n3);
+    public void 师徒任务3(int taskId, int operationId, int stage) => HandleMentorTask3(taskId, operationId, stage);
     // wrapper tương thích cho API nhiệm vụ sư đồ nhánh bốn legacy.
-    public void 师徒任务4(int n, int n2, int n3) => HandleMentorTask4(n, n2, n3);
+    public void 师徒任务4(int taskId, int operationId, int stage) => HandleMentorTask4(taskId, operationId, stage);
     // wrapper tương thích cho API nhiệm vụ sư đồ nhánh năm legacy.
-    public void 师徒任务5(int n, int n2, int n3) => HandleMentorTask5(n, n2, n3);
+    public void 师徒任务5(int taskId, int operationId, int stage) => HandleMentorTask5(taskId, operationId, stage);
     // wrapper tương thích cho API luồng truyền âm server legacy.
-    public void 狮吼功线程(object p) => xunServerShoutThread(p);
+    public void 狮吼功线程(object threadState) => xunServerShoutThread(threadState);
     // wrapper tương thích cho API hiệu ứng biểu cảm chó con legacy.
-    public static void 萌犬表情效果(Players p, int id, uint time, int state) => ApplyCuteDogEmoteEffect(p, id, time, state);
+    public static void 萌犬表情效果(Players player, int emoteId, uint duration, int state) => ApplyCuteDogEmoteEffect(player, emoteId, duration, state);
     // wrapper tương thích cho API gửi packet biểu cảm chó con legacy.
-    public void 萌犬表情数据包(int id) => SendCuteDogEmotePacket(id);
+    public void 萌犬表情数据包(int emoteId) => SendCuteDogEmotePacket(emoteId);
     // wrapper tương thích cho API xử lý packet chat legacy.
-    public void 说话(byte[] d, int n) => HandleChatPacket(d, n);
+    public void 说话(byte[] packetData, int packetLength) => HandleChatPacket(packetData, packetLength);
 
     // wrapper tương thích cho API PK legacy.
     // wrapper tương thích cho API chuyển chế độ PVP legacy.

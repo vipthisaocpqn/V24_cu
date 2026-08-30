@@ -3457,3 +3457,4 @@ Connection-state continuation: corrected 5 remaining SevConnClass/SockClient pro
 Batch BX: aligned 20 LoginServer configuration, line, shout, online and connection properties to English canonical access; preserved Chinese wrappers and all config/network contracts.
 Batch BY: normalized English parameters in 20 GS database compatibility wrappers; preserved Chinese API names, SQL/schema, argument order and network/Lua contracts.
 Batch BZ: normalized English parameters in 21 GS Players quest, skill-book, activity and crafting compatibility wrappers; preserved method names, packet values/order and Lua/API surfaces.
+Batch CA: normalized English parameters in 20 GS Players party, mentor, pet, guild and packet compatibility wrappers; preserved method names, packet payload/opcodes and Lua/API surfaces.
