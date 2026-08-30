@@ -6784,3 +6784,8 @@ Exit criteria:
 - Scope: documented 20 `SevConnClass` and `SockClient` English canonical state/lifecycle members covering session identity, socket ownership, framing, dispatch and disconnect.
 - Compatibility: preserved Chinese wrappers, native ABI, frame length handling, packet payload/opcode, command strings and configuration keys.
 - Verification: comment adjacency and protected-surface audit required, followed by paired GS/LS Debug|x86 builds.
+
+## Batch FJ: GS client login and character English bridges
+- Scope: added 20+ English canonical bridges for GS connection login, robot login, version/configuration, character selection/deletion/creation/rename, position, timed items and automatic combat; redirected the corresponding Chinese compatibility wrappers to English.
+- Compatibility: preserved all existing `Core` implementations, Chinese entry points, overload signatures, packet bytes/lengths/offsets, command strings, SQL/schema and Lua/reflection surfaces.
+- Verification: audited one-way delegation, recursion, overload/collision residue and protected packet literals; paired GS/LoginServer Debug|x86 builds passed.

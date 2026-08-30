@@ -3297,3 +3297,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Added Vietnamese business comments to 20 LoginServer connection/session canonical members in `SevConnClass` and `SockClient`.
 - Preserved wrappers, native ABI, frame length/payload handling, protocol strings and configuration keys.
 - Verification follows with comment/protected-surface audit and paired GS/LoginServer Debug|x86 builds.
+### Entry 131 - Batch FJ
+- Added 20+ English canonical bridges in GS `Players.cs` for client login, hand-off, character lifecycle, position, timed-item and automatic-combat flows; Chinese wrappers now delegate one-way to English.
+- Preserved `Core` bodies, overloads, packet payload/opcode/length/offset behavior, protocol strings, SQL/schema and Lua/reflection surfaces.
+- Verification: mapping coverage, wrapper direction, recursion/collision audit and paired GS/LoginServer Debug|x86 builds passed.

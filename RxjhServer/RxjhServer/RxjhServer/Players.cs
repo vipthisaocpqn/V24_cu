@@ -22,87 +22,130 @@ namespace xxjhServer;
 
 public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPlayer
 {
+	// Nghiệp vụ: hoàn tất đăng nhập kết nối và đồng bộ state server gốc.
+	public void HandleConnectionLoginSession(string userId, string onlineState, string originalServerIp, string originalPort, string silverCoinIp, string silverCoinPort, string originalServerIndex, string originalServerId) => CompleteConnectionLogin(userId, onlineState, originalServerIp, originalPort, silverCoinIp, silverCoinPort, originalServerIndex, originalServerId);
+	// Nghiệp vụ: áp dụng cấu hình hand-off nhận từ client.
+	public void ApplyServerSwitchConfiguration(byte[] packetData, int packetLength) => ApplyServerSwitchConfigurationCore(packetData, packetLength);
+	// Nghiệp vụ: áp dụng cấu hình nhân vật nhận từ client.
+	public void ApplyCharacterConfiguration(byte[] packetData, int packetLength) => ApplyCharacterConfigurationCore(packetData, packetLength);
+	// Nghiệp vụ: tra cứu IP đăng nhập của phiên hiện tại.
+	public void LookupLoginIp() => LookupLoginIpCore();
+	// Nghiệp vụ: xử lý packet xóa nhân vật.
+	public void DeleteCharacterPacket(byte[] packetData, int packetLength) => DeleteCharacterPacketCore(packetData, packetLength);
+	// Nghiệp vụ: xóa nhân vật theo tên.
+	public bool DeleteCharacterByName(string userName) => DeleteCharacterByNameCore(userName);
+	// Nghiệp vụ: gửi phản hồi kết quả xóa nhân vật.
+	public void SendCharacterDeletionResult(int position) => SendCharacterDeletionResultCore(position);
+	// Nghiệp vụ: xử lý packet tạo nhân vật.
+	public void CreateCharacter(byte[] packetData, int packetLength) => CreateCharacterCore(packetData, packetLength);
+	// Nghiệp vụ: kiểm tra nhân vật tồn tại.
+	public void CheckCharacterExists(byte[] packetData, int packetLength) => CheckCharacterExistsCore(packetData, packetLength);
+	// Nghiệp vụ: trả về danh sách chọn nhân vật.
+	public void ReturnToCharacterList(byte[] packetData, int packetLength) => ReturnToCharacterListCore(packetData, packetLength);
+	// Nghiệp vụ: nạp danh sách nhân vật cho client.
+	public void LoadCharacterList(byte[] packetData, int packetLength) => LoadCharacterListCore(packetData, packetLength);
+	// Nghiệp vụ: đổi tên nhân vật.
+	public void RenameCharacter(byte[] packetData, int packetLength) => RenameCharacterCore(packetData, packetLength);
+	// Nghiệp vụ: từ chối xóa nhân vật thủ lĩnh.
+	public void RejectLeaderCharacterDeletion() => RejectLeaderCharacterDeletionCore();
+	// Nghiệp vụ: từ chối xóa nhân vật không hợp lệ.
+	public void RejectCharacterDeletion() => RejectCharacterDeletionCore();
+	// Nghiệp vụ: gửi thông báo rời danh sách nhân vật.
+	public void SendCharacterListExitNotice() => SendCharacterListExitNoticeCore();
+	// Nghiệp vụ: xóa vật phẩm khỏi hành trang.
+	public void DeleteInventoryItem(byte[] packetData, int packetLength) => DeleteInventoryItemCore(packetData, packetLength);
+	// Nghiệp vụ: xử lý vật phẩm có thời hạn đã hết.
+	public void ProcessExpiredTimedItems() => ProcessExpiredTimedItemsCore();
+	// Nghiệp vụ: dọn danh sách trạng thái bất thường.
+	public void ClearAbnormalStatusList() => ClearAbnormalStatusListCore();
+	// Nghiệp vụ: bắt đầu tự động tấn công.
+	public void StartAutomaticAttack(double interval) => StartAutoAttack(interval);
+	// Nghiệp vụ: dừng tự động tấn công.
+	public void StopAutomaticAttack() => StopAutoAttack();
+	// Nghiệp vụ: dừng tự động cập nhật tọa độ.
+	public void StopAutomaticCoordinate() => StopAutoCoordinate();
+
 	// wrapper tương thích cho login kết nối legacy.
 // Nghiệp vụ: Xử lý packet kết nối đăng nhập của nhân vật.
-	public void 连接登陆(byte[] packetData, int packetLength) => HandleConnectionLoginCore(packetData, packetLength);
+	public void 连接登陆(byte[] packetData, int packetLength) => HandleConnectionLogin(packetData, packetLength);
 	// wrapper tương thích cho login kết nối robot legacy.
 	// Nghiệp vụ: Xử lý kết nối đăng nhập bot vào game server.
-	public void 假人连接登陆(string userId) => HandleRobotConnectionLoginCore(userId);
+	public void 假人连接登陆(string userId) => HandleRobotConnectionLogin(userId);
 	// wrapper tương thích cho login nhân vật robot legacy.
 	// Nghiệp vụ: Xử lý đăng nhập nhân vật bot vào game server.
-	public void 假人人物登陆(string userName) => HandleRobotCharacterLoginCore(userName);
+	public void 假人人物登陆(string userName) => HandleRobotCharacterLogin(userName);
 	// wrapper tương thích cho login kết nối phiên legacy.
-	public void 连接登陆2(string userId, string onlineState, string originalServerIp, string originalPort, string silverCoinIp, string silverCoinPort, string originalServerIndex, string originalServerId) => HandleConnectionLoginCore2(userId, onlineState, originalServerIp, originalPort, silverCoinIp, silverCoinPort, originalServerIndex, originalServerId);
+	public void 连接登陆2(string userId, string onlineState, string originalServerIp, string originalPort, string silverCoinIp, string silverCoinPort, string originalServerIndex, string originalServerId) => HandleConnectionLoginSession(userId, onlineState, originalServerIp, originalPort, silverCoinIp, silverCoinPort, originalServerIndex, originalServerId);
 	// wrapper tương thích cho đồng bộ thời gian server legacy.
-	public void 服务器时间() => SendServerTimeCore();
+	public void 服务器时间() => SendServerTime();
 	// wrapper tương thích cho xác minh ID đăng nhập legacy.
 	public void 验证ID登陆(byte[] packetData, int packetLength) => HandleIdLoginVerificationCore(packetData, packetLength);
 	// wrapper tương thích cho kiểm tra phiên bản legacy.
 // Nghiệp vụ: Xác thực phiên bản client trước khi vào game.
-	public void 版本验证(byte[] packetData, int packetLength) => HandleVersionValidationCore(packetData, packetLength);
+	public void 版本验证(byte[] packetData, int packetLength) => HandleVersionValidation(packetData, packetLength);
 	// wrapper tương thích cho cập nhật cấu hình hand-off legacy.
 // Nghiệp vụ: Áp dụng cấu hình phiên chuyển server trong hand-off.
-	public void 换线更新配置(byte[] packetData, int packetLength) => ApplyServerSwitchConfigurationCore(packetData, packetLength);
+	public void 换线更新配置(byte[] packetData, int packetLength) => ApplyServerSwitchConfiguration(packetData, packetLength);
 	// wrapper tương thích cho cập nhật cấu hình nhân vật legacy.
 // Nghiệp vụ: Áp dụng cấu hình nhân vật nhận từ client.
-	public void 更新配置(byte[] packetData, int packetLength) => ApplyCharacterConfigurationCore(packetData, packetLength);
+	public void 更新配置(byte[] packetData, int packetLength) => ApplyCharacterConfiguration(packetData, packetLength);
 	// wrapper tương thích cho đăng nhập nhân vật legacy.
 // Nghiệp vụ: Xử lý packet đăng nhập nhân vật vào game server.
-	public void 人物登陆(byte[] packetData, int packetLength) => HandleCharacterLoginCore(packetData, packetLength);
+	public void 人物登陆(byte[] packetData, int packetLength) => HandleCharacterLogin(packetData, packetLength);
 	// wrapper tương thích cho tra cứu IP đăng nhập legacy.
-	public void 查登陆IP() => LookupLoginIpCore();
+	public void 查登陆IP() => LookupLoginIp();
 	// wrapper tương thích cho xóa nhân vật theo packet legacy.
 // Nghiệp vụ: Xử lý packet yêu cầu xóa nhân vật.
-	public void 删除人物(byte[] packetData, int packetLength) => DeleteCharacterPacketCore(packetData, packetLength);
+	public void 删除人物(byte[] packetData, int packetLength) => DeleteCharacterPacket(packetData, packetLength);
 	// wrapper tương thích cho xóa nhân vật theo tên legacy.
-	public bool 删除人物(string userName) => DeleteCharacterByNameCore(userName);
+	public bool 删除人物(string userName) => DeleteCharacterByName(userName);
 	// wrapper tương thích cho phản hồi xóa nhân vật legacy.
 	// Nghiệp vụ: Gửi kết quả xóa nhân vật theo packet contract hiện hữu.
-	public void 人物删除成功(int position) => SendCharacterDeletionResultCore(position);
+	public void 人物删除成功(int position) => SendCharacterDeletionResult(position);
 	// wrapper tương thích cho tạo nhân vật legacy.
 // Nghiệp vụ: Xử lý packet tạo nhân vật mới.
-	public void 创建人物(byte[] packetData, int packetLength) => CreateCharacterCore(packetData, packetLength);
+	public void 创建人物(byte[] packetData, int packetLength) => CreateCharacter(packetData, packetLength);
 	// wrapper tương thích cho kiểm tra tồn tại nhân vật legacy.
 	// Nghiệp vụ: Kiểm tra nhân vật tồn tại trong workflow đăng nhập.
-	public void 检查人物是否存在(byte[] packetData, int packetLength) => CheckCharacterExistsCore(packetData, packetLength);
+	public void 检查人物是否存在(byte[] packetData, int packetLength) => CheckCharacterExists(packetData, packetLength);
 	// wrapper tương thích cho trả về danh sách nhân vật legacy.
 	// Nghiệp vụ: Đưa phiên người chơi trở lại danh sách chọn nhân vật.
-	public void 退回到人物列表(byte[] packetData, int packetLength) => ReturnToCharacterListCore(packetData, packetLength);
+	public void 退回到人物列表(byte[] packetData, int packetLength) => ReturnToCharacterList(packetData, packetLength);
 	// wrapper tương thích cho lấy danh sách nhân vật legacy.
 // Nghiệp vụ: Tạo và gửi danh sách nhân vật cho client.
-	public void 获取人物列表(byte[] packetData, int packetLength) => LoadCharacterListCore(packetData, packetLength);
+	public void 获取人物列表(byte[] packetData, int packetLength) => LoadCharacterList(packetData, packetLength);
 	// wrapper tương thích cho đổi tên nhân vật legacy.
 	// Nghiệp vụ: Đổi tên nhân vật theo yêu cầu packet hợp lệ.
-	public void 换人物名(byte[] packetData, int packetLength) => RenameCharacterCore(packetData, packetLength);
+	public void 换人物名(byte[] packetData, int packetLength) => RenameCharacter(packetData, packetLength);
 	// wrapper tương thích cho cảnh báo không thể xóa thủ lĩnh legacy.
 	// Nghiệp vụ: Từ chối xóa nhân vật đang giữ vai trò thủ lĩnh.
-	public void 不能删除人物之掌门() => RejectLeaderCharacterDeletionCore();
+	public void 不能删除人物之掌门() => RejectLeaderCharacterDeletion();
 	// wrapper tương thích cho cảnh báo không thể xóa nhân vật legacy.
 	// Nghiệp vụ: Từ chối thao tác xóa nhân vật không hợp lệ.
-	public void 不能删除人物() => RejectCharacterDeletionCore();
+	public void 不能删除人物() => RejectCharacterDeletion();
 	// wrapper tương thích cho thông báo rời danh sách nhân vật legacy.
 	// Nghiệp vụ: Gửi thông báo rời danh sách chọn nhân vật.
-	public void 显示() => SendCharacterListExitNoticeCore();
+	public void 显示() => SendCharacterListExitNotice();
 	// wrapper tương thích cho xử lý packet vị trí legacy.
-	public void 位置封包(byte[] packetData, int packetLength) => HandlePositionPacketCore(packetData, packetLength);
+	public void 位置封包(byte[] packetData, int packetLength) => HandlePositionPacket(packetData, packetLength);
 	// wrapper tương thích cho xóa item hành trang legacy.
-	public void 删除背包物品(byte[] packetData, int packetLength) => DeleteInventoryItemCore(packetData, packetLength);
+	public void 删除背包物品(byte[] packetData, int packetLength) => DeleteInventoryItem(packetData, packetLength);
 	// wrapper tương thích cho prompt sử dụng item legacy.
 	public void 新使用物品提示发送(int position, int itemId, int promptId, int quantity, int targetId) => SendItemUsePromptCore(position, itemId, promptId, quantity, targetId);
 	// wrapper tương thích cho kiểm tra heartbeat legacy.
 // Nghiệp vụ: Xử lý heartbeat để duy trì phiên kết nối.
 	public void 心跳检测(byte[] packetData, int packetLength) => HandleHeartbeatCore(packetData, packetLength);
 	// wrapper tương thích cho bắt đầu auto attack legacy.
-	public void 自动攻击Start(double time) => StartAutoAttackCore(time);
+	public void 自动攻击Start(double time) => StartAutomaticAttack(time);
 	// wrapper tương thích cho dừng auto attack legacy.
-	public void 自动攻击Stop() => StopAutoAttackCore();
+	public void 自动攻击Stop() => StopAutomaticAttack();
 	// wrapper tương thích cho dừng auto coordinate legacy.
-	public void 自动坐标Stop() => StopAutoCoordinateCore();
+	public void 自动坐标Stop() => StopAutomaticCoordinate();
 	// wrapper tương thích cho dọn abnormal status legacy.
-	public void 异常状态列表() => ClearAbnormalStatusListCore();
+	public void 异常状态列表() => ClearAbnormalStatusList();
 	// wrapper tương thích cho xử lý vật phẩm hết hạn legacy.
 	// Nghiệp vụ: Xử lý vật phẩm có thời hạn đã hết.
-	public void 时间物品结束() => ProcessExpiredTimedItemsCore();
+	public void 时间物品结束() => ProcessExpiredTimedItems();
 	// wrapper tương thích cho dọn status cộng thêm mới legacy.
 	public void 清空追加状态New列表() => ClearNewAdditionalStatusListCore();
 	// wrapper tương thích cho dọn toàn bộ status cộng thêm legacy.
