@@ -52,7 +52,7 @@ public class 势力战系统
 	{
 		try
 		{
-			player.封包修改(data, len);
+			player.ModifyPacket(data, len);
 			byte[] array = new byte[2];
 			Buffer.BlockCopy(data, 12, array, 0, 2);
 			short num = BitConverter.ToInt16(array, 0);
@@ -73,7 +73,7 @@ public class 势力战系统
 	// Nghiệp vụ: phân tích packet điều khiển chiến tranh thế lực.
 	public static void AnalyzeFactionWarPacket(Players player, byte[] packetData)
 	{
-		player.封包修改(packetData, packetData.Length);
+		player.ModifyPacket(packetData, packetData.Length);
 		if (player.NhanVatToaDo_BanDo != 9001 && player.NhanVatToaDo_BanDo != 9101 && player.NhanVatToaDo_BanDo != 9201 && (!player.PlayerDeath || player.NhanVatToaDo_BanDo == 801) && !player.GiaoDich.DangGiaoDich && !player.DangThoat)
 		{
 			if (player.打开仓库中)

@@ -4877,7 +4877,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		case 1006:
 			try
 			{
-				missionState.任务(packetData, packetLength);
+				missionState.HandleMissionPacket(packetData, packetLength);
 				return;
 			}
 			catch

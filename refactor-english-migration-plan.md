@@ -4455,3 +4455,9 @@ Exit criteria:
 - Scope: introduced `UpdateSummonedPetEquipmentDisplay` and `ChangePetProfession`, migrating 27 callers across mission promotion, pet state, warehouse and equipment flows.
 - Compatibility: `召唤更新显示已装备物品(...)` and `灵兽转职业(...)` remain one-way `wrapper tương thích`; opcodes 40960/32256, packet payloads, SQL/schema and Lua/reflection surfaces remain unchanged.
 - Verification: caller, overload, recursion, collision and packet audits passed; paired `Debug|x86` builds passed with zero errors.
+
+### GS mission packet dispatch cleanup I
+
+- Scope: migrated four remaining GS callers from `封包修改`/`任务` to `ModifyPacket`/`HandleMissionPacket` across `Players`, `MissionClass` and faction-war dispatch.
+- Compatibility: Chinese packet entrypoints remain `wrapper tương thích`; packet bytes, parsing, opcodes, protocol strings, SQL/schema and Lua/reflection surfaces remain unchanged.
+- Verification: qualified-caller audit is clear, wrapper/overload/recursion/collision checks passed, and paired `Debug|x86` builds passed with zero errors.

@@ -30,7 +30,7 @@ public class MissionClass : IDisposable
 	// Nghiệp vụ: phân tích packet nhiệm vụ và điều phối thao tác tương ứng.
 	public void HandleMissionPacket(byte[] data, int length)
 	{
-		Play.封包修改(data, length);
+		Play.ModifyPacket(data, length);
 		int num = BitConverter.ToUInt16(data, 10);
 		int num2 = BitConverter.ToUInt16(data, 12);
 		int 任务阶段ID = BitConverter.ToInt16(data, 14);
