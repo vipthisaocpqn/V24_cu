@@ -17444,7 +17444,7 @@ public class PlayersBes : 气功属性
 					{
 						LoaiTrangThaiThem 追加状态类2 = new LoaiTrangThaiThem(players, 604800000, SoHieuTrangThaiDanhDu, 0);
 						players.DanhSachTrangThaiThem.TryAdd(追加状态类2.FLD_PID, 追加状态类2);
-						players.状态效果(BitConverter.GetBytes(SoHieuTrangThaiDanhDu), 1, 604800000);
+						players.ApplyStatusEffect(BitConverter.GetBytes(SoHieuTrangThaiDanhDu), 1, 604800000);
 						players.Top10ThemChienLuc = Top10TangLucChien;
 					}
 					if (World.ThongBaoTop10DangNhap == 1)

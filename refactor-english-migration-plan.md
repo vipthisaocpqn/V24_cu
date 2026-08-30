@@ -5674,6 +5674,12 @@ Exit criteria:
 - Scope: migrated 30 related event callers across immortal war, guild war and outdoor boss flows to English methods for countdown, movement, PK mode, rewards, QiGong refresh, guild data and monster cleanup.
 - Compatibility: preserved Chinese event commands, implementations and wrappers; preserved event codes, map coordinates, packet payloads, SQL/schema and Lua exports.
 - Verification: audited comments, wrapper direction, recursion, overloads, caller residue and collision; corrected one class-placement issue caught by GS build; paired builds passed.
+
+### GS connection/event/status caller canonicalization I
+
+- Scope: migrated 25+ callers in `Connect`, immortal-war, guild-war, PVP, party, hunt and status-effect flows to English methods; preserved status overload selection and event values.
+- Compatibility: retained Chinese protocol command strings and compatibility wrappers; preserved packet payload/opcodes, SQL/schema, DB columns and Lua exports.
+- Verification: audited comments, recursion, overloads, collisions and caller residue; GS/LoginServer Debug|x86 builds passed.
 ### LoginServer ticket red-text state canonicalization I
 
 - Scope: introduced English canonical storage/property `TicketRedTextEnabled` and migrated all four LoginServer runtime callers.

@@ -238,7 +238,7 @@ public class 组队Class : IDisposable
 							{
 								LoaiTrangThaiThem 追加状态类2 = new LoaiTrangThaiThem(value5, 红包时间, 1000000050, 0);
 								value5.DanhSachTrangThaiThem.TryAdd(追加状态类2.FLD_PID, 追加状态类2);
-								value5.状态效果(BitConverter.GetBytes(1000000050), 1, 红包时间);
+								value5.ApplyStatusEffect(BitConverter.GetBytes(1000000050), 1, 红包时间);
 							}
 						}
 						else if (value5.DanhSachTrangThaiThem != null && value5.GetAddState(1000000050))

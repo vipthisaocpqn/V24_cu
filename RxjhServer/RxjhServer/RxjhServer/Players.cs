@@ -77746,6 +77746,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 	}
 
+	// Nghiệp vụ: gửi lời mời tham gia thị trường bạc cho người chơi.
+	public void InviteSilverCoinMarket() => 活动邀请银币市场();
 	public void 活动邀请银币市场()
 	{
 		string hex = "AA5514002C0503510E0000000000FFFFFFFFFFFF0700000055AA";

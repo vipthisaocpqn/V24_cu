@@ -241,7 +241,7 @@ public class 讨伐战系统
 				}
 				LoaiTrangThaiThem 追加状态类2 = new LoaiTrangThaiThem(value, 7200000, 1008002150, 1);
 				value.DanhSachTrangThaiThem.TryAdd(追加状态类2.FLD_PID, 追加状态类2);
-				value.状态效果(BitConverter.GetBytes(1008002150), 1, 7200000);
+				value.ApplyStatusEffect(BitConverter.GetBytes(1008002150), 1, 7200000);
 				value.TruySatThemQuaiVatTanCong += 100;
 				value.ThaoPhatThemPhongThu += 100;
 				int num = value.GetInventoryEmptySlotPosition();

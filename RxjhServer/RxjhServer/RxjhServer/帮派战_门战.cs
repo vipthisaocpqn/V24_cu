@@ -505,7 +505,7 @@ public class 帮派战_门战
 					int num = 604800000;
 					LoaiTrangThaiThem 追加状态类2 = new LoaiTrangThaiThem(Play, num, 900000047, 1);
 					Play.DanhSachTrangThaiThem.TryAdd(追加状态类2.FLD_PID, 追加状态类2);
-					Play.状态效果(BitConverter.GetBytes(900000047), 1, num);
+					Play.ApplyStatusEffect(BitConverter.GetBytes(900000047), 1, num);
 					Play.FLD_NhanVat_Them_TanCong += 100;
 					Play.FLD_NhanVat_Them_PhongThu += 100;
 					Play.NhanVatThemToiDa_HP += 500;
@@ -523,7 +523,7 @@ public class 帮派战_门战
 					int num2 = 604800000;
 					LoaiTrangThaiThem 追加状态类3 = new LoaiTrangThaiThem(Play, num2, 900000046, 1);
 					Play.DanhSachTrangThaiThem.TryAdd(追加状态类3.FLD_PID, 追加状态类3);
-					Play.状态效果(BitConverter.GetBytes(900000046), 1, num2);
+					Play.ApplyStatusEffect(BitConverter.GetBytes(900000046), 1, num2);
 					Play.FLD_NhanVat_Them_TanCong += 60;
 					Play.FLD_NhanVat_Them_PhongThu += 60;
 					Play.NhanVatThemToiDa_HP += 300;

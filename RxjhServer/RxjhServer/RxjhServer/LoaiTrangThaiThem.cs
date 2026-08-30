@@ -382,27 +382,27 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.行走状态(BitConverter.GetBytes(FLD_PID), 1);
 						Play.MovementStateId = 1;
 						Play.DanhSachTrangThaiThem.TryRemove(FLD_PID, out value);
-						Play.状态效果(BitConverter.GetBytes(FLD_PID), 0, 0);
+						Play.ApplyStatusEffect(BitConverter.GetBytes(FLD_PID), 0, 0);
 						Play.更新移动速度();
 						break;
 					case 601102:
 						Play.行走状态(BitConverter.GetBytes(FLD_PID), 1);
 						Play.MovementStateId = 1;
 						Play.DanhSachTrangThaiThem.TryRemove(FLD_PID, out value);
-						Play.状态效果(BitConverter.GetBytes(FLD_PID), 0, 0);
+						Play.ApplyStatusEffect(BitConverter.GetBytes(FLD_PID), 0, 0);
 						Play.更新移动速度();
 						break;
 					case 601103:
 						Play.行走状态(BitConverter.GetBytes(FLD_PID), 1);
 						Play.MovementStateId = 1;
 						Play.DanhSachTrangThaiThem.TryRemove(FLD_PID, out value);
-						Play.状态效果(BitConverter.GetBytes(FLD_PID), 0, 0);
+						Play.ApplyStatusEffect(BitConverter.GetBytes(FLD_PID), 0, 0);
 						Play.更新移动速度();
 						break;
 					case 700014:
 						Play.ConThinhNo = false;
 						Play.DanhSachTrangThaiThem.TryRemove(FLD_PID, out value);
-						Play.状态效果(BitConverter.GetBytes(FLD_PID), 0, 0);
+						Play.ApplyStatusEffect(BitConverter.GetBytes(FLD_PID), 0, 0);
 						if (Play.HasRedMoonStormStatus())
 						{
 							Play.HongNguyetCuongPhong_Them_TanCong = 0;
@@ -493,7 +493,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.行走状态(BitConverter.GetBytes(FLD_PID), 1);
 						Play.MovementStateId = 1;
 						Play.DanhSachTrangThaiThem.TryRemove(FLD_PID, out value);
-						Play.状态效果(BitConverter.GetBytes(FLD_PID), 0, 0);
+						Play.ApplyStatusEffect(BitConverter.GetBytes(FLD_PID), 0, 0);
 						Play.更新移动速度();
 						Dispose();
 						return;
@@ -501,21 +501,21 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.TrangThaiCuaNhacSu = 0;
 						Play.DanhSachTrangThaiThem.TryRemove(900401, out value);
 						Play.UpdatePlayerData(Play);
-						Play.状态效果(BitConverter.GetBytes(900401), 0, 0);
+						Play.ApplyStatusEffect(BitConverter.GetBytes(900401), 0, 0);
 						Dispose();
 						return;
 					case 900402:
 						Play.TrangThaiCuaNhacSu = 0;
 						Play.DanhSachTrangThaiThem.TryRemove(900402, out value);
 						Play.UpdatePlayerData(Play);
-						Play.状态效果(BitConverter.GetBytes(900402), 0, 0);
+						Play.ApplyStatusEffect(BitConverter.GetBytes(900402), 0, 0);
 						Dispose();
 						return;
 					case 900403:
 						Play.TrangThaiCuaNhacSu = 0;
 						Play.DanhSachTrangThaiThem.TryRemove(900403, out value);
 						Play.UpdatePlayerData(Play);
-						Play.状态效果(BitConverter.GetBytes(900403), 0, 0);
+						Play.ApplyStatusEffect(BitConverter.GetBytes(900403), 0, 0);
 						Dispose();
 						return;
 					case 1001202:
@@ -537,7 +537,7 @@ public class LoaiTrangThaiThem : IDisposable
 							Play.行走状态(BitConverter.GetBytes(1001101), 1);
 							Play.最大移动速度 = 50f;
 						}
-						Play.状态效果(BitConverter.GetBytes(FLD_PID), 0, 0);
+						Play.ApplyStatusEffect(BitConverter.GetBytes(FLD_PID), 0, 0);
 						break;
 					case 1001201:
 						if (Play.GetAddState(1001101))
@@ -559,13 +559,13 @@ public class LoaiTrangThaiThem : IDisposable
 							Play.最大移动速度 = 50f;
 							Play.更新移动速度();
 						}
-						Play.状态效果(BitConverter.GetBytes(FLD_PID), 0, 0);
+						Play.ApplyStatusEffect(BitConverter.GetBytes(FLD_PID), 0, 0);
 						break;
 					case 1001102:
 						Play.行走状态(BitConverter.GetBytes(FLD_PID), 1);
 						Play.MovementStateId = 1;
 						Play.DanhSachTrangThaiThem.TryRemove(FLD_PID, out value);
-						Play.状态效果(BitConverter.GetBytes(FLD_PID), 0, 0);
+						Play.ApplyStatusEffect(BitConverter.GetBytes(FLD_PID), 0, 0);
 						Play.更新移动速度();
 						Dispose();
 						return;
@@ -1646,7 +1646,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.DanhSachTrangThaiThem.TryRemove(FLD_PID, out value);
 						Play.TrangTron_ThemPhanTram_TanCong = 0.0;
 						Play.TrangTron_TangTheoPhanTram_PhongThu = 0.0;
-						Play.状态效果(BitConverter.GetBytes(700014), 0, 0);
+						Play.ApplyStatusEffect(BitConverter.GetBytes(700014), 0, 0);
 							Play.UpdatePlayerData(Play);
 						Play.BroadcastPlayerData();
 						Play.UpdateSkillsAndStatus();
@@ -1657,7 +1657,7 @@ public class LoaiTrangThaiThem : IDisposable
 						Play.DanhSachTrangThaiThem.TryRemove(FLD_PID, out value);
 						Play.ThangHienTai_ThemPhanTram_TanCong = 0.0;
 						Play.ThangHienTai_TangTheoPhanTram_PhongThu = 0.0;
-						Play.状态效果(BitConverter.GetBytes(700014), 0, 0);
+						Play.ApplyStatusEffect(BitConverter.GetBytes(700014), 0, 0);
 							Play.UpdatePlayerData(Play);
 						Play.BroadcastPlayerData();
 						Play.UpdateSkillsAndStatus();
@@ -1943,7 +1943,7 @@ public class LoaiTrangThaiThem : IDisposable
 							Play.DanhSachTrangThaiThem.TryRemove(FLD_PID, out value);
 						}
 						num = 10;
-						Play.状态效果(BitConverter.GetBytes(FLD_PID), 0, 0);
+						Play.ApplyStatusEffect(BitConverter.GetBytes(FLD_PID), 0, 0);
 						num = 11;
 						Dispose();
 					}

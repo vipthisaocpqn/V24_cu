@@ -2717,3 +2717,4 @@ GS PlayersBes effect/inventory caller canonicalization II: migrated 20 internal 
 GS startup/ranking loader caller canonicalization I: added English canonical loader/ranking methods and migrated 20 `Form1` startup/admin callers; paired GS/LS Debug|x86 builds passed.
 GS event/PVP caller canonicalization I: migrated 23 event/PVP callers to English canonical methods; preserved Chinese wrappers and protocol/data surfaces; paired builds passed.
 GS immortal-war/guild-war/boss caller canonicalization I: migrated 30 related event callers to English canonical methods; corrected alias placement and paired GS/LS builds passed.
+GS connection/event/status caller canonicalization I: migrated 25+ Connect/event/status callers to English canonical methods; paired GS/LS builds passed.

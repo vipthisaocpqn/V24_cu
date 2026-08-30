@@ -1417,7 +1417,7 @@ public class NpcClass : IDisposable
 									LoaiTrangThaiThem 追加状态类2 = new LoaiTrangThaiThem(value, 3000, 1008001198, 0);
 									value.DanhSachTrangThaiThem.TryAdd(追加状态类2.FLD_PID, 追加状态类2);
 									value.FLD_NhanVat_ThemPhanTram_NeTranh += 0.1;
-									value.状态效果(BitConverter.GetBytes(1008001198), 1, 3000);
+									value.ApplyStatusEffect(BitConverter.GetBytes(1008001198), 1, 3000);
 									value.UpdateSkillsAndStatus();
 								}
 							}

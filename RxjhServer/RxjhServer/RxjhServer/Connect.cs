@@ -503,24 +503,24 @@ public class Connect
 						{
 							if (array[3] == "势力战" && value3.Player_Job_leve >= 2)
 							{
-								value3.活动邀请银币市场();
+								value3.InviteSilverCoinMarket();
 							}
 							if (array[3] == "攻城战" && value3.CongBoTanCongThanh != 0)
 							{
-								value3.活动邀请银币市场();
+								value3.InviteSilverCoinMarket();
 							}
 							if (array[3] == "仙魔大战" && value3.Player_Job_leve >= 2)
 							{
-								value3.活动邀请银币市场();
+								value3.InviteSilverCoinMarket();
 							}
 							if (array[3] == "帮派战" && value3.TenBangHoi != string.Empty)
 							{
-								value3.活动邀请银币市场();
+								value3.InviteSilverCoinMarket();
 							}
 							if (array[3] == "武林血战" && value3.Player_Job_leve >= 3)
 							{
 								value3.SoNguoiBiGietTrongVoLam = 0;
-								value3.活动邀请银币市场();
+								value3.InviteSilverCoinMarket();
 							}
 						}
 						World.活动开启中 = int.Parse(array[1]);
