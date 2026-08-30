@@ -6739,6 +6739,11 @@ Exit criteria:
 - Compatibility: preserved native ABI, callback signatures, socket framing, packet bytes, protocol strings, SQL/schema and Lua/API surfaces.
 - Verification: audited method/comment adjacency and overload/callback signatures, ran `git diff --check`, and passed paired GS/LS Debug|x86 builds.
 
+## Batch ED: GS mission-promotion handler comments
+- Scope: documented 20 mission/promotion methods and legacy wrappers covering packet dispatch, mission hints, character promotions one through twelve and mission-stage updates.
+- Compatibility: preserved mission parameters, quest state, packet payload/layout, Chinese wrapper entry points, SQL/schema and Lua/API surfaces.
+- Verification: audited comment adjacency, wrapper direction, overload/collision and recursion residue; paired GS/LS Debug|x86 builds passed.
+
 ## Batch DZ: GS World business comment normalization
 - Scope: replaced 24 generic comments around English canonical world/event/reward/configuration methods and their Chinese compatibility wrappers with Vietnamese business descriptions.
 - Compatibility: no method body, parameter, configuration key, packet/protocol, SQL/schema or Lua/API surface changed; wrapper direction remains one-way to English canonical methods.

@@ -28,6 +28,7 @@ public class MissionClass : IDisposable
 
 	// Điều phối packet thao tác nhiệm vụ từ client.
 	// Nghiệp vụ: phân tích packet nhiệm vụ và điều phối thao tác tương ứng.
+	// Nghiệp vụ: phân tích packet nhiệm vụ và điều phối xử lý chuyển chức tương ứng.
 	public void HandleMissionPacket(byte[] data, int length)
 	{
 		Play.ModifyPacket(data, length);
@@ -371,6 +372,7 @@ public class MissionClass : IDisposable
 
 	// Tạo phản hồi hướng dẫn cho thao tác nhiệm vụ của nhân vật.
 	// Nghiệp vụ: tạo và gửi thông báo hướng dẫn tiến độ nhiệm vụ.
+	// Nghiệp vụ: tạo và gửi hướng dẫn cho bước nhiệm vụ hiện tại.
 	public void BuildMissionHint(int missionId, int operationId, int missionStageId)
 	{
 		int missionIdentifier = missionId; int operationCode = operationId; int missionStage = missionStageId;
@@ -388,6 +390,7 @@ public class MissionClass : IDisposable
 	// Xử lý nhiệm vụ chuyển cấp một của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp một của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp nhân vật lần một.
+	// Nghiệp vụ: xử lý nhiệm vụ chuyển chức lần một của nhân vật.
 	public void HandlePromotionOne(int missionId, int operationId, int missionStageId)
 	{
 		switch (operationId)
@@ -435,6 +438,7 @@ public class MissionClass : IDisposable
 	// Xử lý nhiệm vụ chuyển cấp hai chính phái của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp hai chính phái của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp chính phái lần hai.
+	// Nghiệp vụ: xử lý chuyển chức lần hai cho nhân vật chính phái.
 	public void HandlePromotionTwoGood(int missionId, int operationId, int missionStageId)
 	{
 		switch (operationId)
@@ -499,6 +503,7 @@ public class MissionClass : IDisposable
 	// Xử lý nhiệm vụ chuyển cấp hai tà phái của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp hai tà phái của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp tà phái lần hai.
+	// Nghiệp vụ: xử lý chuyển chức lần hai cho nhân vật tà phái.
 	public void HandlePromotionTwoEvil(int missionId, int operationId, int missionStageId)
 	{
 		switch (operationId)
@@ -563,6 +568,7 @@ public class MissionClass : IDisposable
 	// Xử lý nhiệm vụ chuyển cấp ba chính phái.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp ba chính phái của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp chính phái lần ba.
+	// Nghiệp vụ: xử lý chuyển chức lần ba cho nhân vật chính phái.
 	public void HandlePromotionThreeGood(int missionId, int operationId, int missionStageId)
 	{
 		switch (operationId)
@@ -632,6 +638,7 @@ public class MissionClass : IDisposable
 	// Xử lý nhiệm vụ chuyển cấp ba tà phái.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp ba tà phái của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp tà phái lần ba.
+	// Nghiệp vụ: xử lý chuyển chức lần ba cho nhân vật tà phái.
 	public void HandlePromotionThreeEvil(int missionId, int operationId, int missionStageId)
 	{
 		switch (operationId)
@@ -700,6 +707,7 @@ public class MissionClass : IDisposable
 	// Xử lý nhiệm vụ chuyển cấp bốn chính phái.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp bốn chính phái của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp chính phái lần bốn.
+	// Nghiệp vụ: xử lý chuyển chức lần bốn cho nhân vật chính phái.
 	public void HandlePromotionFourGood(int missionId, int operationId, int missionStageId)
 	{
 		if (operationId == 1)
@@ -767,6 +775,7 @@ public class MissionClass : IDisposable
 	// Xử lý nhiệm vụ chuyển cấp bốn tà phái.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp bốn tà phái của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp tà phái lần bốn.
+	// Nghiệp vụ: xử lý chuyển chức lần bốn cho nhân vật tà phái.
 	public void HandlePromotionFourEvil(int missionId, int operationId, int missionStageId)
 	{
 		switch (operationId)
@@ -833,6 +842,7 @@ public class MissionClass : IDisposable
 	// Xử lý nhiệm vụ chuyển cấp năm của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp năm của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp lần năm.
+	// Nghiệp vụ: xử lý nhiệm vụ chuyển chức lần năm.
 	public void HandlePromotionFive(int missionId, int operationId, int missionStageId)
 	{
 		switch (operationId)
@@ -900,6 +910,7 @@ public class MissionClass : IDisposable
 	// Xử lý nhiệm vụ chuyển cấp sáu của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp sáu của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp lần sáu.
+	// Nghiệp vụ: xử lý nhiệm vụ chuyển chức lần sáu.
 	public void HandlePromotionSix(int missionId, int operationId, int missionStageId)
 	{
 		switch (operationId)
@@ -966,6 +977,7 @@ public class MissionClass : IDisposable
 	// Xử lý nhiệm vụ chuyển cấp bảy của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp bảy của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp lần bảy.
+	// Nghiệp vụ: xử lý nhiệm vụ chuyển chức lần bảy.
 	public void HandlePromotionSeven(int missionId, int operationId, int missionStageId)
 	{
 		switch (operationId)
@@ -1032,6 +1044,7 @@ public class MissionClass : IDisposable
 	// Xử lý nhiệm vụ chuyển cấp tám của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp tám của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp lần tám.
+	// Nghiệp vụ: xử lý nhiệm vụ chuyển chức lần tám.
 	public void HandlePromotionEight(int missionId, int operationId, int missionStageId)
 	{
 		switch (operationId)
@@ -1098,6 +1111,7 @@ public class MissionClass : IDisposable
 	// Xử lý nhiệm vụ chuyển cấp chín của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp chín của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp lần chín.
+	// Nghiệp vụ: xử lý nhiệm vụ chuyển chức lần chín.
 	public void HandlePromotionNine(int missionId, int operationId, int missionStageId)
 	{
 		switch (operationId)
@@ -1164,6 +1178,7 @@ public class MissionClass : IDisposable
 	// Xử lý nhiệm vụ chuyển cấp mười của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp mười của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp lần mười.
+	// Nghiệp vụ: xử lý nhiệm vụ chuyển chức lần mười.
 	public void HandlePromotionTen(int missionId, int operationId, int missionStageId)
 	{
 		switch (operationId)
@@ -1230,6 +1245,7 @@ public class MissionClass : IDisposable
 	// Xử lý nhiệm vụ chuyển cấp mười một của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp mười một của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp lần mười một.
+	// Nghiệp vụ: xử lý nhiệm vụ chuyển chức lần mười một.
 	public void HandlePromotionEleven(int missionId, int operationId, int missionStageId)
 	{
 		switch (operationId)
@@ -1295,6 +1311,7 @@ public class MissionClass : IDisposable
 
 	// Xử lý nhiệm vụ chuyển cấp mười hai của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp mười hai của nhân vật.
+	// Nghiệp vụ: xử lý nhiệm vụ chuyển chức lần mười hai.
 	public void HandlePromotionTwelve(int missionId, int operationId, int missionStageId)
 	{
 		switch (operationId)
@@ -1361,6 +1378,7 @@ public class MissionClass : IDisposable
 
 	// Cập nhật trạng thái phase nhiệm vụ của nhân vật.
 	// Nghiệp vụ: cập nhật phase hiện tại của nhiệm vụ nhân vật.
+	// Nghiệp vụ: cập nhật trạng thái hoàn thành của bước nhiệm vụ chuyển chức.
 	public void SetMissionStage(int missionId, int missionStageId)
 	{
 		if (Play.NhiemVu.TryGetValue(missionId, out var value))
@@ -1459,15 +1477,15 @@ public class MissionClass : IDisposable
 		SetMissionStage(missionId, 3);
 	}
 
-	// wrapper tương thích cho packet nhiệm vụ.
+	// wrapper tương thích cho packet nhiệm vụ, giữ entry point legacy của client.
 	public void 任务(byte[] data, int length) => HandleMissionPacket(data, length);
-	// wrapper tương thích cho nhiệm vụ chuyển cấp ba chính phái.
+	// wrapper tương thích cho nhiệm vụ chuyển cấp ba chính phái và chuyển tiếp sang English handler.
 	public void 三转任务正(int questId, int operationId, int missionStageId) => HandlePromotionThreeGood(questId, operationId, missionStageId);
-	// wrapper tương thích cho nhiệm vụ chuyển cấp ba tà phái.
+	// wrapper tương thích cho nhiệm vụ chuyển cấp ba tà phái và chuyển tiếp sang English handler.
 	public void 三转任务邪(int questId, int operationId, int missionStageId) => HandlePromotionThreeEvil(questId, operationId, missionStageId);
-	// wrapper tương thích cho nhiệm vụ chuyển cấp bốn chính phái.
+	// wrapper tương thích cho nhiệm vụ chuyển cấp bốn chính phái và chuyển tiếp sang English handler.
 	public void 四转任务正(int questId, int operationId, int missionStageId) => HandlePromotionFourGood(questId, operationId, missionStageId);
-	// wrapper tương thích cho nhiệm vụ chuyển cấp bốn tà phái.
+	// wrapper tương thích cho nhiệm vụ chuyển cấp bốn tà phái và chuyển tiếp sang English handler.
 	public void 四转任务邪(int questId, int operationId, int missionStageId) => HandlePromotionFourEvil(questId, operationId, missionStageId);
 	// wrapper tương thích cho nhiệm vụ chuyển cấp năm.
 	public void 五转任务(int questId, int operationId, int missionStageId) => HandlePromotionFive(questId, operationId, missionStageId);
