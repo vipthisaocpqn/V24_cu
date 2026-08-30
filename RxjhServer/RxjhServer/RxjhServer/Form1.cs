@@ -1678,7 +1678,7 @@ public class Form1 : Form
                 world.LoadGameServerDropConfiguration();
                 world.LoadBossDropConfiguration();
                 world.LoadOpenItemConfiguration();
-                world.Set套装();
+                world.LoadEquipmentSetConfiguration();
                 world.SetBbgItem();
                 world.SetLever();
                 world.SetWxLever();
@@ -1686,7 +1686,7 @@ public class Form1 : Form
                 world.SetItme();
                 world.SetShop();
                 world.SetMover();
-                world.Set公告();
+                world.LoadAnnouncementConfiguration();
                 world.LoadLevelRewards();
                 world.LoadRobotLevelRewards();
                 world.LoadTournamentPointRewards();
@@ -1698,8 +1698,8 @@ public class Form1 : Form
                 world.LoadSafeZoneConfiguration();
                 world.SetKill();
                 world.SetJianc();
-                world.Set升天气功();
-                world.Set反制气功();
+                world.LoadAscensionQigongConfiguration();
+                world.LoadCounterQigongConfiguration();
                 world.LoadItemCombinationConfiguration();
                 world.假人商店出售物品();
                 world.LoadCraftingItemConfiguration();
@@ -1707,29 +1707,29 @@ public class Form1 : Form
                 world.LoadMissionConfiguration();
                 world.SetQG();
                 world.LoadStoneAttributeConfiguration();
-                world.加载职业系数();
-                world.强化概率参数();
-                world.充值排行();
-                world.荣誉门派排行();
-                world.荣誉势力排行();
-                world.荣誉武林排行();
-                world.荣誉讨伐排行();
+                world.LoadProfessionCoefficients();
+                world.LoadEnhancementProbabilityParameters();
+                world.RefreshRechargeRankings();
+                world.RefreshHonorGuildRankings();
+                world.RefreshHonorFactionRankings();
+                world.RefreshHonorMartialRankings();
+                world.RefreshHonorHuntRankings();
                 world.boss攻城怪物();
                 world.boss伏魔洞怪物();
                 world.boss冰宫内城怪物();
                 world.boss活动副本怪物();
-                world.加载门战数据();
-                world.加载门派战绩();
-                world.安全地图区域();
-                world.加载物品回收();
-                world.加载装备洗髓();
-                world.加载装备首爆();
-                world.加载英雄职业武器();
-                world.加载累计充值称号();
+                world.LoadGuildBattleData();
+                world.LoadGuildBattleRecords();
+                world.LoadSafeZoneConfiguration();
+                world.LoadItemRecoveryData();
+                world.LoadEquipmentRerollData();
+                world.LoadFirstDropEquipmentData();
+                world.LoadHeroClassWeaponData();
+                world.LoadCumulativeRechargeTitles();
                 world.SetLjcz();
                 world.LoadChallengeMapConfiguration();
                 world.LoadAdditionalRedemptionCodes();
-                World.更新所有排行数据();
+                World.RefreshAllRankingData();
                 World.conn = new Connect();
                 World.conn.Sestup();
                 l = new Listener((ushort)World.CongMayChuTroChoi);
@@ -1777,13 +1777,13 @@ public class Form1 : Form
         {
             WriteLine(0, "刷新荣誉事件");
         }
-        World.更新所有排行数据();
-        world.充值排行();
-        world.荣誉门派排行();
-        world.荣誉势力排行();
-        world.荣誉武林排行();
-        world.荣誉讨伐排行();
-        world.加载门派战绩();
+        World.RefreshAllRankingData();
+        world.RefreshRechargeRankings();
+        world.RefreshHonorGuildRankings();
+        world.RefreshHonorFactionRankings();
+        world.RefreshHonorMartialRankings();
+        world.RefreshHonorHuntRankings();
+        world.LoadGuildBattleRecords();
         WriteLine(2, "Làm mới dữ liệu bảng xếp hạng vinh dự hoàn tất");
     }
 
@@ -2084,7 +2084,7 @@ public class Form1 : Form
         world.LoadGameServerDropConfiguration();
         world.LoadBossDropConfiguration();
         world.LoadOpenItemConfiguration();
-        world.Set套装();
+        world.LoadEquipmentSetConfiguration();
         world.SetBbgItem();
         world.SetLever();
         world.SetWxLever();
@@ -2115,27 +2115,27 @@ public class Form1 : Form
         world.LoadStoneAttributeConfiguration();
         world.加载职业系数();
         world.强化概率参数();
-        world.充值排行();
-        world.荣誉门派排行();
-        world.荣誉势力排行();
-        world.荣誉武林排行();
-        world.荣誉讨伐排行();
+        world.RefreshRechargeRankings();
+        world.RefreshHonorGuildRankings();
+        world.RefreshHonorFactionRankings();
+        world.RefreshHonorMartialRankings();
+        world.RefreshHonorHuntRankings();
         world.boss攻城怪物();
         world.boss伏魔洞怪物();
         world.boss冰宫内城怪物();
         world.boss活动副本怪物();
-        world.加载门战数据();
-        world.加载门派战绩();
-        world.安全地图区域();
-        world.加载物品回收();
-        world.加载装备洗髓();
-        world.加载装备首爆();
-        world.加载英雄职业武器();
-        world.加载累计充值称号();
+        world.LoadGuildBattleData();
+        world.LoadGuildBattleRecords();
+        world.LoadSafeZoneConfiguration();
+        world.LoadItemRecoveryData();
+        world.LoadEquipmentRerollData();
+        world.LoadFirstDropEquipmentData();
+        world.LoadHeroClassWeaponData();
+        world.LoadCumulativeRechargeTitles();
         world.SetLjcz();
         world.LoadChallengeMapConfiguration();
         world.LoadAdditionalRedemptionCodes();
-        World.更新所有排行数据();
+        World.RefreshAllRankingData();
     }
 
     private void menuItem8_Click(object sender, EventArgs e)
@@ -2892,7 +2892,7 @@ public class Form1 : Form
 
     private void menuItem44_Click(object sender, EventArgs e)
     {
-        world.Set套装();
+        world.LoadEquipmentSetConfiguration();
     }
 
     private void menuItem45_Click(object sender, EventArgs e)
@@ -3139,15 +3139,15 @@ public class Form1 : Form
 
     private void menuItem41_Click_1(object sender, EventArgs e)
     {
-        world.加载装备洗髓();
+        world.LoadEquipmentRerollData();
         WriteLine(2, "装备洗髓加载完成");
-        world.加载装备首爆();
+        world.LoadFirstDropEquipmentData();
         WriteLine(2, "装备首爆加载完成");
     }
 
     private void menuItem68_Click(object sender, EventArgs e)
     {
-        world.加载英雄职业武器();
+        world.LoadHeroClassWeaponData();
         WriteLine(2, "英雄职业武器加载完成");
     }
 
@@ -3298,7 +3298,7 @@ public class Form1 : Form
 
     private void menuItem83_Click(object sender, EventArgs e)
     {
-        world.加载物品回收();
+        world.LoadItemRecoveryData();
     }
 
     private void menuItem85_Click(object sender, EventArgs e)
@@ -3351,7 +3351,7 @@ public class Form1 : Form
 
     private void menuItem89_Click(object sender, EventArgs e)
     {
-        world.加载累计充值称号();
+        world.LoadCumulativeRechargeTitles();
         world.SetLjcz();
         WriteLine(2, "累计充值称号加载完成");
         WriteLine(2, "加载百宝充值完成");

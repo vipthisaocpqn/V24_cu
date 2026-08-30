@@ -10812,6 +10812,25 @@ public class World
     // wrapper tương thích cho caller legacy nạp vũ khí hero.
     public void 加载英雄职业武器() => LoadHeroClassWeaponData();
     // Nghiệp vụ: nạp cấu hình máy chủ tổng quát.
+    // Nghiệp vụ: nạp hệ số nghề nghiệp dùng cho tính toán nhân vật.
+    public void LoadProfessionCoefficients() => 加载职业系数();
+    // Nghiệp vụ: nạp các tham số xác suất cường hóa trang bị.
+    public void LoadEnhancementProbabilityParameters() => 强化概率参数();
+    // Nghiệp vụ: nạp bảng xếp hạng nạp tiền của người chơi.
+    public void RefreshRechargeRankings() => 充值排行();
+    // Nghiệp vụ: nạp bảng xếp hạng danh dự môn phái.
+    public void RefreshHonorGuildRankings() => 荣誉门派排行();
+    // Nghiệp vụ: nạp bảng xếp hạng danh dự thế lực.
+    public void RefreshHonorFactionRankings() => 荣誉势力排行();
+    // Nghiệp vụ: nạp bảng xếp hạng danh dự võ lâm.
+    public void RefreshHonorMartialRankings() => 荣誉武林排行();
+    // Nghiệp vụ: nạp bảng xếp hạng danh dự truy nã/đ討伐.
+    public void RefreshHonorHuntRankings() => 荣誉讨伐排行();
+    // Nghiệp vụ: nạp dữ liệu chiến tranh môn phái.
+    public void LoadGuildBattleData() => 加载门战数据();
+    // Nghiệp vụ: nạp lịch sử thành tích chiến tranh môn phái.
+    public void LoadGuildBattleRecords() => 加载门派战绩();
+    // Nghiệp vụ: nạp cấu hình khởi động chung của game server.
     public void LoadGeneralConfiguration() => SetConfig();
     // Nghiệp vụ: nạp cấu hình máy chủ nâng cao.
     public void LoadAdvancedConfiguration() => SetConfig2();

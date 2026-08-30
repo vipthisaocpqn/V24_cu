@@ -5656,6 +5656,12 @@ Exit criteria:
 - Scope: migrated 20 internal callers for effect checks, inventory positions, special equipment checks, honor lookup and character-data refresh to English canonical methods.
 - Compatibility: retained all Chinese compatibility wrappers; preserved packet payload/opcodes, SQL/schema, DB column names and Lua exports.
 - Verification: audit wrapper direction, overloads, substring collisions and paired GS/LoginServer Debug|x86 builds.
+
+### GS startup/ranking loader caller canonicalization I
+
+- Scope: added English canonical methods for profession coefficients, enhancement probabilities, recharge/honor rankings and guild battle data; migrated 20 startup/admin callers in `Form1`.
+- Compatibility: retained Chinese loader implementations and wrappers; preserved initialization order, ranking semantics, SQL/schema, protocol command strings and Lua exports.
+- Verification: audited Chinese caller residue, wrapper direction, recursion, overloads and substring collisions; paired Debug|x86 builds passed.
 ### LoginServer ticket red-text state canonicalization I
 
 - Scope: introduced English canonical storage/property `TicketRedTextEnabled` and migrated all four LoginServer runtime callers.
