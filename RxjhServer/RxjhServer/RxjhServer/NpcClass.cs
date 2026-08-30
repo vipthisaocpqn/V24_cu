@@ -5001,48 +5001,43 @@ public class NpcClass : IDisposable
 		}
 	}
 
-	// wrapper tương thích cho gửi HP NPC.
+	// wrapper tương thích: gửi HP hiện tại của NPC tới các nhân vật trong vùng.
 	public void 发送怪物当前血量() => BroadcastCurrentHealth();
-	// wrapper tương thích cho gửi sát thương Diêm Vương Bạo.
+	// wrapper tương thích: broadcast dữ liệu sát thương kỹ năng Diêm Vương Bạo.
 	public void 发送阎王爆攻击数据(int healthAmount, int attackIndex) => BroadcastYanwangBurstAttack(healthAmount, attackIndex);
-	// wrapper tương thích cho gửi sát thương báo thù.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+	// wrapper tương thích: hiển thị lượng sát thương của hiệu ứng báo thù.
 	public void 发送复仇显示伤害血量(int damageAmount) => BroadcastRevengeDamage(damageAmount);
-	// wrapper tương thích cho kích hoạt Diêm Vương Bạo.
+	// wrapper tương thích: kích hoạt hiệu ứng Diêm Vương Bạo lên nhân vật mục tiêu.
 	public void 触发阎王爆(Players targetPlayer, int burstId) => TriggerYanwangBurst(targetPlayer, burstId);
-	// wrapper tương thích cho tìm mục tiêu Diêm Vương Bạo.
+	// wrapper tương thích: tìm các mục tiêu trong phạm vi của Diêm Vương Bạo.
 	public List<NpcClass> 阎王爆查找范围Npc(Players targetPlayer, int searchRange, int targetCount) => FindYanwangBurstTargets(targetPlayer, searchRange, targetCount);
-	// wrapper tương thích cho dọn hút quái.
+	// wrapper tương thích: dọn trạng thái hút quái khỏi nhân vật mục tiêu.
 	public void 吸怪清理(Players targetPlayer) => ClearMonsterAbsorption(targetPlayer);
-	// wrapper tương thích cho kiểm tra khoảng cách NPC.
-// Nghiệp vụ: Kiểm tra NPC có nằm trong phạm vi khoảng cách.
+	// wrapper tương thích: kiểm tra NPC có nằm trong phạm vi tương tác hay không.
 	public bool 怪距离检测(Players targetPlayer) => IsNpcWithinRange(targetPlayer);
-	// wrapper tương thích cho kiểm tra phạm vi nhân vật.
-// Nghiệp vụ: Kiểm tra người chơi có nằm trong phạm vi khoảng cách.
+	// wrapper tương thích: kiểm tra nhân vật có nằm trong phạm vi chỉ định.
 	public bool 玩家是否在指定范围内(int searchRange, Players targetPlayer) => IsPlayerWithinRange(searchRange, targetPlayer);
-	// wrapper tương thích cho gửi packet NPC xuất hiện.
+	// wrapper tương thích: gửi packet NPC xuất hiện tới người chơi trong vùng.
 	public void 获取范围玩家发送增加数据包() => SendSpawnPacketToNearbyPlayers();
-	// wrapper tương thích cho gửi packet NPC biến mất.
+	// wrapper tương thích: gửi packet NPC biến mất tới người chơi trong vùng.
 	public void 获取范围玩家发送消失数据包() => SendDespawnPacketToNearbyPlayers();
-	// wrapper tương thích cho tìm mục tiêu đánh diện rộng.
+	// wrapper tương thích: tìm mục tiêu cho đòn đánh diện rộng của NPC.
 	public List<NpcClass> 群攻查找范围Npc2(Players targetPlayer, int targetCount) => FindAreaAttackTargets(targetPlayer, targetCount);
-	// wrapper tương thích cho cập nhật NPC.
+	// wrapper tương thích: cập nhật dữ liệu NPC cho vùng nhìn của nhân vật.
 	public static void 更新NPC数据(ConcurrentDictionary<int, NpcClass> npcList, Players targetPlayer) => UpdateNpcData(npcList, targetPlayer);
-	// wrapper tương thích cho cập nhật xóa NPC.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+	// wrapper tương thích: cập nhật packet xóa NPC khỏi vùng nhìn.
 	public static void 更新NPC删除数据(ConcurrentDictionary<int, NpcClass> npcList, Players targetPlayer) => UpdateNpcRemovalData(npcList, targetPlayer);
-	// wrapper tương thích cho xóa NPC khỏi view.
+	// wrapper tương thích: xóa NPC khỏi danh sách hiển thị của nhân vật.
 	public void 更新NPC删除数据(Players targetPlayer) => RemoveNpcFromPlayerView(targetPlayer);
-	// wrapper tương thích cho cập nhật NPC hồi sinh.
-// Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
+	// wrapper tương thích: cập nhật dữ liệu NPC sau khi hồi sinh.
 	public void 更新NPC复活数据() => UpdateNpcReviveData();
-	// wrapper tương thích cho gửi di chuyển NPC.
+	// wrapper tương thích: broadcast tọa độ và trạng thái di chuyển của NPC.
 	public void 发送移动数据(float positionX, float positionY, int movementSpeed, int movementMode) => BroadcastNpcMovement(positionX, positionY, movementSpeed, movementMode);
-	// wrapper tương thích cho gửi tấn công NPC.
+	// wrapper tương thích: broadcast dữ liệu đòn tấn công của NPC.
 	public void 发送攻击数据(int attackPower, int attackType, int characterGlobalId, int recoveredMentalPower) => BroadcastNpcAttack(attackPower, attackType, characterGlobalId, recoveredMentalPower);
-	// wrapper tương thích cho broadcast packet vùng NPC.
+	// wrapper tương thích: broadcast packet NPC tới các nhân vật trong vùng.
 	public void 发送当前范围广播数据(发包类 packet, int operationId, int worldId) => BroadcastNpcAreaPacket(packet, operationId, worldId);
-	// wrapper tương thích cho cập nhật NPC chết.
+	// wrapper tương thích: cập nhật packet NPC chết cho vùng người chơi.
 	public void 更新死亡数据() => UpdateNpcDeathData();
 	// wrapper tương thích cho gửi dữ liệu thu thập dược liệu.
 	public void 发送采药数据() => BroadcastHerbGatheringData();
