@@ -6136,3 +6136,8 @@ Exit criteria:
 - Scope: canonicalized player packet and skill attack overloads to `HandlePlayerAttackPacket` and `HandlePlayerSkillAttackCore`; migrated internal player/monster combat callers without changing arguments or packet bytes.
 - Compatibility: retained both Chinese `攻击` overloads as one-way `wrapper tương thích`; preserved attack routing, opcodes, payload offsets, SQL/schema, protocol strings and Lua exports.
 - Verification: audited overload resolution, wrapper direction/recursion, substring collisions and caller residue; paired GS/LS Debug|x86 builds passed.
+### GS monster attack implementation canonicalization I
+
+- Scope: renamed the monster physical and skill attack implementations to `ProcessMonsterPhysicalAttack` and `ProcessMonsterSkillAttack`, with English bridges used by all current callers.
+- Compatibility: retained Chinese attack methods as one-way `wrapper tương thích`; preserved targets, skill IDs, combat calculations, packet/protocol, SQL/schema and Lua surfaces.
+- Verification: audited overloads, wrapper recursion, collision and caller residue; paired GS/LS Debug|x86 builds passed.

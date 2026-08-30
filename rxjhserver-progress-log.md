@@ -2796,3 +2796,4 @@ GS NPC range and world calendar caller canonicalization I: migrated 20 callers t
 GS packet item/shop handler canonicalization I: added English canonical handlers for assistant, drop, pickup, and shop overloads; migrated direct dispatch and hand-off callers while preserving packet behavior. Build and wrapper audit pending.
 GS automatic medicine caller canonicalization I: migrated 37 callers to `UseAutomaticMedicine`, retained the Chinese compatibility wrapper, and preserved all item IDs and behavior; paired builds passed.
 GS combat attack overload canonicalization I: added English canonical implementations for both player attack overloads and migrated internal combat callers; Chinese wrappers preserved and paired builds passed.
+GS monster attack implementation canonicalization I: renamed physical and skill monster attack implementations to English and retained Chinese compatibility wrappers; paired builds passed.

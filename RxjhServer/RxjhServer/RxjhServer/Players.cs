@@ -42615,7 +42615,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		return 0;
 	}
 
-	public void 物理攻击(int 人物ID)
+	// Nghiệp vụ: thực hiện đòn đánh vật lý lên quái vật theo ID mục tiêu.
+	public void ProcessMonsterPhysicalAttack(int 人物ID)
 	{
 		int num = 0;
 		try
@@ -45325,7 +45326,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public void 魔法攻击(int 武功ID, int 人物ID)
+	// Nghiệp vụ: thực hiện đòn đánh kỹ năng lên quái vật theo mã võ công và mục tiêu.
+	public void ProcessMonsterSkillAttack(int 武功ID, int 人物ID)
 	{
 		int num = 0;
 		try
@@ -84641,10 +84643,16 @@ MoveCharacter(1022f, -695f, 15f, 30100);
     public void ShowInsufficientManaPrompt() => 魔法不足提示();
 
     // Nghiệp vụ: phát sinh đòn đánh vật lý lên quái vật theo mục tiêu hiện tại.
-    public void HandleMonsterAttack(int targetId) => 物理攻击(targetId);
+    public void HandleMonsterAttack(int targetId) => ProcessMonsterPhysicalAttack(targetId);
 
     // Nghiệp vụ: phát sinh đòn đánh kỹ năng lên quái vật theo mã kỹ năng và mục tiêu.
-    public void HandleMonsterSkillAttack(int skillId, int targetId) => 魔法攻击(skillId, targetId);
+    public void HandleMonsterSkillAttack(int skillId, int targetId) => ProcessMonsterSkillAttack(skillId, targetId);
+
+    // wrapper tương thích cho API tấn công vật lý quái vật legacy.
+    public void 物理攻击(int targetId) => ProcessMonsterPhysicalAttack(targetId);
+
+    // wrapper tương thích cho API tấn công kỹ năng quái vật legacy.
+    public void 魔法攻击(int skillId, int targetId) => ProcessMonsterSkillAttack(skillId, targetId);
 
     // wrapper tương thích cho API xử lý packet tấn công người chơi legacy.
     public void 攻击(byte[] data, int length) => HandlePlayerAttackPacket(data, length);
