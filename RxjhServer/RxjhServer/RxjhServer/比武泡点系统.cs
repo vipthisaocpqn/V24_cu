@@ -7,17 +7,17 @@ namespace xxjhServer;
 
 public class 比武泡点系统 : IDisposable
 {
-	private System.Timers.Timer 时间1;
+	private System.Timers.Timer _arenaStartTimer;
 
-	private System.Timers.Timer 时间2;
+	private System.Timers.Timer _arenaRoundTimer;
 
-	private DateTime kssj;
+	private DateTime _startDeadline;
 
-	private int kssjint;
+	private int _countdownSeconds;
 
-	private DateTime kssj1;
+	private DateTime _roundDeadline;
 
-	private int kssjint1;
+	private int _roundCountdownSeconds;
 
 	public 比武泡点系统()
 	{
@@ -28,11 +28,11 @@ public class 比武泡点系统 : IDisposable
 				Form1.WriteLine(0, "比武泡点错误1");
 			}
 			World.比武泡点Top.Clear();
-			kssj = DateTime.Now.AddMinutes(World.DemNguocCamDiemTrongDauVo);
-			时间1 = new System.Timers.Timer(10000.0);
-			时间1.Elapsed += HandleArenaPointTimer1;
-			时间1.Enabled = true;
-			时间1.AutoReset = true;
+			_startDeadline = DateTime.Now.AddMinutes(World.DemNguocCamDiemTrongDauVo);
+			_arenaStartTimer = new System.Timers.Timer(10000.0);
+			_arenaStartTimer.Elapsed += HandleArenaPointTimer1;
+			_arenaStartTimer.Enabled = true;
+			_arenaStartTimer.AutoReset = true;
 			HandleArenaPointTimer1(null, null);
 		}
 		catch (Exception ex)
@@ -50,7 +50,7 @@ public class 比武泡点系统 : IDisposable
 		}
 		try
 		{
-			int num = (kssjint = (int)kssj.Subtract(DateTime.Now).TotalSeconds);
+			int num = (_countdownSeconds = (int)_startDeadline.Subtract(DateTime.Now).TotalSeconds);
 			foreach (Players value in World.allConnectedChars.Values)
 			{
 				if (value.NhanVatToaDo_BanDo != 101 || !value.检查玩家是否在挂机双倍区域(value))
@@ -61,17 +61,17 @@ public class 比武泡点系统 : IDisposable
 					value.SendSystemMessage("要参加比武泡点的请速去泫勃派南门擂台", 7, "系统提示");
 				}
 			}
-			if (kssjint <= 0)
+			if (_countdownSeconds <= 0)
 			{
-				时间1.Enabled = false;
-				时间1.Close();
-				时间1.Dispose();
+				_arenaStartTimer.Enabled = false;
+				_arenaStartTimer.Close();
+				_arenaStartTimer.Dispose();
 				World.比武泡点进程 = 1;
-				kssj1 = DateTime.Now.AddMinutes(World.TongThoiGianCamDiemTrongDauVo);
-				时间2 = new System.Timers.Timer(60000.0);
-				时间2.Elapsed += HandleArenaPointTimer2;
-				时间2.Enabled = true;
-				时间2.AutoReset = true;
+				_roundDeadline = DateTime.Now.AddMinutes(World.TongThoiGianCamDiemTrongDauVo);
+				_arenaRoundTimer = new System.Timers.Timer(60000.0);
+				_arenaRoundTimer.Elapsed += HandleArenaPointTimer2;
+				_arenaRoundTimer.Enabled = true;
+				_arenaRoundTimer.AutoReset = true;
 				HandleArenaPointTimer2(null, null);
 			}
 		}
@@ -89,7 +89,7 @@ public class 比武泡点系统 : IDisposable
 		}
 		try
 		{
-			int num = (kssjint1 = (int)kssj1.Subtract(DateTime.Now).TotalSeconds);
+			int num = (_roundCountdownSeconds = (int)_roundDeadline.Subtract(DateTime.Now).TotalSeconds);
 			foreach (Players value in World.allConnectedChars.Values)
 			{
 				if (value.NhanVatToaDo_BanDo == 101 && value.检查玩家是否在挂机双倍区域(value))
@@ -97,13 +97,13 @@ public class 比武泡点系统 : IDisposable
 					value.SendOtherActivityCountdown(num);
 				}
 			}
-			if (kssjint1 > 0)
+			if (_roundCountdownSeconds > 0)
 			{
 				return;
 			}
-			时间2.Enabled = false;
-			时间2.Close();
-			时间2.Dispose();
+			_arenaRoundTimer.Enabled = false;
+			_arenaRoundTimer.Close();
+			_arenaRoundTimer.Dispose();
 			foreach (比武泡点TopClass value2 in World.比武泡点Top.Values)
 			{
 				string text = "正";
@@ -144,17 +144,17 @@ public class 比武泡点系统 : IDisposable
 		}
 		World.比武泡点进程 = 0;
 		World.BroadcastSystemNotice("比武活泡点动已结束，期待下次比武泡点！", 10, "系统提示");
-		if (时间1 != null)
+		if (_arenaStartTimer != null)
 		{
-			时间1.Enabled = false;
-			时间1.Close();
-			时间1.Dispose();
+			_arenaStartTimer.Enabled = false;
+			_arenaStartTimer.Close();
+			_arenaStartTimer.Dispose();
 		}
-		if (时间2 != null)
+		if (_arenaRoundTimer != null)
 		{
-			时间2.Enabled = false;
-			时间2.Close();
-			时间2.Dispose();
+			_arenaRoundTimer.Enabled = false;
+			_arenaRoundTimer.Close();
+			_arenaRoundTimer.Dispose();
 		}
 		foreach (Players value in World.allConnectedChars.Values)
 		{

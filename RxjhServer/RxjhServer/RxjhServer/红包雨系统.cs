@@ -5,17 +5,17 @@ namespace xxjhServer;
 
 public class 红包雨系统 : IDisposable
 {
-	private System.Timers.Timer 时间1;
+	private System.Timers.Timer _redPacketStartTimer;
 
-	private System.Timers.Timer 时间2;
+	private System.Timers.Timer _redPacketRoundTimer;
 
-	private DateTime kssj;
+	private DateTime _startDeadline;
 
-	private int kssjint;
+	private int _countdownSeconds;
 
-	private DateTime kssj1;
+	private DateTime _roundDeadline;
 
-	private int kssjint1;
+	private int _roundCountdownSeconds;
 
 	public 红包雨系统()
 	{
@@ -26,11 +26,11 @@ public class 红包雨系统 : IDisposable
 				Form1.WriteLine(0, "EventClass-");
 			}
 			World.BroadcastSystemNotice("天降红包活动" + World.DemNguocMuaLiXi + "分钟后开启，大家提早回泫勃派城内来吧，奖励丰富！", 6, "公告");
-			kssj = DateTime.Now.AddMinutes(World.DemNguocMuaLiXi);
-			时间1 = new System.Timers.Timer(10000.0);
-			时间1.Elapsed += HandlexainTimer1;
-			时间1.Enabled = true;
-			时间1.AutoReset = true;
+			_startDeadline = DateTime.Now.AddMinutes(World.DemNguocMuaLiXi);
+			_redPacketStartTimer = new System.Timers.Timer(10000.0);
+			_redPacketStartTimer.Elapsed += HandlexainTimer1;
+			_redPacketStartTimer.Enabled = true;
+			_redPacketStartTimer.AutoReset = true;
 			HandlexainTimer1(null, null);
 		}
 		catch (Exception ex)
@@ -49,18 +49,18 @@ public class 红包雨系统 : IDisposable
 		}
 		try
 		{
-			int num = (kssjint = (int)kssj.Subtract(DateTime.Now).TotalSeconds);
+			int num = (_countdownSeconds = (int)_startDeadline.Subtract(DateTime.Now).TotalSeconds);
 			foreach (Players value in World.allConnectedChars.Values)
 			{
-				value.SendOtherActivityCountdown(kssjint);
+				value.SendOtherActivityCountdown(_countdownSeconds);
 			}
-			if (kssjint > 0)
+			if (_countdownSeconds > 0)
 			{
 				return;
 			}
-			时间1.Enabled = false;
-			时间1.Close();
-			时间1.Dispose();
+			_redPacketStartTimer.Enabled = false;
+			_redPacketStartTimer.Close();
+			_redPacketStartTimer.Dispose();
 			World.红包雨进程 = 1;
 			World.BroadcastSystemNotice("天降红包活动已开启，大家回泫勃派城内跑起来吧，奖励丰富！", 6, "公告");
 			foreach (Players value2 in World.allConnectedChars.Values)
@@ -70,11 +70,11 @@ public class 红包雨系统 : IDisposable
 					value2.UpdateServerTimeAndScene();
 				}
 			}
-			kssj1 = DateTime.Now.AddMinutes(World.TongThoiGianMuaLiXi);
-			时间2 = new System.Timers.Timer(10000.0);
-			时间2.Elapsed += HandlexainTimer2;
-			时间2.Enabled = true;
-			时间2.AutoReset = true;
+			_roundDeadline = DateTime.Now.AddMinutes(World.TongThoiGianMuaLiXi);
+			_redPacketRoundTimer = new System.Timers.Timer(10000.0);
+			_redPacketRoundTimer.Elapsed += HandlexainTimer2;
+			_redPacketRoundTimer.Enabled = true;
+			_redPacketRoundTimer.AutoReset = true;
 			HandlexainTimer2(null, null);
 		}
 		catch (Exception)
@@ -92,18 +92,18 @@ public class 红包雨系统 : IDisposable
 		}
 		try
 		{
-			int num = (kssjint1 = (int)kssj1.Subtract(DateTime.Now).TotalSeconds);
+			int num = (_roundCountdownSeconds = (int)_roundDeadline.Subtract(DateTime.Now).TotalSeconds);
 			foreach (Players value in World.allConnectedChars.Values)
 			{
 				value.SendOtherActivityCountdown(num);
 			}
-			if (kssjint1 > 0)
+			if (_roundCountdownSeconds > 0)
 			{
 				return;
 			}
-			时间2.Enabled = false;
-			时间2.Close();
-			时间2.Dispose();
+			_redPacketRoundTimer.Enabled = false;
+			_redPacketRoundTimer.Close();
+			_redPacketRoundTimer.Dispose();
 			World.红包雨进程 = 0;
 			World.BroadcastSystemNotice("天降红包活动已结束，期待下次天降红包活动！", 6, "公告");
 			foreach (Players value2 in World.allConnectedChars.Values)
@@ -127,17 +127,17 @@ public class 红包雨系统 : IDisposable
 			Form1.WriteLine(0, "EventClass-Dispose");
 		}
 		World.红包雨进程 = 0;
-		if (时间1 != null)
+		if (_redPacketStartTimer != null)
 		{
-			时间1.Enabled = false;
-			时间1.Close();
-			时间1.Dispose();
+			_redPacketStartTimer.Enabled = false;
+			_redPacketStartTimer.Close();
+			_redPacketStartTimer.Dispose();
 		}
-		if (时间2 != null)
+		if (_redPacketRoundTimer != null)
 		{
-			时间2.Enabled = false;
-			时间2.Close();
-			时间2.Dispose();
+			_redPacketRoundTimer.Enabled = false;
+			_redPacketRoundTimer.Close();
+			_redPacketRoundTimer.Dispose();
 		}
 	World.红包雨 = null;
 	}

@@ -5515,3 +5515,8 @@ Exit criteria:
 - Scope: renamed timer, deadline and countdown backing state in `冰宫内城副本`, `大乱斗系统` and `猜拳系统` to English and migrated lifecycle callers.
 - Compatibility: retained Chinese class/callback APIs, public Fumo-style deadline boundaries, intervals/order, event messages, packet/protocol, SQL/schema and Lua exports.
 - Verification: audited old-name residue, timer disposal lifecycle, callback overloads and paired Debug|x86 builds.
+### GS red-packet, arena and guild-war timer state canonicalization I
+
+- Scope: renamed timer/deadline/countdown state in `红包雨系统` and `比武泡点系统`; renamed score map, four timers and three time fields in `帮派战_门战`.
+- Compatibility: retained Chinese class/callback APIs, timer intervals/order, event messages, packet/protocol, SQL/schema and Lua exports.
+- Verification: audited old-name residue, score-map mapping, timer disposal lifecycle, callback overloads and paired Debug|x86 builds.

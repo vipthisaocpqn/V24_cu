@@ -10,21 +10,21 @@ namespace xxjhServer;
 
 public class 帮派战_门战
 {
-	private readonly ConcurrentDictionary<string, int> 比分表 = new ConcurrentDictionary<string, int>();
+	private readonly ConcurrentDictionary<string, int> _guildWarScores = new ConcurrentDictionary<string, int>();
 
-	private readonly System.Timers.Timer 门主申请记时器;
+	private readonly System.Timers.Timer _guildMasterApplicationTimer;
 
-	private System.Timers.Timer 准备记时器;
+	private System.Timers.Timer _preparationTimer;
 
-	private System.Timers.Timer 开始对战记时器;
+	private System.Timers.Timer _battleStartTimer;
 
-	private System.Timers.Timer 结束记时器;
+	private System.Timers.Timer _battleEndTimer;
 
-	private readonly DateTime 申请时间;
+	private readonly DateTime _applicationDeadline;
 
-	private DateTime 准备时间;
+	private DateTime _preparationTime;
 
-	private DateTime 开始对战;
+	private DateTime _battleStartTime;
 
 	public 帮派战_门战()
 	{
@@ -45,11 +45,11 @@ public class 帮派战_门战
 					World.conn.SendText("全线公告|" + 3 + "|" + text2 + "|帮派战");
 				}
 			}
-			申请时间 = DateTime.Now.AddMinutes(World.ThoiGianChuanBiChoTranChienMonPhai);
-			门主申请记时器 = new System.Timers.Timer(60000.0);
-			门主申请记时器.Elapsed += HandleGuildMasterApplicationTimer;
-			门主申请记时器.Enabled = true;
-			门主申请记时器.AutoReset = true;
+			_applicationDeadline = DateTime.Now.AddMinutes(World.ThoiGianChuanBiChoTranChienMonPhai);
+			_guildMasterApplicationTimer = new System.Timers.Timer(60000.0);
+			_guildMasterApplicationTimer.Elapsed += HandleGuildMasterApplicationTimer;
+			_guildMasterApplicationTimer.Enabled = true;
+			_guildMasterApplicationTimer.AutoReset = true;
 			foreach (Players value in World.allConnectedChars.Values)
 			{
 				value.滚动公告(4500);
@@ -57,7 +57,7 @@ public class 帮派战_门战
 		}
 		catch (Exception ex)
 		{
-			Form1.WriteLine(1, "血帮战 准备记时器结束事件 出错：" + ex);
+			Form1.WriteLine(1, "血帮战 _preparationTimer结束事件 出错：" + ex);
 		}
 	}
 
@@ -66,7 +66,7 @@ public class 帮派战_门战
 	{
 		try
 		{
-			int num = (int)申请时间.Subtract(DateTime.Now).TotalSeconds;
+			int num = (int)_applicationDeadline.Subtract(DateTime.Now).TotalSeconds;
 			if (World.PhatThongBaoTheLucChienSangMayChuKhac == 1)
 			{
 				if (World.IDMayChu == 28)
@@ -89,9 +89,9 @@ public class 帮派战_门战
 			{
 				return;
 			}
-			门主申请记时器.Enabled = false;
-			门主申请记时器.Close();
-			门主申请记时器.Dispose();
+			_guildMasterApplicationTimer.Enabled = false;
+			_guildMasterApplicationTimer.Close();
+			_guildMasterApplicationTimer.Dispose();
 			foreach (帮战Class value2 in World.帮战list.Values)
 			{
 				using (new Lock(value2.申请人物列表, "帮战申请人物列表"))
@@ -102,11 +102,11 @@ public class 帮派战_门战
 					}
 				}
 			}
-			准备时间 = DateTime.Now.AddSeconds(World.ThoiGianChuanBiChoTranChienMonPhai);
-			准备记时器 = new System.Timers.Timer(5000.0);
-			准备记时器.Elapsed += HandleGuildWarPreparationTimer;
-			准备记时器.Enabled = true;
-			准备记时器.AutoReset = true;
+			_preparationTime = DateTime.Now.AddSeconds(World.ThoiGianChuanBiChoTranChienMonPhai);
+			_preparationTimer = new System.Timers.Timer(5000.0);
+			_preparationTimer.Elapsed += HandleGuildWarPreparationTimer;
+			_preparationTimer.Enabled = true;
+			_preparationTimer.AutoReset = true;
 		}
 		catch (Exception ex)
 		{
@@ -119,7 +119,7 @@ public class 帮派战_门战
 	{
 		try
 		{
-			if ((int)准备时间.Subtract(DateTime.Now).TotalSeconds > 0)
+			if ((int)_preparationTime.Subtract(DateTime.Now).TotalSeconds > 0)
 			{
 				return;
 			}
@@ -178,14 +178,14 @@ public class 帮派战_门战
 			}
 			World.新门战进程 = 2;
 			World.是否开启门战系统 = 0;
-			准备记时器.Enabled = false;
-			准备记时器.Close();
-			准备记时器.Dispose();
-			开始对战 = DateTime.Now.AddMinutes(World.TongThoiGianTranChienMonPhai);
-			开始对战记时器 = new System.Timers.Timer(6000.0);
-			开始对战记时器.Elapsed += HandleGuildWarStartTimer;
-			开始对战记时器.Enabled = true;
-			开始对战记时器.AutoReset = true;
+			_preparationTimer.Enabled = false;
+			_preparationTimer.Close();
+			_preparationTimer.Dispose();
+			_battleStartTime = DateTime.Now.AddMinutes(World.TongThoiGianTranChienMonPhai);
+			_battleStartTimer = new System.Timers.Timer(6000.0);
+			_battleStartTimer.Elapsed += HandleGuildWarStartTimer;
+			_battleStartTimer.Enabled = true;
+			_battleStartTimer.AutoReset = true;
 			int num = 0;
 			int num2 = 0;
 			int num3 = 0;
@@ -226,7 +226,7 @@ public class 帮派战_门战
 		}
 		catch (Exception ex)
 		{
-			Form1.WriteLine(1, "帮战 准备记时器结束事件 出错：" + ex);
+			Form1.WriteLine(1, "帮战 _preparationTimer结束事件 出错：" + ex);
 		}
 	}
 
@@ -235,15 +235,15 @@ public class 帮派战_门战
 	{
 		try
 		{
-			比分表.Clear();
-			int num = (int)开始对战.Subtract(DateTime.Now).TotalSeconds;
+			_guildWarScores.Clear();
+			int num = (int)_battleStartTime.Subtract(DateTime.Now).TotalSeconds;
 			foreach (帮战Class value in World.帮战list.Values)
 			{
-				比分表.TryAdd(value.申请帮派名称, value.当前分数);
+				_guildWarScores.TryAdd(value.申请帮派名称, value.当前分数);
 			}
 			int num2 = 0;
 			string text = string.Empty;
-			foreach (KeyValuePair<string, int> item in 比分表.OrderByDescending((KeyValuePair<string, int> pair) => pair.Value))
+			foreach (KeyValuePair<string, int> item in _guildWarScores.OrderByDescending((KeyValuePair<string, int> pair) => pair.Value))
 			{
 				if (num2 < 3)
 				{
@@ -293,17 +293,17 @@ public class 帮派战_门战
 					}
 				}
 			}
-			开始对战记时器.Enabled = false;
-			开始对战记时器.Close();
-			开始对战记时器.Dispose();
-			结束记时器 = new System.Timers.Timer(1000.0);
-			结束记时器.Elapsed += HandleGuildWarCompletionTimer;
-			结束记时器.Enabled = true;
-			结束记时器.AutoReset = false;
+			_battleStartTimer.Enabled = false;
+			_battleStartTimer.Close();
+			_battleStartTimer.Dispose();
+			_battleEndTimer = new System.Timers.Timer(1000.0);
+			_battleEndTimer.Elapsed += HandleGuildWarCompletionTimer;
+			_battleEndTimer.Enabled = true;
+			_battleEndTimer.AutoReset = false;
 		}
 		catch (Exception ex)
 		{
-			Form1.WriteLine(100, "帮战 开始对战记时器结束事件 出错：" + ex);
+			Form1.WriteLine(100, "帮战 _battleStartTimer结束事件 出错：" + ex);
 		}
 	}
 
@@ -451,11 +451,11 @@ public class 帮派战_门战
 					World.帮战Namelist.Clear();
 				}
 			}
-			if (结束记时器 != null)
+			if (_battleEndTimer != null)
 			{
-				结束记时器.Enabled = false;
-				结束记时器.Close();
-				结束记时器.Dispose();
+				_battleEndTimer.Enabled = false;
+				_battleEndTimer.Close();
+				_battleEndTimer.Dispose();
 			}
 			Dispose();
 		}
@@ -466,11 +466,11 @@ public class 帮派战_门战
 			{
 				World.帮战Namelist.Clear();
 			}
-			if (结束记时器 != null)
+			if (_battleEndTimer != null)
 			{
-				结束记时器.Enabled = false;
-				结束记时器.Close();
-				结束记时器.Dispose();
+				_battleEndTimer.Enabled = false;
+				_battleEndTimer.Close();
+				_battleEndTimer.Dispose();
 			}
 			Dispose();
 		}
@@ -541,11 +541,11 @@ public class 帮派战_门战
 	}
 
 	// wrapper tương thích cho callback đăng ký bang chiến cửa.
-	public void 门主申请记时器结束事件(object source, ElapsedEventArgs e) => HandleGuildMasterApplicationTimer(source, e);
+	public void _guildMasterApplicationTimer结束事件(object source, ElapsedEventArgs e) => HandleGuildMasterApplicationTimer(source, e);
 	// wrapper tương thích cho callback chuẩn bị bang chiến cửa.
-	public void 准备记时器结束事件(object source, ElapsedEventArgs e) => HandleGuildWarPreparationTimer(source, e);
+	public void _preparationTimer结束事件(object source, ElapsedEventArgs e) => HandleGuildWarPreparationTimer(source, e);
 	// wrapper tương thích cho callback bắt đầu bang chiến cửa.
-	public void 开始对战记时器结束事件(object source, ElapsedEventArgs e) => HandleGuildWarStartTimer(source, e);
+	public void _battleStartTimer结束事件(object source, ElapsedEventArgs e) => HandleGuildWarStartTimer(source, e);
 	// wrapper tương thích cho callback hoàn tất bang chiến cửa.
 	public void 时间结束事件3(object source, ElapsedEventArgs e) => HandleGuildWarCompletionTimer(source, e);
 	// wrapper tương thích cho cập nhật thắng lợi bang chiến cửa.
@@ -572,29 +572,29 @@ public class 帮派战_门战
 					}
 				}
 			}
-			if (门主申请记时器 != null)
+			if (_guildMasterApplicationTimer != null)
 			{
-				门主申请记时器.Enabled = false;
-				门主申请记时器.Close();
-				门主申请记时器.Dispose();
+				_guildMasterApplicationTimer.Enabled = false;
+				_guildMasterApplicationTimer.Close();
+				_guildMasterApplicationTimer.Dispose();
 			}
-			if (准备记时器 != null)
+			if (_preparationTimer != null)
 			{
-				准备记时器.Enabled = false;
-				准备记时器.Close();
-				准备记时器.Dispose();
+				_preparationTimer.Enabled = false;
+				_preparationTimer.Close();
+				_preparationTimer.Dispose();
 			}
-			if (开始对战记时器 != null)
+			if (_battleStartTimer != null)
 			{
-				开始对战记时器.Enabled = false;
-				开始对战记时器.Close();
-				开始对战记时器.Dispose();
+				_battleStartTimer.Enabled = false;
+				_battleStartTimer.Close();
+				_battleStartTimer.Dispose();
 			}
-			if (结束记时器 != null)
+			if (_battleEndTimer != null)
 			{
-				结束记时器.Enabled = false;
-				结束记时器.Close();
-				结束记时器.Dispose();
+				_battleEndTimer.Enabled = false;
+				_battleEndTimer.Close();
+				_battleEndTimer.Dispose();
 			}
 			if (World.帮战list.Count > 0)
 			{
