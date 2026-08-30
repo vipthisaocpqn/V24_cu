@@ -3464,3 +3464,4 @@ Batch CD: normalized English parameters in 27 GS Players client notification, gu
 Batch CE: normalized English parameters in 20 GS gameplay, combat, pet, warehouse and item APIs; preserved Chinese compatibility paths, packet payload/opcodes, SQL/schema and Lua/API surfaces.
 Batch CF: normalized English parameter names across 20 GS skill, quest, combat, pet, warehouse and item APIs; preserved Chinese entry points, packet payload/opcodes, SQL/schema and Lua/API surfaces.
 Batch CG: documented 20 LoginServer Chinese session, hand-off, authentication and timeout compatibility wrappers; preserved English canonical access, backing state, packet/protocol, SQL/schema and Lua/API surfaces.
+Batch CH: normalized English parameter names across 20 LoginServer authentication, session, hand-off, kick, server lookup and message-routing methods; preserved Chinese wrappers, SQL/protocol strings, packet payloads/opcodes and Lua/API surfaces.

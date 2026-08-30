@@ -541,9 +541,9 @@ namespace loginServer
 		}
 
 		// wrapper tương thích cho caller legacy tra cứu dữ liệu tài khoản.
-		public static NetState 得到帐号数据(int wid)
+		public static NetState 得到帐号数据(int worldId)
 		{
-			return GetAccountNetworkState(wid);
+			return GetAccountNetworkState(worldId);
 		}
 
 		// Xử lý hàng đợi đăng nhập người chơi từ các game server.
@@ -725,9 +725,9 @@ namespace loginServer
 		}
 
 		// wrapper tương thích cho caller legacy gửi truyền âm.
-		public static void 发送传音消息(string characterGlobalId, string name, string targetName, string msg, int msgType, string stringHex)
+		public static void 发送传音消息(string characterGlobalId, string name, string targetName, string message, int messageType, string messageHex)
 		{
-			SendVoiceMessage(characterGlobalId, name, targetName, msg, msgType, stringHex);
+			SendVoiceMessage(characterGlobalId, name, targetName, message, messageType, messageHex);
 		}
 
 		// Gửi thông báo bang hội tới toàn bộ game server đang kết nối.
@@ -742,9 +742,9 @@ namespace loginServer
 		}
 
 		// wrapper tương thích cho caller legacy gửi thông báo bang hội.
-		public static void 发送帮派消息(string factionName, string stringHex)
+		public static void 发送帮派消息(string factionName, string messageHex)
 		{
-			SendFactionMessage(factionName, stringHex);
+			SendFactionMessage(factionName, messageHex);
 		}
 
 		// Gửi thông báo liên minh tới nhóm server được chỉ định.
@@ -759,9 +759,9 @@ namespace loginServer
 		}
 
 		// wrapper tương thích cho caller legacy gửi thông báo liên minh.
-		public static void 发送同盟消息(string factionName, string username, string msg, string serverGroup)
+		public static void 发送同盟消息(string factionName, string username, string message, string serverGroup)
 		{
-			SendAllianceMessage(factionName, username, msg, serverGroup);
+			SendAllianceMessage(factionName, username, message, serverGroup);
 		}
 
 		// Gửi thông báo hoạt động tới nhóm server được chỉ định.
@@ -776,9 +776,9 @@ namespace loginServer
 		}
 
 		// wrapper tương thích cho caller legacy gửi thông báo hoạt động.
-		public static void 发送活动消息(string factionName, string username, string msg, string serverGroup)
+		public static void 发送活动消息(string factionName, string username, string message, string serverGroup)
 		{
-			SendActivityMessage(factionName, username, msg, serverGroup);
+			SendActivityMessage(factionName, username, message, serverGroup);
 		}
 
 		// Thông báo thay đổi cổng tới các server game đang kết nối.
@@ -853,15 +853,15 @@ namespace loginServer
 
 		// wrapper tương thích cho caller legacy chuyển line.
 		// Chinese wrapper tương thích cho thông báo bắt đầu chuyển line của người chơi.
-		public static int 玩家换线通知(string Userid)
+		public static int 玩家换线通知(string userId)
 		{
-			return NotifyPlayerServerSwitch(Userid);
+			return NotifyPlayerServerSwitch(userId);
 		}
 
 		// wrapper tương thích cho xác nhận chuyển line legacy.
-		public static int 玩家换线完成(string Userid)
+		public static int 玩家换线完成(string userId)
 		{
-			return CompletePlayerServerSwitch(Userid);
+			return CompletePlayerServerSwitch(userId);
 		}
 
 		// Hoàn tất trạng thái chuyển line sau khi server đích xác nhận.
@@ -948,9 +948,9 @@ namespace loginServer
 		}
 
 		// wrapper tương thích cho caller legacy đăng ký đăng nhập.
-		public static bool 登录玩家(string userId)
+		public static bool 登录玩家(string accountUserId)
 		{
-			return RegisterLoggedInPlayer(userId);
+			return RegisterLoggedInPlayer(accountUserId);
 		}
 
 		// Đồng bộ trạng thái tài khoản bị khóa từ cơ sở dữ liệu.
@@ -985,9 +985,9 @@ namespace loginServer
 
 		// wrapper tương thích cho caller legacy đăng xuất.
 		// Chinese wrapper tương thích cho thao tác đăng xuất người chơi.
-		public static void 登出玩家(string userId)
+		public static void 登出玩家(string accountUserId)
 		{
-			LogoutPlayer(userId);
+			LogoutPlayer(accountUserId);
 		}
 
 		// Tra cứu bản ghi người chơi đang được LoginServer quản lý.
@@ -1044,9 +1044,9 @@ namespace loginServer
 		}
 
 		// wrapper tương thích cho caller legacy kiểm tra kick.
-		public static bool 查询踢出玩家(string userId)
+		public static bool 查询踢出玩家(string playerUserId)
 		{
-			return TryKickPlayer(userId);
+			return TryKickPlayer(playerUserId);
 		}
 
 		// Đánh dấu người chơi cần bị kick khỏi phiên LoginServer hiện tại.
@@ -1064,9 +1064,9 @@ namespace loginServer
 		}
 
 		// wrapper tương thích cho caller legacy đánh dấu kick LoginServer.
-		public static bool LOGIN踢出玩家(string Userid)
+		public static bool LOGIN踢出玩家(string userId)
 		{
-			return MarkLoginKickPlayerCore(Userid);
+			return MarkLoginKickPlayerCore(userId);
 		}
 
 		// Đánh dấu tài khoản bị kick để chặn đăng nhập đồng thời.
@@ -1092,9 +1092,9 @@ namespace loginServer
 		}
 
 		// wrapper tương thích cho caller legacy đếm người chơi online.
-		public static int 在线人数(string serverId)
+		public static int 在线人数(string gameServerId)
 		{
-			return CountOnlinePlayers(serverId);
+			return CountOnlinePlayers(gameServerId);
 		}
 
 		// Đóng kết nối LoginServer tới một game server cụ thể.
@@ -1133,15 +1133,15 @@ namespace loginServer
 
 		// wrapper tương thích cho caller legacy ngắt game server.
 		// Chinese wrapper tương thích cho thao tác ngắt kết nối game server.
-		public static void 服务器断开(string serverId)
+		public static void 服务器断开(string gameServerId)
 		{
-			DisconnectServer(serverId);
+			DisconnectServer(gameServerId);
 		}
 
 		// wrapper tương thích cho caller legacy tra cứu game server.
-		public static SockClient 查询服务器(string serverId)
+		public static SockClient 查询服务器(string gameServerId)
 		{
-			return QueryServer(serverId);
+			return QueryServer(gameServerId);
 		}
 
 		// Tra cứu kết nối game server theo mã server.
@@ -1159,15 +1159,15 @@ namespace loginServer
 		}
 
 		// wrapper tương thích cho caller legacy tra cứu người chơi.
-		public static playerS 查询玩家(string userId)
+		public static playerS 查询玩家(string playerUserId)
 		{
-			return QueryPlayer(userId);
+			return QueryPlayer(playerUserId);
 		}
 
 		// wrapper tương thích cho caller legacy tra cứu tài khoản.
-		public static playerS 查询账号总表(string userId)
+		public static playerS 查询账号总表(string accountUserId)
 		{
-			return QueryAccountPlayer(userId);
+			return QueryAccountPlayer(accountUserId);
 		}
 
 		// Gửi yêu cầu kick theo user ID tới các line server đang kết nối.
@@ -1217,9 +1217,9 @@ namespace loginServer
 		}
 
 		// wrapper tương thích cho caller legacy kick theo server và người dùng.
-		public static void 服务器踢出ID(string serverId, string userId)
+		public static void 服务器踢出ID(string gameServerId, string playerUserId)
 		{
-			KickPlayerOnServer(serverId, userId);
+			KickPlayerOnServer(gameServerId, playerUserId);
 		}
 
 		// Gửi trạng thái hạn chế của người chơi tới game server đang phục vụ.
@@ -1309,15 +1309,15 @@ namespace loginServer
 		}
 
 		// wrapper tương thích cho caller legacy thêm người dùng bị hạn chế.
-		public static void 加入限制用户(string serverId, string worldId, int type, int value)
+		public static void 加入限制用户(string serverId, string worldId, int restrictionType, int restrictionValue)
 		{
-			AddRestrictedUser(serverId, worldId, type, value);
+			AddRestrictedUser(serverId, worldId, restrictionType, restrictionValue);
 		}
 
 		// wrapper tương thích cho caller legacy kiểm tra lại phiên đăng nhập.
-		public static void 复查用户登陆(string serverId, Dictionary<string, playerS> players)
+		public static void 复查用户登陆(string gameServerId, Dictionary<string, playerS> players)
 		{
-			RecheckUserLogins(serverId, players);
+			RecheckUserLogins(gameServerId, players);
 		}
 
 		// Đồng bộ cờ offline tài khoản sau khi kết thúc phiên.

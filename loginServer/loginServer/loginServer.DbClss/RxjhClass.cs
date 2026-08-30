@@ -48,17 +48,17 @@ namespace loginServer.DbClss
 
 		// Đưa cờ online của tài khoản về trạng thái ngoại tuyến sau khi kết thúc phiên.
 		// Nghiệp vụ: đánh dấu tài khoản đang trực tuyến trong hệ thống.
-		public static void SetUserIdONLINE(string id)
+		public static void SetUserIdONLINE(string accountId)
 		{
-			DBA.ExeSqlCommand("UPDATE TBL_ACCOUNT SET FLD_ONLINE=0 where FLD_ID='" + id + "'");
+			DBA.ExeSqlCommand("UPDATE TBL_ACCOUNT SET FLD_ONLINE=0 where FLD_ID='" + accountId + "'");
 		}
 
 		// Xác thực thông tin tài khoản và trả về trạng thái đăng nhập tương ứng.
 		// Nghiệp vụ: xác thực tài khoản và trả về mã kết quả đăng nhập.
-		public static int GetUserId(string id, string pwd, string ip)
+		public static int GetUserId(string accountId, string password, string clientIp)
 		{
-			string sqlCommand = "EXEC   CHECK_ACCOUNT   '" + id + "','" + ip + "'";
-			string sqlCommand2 = "UPDATE   TBL_ACCOUNT   SET   FLD_ONLINE=1   where   FLD_ID='" + id + "'";
+			string sqlCommand = "EXEC   CHECK_ACCOUNT   '" + accountId + "','" + clientIp + "'";
+			string sqlCommand2 = "UPDATE   TBL_ACCOUNT   SET   FLD_ONLINE=1   where   FLD_ID='" + accountId + "'";
 			DBA.ExeSqlCommand(sqlCommand2);
 			DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand);
 			if (dBToDataTable == null)
@@ -71,7 +71,7 @@ namespace loginServer.DbClss
 				return -1;
 			}
 			string text;
-			if (pwd.Length >= 36)
+			if (password.Length >= 36)
 			{
 				byte[] array = new byte[12]
 				{
@@ -79,22 +79,22 @@ namespace loginServer.DbClss
 					190, 191
 				};
 				text = BitConverter.ToString(new MD5CryptoServiceProvider().ComputeHash(Encoding.ASCII.GetBytes(dBToDataTable.Rows[0]["FLD_PASSWORD"].ToString()))).Replace("-", "").ToLower();
-				int num = Convert.ToInt32(pwd.Remove(2, pwd.Length - 2), 16);
+				int num = Convert.ToInt32(password.Remove(2, password.Length - 2), 16);
 				int num2 = array[num];
-				byte[] array2 = Converter.hexStringToByte(pwd);
+				byte[] array2 = Converter.hexStringToByte(password);
 				for (int i = 0; i < array2.Length; i++)
 				{
 					array2[i] ^= (byte)num2;
 				}
 				string text2 = Converter.ToString(array2).Replace("   ", "").ToLower();
-				pwd = text2.Substring(2, text2.Length - 4);
+				password = text2.Substring(2, text2.Length - 4);
 				Console.WriteLine(text2.Substring(2, text2.Length - 4));
 			}
 			else
 			{
 				text = dBToDataTable.Rows[0]["FLD_PASSWORD"].ToString();
 			}
-			if (text != pwd)
+			if (text != password)
 			{
 				dBToDataTable.Dispose();
 				return 0;

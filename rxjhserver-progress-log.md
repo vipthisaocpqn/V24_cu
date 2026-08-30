@@ -3087,4 +3087,8 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 ### Entry 0ZC - Batch CG
 - Added Vietnamese business comments identifying 20 LoginServer Chinese session, hand-off, authentication and timeout compatibility wrappers.
 - Preserved English canonical access, backing state, packet/protocol, SQL/schema and Lua/API surfaces; paired builds passed.
+
+### Entry 0ZD - Batch CH
+- Normalized English parameter names across 20 LoginServer authentication, session, hand-off, kick, server lookup and message-routing methods.
+- Preserved Chinese wrapper names, SQL/protocol strings, packet payloads/opcodes and Lua surfaces; paired builds passed after residue audit.
 - Preserved drop/event values and protocol/data surfaces; caller residue and collision audits completed.

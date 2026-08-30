@@ -6505,6 +6505,11 @@ Exit criteria:
 - Scope: documented 20 LoginServer Chinese session, hand-off, authentication and timeout compatibility wrappers with Vietnamese business comments.
 - Compatibility: English canonical properties/methods, backing state, packet/protocol behavior, SQL/schema and Lua/API surfaces are unchanged.
 - Verification: audited wrapper direction, direct self-call patterns, overload/collision surfaces and paired GS/LS Debug|x86 builds.
+
+## Batch CH: LoginServer auth and hand-off wrapper parameter normalization
+- Scope: normalized English parameter names across 20 LoginServer authentication, session, hand-off, kick, server lookup and message-routing methods.
+- Compatibility: Chinese method names remain compatibility wrappers; SQL strings, protocol commands, packet payloads/opcodes and Lua/API surfaces are unchanged.
+- Verification: audited wrapper direction, caller residue, overload/collision safety and paired GS/LS Debug|x86 builds.
 ### GS trade partner alias canonicalization I
 
 - Scope: added the `TradePartner` alias for `LoaiGiaoDich` and migrated confirmed trade lifecycle callers to it.
