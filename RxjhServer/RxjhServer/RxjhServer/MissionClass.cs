@@ -131,6 +131,7 @@ public class MissionClass : IDisposable
 
 	// Xử lý nhiệm vụ chuyển cấp một của linh thú.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp một của linh thú.
+	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp linh thú lần một.
 	public void HandlePetPromotionOne(int missionId, int operationId, int missionStageId)
 	{
 		switch (operationId)
@@ -178,6 +179,7 @@ public class MissionClass : IDisposable
 
 	// Xử lý nhiệm vụ chuyển cấp hai chính phái của linh thú.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp hai chính phái của linh thú.
+	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp linh thú chính phái lần hai.
 	public void HandlePetPromotionTwoGood(int missionId, int operationId, int missionStageId)
 	{
 		switch (operationId)
@@ -225,6 +227,7 @@ public class MissionClass : IDisposable
 
 	// Xử lý nhiệm vụ chuyển cấp hai tà phái của linh thú.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp hai tà phái của linh thú.
+	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp linh thú tà phái lần hai.
 	public void HandlePetPromotionTwoEvil(int missionId, int operationId, int missionStageId)
 	{
 		switch (operationId)
@@ -272,6 +275,7 @@ public class MissionClass : IDisposable
 
 	// Xử lý nhiệm vụ chuyển cấp ba chính phái của linh thú.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp ba chính phái của linh thú.
+	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp linh thú chính phái lần ba.
 	public void HandlePetPromotionThreeGood(int missionId, int operationId, int missionStageId)
 	{
 		switch (operationId)
@@ -319,6 +323,7 @@ public class MissionClass : IDisposable
 
 	// Xử lý nhiệm vụ chuyển cấp ba tà phái của linh thú.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp ba tà phái của linh thú.
+	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp linh thú tà phái lần ba.
 	public void HandlePetPromotionThreeEvil(int missionId, int operationId, int missionStageId)
 	{
 		switch (operationId)
@@ -365,6 +370,7 @@ public class MissionClass : IDisposable
 	}
 
 	// Tạo phản hồi hướng dẫn cho thao tác nhiệm vụ của nhân vật.
+	// Nghiệp vụ: tạo và gửi thông báo hướng dẫn tiến độ nhiệm vụ.
 	public void BuildMissionHint(int missionId, int operationId, int missionStageId)
 	{
 		int missionIdentifier = missionId; int operationCode = operationId; int missionStage = missionStageId;
@@ -381,6 +387,7 @@ public class MissionClass : IDisposable
 
 	// Xử lý nhiệm vụ chuyển cấp một của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp một của nhân vật.
+	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp nhân vật lần một.
 	public void HandlePromotionOne(int missionId, int operationId, int missionStageId)
 	{
 		switch (operationId)
@@ -427,6 +434,7 @@ public class MissionClass : IDisposable
 
 	// Xử lý nhiệm vụ chuyển cấp hai chính phái của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp hai chính phái của nhân vật.
+	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp chính phái lần hai.
 	public void HandlePromotionTwoGood(int missionId, int operationId, int missionStageId)
 	{
 		switch (operationId)
@@ -490,6 +498,7 @@ public class MissionClass : IDisposable
 
 	// Xử lý nhiệm vụ chuyển cấp hai tà phái của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp hai tà phái của nhân vật.
+	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp tà phái lần hai.
 	public void HandlePromotionTwoEvil(int missionId, int operationId, int missionStageId)
 	{
 		switch (operationId)
@@ -553,6 +562,7 @@ public class MissionClass : IDisposable
 
 	// Xử lý nhiệm vụ chuyển cấp ba chính phái.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp ba chính phái của nhân vật.
+	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp chính phái lần ba.
 	public void HandlePromotionThreeGood(int missionId, int operationId, int missionStageId)
 	{
 		switch (operationId)
@@ -621,6 +631,7 @@ public class MissionClass : IDisposable
 
 	// Xử lý nhiệm vụ chuyển cấp ba tà phái.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp ba tà phái của nhân vật.
+	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp tà phái lần ba.
 	public void HandlePromotionThreeEvil(int missionId, int operationId, int missionStageId)
 	{
 		switch (operationId)
@@ -688,6 +699,7 @@ public class MissionClass : IDisposable
 
 	// Xử lý nhiệm vụ chuyển cấp bốn chính phái.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp bốn chính phái của nhân vật.
+	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp chính phái lần bốn.
 	public void HandlePromotionFourGood(int missionId, int operationId, int missionStageId)
 	{
 		if (operationId == 1)
@@ -754,6 +766,7 @@ public class MissionClass : IDisposable
 
 	// Xử lý nhiệm vụ chuyển cấp bốn tà phái.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp bốn tà phái của nhân vật.
+	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp tà phái lần bốn.
 	public void HandlePromotionFourEvil(int missionId, int operationId, int missionStageId)
 	{
 		switch (operationId)
@@ -819,6 +832,7 @@ public class MissionClass : IDisposable
 
 	// Xử lý nhiệm vụ chuyển cấp năm của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp năm của nhân vật.
+	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp lần năm.
 	public void HandlePromotionFive(int missionId, int operationId, int missionStageId)
 	{
 		switch (operationId)
@@ -885,6 +899,7 @@ public class MissionClass : IDisposable
 
 	// Xử lý nhiệm vụ chuyển cấp sáu của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp sáu của nhân vật.
+	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp lần sáu.
 	public void HandlePromotionSix(int missionId, int operationId, int missionStageId)
 	{
 		switch (operationId)
@@ -950,6 +965,7 @@ public class MissionClass : IDisposable
 
 	// Xử lý nhiệm vụ chuyển cấp bảy của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp bảy của nhân vật.
+	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp lần bảy.
 	public void HandlePromotionSeven(int missionId, int operationId, int missionStageId)
 	{
 		switch (operationId)
@@ -1015,6 +1031,7 @@ public class MissionClass : IDisposable
 
 	// Xử lý nhiệm vụ chuyển cấp tám của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp tám của nhân vật.
+	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp lần tám.
 	public void HandlePromotionEight(int missionId, int operationId, int missionStageId)
 	{
 		switch (operationId)
@@ -1080,6 +1097,7 @@ public class MissionClass : IDisposable
 
 	// Xử lý nhiệm vụ chuyển cấp chín của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp chín của nhân vật.
+	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp lần chín.
 	public void HandlePromotionNine(int missionId, int operationId, int missionStageId)
 	{
 		switch (operationId)
@@ -1145,6 +1163,7 @@ public class MissionClass : IDisposable
 
 	// Xử lý nhiệm vụ chuyển cấp mười của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp mười của nhân vật.
+	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp lần mười.
 	public void HandlePromotionTen(int missionId, int operationId, int missionStageId)
 	{
 		switch (operationId)
@@ -1210,6 +1229,7 @@ public class MissionClass : IDisposable
 
 	// Xử lý nhiệm vụ chuyển cấp mười một của nhân vật.
 	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp mười một của nhân vật.
+	// Nghiệp vụ: xử lý nhiệm vụ chuyển cấp lần mười một.
 	public void HandlePromotionEleven(int missionId, int operationId, int missionStageId)
 	{
 		switch (operationId)

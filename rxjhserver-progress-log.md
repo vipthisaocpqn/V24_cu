@@ -3136,6 +3136,10 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Normalized English parameter names across 20 GS PlayersBes inventory, skill lookup, item validation, prompt, currency and honor wrappers.
 - Preserved Chinese method names, canonical targets, ref semantics and packet/protocol/data surfaces; paired builds passed.
 
+### Entry 0ZP - Batch CV
+- Added Vietnamese business comments immediately above 20 GS English canonical mission and promotion methods.
+- Preserved signatures, Chinese wrappers, packet/protocol/data surfaces; comment placement audit and paired builds passed.
+
 ### Entry 0ZN - Batch CS
 - Normalized English parameter names across 20 GS PlayersBes combat-bonus, inventory, equipment, resource-restore and rose-ranking wrappers.
 - Preserved Chinese wrapper names, canonical targets, argument order and packet/protocol/data surfaces; paired builds passed.

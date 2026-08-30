@@ -6566,6 +6566,11 @@ Exit criteria:
 - Compatibility: Chinese method names, English canonical targets, argument order, ref semantics, packet/protocol values, SQL/schema and Lua/API surfaces are unchanged.
 - Verification: audited one-way forwarding, overload boundaries, ref arguments, collision/caller residue and paired GS/LS Debug|x86 builds.
 
+## Batch CV: GS mission canonical comment normalization
+- Scope: added Vietnamese business comments immediately above 20 English canonical mission and promotion methods.
+- Compatibility: no method signatures, wrappers, packet/protocol values, SQL/schema or Lua/API surfaces changed.
+- Verification: audited comment placement, wrapper direction, recursion/collision surfaces and paired GS/LS Debug|x86 builds.
+
 ## Batch CS: GS PlayersBes gameplay wrapper parameter normalization
 - Scope: normalized English parameter names across 20 PlayersBes combat-bonus, inventory, equipment, resource-restore and rose-ranking wrappers.
 - Compatibility: Chinese method names, English canonical targets, argument order, packet/protocol values, SQL/schema and Lua/API surfaces are unchanged.
