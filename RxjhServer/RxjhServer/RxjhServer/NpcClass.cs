@@ -2917,7 +2917,8 @@ public class NpcClass : IDisposable
 		return result;
 	}
 
-	public double 获得经验()
+	// Nghiệp vụ: tính lượng kinh nghiệm người chơi nhận khi hạ NPC.
+	public double CalculateExperienceReward()
 	{
 		try
 		{
@@ -2947,7 +2948,8 @@ public class NpcClass : IDisposable
 		return (random != null) ? (random.NextDouble() * (maxiDouble - miniDouble) + miniDouble) : 0.0;
 	}
 
-	public int 获得钱()
+	// Nghiệp vụ: tính lượng tiền người chơi nhận khi hạ NPC.
+	public int CalculateMoneyReward()
 	{
 		try
 		{
@@ -2973,7 +2975,8 @@ public class NpcClass : IDisposable
 		}
 	}
 
-	public int 获得历练()
+	// Nghiệp vụ: tính lượng điểm lịch luyện người chơi nhận khi hạ NPC.
+	public int CalculateTrainingReward()
 	{
 		try
 		{
@@ -2999,7 +3002,8 @@ public class NpcClass : IDisposable
 		}
 	}
 
-	public int 获得升天历练()
+	// Nghiệp vụ: tính lượng điểm thăng thiên nhận khi hạ NPC.
+	public int CalculateAscensionTrainingReward()
 	{
 		try
 		{
@@ -3017,6 +3021,15 @@ public class NpcClass : IDisposable
 		}
 	}
 
+	// wrapper tương thích cho caller legacy tính kinh nghiệm NPC.
+	public double 获得经验() => CalculateExperienceReward();
+	// wrapper tương thích cho caller legacy tính tiền NPC.
+	public int 获得钱() => CalculateMoneyReward();
+	// wrapper tương thích cho caller legacy tính điểm luyện NPC.
+	public int 获得历练() => CalculateTrainingReward();
+	// wrapper tương thích cho caller legacy tính điểm thăng thiên NPC.
+	public int 获得升天历练() => CalculateAscensionTrainingReward();
+
 	// Phân phối kinh nghiệm, tu luyện và tiền sau khi NPC chết.
 // Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
 	// Nghiệp vụ: điều phối phần thưởng sau khi NPC bị tiêu diệt.
@@ -3024,10 +3037,10 @@ public class NpcClass : IDisposable
 	public void DistributeDeathRewards()
 	{
 		int num = 0;
-		double num2 = (uint)获得钱();
-		double num3 = 获得经验();
-		double num4 = 获得历练();
-		double num5 = 获得升天历练();
+		double num2 = (uint)CalculateMoneyReward();
+		double num3 = CalculateExperienceReward();
+		double num4 = CalculateTrainingReward();
+		double num5 = CalculateAscensionTrainingReward();
 		try
 		{
 			if (是否绝命技死亡)

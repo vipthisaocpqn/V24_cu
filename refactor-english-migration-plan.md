@@ -5314,3 +5314,8 @@ Exit criteria:
 - Scope: canonicalized `Players.ApplyNewStatusEffect` and migrated its two internal callers.
 - Compatibility: retained `状态效果New` with legacy parameter names as a one-way `wrapper tương thích`; opcode `35328`, field order, payload values and offsets remain unchanged.
 - Verification: parameter mapping, recursion, collision and paired Debug|x86 builds passed.
+### GS NPC reward calculation API canonicalization I
+
+- Scope: canonicalized four NPC reward methods as `CalculateExperienceReward`, `CalculateMoneyReward`, `CalculateTrainingReward` and `CalculateAscensionTrainingReward`; migrated `DistributeDeathRewards` callers.
+- Compatibility: retained Chinese reward methods as one-way `wrapper tương thích`; reward formulas, random ranges, item/gameplay data and persistence behavior remain unchanged.
+- Verification: method placement, recursion, caller and paired Debug|x86 builds passed.
