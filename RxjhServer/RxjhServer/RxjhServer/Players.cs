@@ -39892,7 +39892,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			num = 6;
 			if (base.HP_NhanVat <= 0)
 			{
-				移动(base.NhanVatToaDo_X, base.NhanVatToaDo_Y, base.NhanVatToaDo_Z, base.NhanVatToaDo_BanDo);
+			MoveCharacter(base.NhanVatToaDo_X, base.NhanVatToaDo_Y, base.NhanVatToaDo_Z, base.NhanVatToaDo_BanDo);
 				base.HP_NhanVat = base.NhanVatToiDa_HP;
 				base.PlayerDeath = false;
 			}
@@ -41022,7 +41022,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						StopAutoCoordinate();
 						if (World.移动坐标异常后反弹 == 1)
 						{
-							移动(base.NhanVatToaDo_X, base.NhanVatToaDo_Y, 15f, base.NhanVatToaDo_BanDo);
+			MoveCharacter(base.NhanVatToaDo_X, base.NhanVatToaDo_Y, 15f, base.NhanVatToaDo_BanDo);
 							return;
 						}
 						base.NhanVatToaDo_X = num;
@@ -41131,7 +41131,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					StopAutoCoordinate();
 					if (World.移动坐标异常后反弹 == 1)
 					{
-						移动(base.NhanVatToaDo_X, base.NhanVatToaDo_Y, 15f, base.NhanVatToaDo_BanDo);
+			MoveCharacter(base.NhanVatToaDo_X, base.NhanVatToaDo_Y, 15f, base.NhanVatToaDo_BanDo);
 					}
 					else
 					{
@@ -41363,21 +41363,21 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				TMJCtime = DateTime.Now;
 				if (base.NhanVatToaDo_BanDo == 42101 && !DanhSachTrangThaiThem.ContainsKey(1008002169))
 				{
-					移动(560f, 1550f, 15f, 101);
+			MoveCharacter(560f, 1550f, 15f, 101);
 					SendSystemMessage("天魔神宫不是本同盟门派,玩家自动传回泫勃派。");
 				}
 				if (base.NhanVatToaDo_BanDo == 43001 && 副本复活剩余次数 == 0)
 				{
-					移动(560f, 1550f, 15f, 101);
+			MoveCharacter(560f, 1550f, 15f, 101);
 					SendSystemMessage("讨伐战副本复活次数用完,玩家自动传回泫勃派。");
 				}
 				if (World.冲关地图模式切换 == 1 && 查询天关地图(base.NhanVatToaDo_BanDo) && !查询天关条件(base.NhanVatToaDo_BanDo))
 				{
-					移动(529f, 1528f, 15f, 101);
+			MoveCharacter(529f, 1528f, 15f, 101);
 				}
 				if (坐标Class.mapid(base.NhanVatToaDo_BanDo) == 1 && 坐标Class.getmapid(base.NhanVatToaDo_BanDo) == string.Empty)
 				{
-					移动(529f, 1528f, 15f, 101);
+			MoveCharacter(529f, 1528f, 15f, 101);
 				}
 			}
 			num = 1;
@@ -41404,7 +41404,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				if (base.NhanVatChinhTa <= World.坐牢善恶 && base.NhanVatToaDo_BanDo != int.Parse(array2[0]))
 				{
 					World.BroadcastSystemNotice(string.Format(World.坐牢杀人公告, base.UserName), 6, "公告");
-					移动(int.Parse(array2[1]), int.Parse(array2[2]), 15f, int.Parse(array2[0]));
+			MoveCharacter(int.Parse(array2[1]), int.Parse(array2[2]), 15f, int.Parse(array2[0]));
 					SendSystemMessage("你的善恶值已经达到" + base.NhanVatChinhTa + "强制被送进监狱", 20, "狱警提示");
 					SendSystemMessage("可以在百宝购买恢复善恶值的道具或者泡点吧", 20, "放出条件");
 				}
@@ -41420,7 +41420,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					if (base.NhanVatChinhTa >= 0)
 					{
 					World.BroadcastSystemNotice(string.Format(World.刑满释放公告, base.UserName), 6, "公告");
-						移动(int.Parse(array3[1]), int.Parse(array3[2]), 15f, int.Parse(array3[0]));
+			MoveCharacter(int.Parse(array3[1]), int.Parse(array3[2]), 15f, int.Parse(array3[0]));
 						SendSystemMessage("希望出去以后改过自新,期待下次见面O(∩_∩)O~", 20, "狱警提示");
 					}
 				}
@@ -41579,37 +41579,37 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			if (base.NhanVatToaDo_BanDo > 32100 && base.NhanVatToaDo_BanDo < 32110 && 是否为药品世外() != 0)
 			{
 				SendSystemMessage("世外武林时间结束,自动传送到泫勃派。");
-				移动(560f, 1550f, 15f, 101);
+			MoveCharacter(560f, 1550f, 15f, 101);
 			}
 			num = 9;
 			if (base.NhanVatToaDo_BanDo == 32001 && 是否为药品皮皮岛() != 0)
 			{
 				SendSystemMessage("皮皮岛时间结束,自动传送到泫勃派。");
-				移动(560f, 1550f, 15f, 101);
+			MoveCharacter(560f, 1550f, 15f, 101);
 			}
 			num = 10;
 			if (base.NhanVatToaDo_BanDo == 32002 && 是否为药品遗忘() != 0)
 			{
 				SendSystemMessage("遗忘时间结束,自动传送到泫勃派。");
-				移动(560f, 1550f, 15f, 101);
+			MoveCharacter(560f, 1550f, 15f, 101);
 			}
 			num = 11;
 			if ((base.NhanVatToaDo_BanDo == 30000 || base.NhanVatToaDo_BanDo == 30100 || base.NhanVatToaDo_BanDo == 30200 || base.NhanVatToaDo_BanDo == 30300) && 是否为药品修炼() != 0)
 			{
 				SendSystemMessage("修炼时间结束,自动传送到泫勃派。");
-				移动(560f, 1550f, 15f, 101);
+			MoveCharacter(560f, 1550f, 15f, 101);
 			}
 			num = 23;
 			if (base.NhanVatToaDo_BanDo == 活动副本地图(2) && (int)ThoiGianHoatDongCuaDungeon.Subtract(DateTime.Now).TotalSeconds <= 0)
 			{
 				SendSystemMessage("内部结界时间结束,自动传送到虎峡谷。");
-				移动(-1263f, 2134f, 15f, 25100);
+			MoveCharacter(-1263f, 2134f, 15f, 25100);
 			}
 			num = 24;
 			if (base.NhanVatToaDo_BanDo == 活动副本地图(1) && (int)ThoiGianHoatDongCuaDungeon.Subtract(DateTime.Now).TotalSeconds <= 0)
 			{
 				SendSystemMessage("玄冰地宫时间结束,自动传送到北海冰宫。");
-				移动(-1979f, 2133f, 15f, 5001);
+			MoveCharacter(-1979f, 2133f, 15f, 5001);
 			}
 			num = 25;
 			if (World.地下密路副本是否开启 == 1 && (DateTime.Now.Hour < int.Parse(World.地下密路副本时间[0]) || DateTime.Now.Hour >= int.Parse(World.地下密路副本时间[1])))
@@ -41618,7 +41618,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				int num8 = num7;
 				if ((uint)(num8 - 25201) <= 9u || num8 == 25301)
 				{
-					移动(-1263f, 2134f, 15f, 25100);
+			MoveCharacter(-1263f, 2134f, 15f, 25100);
 					SendSystemMessage("地下密路副本时间结束,自动传送到虎峡谷。");
 				}
 			}
@@ -41882,7 +41882,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					num2 = 2;
 				}
-				移动(0f, -80f, 15f, base.NhanVatToaDo_BanDo - num2);
+				MoveCharacter(0f, -80f, 15f, base.NhanVatToaDo_BanDo - num2);
 			}
 			return;
 		case 2:
@@ -41892,7 +41892,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					num2 = 2;
 				}
-				移动(0f, 80f, 15f, base.NhanVatToaDo_BanDo + num2);
+			MoveCharacter(0f, 80f, 15f, base.NhanVatToaDo_BanDo + num2);
 			}
 			return;
 		}
@@ -41924,7 +41924,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 				}
 			}
-			移动(item.ToX, item.ToY, item.ToZ, item.ToMAP);
+			MoveCharacter(item.ToX, item.ToY, item.ToZ, item.ToMAP);
 			break;
 		}
 	}
@@ -42368,7 +42368,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
 	public void 移出势力战()
 	{
-		移动(30f, 20f, 15f, 1201);
+		MoveCharacter(30f, 20f, 15f, 1201);
 	}
 
 	public bool 攻击怪物检测(NpcClass npcTemp, int 武功ID)

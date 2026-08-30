@@ -2763,3 +2763,4 @@ GS movement caller canonicalization V: migrated 20 additional callers to MoveCha
 GS movement caller canonicalization VI: migrated 20 additional callers to MoveCharacter; preserved coordinates/map IDs and paired GS/LS Debug|x86 builds passed.
 GS movement caller canonicalization VII: migrated 20 additional callers to MoveCharacter; preserved coordinate expressions/map IDs and paired GS/LS Debug|x86 builds passed.
 GS movement caller canonicalization VIII: migrated 20 additional bot/map/wedding/packet movement callers; preserved coordinates/map IDs and paired GS/LS Debug|x86 builds passed.
+GS movement caller canonicalization IX: migrated 20 additional teleport/map-return movement callers to MoveCharacter; preserved coordinates/map IDs and paired GS/LS Debug|x86 builds passed.
