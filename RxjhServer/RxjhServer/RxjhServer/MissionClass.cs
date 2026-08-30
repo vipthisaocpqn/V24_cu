@@ -420,7 +420,7 @@ public class MissionClass : IDisposable
 				Play.ChangeCharacterClass(0, 1);
 				Play.SendJobChangeWeapon();
 				BuildMissionHint(任务ID, 21, 1);
-				设置任务(任务ID, 1);
+				SetMissionStage(任务ID, 1);
 				Play.LearnNewQigong(5, 0);
 				Play.UpdatePlayerData(Play);
 				Play.更新装备效果to(Play, Play);
@@ -475,7 +475,7 @@ public class MissionClass : IDisposable
 				Play.ChangeCharacterClass(1, 2);
 				Play.SendJobChangeWeapon();
 				BuildMissionHint(任务ID, 21, 1);
-				设置任务(任务ID, 1);
+				SetMissionStage(任务ID, 1);
 				Play.LearnNewQigong(6, 0);
 				Play.神女武功点数 += 5;
 				Play.UpdatePlayerData(Play);
@@ -541,7 +541,7 @@ public class MissionClass : IDisposable
 				Play.ChangeCharacterClass(2, 2);
 				Play.SendJobChangeWeapon();
 				BuildMissionHint(任务ID, 21, 1);
-				设置任务(任务ID, 1);
+				SetMissionStage(任务ID, 1);
 				Play.LearnNewQigong(6, 0);
 				Play.神女武功点数 += 5;
 				Play.UpdatePlayerData(Play);
@@ -607,7 +607,7 @@ public class MissionClass : IDisposable
 				Play.ChangeCharacterClass(Play.Player_Zx, 3);
 				Play.SendJobChangeWeapon();
 				BuildMissionHint(任务ID, 21, 1);
-				设置任务(任务ID, 1);
+				SetMissionStage(任务ID, 1);
 				Play.LearnNewQigong(7, 0);
 				Play.神女武功点数 += 5;
 				Play.UpdateSkillsAndStatus();
@@ -678,7 +678,7 @@ public class MissionClass : IDisposable
 				Play.ChangeCharacterClass(Play.Player_Zx, 3);
 				Play.SendJobChangeWeapon();
 				BuildMissionHint(任务ID, 21, 1);
-				设置任务(任务ID, 1);
+				SetMissionStage(任务ID, 1);
 				Play.LearnNewQigong(7, 0);
 				Play.神女武功点数 += 5;
 				Play.UpdatePlayerData(Play);
@@ -747,7 +747,7 @@ public class MissionClass : IDisposable
 				Play.ChangeCharacterClass(Play.Player_Zx, 4);
 				Play.SendJobChangeWeapon();
 				BuildMissionHint(任务ID, 21, 1);
-				设置任务(任务ID, 1);
+				SetMissionStage(任务ID, 1);
 				Play.LearnNewQigong(8, 0);
 				Play.LearnNewQigong(9, 0);
 				Play.SendFourthJobSkillBook(num);
@@ -813,7 +813,7 @@ public class MissionClass : IDisposable
 				Play.ChangeCharacterClass(Play.Player_Zx, 4);
 				Play.SendJobChangeWeapon();
 				BuildMissionHint(任务ID, 21, 1);
-				设置任务(任务ID, 1);
+				SetMissionStage(任务ID, 1);
 				Play.LearnNewQigong(8, 0);
 				Play.LearnNewQigong(9, 0);
 				Play.SendFourthJobSkillBook(num);
@@ -879,7 +879,7 @@ public class MissionClass : IDisposable
 				Play.ChangeCharacterClass(Play.Player_Zx, 5);
 				Play.SendJobChangeWeapon();
 				BuildMissionHint(任务ID, 21, 1);
-				设置任务(任务ID, 1);
+				SetMissionStage(任务ID, 1);
 				Play.LearnNewQigong(10, 0);
 				Play.LearnSkill(0, 25);
 				Play.LearnSkill(0, 26);
@@ -946,7 +946,7 @@ public class MissionClass : IDisposable
 				Play.ChangeCharacterClass(Play.Player_Zx, 6);
 				Play.SendJobChangeWeapon();
 				BuildMissionHint(任务ID, 21, 1);
-				设置任务(任务ID, 1);
+				SetMissionStage(任务ID, 1);
 				Play.SendSixthJobSkillBook(num);
 				Play.UpdatePlayerData(Play);
 				Play.UpdateExperienceAndTraining();
@@ -1012,7 +1012,7 @@ public class MissionClass : IDisposable
 				Play.ChangeCharacterClass(Play.Player_Zx, 7);
 				Play.SendJobChangeWeapon();
 				BuildMissionHint(任务ID, 21, 1);
-				设置任务(任务ID, 1);
+				SetMissionStage(任务ID, 1);
 				Play.SendSeventhJobSkillBook(num);
 				Play.UpdatePlayerData(Play);
 				Play.UpdateExperienceAndTraining();
@@ -1078,7 +1078,7 @@ public class MissionClass : IDisposable
 				Play.ChangeCharacterClass(Play.Player_Zx, 8);
 				Play.SendJobChangeWeapon();
 				BuildMissionHint(任务ID, 21, 1);
-				设置任务(任务ID, 1);
+				SetMissionStage(任务ID, 1);
 				Play.SendEighthJobSkillBook(num);
 				Play.UpdatePlayerData(Play);
 				Play.UpdateExperienceAndTraining();
@@ -1144,7 +1144,7 @@ public class MissionClass : IDisposable
 				Play.ChangeCharacterClass(Play.Player_Zx, 9);
 				Play.SendJobChangeWeapon();
 				BuildMissionHint(任务ID, 21, 1);
-				设置任务(任务ID, 1);
+				SetMissionStage(任务ID, 1);
 				Play.神女武功点数 += 10;
 				Play.SendNinthJobSkillBook(num);
 				Play.UpdatePlayerData(Play);
@@ -1210,7 +1210,7 @@ public class MissionClass : IDisposable
 				Play.ChangeCharacterClass(Play.Player_Zx, 10);
 				Play.SendJobChangeWeapon();
 				BuildMissionHint(任务ID, 21, 1);
-				设置任务(任务ID, 1);
+				SetMissionStage(任务ID, 1);
 				Play.神女武功点数 += 10;
 				Play.SendTenthJobSkillBook(num);
 				Play.UpdatePlayerData(Play);
@@ -1276,7 +1276,7 @@ public class MissionClass : IDisposable
 				Play.ChangeCharacterClass(Play.Player_Zx, 11);
 				Play.SendJobChangeWeapon();
 				BuildMissionHint(任务ID, 21, 1);
-				设置任务(任务ID, 1);
+				SetMissionStage(任务ID, 1);
 				Play.神女武功点数 += 10;
 				Play.SendEleventhJobSkillBook(num);
 				Play.UpdatePlayerData(Play);
@@ -1342,7 +1342,7 @@ public class MissionClass : IDisposable
 				Play.ChangeCharacterClass(Play.Player_Zx, 12);
 				Play.SendJobChangeWeapon();
 				BuildMissionHint(任务ID, 21, 1);
-				设置任务(任务ID, 1);
+				SetMissionStage(任务ID, 1);
 				Play.神女武功点数 += 28;
 				Play.SendTwelfthJobSkillBook(num);
 				Play.StoreCounterQigong();
@@ -1478,7 +1478,7 @@ public class MissionClass : IDisposable
 		}
 		Play.AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000365), Play.GetInventoryEmptySlot(Play), BitConverter.GetBytes(1), new byte[60]);
 		BuildMissionHint(任务ID, 11, 2);
-		设置任务(任务ID, 3);
+		SetMissionStage(任务ID, 3);
 	}
 
 	// wrapper tương thích cho packet nhiệm vụ.

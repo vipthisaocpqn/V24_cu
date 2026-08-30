@@ -5269,3 +5269,8 @@ Exit criteria:
 - Scope: canonicalized the English type names `GuildRanking` and `GuildBattleRecord`.
 - Compatibility: retained `Guildxanking`, `GuildBattlexecord` and Chinese subclasses as compatibility types; field layout and persistence mapping are unchanged.
 - Verification: type collision, inheritance compatibility and paired Debug|x86 builds passed.
+### GS mission promotion caller migration I
+
+- Scope: migrated 16 internal mission-stage callers to `SetMissionStage` across the promotion flow; related English promotion handlers remain the canonical implementations.
+- Compatibility: retained Chinese `设置任务` as the legacy wrapper/declaration; mission IDs, stages, opcodes, packet bytes and persistence behavior remain unchanged.
+- Verification: caller residue, wrapper direction, recursion and paired Debug|x86 builds passed.
