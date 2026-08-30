@@ -748,7 +748,8 @@ public class xxjhClass
 	// wrapper tương thích cho API Chinese ghi lịch sử đăng nhập.
 	public static void 登陆记录(string UserId, string UserName, string UserIp, string 类型, string 分区) => RecordLoginHistory(UserId, UserName, UserIp, 类型, 分区);
 
-	public static void 物品记录(string UserId, string UserName, string ToUserId, string ToUserName, double 全局ID, int 物品ID, string 物品名, int 物品数量, string 物品属性, double 钱数, string 类型, string 分区)
+	// Ghi lịch sử chuyển vật phẩm hoặc tiền giữa các nhân vật vào GameLog.
+	public static void RecordItemTransaction(string UserId, string UserName, string ToUserId, string ToUserName, double 全局ID, int 物品ID, string 物品名, int 物品数量, string 物品属性, double 钱数, string 类型, string 分区)
 	{
 		if (World.LichSuVatPham == 1)
 		{
@@ -778,7 +779,11 @@ public class xxjhClass
 		}
 	}
 
-	public static void 锁定记录(string UserId, string UserName, string ToUserId, string ToUserName, double 全局ID, int 物品ID, string 物品名, int 物品数量, string 物品属性, double 秘钥, string 类型, string 分区)
+	// wrapper tương thích cho API Chinese ghi lịch sử giao dịch vật phẩm.
+	public static void 物品记录(string UserId, string UserName, string ToUserId, string ToUserName, double 全局ID, int 物品ID, string 物品名, int 物品数量, string 物品属性, double 钱数, string 类型, string 分区) => RecordItemTransaction(UserId, UserName, ToUserId, ToUserName, 全局ID, 物品ID, 物品名, 物品数量, 物品属性, 钱数, 类型, 分区);
+
+	// Ghi trạng thái khóa vật phẩm trong giao dịch để chống sử dụng đồng thời.
+	public static void RecordItemLock(string UserId, string UserName, string ToUserId, string ToUserName, double 全局ID, int 物品ID, string 物品名, int 物品数量, string 物品属性, double 秘钥, string 类型, string 分区)
 	{
 		if (World.LichSuKhoa == 1)
 		{
@@ -807,6 +812,9 @@ public class xxjhClass
 			});
 		}
 	}
+
+	// wrapper tương thích cho API Chinese ghi khóa vật phẩm.
+	public static void 锁定记录(string UserId, string UserName, string ToUserId, string ToUserName, double 全局ID, int 物品ID, string 物品名, int 物品数量, string 物品属性, double 秘钥, string 类型, string 分区) => RecordItemLock(UserId, UserName, ToUserId, ToUserName, 全局ID, 物品ID, 物品名, 物品数量, 物品属性, 秘钥, 类型, 分区);
 
 	public static void 帮战赌注(string UserId, string UserName, int 帮派ID, int 元宝数, string 分区)
 	{

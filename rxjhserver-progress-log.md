@@ -2587,3 +2587,4 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 \n+- GS DB shop/warehouse caller migration I: completed; six callers now use English canonical APIs, only wrappers retain Chinese names, and paired Debug|x86 builds passed.
 \n+- GS DB recharge ranking API canonicalization I: completed; two DB implementations now use English names with wrappers, 20 Form2 callers are mapped for the next migration, and paired Debug|x86 builds passed.
 \n+- GS DB recharge ranking caller migration I: completed; all 20 Form2 callers now use English canonical methods, no old caller references remain, and paired Debug|x86 builds passed.
+\n+- GS DB item transaction/lock API canonicalization I: completed; two implementations now use English names with one-way Chinese wrappers, and paired Debug|x86 builds passed.

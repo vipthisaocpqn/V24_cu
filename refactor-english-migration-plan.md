@@ -5026,3 +5026,9 @@ Exit criteria:
 - Scope: migrated all 20 `Form2` recharge-ranking callers to `WriteRechargeRanking` and `UpdateRechargeRanking`.
 - Compatibility: Chinese DB methods remain explicit one-way `wrapper tương thích`; ranking arguments, SQL/table/column names, commands, packet data, schema and Lua exports are unchanged.
 - Verification: audited 20/20 caller references, signatures, wrapper direction/recursion and collision risk; paired Debug|x86 builds passed.
+
+### GS DB item transaction/lock API canonicalization I
+
+- Scope: canonicalized two DB methods for item transaction history and item-lock history.
+- Compatibility: retained Chinese APIs as explicit `wrapper tương thích`; SQL/table/column names, parameters, commands, packet data, schema and Lua exports are unchanged.
+- Verification: audited signatures, wrapper direction/recursion, overload/collision risk and SQL-literal invariance; paired Debug|x86 builds passed.
