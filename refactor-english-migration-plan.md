@@ -6021,3 +6021,9 @@ Exit criteria:
 - Scope: migrated 20 callers: 10 remaining set-item selections to `GetSetItemIdForProfile`, 4 spirit-orb packets to `SendSpiritOrbPacket`, and 6 skill-MP calls to `ConsumeManaForSkill`.
 - Compatibility: preserved all argument values/order, item and orb semantics, MP expressions, Chinese implementation/wrappers and all SQL/schema, protocol, packet and Lua surfaces.
 - Verification: audited exact 20-call diff, overload boundaries, recursion, collision risks and paired Debug|x86 builds.
+
+### GS skill-resource and training-state caller canonicalization I
+
+- Scope: migrated 20 callers: 14 `魔法使用`, 2 `活动奖励系统`, 3 offline double-experience checks and 1 PvP training-area check to English APIs.
+- Compatibility: preserved MP values, reward categories, area predicates, Chinese implementations/wrappers and all SQL/schema, protocol, packet and Lua surfaces.
+- Verification: audited exact 20-call diff, overload/predicate mapping, recursion, collision risks and paired Debug|x86 builds.

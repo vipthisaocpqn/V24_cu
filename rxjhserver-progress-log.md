@@ -2774,3 +2774,4 @@ LoginServer English API documentation canonicalization I: documented 20 English 
 GS movement-state and skill-resource caller canonicalization I: migrated 20 callers (18 movement-state, 2 skill-MP); preserved state/MP values and paired GS/LS Debug|x86 builds passed.
 GS equipment-set selection caller canonicalization II: migrated 20 additional callers to GetSetItemIdForProfile; preserved five selection arguments and paired GS/LS Debug|x86 builds passed.
 GS equipment-reward and skill-resource caller canonicalization I: migrated 20 callers (10 set-item, 4 spirit-orb, 6 skill-MP); preserved values and paired GS/LS Debug|x86 builds passed.
+GS skill-resource and training-state caller canonicalization I: migrated 20 callers (14 skill-MP, 2 rewards, 3 double-exp, 1 PvP-area); preserved values and paired GS/LS Debug|x86 builds passed.

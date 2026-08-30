@@ -41296,7 +41296,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		try
 		{
 			num = 27;
-			if (World.比武泡点 != null && World.比武泡点进程 == 1 && !base.Client.IsOfflineTraining && !base.Client.IsBot && !base.Client.IsCloudTraining && !base.PlayerDeath && base.NhanVatToaDo_BanDo == 101 && 检查玩家是否在挂机双倍区域(this))
+			if (World.比武泡点 != null && World.比武泡点进程 == 1 && !base.Client.IsOfflineTraining && !base.Client.IsBot && !base.Client.IsCloudTraining && !base.PlayerDeath && base.NhanVatToaDo_BanDo == 101 && IsInOfflineDoubleExperienceArea(this))
 			{
 				double num3 = 1.0 + base.KinhNghiemThemTuTyVo;
 				if (World.CoSoEXPTrongDauVo != 0.0)
@@ -41488,7 +41488,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				if ((int)DateTime.Now.Subtract(PKhmtime).TotalMinutes >= World.ChuKyThoiGianThuongKhiTuDanhAFK && base.Player_Level >= World.CapDoYeuCauDeNhanThuongKhiTuDanhAFK && !base.Client.IsOfflineTraining && !base.Client.IsBot)
 				{
 					PKhmtime = DateTime.Now;
-					if (检查玩家是否在挂机双倍区域(this) && World.KhoangThoiGianThuongAFKNhanDoi.Length > 0)
+					if (IsInOfflineDoubleExperienceArea(this) && World.KhoangThoiGianThuongAFKNhanDoi.Length > 0)
 					{
 						if (World.KhoangThoiGianThuongAFKNhanDoi == "0")
 						{
@@ -47722,7 +47722,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 				}
 			}
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			UpdateHealthManaSp();
 			break;
 		}
@@ -47870,7 +47870,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				SendSystemMessage("对[" + value4.UserName + "]使用异常状态失败");
 			}
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			break;
 		case 6002305:
@@ -47888,12 +47888,12 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				UpdateHealthManaSp();
 				UpdateSkillsAndStatus();
 			}
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			break;
 		case 6002306:
 		{
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			if (组队id == 0)
 			{
 				break;
@@ -47924,7 +47924,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			break;
 		}
 		case 6002201:
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			if (人物ID == base.ID_ToanServerCuaNhanVat)
 			{
 				SendSystemMessage("只能对别人施放");
@@ -47966,7 +47966,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			break;
 		case 6002202:
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			if (人物ID == base.ID_ToanServerCuaNhanVat)
 			{
 				SendSystemMessage("只能对别人施放");
@@ -48004,7 +48004,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			SendPlayerAttackData(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			break;
 		case 6002203:
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			if (人物ID == base.ID_ToanServerCuaNhanVat)
 			{
 				SendSystemMessage("只能对别人施放");
@@ -48057,7 +48057,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			break;
 		case 6002204:
 		{
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			if (人物ID == base.ID_ToanServerCuaNhanVat)
 			{
 				SendSystemMessage("只能对别人施放");
@@ -48096,7 +48096,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 		case 6002205:
 		{
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			if (人物ID == base.ID_ToanServerCuaNhanVat)
 			{
 				SendSystemMessage("只能对别人施放");
@@ -48134,7 +48134,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			break;
 		}
 		case 501701:
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			if (value4.HasBlazingSunStatus())
 			{
 				value4.DanhSachTrangThaiThem[1008001169].ClearAdditionalStatus();
@@ -48158,7 +48158,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			break;
 		case 901501:
 		{
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			if (value4.HasViperOutStatus())
 			{
 				value4.DanhSachTrangThaiThem[1008001170].ClearAdditionalStatus();
@@ -48177,7 +48177,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			break;
 		}
 		case 6001201:
-			魔法使用(value3.FLD_MP);
+			ConsumeManaForSkill(value3.FLD_MP);
 			if (value4.HasBlazingSunStatus())
 			{
 				value4.DanhSachTrangThaiThem[1008001169].ClearAdditionalStatus();
@@ -48268,7 +48268,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						魔法不足提示();
 						return;
 					}
-					魔法使用(num2);
+					ConsumeManaForSkill(num2);
 				}
 				else
 				{
@@ -48277,7 +48277,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						魔法不足提示();
 						return;
 					}
-					魔法使用(value2.FLD_MP);
+					ConsumeManaForSkill(value2.FLD_MP);
 				}
 				if (value2.FLD_INDEX == -1)
 				{
@@ -50707,7 +50707,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					{
 						if (检查玩家是否在对练区内(this))
 						{
-							if (value.检查玩家是否在对练区内(value))
+					if (value.IsInPvpTrainingArea(value))
 							{
 								PVPScore++;
 							}
@@ -50778,7 +50778,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						}
 						if (base.NhanVatToaDo_BanDo == 101 && World.比武泡点进程 == 1)
 						{
-							if (检查玩家是否在挂机双倍区域(this))
+							if (IsInOfflineDoubleExperienceArea(this))
 							{
 								if (value.IsInOfflineDoubleExperienceArea(value))
 								{
@@ -83697,11 +83697,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		SendSystemMessage("==============================", 50, "");
 		if (competitionxesult == 1)
 		{
-			活动奖励系统(10);
+			GrantEventReward(10);
 		}
 		else
 		{
-			活动奖励系统(11);
+			GrantEventReward(11);
 		}
 	}
 
