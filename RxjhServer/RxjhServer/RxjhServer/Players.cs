@@ -2721,7 +2721,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	public void HandleRoseGift(byte[] packetData, int packetLength)
 	{
 		int lenght = packetLength;
-		封包修改(packetData, lenght);
+		ModifyPacket(packetData, lenght);
 		if (!FLD_CoTheTangHoaHayKhong)
 		{
 			SendSystemMessage("每次送花的间隔时间为" + World.ChuKyThoiGianThuongKhiTuDanhAFK + "分钟。");
@@ -3069,7 +3069,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		{
 			return;
 		}
-		封包修改(packetData, length);
+		ModifyPacket(packetData, length);
 		switch (packetData[11])
 		{
 		case 0:
@@ -3103,7 +3103,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	public void HandleFactionPropertyClaim(byte[] packetData, int length)
 	{
 		
-		封包修改(packetData, length);
+		ModifyPacket(packetData, length);
 		BitConverter.ToInt64(packetData, 14);
 	}
 
@@ -3116,7 +3116,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	public void HandleFactionHonorDistribution(byte[] packetData, int length)
 	{
 		
-		封包修改(packetData, length);
+		ModifyPacket(packetData, length);
 		int num = BitConverter.ToInt32(packetData, 14);
 		if (num < 0)
 		{
@@ -3248,10 +3248,10 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	// Xử lý di chuyển nhân vật vào khu tu luyện.
 	public void HandleTrainingGroundMove(byte[] data, int length)
 	{
-		封包修改(data, length);
+		ModifyPacket(data, length);
 		try
 		{
-			封包修改(data, length);
+			ModifyPacket(data, length);
 			float x = 0f;
 			float y = 0f;
 			byte[] array = new byte[4];
@@ -3598,7 +3598,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	// Nghiệp vụ: xử lý lõi chuyển đổi trang bị phụ theo packet client.
 	public void HandleAuxiliaryEquipmentSwitch(byte[] data, int length)
 	{
-		封包修改(data, length);
+		ModifyPacket(data, length);
 		Thread thread = new Thread(更换辅助装备);
 		thread.Name = "Timer      Thread";
 		thread.Start();
@@ -3613,7 +3613,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	public void HandleHonorHallOpen(byte[] packetData, int packetLength)
 	{
 		
-		封包修改(packetData, packetLength);
+		ModifyPacket(packetData, packetLength);
 		int num = packetData[11];
 		using 发包类 发包类 = new 发包类();
 		byte b = packetData[14];
@@ -7678,7 +7678,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
 	private void 进元宝个人商店(byte[] data, int length)
 	{
-		封包修改(data, length);
+		ModifyPacket(data, length);
 		int num = BitConverter.ToInt32(data, 11);
 		switch (data[10])
 		{
@@ -10032,7 +10032,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	{
 		try
 		{
-			封包修改(data, length);
+			ModifyPacket(data, length);
 			if (GetInventoryEmptySlot(this) == -1)
 			{
 				分解物品提示(-1);
@@ -10645,7 +10645,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	public void HandleAlchemySystem(byte[] packetData, int packetLength)
 	{
 		
-		封包修改(packetData, packetLength);
+		ModifyPacket(packetData, packetLength);
 		int key = BitConverter.ToInt32(packetData, 14);
 		int num = GetInventoryEmptySlot(this);
 		if (num == -1)
@@ -11249,7 +11249,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	public void HandlePetSummonPacket(byte[] packetData, int packetLength)
 	{
 		
-		封包修改(packetData, packetLength);
+		ModifyPacket(packetData, packetLength);
 		if (base.NhanVatToaDo_BanDo == 9001 || base.NhanVatToaDo_BanDo == 9101 || base.NhanVatToaDo_BanDo == 9201 || base.NhanVatToaDo_BanDo == 8001)
 		{
 			return;
@@ -13382,7 +13382,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	public void HandleGuildAnnouncementPacket(byte[] packetData, int packetLength)
 	{
 		
-		封包修改(packetData, packetLength);
+		ModifyPacket(packetData, packetLength);
 		byte[] array = new byte[50];
 		Buffer.BlockCopy(packetData, 14, array, 0, 50);
 		string text = Encoding.Default.GetString(array).Replace("\0", string.Empty).Trim();
@@ -13638,7 +13638,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		
 		try
 		{
-			封包修改(packetData, packetLength);
+			ModifyPacket(packetData, packetLength);
 			byte[] array = new byte[4];
 			byte[] array2 = new byte[15];
 			Buffer.BlockCopy(packetData, 10, array2, 0, 15);
@@ -13673,7 +13673,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		
 		try
 		{
-			封包修改(packetData, packetLength);
+			ModifyPacket(packetData, packetLength);
 			if (World.HienTaiCoPhaiKenhTienTeKhong == 1)
 			{
 				SendSystemMessage("银币广场不允许使用土灵符。");
@@ -15944,7 +15944,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	public void HandlePremiumCraftingPacket(byte[] packetData, int packetLength)
 	{
 		
-		封包修改(packetData, packetLength);
+		ModifyPacket(packetData, packetLength);
 		byte[] array = new byte[4];
 		Buffer.BlockCopy(packetData, 10, array, 0, 4);
 		byte[] array2 = Converter.hexStringToByte("AA551E002A0121171000010000009400000000000000190000000000000000005C9355AA");
@@ -16367,7 +16367,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			}
 			try
 			{
-				封包修改(packetData, packetLength);
+				ModifyPacket(packetData, packetLength);
 				打开仓库中 = true;
 				装备修理中 = true;
 				byte[] array2 = Converter.hexStringToByte("AA557A000302510075003F010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFF0000000000000000000000000000000055AA");
@@ -28485,7 +28485,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		int num = 0;
 		try
 		{
-			封包修改(data, length);
+			ModifyPacket(data, length);
 			num = 1;
 			byte[] array = new byte[4];
 			Buffer.BlockCopy(data, 14, array, 0, 2);
@@ -32739,7 +32739,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				return;
 			}
-			封包修改(data, length);
+			ModifyPacket(data, length);
 			byte[] array3 = new byte[4];
 			Buffer.BlockCopy(data, 10, array3, 0, 1);
 			int num2 = BitConverter.ToInt32(array3, 0);
@@ -33322,7 +33322,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		}
 		try
 		{
-			封包修改(data, length);
+			ModifyPacket(data, length);
 			byte[] array = new byte[4];
 			byte[] array2 = new byte[4];
 			Buffer.BlockCopy(data, 10, array, 0, 1);
@@ -35558,7 +35558,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
 	public void 隔体传功(byte[] data, int length)
 	{
-		封包修改(data, length);
+		ModifyPacket(data, length);
 		byte[] array = new byte[4];
 		Buffer.BlockCopy(data, 18, array, 0, 4);
 		int targetPlayerId = BitConverter.ToInt32(array, 0);
@@ -36021,7 +36021,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
 	public void 打开换名符(byte[] data, int length)
 	{
-		封包修改(data, length);
+		ModifyPacket(data, length);
 		int num = BitConverter.ToInt32(data, 15);
 		if (num != 1008000126)
 		{
@@ -36056,7 +36056,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	// Nghiệp vụ: kiểm tra và lưu tên nhân vật mới.
 	public void RenameCharacterCore(byte[] data, int length)
 	{
-		封包修改(data, length);
+		ModifyPacket(data, length);
 		byte[] array = Converter.hexStringToByte("AA551E002C01910010002F000000000000000000000000000000000000000000000055AA");
 		try
 		{
@@ -37484,7 +37484,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	{
 		try
 		{
-			封包修改(data, length);
+			ModifyPacket(data, length);
 			base.UserName = string.Empty;
 			allChars = new ConcurrentDictionary<int, string>();
 			byte[] src = new byte[World.数据库单个物品大小];
@@ -37695,7 +37695,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	// Xử lý yêu cầu thoát game và đóng phiên kết nối nhân vật.
     public void HandleExitGame(byte[] data, int length)
 	{
-		封包修改(data, length);
+		ModifyPacket(data, length);
 		characterLoggedIn = false;
 		DangThoat = true;
 		Logout(World.IDMayChu + "线退出5");
@@ -38297,7 +38297,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
 	public void 激活斗神称号(byte[] data, int length)
 	{
-		封包修改(data, length);
+		ModifyPacket(data, length);
 		try
 		{
 			if (ThuocDanhHieu.ContainsKey(1008001479) || ThuocDanhHieu.ContainsKey(1008001478) || data[10] != 90)
@@ -38373,7 +38373,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	public void ApplyServerSwitchConfigurationCore(byte[] packetData, int packetLength)
 	{
 		
-		封包修改(packetData, packetLength);
+		ModifyPacket(packetData, packetLength);
 		PacketReader packetxeader = new PacketReader(packetData, packetLength, fixedSize: false);
 		packetxeader.Seek(10, SeekOrigin.Begin);
 		Config.组队 = packetxeader.ReadInt8();
@@ -38446,7 +38446,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	public void ApplyCharacterConfigurationCore(byte[] packetData, int packetLength)
 	{
 		
-		封包修改(packetData, packetLength);
+		ModifyPacket(packetData, packetLength);
 		PacketReader packetxeader = new PacketReader(packetData, packetLength, fixedSize: false);
 		packetxeader.Seek(10, SeekOrigin.Begin);
 		Config.组队 = packetxeader.ReadInt8();
@@ -39047,7 +39047,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	public void HandleCharacterLoginCore(byte[] packetData, int packetLength)
 	{
 		
-		封包修改(packetData, packetLength);
+		ModifyPacket(packetData, packetLength);
 		int num = 0;
 		if (base.Client != null && !base.Client.IsAuthenticated)
 		{
@@ -41915,7 +41915,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	{
 		try
 		{
-			封包修改(data, length);
+			ModifyPacket(data, length);
 			if (data[10] == 0)
 			{
 				CheDoAuToDanhQuaiTroThu = 0;
@@ -41988,7 +41988,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
                 ThongBaoHeThong("Tài khoản đang bị khóa, không thể thao tác. Hãy nhấn vào biểu tượng ổ khóa để mở khóa.", 10, "Hệ thống");
                 return;
 			}
-			封包修改(data, length);
+			ModifyPacket(data, length);
 			num = 1;
 			if (base.HP_NhanVat <= 0 || base.PlayerDeath || DangThoat || GiaoDich.DangGiaoDich || 打开仓库中 || base.Client.IsOfflineTraining || DangVaoCuaHang || KhoaNhanVat || 个人商店 != null)
 			{
@@ -52269,7 +52269,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				return;
 			}
 			交易放物品time = DateTime.Now;
-			封包修改(packetData, length);
+			ModifyPacket(packetData, length);
 			byte[] dst = new byte[World.数据库单个物品大小];
 			byte[] array = new byte[8];
 			byte[] array2 = new byte[4];
@@ -52496,7 +52496,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	{
 		try
 		{
-			封包修改(packetData, length);
+			ModifyPacket(packetData, length);
 			if (World.HienTaiCoPhaiKenhTienTeKhong == 1)
 			{
 				SendSystemMessage("当前线路不能交易！");
@@ -54860,7 +54860,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 		{
 			if (base.HP_NhanVat > 0 && !base.PlayerDeath && !DangThoat)
 			{
-				封包修改(packetData, packetLength);
+			ModifyPacket(packetData, packetLength);
 				byte[] array = new byte[2];
 				byte[] array2 = new byte[2];
 				byte[] array3 = new byte[2];
@@ -54915,7 +54915,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					return;
 				}
-				封包修改(packetData, packetLength);
+			ModifyPacket(packetData, packetLength);
 				int num2 = packetData[10];
 				int num3 = packetData[68];
 				int num4 = BitConverter.ToInt32(packetData, 18);
@@ -57264,7 +57264,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
 	public void 捡物品(byte[] data, int length)
 	{
-		封包修改(data, length);
+		ModifyPacket(data, length);
 		long num = BitConverter.ToInt64(data, 10);
 		if (base.HP_NhanVat <= 0 || base.PlayerDeath || DangThoat || GiaoDich.DangGiaoDich || 打开仓库中 || DangVaoCuaHang)
 		{
@@ -60157,7 +60157,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			SendSystemMessage("异常IP登陆已锁定.");
 			return;
 		}
-		封包修改(packetData, packetLength);
+		ModifyPacket(packetData, packetLength);
 		if (打开仓库中 || (个人商店 != null && 个人商店.个人商店是否开启))
 		{
 			return;
@@ -71466,7 +71466,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
 	public void Npc传送(byte[] packetData, int length)
 	{
-		封包修改(packetData, length);
+		ModifyPacket(packetData, length);
 		Buffer.BlockCopy(BitConverter.GetBytes(0), 0, packetData, 3, 1);
 		Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, packetData, 4, 2);
 		if (base.Client != null)
@@ -72946,7 +72946,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 	{
 		try
 		{
-			封包修改(packetData, packetLength);
+			ModifyPacket(packetData, packetLength);
 			short num = BitConverter.ToInt16(packetData, 118);
 			byte b = packetData[130];
 			LoaiNangCapKhiCongThangThien value;
