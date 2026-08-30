@@ -3070,3 +3070,4 @@ GS honor ranking API canonicalization I: canonicalized player/guild honor rankin
 GS DB warehouse local-variable canonicalization I: renamed warehouse-loader locals only; no SQL/schema/protocol/packet/Lua changes.
 GS drop-history local-variable canonicalization I: renamed RecordDrop locals only; no SQL/schema/protocol/packet/Lua changes.
 GS first-drop/box-opening local-variable canonicalization I: renamed local variables only; no SQL/schema/protocol/packet/Lua changes.
+GS honor creation API canonicalization I: inverted four honor creation methods to English implementations; preserved Chinese wrappers and all persistence/protocol/packet/Lua contracts.

@@ -1746,7 +1746,8 @@ public class xxjhClass
 		return result;
 	}
 
-	public static void 创建门派荣誉(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId)
+	// Nghiệp vụ: tạo bản ghi danh dự môn phái cho nhân vật.
+	public static void CreateFactionHonor(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId)
 	{
 		DBA.ExeSqlCommand("EXEC INT_menpai_DATA_New @rwname,@bpname,@zx,@leve,@job,@jobleve,@rongyu,@fq", new SqlParameter[8]
 		{
@@ -1761,7 +1762,8 @@ public class xxjhClass
 		});
 	}
 
-	public static void 创建武林荣誉(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId)
+	// Nghiệp vụ: tạo bản ghi danh dự võ lâm cho nhân vật.
+	public static void CreateMartialHonor(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId)
 	{
 		string string_0 = characterName, string_1 = guildName, string_2 = regionId;
 		int int_0 = faction, int_1 = level, int_2 = job, int_3 = jobLevel, int_4 = honor;
@@ -1780,7 +1782,8 @@ public class xxjhClass
 		DBA.ExeSqlCommand(sqlCommand, prams);
 	}
 
-	public static void 创建讨伐荣誉(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId)
+	// Nghiệp vụ: tạo bản ghi danh dự truy nã cho nhân vật.
+	public static void CreateSubjugationHonor(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId)
 	{
 		string string_0 = characterName, string_1 = guildName, string_2 = regionId;
 		int int_0 = faction, int_1 = level, int_2 = job, int_3 = jobLevel, int_4 = honor;
@@ -1799,7 +1802,8 @@ public class xxjhClass
 		DBA.ExeSqlCommand(sqlCommand, prams);
 	}
 
-	public static void 创建势力荣誉(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId)
+	// Nghiệp vụ: tạo bản ghi danh dự thế lực cho nhân vật.
+	public static void CreateFactionPowerHonor(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId)
 	{
 		string string_0 = characterName, string_1 = guildName, string_2 = regionId;
 		int int_0 = faction, int_1 = level, int_2 = job, int_3 = jobLevel, int_4 = honor;
@@ -2155,13 +2159,17 @@ public class xxjhClass
 	// wrapper tương thích cho API Chinese truy vấn tên nhân vật.
 	public static DataTable 得到人物名字(string playerName) => GetCharacterNames(playerName);
 	// Nghiệp vụ: tạo bản ghi danh dự môn phái cho nhân vật.
-	public static void CreateFactionHonor(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId) => 创建门派荣誉(characterName, guildName, faction, level, job, jobLevel, honor, regionId);
+	// wrapper tương thích cho API Chinese tạo danh dự môn phái.
+	public static void 创建门派荣誉(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId) => CreateFactionHonor(characterName, guildName, faction, level, job, jobLevel, honor, regionId);
 	// Nghiệp vụ: tạo bản ghi danh dự võ lâm cho nhân vật.
-	public static void CreateMartialHonor(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId) => 创建武林荣誉(characterName, guildName, faction, level, job, jobLevel, honor, regionId);
+	// wrapper tương thích cho API Chinese tạo danh dự võ lâm.
+	public static void 创建武林荣誉(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId) => CreateMartialHonor(characterName, guildName, faction, level, job, jobLevel, honor, regionId);
 	// Nghiệp vụ: tạo bản ghi danh dự truy nã cho nhân vật.
-	public static void CreateSubjugationHonor(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId) => 创建讨伐荣誉(characterName, guildName, faction, level, job, jobLevel, honor, regionId);
+	// wrapper tương thích cho API Chinese tạo danh dự truy nã.
+	public static void 创建讨伐荣誉(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId) => CreateSubjugationHonor(characterName, guildName, faction, level, job, jobLevel, honor, regionId);
 	// Nghiệp vụ: tạo bản ghi danh dự thế lực cho nhân vật.
-	public static void CreateFactionPowerHonor(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId) => 创建势力荣誉(characterName, guildName, faction, level, job, jobLevel, honor, regionId);
+	// wrapper tương thích cho API Chinese tạo danh dự thế lực.
+	public static void 创建势力荣誉(string characterName, string guildName, int faction, int level, int job, int jobLevel, int honor, string regionId) => CreateFactionPowerHonor(characterName, guildName, faction, level, job, jobLevel, honor, regionId);
 	// Nghiệp vụ: tải dữ liệu danh dự môn phái của guild.
 	public static DataTable GetFactionHonorData(string guildName, string regionId) => 得到门派荣誉数据(guildName, regionId);
 	// Nghiệp vụ: tải dữ liệu danh dự võ lâm của nhân vật.

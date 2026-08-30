@@ -5151,3 +5151,8 @@ Exit criteria:
 - Scope: normalized 24 local variables across `RecordFirstDrop` and `RecordBoxOpening` to English names.
 - Compatibility: preserved drop/box log strings, SQL tables/columns/placeholders, schema, protocol, packet and Lua exports.
 - Verification: diff check and paired Debug|x86 builds passed.
+### GS honor creation API canonicalization I
+
+- Scope: inverted four honor-creation APIs so English implementations are canonical and GS callers remain English.
+- Compatibility: Chinese methods are one-way `wrapper tương thích`; SQL/stored procedures, schema, protocol, packet and Lua exports remain unchanged.
+- Verification: wrapper direction/recursion and collision audit passed; paired Debug|x86 builds passed.
