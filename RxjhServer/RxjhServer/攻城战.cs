@@ -15,13 +15,17 @@ public class 攻城战 : IDisposable
 
 	private System.Timers.Timer timer_3;
 
-	private DateTime 准备时间;
+	// Nghiệp vụ: mốc kết thúc chuẩn bị công thành.
+	private DateTime _preparationDeadline;
 
-	private DateTime 预备时间;
+	// Nghiệp vụ: mốc kết thúc giai đoạn tập kết trước giao chiến.
+	private DateTime _stagingDeadline;
 
-	private DateTime 进行时间;
+	// Nghiệp vụ: mốc kết thúc thời gian giao chiến.
+	private DateTime _battleDeadline;
 
-	private DateTime 进程总时间;
+	// Nghiệp vụ: thời điểm bắt đầu toàn bộ phiên công thành để giới hạn thời lượng.
+	private DateTime _eventStartTime;
 
 	public bool 火龙之力释放;
 
@@ -42,9 +46,9 @@ public class 攻城战 : IDisposable
 			}
 			World.天魔神宫大门是否死亡 = 0;
 			World.天魔神宫东门是否死亡 = 0;
-			进程总时间 = DateTime.Now;
-			准备时间 = DateTime.Now.AddMinutes(1.0);
-			当前进程结束时间 = 准备时间;
+			_eventStartTime = DateTime.Now;
+			_preparationDeadline = DateTime.Now.AddMinutes(1.0);
+			当前进程结束时间 = _preparationDeadline;
 			World.攻城战进程 = 1;
 			timer_0 = new System.Timers.Timer(10000.0);
 		timer_0.Elapsed += HandleSiegeTimer1;
@@ -102,7 +106,7 @@ public class 攻城战 : IDisposable
 		}
 		try
 		{
-			int num = (int)准备时间.Subtract(DateTime.Now).TotalSeconds;
+			int num = (int)_preparationDeadline.Subtract(DateTime.Now).TotalSeconds;
 			if (num > 0)
 			{
 				return;
@@ -112,8 +116,8 @@ public class 攻城战 : IDisposable
 			timer_0.Enabled = false;
 			timer_0.Close();
 			timer_0.Dispose();
-			预备时间 = DateTime.Now.AddMinutes(World.ThoiGianChuanBiCongThanhChien);
-			当前进程结束时间 = 预备时间;
+			_stagingDeadline = DateTime.Now.AddMinutes(World.ThoiGianChuanBiCongThanhChien);
+			当前进程结束时间 = _stagingDeadline;
 			timer_1 = new System.Timers.Timer(10000.0);
 			timer_1.Elapsed += HandleSiegeTimer2;
 			timer_1.Enabled = true;
@@ -145,7 +149,7 @@ public class 攻城战 : IDisposable
 		}
 		try
 		{
-			int num = (int)预备时间.Subtract(DateTime.Now).TotalSeconds;
+			int num = (int)_stagingDeadline.Subtract(DateTime.Now).TotalSeconds;
 			if (World.攻城战进程 == 3)
 			{
 				num = 0;
@@ -159,8 +163,8 @@ public class 攻城战 : IDisposable
 			timer_1.Enabled = false;
 			timer_1.Close();
 			timer_1.Dispose();
-			进行时间 = DateTime.Now.AddMinutes(World.ThoiLuongCongThanhChien);
-			当前进程结束时间 = 进行时间;
+			_battleDeadline = DateTime.Now.AddMinutes(World.ThoiLuongCongThanhChien);
+			当前进程结束时间 = _battleDeadline;
 			timer_2 = new System.Timers.Timer(10000.0);
 			timer_2.Elapsed += HandleSiegeTimer3;
 			timer_2.Enabled = true;
@@ -197,12 +201,12 @@ public class 攻城战 : IDisposable
 		}
 		try
 		{
-			int num = (int)进行时间.Subtract(DateTime.Now).TotalSeconds;
+			int num = (int)_battleDeadline.Subtract(DateTime.Now).TotalSeconds;
 			if (World.攻城战进程 == 2)
 			{
 				num = 0;
 			}
-			if (DateTime.Now.Subtract(进程总时间).TotalSeconds > 3600.0)
+			if (DateTime.Now.Subtract(_eventStartTime).TotalSeconds > 3600.0)
 			{
 				num = 0;
 				World.发送特殊公告("天魔神宫攻城战时间超过1小时，强制结束攻城战。", 6, "公告");
@@ -290,8 +294,8 @@ public class 攻城战 : IDisposable
 				World.攻城战进程 = 3;
 				World.天魔神宫大门是否死亡 = 0;
 				World.天魔神宫东门是否死亡 = 0;
-				进行时间 = DateTime.Now.AddMinutes(10.0);
-				当前进程结束时间 = 进行时间;
+				_battleDeadline = DateTime.Now.AddMinutes(10.0);
+				当前进程结束时间 = _battleDeadline;
 				timer_2 = new System.Timers.Timer(10000.0);
 				timer_2.Elapsed += HandleSiegeTimer3;
 				timer_2.Enabled = true;

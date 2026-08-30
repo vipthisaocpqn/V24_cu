@@ -6,15 +6,20 @@ namespace xxjhServer;
 
 public class 野外BOSS : IDisposable
 {
-	private DateTime 野外BOSS出现时间;
+	// Nghiệp vụ: mốc triệu hồi BOSS ngoài bản đồ.
+	private DateTime _fieldBossSpawnTime;
 
-	private DateTime 野外BOSS消失时间;
+	// Nghiệp vụ: mốc kết thúc thời gian BOSS tồn tại.
+	private DateTime _fieldBossDespawnTime;
 
-	private System.Timers.Timer 野外BOSS出现提示时钟;
+	// Nghiệp vụ: timer đếm ngược đến lúc triệu hồi BOSS.
+	private System.Timers.Timer _fieldBossSpawnTimer;
 
-	private System.Timers.Timer 野外BOSS进行中时钟;
+	// Nghiệp vụ: timer theo dõi thời gian BOSS đang hoạt động.
+	private System.Timers.Timer _fieldBossActiveTimer;
 
-	private List<NpcClass> 野外BOSS怪物列表 = new List<NpcClass>();
+	// Nghiệp vụ: danh sách quái BOSS được tạo để dọn khi sự kiện kết thúc.
+	private List<NpcClass> _fieldBossMonsters = new List<NpcClass>();
 
 	private bool _isDisposed = false;
 
@@ -38,11 +43,11 @@ public class 野外BOSS : IDisposable
 					World.BroadcastSystemNotice(内容, 6, "公告");
 				}
 			}
-			野外BOSS出现时间 = DateTime.Now.AddMinutes(World.野外BOSS倒计时);
-			野外BOSS出现提示时钟 = new System.Timers.Timer(10000.0);
-			野外BOSS出现提示时钟.Elapsed += HandleFieldBossSpawnTimer;
-			野外BOSS出现提示时钟.Enabled = true;
-			野外BOSS出现提示时钟.AutoReset = true;
+			_fieldBossSpawnTime = DateTime.Now.AddMinutes(World.野外BOSS倒计时);
+			_fieldBossSpawnTimer = new System.Timers.Timer(10000.0);
+			_fieldBossSpawnTimer.Elapsed += HandleFieldBossSpawnTimer;
+			_fieldBossSpawnTimer.Enabled = true;
+			_fieldBossSpawnTimer.AutoReset = true;
 			HandleFieldBossSpawnTimer(null, null);
 		}
 		catch (Exception ex)
@@ -64,15 +69,15 @@ public class 野外BOSS : IDisposable
 		}
 		try
 		{
-			int num = (int)野外BOSS出现时间.Subtract(DateTime.Now).TotalSeconds;
+			int num = (int)_fieldBossSpawnTime.Subtract(DateTime.Now).TotalSeconds;
 			if (num > 0)
 			{
 				return;
 			}
-			野外BOSS出现提示时钟.Stop();
-			野外BOSS出现提示时钟.Elapsed -= HandleFieldBossSpawnTimer;
-			野外BOSS出现提示时钟.Dispose();
-			野外BOSS出现提示时钟 = null;
+			_fieldBossSpawnTimer.Stop();
+			_fieldBossSpawnTimer.Elapsed -= HandleFieldBossSpawnTimer;
+			_fieldBossSpawnTimer.Dispose();
+			_fieldBossSpawnTimer = null;
 			string[] array = World.野外BOSS配置.Split('/');
 			for (int i = 0; i < array.Length; i++)
 			{
@@ -80,18 +85,18 @@ public class 野外BOSS : IDisposable
 				if (array2.Length != 0)
 				{
 					NpcClass item = World.AddNpc(Convert.ToInt32(array2[1]), Convert.ToInt32(array2[2]), Convert.ToInt32(array2[3]), Convert.ToInt32(array2[0]), 0, 0, isOneTimeMonster: true, 3600);
-					野外BOSS怪物列表.Add(item);
+					_fieldBossMonsters.Add(item);
 					string mapName = 坐标Class.GetMapName(Convert.ToInt32(array2[0]));
 					string monSterName = MonSterClss.GetMonSterName(Convert.ToInt32(array2[1]));
 					string 内容 = string.Format("{0}野外出现BOSS怪物{1}", new object[2] { mapName, monSterName });
 		World.BroadcastSystemNotice(内容, 6, "公告");
 				}
 			}
-			野外BOSS消失时间 = DateTime.Now.AddMinutes(World.野外BOSS总时间);
-			野外BOSS进行中时钟 = new System.Timers.Timer(10000.0);
-			野外BOSS进行中时钟.Elapsed += HandleFieldBossDespawnTimer;
-			野外BOSS进行中时钟.Enabled = true;
-			野外BOSS进行中时钟.AutoReset = true;
+			_fieldBossDespawnTime = DateTime.Now.AddMinutes(World.野外BOSS总时间);
+			_fieldBossActiveTimer = new System.Timers.Timer(10000.0);
+			_fieldBossActiveTimer.Elapsed += HandleFieldBossDespawnTimer;
+			_fieldBossActiveTimer.Enabled = true;
+			_fieldBossActiveTimer.AutoReset = true;
 		}
 		catch (Exception ex)
 		{
@@ -112,18 +117,18 @@ public class 野外BOSS : IDisposable
 		}
 		try
 		{
-			int num = (int)野外BOSS消失时间.Subtract(DateTime.Now).TotalSeconds;
+			int num = (int)_fieldBossDespawnTime.Subtract(DateTime.Now).TotalSeconds;
 			if (num > 0)
 			{
 				return;
 			}
-			野外BOSS进行中时钟.Stop();
-			野外BOSS进行中时钟.Elapsed -= HandleFieldBossDespawnTimer;
-			野外BOSS进行中时钟.Dispose();
-			野外BOSS进行中时钟 = null;
-			if (野外BOSS怪物列表 != null && 野外BOSS怪物列表.Count > 0)
+			_fieldBossActiveTimer.Stop();
+			_fieldBossActiveTimer.Elapsed -= HandleFieldBossDespawnTimer;
+			_fieldBossActiveTimer.Dispose();
+			_fieldBossActiveTimer = null;
+			if (_fieldBossMonsters != null && _fieldBossMonsters.Count > 0)
 			{
-				List<NpcClass> list = new List<NpcClass>(野外BOSS怪物列表);
+				List<NpcClass> list = new List<NpcClass>(_fieldBossMonsters);
 				foreach (NpcClass item in list)
 				{
 					try
@@ -135,7 +140,7 @@ public class 野外BOSS : IDisposable
 						Form1.WriteLine(1, "删除BOSS失败: " + ex.Message);
 					}
 				}
-				野外BOSS怪物列表.Clear();
+				_fieldBossMonsters.Clear();
 			}
 			_isDisposed = true;
 			World.野外boss = null;
@@ -164,23 +169,23 @@ public class 野外BOSS : IDisposable
 		}
 		if (disposing)
 		{
-			if (野外BOSS出现提示时钟 != null)
+			if (_fieldBossSpawnTimer != null)
 			{
-				野外BOSS出现提示时钟.Stop();
-				野外BOSS出现提示时钟.Elapsed -= HandleFieldBossSpawnTimer;
-				野外BOSS出现提示时钟.Dispose();
-				野外BOSS出现提示时钟 = null;
+				_fieldBossSpawnTimer.Stop();
+				_fieldBossSpawnTimer.Elapsed -= HandleFieldBossSpawnTimer;
+				_fieldBossSpawnTimer.Dispose();
+				_fieldBossSpawnTimer = null;
 			}
-			if (野外BOSS进行中时钟 != null)
+			if (_fieldBossActiveTimer != null)
 			{
-				野外BOSS进行中时钟.Stop();
-				野外BOSS进行中时钟.Elapsed -= HandleFieldBossDespawnTimer;
-				野外BOSS进行中时钟.Dispose();
-				野外BOSS进行中时钟 = null;
+				_fieldBossActiveTimer.Stop();
+				_fieldBossActiveTimer.Elapsed -= HandleFieldBossDespawnTimer;
+				_fieldBossActiveTimer.Dispose();
+				_fieldBossActiveTimer = null;
 			}
-			if (野外BOSS怪物列表 != null && 野外BOSS怪物列表.Count > 0)
+			if (_fieldBossMonsters != null && _fieldBossMonsters.Count > 0)
 			{
-				List<NpcClass> list = new List<NpcClass>(野外BOSS怪物列表);
+				List<NpcClass> list = new List<NpcClass>(_fieldBossMonsters);
 				foreach (NpcClass item in list)
 				{
 					try
@@ -192,7 +197,7 @@ public class 野外BOSS : IDisposable
 						Form1.WriteLine(1, "Dispose中删除BOSS失败: " + ex.Message);
 					}
 				}
-				野外BOSS怪物列表.Clear();
+				_fieldBossMonsters.Clear();
 			}
 			World.野外boss = null;
 		}

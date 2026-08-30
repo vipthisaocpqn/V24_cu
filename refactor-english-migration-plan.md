@@ -5525,6 +5525,11 @@ Exit criteria:
 - Scope: renamed 12 internal ceremony timer fields in `Wedding` to English and migrated all lifecycle callers; retained existing English timer properties as the stable internal access surface.
 - Compatibility: retained Chinese callback wrappers, ceremony messages, timer intervals/order, packet/protocol, SQL/schema and Lua exports.
 - Verification: audited property-to-field mapping, wrapper direction, overloads, substring collisions, timer disposal lifecycle and paired Debug|x86 builds.
+### GS siege-war and field-boss state canonicalization I
+
+- Scope: renamed siege preparation/staging/battle deadlines and event start state in `攻城战`; renamed field-boss spawn/despawn times, timers and monster collection in `野外BOSS`.
+- Compatibility: retained Chinese public APIs, callback wrappers, event/log messages, timer intervals/order, packet/protocol, SQL/schema and Lua exports.
+- Verification: audited caller residue, timer disposal lifecycle, wrapper direction, substring collisions and paired Debug|x86 builds.
 ### GS blood guild-war and martial blood-war timer state canonicalization I
 
 - Scope: renamed preparation/battle timers and deadlines in `帮派战_血战`; renamed preparation, round, break and end timers/deadlines in `武林血战`, with Vietnamese comments beside every new English field.
