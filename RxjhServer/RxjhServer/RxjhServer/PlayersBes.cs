@@ -23008,6 +23008,12 @@ public class PlayersBes : 气功属性
 		}
 	}
 
+	// Nghiệp vụ: hồi phục MP nhân vật theo độc, nghề nghiệp và giới hạn tối đa.
+	public void RestoreCharacterMana(int amount) => 加魔(amount);
+
+	// Nghiệp vụ: hồi phục HP nhân vật theo quy tắc sự kiện, độc và nghề nghiệp.
+	public void RestoreCharacterHealth(int amount) => 加血(amount);
+
 	// Chinese wrapper tương thích: giữ API cũ cho caller tra cứu nhân vật theo tên.
 	public Players 得到人物数据(string characterName) => FindPlayerByName(characterName);
 
@@ -23760,6 +23766,9 @@ public class PlayersBes : 气功属性
 		}
 		return result;
 	}
+
+	// Nghiệp vụ: kiểm tra nhân vật có bùa vàng hợp lệ trong kho thuốc dùng chung.
+	public bool HasGoldTalisman() => 检查金符();
 
 	public int 首饰升级取首饰(int reside2, int Pid, int Type)
 	{

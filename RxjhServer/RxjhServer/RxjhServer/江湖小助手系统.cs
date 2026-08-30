@@ -27,13 +27,13 @@ public class 江湖小助手系统
 			if (player.HP_NhanVat <= (int)((double)player.NhanVatToiDa_HP * 0.95) && (long)player.HP_NhanVat > 0L)
 			{
 				int sl = player.NhanVatToiDa_HP - player.HP_NhanVat;
-				player.加血(sl);
+				player.RestoreCharacterHealth(sl);
 				player.吃药效果(1000000102);
 				player.UpdateHealthManaSp();
 			}
 			if (player.NhanVat_MP <= (int)((double)player.NhanVatToiDa_MP * 0.95) && (long)player.NhanVat_MP > 0L)
 			{
-				player.加魔(20000);
+				player.RestoreCharacterMana(20000);
 				player.吃药效果(1000000104);
 				player.UpdateHealthManaSp();
 			}

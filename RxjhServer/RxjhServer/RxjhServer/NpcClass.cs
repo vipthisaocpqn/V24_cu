@@ -1391,7 +1391,7 @@ public class NpcClass : IDisposable
 							}
 							if ((double)xNG.Next(1, 100) <= value.刺_升天二气功_顺水推舟)
 							{
-								value.加血((int)((double)num6 * 0.2));
+								value.RestoreCharacterHealth((int)((double)num6 * 0.2));
 								value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 371);
 							}
 							num = 17;
@@ -1569,7 +1569,7 @@ public class NpcClass : IDisposable
 										num11 = 1.0;
 									}
 									num = 22;
-									value.加血((int)num11);
+									value.RestoreCharacterHealth((int)num11);
 									if (xxjh_HP > (int)num11)
 									{
 										Play_Add(value, (int)num11);

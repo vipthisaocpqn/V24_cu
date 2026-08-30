@@ -480,7 +480,7 @@ public class DropClass
 				}
 				if (item.MemberDropEnabled == 1)
 				{
-					if (play.检查金符())
+					if (play.HasGoldTalisman())
 					{
 						list.Add(item);
 						num += item.FLD_PP;
@@ -543,7 +543,7 @@ public class DropClass
 				}
 				if (drop_G.MemberDropEnabled == 1)
 				{
-					if (play.检查金符())
+					if (play.HasGoldTalisman())
 					{
 						list.Add(drop_G);
 						num += drop_G.FLD_PP;
@@ -602,7 +602,7 @@ public class DropClass
 				}
 				if (item.MemberDropEnabled == 1)
 				{
-					if (play.检查金符())
+					if (play.HasGoldTalisman())
 					{
 						list.Add(item);
 						num += item.FLD_PP;

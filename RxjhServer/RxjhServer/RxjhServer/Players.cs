@@ -44354,7 +44354,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						}
 						if ((double)xNG.Next(1, 100) <= value.刺_升天二气功_顺水推舟)
 						{
-							value.加血((int)(num39 * 0.2));
+							value.RestoreCharacterHealth((int)(num39 * 0.2));
 							value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 371);
 						}
 					}
@@ -44416,7 +44416,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							{
 								num72 = 2000;
 							}
-							value.加血(num72);
+							value.RestoreCharacterHealth(num72);
 							value.DisplayLargeText(value.ID_ToanServerCuaNhanVat, 804);
 							value.UpdateHealthManaSp();
 						}
@@ -46547,7 +46547,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					if ((double)xNG.Next(1, 100) <= value2.刺_升天二气功_顺水推舟)
 					{
-						value2.加血((int)(num48 * 0.2));
+						value2.RestoreCharacterHealth((int)(num48 * 0.2));
 						value2.DisplayLargeText(value2.ID_ToanServerCuaNhanVat, 371);
 					}
 					if ((double)xNG.Next(1, 110) <= value2.刺_三花聚顶)
@@ -46673,7 +46673,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							num75 = 2000;
 						}
-						value2.加血(num75);
+						value2.RestoreCharacterHealth(num75);
 						value2.DisplayLargeText(value2.ID_ToanServerCuaNhanVat, 804);
 						value2.UpdateHealthManaSp();
 					}
@@ -46823,7 +46823,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				num2 *= 2.0;
 				显示大字(base.ID_ToanServerCuaNhanVat, 150);
 			}
-			value4.加血((int)num2);
+			value4.RestoreCharacterHealth((int)num2);
 			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			value4.UpdateHealthManaSp();
 			UpdateHealthManaSp();
@@ -46838,7 +46838,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				num25 *= 2.0;
 				显示大字(base.ID_ToanServerCuaNhanVat, 150);
 			}
-			value4.加血((int)num25);
+			value4.RestoreCharacterHealth((int)num25);
 			发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 			value4.UpdateHealthManaSp();
 			UpdateHealthManaSp();
@@ -46904,21 +46904,21 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					else
 					{
-						value4.加血((int)num16);
+						value4.RestoreCharacterHealth((int)num16);
 						value4.UpdateHealthManaSp();
 						发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 					}
 				}
 				else
 				{
-					value4.加血((int)num16);
+						value4.RestoreCharacterHealth((int)num16);
 					value4.UpdateHealthManaSp();
 					发送攻击人物数据(this, 人物ID, 武功ID, 1, 0, value4.HP_NhanVat, 0, 0);
 				}
 			}
 			else
 			{
-				value4.加血((int)num16);
+						value4.RestoreCharacterHealth((int)num16);
 				if (value4.ID_ToanServerCuaNhanVat != base.ID_ToanServerCuaNhanVat)
 				{
 					value4.UpdateHealthManaSp();
@@ -50429,7 +50429,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						{
 							num4 -= (int)((double)num4 * base.卢风郎反弹无效);
 						}
-						value.加血(num4);
+						value.RestoreCharacterHealth(num4);
 						if (value.NhanVatToaDo_BanDo == 45001)
 						{
 							World.极限比武台服务.OnAttackSuccess(value, num4);

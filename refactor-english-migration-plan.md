@@ -5770,6 +5770,12 @@ Exit criteria:
 - Scope: migrated the final 10 large-text notification callers to `DisplayLargeText`; the complete workflow now has 93 English callers.
 - Compatibility: retained `显示大字` as the compatibility implementation and preserved opcode `35072`, message IDs, payload order, SQL/schema, protocol commands and Lua exports.
 - Verification: confirmed zero Chinese direct callers, one-way bridge direction and paired Debug|x86 builds.
+
+### GS health, mana and gold-talisman caller canonicalization I
+
+- Scope: added documented English bridges `RestoreCharacterHealth`, `RestoreCharacterMana` and `HasGoldTalisman`, then migrated 23 gameplay callers.
+- Compatibility: preserved Chinese implementations and all event restrictions, healing values, item IDs and state rules; no SQL/schema, protocol command, packet or Lua export changes.
+- Verification: audited 16 HP, 4 MP and 3 gold-talisman callers, bridge direction and paired Debug|x86 builds.
 ### LoginServer ticket red-text state canonicalization I
 
 - Scope: introduced English canonical storage/property `TicketRedTextEnabled` and migrated all four LoginServer runtime callers.
