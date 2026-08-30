@@ -577,7 +577,7 @@ public class UserList : Form
 		{
 			if (players.Client != null)
 			{
-				players.Client.DisposedOffline();
+				players.Client.DisposeOfflineSession();
 			}
 			World.离线数量--;
 			if (World.离线数量 < 0)
@@ -667,7 +667,7 @@ public class UserList : Form
 		{
 			if (players.Client != null)
 			{
-				players.Client.DisposedOffline();
+				players.Client.DisposeOfflineSession();
 			}
 			World.离线数量--;
 			if (World.离线数量 < 0)
@@ -718,7 +718,7 @@ public class UserList : Form
 		{
 			if (players.Client != null)
 			{
-				players.Client.DisposedOffline();
+				players.Client.DisposeOfflineSession();
 			}
 			World.离线数量--;
 			if (World.离线数量 < 0)
@@ -769,7 +769,7 @@ public class UserList : Form
 		{
 			if (players.Client != null)
 			{
-				players.Client.DisposedOffline();
+				players.Client.DisposeOfflineSession();
 			}
 			World.离线数量--;
 			if (World.离线数量 < 0)
@@ -820,7 +820,7 @@ public class UserList : Form
 		{
 			if (players.Client != null)
 			{
-				players.Client.DisposedOffline();
+				players.Client.DisposeOfflineSession();
 			}
 			World.离线数量--;
 			if (World.离线数量 < 0)
@@ -871,7 +871,7 @@ public class UserList : Form
 		{
 			if (players.Client != null)
 			{
-				players.Client.DisposedOffline();
+				players.Client.DisposeOfflineSession();
 			}
 			World.离线数量--;
 			if (World.离线数量 < 0)
@@ -922,7 +922,7 @@ public class UserList : Form
 		{
 			if (players.Client != null)
 			{
-				players.Client.DisposedOffline();
+				players.Client.DisposeOfflineSession();
 			}
 			World.离线数量--;
 			if (World.离线数量 < 0)
