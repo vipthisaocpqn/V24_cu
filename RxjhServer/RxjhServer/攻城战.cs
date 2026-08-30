@@ -187,11 +187,11 @@ public class 攻城战 : IDisposable
 					value.发送攻城战剩余时间(World.ThoiLuongCongThanhChien * 60);
 					if (value.BangChuLienMinhMonPhai == World.天魔神宫占领者)
 					{
-						value.移动(-437f, 89f, 15f, 42001);
+						value.MoveCharacter(-437f, 89f, 15f, 42001);
 					}
 					else
 					{
-						value.移动(-430f, -660f, 15f, 42001);
+						value.MoveCharacter(-430f, -660f, 15f, 42001);
 					}
 				}
 			}
@@ -322,11 +322,11 @@ public class 攻城战 : IDisposable
 							value4.发送攻城战剩余时间(600);
 							if (value4.BangChuLienMinhMonPhai == World.天魔神宫占领者)
 							{
-								value4.死亡移动(-437f, 89f, 15f, 42001);
+								value4.MoveAfterDeath(-437f, 89f, 15f, 42001);
 							}
 							else
 							{
-								value4.死亡移动(-430f, -660f, 15f, 42001);
+								value4.MoveAfterDeath(-430f, -660f, 15f, 42001);
 							}
 						}
 					}
@@ -357,7 +357,7 @@ public class 攻城战 : IDisposable
 			{
 				if (value.NhanVatToaDo_BanDo == 42001)
 				{
-					value.移动(10f, 10f, 15f, 1201);
+					value.MoveCharacter(10f, 10f, 15f, 1201);
 				}
 			}
 			Dispose();
@@ -406,7 +406,7 @@ public class 攻城战 : IDisposable
 			if (value.NhanVatToaDo_BanDo == 42001)
 			{
 				value.切换PK模式(0);
-				value.移动(10f, 10f, 15f, 1201);
+				value.MoveCharacter(10f, 10f, 15f, 1201);
 			}
 		}
 		World.攻城 = null;

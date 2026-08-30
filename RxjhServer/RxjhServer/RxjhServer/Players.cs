@@ -2489,7 +2489,7 @@ MoveCharacter(415f, 1528f, 15f, 101);
 					活动邀请银币(data, length);
 					break;
 				case 12801:
-					命令移动(data, length);
+					HandleCommandMovement(data, length);
 					break;
 				}
 			}
@@ -63614,7 +63614,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					new SqlParameter("@id", list[index].ID)
 				}, "PublicDb");
-				World.Set别墅移动();
+				World.LoadVillaMovementConfiguration();
 				World.BroadcastSystemNotice("恭喜玩家『" + base.UserName + "』获得[" + 坐标Class.getmapname(list[index].xxjh_Map) + "]别墅", 10, "系统提示");
 				World.BroadcastSystemNotice("恭喜玩家『" + base.UserName + "』获得[" + 坐标Class.getmapname(list[index].xxjh_Map) + "]别墅", 6, "公告");
 				SendSystemMessage("您的别墅名字[" + 坐标Class.getmapname(list[index].xxjh_Map) + "]移动命令 !移动 " + 坐标Class.getmapname(list[index].xxjh_Map), 10, "系统提示");
@@ -75583,7 +75583,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						if (World.血战.帮战主方.申请人物列表.ContainsKey(base.ID_ToanServerCuaNhanVat))
 						{
 							World.血战.主方分数--;
-							移动(-105f, -105f, 15f, 7101);
+							MoveCharacter(-105f, -105f, 15f, 7101);
 						}
 					}
 					else if (World.血战.帮战客方.申请帮派ID == base.Id_BangHoi && World.血战.帮战客方.申请人物列表.ContainsKey(base.ID_ToanServerCuaNhanVat))
@@ -75621,7 +75621,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					num4 = 0;
 					break;
 				}
-				移动(num3, num4, 15f, 7301);
+				MoveCharacter(num3, num4, 15f, 7301);
 				base.HP_NhanVat = base.NhanVatToiDa_HP;
 				UpdateHealthManaSp();
 				base.PlayerDeath = false;
@@ -75641,7 +75641,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				base.NhanVat_MP = base.NhanVatToiDa_MP;
 				UpdateHealthManaSp();
 				SendSystemCountdown(0, 0);
-				移动(-117f, -103f, 15f, 1201);
+				MoveCharacter(-117f, -103f, 15f, 1201);
 				base.PlayerDeath = false;
 				return;
 			case 41001:
@@ -75688,12 +75688,12 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				if (副本复活剩余次数 > 0)
 				{
 					副本复活剩余次数--;
-					移动(20f, -600f, 15f, 43001);
+					MoveCharacter(20f, -600f, 15f, 43001);
 					SendSystemMessage("被怪物秒杀传送到讨伐复活点");
 				}
 				else
 				{
-					移动(420f, 1500f, 15f, 101);
+					MoveCharacter(420f, 1500f, 15f, 101);
 					SendSystemMessage("复活次数用完毕传送至泫勃派");
 				}
 				base.HP_NhanVat = base.NhanVatToiDa_HP;
@@ -75704,7 +75704,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			if (CheDoOfflineAutoDanhQuai == 1 || CheDoOfflinePvP == 1 || CheDoDanhQuaiTuDong == 1)
 			{
-				移动(base.NhanVatToaDo_X, base.NhanVatToaDo_Y, base.NhanVatToaDo_Z, base.NhanVatToaDo_BanDo);
+				MoveCharacter(base.NhanVatToaDo_X, base.NhanVatToaDo_Y, base.NhanVatToaDo_Z, base.NhanVatToaDo_BanDo);
 				base.HP_NhanVat = base.NhanVatToiDa_HP;
 				base.PlayerDeath = false;
 				UpdateHealthManaSp();
@@ -77927,7 +77927,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					if (value3.婚礼进程 == 0)
 					{
-						移动(map.xxjh_X, map.xxjh_Y, map.xxjh_Z, map.xxjh_Map);
+						MoveCharacter(map.xxjh_X, map.xxjh_Y, map.xxjh_Z, map.xxjh_Map);
 					}
 					else
 					{
@@ -77954,7 +77954,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					if (value.婚礼进程 == 0)
 					{
-						移动(map.xxjh_X, map.xxjh_Y, map.xxjh_Z, map.xxjh_Map);
+						MoveCharacter(map.xxjh_X, map.xxjh_Y, map.xxjh_Z, map.xxjh_Map);
 					}
 					else
 					{
@@ -77978,7 +77978,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					if (value2.婚礼进程 == 0)
 					{
-						移动(map.xxjh_X, map.xxjh_Y, map.xxjh_Z, map.xxjh_Map);
+						MoveCharacter(map.xxjh_X, map.xxjh_Y, map.xxjh_Z, map.xxjh_Map);
 					}
 					else
 					{
@@ -78039,7 +78039,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 		}
 		SendSystemMessage("使用回城命令回到" + 坐标Class.GetMapName(map.xxjh_Map));
-		移动(map.xxjh_X, map.xxjh_Y, map.xxjh_Z, map.xxjh_Map);
+		MoveCharacter(map.xxjh_X, map.xxjh_Y, map.xxjh_Z, map.xxjh_Map);
 	}
 
 	// Gửi opcode điều khiển tới client của nhân vật hiện tại.
@@ -84675,7 +84675,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
     // Nghiệp vụ: đồng bộ trạng thái sư đồ của nhân vật sư phụ theo vị trí thành viên.
     public void UpdateMasterMentorState(int memberIndex) => 师傅更新师徒系统(memberIndex);
 
+    // Nghiệp vụ: điều phối di chuyển nhân vật tới tọa độ và bản đồ đích.
     public void MoveCharacter(float x, float y, float z, int map) => 移动(x, y, z, map);
+
+    // Nghiệp vụ: xử lý packet command movement của game client, giữ nguyên payload hiện hữu.
+    public void HandleCommandMovement(byte[] packetData, int packetLength) => 命令移动(packetData, packetLength);
     // Nghiệp vụ: nạp dữ liệu chiến tranh môn phái vào trạng thái nhân vật.
     public void LoadGuildBattleDataForPlayer() => 加载门战数据();
     // Nghiệp vụ: đưa nhân vật ra khỏi trạng thái tham gia faction war.

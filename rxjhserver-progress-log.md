@@ -2769,3 +2769,4 @@ GS movement caller canonicalization XI: migrated 20 additional chained map-trans
 GS movement caller canonicalization XII: migrated 20 additional dungeon waypoint callers to MoveCharacter; preserved coordinates/map IDs and paired GS/LS Debug|x86 builds passed.
 GS movement caller canonicalization XIII: migrated 20 additional map/residence/player-transfer callers to MoveCharacter; preserved coordinates/map IDs and paired GS/LS Debug|x86 builds passed.
 GS movement caller canonicalization XIV: migrated 20 additional death-recovery/faction-transfer callers to MoveCharacter; preserved coordinates/map IDs and paired GS/LS Debug|x86 builds passed.
+GS movement caller canonicalization XV: migrated 22 callers across death recovery, faction war, command movement and map configuration; preserved payloads and paired GS/LS Debug|x86 builds passed.
