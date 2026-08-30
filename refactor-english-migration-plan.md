@@ -6196,3 +6196,8 @@ Exit criteria:
 - Scope: migrated 21 personal-shop lifecycle callers from `进入人` to `EnteringPlayer`, including null checks, state cleanup and exit notifications.
 - Compatibility: retained the Chinese field as a `wrapper tương thích`; preserved the backing reference, packet bytes, shop lifecycle, protocol, SQL/schema and Lua surfaces.
 - Verification: audited receiver qualification, null/reset symmetry and caller residue; paired GS/LS Debug|x86 builds passed.
+### GS entered shop ID caller canonicalization I
+
+- Scope: migrated 20 shop lifecycle callers from `进店中ID` to `EnteredShopId`, covering timeout, entry, exit, validation and reset paths.
+- Compatibility: retained the Chinese field as a `wrapper tương thích`; preserved IDs, lifecycle ordering, packet/protocol, SQL/schema and Lua surfaces.
+- Verification: audited ID read/write symmetry, receiver qualification and caller residue; paired GS/LS Debug|x86 builds passed.

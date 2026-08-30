@@ -201,6 +201,7 @@ public class PlayersBes : 气功属性
 
 	public bool YeuHoaVaCoXanh;
 
+	// wrapper tương thích cho ID shop mà nhân vật đang truy cập legacy.
 	public int 进店中ID;
 
 	public int CoDuocXepHangKhong;
@@ -25208,6 +25209,7 @@ public class PlayersBes : 气功属性
 	public bool IsShopOpen { get => 打开商店中; set => 打开商店中 = value; }
 	public bool IsTrading { get => 打开交易; set => 打开交易 = value; }
 	public bool IsPersonalShopOpen { get => 打开个人商店; set => 打开个人商店 = value; }
+	// Nghiệp vụ: lưu ID nhân vật/shop đang được phiên hiện tại truy cập.
 	public int EnteredShopId { get => 进店中ID; set => 进店中ID = value; }
 	public bool IsWarehouseOpen { get => 打开仓库中; set => 打开仓库中 = value; }
 	public bool IsPortableWarehouseOpen { get => 随身仓库中; set => 随身仓库中 = value; }

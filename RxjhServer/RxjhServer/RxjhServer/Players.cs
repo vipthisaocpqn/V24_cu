@@ -1825,7 +1825,7 @@ MoveCharacter(415f, 1528f, 15f, 101);
 			}
 			if (EnteredShopId != 0 && (int)PersonalShopTime.Subtract(DateTime.Now).TotalSeconds <= 0)
 			{
-				LeaveStore(进店中ID);
+				LeaveStore(EnteredShopId);
 			}
 			if (World.心跳检测开关 != 1)
 			{
@@ -7771,7 +7771,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				个人商店.EnteringPlayer.DangVaoCuaHang = false;
 				个人商店.EnteringPlayer.打开仓库中 = false;
-				个人商店.EnteringPlayer.进店中ID = 0;
+				个人商店.EnteringPlayer.EnteredShopId = 0;
 				个人商店.EnteringPlayer.进元宝个人商店功能包(3, 3, base.ID_ToanServerCuaNhanVat, 个人商店.EnteringPlayer.ID_ToanServerCuaNhanVat, null, null);
 			}
 			个人商店.IsPersonalShopEnabled = false;
@@ -7782,20 +7782,20 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 		else
 		{
-			if (!DangVaoCuaHang || 进店中ID == 0)
+			if (!DangVaoCuaHang || EnteredShopId == 0)
 			{
 				return;
 			}
-			Players players = 得到人物数据(进店中ID);
+			Players players = 得到人物数据(EnteredShopId);
 			if (players != null && players.个人商店 != null)
 			{
 				if (players.个人商店.ShopType == 1)
 				{
-					LeaveStore(进店中ID);
+					LeaveStore(EnteredShopId);
 				}
 				else if (players.个人商店.ShopType == 2)
 				{
-					元宝个人商店出店(进店中ID);
+					元宝个人商店出店(EnteredShopId);
 				}
 			}
 		}
@@ -7831,7 +7831,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				players2.个人商店.IsPersonalShopInUse = true;
 					players2.个人商店.EnteringPlayer = this;
 					DangVaoCuaHang = true;
-					进店中ID = num;
+					EnteredShopId = num;
 					打开仓库中 = true;
 					进元宝个人商店功能包(1, 1, players2.ID_ToanServerCuaNhanVat, 0, players2.个人商店.ShopNameBytes, players2.个人商店.ShopItems);
 					players2.进元宝个人商店功能包(1, 1, players2.ID_ToanServerCuaNhanVat, base.ID_ToanServerCuaNhanVat, null, null);
@@ -8038,7 +8038,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	{
 		DangVaoCuaHang = false;
 		打开仓库中 = false;
-		进店中ID = 0;
+			EnteredShopId = 0;
 		进元宝个人商店功能包(3, 3, 人物ID, base.ID_ToanServerCuaNhanVat, null, null);
 		Players players = 得到人物数据(人物ID);
 		if (players != null && players.个人商店 != null)
@@ -33149,7 +33149,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				PersonalShopTime = DateTime.Now.AddMinutes(3.0);
 			}
 			DangVaoCuaHang = true;
-			进店中ID = Playe.ID_ToanServerCuaNhanVat;
+			EnteredShopId = Playe.ID_ToanServerCuaNhanVat;
 			IsWarehouseOpen = true;
 			using (发包类 发包类 = new 发包类())
 			{
@@ -33284,7 +33284,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				else if (IDThaoTacMaAnToan == 5)
 				{
-					Players players = 得到人物数据(进店中ID);
+					Players players = 得到人物数据(EnteredShopId);
 					if (players != null)
 					{
 						EnterStore(players);
@@ -33445,19 +33445,19 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		if (base.Player_Level < World.GioiHanCapDoVaoCuaHang && 查询交易白名单(base.Client.ToString()))
 		{
 			SendSystemMessage("人物级别小于" + World.GioiHanCapDoVaoCuaHang + "不允许进入商店。", 50, "系统提示");
-			LeaveStore(进店中ID);
+			LeaveStore(EnteredShopId);
 			return;
 		}
 		if ((DateTime.Now - loginTime).TotalSeconds < 30.0)
 		{
 			SendSystemMessage("人物登陆登" + 30 + "秒后才能使用进店");
-			LeaveStore(进店中ID);
+			LeaveStore(EnteredShopId);
 			return;
 		}
 		if (DatabaseBiKhoaDoHack)
 		{
 			SendSystemMessage("异常IP登陆已锁定.");
-			LeaveStore(进店中ID);
+			LeaveStore(EnteredShopId);
 			return;
 		}
 		try
@@ -33517,35 +33517,35 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					发送安全码消息(5);
 				}
-				进店中ID = players2.ID_ToanServerCuaNhanVat;
+				EnteredShopId = players2.ID_ToanServerCuaNhanVat;
 				break;
 			}
 			case 2:
 			{
-				if (进店中ID == 0)
+				if (EnteredShopId == 0)
 				{
 					break;
 				}
 				if (DateTime.Now.Subtract(LastTreasureItemUseTime).TotalSeconds < (double)World.ThoiGianMuaDoTaiBachBaoCac)
 				{
-					LeaveStore(进店中ID);
+					LeaveStore(EnteredShopId);
 					SendSystemMessage("每" + World.ThoiGianMuaDoTaiBachBaoCac + "秒可使用一次");
 					break;
 				}
 				LastTreasureItemUseTime = DateTime.Now;
 				if (num2 == 0)
 				{
-					LeaveStore(进店中ID);
+					LeaveStore(EnteredShopId);
 					break;
 				}
-				if (进店中ID != num2)
+				if (EnteredShopId != num2)
 				{
-					LeaveStore(进店中ID);
+					LeaveStore(EnteredShopId);
 					break;
 				}
 				if (base.TrangThaiTaiKhoanCash)
 				{
-					LeaveStore(进店中ID);
+					LeaveStore(EnteredShopId);
 					SendSystemMessage("元宝处于锁定状态。");
 					break;
 				}

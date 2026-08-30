@@ -2808,3 +2808,4 @@ GS personal shop name and inventory state canonicalization II: migrated 23 `商�
 GS personal shop inventory caller cleanup II: migrated 8 remaining runtime callers to English aliases and left only Chinese declarations/comments; paired builds passed.
 GS personal shop type and entering-player aliases I: added English shop aliases and migrated 11 `商店类型` callers; preserved type values and paired builds passed.
 GS personal shop entering-player caller canonicalization I: migrated 21 lifecycle callers to `EnteringPlayer`; preserved reference/reset behavior and paired builds passed.
+GS entered shop ID caller canonicalization I: migrated 20 lifecycle callers to `EnteredShopId`; preserved IDs and paired builds passed.
