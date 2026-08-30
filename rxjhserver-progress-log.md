@@ -2912,3 +2912,8 @@ GS entered shop ID caller cleanup II: migrated 13 remaining LeaveStore ID caller
 GS entered-shop and inside-shop state cleanup III: migrated 8 remaining ID callers and added the documented `IsInsidePersonalShop` alias; paired builds passed.
 GS inside personal shop state caller canonicalization I: migrated 20 state callers to `IsInsidePersonalShop`; preserved lifecycle semantics and paired builds passed.
 GS trade partner alias canonicalization I: added `TradePartner` and migrated confirmed trade partner callers; preserved trade lifecycle and paired builds passed.
+
+### Entry 0XN - Batch AS
+- Migrated 20 additional GS `显示大字` callers to `DisplayLargeText`.
+- Kept the Chinese method as a `wrapper tương thích`; message IDs and protocol surfaces unchanged.
+- Wrapper and collision audit completed; paired GS/LS Debug|x86 build follows.

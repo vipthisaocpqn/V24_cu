@@ -3393,3 +3393,5 @@ GS entered shop ID caller cleanup II: migrated 13 remaining `LeaveStore(进店�
 GS entered-shop and inside-shop state cleanup III: migrated 8 remaining `进店中ID` callers to `EnteredShopId` and added `IsInsidePersonalShop`; retained compatibility fields and preserved lifecycle/protocol/SQL/schema/Lua behavior; paired builds passed.
 GS inside personal shop state caller canonicalization I: migrated 20 `DangVaoCuaHang` callers to `IsInsidePersonalShop`; retained compatibility field and preserved shop/protocol/SQL/schema/Lua behavior; paired builds passed.
 GS trade partner alias canonicalization I: added `TradePartner` and migrated confirmed `交易人` callers; retained Chinese compatibility property and preserved trade/protocol/SQL/schema/Lua behavior; paired builds passed.
+
+GS DisplayLargeText caller continuation: migrated 20 additional `显示大字` call-sites to `DisplayLargeText`; retained the Chinese method as a `wrapper tương thích`, preserved message IDs and packet/protocol/SQL/schema/Lua surfaces, and audited build scope.

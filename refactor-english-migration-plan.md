@@ -6291,6 +6291,11 @@ Exit criteria:
 - Scope: migrated the remaining 8 entered-shop ID callers to `EnteredShopId` and added `IsInsidePersonalShop` for future state caller canonicalization.
 - Compatibility: retained Chinese backing fields as `wrapper tương thích`; preserved shop IDs, state transitions, packet/protocol, SQL/schema and Lua surfaces.
 - Verification: audited ID residue, alias comments, receiver qualification and paired GS/LS Debug|x86 builds.
+
+## Batch AS: DisplayLargeText caller continuation
+- Scope: migrated 20 additional GS callers from `显示大字` to `DisplayLargeText`.
+- Compatibility: retained the Chinese method as a `wrapper tương thích`; preserved message IDs, receiver IDs, packet/protocol, SQL/schema and Lua surfaces.
+- Verification: audited wrapper direction, message-ID preservation and substring collisions.
 ### GS inside personal shop state caller canonicalization I
 
 - Scope: migrated 20 GS reads/writes from `DangVaoCuaHang` to `IsInsidePersonalShop`.
