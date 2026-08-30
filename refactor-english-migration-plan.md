@@ -5008,3 +5008,9 @@ Exit criteria:
 - Scope: migrated internal GS callers for currency, honor, login, security-code, online/offline-account and character-data APIs to their English canonical methods.
 - Compatibility: Chinese wrappers remain available for legacy/external callers; comments retain historical names where useful, with no SQL/schema, command, packet or Lua changes.
 - Verification: audited remaining code callers versus comments, wrapper recursion and signature resolution; paired Debug|x86 builds passed.
+
+### GS DB shop/warehouse caller migration I
+
+- Scope: migrated six shop/warehouse history callers in `Players` to `RecordStoreTransaction` and `RecordWarehouseTransaction`.
+- Compatibility: Chinese DB methods remain one-way `wrapper tương thích`; all transaction arguments and SQL/table/column literals are unchanged.
+- Verification: audited all callers, signatures, wrapper direction/recursion and collision risk; paired Debug|x86 builds passed.

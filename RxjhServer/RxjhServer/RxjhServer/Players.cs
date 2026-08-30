@@ -55325,7 +55325,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								base.Player_Whtb -= shopClass.武皇币 * num5;
 								UpdateSkillsAndStatus();
 								SaveCharacterDataStoredProcedure();
-								xxjhClass.商店记录(base.Userid, base.UserName, num4, value.ItmeNAME, "武皇币购买", num5, shopClass.武皇币 * num5, num8, num9, shopClass.FLD_MAGIC2, shopClass.FLD_MAGIC3, shopClass.FLD_MAGIC4, BitConverter.ToInt64(bytes, 0), World.MaPhanKhu);
+								xxjhClass.RecordStoreTransaction(base.Userid, base.UserName, num4, value.ItmeNAME, "武皇币购买", num5, shopClass.武皇币 * num5, num8, num9, shopClass.FLD_MAGIC2, shopClass.FLD_MAGIC3, shopClass.FLD_MAGIC4, BitConverter.ToInt64(bytes, 0), World.MaPhanKhu);
 							}
 							if (shopClass.冰魄水玉 != 0)
 							{
@@ -55333,14 +55333,14 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 								SendSystemMessage(shopClass.冰魄水玉 * num5 + " 冰魄水玉减少");
 								UpdateSkillsAndStatus();
 								SaveCharacterDataStoredProcedure();
-								xxjhClass.商店记录(base.Userid, base.UserName, num4, value.ItmeNAME, "冰魄水玉购买", num5, shopClass.冰魄水玉 * num5, num8, num9, shopClass.FLD_MAGIC2, shopClass.FLD_MAGIC3, shopClass.FLD_MAGIC4, BitConverter.ToInt64(bytes, 0), World.MaPhanKhu);
+								xxjhClass.RecordStoreTransaction(base.Userid, base.UserName, num4, value.ItmeNAME, "冰魄水玉购买", num5, shopClass.冰魄水玉 * num5, num8, num9, shopClass.FLD_MAGIC2, shopClass.FLD_MAGIC3, shopClass.FLD_MAGIC4, BitConverter.ToInt64(bytes, 0), World.MaPhanKhu);
 							}
 							if (shopClass.FLD_累计充值 != 0)
 							{
 								base.NapTichLuy -= shopClass.FLD_累计充值 * num5;
 								SendSystemMessage(shopClass.FLD_累计充值 * num5 + " 充值点减少");
 								SaveCharacterDataStoredProcedure();
-								xxjhClass.商店记录(base.Userid, base.UserName, num4, value.ItmeNAME, "累充点购买", num5, shopClass.FLD_累计充值 * num5, num8, num9, shopClass.FLD_MAGIC2, shopClass.FLD_MAGIC3, shopClass.FLD_MAGIC4, BitConverter.ToInt64(bytes, 0), World.MaPhanKhu);
+								xxjhClass.RecordStoreTransaction(base.Userid, base.UserName, num4, value.ItmeNAME, "累充点购买", num5, shopClass.FLD_累计充值 * num5, num8, num9, shopClass.FLD_MAGIC2, shopClass.FLD_MAGIC3, shopClass.FLD_MAGIC4, BitConverter.ToInt64(bytes, 0), World.MaPhanKhu);
 							}
 							break;
 						}
@@ -55353,7 +55353,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						ProcessBuySellItem(num7, num2, bytes2, BitConverter.GetBytes(num5), bytes, BitConverter.GetBytes(num4), array);
 						if (num14 != 0)
 						{
-							xxjhClass.商店记录(base.Userid, base.UserName, num4, value.ItmeNAME, "金币购买", num5, num14, num8, num9, shopClass.FLD_MAGIC2, shopClass.FLD_MAGIC3, shopClass.FLD_MAGIC4, BitConverter.ToInt64(bytes, 0), World.MaPhanKhu);
+							xxjhClass.RecordStoreTransaction(base.Userid, base.UserName, num4, value.ItmeNAME, "金币购买", num5, num14, num8, num9, shopClass.FLD_MAGIC2, shopClass.FLD_MAGIC3, shopClass.FLD_MAGIC4, BitConverter.ToInt64(bytes, 0), World.MaPhanKhu);
 						}
 						num = 6;
 					}
@@ -55477,7 +55477,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						LoaiVatPham 物品类4 = GetInventoryItem(num4);
 						if (num15 != 0)
 						{
-							xxjhClass.商店记录(base.Userid, base.UserName, num4, value.ItmeNAME, "出售", num5, num15, TuiOTrangBi[num3].MagicAttribute0, TuiOTrangBi[num3].MagicAttribute1, TuiOTrangBi[num3].MagicAttribute2, TuiOTrangBi[num3].MagicAttribute3, TuiOTrangBi[num3].MagicAttribute4, 物品类4.GlobalItemId, World.MaPhanKhu);
+							xxjhClass.RecordStoreTransaction(base.Userid, base.UserName, num4, value.ItmeNAME, "出售", num5, num15, TuiOTrangBi[num3].MagicAttribute0, TuiOTrangBi[num3].MagicAttribute1, TuiOTrangBi[num3].MagicAttribute2, TuiOTrangBi[num3].MagicAttribute3, TuiOTrangBi[num3].MagicAttribute4, 物品类4.GlobalItemId, World.MaPhanKhu);
 						}
 						ProcessBuySellItem(num3, num2, bytes3, BitConverter.GetBytes(num5), BitConverter.GetBytes(物品类4.GlobalItemId), BitConverter.GetBytes(num4), array);
 						num = 10;
@@ -56494,7 +56494,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					}
 					if (World.Itme.TryGetValue(num3, out var value))
 					{
-						xxjhClass.仓库记录(base.Userid, base.UserName, num3, value.ItmeNAME, 类型, num4, num5, value.FLD_MAGIC0, value.FLD_MAGIC1, value.FLD_MAGIC2, value.FLD_MAGIC3, value.FLD_MAGIC4, BitConverter.ToInt64(array2, 0), World.MaPhanKhu);
+						xxjhClass.RecordWarehouseTransaction(base.Userid, base.UserName, num3, value.ItmeNAME, 类型, num4, num5, value.FLD_MAGIC0, value.FLD_MAGIC1, value.FLD_MAGIC2, value.FLD_MAGIC3, value.FLD_MAGIC4, BitConverter.ToInt64(array2, 0), World.MaPhanKhu);
 					}
 				}
 				LuuDuLieuNhanVat();
