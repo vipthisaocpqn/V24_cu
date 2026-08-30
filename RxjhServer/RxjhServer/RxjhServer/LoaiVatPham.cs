@@ -1760,7 +1760,8 @@ public class LoaiVatPham : IDisposable
 		return World.Itme.TryGetValue(BitConverter.ToInt32(物品ID, 0), out value) ? value.ItmeNAME : string.Empty;
 	}
 
-	private void 清空物品属性方法()
+	// Nghiệp vụ: xóa toàn bộ thuộc tính tạm trước khi nạp lại dữ liệu vật phẩm.
+	private void ClearItemAttributes()
 	{
 		SucTanCongCuaVatPhamTruoc = 0;
 		SucTanCongCuaVatPhamSau = 0;
@@ -1822,7 +1823,7 @@ public class LoaiVatPham : IDisposable
 	{
 		try
 		{
-			清空物品属性方法();
+			ClearItemAttributes();
 			if (BitConverter.ToInt32(物品ID, 0) != 0)
 			{
 				LoadBaseItemAttack();
@@ -1833,7 +1834,7 @@ public class LoaiVatPham : IDisposable
 				{
 					byte[] array2 = new byte[4];
 					Buffer.BlockCopy(物品_byte, 20 + i * 4, array2, 0, 4);
-					得到基本属性(BitConverter.ToInt32(array2, 0).ToString());
+					LoadBaseAttributes(BitConverter.ToInt32(array2, 0).ToString());
 				}
 			}
 		}
@@ -2034,19 +2035,19 @@ public class LoaiVatPham : IDisposable
 	{
 		try
 		{
-			清空物品属性方法();
+			ClearItemAttributes();
 			if (BitConverter.ToInt32(物品ID, 0) != 0)
 			{
 				LoadBaseItemAttack();
 				物品属性_追加强化 = additionalEnhancement;
 				byte[] array = new byte[4];
 				Buffer.BlockCopy(物品_byte, 16, array, 0, 4);
-				得到强化(BitConverter.ToInt32(array, 0).ToString(), triggeredAttributeUpgrade);
+				ApplyEnhancement(BitConverter.ToInt32(array, 0).ToString(), triggeredAttributeUpgrade);
 				for (int i = 0; i < 4; i++)
 				{
 					byte[] array2 = new byte[4];
 					Buffer.BlockCopy(物品_byte, 20 + i * 4, array2, 0, 4);
-					得到基本属性(BitConverter.ToInt32(array2, 0).ToString());
+					LoadBaseAttributes(BitConverter.ToInt32(array2, 0).ToString());
 				}
 			}
 		}
@@ -2187,8 +2188,10 @@ public class LoaiVatPham : IDisposable
 		return 0;
 	}
 
-	private void 得到基本属性(string ysqh)
+	// Nghiệp vụ: nạp nhóm thuộc tính cơ bản theo mã cường hóa của vật phẩm.
+	private void LoadBaseAttributes(string enhancementCode)
 	{
+		string ysqh = enhancementCode;
 		try
 		{
 			string text;
@@ -2527,7 +2530,8 @@ public class LoaiVatPham : IDisposable
 		return 0;
 	}
 
-	private int 得到物品障力(ItmeClass item, int enhancementStage)
+	// Nghiệp vụ: tính điểm kháng lực của vật phẩm theo loại và cấp cường hóa.
+	private int GetItemBarrierPower(ItmeClass item, int enhancementStage)
 	{
 		ItmeClass Itme = item; int 强化阶段 = enhancementStage;
 		switch (FLD_xESIDE2)
@@ -2791,8 +2795,10 @@ public class LoaiVatPham : IDisposable
 		return 0;
 	}
 
-	private void 计算武器属性(ItmeClass Itme)
+	// Nghiệp vụ: tính các thuộc tính chiến đấu của vật phẩm loại vũ khí.
+	private void CalculateWeaponAttributes(ItmeClass item)
 	{
+		ItmeClass Itme = item;
 		try
 		{
 			switch (物品属性强)
@@ -3317,8 +3323,10 @@ public class LoaiVatPham : IDisposable
 		}
 	}
 
-	private void 计算衣服属性(ItmeClass Itme)
+	// Nghiệp vụ: tính các thuộc tính phòng thủ của vật phẩm loại trang phục.
+	private void CalculateArmorAttributes(ItmeClass item)
 	{
+		ItmeClass Itme = item;
 		try
 		{
 			switch (物品属性强)
@@ -4092,7 +4100,8 @@ public class LoaiVatPham : IDisposable
 		}
 	}
 
-	private void 得到强化(string enhancementCode, int triggeredAttributeIncrease)
+	// Nghiệp vụ: áp dụng mã cường hóa và cập nhật thuộc tính kích hoạt tương ứng.
+	private void ApplyEnhancement(string enhancementCode, int triggeredAttributeIncrease)
 	{
 		string ysqh = enhancementCode; int 触发属性提升 = triggeredAttributeIncrease;
 		try
@@ -4306,15 +4315,15 @@ public class LoaiVatPham : IDisposable
 					}
 					else
 					{
-						计算武器属性(value);
+						CalculateWeaponAttributes(value);
 					}
 					break;
 				case 2:
 					switch (FLD_xESIDE2)
 					{
 					case 1:
-						计算衣服属性(value);
-						得到物品障力(value, 物品属性强);
+						CalculateArmorAttributes(value);
+						GetItemBarrierPower(value, 物品属性强);
 						break;
 					case 2:
 					case 5:
@@ -5019,7 +5028,7 @@ public class LoaiVatPham : IDisposable
 							强化锁定气功 += 2;
 							break;
 						}
-						得到物品障力(value, 物品属性强);
+						GetItemBarrierPower(value, 物品属性强);
 						break;
 					case 6:
 						switch (物品属性强)
@@ -5362,7 +5371,7 @@ public class LoaiVatPham : IDisposable
 							}
 							break;
 						}
-						得到物品障力(value, 物品属性强);
+						GetItemBarrierPower(value, 物品属性强);
 						break;
 					case 7:
 						if (value.FLD_LEVEL >= 150)
@@ -5994,7 +6003,7 @@ public class LoaiVatPham : IDisposable
 					{
 						break;
 					}
-					计算武器属性(value);
+					CalculateWeaponAttributes(value);
 					if (物品属性强 > 5 && 物品属性阶段类型 != 0)
 					{
 						AttributeStageCount += EnhancementLevel - 5;
@@ -6038,8 +6047,8 @@ public class LoaiVatPham : IDisposable
 					{
 						break;
 					}
-					计算衣服属性(value);
-					得到物品障力(value, 物品属性强);
+					CalculateArmorAttributes(value);
+						GetItemBarrierPower(value, 物品属性强);
 					int num2 = 1;
 					if (触发属性提升 == 2)
 					{

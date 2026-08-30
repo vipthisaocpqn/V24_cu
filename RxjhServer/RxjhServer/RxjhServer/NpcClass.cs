@@ -1003,7 +1003,7 @@ public class NpcClass : IDisposable
 				if (value2.Client != null)
 				{
 					num = 2;
-					更新NPC死亡数据(value2);
+					UpdateNpcDeathData(value2);
 					更新NPC删除数据(value2);
 					if (value2.NpcList.ContainsKey(FLD_INDEX))
 					{
@@ -2080,8 +2080,10 @@ public class NpcClass : IDisposable
 		}
 	}
 
-	private void 更新NPC死亡数据(Players Playe)
+	// Nghiệp vụ: cập nhật dữ liệu NPC chết cho người chơi đang theo dõi.
+	private void UpdateNpcDeathData(Players player)
 	{
+		Players Playe = player;
 		using 发包类 发包类 = new 发包类();
 		if (Playe.Client != null)
 		{
@@ -2093,7 +2095,8 @@ public class NpcClass : IDisposable
 		}
 	}
 
-	private void 广播NPC死亡数据()
+	// Nghiệp vụ: phát packet trạng thái NPC chết tới các người chơi trong vùng.
+	private void BroadcastNpcDeathData()
 	{
 		using 发包类 发包类 = new 发包类();
 		for (int i = 0; i < 7; i++)
@@ -2342,7 +2345,7 @@ public class NpcClass : IDisposable
 				num = 5;
 				Play_null();
 				num = 6;
-				广播NPC死亡数据();
+				BroadcastNpcDeathData();
 				num = 7;
 				Dispose();
 				num = 8;
@@ -2379,7 +2382,7 @@ public class NpcClass : IDisposable
 			num = 14;
 			Play_null();
 			num = 15;
-			广播NPC死亡数据();
+			BroadcastNpcDeathData();
 			num = 16;
 		}
 		catch (Exception ex)
@@ -2407,7 +2410,7 @@ public class NpcClass : IDisposable
 			}
 			PlayCw = null;
 			Play_null();
-			广播NPC死亡数据();
+			BroadcastNpcDeathData();
 		}
 	}
 
@@ -2425,7 +2428,7 @@ public class NpcClass : IDisposable
 					PlayCw = null;
 				}
 				Play_null();
-				广播NPC死亡数据();
+				BroadcastNpcDeathData();
 				Dispose();
 			}
 		}
@@ -2832,7 +2835,7 @@ public class NpcClass : IDisposable
 					PlayCw = null;
 				}
 				Play_null();
-				广播NPC死亡数据();
+				BroadcastNpcDeathData();
 				Dispose();
 				return;
 			}
@@ -2859,7 +2862,7 @@ public class NpcClass : IDisposable
 			}
 			num = 11;
 			Play_null();
-			广播NPC死亡数据();
+			BroadcastNpcDeathData();
 		}
 		catch (Exception ex)
 		{

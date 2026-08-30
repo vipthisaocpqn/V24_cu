@@ -6810,6 +6810,11 @@ Exit criteria:
 - Compatibility: preserve overloads, callers, SQL/schema, packet payload/opcode/length/offsets, protocol strings, Lua exports and legacy Chinese APIs.
 - Verification gate: audit residue, comments, recursion, overload/collision, callers and protected surfaces; build both projects and checkpoint GitHub.
 
+## Batch GU: GS NPC/item private English canonical implementations
+- Scope: rename 8 private NPC death and item attribute/barrier/enhancement implementations to English and update internal callers.
+- Compatibility: preserve public Chinese wrappers and all SQL/schema, packet/protocol, Lua, reflection and native surfaces.
+- Verification gate: audit comments, old-name residue, recursion, overload/collision, callers and protected surfaces; build both projects and checkpoint GitHub.
+
 ## Batch GN: GS item, mail and broadcast parameter normalization
 - Scope: rename 25+ Chinese parameters in guild emblem, party/guild teleport, countdown, mail and item-description workflows in `PlayersBes.cs`.
 - Compatibility: preserve public names, overloads, callers, SQL/schema, packet payload/opcode/length/offsets, protocol strings, Lua exports and legacy APIs.

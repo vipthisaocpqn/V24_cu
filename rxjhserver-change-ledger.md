@@ -3531,3 +3531,4 @@ Batch GQ: removed 20+ Chinese alias occurrences from GS star-set and four-deity 
 Batch GR: added 21 English canonical parameter names in GS item, consumable, ranking and character-data workflows; preserved public contracts and all protected packet/database/script/native surfaces. Paired builds passed.
 Batch GS: normalized 30+ parameters across GS lifecycle/inventory and helper classes; preserved public contracts and all protected packet/database/script/native surfaces. Paired builds passed.
 Batch GT: normalized 30+ parameters across GS inventory/summon, `LoaiVatPham` and `NpcClass` helpers; preserved public contracts and all protected packet/database/script/native surfaces. Paired builds passed.
+Batch GU: renamed 8 private GS NPC/item implementations to English and updated internal callers; preserved public wrappers and all protected packet/database/script/reflection/native surfaces. Paired builds passed.
