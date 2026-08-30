@@ -703,7 +703,7 @@ namespace loginServer
 					break;
 				case "更新服务器配置":
 					num = 24;
-					最大在线 = int.Parse(array[2]);
+					MaxOnlinePlayers = int.Parse(array[2]);
 					Form1.WriteLine(3, "帐号验证收到：" + text);
 					break;
 				case "服务器连接登陆":
@@ -868,7 +868,7 @@ namespace loginServer
 		{
 			Form1.WriteLine(3, "帐号验证收到：" + originalMessage);
 			ServerId = serverId;
-			最大在线 = int.Parse(maxOnlineCount);
+			MaxOnlinePlayers = int.Parse(maxOnlineCount);
 			World.DisconnectServer(ServerId);
 			Form1.WriteLine(3, "服务器连接成功   ID：" + serverId);
 		}

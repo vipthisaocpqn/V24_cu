@@ -4401,3 +4401,9 @@ Exit criteria:
 - Scope: renamed the `Players` mission-list notification implementation to `SendCharacterMissionData` and migrated 14 callers across `MissionClass`, `RWSXB` and character mission flows.
 - Compatibility: `更新人物任务()` remains a one-way `wrapper tương thích`; opcode 34048, payload layout, SQL/schema, protocol strings and Lua/reflection surfaces remain unchanged.
 - Verification: Chinese method audit is wrapper-only, English method has a Vietnamese business comment, recursion/overload/collision checks passed, and paired `Debug|x86` builds passed with zero errors.
+
+### LoginServer server-capacity assignment migration I
+
+- Scope: migrated the two runtime assignments received from GS in `SockClient` from `最大在线` to `MaxOnlinePlayers`.
+- Compatibility: `最大在线` remains the backing compatibility property; the `更新服务器配置` command, online-capacity semantics and all wire data remain unchanged.
+- Verification: overload/wrapper/string collision audit passed; paired LoginServer/GS `Debug|x86` builds passed with zero errors.
