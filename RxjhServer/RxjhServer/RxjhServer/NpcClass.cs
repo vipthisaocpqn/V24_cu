@@ -5082,24 +5082,24 @@ public class NpcClass : IDisposable
 	// wrapper tương thích cho packet NPC chết tức thời.
 	public void 发送怪物一次性死亡数据() => BroadcastInstantDeathData();
 	// wrapper tương thích cho cộng điểm chiến tranh thế lực.
-	public void 势力战打怪得分(Players player, int damageAmount) => AddFactionWarMonsterScore(player, damageAmount);
+	public void 势力战打怪得分(Players targetPlayer, int damageAmount) => AddFactionWarMonsterScore(targetPlayer, damageAmount);
 	// wrapper tương thích cho rơi vật phẩm nhiệm vụ.
-	public void 怪物死亡掉落任务物品(Players player) => DropQuestItemOnDeath(player);
+	public void 怪物死亡掉落任务物品(Players targetPlayer) => DropQuestItemOnDeath(targetPlayer);
 	// wrapper tương thích cho phân phối drop khi NPC chết.
-	public void 怪物死亡掉落物品实现(Players player, bool inParty) => DistributeDeathDrop(player, inParty);
+	public void 怪物死亡掉落物品实现(Players targetPlayer, bool isInParty) => DistributeDeathDrop(targetPlayer, isInParty);
 	// wrapper tương thích cho gửi dữ liệu NPC chết.
-	public void 发送死亡数据(int userWorldId) => SendDeathData(userWorldId);
+	public void 发送死亡数据(int characterWorldId) => SendDeathData(characterWorldId);
 	// wrapper tương thích cho phân phối phần thưởng NPC chết.
 // Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
 	public void 怪物死亡分配经验历练金钱() => DistributeDeathRewards();
 	// wrapper tương thích cho cộng phần thưởng chiến đấu.
 // Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
-	public void 分配经验历练金钱(Players player, int damageAmount, double experience, double training, double money, double ascensionTraining) => GrantCombatRewards(player, damageAmount, experience, training, money, ascensionTraining);
+	public void 分配经验历练金钱(Players targetPlayer, int damageAmount, double experience, double training, double money, double ascensionTraining) => GrantCombatRewards(targetPlayer, damageAmount, experience, training, money, ascensionTraining);
 	// wrapper tương thích cho phản sát thương đàn cầm.
 // Nghiệp vụ: Điều phối workflow world/NPC hoặc trạng thái chiến đấu tương ứng.
-	public void 发送琴反伤攻击数据(int attackPower, int characterId) => BroadcastQinReflectDamage(attackPower, characterId);
+	public void 发送琴反伤攻击数据(int attackPower, int targetCharacterId) => BroadcastQinReflectDamage(attackPower, targetCharacterId);
 	// wrapper tương thích cho khởi tạo item rơi.
-	public void 暴物品(Players player) => SpawnDroppedItems(player);
+	public void 暴物品(Players targetPlayer) => SpawnDroppedItems(targetPlayer);
 	// wrapper tương thích cho drop quái tinh anh.
-	public void 高手怪掉落(Players player) => ProcessEliteMonsterDrop(player);
+	public void 高手怪掉落(Players targetPlayer) => ProcessEliteMonsterDrop(targetPlayer);
 }

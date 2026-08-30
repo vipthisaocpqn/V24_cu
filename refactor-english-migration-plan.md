@@ -6556,6 +6556,11 @@ Exit criteria:
 - Compatibility: override/callback contracts, packet bytes/lengths, protocol commands, SQL/schema and Lua/API surfaces are unchanged.
 - Verification: audited override signatures, caller forwarding, recursion, overload/collision residue and paired GS/LS Debug|x86 builds.
 
+## Batch CT: Cross-server attack/drop parameter normalization
+- Scope: normalized English attack-context parameters across 10 LoginServer attack handlers and 10 GS NPC/drop compatibility wrappers.
+- Compatibility: Chinese entry points, English targets, argument order, packet/protocol values, SQL/schema and Lua/API surfaces are unchanged.
+- Verification: audited one-way forwarding, overload/collision safety, caller residue and paired GS/LS Debug|x86 builds.
+
 ## Batch CS: GS PlayersBes gameplay wrapper parameter normalization
 - Scope: normalized English parameter names across 20 PlayersBes combat-bonus, inventory, equipment, resource-restore and rose-ranking wrappers.
 - Compatibility: Chinese method names, English canonical targets, argument order, packet/protocol values, SQL/schema and Lua/API surfaces are unchanged.

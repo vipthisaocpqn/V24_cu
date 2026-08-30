@@ -681,9 +681,9 @@ public class DropClass
 
 	// wrapper tương thích cho kiểm tra drop bắt buộc.
 	// wrapper tương thích cho API kiểm tra drop bắt buộc quái tinh anh legacy.
-	public static bool 高手必掉(int mapId, int monsterId) => MustDropEliteItem(mapId, monsterId);
+	public static bool 高手必掉(int mapId, int targetMonsterId) => MustDropEliteItem(mapId, targetMonsterId);
 	// wrapper tương thích cho lấy drop quái tinh anh.
-	public static DropClass 获得高手怪持有物品(int mapId, int monsterId) => GetEliteMonsterDrop(mapId, monsterId);
+	public static DropClass 获得高手怪持有物品(int mapId, int targetMonsterId) => GetEliteMonsterDrop(mapId, targetMonsterId);
 	// wrapper tương thích cho lấy drop BOSS.
 	public static DropClass 获得BOSS持有物品(int mapId, int monsterId) => GetBossDrop(mapId, monsterId);
 }
