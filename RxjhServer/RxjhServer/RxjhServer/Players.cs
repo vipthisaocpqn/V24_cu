@@ -164,7 +164,8 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 
 	public DateTime 开箱时间;
 
-	private DateTime 吃药时间 = DateTime.Now;
+	// Nghiệp vụ: giới hạn nhịp sử dụng thuốc để bảo vệ cooldown của nhân vật.
+	private DateTime _potionUseTime = DateTime.Now;
 
 	private DateTime coupleMovementTime = DateTime.Now;
 
@@ -44468,7 +44469,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 							value.ApplyStatusEffect(BitConverter.GetBytes(1008002012), 1, 1500);
 							value.UpdatePlayerData(value);
 							value.BroadcastPlayerData();
-							value.吃药时间 = DateTime.Now.AddSeconds(1.5);
+							value._potionUseTime = DateTime.Now.AddSeconds(1.5);
 						}
 					}
 					if (base.Player_Job == 2)
@@ -46456,7 +46457,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						value2.ApplyStatusEffect(BitConverter.GetBytes(1008002012), 1, 1500);
 						value2.UpdatePlayerData(value2);
 							value2.BroadcastPlayerData();
-						value2.吃药时间 = DateTime.Now.AddSeconds(1.5);
+						value2._potionUseTime = DateTime.Now.AddSeconds(1.5);
 					}
 				}
 			}
@@ -62931,11 +62932,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			case 1000000050:
 				try
 				{
-					if (组队id == 0 || (int)DateTime.Now.Subtract(吃药时间).TotalMilliseconds < 50)
+					if (组队id == 0 || (int)DateTime.Now.Subtract(_potionUseTime).TotalMilliseconds < 50)
 					{
 						break;
 					}
-					吃药时间 = DateTime.Now;
+					_potionUseTime = DateTime.Now;
 					if (!World.W组队.TryGetValue(组队id, out var value21))
 					{
 						break;
@@ -63085,11 +63086,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				return;
 			}
 			case 1000000101:
-				if (base.HP_NhanVat >= base.NhanVatToiDa_HP || (int)DateTime.Now.Subtract(吃药时间).TotalMilliseconds < 50)
+				if (base.HP_NhanVat >= base.NhanVatToiDa_HP || (int)DateTime.Now.Subtract(_potionUseTime).TotalMilliseconds < 50)
 				{
 					return;
 				}
-				吃药时间 = DateTime.Now;
+				_potionUseTime = DateTime.Now;
 				if (DanhSachTrangThaiThem.ContainsKey(1000000833))
 				{
 					加血(140);
@@ -63110,11 +63111,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				吃药效果(num5);
 				break;
 			case 1000000102:
-				if (base.HP_NhanVat >= base.NhanVatToiDa_HP || (int)DateTime.Now.Subtract(吃药时间).TotalMilliseconds < 50)
+				if (base.HP_NhanVat >= base.NhanVatToiDa_HP || (int)DateTime.Now.Subtract(_potionUseTime).TotalMilliseconds < 50)
 				{
 					return;
 				}
-				吃药时间 = DateTime.Now;
+				_potionUseTime = DateTime.Now;
 				if (DanhSachTrangThaiThem.ContainsKey(1000000833))
 				{
 					加血(320);
@@ -63135,11 +63136,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				吃药效果(num5);
 				break;
 			case 1000000103:
-				if (base.HP_NhanVat >= base.NhanVatToiDa_HP || (int)DateTime.Now.Subtract(吃药时间).TotalMilliseconds < 50)
+				if (base.HP_NhanVat >= base.NhanVatToiDa_HP || (int)DateTime.Now.Subtract(_potionUseTime).TotalMilliseconds < 50)
 				{
 					return;
 				}
-				吃药时间 = DateTime.Now;
+				_potionUseTime = DateTime.Now;
 				if (DanhSachTrangThaiThem.ContainsKey(1000000833))
 				{
 					加血(600);
@@ -63160,11 +63161,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				吃药效果(num5);
 				break;
 			case 1000000104:
-				if (base.NhanVat_MP >= base.NhanVatToiDa_MP || (int)DateTime.Now.Subtract(吃药时间).TotalMilliseconds < 50)
+				if (base.NhanVat_MP >= base.NhanVatToiDa_MP || (int)DateTime.Now.Subtract(_potionUseTime).TotalMilliseconds < 50)
 				{
 					return;
 				}
-				吃药时间 = DateTime.Now;
+				_potionUseTime = DateTime.Now;
 				if (DanhSachTrangThaiThem.ContainsKey(1000000834))
 				{
 					加魔(105);
@@ -63181,11 +63182,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				吃药效果(num5);
 				break;
 			case 1000000105:
-				if (base.NhanVat_MP >= base.NhanVatToiDa_MP || (int)DateTime.Now.Subtract(吃药时间).TotalMilliseconds < 50)
+				if (base.NhanVat_MP >= base.NhanVatToiDa_MP || (int)DateTime.Now.Subtract(_potionUseTime).TotalMilliseconds < 50)
 				{
 					return;
 				}
-				吃药时间 = DateTime.Now;
+				_potionUseTime = DateTime.Now;
 				if (DanhSachTrangThaiThem.ContainsKey(1000000834))
 				{
 					加魔(240);
@@ -63202,11 +63203,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				吃药效果(num5);
 				break;
 			case 1000000106:
-				if (base.NhanVat_MP >= base.NhanVatToiDa_MP || (int)DateTime.Now.Subtract(吃药时间).TotalMilliseconds < 50)
+				if (base.NhanVat_MP >= base.NhanVatToiDa_MP || (int)DateTime.Now.Subtract(_potionUseTime).TotalMilliseconds < 50)
 				{
 					return;
 				}
-				吃药时间 = DateTime.Now;
+				_potionUseTime = DateTime.Now;
 				if (DanhSachTrangThaiThem.ContainsKey(1000000834))
 				{
 					加魔(450);
@@ -64118,11 +64119,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				break;
 			}
 			case 1000000185:
-				if (base.HP_NhanVat >= base.NhanVatToiDa_HP || (int)DateTime.Now.Subtract(吃药时间).TotalMilliseconds < 100)
+				if (base.HP_NhanVat >= base.NhanVatToiDa_HP || (int)DateTime.Now.Subtract(_potionUseTime).TotalMilliseconds < 100)
 				{
 					return;
 				}
-				吃药时间 = DateTime.Now;
+				_potionUseTime = DateTime.Now;
 				if (DanhSachTrangThaiThem.ContainsKey(1000000833))
 				{
 					加血(1200);
@@ -64143,11 +64144,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				吃药效果(num5);
 				break;
 			case 1000000186:
-				if (base.NhanVat_MP >= base.NhanVatToiDa_MP || (int)DateTime.Now.Subtract(吃药时间).TotalMilliseconds < 100)
+				if (base.NhanVat_MP >= base.NhanVatToiDa_MP || (int)DateTime.Now.Subtract(_potionUseTime).TotalMilliseconds < 100)
 				{
 					return;
 				}
-				吃药时间 = DateTime.Now;
+				_potionUseTime = DateTime.Now;
 				if (DanhSachTrangThaiThem.ContainsKey(1000000834))
 				{
 					加魔(900);
@@ -64351,11 +64352,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				UpdateSkillsAndStatus();
 				return;
 			case 1000000295:
-				if (base.HP_NhanVat >= base.NhanVatToiDa_HP || (int)DateTime.Now.Subtract(吃药时间).TotalMilliseconds < 100)
+				if (base.HP_NhanVat >= base.NhanVatToiDa_HP || (int)DateTime.Now.Subtract(_potionUseTime).TotalMilliseconds < 100)
 				{
 					return;
 				}
-				吃药时间 = DateTime.Now;
+				_potionUseTime = DateTime.Now;
 				if (DanhSachTrangThaiThem.ContainsKey(1000000833))
 				{
 					加血(2000);
@@ -64376,11 +64377,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				吃药效果(num5);
 				break;
 			case 1000000296:
-				if (base.NhanVat_MP >= base.NhanVatToiDa_MP || (int)DateTime.Now.Subtract(吃药时间).TotalMilliseconds < 100)
+				if (base.NhanVat_MP >= base.NhanVatToiDa_MP || (int)DateTime.Now.Subtract(_potionUseTime).TotalMilliseconds < 100)
 				{
 					return;
 				}
-				吃药时间 = DateTime.Now;
+				_potionUseTime = DateTime.Now;
 				if (DanhSachTrangThaiThem.ContainsKey(1000000834))
 				{
 					加魔(1500);
@@ -64397,11 +64398,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				吃药效果(num5);
 				break;
 			case 1000000297:
-				if (base.HP_NhanVat >= base.NhanVatToiDa_HP || (int)DateTime.Now.Subtract(吃药时间).TotalMilliseconds < 100)
+				if (base.HP_NhanVat >= base.NhanVatToiDa_HP || (int)DateTime.Now.Subtract(_potionUseTime).TotalMilliseconds < 100)
 				{
 					return;
 				}
-				吃药时间 = DateTime.Now;
+				_potionUseTime = DateTime.Now;
 				if (DanhSachTrangThaiThem.ContainsKey(1000000833))
 				{
 					加血(3400);
@@ -64422,11 +64423,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				吃药效果(num5);
 				break;
 			case 1000000298:
-				if (base.NhanVat_MP >= base.NhanVatToiDa_MP || (int)DateTime.Now.Subtract(吃药时间).TotalMilliseconds < 100)
+				if (base.NhanVat_MP >= base.NhanVatToiDa_MP || (int)DateTime.Now.Subtract(_potionUseTime).TotalMilliseconds < 100)
 				{
 					return;
 				}
-				吃药时间 = DateTime.Now;
+				_potionUseTime = DateTime.Now;
 				if (DanhSachTrangThaiThem.ContainsKey(1000000834))
 				{
 					加魔(2550);
@@ -64960,21 +64961,21 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				break;
 			}
 			case 1000000837:
-				if (base.NhanVat_MP >= base.NhanVatToiDa_MP || (int)DateTime.Now.Subtract(吃药时间).TotalMilliseconds < 100)
+				if (base.NhanVat_MP >= base.NhanVatToiDa_MP || (int)DateTime.Now.Subtract(_potionUseTime).TotalMilliseconds < 100)
 				{
 					return;
 				}
-				吃药时间 = DateTime.Now;
+				_potionUseTime = DateTime.Now;
 				加魔(1200);
 				SuDungVatPham(num2, num3, 1);
 				吃药效果(num5);
 				break;
 			case 1000000838:
-				if (base.HP_NhanVat >= base.NhanVatToiDa_HP || (int)DateTime.Now.Subtract(吃药时间).TotalMilliseconds < 100)
+				if (base.HP_NhanVat >= base.NhanVatToiDa_HP || (int)DateTime.Now.Subtract(_potionUseTime).TotalMilliseconds < 100)
 				{
 					return;
 				}
-				吃药时间 = DateTime.Now;
+				_potionUseTime = DateTime.Now;
 				加血(1200);
 				SuDungVatPham(num2, num3, 1);
 				吃药效果(num5);
@@ -65642,7 +65643,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				if (base.HP_NhanVat < base.NhanVatToiDa_HP)
 				{
-					if ((int)DateTime.Now.Subtract(吃药时间).TotalMilliseconds < 100)
+					if ((int)DateTime.Now.Subtract(_potionUseTime).TotalMilliseconds < 100)
 					{
 						return;
 					}
@@ -65651,7 +65652,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					return;
 				}
-				吃药时间 = DateTime.Now;
+				_potionUseTime = DateTime.Now;
 				int num16 = base.NhanVatToiDa_HP - base.HP_NhanVat;
 				加血(num16);
 				物品使用千年雪参(num3, num16);
@@ -65665,7 +65666,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				if (base.NhanVat_MP < base.NhanVatToiDa_MP)
 				{
-					if ((int)DateTime.Now.Subtract(吃药时间).TotalMilliseconds < 100)
+					if ((int)DateTime.Now.Subtract(_potionUseTime).TotalMilliseconds < 100)
 					{
 						return;
 					}
@@ -65674,7 +65675,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					return;
 				}
-				吃药时间 = DateTime.Now;
+				_potionUseTime = DateTime.Now;
 				int num21 = base.NhanVatToiDa_MP - base.NhanVat_MP;
 				加魔(num21);
 				物品使用千年雪参(num3, num21);
@@ -65910,7 +65911,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				if (base.HP_NhanVat < base.NhanVatToiDa_HP)
 				{
-					if ((int)DateTime.Now.Subtract(吃药时间).TotalMilliseconds < 100)
+					if ((int)DateTime.Now.Subtract(_potionUseTime).TotalMilliseconds < 100)
 					{
 						return;
 					}
@@ -65919,7 +65920,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					return;
 				}
-				吃药时间 = DateTime.Now;
+				_potionUseTime = DateTime.Now;
 				int num82 = base.NhanVatToiDa_HP - base.HP_NhanVat;
 				加血(num82);
 				物品使用无双九转丹(num3, num82);
@@ -65939,7 +65940,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			{
 				if (base.NhanVat_MP < base.NhanVatToiDa_MP)
 				{
-					if ((int)DateTime.Now.Subtract(吃药时间).TotalMilliseconds < 100)
+					if ((int)DateTime.Now.Subtract(_potionUseTime).TotalMilliseconds < 100)
 					{
 						return;
 					}
@@ -65948,7 +65949,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				{
 					return;
 				}
-				吃药时间 = DateTime.Now;
+				_potionUseTime = DateTime.Now;
 				int num77 = base.NhanVatToiDa_MP - base.NhanVat_MP;
 				加魔(num77);
 				物品使用无双千年雪参(num3, num77);

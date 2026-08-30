@@ -5550,6 +5550,11 @@ Exit criteria:
 - Scope: renamed the LoginServer `playerS` hand-off packet backing field to English and kept both legacy Chinese access paths over the same storage.
 - Compatibility: preserved `封包换线` as explicit `wrapper tương thích`, hand-off command text, packet payload order, SQL/schema and Lua exports.
 - Verification: audited zero old backing-field residue, property mapping, caller usage, wrapper direction and paired Debug|x86 builds.
+### GS Players potion cooldown state canonicalization I
+
+- Scope: renamed the `Players` potion-use cooldown field to `_potionUseTime` and migrated all recovery/auto-use callers.
+- Compatibility: preserved packet handlers, item IDs, gameplay timing values, SQL/schema and Lua exports.
+- Verification: audited old-name residue, cooldown caller coverage, collision risk and paired Debug|x86 builds.
 ### LoginServer World shout queue state canonicalization I
 
 - Scope: moved shout queue, shout sequence ID and shout queue limit storage to private English fields; retained English canonical properties for runtime callers.
