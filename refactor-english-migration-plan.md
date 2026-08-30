@@ -5722,6 +5722,12 @@ Exit criteria:
 - Scope: migrated 20 direct movement callers across wedding, faction war, guild war, battle and instance workflows to `MoveCharacter`.
 - Compatibility: retained `移动` as the implementation behind the English bridge; preserved coordinates, map IDs, packet behavior, SQL/schema, protocol commands and Lua exports.
 - Verification: audited 33 remaining Chinese movement references, bridge direction, collisions and paired Debug|x86 builds.
+
+### GS movement workflow caller canonicalization II
+
+- Scope: migrated 20 additional movement callers in character wedding, map transfer, dungeon, battle and offline-training workflows to `MoveCharacter`.
+- Compatibility: preserved the `移动` implementation bridge, all original coordinates/map IDs and packet behavior; no SQL/schema, protocol command or Lua export changes.
+- Verification: audited the remaining 13 Chinese movement callers, checked variable names and bridge direction, and passed paired Debug|x86 builds.
 ### LoginServer ticket red-text state canonicalization I
 
 - Scope: introduced English canonical storage/property `TicketRedTextEnabled` and migrated all four LoginServer runtime callers.

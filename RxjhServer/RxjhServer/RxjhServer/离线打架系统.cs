@@ -52,7 +52,7 @@ public class 离线打架系统
 			}
 			else if ((long)player.HP_NhanVat <= 0L || player.PlayerDeath)
 			{
-				player.移动(player.ToaDoKhiTreoMayTuDong_X, player.ToaDoKhiTreoMayTuDong_Y, player.NhanVatToaDo_Z, player.BanDoTreoMayTuDong);
+			player.MoveCharacter(player.ToaDoKhiTreoMayTuDong_X, player.ToaDoKhiTreoMayTuDong_Y, player.NhanVatToaDo_Z, player.BanDoTreoMayTuDong);
 				player.HP_NhanVat = player.NhanVatToiDa_HP;
 				player.UpdateHealthManaSp();
 				player.PlayerDeath = false;
@@ -84,7 +84,7 @@ public class 离线打架系统
 			player.ToaDoKhiTreoMayTuDong_X = num;
 			player.ToaDoKhiTreoMayTuDong_Y = num2;
 			player.BanDoTreoMayTuDong = 101;
-			player.移动(num, num2, 15f, 101);
+			player.MoveCharacter(num, num2, 15f, 101);
 			player.获取复查范围玩家();
 		}
 	}

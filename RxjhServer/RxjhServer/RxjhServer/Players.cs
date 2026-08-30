@@ -9287,7 +9287,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						WeddingMapId = 地图3;
 						WeddingMode = num9;
 						移动(0f, 280f, 15f, WeddingMapId);
-						players6.移动(0f, 280f, 15f, WeddingMapId);
+						players6.MoveCharacter(0f, 280f, 15f, WeddingMapId);
 						eventPreparationDeadline = DateTime.Now.AddMinutes(1.0);
 						预备申请仪式计时器 = new System.Timers.Timer(30000.0);
 						预备申请仪式计时器.Elapsed += HandleWeddingPreparationTimerExpired;
@@ -9340,7 +9340,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						WeddingMapId = 地图;
 						WeddingMode = num5;
 						移动(73f, -50f, 15f, WeddingMapId);
-						players3.移动(73f, -50f, 15f, WeddingMapId);
+						players3.MoveCharacter(73f, -50f, 15f, WeddingMapId);
 						eventPreparationDeadline = DateTime.Now.AddMinutes(3.0);
 						预备申请仪式计时器 = new System.Timers.Timer(30000.0);
 						预备申请仪式计时器.Elapsed += HandleWeddingPreparationTimerExpired;
@@ -9393,7 +9393,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						WeddingMapId = 地图2;
 						WeddingMode = num7;
 						移动(-59f, 53f, 15f, WeddingMapId);
-						players4.移动(-48f, -104f, 15f, WeddingMapId);
+						players4.MoveCharacter(-48f, -104f, 15f, WeddingMapId);
 						eventPreparationDeadline = DateTime.Now.AddMinutes(3.0);
 						预备申请仪式计时器 = new System.Timers.Timer(30000.0);
 						预备申请仪式计时器.Elapsed += HandleWeddingPreparationTimerExpired;
@@ -9816,7 +9816,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						if (value.NhanVatToaDo_BanDo == WeddingMapId)
 						{
 							int num2 = xNG.Next(1, 30);
-							value.移动(num, num2, 15f, 101);
+							value.MoveCharacter(num, num2, 15f, 101);
 						}
 					}
 				}
@@ -9831,7 +9831,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						if (value2.NhanVatToaDo_BanDo == WeddingMapId)
 						{
 							int num4 = xNG.Next(1, 30);
-							value2.移动(num3, num4, 15f, 101);
+							value2.MoveCharacter(num3, num4, 15f, 101);
 						}
 					}
 				}
@@ -9844,7 +9844,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					if (value3.NhanVatToaDo_BanDo == WeddingMapId)
 					{
 						int num6 = xNG.Next(1, 30);
-						value3.移动(num5, num6, 15f, 101);
+						value3.MoveCharacter(num5, num6, 15f, 101);
 					}
 				}
 			}
@@ -30455,7 +30455,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					map = (int)row["FLD_MID"];
 				}
 			}
-			players3.移动((float)num, (float)num2, 15f, map);
+			players3.MoveCharacter((float)num, (float)num2, 15f, map);
 			World.BroadcastSystemNotice("玩家(" + base.UserName + ")邀请(" + players3.UserName + ")进入他的别墅啦", 7, "别墅系统");
 			World.BroadcastSystemNotice("玩家(" + base.UserName + ")邀请(" + players3.UserName + ")进入他的别墅啦", 2, "别墅系统");
 			World.BroadcastSystemNotice("玩家(" + base.UserName + ")邀请(" + players3.UserName + ")进入他的别墅啦", 7, "别墅系统");
@@ -54776,7 +54776,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 						if (value8.HoiPhucTheLuc >= 20)
 						{
 							value8.HoiPhucTheLuc -= 20;
-							value8.移动(238f, -419f, 15f, 25201);
+							value8.MoveCharacter(238f, -419f, 15f, 25201);
 							value8.LuuDuLieuNhanVat();
 							value8.UpdateSkillsAndStatus();
 						}
@@ -83001,7 +83001,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			player.ToaDoKhiTreoMayTuDong_X = (int)npcClass.xxjh_X;
 			player.ToaDoKhiTreoMayTuDong_Y = (int)npcClass.xxjh_Y;
 			player.BanDoTreoMayTuDong = npcClass.xxjh_Map;
-			player.移动(npcClass.xxjh_X, npcClass.xxjh_Y, 15f, npcClass.xxjh_Map);
+			player.MoveCharacter(npcClass.xxjh_X, npcClass.xxjh_Y, 15f, npcClass.xxjh_Map);
 			player.获取复查范围Npc();
 			Form1.WriteLine(1, "切换地图:[" + player.UserName + "]坐标X:" + npcClass.xxjh_X + "  坐标Y:" + npcClass.xxjh_Y + "  地图:" + npcClass.xxjh_Map);
 		}

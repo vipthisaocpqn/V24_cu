@@ -83,7 +83,7 @@ public class 冰宫内城副本 : IDisposable
 				if (value2.HoiPhucTheLuc >= 20)
 				{
 					value2.HoiPhucTheLuc -= 20;
-					value2.移动(-1f, 181f, 15f, 5201);
+					value2.MoveCharacter(-1f, 181f, 15f, 5201);
 					value2.LuuDuLieuNhanVat();
 					value2.UpdateSkillsAndStatus();
 				}
@@ -190,7 +190,7 @@ public class 冰宫内城副本 : IDisposable
 		{
 			if (value2.NhanVatToaDo_BanDo == 5201)
 			{
-				value2.移动(-1979f, 2133f, 15f, 5001);
+					value2.MoveCharacter(-1979f, 2133f, 15f, 5001);
 					value2.SendOtherActivityCountdown(5);
 			}
 		}

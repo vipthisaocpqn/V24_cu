@@ -77,7 +77,7 @@ public class 伏魔洞副本 : IDisposable
 				if (value2.HoiPhucTheLuc >= 20)
 				{
 					value2.HoiPhucTheLuc -= 20;
-					value2.移动(-100f, 397f, 15f, 21001);
+					value2.MoveCharacter(-100f, 397f, 15f, 21001);
 					value2.LuuDuLieuNhanVat();
 					value2.UpdateSkillsAndStatus();
 				}
@@ -182,7 +182,7 @@ public class 伏魔洞副本 : IDisposable
 		{
 			if (value2.NhanVatToaDo_BanDo == 21001)
 			{
-				value2.移动(0f, 300f, 15f, 20001);
+					value2.MoveCharacter(0f, 300f, 15f, 20001);
 					value2.SendOtherActivityCountdown(5);
 			}
 		}

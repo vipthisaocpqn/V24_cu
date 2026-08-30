@@ -661,11 +661,11 @@ public class 天魔神宫
 			}
 			if (player.BangChuLienMinhMonPhai == World.天魔神宫占领者)
 			{
-				player.移动(-437f, 89f, 15f, 42001);
+				player.MoveCharacter(-437f, 89f, 15f, 42001);
 			}
 			else
 			{
-				player.移动(-430f, -660f, 15f, 42001);
+				player.MoveCharacter(-430f, -660f, 15f, 42001);
 			}
 			player.发送攻城战剩余时间((int)攻城战.CurrentPhaseEndTime.Subtract(DateTime.Now).TotalSeconds);
 		}
@@ -675,7 +675,7 @@ public class 天魔神宫
 	{
 		if (player.NhanVatToaDo_BanDo == 42001)
 		{
-			player.移动(420f, 1550f, 15f, 101);
+			player.MoveCharacter(420f, 1550f, 15f, 101);
 		}
 	}
 

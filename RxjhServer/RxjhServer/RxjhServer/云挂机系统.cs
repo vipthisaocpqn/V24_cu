@@ -65,7 +65,7 @@ public class 云挂机系统
 			}
 			if ((long)player.HP_NhanVat <= 0L || player.PlayerDeath)
 			{
-				player.移动(player.ToaDoKhiTreoMayTuDong_X, player.ToaDoKhiTreoMayTuDong_Y, player.NhanVatToaDo_Z, player.BanDoTreoMayTuDong);
+				player.MoveCharacter(player.ToaDoKhiTreoMayTuDong_X, player.ToaDoKhiTreoMayTuDong_Y, player.NhanVatToaDo_Z, player.BanDoTreoMayTuDong);
 				player.HP_NhanVat = player.NhanVatToiDa_HP;
 				player.UpdateHealthManaSp();
 				player.PlayerDeath = false;
