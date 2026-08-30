@@ -4877,6 +4877,12 @@ Exit criteria:
 - Compatibility: public legacy property `xunning` and English `IsRunning` alias remain unchanged; socket state behavior, packet/protocol, SQL/schema and Lua exports are unchanged.
 - Verification: audited all references, property direction, recursion/collision and comments; paired Debug|x86 builds passed.
 
+### LoginServer AT transport canonicalization I
+
+- Scope: renamed private `Decrypta` to `DecryptServerPacket` and normalized `AtServerConnect.Send` parameters to `packetData/packetLength`.
+- Compatibility: AT socket callback and public `Send` signature shape remain unchanged; encryption algorithm, packet bytes, length, commands, SQL/schema and Lua exports are unchanged.
+- Verification: audited decrypt callers, parameter references, recursion/collision and comments; paired Debug|x86 builds passed.
+
 ### GS activity-time state alias migration I
 
 - Scope: added the English `LastActivityTime` state alias and routed GS connection initialization through it.

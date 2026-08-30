@@ -31,13 +31,14 @@ namespace loginServer
 	// Giải mã dữ liệu kết nối máy chủ xác thực theo cơ chế hiện hữu.
 	// Nghiệp vụ: giải mã dữ liệu kết nối giữa LoginServer và game server.
 	// Nghiệp vụ: giải mã buffer packet nhận từ kênh AT trước khi xử lý.
-	private void Decrypta(ref byte[] buff)
+	// Nghiệp vụ: giải mã buffer packet nhận từ kênh AT trước khi xử lý.
+	private void DecryptServerPacket(ref byte[] packetData)
 		{
 			byte b = 0;
-			for (int i = 0; i < buff.Length - 7; i++)
+			for (int i = 0; i < packetData.Length - 7; i++)
 			{
-				buff[5 + i] = (byte)(buff[5 + i] ^ g_cur_key[i % 8] ^ b);
-				b = buff[5 + i];
+				packetData[5 + i] = (byte)(packetData[5 + i] ^ g_cur_key[i % 8] ^ b);
+				b = packetData[5 + i];
 			}
 		}
 
@@ -56,7 +57,7 @@ namespace loginServer
 					byte[] buff = Converter.hexStringToByte("AA551A002C0114200C00CF070000A102000024010000000000000000000055AA");
 					if (World.EncryptionEnabled == 1)
 					{
-						Decrypta(ref buff);
+						DecryptServerPacket(ref buff);
 					}
 					Send(buff, buff.Length);
 					Thread.Sleep(10);
@@ -65,7 +66,7 @@ namespace loginServer
 					Buffer.BlockCopy(bytes, 0, buff2, 10, bytes.Length);
 					if (World.EncryptionEnabled == 1)
 					{
-						Decrypta(ref buff2);
+						DecryptServerPacket(ref buff2);
 					}
 					Send(buff2, buff2.Length);
 				}
@@ -97,11 +98,11 @@ namespace loginServer
 
 	// Gửi payload byte tới máy chủ xác thực qua socket hiện tại.
 	// Nghiệp vụ: gửi packet đã mã hóa từ LoginServer tới GameServer.
-	public virtual void Send(byte[] toSendBuff, int len)
+		public virtual void Send(byte[] packetData, int packetLength)
 		{
 			try
 			{
-				listenSocket.BeginSend(toSendBuff, 0, len, SocketFlags.None, OnSended2, this);
+				listenSocket.BeginSend(packetData, 0, packetLength, SocketFlags.None, OnSended2, this);
 			}
 			catch (SocketException ex)
 			{
