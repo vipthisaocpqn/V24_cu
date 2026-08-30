@@ -2133,7 +2133,7 @@ MoveCharacter(415f, 1528f, 15f, 101);
 					技能连击2(data, length);
 					break;
 				case 196:
-					魔法不足提示();
+					ShowInsufficientManaPrompt();
 					break;
 				case 197:
 					轻功(data, length);
@@ -45593,7 +45593,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				int num5 = value.FLD_MP + (VoCongMoi[value.FLD_武功类型, value.FLD_INDEX].武功_等级 - 1) * value.FLD_每级加MP;
 				if (base.NhanVat_MP < num5)
 				{
-					魔法不足提示();
+					ShowInsufficientManaPrompt();
 					return;
 				}
 					ConsumeManaForSkill(num5);
@@ -45602,7 +45602,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				if (base.NhanVat_MP < base.CongLucVoCong_VoChong_MP)
 				{
-					魔法不足提示();
+					ShowInsufficientManaPrompt();
 					return;
 				}
 				ConsumeManaForSkill(base.CongLucVoCong_VoChong_MP);
@@ -45611,7 +45611,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				if (base.NhanVat_MP < value.FLD_MP)
 				{
-					魔法不足提示();
+					ShowInsufficientManaPrompt();
 					return;
 				}
 					ConsumeManaForSkill(value.FLD_MP);
@@ -45769,7 +45769,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				foreach (Players value20 in PlayList.Values)
 				{
-					if (!查找范围玩家(60 + (int)base.梅_玄武的指点, value20))
+					if (!IsPlayerInRange(60 + (int)base.梅_玄武的指点, value20))
 					{
 						continue;
 					}
@@ -46808,7 +46808,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	{
 		if (base.NhanVat_MP < value3.FLD_MP)
 		{
-			魔法不足提示();
+			ShowInsufficientManaPrompt();
 			发送激活技能数据(value3.FLD_PID, 2);
 			return;
 		}
@@ -47532,7 +47532,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				if (base.NhanVat_MP < value3.FLD_MP)
 				{
-					魔法不足提示();
+				ShowInsufficientManaPrompt();
 					发送激活技能数据(value3.FLD_PID, 2);
 				}
 				else
@@ -48255,7 +48255,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					if (base.NhanVat_MP < base.CongLucVoCong_VoChong_MP)
 					{
-						魔法不足提示();
+						ShowInsufficientManaPrompt();
 						return;
 					}
 					ConsumeManaForSkill(base.CongLucVoCong_VoChong_MP);
@@ -48265,7 +48265,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					int num2 = value2.FLD_MP + (value2.武功_等级 - 1) * value2.FLD_每级加MP;
 					if (base.NhanVat_MP < num2)
 					{
-						魔法不足提示();
+						ShowInsufficientManaPrompt();
 						return;
 					}
 					ConsumeManaForSkill(num2);
@@ -48274,7 +48274,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					if (base.NhanVat_MP < value2.FLD_MP)
 					{
-						魔法不足提示();
+						ShowInsufficientManaPrompt();
 						return;
 					}
 					ConsumeManaForSkill(value2.FLD_MP);
@@ -48402,7 +48402,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						{
 							foreach (Players value13 in value.组队列表.Values)
 							{
-								if (value13.HP_NhanVat > 0 && !value13.PlayerDeath && !value13.Client.IsOfflineTraining && 查找范围玩家(World.组队范围距离, value13))
+								if (value13.HP_NhanVat > 0 && !value13.PlayerDeath && !value13.Client.IsOfflineTraining && IsPlayerInRange(World.组队范围距离, value13))
 								{
 									if (value13.GetAddState(1008001175))
 									{
@@ -48458,7 +48458,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					{
 						foreach (Players value14 in value3.组队列表.Values)
 						{
-							if (查找范围玩家(World.PhamViHoTroNhomHoacDoi, value14))
+							if (IsPlayerInRange(World.PhamViHoTroNhomHoacDoi, value14))
 							{
 								if (value14.GetAddState(1008001174))
 								{
@@ -48908,7 +48908,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						{
 							foreach (Players value17 in value8.组队列表.Values)
 							{
-						if (value17.HP_NhanVat > 0 && !value17.PlayerDeath && !value17.Client.IsOfflineTraining && 查找范围玩家(300, value17) && !value17.HasFullMoonStormStatus() && !value17.ConThinhNo)
+						if (value17.HP_NhanVat > 0 && !value17.PlayerDeath && !value17.Client.IsOfflineTraining && IsPlayerInRange(300, value17) && !value17.HasFullMoonStormStatus() && !value17.ConThinhNo)
 								{
 									if (value17.DanhSachTrangThaiThem != null && value17.GetAddState(1008001171))
 									{
@@ -48946,7 +48946,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							{
 								foreach (Players value18 in value10.组队列表.Values)
 								{
-									if (value18.HP_NhanVat <= 0 || value18.PlayerDeath || !查找范围玩家(300, value18))
+									if (value18.HP_NhanVat <= 0 || value18.PlayerDeath || !IsPlayerInRange(300, value18))
 									{
 										continue;
 									}
@@ -49084,7 +49084,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					continue;
 				}
 				int num2 = ((value.NhanVatToiDa_HP - value.HP_NhanVat < 增加血量) ? (value.NhanVatToiDa_HP - value.HP_NhanVat) : 增加血量);
-				if (查找范围玩家(World.PhamViHoTroNhomHoacDoi, value))
+				if (IsPlayerInRange(World.PhamViHoTroNhomHoacDoi, value))
 				{
 					if (World.CongTacCongKinhNghiemCuaNhomDaiPhu != 0)
 					{
@@ -49129,7 +49129,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			int num = 0;
 			foreach (Players value in 组队.组队列表.Values)
 			{
-				if (查找范围玩家(World.PhamViHoTroNhomHoacDoi, value) && value.HP_NhanVat > 0 && !value.PlayerDeath)
+				if (IsPlayerInRange(World.PhamViHoTroNhomHoacDoi, value) && value.HP_NhanVat > 0 && !value.PlayerDeath)
 				{
 					Buffer.BlockCopy(BitConverter.GetBytes(value.ID_ToanServerCuaNhanVat), 0, array, 84 + num * 4, 4);
 					Buffer.BlockCopy(BitConverter.GetBytes(0), 0, array, 124 + num * 2, 2);
@@ -51437,7 +51437,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				if (base.NhanVat_MP < value.FLD_MP)
 				{
-					魔法不足提示();
+							ShowInsufficientManaPrompt();
 					return;
 				}
 				KhoangCachGiuaCacLanPhatDongKyNang = DateTime.Now;
@@ -73672,7 +73672,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					{
 						foreach (Players value9 in value6.组队列表.Values)
 						{
-						if (value9.HP_NhanVat > 0 && !value9.PlayerDeath && !value9.Client.IsOfflineTraining && 查找范围玩家(World.PhamViHoTroNhomHoacDoi, value9))
+						if (value9.HP_NhanVat > 0 && !value9.PlayerDeath && !value9.Client.IsOfflineTraining && IsPlayerInRange(World.PhamViHoTroNhomHoacDoi, value9))
 							{
 								value9.ConThinhNoCuaThanNu = true;
 								LoaiTrangThaiThem value7 = new LoaiTrangThaiThem(value9, 3000, 1008002013, 0);
@@ -75497,7 +75497,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				foreach (Players value2 in PlayList.Values)
 				{
-					if (!查找范围玩家(80, value2) || value2.Client.IsOfflineTraining || value2.ID_ToanServerCuaNhanVat == base.ID_ToanServerCuaNhanVat || value2.DanhSachTanCong == null || value2.DanhSachTanCong.Count == 0)
+				if (!IsPlayerInRange(80, value2) || value2.Client.IsOfflineTraining || value2.ID_ToanServerCuaNhanVat == base.ID_ToanServerCuaNhanVat || value2.DanhSachTanCong == null || value2.DanhSachTanCong.Count == 0)
 					{
 						continue;
 					}
@@ -76323,7 +76323,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					continue;
 				}
 				Players value;
-				if (查找范围玩家(400, players))
+				if (IsPlayerInRange(400, players))
 				{
 					if (!PlayList.TryGetValue(players.ID_ToanServerCuaNhanVat, out value))
 					{
@@ -78370,7 +78370,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	public void 触发人物阎王爆()
 	{
 		Players players = World.FindPlayerByWorldId(GoddessWeaknessId);
-		if (players == null || !查找范围玩家(100, players))
+			if (players == null || !IsPlayerInRange(100, players))
 		{
 			return;
 		}
@@ -84619,6 +84619,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
     // Nghiệp vụ: tìm nhân vật trong phạm vi để phục vụ chọn mục tiêu và broadcast.
     public bool IsPlayerInRange(int distance, Players player) => 查找范围玩家(distance, player);
+
+    // Nghiệp vụ: gửi thông báo khi nhân vật không đủ nội lực để dùng kỹ năng.
+    public void ShowInsufficientManaPrompt() => 魔法不足提示();
 
     // Nghiệp vụ: phát sinh đòn đánh vật lý lên quái vật theo mục tiêu hiện tại.
     public void HandleMonsterAttack(int targetId) => 物理攻击(targetId);

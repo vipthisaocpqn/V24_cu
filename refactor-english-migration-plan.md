@@ -6071,3 +6071,8 @@ Exit criteria:
 - Scope: added the documented four-parameter `EquipAutoPlayEquipment` bridge and migrated 16 auto-equip callers plus 10 emote packet callers to English APIs.
 - Compatibility: preserved equipment slots, item IDs, emote IDs, packet bytes/opcodes, Chinese wrappers, SQL/schema, inter-server commands and Lua exports.
 - Verification: audited overload resolution, wrapper direction, declaration residue and substring collisions; paired GS/LS Debug|x86 builds passed.
+### GS range and mana prompt caller canonicalization I
+
+- Scope: added the documented `ShowInsufficientManaPrompt` bridge and migrated 10 mana-prompt callers plus 11 range-check callers to English APIs.
+- Compatibility: preserved range thresholds, mana values, packet behavior, Chinese wrappers, SQL/schema, inter-server commands and Lua exports.
+- Verification: audited exact caller signatures, wrapper direction, overload/collision residue and packet surface; paired GS/LS Debug|x86 builds passed.

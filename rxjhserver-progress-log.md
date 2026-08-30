@@ -2783,3 +2783,4 @@ GS auto-play and combat bridge expansion I: added 8 documented English bridges w
 GS auto-play medicine caller canonicalization I: migrated 20 direct callers to English bridges; 211 legacy calls remain for later overload-aware batches; paired GS/LS Debug|x86 builds passed.
 GS item-attribute caller canonicalization I: migrated 20 callers to the 13-parameter `AddItemWithAttributes` overload; preserved all item values and paired builds passed.
 GS auto-equip and emote caller canonicalization I: migrated 26 callers to English APIs, preserving equipment/emote values and packet behavior; paired builds passed.
+GS range and mana prompt caller canonicalization I: migrated 21 callers to English APIs while preserving thresholds, mana values and paired build success.
