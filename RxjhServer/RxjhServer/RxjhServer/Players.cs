@@ -62751,89 +62751,89 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				}
 				return;
 			case 1000000606:
-				if (DateTime.Now.Subtract(使用百宝time).TotalSeconds < (double)World.ThoiGianMuaDoTaiBachBaoCac)
+				if (DateTime.Now.Subtract(LastTreasureItemUseTime).TotalSeconds < (double)World.ThoiGianMuaDoTaiBachBaoCac)
 				{
 					SendSystemMessage("每" + World.ThoiGianMuaDoTaiBachBaoCac + "秒可使用1次");
 					return;
 				}
-				使用百宝time = DateTime.Now;
+				LastTreasureItemUseTime = DateTime.Now;
 				SuDungVatPham(num2, num3, 1);
 				AuditGoldData(2000, 1, "元宝卷");
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				return;
 			case 1000000607:
-				if (DateTime.Now.Subtract(使用百宝time).TotalSeconds < (double)World.ThoiGianMuaDoTaiBachBaoCac)
+				if (DateTime.Now.Subtract(LastTreasureItemUseTime).TotalSeconds < (double)World.ThoiGianMuaDoTaiBachBaoCac)
 				{
 					SendSystemMessage("每" + World.ThoiGianMuaDoTaiBachBaoCac + "秒可使用1次");
 					return;
 				}
-				使用百宝time = DateTime.Now;
+				LastTreasureItemUseTime = DateTime.Now;
 				SuDungVatPham(num2, num3, 1);
 				AuditGoldData(3000, 1, "元宝卷");
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				return;
 			case 999000058:
-				if (DateTime.Now.Subtract(使用百宝time).TotalSeconds < (double)World.ThoiGianMuaDoTaiBachBaoCac)
+				if (DateTime.Now.Subtract(LastTreasureItemUseTime).TotalSeconds < (double)World.ThoiGianMuaDoTaiBachBaoCac)
 				{
 					SendSystemMessage("每" + World.ThoiGianMuaDoTaiBachBaoCac + "秒可使用1次");
 					return;
 				}
-				使用百宝time = DateTime.Now;
+				LastTreasureItemUseTime = DateTime.Now;
 				SuDungVatPham(num2, num3, 1);
 				AuditGoldData(300, 1, "元宝卷");
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				return;
 			case 999000059:
-				if (DateTime.Now.Subtract(使用百宝time).TotalSeconds < (double)World.ThoiGianMuaDoTaiBachBaoCac)
+				if (DateTime.Now.Subtract(LastTreasureItemUseTime).TotalSeconds < (double)World.ThoiGianMuaDoTaiBachBaoCac)
 				{
 					SendSystemMessage("每" + World.ThoiGianMuaDoTaiBachBaoCac + "秒可使用1次");
 					return;
 				}
-				使用百宝time = DateTime.Now;
+				LastTreasureItemUseTime = DateTime.Now;
 				SuDungVatPham(num2, num3, 1);
 				AuditGoldData(500, 1, "元宝卷");
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				return;
 			case 999000060:
-				if (DateTime.Now.Subtract(使用百宝time).TotalSeconds < (double)World.ThoiGianMuaDoTaiBachBaoCac)
+				if (DateTime.Now.Subtract(LastTreasureItemUseTime).TotalSeconds < (double)World.ThoiGianMuaDoTaiBachBaoCac)
 				{
 					SendSystemMessage("每" + World.ThoiGianMuaDoTaiBachBaoCac + "秒可使用1次");
 					return;
 				}
-				使用百宝time = DateTime.Now;
+				LastTreasureItemUseTime = DateTime.Now;
 				SuDungVatPham(num2, num3, 1);
 				AuditGoldData(10, 1, "元宝卷");
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				return;
 			case 999000061:
-				if (DateTime.Now.Subtract(使用百宝time).TotalSeconds < (double)World.ThoiGianMuaDoTaiBachBaoCac)
+				if (DateTime.Now.Subtract(LastTreasureItemUseTime).TotalSeconds < (double)World.ThoiGianMuaDoTaiBachBaoCac)
 				{
 					SendSystemMessage("每" + World.ThoiGianMuaDoTaiBachBaoCac + "秒可使用1次");
 					return;
 				}
-				使用百宝time = DateTime.Now;
+				LastTreasureItemUseTime = DateTime.Now;
 				SuDungVatPham(num2, num3, 1);
 				AuditGoldData(50, 1, "元宝卷");
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				return;
 			case 999000062:
-				if (DateTime.Now.Subtract(使用百宝time).TotalSeconds < (double)World.ThoiGianMuaDoTaiBachBaoCac)
+				if (DateTime.Now.Subtract(LastTreasureItemUseTime).TotalSeconds < (double)World.ThoiGianMuaDoTaiBachBaoCac)
 				{
 					SendSystemMessage("每" + World.ThoiGianMuaDoTaiBachBaoCac + "秒可使用1次");
 					return;
 				}
-				使用百宝time = DateTime.Now;
+				LastTreasureItemUseTime = DateTime.Now;
 				SuDungVatPham(num2, num3, 1);
 				AuditGoldData(100, 1, "元宝卷");
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				return;
 			case 999000709:
-				if (DateTime.Now.Subtract(使用百宝time).TotalSeconds < (double)World.ThoiGianMuaDoTaiBachBaoCac)
+				if (DateTime.Now.Subtract(LastTreasureItemUseTime).TotalSeconds < (double)World.ThoiGianMuaDoTaiBachBaoCac)
 				{
 					SendSystemMessage("每" + World.ThoiGianMuaDoTaiBachBaoCac + "秒可使用1次");
 					return;
 				}
-				使用百宝time = DateTime.Now;
+				LastTreasureItemUseTime = DateTime.Now;
 				SuDungVatPham(num2, num3, 1);
 				AuditGoldData(1000, 1, "元宝卷");
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);

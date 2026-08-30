@@ -5409,3 +5409,8 @@ Exit criteria:
 - Scope: migrated nine internal shop and treasure-store cooldown callers to `LastShopUseTime` and `LastTreasureItemUseTime`.
 - Compatibility: retained Chinese timestamps as unchanged storage; cooldown thresholds, item behavior, config keys, packet state, SQL/schema and Lua exports are unchanged.
 - Verification: caller/type audit and paired Debug|x86 builds passed.
+### GS treasure-store cooldown caller migration II
+
+- Scope: migrated the remaining eight repeated treasure-store branches to `LastTreasureItemUseTime`.
+- Compatibility: retained the Chinese timestamp field and English alias mapping; item IDs, cooldown config, usage logging, packet state, SQL/schema and Lua exports are unchanged.
+- Verification: caller residue is limited to declaration/alias/initialization; recursion, collision and paired Debug|x86 builds passed.
