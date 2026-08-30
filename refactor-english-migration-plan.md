@@ -4196,3 +4196,9 @@ Exit criteria:
 - Scope: added immediate Vietnamese business-purpose comments to 20 English APIs across ExtremeArena lifecycle, WebShop lifecycle/service creation and the new packet writer.
 - Compatibility: packet bytes, field layout, opcodes, protocol commands, SQL/schema, Lua/reflection exports and Chinese wrappers remain unchanged.
 - Verification: all target declarations have adjacent comments; overload, collision, recursion and caller audits passed; both `Debug|x86` builds returned exit code 0.
+
+### Batch GS PacketReader English API foundation
+
+- Scope: introduced `ReadInt16`, `ReadInt8` and `ReadFixedString` as English packet-reader implementations.
+- Compatibility: legacy `xeadInt16`, `xeadInt8` and `xeadString` remain explicitly marked `wrapper tương thích` and delegate one-way; packet offsets, bounds, byte order and protocol payload remain unchanged.
+- Verification: adjacent Vietnamese business comments, wrapper recursion/direction, overload and collision audits passed; both `Debug|x86` builds returned exit code 0.

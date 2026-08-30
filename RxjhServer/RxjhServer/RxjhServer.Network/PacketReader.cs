@@ -48,7 +48,8 @@ public class PacketReader
 	}
 
 	// Nghiệp vụ: đọc số nguyên 2 byte little-endian từ packet legacy.
-	public int xeadInt16()
+	// Nghiệp vụ: đọc số nguyên 2 byte little-endian từ packet.
+	public int ReadInt16()
 	{
 		if (m_Index + 2 > m_Size)
 		{
@@ -58,7 +59,8 @@ public class PacketReader
 	}
 
 	// Nghiệp vụ: đọc một byte dữ liệu từ packet legacy.
-	public int xeadInt8()
+	// Nghiệp vụ: đọc một byte dữ liệu từ packet.
+	public int ReadInt8()
 	{
 		if (m_Index + 1 > m_Size)
 		{
@@ -68,7 +70,8 @@ public class PacketReader
 	}
 
 	// Nghiệp vụ: đọc chuỗi kết thúc null trong vùng có độ dài cố định.
-	public string xeadString(int fixedLength)
+	// Nghiệp vụ: đọc chuỗi kết thúc null trong vùng có độ dài cố định.
+	public string ReadFixedString(int fixedLength)
 	{
 		int num = m_Index + fixedLength;
 		int index = num;
@@ -91,4 +94,13 @@ public class PacketReader
 		m_Index = index;
 		return stringBuilder.ToString();
 	}
+
+	// wrapper tương thích cho caller legacy đọc số nguyên 2 byte.
+	public int xeadInt16() => ReadInt16();
+
+	// wrapper tương thích cho caller legacy đọc một byte.
+	public int xeadInt8() => ReadInt8();
+
+	// wrapper tương thích cho caller legacy đọc chuỗi cố định.
+	public string xeadString(int fixedLength) => ReadFixedString(fixedLength);
 }
