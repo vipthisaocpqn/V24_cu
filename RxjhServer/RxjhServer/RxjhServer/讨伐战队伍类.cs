@@ -190,7 +190,7 @@ public class 讨伐战队伍类
 				}
 				if (player.副本复活剩余次数 != 0)
 				{
-					player.移动(20f, -600f, 15f, 43001);
+					player.MoveCharacter(20f, -600f, 15f, 43001);
 					player.发送副本复活剩余次数();
 					ConcurrentDictionary<int, NpcClass> concurrentDictionary = MapClass.GetnpcTemplate(43001);
 					if (concurrentDictionary != null)

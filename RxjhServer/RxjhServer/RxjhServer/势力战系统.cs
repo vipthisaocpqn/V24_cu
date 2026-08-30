@@ -229,7 +229,7 @@ public class 势力战系统
 					}
 					else
 					{
-						player.移动(520f, 0f, 15f, 801);
+						player.MoveCharacter(520f, 0f, 15f, 801);
 					}
 					break;
 				case 2:
@@ -240,7 +240,7 @@ public class 势力战系统
 					}
 					else
 					{
-						player.移动(-565f, 0f, 15f, 801);
+						player.MoveCharacter(-565f, 0f, 15f, 801);
 					}
 					break;
 				}
@@ -297,11 +297,11 @@ public class 势力战系统
 			}
 			if (World.CoMoThiTruongTienBacDungChungKhong == 1 && World.HienTaiCoPhaiKenhTienTeKhong == 0)
 			{
-				player.移动(10f, 10f, 15f, 1201);
+				player.MoveCharacter(10f, 10f, 15f, 1201);
 			}
 			else
 			{
-				player.移动(499f, 2215f, 15f, 101);
+				player.MoveCharacter(499f, 2215f, 15f, 101);
 			}
 			if (!player.PlayerDeath)
 			{
@@ -357,12 +357,12 @@ public class 势力战系统
 			if (player.Player_Zx == 1)
 			{
 				World.势力战正派参战人数++;
-				player.移动(545f, 0f, 15f, 801);
+			player.MoveCharacter(545f, 0f, 15f, 801);
 			}
 			else
 			{
 				World.势力战邪派参战人数++;
-				player.移动(-565f, 0f, 15f, 801);
+			player.MoveCharacter(-565f, 0f, 15f, 801);
 			}
 			if (!World.EventTop.TryGetValue(player.UserName, out value))
 			{

@@ -169,7 +169,7 @@ public class 大乱斗系统 : IDisposable
 		{
 			if (value.NhanVatToaDo_BanDo == 2351)
 			{
-				value.移动(170f, 1805f, 15f, 101);
+				value.MoveCharacter(170f, 1805f, 15f, 101);
 				value.SetPvpMode(0);
 			}
 		}

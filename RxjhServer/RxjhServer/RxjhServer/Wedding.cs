@@ -325,18 +325,18 @@ public class Wedding : IDisposable
 			}
 			if (FLD_MAP == 9201)
 			{
-				_groom.移动(-59f, 53f, 15f, 9201);
-				_bride.移动(-48f, -104f, 15f, 9201);
+				_groom.MoveCharacter(-59f, 53f, 15f, 9201);
+				_bride.MoveCharacter(-48f, -104f, 15f, 9201);
 			}
 			else if (FLD_MAP == 9101)
 			{
-				_groom.移动(5f, -170f, 15f, 9101);
-				_bride.移动(-5f, 137f, 15f, 9101);
+				_groom.MoveCharacter(5f, -170f, 15f, 9101);
+				_bride.MoveCharacter(-5f, 137f, 15f, 9101);
 			}
 			else if (FLD_MAP == 9001)
 			{
-				_groom.移动(-10f, 33f, 15f, 9001);
-				_bride.移动(10f, -101f, 15f, 9001);
+				_groom.MoveCharacter(-10f, 33f, 15f, 9001);
+				_bride.MoveCharacter(10f, -101f, 15f, 9001);
 			}
 			int num2 = 100;
 			if (FLD_MAP == 9001 || FLD_MAP == 9101)
@@ -1132,7 +1132,7 @@ public class Wedding : IDisposable
 			{
 				if (value2.NhanVatToaDo_BanDo == FLD_MAP)
 				{
-					value2.移动(524f, 1830f, 15f, 101);
+					value2.MoveCharacter(524f, 1830f, 15f, 101);
 				}
 			}
 		}

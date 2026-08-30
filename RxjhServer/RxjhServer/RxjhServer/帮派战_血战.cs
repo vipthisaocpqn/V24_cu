@@ -105,7 +105,7 @@ public class 帮派战_血战
 			{
 				foreach (Players value3 in 帮战主方.申请人物列表.Values)
 				{
-					value3.移动(787f, -787f, 15f, 7101);
+					value3.MoveCharacter(787f, -787f, 15f, 7101);
 					value3.SendGuildWarStartPrompt(0, 0);
 				}
 			}
@@ -113,7 +113,7 @@ public class 帮派战_血战
 			{
 				foreach (Players value4 in 帮战客方.申请人物列表.Values)
 				{
-					value4.移动(-787f, 787f, 15f, 7101);
+					value4.MoveCharacter(-787f, 787f, 15f, 7101);
 					value4.SendGuildWarStartPrompt(0, 0);
 				}
 			}
@@ -203,7 +203,7 @@ public class 帮派战_血战
 							value.SendSystemMessage("其中一方的帮主退出地图，帮战强制结束。", 9, "系统提示");
 						}
 						value.SendGuildWarStartPrompt(12, 3);
-						value.移动(0f, 0f, 15f, 1201);
+					value.MoveCharacter(0f, 0f, 15f, 1201);
 					}
 				}
 				using (new Lock(帮战客方.申请人物列表, "帮战客方.申请人物列表"))
@@ -223,7 +223,7 @@ public class 帮派战_血战
 							value2.SendSystemMessage("其中一方的帮主退出地图，帮战强制结束。", 9, "系统提示");
 						}
 						value2.SendGuildWarStartPrompt(12, 3);
-						value2.移动(0f, 0f, 15f, 1201);
+					value2.MoveCharacter(0f, 0f, 15f, 1201);
 					}
 				}
 			}
@@ -246,7 +246,7 @@ public class 帮派战_血战
 							value3.SendSystemMessage("其中一方的帮主退出地图，帮战强制结束。", 9, "系统提示");
 						}
 						value3.SendGuildWarStartPrompt(12, 3);
-						value3.移动(0f, 0f, 15f, 1201);
+					value3.MoveCharacter(0f, 0f, 15f, 1201);
 					}
 				}
 				using (new Lock(帮战客方.申请人物列表, "帮战客方.申请人物列表"))
@@ -269,7 +269,7 @@ public class 帮派战_血战
 							value4.SendSystemMessage("其中一方的帮主退出地图，帮战强制结束。", 9, "系统提示");
 						}
 						value4.SendGuildWarStartPrompt(12, 3);
-						value4.移动(0f, 0f, 15f, 1201);
+					value4.MoveCharacter(0f, 0f, 15f, 1201);
 					}
 				}
 			}
@@ -295,7 +295,7 @@ public class 帮派战_血战
 							value5.SendSystemMessage("其中一方的帮主退出地图，帮战强制结束。", 9, "系统提示");
 						}
 						value5.SendGuildWarStartPrompt(12, 3);
-						value5.移动(0f, 0f, 15f, 1201);
+					value5.MoveCharacter(0f, 0f, 15f, 1201);
 					}
 				}
 				using (new Lock(帮战客方.申请人物列表, "帮战客方.申请人物列表"))
@@ -318,7 +318,7 @@ public class 帮派战_血战
 							value6.SendSystemMessage("其中一方的帮主退出地图，帮战强制结束。", 9, "系统提示");
 						}
 						value6.SendGuildWarStartPrompt(12, 3);
-						value6.移动(0f, 0f, 15f, 1201);
+					value6.MoveCharacter(0f, 0f, 15f, 1201);
 					}
 				}
 			}
