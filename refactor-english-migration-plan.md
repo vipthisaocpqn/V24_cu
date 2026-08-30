@@ -5919,3 +5919,9 @@ Exit criteria:
 - Scope: added Vietnamese-documented `UpdateDiscipleMentorState` and `UpdateMasterMentorState` bridges and migrated 20 callers.
 - Compatibility: preserved mentor member indexes, update ordering, Chinese implementations and wrapper compatibility; no SQL/schema, protocol command, packet payload/opcode or Lua changes.
 - Verification: audited no-argument and integer signatures, caller count, recursion, overload/collision risks and paired Debug|x86 builds.
+
+### GS gathered-item and mentor-prompt caller canonicalization I
+
+- Scope: migrated 20 callers: 18 item-gathering calls to `HandleGatheredItem` and 2 residual mentor prompts to `SendMentorPrompt`.
+- Compatibility: preserved item IDs, quantities, global IDs, attribute byte arrays, mentor IDs/names and all existing packet/data behavior; no SQL/schema, protocol command, opcode or Lua changes.
+- Verification: audited argument mapping, caller count, wrapper direction, recursion, overload/collision risks and paired Debug|x86 builds.

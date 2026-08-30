@@ -2757,3 +2757,4 @@ GS party and skill-mana caller canonicalization II: migrated 20 residual callers
 GS spirit-orb packet caller canonicalization I: added SendSpiritOrbPacket and migrated 20 callers; preserved packet values and paired GS/LS Debug|x86 builds passed.
 GS mentor-prompt caller canonicalization I: added SendMentorPrompt and migrated 20 callers; preserved prompt data and paired GS/LS Debug|x86 builds passed.
 GS mentor-system state caller canonicalization I: added two documented English bridges and migrated 20 callers; paired GS/LS Debug|x86 builds passed.
+GS gathered-item and mentor-prompt caller canonicalization I: migrated 20 callers (18 item, 2 mentor); preserved data values and paired GS/LS Debug|x86 builds passed.

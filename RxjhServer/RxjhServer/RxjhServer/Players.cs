@@ -10856,58 +10856,58 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				switch (fLD_PID)
 				{
 				case 15269:
-					采到物品(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000795), TuiOTrangBi[num].物品属性);
+					HandleGatheredItem(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000795), TuiOTrangBi[num].物品属性);
 					break;
 				case 15270:
-					采到物品(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000796), TuiOTrangBi[num].物品属性);
+					HandleGatheredItem(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000796), TuiOTrangBi[num].物品属性);
 					break;
 				case 15271:
-					采到物品(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000797), TuiOTrangBi[num].物品属性);
+					HandleGatheredItem(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000797), TuiOTrangBi[num].物品属性);
 					break;
 				case 15278:
-					采到物品(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000798), TuiOTrangBi[num].物品属性);
+					HandleGatheredItem(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000798), TuiOTrangBi[num].物品属性);
 					break;
 				case 15279:
-					采到物品(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000799), TuiOTrangBi[num].物品属性);
+					HandleGatheredItem(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000799), TuiOTrangBi[num].物品属性);
 					break;
 				case 15280:
-					采到物品(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000800), TuiOTrangBi[num].物品属性);
+					HandleGatheredItem(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000800), TuiOTrangBi[num].物品属性);
 					break;
 				case 15281:
-					采到物品(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000801), TuiOTrangBi[num].物品属性);
+					HandleGatheredItem(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000801), TuiOTrangBi[num].物品属性);
 					break;
 				case 15282:
-					采到物品(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000802), TuiOTrangBi[num].物品属性);
+					HandleGatheredItem(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000802), TuiOTrangBi[num].物品属性);
 					break;
 				case 15283:
-					采到物品(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000803), TuiOTrangBi[num].物品属性);
+					HandleGatheredItem(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000803), TuiOTrangBi[num].物品属性);
 					break;
 				case 15284:
-					采到物品(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000804), TuiOTrangBi[num].物品属性);
+					HandleGatheredItem(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000804), TuiOTrangBi[num].物品属性);
 					break;
 				case 15285:
-					采到物品(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000807), TuiOTrangBi[num].物品属性);
+					HandleGatheredItem(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000807), TuiOTrangBi[num].物品属性);
 					break;
 				case 15286:
-					采到物品(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000808), TuiOTrangBi[num].物品属性);
+					HandleGatheredItem(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000808), TuiOTrangBi[num].物品属性);
 					break;
 				case 15287:
-					采到物品(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000809), TuiOTrangBi[num].物品属性);
+					HandleGatheredItem(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000809), TuiOTrangBi[num].物品属性);
 					break;
 				case 15288:
-					采到物品(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000810), TuiOTrangBi[num].物品属性);
+					HandleGatheredItem(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000810), TuiOTrangBi[num].物品属性);
 					break;
 				case 15289:
-					采到物品(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000811), TuiOTrangBi[num].物品属性);
+					HandleGatheredItem(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000811), TuiOTrangBi[num].物品属性);
 					break;
 				case 15290:
-					采到物品(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000812), TuiOTrangBi[num].物品属性);
+					HandleGatheredItem(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000812), TuiOTrangBi[num].物品属性);
 					break;
 				case 15291:
-					采到物品(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000813), TuiOTrangBi[num].物品属性);
+					HandleGatheredItem(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000813), TuiOTrangBi[num].物品属性);
 					break;
 				case 15292:
-					采到物品(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000814), TuiOTrangBi[num].物品属性);
+					HandleGatheredItem(num, BitConverter.GetBytes(1), bytes, BitConverter.GetBytes(1000000814), TuiOTrangBi[num].物品属性);
 					break;
 				case 15272:
 				case 15273:
@@ -76997,11 +76997,11 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 					base.FLD_SuDoTamThoi = text;
 					players.FLD_SuDoTamThoi = base.UserName;
 					SendMentorPrompt(513, text);
-					players.师徒提示(513, base.UserName);
+					players.SendMentorPrompt(513, base.UserName);
 				}
 				else
 				{
-					师徒提示(41, text);
+					SendMentorPrompt(41, text);
 				}
 				break;
 			}
