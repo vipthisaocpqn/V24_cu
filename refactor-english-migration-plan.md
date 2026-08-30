@@ -6081,3 +6081,8 @@ Exit criteria:
 - Scope: added three documented English bridges and migrated 20 callers for job compatibility, equipment position validation and Four Gods change prompts.
 - Compatibility: preserved item IDs, equipment positions, prompt IDs, packet payload/opcodes, Chinese wrappers, SQL/schema, inter-server commands and Lua exports.
 - Verification: audited signatures, overload/collision risk, wrapper direction, residue and recursion; paired GS/LS Debug|x86 builds passed.
+### GS combat support packet canonicalization I
+
+- Scope: added three documented English bridges and migrated 27 callers for doctor group support, poison packets and completed attack calculations.
+- Compatibility: preserved healing/damage/HP/item-position values, packet payloads/opcodes, Chinese wrappers, SQL/schema, inter-server commands and Lua exports.
+- Verification: audited parameter order, wrapper direction, recursion and collision residue; paired GS/LS Debug|x86 builds passed.

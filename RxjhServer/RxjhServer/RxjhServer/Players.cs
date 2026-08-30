@@ -42789,7 +42789,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					num16 = xNG.Next(1, 5);
 				}
-				攻击计算完成(this, 目标人物ID, 0, (int)num16, 攻击类型, value.xxjh_HP, 0);
+				CompleteAttackCalculation(this, 目标人物ID, 0, (int)num16, 攻击类型, value.xxjh_HP, 0);
 				return;
 			}
 			if (base.Player_Job == 1)
@@ -43419,7 +43419,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				num29 += (double)base.FLD_TrangBi_Them_SatThuong;
 			}
-			攻击计算完成(this, 目标人物ID, 0, (int)num29, num12, value.xxjh_HP, 0);
+			CompleteAttackCalculation(this, 目标人物ID, 0, (int)num29, num12, value.xxjh_HP, 0);
 		}
 		catch (Exception ex)
 		{
@@ -43766,7 +43766,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					{
 						num45 = 1.0;
 					}
-					攻击计算完成(this, 目标人物ID, 0, (int)num45, 攻击类型, 0, num34);
+					CompleteAttackCalculation(this, 目标人物ID, 0, (int)num45, 攻击类型, 0, num34);
 					return;
 				}
 				if (base.Player_Job == 2)
@@ -44577,7 +44577,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					num75 += (double)base.FLD_TrangBi_Them_SatThuong;
 				}
-				攻击计算完成(this, 目标人物ID, 0, (int)num75, num42, 0, num34);
+				CompleteAttackCalculation(this, 目标人物ID, 0, (int)num75, num42, 0, num34);
 			}
 		}
 		catch (Exception ex)
@@ -44729,7 +44729,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					num11 = xNG.Next(1, 5);
 				}
-				攻击计算完成(this, 人物ID, 武功ID, (int)num11, 0, npcTemp.xxjh_HP, 0);
+				CompleteAttackCalculation(this, 人物ID, 武功ID, (int)num11, 0, npcTemp.xxjh_HP, 0);
 				return;
 			}
 			num = 5;
@@ -45309,7 +45309,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				num34 += (double)base.FLD_TrangBi_Them_SatThuong;
 			}
-			攻击计算完成(this, 人物ID, 武功ID, (int)num34, 0, npcTemp.xxjh_HP, 0);
+				CompleteAttackCalculation(this, 人物ID, 武功ID, (int)num34, 0, npcTemp.xxjh_HP, 0);
 		}
 		catch
 		{
@@ -46791,7 +46791,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				num77 += (double)base.FLD_TrangBi_Them_SatThuong;
 			}
-			攻击计算完成(this, 人物ID, 武功ID, (int)num77, 0, 0, num37);
+					CompleteAttackCalculation(this, 人物ID, 武功ID, (int)num77, 0, 0, num37);
 		}
 		catch (Exception ex)
 		{
@@ -46953,7 +46953,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						UpdateHealthManaSp();
 					}
 				}
-				发送医生群体辅助数据(人物ID, value58, 0, 401301, value3);
+				SendDoctorGroupSupportData(人物ID, value58, 0, 401301, value3);
 			}
 			else
 			{
@@ -46996,7 +46996,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						UpdateHealthManaSp();
 					}
 				}
-				发送医生群体辅助数据(人物ID, value34, 0, 401302, value3);
+				SendDoctorGroupSupportData(人物ID, value34, 0, 401302, value3);
 			}
 			else
 			{
@@ -47071,7 +47071,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						UpdateHealthManaSp();
 					}
 				}
-				发送医生群体辅助数据(人物ID, value49, 0, 401202, value3);
+				SendDoctorGroupSupportData(人物ID, value49, 0, 401202, value3);
 			}
 			else
 			{
@@ -47118,7 +47118,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						UpdateHealthManaSp();
 					}
 				}
-				发送医生群体辅助数据(人物ID, value13, 0, 401203, value3);
+				SendDoctorGroupSupportData(人物ID, value13, 0, 401203, value3);
 			}
 			else
 			{
@@ -47215,7 +47215,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						value67.UpdateSkillsAndStatus();
 					}
 				}
-				发送医生群体辅助数据(人物ID, value25, 0, 武功ID, value3);
+				SendDoctorGroupSupportData(人物ID, value25, 0, 武功ID, value3);
 			}
 			else
 			{
@@ -47280,7 +47280,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						value68.UpdateSkillsAndStatus();
 					}
 				}
-				发送医生群体辅助数据(人物ID, value43, 0, 武功ID, value3);
+				SendDoctorGroupSupportData(人物ID, value43, 0, 武功ID, value3);
 			}
 			else
 			{
@@ -47358,7 +47358,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						value69.UpdateHealthManaSp();
 					}
 				}
-				发送医生群体辅助数据(人物ID, value16, 0, 武功ID, value3);
+				SendDoctorGroupSupportData(人物ID, value16, 0, 武功ID, value3);
 			}
 			else
 			{
@@ -47419,7 +47419,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						value70.UpdateSkillsAndStatus();
 					}
 				}
-				发送医生群体辅助数据(人物ID, value19, 0, 武功ID, value3);
+				SendDoctorGroupSupportData(人物ID, value19, 0, 武功ID, value3);
 			}
 			else
 			{
@@ -47484,7 +47484,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					value71.FLD_NhanVat_ThemPhanTram_NeTranh += num35;
 					value71.UpdateSkillsAndStatus();
 				}
-				发送医生群体辅助数据(人物ID, value52, 0, 武功ID, value3);
+				SendDoctorGroupSupportData(人物ID, value52, 0, 武功ID, value3);
 			}
 			else
 			{
@@ -48239,7 +48239,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				if (value2.FLD_TYPE >= 5)
 				{
-					攻击计算完成(this, value.FLD_INDEX, 武功ID, value.xxjh_HP + 100, 0, value.xxjh_HP, 0);
+					CompleteAttackCalculation(this, value.FLD_INDEX, 武功ID, value.xxjh_HP + 100, 0, value.xxjh_HP, 0);
 					return;
 				}
 				int num = 判断拳师连击(武功ID);
@@ -48284,7 +48284,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					武功连击记数器 = 0;
 					new LoaiVoCong();
 					LoaiVoCong 武功 = LienHoanCuaVoCongMoi[0];
-					攻击计算完成(this, 人物ID, 武功ID, 0, 0, value.xxjh_HP, 0);
+					CompleteAttackCalculation(this, 人物ID, 武功ID, 0, 0, value.xxjh_HP, 0);
 					new Thread(new ThreadWithState(this, 武功, value, 人物ID, num).ThreadProc).Start();
 					return;
 				}
@@ -64735,22 +64735,22 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			case 1000000717:
 				TrangThaiDocBungPhat = 0.01;
 				SuDungVatPham(num2, num3, 1);
-				爆毒数据包(num3);
+					SendPoisonPacket(num3);
 				return;
 			case 1000000718:
 				TrangThaiDocBungPhat = 0.012;
 				SuDungVatPham(num2, num3, 1);
-				爆毒数据包(num3);
+					SendPoisonPacket(num3);
 				return;
 			case 1000000719:
 				TrangThaiDocBungPhat = 0.014;
 				SuDungVatPham(num2, num3, 1);
-				爆毒数据包(num3);
+					SendPoisonPacket(num3);
 				return;
 			case 1000000720:
 				TrangThaiDocBungPhat = 0.016;
 				SuDungVatPham(num2, num3, 1);
-				爆毒数据包(num3);
+					SendPoisonPacket(num3);
 				return;
 			case 1000000815:
 				if (!TrangThaiBatThuong.ContainsKey(13))
@@ -65506,27 +65506,27 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			case 1000000959:
 				TrangThaiDocBungPhat = 0.018;
 				xeduceItemAttributeQuantity(num3, 1);
-				爆毒数据包(num3);
+					SendPoisonPacket(num3);
 				return;
 			case 1000000960:
 				TrangThaiDocBungPhat = 0.019;
 				xeduceItemAttributeQuantity(num3, 1);
-				爆毒数据包(num3);
+					SendPoisonPacket(num3);
 				return;
 			case 1000000961:
 				TrangThaiDocBungPhat = 0.02;
 				xeduceItemAttributeQuantity(num3, 1);
-				爆毒数据包(num3);
+					SendPoisonPacket(num3);
 				return;
 			case 1000000962:
 				TrangThaiDocBungPhat = 0.021;
 				xeduceItemAttributeQuantity(num3, 1);
-				爆毒数据包(num3);
+					SendPoisonPacket(num3);
 				return;
 			case 1000000963:
 				TrangThaiDocBungPhat = 0.022;
 				xeduceItemAttributeQuantity(num3, 1);
-				爆毒数据包(num3);
+					SendPoisonPacket(num3);
 				return;
 			case 1000001176:
 			case 1000001177:
@@ -84688,6 +84688,15 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
     // Nghiệp vụ: gửi packet kết quả tấn công nhân vật, giữ nguyên dữ liệu sát thương và opcode.
     public void SendPlayerAttackData(Players player, int targetPlayerId, int skillId, int damage, int attackType, int remainingHealth, int barrierAbsorb, int petDamage) => 发送攻击人物数据(player, targetPlayerId, skillId, damage, attackType, remainingHealth, barrierAbsorb, petDamage);
+
+    // Nghiệp vụ: gửi dữ liệu hồi phục và hỗ trợ nhóm của kỹ năng bác sĩ.
+    public void SendDoctorGroupSupportData(int playerId, 组队Class party, int recoveredHealth, int skillId, LoaiVoCong skill) => 发送医生群体辅助数据(playerId, party, recoveredHealth, skillId, skill);
+
+    // Nghiệp vụ: tạo và gửi packet kích hoạt hiệu ứng độc tại vị trí vật phẩm/kỹ năng.
+    public void SendPoisonPacket(int itemPosition) => 爆毒数据包(itemPosition);
+
+    // Nghiệp vụ: gửi kết quả tính toán sát thương sau khi đòn đánh hoàn tất.
+    public void CompleteAttackCalculation(Players player, int targetId, int skillId, int damage, int attackType, int remainingHealth, int barrierAbsorb) => 攻击计算完成(player, targetId, skillId, damage, attackType, remainingHealth, barrierAbsorb);
 
     // Nghiệp vụ: trừ MP theo chi phí kỹ năng trước khi thực hiện phép hoặc võ công.
     public void ConsumeManaForSkill(double mana) => 魔法使用(mana);
