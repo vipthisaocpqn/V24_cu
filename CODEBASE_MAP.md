@@ -1217,6 +1217,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed 20 private backing identifiers in `HcItimesClass`, `LoaiTrangThaiThemMoi` and `LoaiTrangThaiBatThuong`.
 - Preserved public item/status methods, Chinese wrappers, packet data shape and timer contracts.
 
+# Batch 2026-08-31: LoginServer socket/session state
+
+- Renamed internal connection, buffer, disposal and private helper identifiers in `NetState`, `WGSockClient` and `SockClient`.
+- Preserved public send/framing APIs, Chinese wrapper `发送`, callbacks and wire protocol.
+
 # Batch 2026-08-31: GS status-effect parameter normalization
 
 - Normalized status-effect parameters across three status classes.

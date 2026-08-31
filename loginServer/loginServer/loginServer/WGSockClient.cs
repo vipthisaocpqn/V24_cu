@@ -9,11 +9,11 @@ namespace loginServer
 	{
 		public Socket clientSocket;
 
-		private RemoveWGClientDelegate removeGatewayClient;
+		private RemoveWGClientDelegate removeGatewayClientCallback;
 
-		private byte[] receiveBuffer;
+		private byte[] incomingBuffer;
 
-		private bool isDisposed;
+		private bool disposed;
 
 		public IPAddress IP
 		{
@@ -21,7 +21,7 @@ namespace loginServer
 			{
 				try
 				{
-					return isDisposed ? null : ((IPEndPoint)clientSocket.RemoteEndPoint).Address;
+					return disposed ? null : ((IPEndPoint)clientSocket.RemoteEndPoint).Address;
 				}
 				catch
 				{
@@ -33,9 +33,9 @@ namespace loginServer
 
 		public WGSockClient(Socket acceptedSocket, RemoveWGClientDelegate removeClientCallback)
 		{
-			receiveBuffer = new byte[102400];
-			isDisposed = false;
-			removeGatewayClient = removeClientCallback;
+			incomingBuffer = new byte[102400];
+			disposed = false;
+			removeGatewayClientCallback = removeClientCallback;
 			clientSocket = acceptedSocket;
 		}
 
@@ -44,17 +44,17 @@ namespace loginServer
 	// Nghiệp vụ: giải phóng socket và trạng thái phiên GameServer.
 	public void Dispose()
 		{
-			if (!isDisposed)
+			if (!disposed)
 			{
-				isDisposed = true;
+				disposed = true;
 				if (clientSocket != null)
 				{
 					clientSocket.Close();
 				}
 				clientSocket = null;
-				if (removeGatewayClient != null)
+				if (removeGatewayClientCallback != null)
 				{
-					removeGatewayClient(this);
+					removeGatewayClientCallback(this);
 				}
 			}
 		}
@@ -66,7 +66,7 @@ namespace loginServer
 		{
 			try
 			{
-				if (isDisposed)
+				if (disposed)
 				{
 					return;
 				}
@@ -76,14 +76,14 @@ namespace loginServer
 					Dispose();
 					return;
 				}
-				byte[] responsePacket = ProcessDataReceived(receiveBuffer, receivedLength);
+				byte[] responsePacket = ProcessDataReceived(incomingBuffer, receivedLength);
 				if (responsePacket != null)
 				{
 					clientSocket.BeginSend(responsePacket, 0, responsePacket.Length, SocketFlags.None, OnSended, this);
 				}
 				else
 				{
-					clientSocket.BeginReceive(receiveBuffer, 0, receiveBuffer.Length, SocketFlags.None, OnReceiveData, this);
+					clientSocket.BeginReceive(incomingBuffer, 0, incomingBuffer.Length, SocketFlags.None, OnReceiveData, this);
 				}
 			}
 			catch (Exception ex)
@@ -100,10 +100,10 @@ namespace loginServer
 		{
 			try
 			{
-				if (!isDisposed)
+				if (!disposed)
 				{
 					clientSocket.EndSend(asyncResult);
-					clientSocket.BeginReceive((asyncResult.AsyncState as WGSockClient).receiveBuffer, 0, (asyncResult.AsyncState as WGSockClient).receiveBuffer.Length, SocketFlags.None, OnReceiveData, asyncResult.AsyncState);
+					clientSocket.BeginReceive((asyncResult.AsyncState as WGSockClient).incomingBuffer, 0, (asyncResult.AsyncState as WGSockClient).incomingBuffer.Length, SocketFlags.None, OnReceiveData, asyncResult.AsyncState);
 				}
 			}
 			catch
@@ -118,7 +118,7 @@ namespace loginServer
 		{
 			try
 			{
-				if (!isDisposed)
+				if (!disposed)
 				{
 					clientSocket.EndSend(asyncResult);
 				}
@@ -188,7 +188,7 @@ namespace loginServer
 		{
 			try
 			{
-				if (!isDisposed)
+				if (!disposed)
 				{
 					byte[] payloadCopy = new byte[payloadLength];
 					Buffer.BlockCopy(payloadBytes, 0, payloadCopy, 0, payloadLength);
@@ -206,7 +206,7 @@ namespace loginServer
 		{
 			try
 			{
-				if (!isDisposed)
+				if (!disposed)
 				{
 					byte[] payloadCopy = new byte[payloadLength];
 					Buffer.BlockCopy(payloadChars, 0, payloadCopy, 0, payloadLength);
@@ -224,11 +224,11 @@ namespace loginServer
 		{
 			try
 			{
-				if (!isDisposed)
+				if (!disposed)
 				{
 					byte[] payloadCopy = new byte[payloadLength];
 					Buffer.BlockCopy(payloadBytes, payloadOffset, payloadCopy, 0, payloadLength);
-					if (!isDisposed)
+					if (!disposed)
 					{
 						clientSocket.BeginSend(payloadCopy, 0, payloadLength, SocketFlags.None, OnSended2, this);
 					}
@@ -243,7 +243,7 @@ namespace loginServer
 	// Nghiệp vụ: khởi động nhận dữ liệu trên kết nối GameServer.
 	public void Start()
 		{
-			clientSocket.BeginReceive(receiveBuffer, 0, receiveBuffer.Length, SocketFlags.None, OnReceiveData, this);
+			clientSocket.BeginReceive(incomingBuffer, 0, incomingBuffer.Length, SocketFlags.None, OnReceiveData, this);
 		}
 	}
 }

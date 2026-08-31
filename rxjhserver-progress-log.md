@@ -3385,6 +3385,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Audit hướng gọi: English public -> English core; Chinese wrapper -> English public; không recursion.
 - GS và LoginServer `Debug|x86` build thành công.
 
+## Batch 2026-08-31: LoginServer socket/session state
+
+- Chuẩn hóa identifier nội bộ của `NetState`, `WGSockClient`, `SockClient`.
+- Giữ nguyên Send/framing API, wrapper `发送`, callback và wire protocol.
+- Audit residue/protected surface và build hai server thành công.
+
 ## Batch 2026-08-31: GS item-sale and item-attribute model state
 
 - Chuẩn hóa 22 private backing fields trong `ItemSellClass` và `Itimesx`.

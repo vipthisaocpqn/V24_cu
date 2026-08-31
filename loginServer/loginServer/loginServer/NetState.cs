@@ -16,7 +16,7 @@ namespace loginServer
 			89, 152
 		};
 
-		private IPAddress remoteAddress;
+		private IPAddress remoteAddressValue;
 
 		public int WorldId;
 
@@ -24,11 +24,11 @@ namespace loginServer
 
 		public Player Player;
 
-		private ClientInfo connectionInfo;
+		private ClientInfo connectionInfoValue;
 
-		private bool isRunning;
+		private bool networkRunning;
 
-		private string connectionDescription;
+		private string connectionDescriptionValue;
 
 		// Nghiệp vụ: mã world dùng để định tuyến kết nối client.
 		public int WorldIdentifier { get => WorldId; set => WorldId = value; }
@@ -43,32 +43,32 @@ namespace loginServer
 		// Nghiệp vụ: khóa mã hóa hiện tại của phiên client.
 		public byte[] CurrentSessionKey { get => sessionKey; set => sessionKey = value; }
 		// Nghiệp vụ: địa chỉ mạng của client đang kết nối.
-		public IPAddress RemoteAddress { get => remoteAddress; }
+		public IPAddress RemoteAddress { get => remoteAddressValue; }
 		// Nghiệp vụ: mô tả chuỗi địa chỉ dùng trong log kết nối.
-		public string ConnectionDescription => connectionDescription;
+		public string ConnectionDescription => connectionDescriptionValue;
 		// Nghiệp vụ: trạng thái socket đang chạy hay đã dừng.
-		public bool IsRunning => isRunning;
+		public bool IsRunning => networkRunning;
 		// Nghiệp vụ: thông tin client native gắn với socket.
-		public ClientInfo ConnectionInfo => connectionInfo;
+		public ClientInfo ConnectionInfo => connectionInfoValue;
 		// Nghiệp vụ: khóa định danh kết nối native của client.
-		public IntPtr? ConnectionId => connectionInfo?.ConnId;
+		public IntPtr? ConnectionId => connectionInfoValue?.ConnId;
 
-		public bool Running => isRunning;
+		public bool Running => networkRunning;
 
 		public override string ToString()
 		{
-			return connectionDescription;
+			return connectionDescriptionValue;
 		}
 
 	// Nghiệp vụ: gắn mã world vào trạng thái kết nối client hiện tại.
 	// Đăng ký world vào bảng định tuyến kết nối client.
-	public void AddWorldId(int worldId)
+	public void AddWorldId(int targetWorldId)
 		{
 			try
 			{
-				if (!World.ConnectLst.TryGetValue(worldId, out var _))
+				if (!World.ConnectLst.TryGetValue(targetWorldId, out var _))
 				{
-					World.ConnectLst.Add(worldId, this);
+					World.ConnectLst.Add(targetWorldId, this);
 				}
 			}
 			catch
@@ -90,10 +90,10 @@ namespace loginServer
 		}
 
 	// Nghiệp vụ: chuyển địa chỉ IPv4 sang số để quản lý kết nối.
-	private static long IpToInt(string remoteIp)
+	private static long IpToInt(string remoteIpAddress)
 		{
 			char[] addressSeparator = new char[1] { '.' };
-			string[] addressParts = remoteIp.Split(addressSeparator);
+			string[] addressParts = remoteIpAddress.Split(addressSeparator);
 			return (long.Parse(addressParts[0]) << 24) | (long.Parse(addressParts[1]) << 16) | (long.Parse(addressParts[2]) << 8) | long.Parse(addressParts[3]);
 		}
 
@@ -101,18 +101,18 @@ namespace loginServer
 		public NetState(ClientInfo clientInfo)
 		{
 			clientInfo.NetworkState = this;
-			connectionInfo = clientInfo;
+			connectionInfoValue = clientInfo;
 			lastActivityTime = DateTime.Now;
-			isRunning = false;
+			networkRunning = false;
 			try
 			{
-				remoteAddress = new IPAddress((uint)IPAddress.HostToNetworkOrder((int)IpToInt(clientInfo.ClientIpAddress)));
-				connectionDescription = clientInfo.ClientIpAddress;
+				remoteAddressValue = new IPAddress((uint)IPAddress.HostToNetworkOrder((int)IpToInt(clientInfo.ClientIpAddress)));
+				connectionDescriptionValue = clientInfo.ClientIpAddress;
 			}
 			catch
 			{
-				remoteAddress = IPAddress.None;
-				connectionDescription = "(error)";
+				remoteAddressValue = IPAddress.None;
+				connectionDescriptionValue = "(error)";
 			}
 			WorldId = clientInfo.WorldIdentifier;
 			Player = new Player(this);
@@ -130,16 +130,16 @@ namespace loginServer
 		}
 
 	// Nghiệp vụ: kiểm tra world đã có trạng thái mạng đăng ký hay chưa.
-		private bool InList(int worldId)
+		private bool InList(int targetWorldId)
 		{
 			NetState registeredState;
-			return World.ConnectLst.TryGetValue(worldId, out registeredState);
+			return World.ConnectLst.TryGetValue(targetWorldId, out registeredState);
 		}
 
 	// Nghiệp vụ: khởi động xử lý trạng thái mạng của client.
 	public void StartNetworkProcessing()
 		{
-			isRunning = true;
+			networkRunning = true;
 		}
 
 		// wrapper tương thích cho caller legacy khởi động NetState.
@@ -160,7 +160,7 @@ namespace loginServer
 
 		// wrapper tương thích cho caller legacy thêm world.
 		// wrapper tương thích cho API thêm world ID legacy.
-		public void addWorldIdd(int worldId) => AddWorldId(worldId);
+		public void addWorldIdd(int targetWorldId) => AddWorldId(targetWorldId);
 
 		// wrapper tương thích cho caller legacy xóa world.
 		// wrapper tương thích cho API xóa world ID legacy.
@@ -177,7 +177,7 @@ namespace loginServer
 			{
 				fixed (byte* payloadPointer = payloadBytes)
 				{
-					connectionInfo.ListenerServer.Send(connectionInfo.NativeConnectionId, (IntPtr)payloadPointer, payloadBytes.Length);
+					connectionInfoValue.ListenerServer.Send(connectionInfoValue.NativeConnectionId, (IntPtr)payloadPointer, payloadBytes.Length);
 				}
 			}
 			catch (Exception ex)
@@ -231,10 +231,10 @@ namespace loginServer
 			{
 				if (!World.m_Disposed.Contains(this))
 				{
-					connectionInfo.ListenerServer.Disconnect(connectionInfo.NativeConnectionId);
+					connectionInfoValue.ListenerServer.Disconnect(connectionInfoValue.NativeConnectionId);
 					World.m_Disposed.Enqueue(this);
-					remoteAddress = null;
-					isRunning = false;
+					remoteAddressValue = null;
+					networkRunning = false;
 				}
 			}
 			catch (Exception ex)

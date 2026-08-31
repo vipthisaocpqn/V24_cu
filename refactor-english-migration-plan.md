@@ -7877,6 +7877,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Normalized effect amount/player parameters in status implementations and wrappers.
 - Substring audit restored protected identifiers; paired builds passed.
 
+## Batch 2026-08-31: LoginServer socket/session state
+
+- Refactored internal socket/session identifiers across three LoginServer transport classes.
+- Residue, caller, overload and protected protocol audit passed; paired builds passed.
+
 ## Batch 2026-08-31: GS PVP and boss-siege lifecycle state
 
 - Refactored 20 private timer/player/event-state identifiers.

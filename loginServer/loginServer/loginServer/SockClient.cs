@@ -9,31 +9,31 @@ namespace loginServer
 {
 	public class SockClient : IDisposable
 	{
-		private SevConnClass connectionSession;
+		private SevConnClass connectionSessionValue;
 
-		private ServerInfo serverInfo;
+		private ServerInfo serverInfoValue;
 
 		// Nghiệp vụ: đánh dấu socket LoginServer-GS đã được giải phóng.
-		private bool isDisposed;
+		private bool disposed;
 
 		// Nghiệp vụ: lưu mã game server của kết nối liên server.
-		private string serverId;
+		private string serverIdValue;
 
-		private int maxOnlinePlayers;
+		private int maximumOnlinePlayers;
 
 		// Nghiệp vụ: theo dõi kết nối đã bắt đầu xử lý dữ liệu hay chưa.
-		private bool isRunning;
+		private bool networkRunning;
 
 		// Nghiệp vụ: truy cập thông tin native/server gắn với socket.
 		public ServerInfo _ServerInfo
 		{
 			get
 			{
-				return serverInfo;
+				return serverInfoValue;
 			}
 			set
 			{
-				serverInfo = value;
+				serverInfoValue = value;
 			}
 		}
 
@@ -42,11 +42,11 @@ namespace loginServer
 		{
 			get
 			{
-				return serverId;
+				return serverIdValue;
 			}
 			set
 			{
-				serverId = value;
+				serverIdValue = value;
 			}
 		}
 
@@ -67,33 +67,33 @@ namespace loginServer
 		public int 当前在线 => CurrentOnlinePlayers;
 
 		// Nghiệp vụ: cho biết kết nối LoginServer-GS còn đang hoạt động.
-		public bool Running => isRunning;
+		public bool Running => networkRunning;
 
 		// Nghiệp vụ: thông tin cấu hình server game đang kết nối.
-		public ServerInfo ConnectedServerInfo { get => serverInfo; set => serverInfo = value; }
+		public ServerInfo ConnectedServerInfo { get => serverInfoValue; set => serverInfoValue = value; }
 		// Nghiệp vụ: giới hạn số người chơi tối đa của server game.
-		public int MaxOnlinePlayers { get => maxOnlinePlayers; set => maxOnlinePlayers = value; }
+		public int MaxOnlinePlayers { get => maximumOnlinePlayers; set => maximumOnlinePlayers = value; }
 		// Nghiệp vụ: số người chơi hiện đang online trên server game.
 		public int CurrentOnlinePlayers => World.CountOnlinePlayers(ServerId);
 		// Nghiệp vụ: trạng thái vòng đời kết nối LoginServer-GS.
 		public bool IsConnectionRunning => Running;
 		// Nghiệp vụ: phiên liên server gắn với server game này.
-		public SevConnClass ConnectionSession { get => connectionSession; set => connectionSession = value; }
+		public SevConnClass ConnectionSession { get => connectionSessionValue; set => connectionSessionValue = value; }
 		// Nghiệp vụ: trạng thái kết nối đã được giải phóng hay chưa.
-		public bool IsDisposed => isDisposed;
+		public bool IsDisposed => disposed;
 
 		// Nghiệp vụ: khởi tạo phiên socket và đăng ký server game vào LoginServer.
 		public SockClient(ServerInfo SI)
 		{
-			isDisposed = false;
-			isRunning = false;
+			disposed = false;
+			networkRunning = false;
 			SI.ConnectionClient = this;
-			serverInfo = SI;
+			serverInfoValue = SI;
 			using (new Lock(World.ServerLst, "ServerlistLock"))
 			{
-				if (!InList(serverInfo.NativeConnectionId))
+				if (!InList(serverInfoValue.NativeConnectionId))
 				{
-					World.ServerLst.Add(serverInfo.NativeConnectionId, this);
+					World.ServerLst.Add(serverInfoValue.NativeConnectionId, this);
 				}
 				else
 				{
@@ -103,10 +103,10 @@ namespace loginServer
 		}
 
 		// Nghiệp vụ: kiểm tra connection native đã tồn tại trong danh sách server.
-		private bool InList(IntPtr nativeConnectionId)
+		private bool InList(IntPtr nativeConnectionIdValue)
 		{
 			SockClient registeredClient;
-			return World.ServerLst.TryGetValue(nativeConnectionId, out registeredClient);
+			return World.ServerLst.TryGetValue(nativeConnectionIdValue, out registeredClient);
 		}
 
 		// Nghiệp vụ: đóng phiên kết nối game server và đồng bộ toàn bộ người chơi liên quan.
@@ -129,14 +129,14 @@ namespace loginServer
 		// Nghiệp vụ: giải phóng socket, listener và trạng thái phiên liên server.
 		public void Dispose()
 		{
-			if (!isDisposed)
+			if (!disposed)
 			{
-				isDisposed = true;
+				disposed = true;
 				try
 				{
-					serverInfo.ListenerServer.Disconnect(serverInfo.NativeConnectionId);
-					serverInfo.ConnectionClient = null;
-					serverInfo = null;
+					serverInfoValue.ListenerServer.Disconnect(serverInfoValue.NativeConnectionId);
+					serverInfoValue.ConnectionClient = null;
+					serverInfoValue = null;
 				}
 				catch
 				{
@@ -145,11 +145,11 @@ namespace loginServer
 		}
 
 		// Nghiệp vụ: xác định địa chỉ kết nối có thuộc game server hợp lệ hay không.
-		private bool IsFromGameServer(string ipAddress)
+		private bool IsFromGameServer(string serverIpAddress)
 		{
 			try
 			{
-				string[] addressParts = ipAddress.Split(':');
+				string[] addressParts = serverIpAddress.Split(':');
 				if (RxjhClass.IsEquals(addressParts[0], "127.0.0.1") || addressParts[0].Contains("192.168."))
 				{
 					return true;
@@ -678,23 +678,23 @@ namespace loginServer
 					commandCode = 22;
 					if (commandFields.Length == 8)
 					{
-						connectionSession = new SevConnClass();
-						connectionSession.Server = this;
-						connectionSession.UserId = commandFields[1];
-						connectionSession.ServerIdentifier = commandFields[3];
-						connectionSession.WorldIdentifier = commandFields[4];
-						connectionSession.BoundAccount = commandFields[5];
-						connectionSession.OfflineTraining = commandFields[6];
+						connectionSessionValue = new SevConnClass();
+						connectionSessionValue.Server = this;
+						connectionSessionValue.UserId = commandFields[1];
+						connectionSessionValue.ServerIdentifier = commandFields[3];
+						connectionSessionValue.WorldIdentifier = commandFields[4];
+						connectionSessionValue.BoundAccount = commandFields[5];
+						connectionSessionValue.OfflineTraining = commandFields[6];
 						if (World.Players.TryGetValue(commandFields[1], out var activeSession))
 						{
 							activeSession.BoundAccount = commandFields[5];
 							activeSession.OfflineTraining = commandFields[6];
 							activeSession.UserName = commandFields[7];
-							connectionSession.UserIp = activeSession.UserIp;
+							connectionSessionValue.UserIp = activeSession.UserIp;
 						}
 						else
 						{
-							connectionSession.UserIp = commandFields[2];
+							connectionSessionValue.UserIp = commandFields[2];
 						}
 						playerS loginAccount = World.QueryAccountPlayer(commandFields[1]);
 						if (loginAccount != null)
@@ -706,7 +706,7 @@ namespace loginServer
 							loginAccount.ServerId = commandFields[3];
 							loginAccount.WorldId = commandFields[4];
 						}
-						World.Connect.Enqueue(connectionSession);
+						World.Connect.Enqueue(connectionSessionValue);
 					}
 					Form1.WriteLine(3, "帐号验证收到：" + commandText);
 					break;
@@ -879,13 +879,13 @@ namespace loginServer
 
 		// Nghiệp vụ: đăng ký game server vừa kết nối và cập nhật giới hạn online.
 		// Nghiệp vụ: hoàn tất đăng ký kết nối GS và cập nhật giới hạn online.
-		public void HandleServerConnectionLogin(string serverId, string maxOnlineCount, string originalMessage)
+		public void HandleServerConnectionLogin(string serverIdValue, string maxOnlineCount, string originalMessage)
 		{
 			Form1.WriteLine(3, "帐号验证收到：" + originalMessage);
-			ServerId = serverId;
+			ServerId = serverIdValue;
 			MaxOnlinePlayers = int.Parse(maxOnlineCount);
 			World.DisconnectServer(ServerId);
-			Form1.WriteLine(3, "服务器连接成功   ID：" + serverId);
+			Form1.WriteLine(3, "服务器连接成功   ID：" + serverIdValue);
 		}
 
 		// Gửi chuỗi command LS-GS qua khung CC99 giữ nguyên protocol hiện tại.
@@ -915,7 +915,7 @@ namespace loginServer
 				Buffer.BlockCopy(payloadBytes, 0, framedPayload, 6, payloadLength);
 				fixed (byte* packetPointer = framedPayload)
 				{
-					serverInfo.ListenerServer.Send(serverInfo.NativeConnectionId, (IntPtr)packetPointer, framedPayload.Length);
+					serverInfoValue.ListenerServer.Send(serverInfoValue.NativeConnectionId, (IntPtr)packetPointer, framedPayload.Length);
 				}
 			}
 			catch (Exception ex)
@@ -934,7 +934,7 @@ namespace loginServer
 		// Nghiệp vụ: bắt đầu vòng xử lý nhận dữ liệu của kết nối GS.
 		public void StartConnectionProcessing()
 		{
-			isRunning = true;
+			networkRunning = true;
 		}
 
 		// wrapper tương thích cho caller legacy khởi động SockClient.
