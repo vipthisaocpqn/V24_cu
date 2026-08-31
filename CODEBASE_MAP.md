@@ -604,3 +604,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed the voice-queue target session and faction packet locals.
 - Preserved command fields, payload bytes, lengths and callback routing; paired builds passed.
+
+# Batch 2026-08-31: GS hand-off configuration and restriction locals
+
+- Renamed target-player, restricted-player and configuration-packet locals in GS callbacks.
+- Preserved item checks, config/command values, packet offset, restriction formulas and routing; paired builds passed.

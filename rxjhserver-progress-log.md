@@ -3391,6 +3391,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Đối chiếu đủ 15 vị trí field, delimiter, command `复查用户登陆`, GC và wrapper; payload không đổi.
 - GS và LoginServer `Debug|x86` build pass.
 
+### 2026-08-31 - GS hand-off configuration and restriction normalization
+
+- Chuẩn hóa `targetPlayer`, `restrictedPlayer`, `configurationPacket` trong callback GS.
+- Giữ nguyên item checks, config/command, packet offset, công thức hạn chế và routing.
+- GS và LoginServer `Debug|x86` build pass.
+
 ### 2026-08-31 - GS voice/faction callback normalization
 
 - Chuẩn hóa local target session của hàng đợi voice và faction payload.

@@ -535,28 +535,28 @@ public class Connect
 				break;
 			case "限制用户":
 			{
-				Players players = World.FindPlayerByWorldId(int.Parse(array[1]));
-				if (players != null)
+				Players restrictedPlayer = World.FindPlayerByWorldId(int.Parse(array[1]));
+				if (restrictedPlayer != null)
 				{
 					if (array[2] == "0")
 					{
-						players.LS_Giam_PhanTram_TyLeChiMang = (double)int.Parse(array[3]) * 0.01;
-						players.SendSystemMessage("你的暴率被降低了" + players.LS_Giam_PhanTram_TyLeChiMang * 100.0 + "%.....");
+						restrictedPlayer.LS_Giam_PhanTram_TyLeChiMang = (double)int.Parse(array[3]) * 0.01;
+						restrictedPlayer.SendSystemMessage("你的暴率被降低了" + restrictedPlayer.LS_Giam_PhanTram_TyLeChiMang * 100.0 + "%.....");
 					}
 					if (array[2] == "1")
 					{
-						players.LS_Giam_PhanTram_KinhNghiem = (double)int.Parse(array[3]) * 0.01;
-						players.SendSystemMessage("你的经验被降低了" + players.LS_Giam_PhanTram_KinhNghiem * 100.0 + "%.....");
+						restrictedPlayer.LS_Giam_PhanTram_KinhNghiem = (double)int.Parse(array[3]) * 0.01;
+						restrictedPlayer.SendSystemMessage("你的经验被降低了" + restrictedPlayer.LS_Giam_PhanTram_KinhNghiem * 100.0 + "%.....");
 					}
 					if (array[2] == "2")
 					{
-						players.LS_Giam_PhanTram_KyNang = (double)int.Parse(array[3]) * 0.01;
-						players.SendSystemMessage("你的历练被降低了" + players.LS_Giam_PhanTram_KyNang * 100.0 + "%.....");
+						restrictedPlayer.LS_Giam_PhanTram_KyNang = (double)int.Parse(array[3]) * 0.01;
+						restrictedPlayer.SendSystemMessage("你的历练被降低了" + restrictedPlayer.LS_Giam_PhanTram_KyNang * 100.0 + "%.....");
 					}
 					if (array[2] == "3")
 					{
-						players.LS_Giam_PhanTram_Gold = (double)int.Parse(array[3]) * 0.01;
-						players.SendSystemMessage("你的金钱被降低了" + players.LS_Giam_PhanTram_Gold * 100.0 + "%.....");
+						restrictedPlayer.LS_Giam_PhanTram_Gold = (double)int.Parse(array[3]) * 0.01;
+						restrictedPlayer.SendSystemMessage("你的金钱被降低了" + restrictedPlayer.LS_Giam_PhanTram_Gold * 100.0 + "%.....");
 					}
 				}
 				break;
@@ -589,25 +589,25 @@ public class Connect
 	// Nghiệp vụ: áp dụng cấu hình phiên khi nhân vật chuyển server.
 	public void ApplyServerSwitchConfiguration(string userId, string date)
 	{
-		Players players = World.FindPlayerByUserId(userId);
-		if (players != null)
+		Players targetPlayer = World.FindPlayerByUserId(userId);
+		if (targetPlayer != null)
 		{
-			if (players.QuickbarItems.Contains(1008000044))
+			if (targetPlayer.QuickbarItems.Contains(1008000044))
 			{
-				players.NhanVatThemToiDa_HP += 300;
+				targetPlayer.NhanVatThemToiDa_HP += 300;
 			}
-			if (players.QuickbarItems.Contains(1008000045))
+			if (targetPlayer.QuickbarItems.Contains(1008000045))
 			{
-				players.NhanVatThemToiDa_MP += 200;
+				targetPlayer.NhanVatThemToiDa_MP += 200;
 			}
-			if (!players.CoCapNhatCauHinhHayKhong)
+			if (!targetPlayer.CoCapNhatCauHinhHayKhong)
 			{
-				byte[] array = Converter.hexStringToByte(date);
-				Buffer.BlockCopy(BitConverter.GetBytes(players.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
-				players.UpdateServerSwitchConfiguration(array, array.Length);
+				byte[] configurationPacket = Converter.hexStringToByte(date);
+				Buffer.BlockCopy(BitConverter.GetBytes(targetPlayer.ID_ToanServerCuaNhanVat), 0, configurationPacket, 4, 2);
+				targetPlayer.UpdateServerSwitchConfiguration(configurationPacket, configurationPacket.Length);
 			}
-			players.CaiDatMayKhach = date;
-			players.UpdateHealthManaSp();
+			targetPlayer.CaiDatMayKhach = date;
+			targetPlayer.UpdateHealthManaSp();
 		}
 	}
 

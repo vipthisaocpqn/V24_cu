@@ -7268,3 +7268,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize voice queue target and faction payload local names.
 - Audit command fields, payload byte length and callback routing.
+
+## Batch 2026-08-31: GS hand-off configuration and restriction locals
+
+- Normalize target-player and packet locals in hand-off configuration/restriction callbacks.
+- Audit item checks, config values, packet offset, formulas and command routing.

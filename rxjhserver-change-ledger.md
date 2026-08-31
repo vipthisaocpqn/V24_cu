@@ -3659,6 +3659,7 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: migrated LoginServer logout transport locals to English roles; CC99 framing, length, payload offset, native ABI and Chinese wrappers unchanged, paired builds passed.
 2026-08-31: migrated LoginServer/GS login and hand-off routing locals to English roles; command fields, server IDs, overloads, wrappers and session behavior unchanged, paired builds passed.
 2026-08-31: migrated GS voice queue target and faction packet locals to English business names; command fields, payload bytes/lengths and callback routing unchanged, paired builds passed.
+2026-08-31: migrated GS hand-off configuration and restriction callback locals; item checks, config/command values, packet offset, formulas and routing unchanged, paired builds passed.
 2026-08-31: migrated GS duplicate-login callback session local to `duplicateSession`; LoginServer callback signature, command strings, kick flow and wrappers unchanged, paired builds passed.
 2026-08-31: migrated GS broadcast/global-announcement recipient locals to `connectedPlayer`; notice payload text, type IDs, wrappers and caller routing unchanged, paired builds passed.
 2026-08-31: migrated six GS broadcast notice template/style locals to English business names; configuration indexes, notice payloads, routing and wrappers unchanged, paired builds passed.
