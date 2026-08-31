@@ -424,6 +424,8 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 
 - Follow-up runtime error `Column 'FLD_NUMBEx' does not belong to table` exposed a second corruption layer in legacy SQL identifiers.
 - Restored affected identifiers against the clean GS reference and verified GS `bin\Debug\net461` rebuild plus eight-second process startup.
+
+- Follow-up `Invalid object name 'xXJH_WEB_SHOP_ITEM'` was corrected for item/main-menu/sub-menu objects using the clean reference names.
 - Summary: continued immediately into the next login/session batch by moving relog, exit, and LS kick dispatch onto English entry points while preserving the original Chinese implementations and packet bytes.
 - Evidence:
   - routed opcode `3` packet dispatch through `HandleExitGame(...)`

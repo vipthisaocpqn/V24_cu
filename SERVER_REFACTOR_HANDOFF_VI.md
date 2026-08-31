@@ -89,6 +89,8 @@ Kết quả đúng hiện tại là `0 Error(s)` và khoảng `134 Warning(s)`. 
 - These were corruption artifacts, not intentional schema changes; table/column meanings were restored to their existing database names.
 - Canonical `bin\Debug\net461` rebuild passed and GS stayed running for eight seconds after startup.
 
+- Follow-up startup error exposed three more corrupted web-shop object names; restored them to `RXJH_WEB_SHOP_ITEM`, `RXJH_WEB_SHOP_MAIN_MENU` and `RXJH_WEB_SHOP_SUB_MENU` from the clean reference.
+
 - Bulk replacement có thể sửa cả wrapper body, tên API dài chứa tên ngắn, static class call và log string.
 - `Players.cs` rất lớn; line number thay đổi thường xuyên. Luôn dùng `rg -n` lại trước khi sửa.
 - `NpcClass` không luôn kế thừa `PlayersBes`; không gọi bridge base một cách tổng quát nếu compiler chưa xác nhận.

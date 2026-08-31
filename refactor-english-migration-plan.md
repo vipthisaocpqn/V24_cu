@@ -8110,3 +8110,5 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Restored malformed legacy SQL identifiers by comparison with the clean GS reference source; no new names were invented and no schema was changed.
 - Verified the canonical GS executable rebuilt and stayed alive after startup.
+
+- Restored the three verified web-shop object names to the existing `RXJH_WEB_SHOP_*` database objects.

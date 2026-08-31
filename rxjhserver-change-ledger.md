@@ -2522,6 +2522,13 @@ Purpose: line-level audit trail for every meaningful planning, environment, and 
 - Safety: database schema and query intent preserved; no packet or API contract changed.
 - Verification: GS `Debug|AnyCPU` rebuilt with 0 errors and canonical executable stayed running for eight seconds.
 
+### REF-235
+
+- Scope: GS web-shop database object name restoration.
+- Change: restored `xXJH_WEB_SHOP_ITEM`, `xXJH_WEB_SHOP_MAIN_MENU`, and `xXJH_WEB_SHOP_SUB_MENU` to the verified `RXJH_WEB_SHOP_*` names.
+- Safety: existing database objects only; no schema, query behavior, packet, or API contract changed.
+- Verification: canonical GS rebuild passed and executable remained running after startup.
+
 - Date: 2026-08-29
 - Scope: GS expedition-team and dungeon lifecycle classes
 - Change type: English API migration

@@ -1448,3 +1448,5 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Cross-checked malformed identifier variants against the clean GS reference and restored price, return, number, reside, point and drop table names.
 - This correction addresses `Column 'FLD_NUMBEx' does not belong to table`; schema, database objects and query intent were preserved.
+
+- Web-shop object names were also restored from `xXJH_WEB_SHOP_*` to the verified `RXJH_WEB_SHOP_*` names; no object definition was changed.
