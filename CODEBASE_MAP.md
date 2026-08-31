@@ -363,3 +363,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Migrated traced `CounterSkillRecipe` state callers to `CounterSkillId` and `CounterSkillAmount`.
 - Preserved packet writers and the separate legacy `反制气功总类` type; paired GS/LS builds passed.
+
+# Batch 2026-08-31: compatibility-wrapper comment audit
+
+- Added Vietnamese business comments immediately above 20 Chinese compatibility properties across qigong and attack models.
+- Wrapper delegation, byte layout, packet/SQL surfaces and LoginServer contracts unchanged.

@@ -3621,3 +3621,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: migrated 13 GS event score callers to English canonical properties; ranking values and packet/SQL protected surfaces unchanged. Paired builds passed.
 
 2026-08-31: migrated safe `CounterSkillRecipe` callers to English canonical properties; packet writers and unrelated legacy type unchanged. Paired builds passed.
+2026-08-31: documented 20 qigong/attack Chinese compatibility wrappers with Vietnamese business comments; delegation and protected contracts unchanged.

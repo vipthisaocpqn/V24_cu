@@ -63,31 +63,35 @@ public class LoaiTanCong : IDisposable
         }
     }
 
-    // Chinese compatibility wrappers
+    // wrapper tương thích: giữ mã nhân vật theo API tiếng Trung cũ.
     public int 人物ID
     {
         get => CharacterId;
         set => CharacterId = value;
     }
 
+    // wrapper tương thích: giữ mã võ công theo API tiếng Trung cũ.
     public int 武功ID
     {
         get => SkillId;
         set => SkillId = value;
     }
 
+    // wrapper tương thích: giữ sức tấn công theo API tiếng Trung cũ.
     public int 攻击力
     {
         get => AttackPower;
         set => AttackPower = value;
     }
 
+    // wrapper tương thích: giữ loại tấn công theo API tiếng Trung cũ.
     public int 攻击类型
     {
         get => AttackType;
         set => AttackType = value;
     }
 
+    // wrapper tương thích: giữ danh sách đòn đánh nhóm theo API tiếng Trung cũ.
     public List<群攻击类> 群攻
     {
         get => GroupAttacks;

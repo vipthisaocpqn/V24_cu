@@ -74,37 +74,42 @@ public class 群攻击类
         }
     }
 
-    // Chinese compatibility wrappers
+    // wrapper tương thích: giữ sinh lực còn lại theo API tiếng Trung cũ.
     public int 剩余血量
     {
         get => xemainingHp;
         set => xemainingHp = value;
     }
 
+    // wrapper tương thích: giữ mã nhân vật theo API tiếng Trung cũ.
     public int 人物ID
     {
         get => CharacterId;
         set => CharacterId = value;
     }
 
+    // wrapper tương thích: giữ mã võ công theo API tiếng Trung cũ.
     public int 武功ID
     {
         get => SkillId;
         set => SkillId = value;
     }
 
+    // wrapper tương thích: giữ sức tấn công theo API tiếng Trung cũ.
     public int 攻击力
     {
         get => AttackPower;
         set => AttackPower = value;
     }
 
+    // wrapper tương thích: giữ loại tấn công theo API tiếng Trung cũ.
     public int 攻击类型
     {
         get => AttackType;
         set => AttackType = value;
     }
 
+    // wrapper tương thích: giữ tổng sinh lực theo API tiếng Trung cũ.
     public int 总血量
     {
         get => TotalHp;

@@ -32,19 +32,21 @@ public class LoaiKhiCong
         }
     }
 
-    // Chinese compatibility wrappers
+    // wrapper tương thích: giữ mã khí công theo API tiếng Trung cũ.
     public int 气功ID
     {
         get => SkillId;
         set => SkillId = value;
     }
 
+    // wrapper tương thích: giữ vùng dữ liệu byte khí công theo API tiếng Trung cũ.
     public byte[] 气功_byte
     {
         get => SkillDataBytes;
         set => SkillDataBytes = value;
     }
 
+    // wrapper tương thích: giữ lượng khí công theo API tiếng Trung cũ.
     public int 气功量
     {
         get => SkillAmount;

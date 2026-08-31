@@ -42,19 +42,21 @@ public class CounterSkillRecipe
         }
     }
 
-    // Chinese compatibility wrappers
+    // wrapper tương thích: giữ vùng dữ liệu phản chế theo API tiếng Trung cũ.
     public byte[] 反制气功_byte
     {
         get => DataBytes;
         set => DataBytes = value;
     }
 
+    // wrapper tương thích: giữ mã khí công phản chế theo API tiếng Trung cũ.
     public int 反制气功ID
     {
         get => CounterSkillId;
         set => CounterSkillId = value;
     }
 
+    // wrapper tương thích: giữ lượng khí công phản chế theo API tiếng Trung cũ.
     public int 反制气功量
     {
         get => CounterSkillAmount;

@@ -7028,3 +7028,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Migrated safe counter-skill calculation and state callers to English canonical properties.
 - Kept packet serialization and unrelated legacy types unchanged; paired builds passed.
+
+## Batch 2026-08-31: compatibility-wrapper comment audit
+
+- Documented 20 Chinese compatibility properties with Vietnamese business comments directly above each wrapper.
+- No runtime, protocol, SQL or Lua behavior changed; paired builds required before checkpoint.
