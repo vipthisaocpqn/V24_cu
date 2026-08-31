@@ -120,11 +120,11 @@ namespace loginServer
 		// Nghiệp vụ: thiết lập kết nối và cổng liên lạc với game server.
 		// Nghiệp vụ: thiết lập hoặc khởi động lại kết nối AT tới GameServer.
 		// Nghiệp vụ: thiết lập hoặc khởi động lại kết nối AT tới GameServer.
-		public void Setup(int port)
+		public void Setup(int serverPort)
 		{
 			try
 			{
-				IPEndPoint gameServerEndpoint = new IPEndPoint(IPAddress.Parse(World.GameServerIp), port);
+				IPEndPoint gameServerEndpoint = new IPEndPoint(IPAddress.Parse(World.GameServerIp), serverPort);
 				connectionSocket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
 				connectionSocket.UseOnlyOverlappedIO = true;
 				connectionSocket.LingerState.Enabled = false;
@@ -138,7 +138,7 @@ namespace loginServer
 		}
 
 		// wrapper tương thích cho API legacy khởi động kết nối AT.
-		public void Sestup(int port) => Setup(port);
+		public void Sestup(int serverPort) => Setup(serverPort);
 
 		// Tự động duy trì kết nối giữa LoginServer và dịch vụ máy chủ đích.
 		// Nghiệp vụ: tự động duy trì và khôi phục kết nối tới game server.

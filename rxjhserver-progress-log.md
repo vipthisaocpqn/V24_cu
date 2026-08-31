@@ -3390,6 +3390,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 2026-08-31: renamed private LoginServer AT socket `listenSocket` to `connectionSocket`; socket options, callbacks, endpoint, reconnect and transport behavior preserved; paired builds passed.
 2026-08-31: renamed LoginServer AT decrypt/timer callback parameters to `encryptedPacket`, `timerSource` and `elapsedEventArgs`; XOR, key indexing, timer registration and transport preserved; paired builds passed.
 2026-08-31: renamed LoginServer `AtServerConnect.Send` length parameter to `payloadLength`; native send length, packet bytes, callback and AT transport preserved; paired builds passed.
+2026-08-31: renamed LoginServer AT `Setup`/`Sestup` port parameters to `serverPort`; endpoint construction, retry forwarding, handshake payloads and transport preserved; paired builds passed.
 2026-08-31: renamed LoginServer private AT fields to `authenticationPort` and `connectionRetryTimer`; fixed remaining port log reference after compiler audit; paired GS/LS Debug|x86 builds passed.
 2026-08-31: renamed GS `NetState` encryption-loop and `SendPacket` framing locals; XOR order, key indexing, markers, offsets, lengths and send behavior preserved; paired builds passed.
 2026-08-31: renamed private GS `SendFullPakct` to `SendFullPacketFramedCore`, added Vietnamese business comment, and audited all three callers; wrappers, native send and framing preserved; paired builds passed.

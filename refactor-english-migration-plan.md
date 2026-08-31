@@ -7514,6 +7514,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Normalize the AT send payload-length parameter.
 - Audit native send length, packet bytes, callback and transport behavior.
 
+## Batch 2026-08-31: LoginServer AT setup port parameters
+
+- Normalize setup and compatibility-wrapper port parameter names.
+- Audit endpoint construction, retry forwarding, handshake payloads and transport.
+
 ## Batch 2026-08-31: LoginServer AT retry state
 
 - Normalize private AT port and retry-timer state.

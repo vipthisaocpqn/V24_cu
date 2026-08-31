@@ -850,6 +850,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed the canonical AT send length parameter from `packetLength` to `payloadLength`.
 - Preserved native send length, packet bytes, callback and AT transport behavior.
 
+# Batch 2026-08-31: LoginServer AT setup port parameters
+
+- Renamed `Setup` and compatibility `Sestup` port parameters to `serverPort`.
+- Preserved endpoint construction, retry forwarding, handshake payloads and AT transport.
+
 # Batch 2026-08-31: LoginServer AT retry state
 
 - Renamed private AT fields `atPort` and `automaticConnectionTimer` to `authenticationPort` and `connectionRetryTimer`.
