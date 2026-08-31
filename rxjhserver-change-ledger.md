@@ -3752,4 +3752,5 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: renamed GS hex conversion loop index to `hexByteIndex`; no protocol or payload behavior change; paired builds passed.
 2026-08-31: renamed GS player cleanup/parser locals to descriptive English names; no protocol, logout or synchronization change; paired builds passed.
 2026-08-31: renamed GS duplicate-login local to `duplicateServerId`; no protocol or routing change; paired builds passed.
+2026-08-31: renamed LoginServer `NetState` packet locals; opcode bytes, offsets, length and dispatch behavior unchanged; paired builds passed.
 2026-08-31: removed LoginServer dispatcher alias `array`; canonical `commandFields` is now used across all branches without protocol or payload changes; paired builds passed.

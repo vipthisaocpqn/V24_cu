@@ -7660,6 +7660,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Chuẩn hóa parse result server ID thành `duplicateServerId`.
 - Giữ nguyên duplicate-session routing và mapping command LoginServer; hai build pass.
 
+## Batch 2026-08-31: LoginServer packet opcode locals
+
+- Chuẩn hóa locals `ProcessReceivedPacket` thành `receivedPacket`, `payloadLength`, `opcodeBytes`.
+- Giữ nguyên opcode read, packet length, dispatch payload và protocol client; hai build pass.
+
 ## Batch 2026-08-31: LoginServer session/config loop indices
 
 - Chuẩn hóa loop indices cấu hình và database row thành `regionIndex`/`rowIndex`.

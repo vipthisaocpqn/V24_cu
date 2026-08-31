@@ -190,7 +190,7 @@ namespace loginServer
 	// Nghiệp vụ: phân tích packet nhận được và chuyển vào bộ xử lý đăng nhập.
 	public void ProcessReceivedPacket(byte[] packetBytes, int packetLength)
 	{
-		byte[] packetData = packetBytes; int payloadLength = packetLength;
+		byte[] receivedPacket = packetBytes; int payloadLength = packetLength;
 			try
 			{
 				packconn++;
@@ -198,18 +198,18 @@ namespace loginServer
 				{
 					packconn = 0;
 				}
-				byte[] array = new byte[4];
-				Buffer.BlockCopy(packetData, 0, array, 0, 2);
-				switch (BitConverter.ToInt32(array, 0))
+				byte[] opcodeBytes = new byte[4];
+				Buffer.BlockCopy(receivedPacket, 0, opcodeBytes, 0, 2);
+				switch (BitConverter.ToInt32(opcodeBytes, 0))
 				{
 				case 32768:
 				case 32778:
 				case 32780:
 				case 32790:
-					Player.ManagePacket(packetData, payloadLength);
+					Player.ManagePacket(receivedPacket, payloadLength);
 					break;
 				default:
-					Player.ManagePacket(packetData, payloadLength);
+					Player.ManagePacket(receivedPacket, payloadLength);
 					break;
 				}
 			}
