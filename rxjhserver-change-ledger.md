@@ -3599,3 +3599,5 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: audited 22 LoginServer session/protocol Chinese entry points; all are one-way compatibility delegates over English implementations. Packet/reflection protected names unchanged; paired GS/LS Debug|x86 passed.
 
 2026-08-31: renamed 20+ GS local item/recipe identifiers to English in `Players.cs` and `SendItem.cs`; public wrappers, packet/SQL/protocol protected surfaces unchanged. Paired GS/LS Debug|x86 passed.
+
+2026-08-31: renamed 20+ local Chinese identifier occurrences in GS inventory/item/recipe flows across `Players.cs` and `PlayersBes.cs`; public, packet, SQL and wrapper surfaces unchanged. Paired builds passed.

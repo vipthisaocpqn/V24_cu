@@ -3385,6 +3385,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Audit hướng gọi: English public -> English core; Chinese wrapper -> English public; không recursion.
 - GS và LoginServer `Debug|x86` build thành công.
 
+# 2026-08-31 - GS local inventory identifier batch
+
+- Đổi hơn 20 occurrence biến cục bộ Chinese sang English trong `Players.cs` và `PlayersBes.cs`.
+- Phạm vi: thêm/kiểm tra vật phẩm, sách kỹ năng, recipe và Tianji-stone; public API, wrapper, packet, SQL/schema giữ nguyên.
+- Audit scope/caller/recursion/collision và build GS/LoginServer `Debug|x86` đều đạt.
+
 # 2026-08-31 - GS local identifier batch
 
 - Đổi hơn 20 biến cục bộ Chinese sang English trong luồng thêm/kiểm tra vật phẩm, cấp sách kỹ năng và recipe.

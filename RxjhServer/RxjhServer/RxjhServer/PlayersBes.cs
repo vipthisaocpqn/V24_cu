@@ -17165,10 +17165,10 @@ public class PlayersBes : 气功属性
 
 	public void 天机石AddItem(byte[] itemGlobalId, byte[] itemId, int itemPosition, byte[] quantity, byte[] itemAttributes)
 	{
-		byte[] 物品全局ID = itemGlobalId; byte[] 物品ID = itemId; int 位置 = itemPosition; byte[] 数量 = quantity; byte[] 物品属性 = itemAttributes;
+		byte[] itemGlobalIdBytes = itemGlobalId; byte[] itemIdBytes = itemId; int inventorySlot = itemPosition; byte[] itemQuantityBytes = quantity; byte[] itemAttributeBytes = itemAttributes;
 		try
 		{
-			if (!World.Itme.TryGetValue(BitConverter.ToInt32(物品ID, 0), out var value))
+			if (!World.Itme.TryGetValue(BitConverter.ToInt32(itemIdBytes, 0), out var value))
 			{
 				return;
 			}
@@ -17177,33 +17177,33 @@ public class PlayersBes : 气功属性
 			if (value.FLD_SIDE != 0)
 			{
 				byte[] array3 = new byte[4];
-				Buffer.BlockCopy(物品属性, 0, array3, 0, 4);
-				LoaiVatPham 物品类2 = GetCharacterItemType(BitConverter.ToInt32(物品ID, 0), BitConverter.ToInt32(array3, 0));
-				if (BitConverter.ToInt32(物品ID, 0) == 1008000044 || BitConverter.ToInt32(物品ID, 0) == 1008000045)
+				Buffer.BlockCopy(itemAttributeBytes, 0, array3, 0, 4);
+				LoaiVatPham characterItem = GetCharacterItemType(BitConverter.ToInt32(itemIdBytes, 0), BitConverter.ToInt32(array3, 0));
+				if (BitConverter.ToInt32(itemIdBytes, 0) == 1008000044 || BitConverter.ToInt32(itemIdBytes, 0) == 1008000045)
 				{
-					物品全局ID = BitConverter.GetBytes(xxjhClass.GetDBItmeId());
-					数量 = BitConverter.GetBytes(BitConverter.ToInt32(数量, 0));
+					itemGlobalIdBytes = BitConverter.GetBytes(xxjhClass.GetDBItmeId());
+					itemQuantityBytes = BitConverter.GetBytes(BitConverter.ToInt32(itemQuantityBytes, 0));
 				}
-				else if (物品类2 != null)
+				else if (characterItem != null)
 				{
-					位置 = 物品类2.物品位置;
-					物品全局ID = 物品类2.物品全局ID;
-					数量 = BitConverter.GetBytes(BitConverter.ToInt32(物品类2.物品数量, 0) + BitConverter.ToInt32(数量, 0));
+					inventorySlot = characterItem.物品位置;
+					itemGlobalIdBytes = characterItem.物品全局ID;
+					itemQuantityBytes = BitConverter.GetBytes(BitConverter.ToInt32(characterItem.物品数量, 0) + BitConverter.ToInt32(itemQuantityBytes, 0));
 				}
 			}
 			else
 			{
-				数量 = BitConverter.GetBytes(1);
+				itemQuantityBytes = BitConverter.GetBytes(1);
 			}
-			Buffer.BlockCopy(物品全局ID, 0, array2, 0, 8);
-			Buffer.BlockCopy(物品ID, 0, array2, 8, 4);
-			Buffer.BlockCopy(数量, 0, array2, 12, 4);
-			Buffer.BlockCopy(物品属性, 0, array2, 16, 物品属性.Length);
-			Buffer.BlockCopy(BitConverter.GetBytes(位置), 0, array, 40, 2);
+			Buffer.BlockCopy(itemGlobalIdBytes, 0, array2, 0, 8);
+			Buffer.BlockCopy(itemIdBytes, 0, array2, 8, 4);
+			Buffer.BlockCopy(itemQuantityBytes, 0, array2, 12, 4);
+			Buffer.BlockCopy(itemAttributeBytes, 0, array2, 16, itemAttributeBytes.Length);
+			Buffer.BlockCopy(BitConverter.GetBytes(inventorySlot), 0, array, 40, 2);
 			Buffer.BlockCopy(array2, 0, array, 14, 12);
 			Buffer.BlockCopy(array2, 12, array, 30, 4);
-			Buffer.BlockCopy(array2, 16, array, 46, 物品属性.Length);
-			TuiOTrangBi[位置].物品_byte = array2;
+			Buffer.BlockCopy(array2, 16, array, 46, itemAttributeBytes.Length);
+			TuiOTrangBi[inventorySlot].物品_byte = array2;
 			Buffer.BlockCopy(BitConverter.GetBytes(ID_ToanServerCuaNhanVat), 0, array, 4, 2);
 			if (Client != null)
 			{
@@ -17212,7 +17212,7 @@ public class PlayersBes : 气功属性
 		}
 		catch (Exception ex)
 		{
-			Form1.WriteLine(1, "天机石增加物品出错[" + Userid + "][" + UserName + "]位置[" + 位置 + "]数量[" + BitConverter.ToInt32(数量, 0) + "]" + ex.Message);
+			Form1.WriteLine(1, "天机石增加物品出错[" + Userid + "][" + UserName + "]位置[" + inventorySlot + "]数量[" + BitConverter.ToInt32(itemQuantityBytes, 0) + "]" + ex.Message);
 		}
 	}
 
