@@ -195,7 +195,7 @@ namespace loginServer
 			return (long.Parse(addressParts[0]) << 24) | (long.Parse(addressParts[1]) << 16) | (long.Parse(addressParts[2]) << 8) | long.Parse(addressParts[3]);
 		}
 
-		private HandleResult OnAccept(IntPtr connId, IntPtr pClient)
+		private HandleResult OnAccept(IntPtr connId, IntPtr clientHandle)
 		{
 			int acceptStep = 0;
 			try
@@ -302,7 +302,7 @@ namespace loginServer
 			return HandleResult.Ok;
 		}
 
-		private HandleResult OnPointerDataReceive(IntPtr connId, IntPtr pData, int packetLength)
+		private HandleResult OnPointerDataReceive(IntPtr connId, IntPtr nativeBufferPointer, int packetLength)
 		{
 			int payloadLength = packetLength;
 			try
@@ -313,7 +313,7 @@ namespace loginServer
 					return HandleResult.Error;
 				}
 				byte[] packetBuffer = new byte[payloadLength];
-				Marshal.Copy(pData, packetBuffer, 0, payloadLength);
+				Marshal.Copy(nativeBufferPointer, packetBuffer, 0, payloadLength);
 				clientInfo.NetworkState.ProcessReceivedPacket(packetBuffer, payloadLength);
 				return HandleResult.Ok;
 			}

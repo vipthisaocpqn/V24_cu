@@ -7549,6 +7549,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Normalize the AT sender buffer parameter.
 - Audit native byte count, callback dispatch and transport behavior.
 
+## Batch 2026-08-31: LoginServer native listener callback parameters
+
+- Normalize native listener callback handle and buffer parameter names.
+- Audit delegate types, native copy, connection IDs and packet lengths.
+
 ## Batch 2026-08-31: LoginServer world ID allocation locals
 
 - Normalize world-ID allocation helper locals.

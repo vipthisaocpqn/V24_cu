@@ -885,6 +885,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed `AtServerConnect.Send` buffer parameter from `packetData` to `payloadBytes`.
 - Preserved native byte count, callback dispatch and AT transport behavior.
 
+# Batch 2026-08-31: LoginServer native listener callback parameters
+
+- Renamed native callback parameters `pClient` and `pData` to `clientHandle` and `nativeBufferPointer`.
+- Preserved callback delegate types, native memory copy, connection IDs and packet lengths.
+
 # Batch 2026-08-31: LoginServer world ID allocation locals
 
 - Normalized `WorldIdd` locals to `hasFallbackWorldId`, `registeredState`, `candidateWorldId` and `fallbackWorldId`.

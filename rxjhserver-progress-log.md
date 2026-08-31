@@ -3390,6 +3390,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 2026-08-31: renamed private LoginServer AT socket `listenSocket` to `connectionSocket`; socket options, callbacks, endpoint, reconnect and transport behavior preserved; paired builds passed.
 2026-08-31: normalized LoginServer listener helper parameters and IPv4 locals to English names; disconnect logging, callback registration and conversion behavior preserved; paired builds passed.
 2026-08-31: renamed LoginServer `AtServerConnect.Send` buffer parameter to `payloadBytes`; native byte count, callback dispatch and AT transport preserved; paired builds passed.
+2026-08-31: renamed LoginServer listener native callback parameters to `clientHandle` and `nativeBufferPointer`; delegate types, native copy, IDs and packet lengths preserved; paired builds passed.
 2026-08-31: renamed LoginServer AT decrypt/timer callback parameters to `encryptedPacket`, `timerSource` and `elapsedEventArgs`; XOR, key indexing, timer registration and transport preserved; paired builds passed.
 2026-08-31: renamed LoginServer `AtServerConnect.Send` length parameter to `payloadLength`; native send length, packet bytes, callback and AT transport preserved; paired builds passed.
 2026-08-31: renamed LoginServer AT `Setup`/`Sestup` port parameters to `serverPort`; endpoint construction, retry forwarding, handshake payloads and transport preserved; paired builds passed.
