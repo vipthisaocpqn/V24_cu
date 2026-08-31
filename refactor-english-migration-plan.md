@@ -7544,6 +7544,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Normalize private listener helper connection and IPv4 parameter names.
 - Audit disconnect logging, callback registration and IPv4 conversion behavior.
 
+## Batch 2026-08-31: LoginServer AT payload parameter
+
+- Normalize the AT sender buffer parameter.
+- Audit native byte count, callback dispatch and transport behavior.
+
 ## Batch 2026-08-31: LoginServer world ID allocation locals
 
 - Normalize world-ID allocation helper locals.

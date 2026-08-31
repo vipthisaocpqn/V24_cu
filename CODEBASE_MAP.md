@@ -880,6 +880,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Normalized private listener helper parameters to `connectionId`, `listenSocketHandle`, `remoteIp` and `addressSeparator`.
 - Preserved disconnect logging, listener callback registration and IPv4 conversion behavior.
 
+# Batch 2026-08-31: LoginServer AT payload parameter
+
+- Renamed `AtServerConnect.Send` buffer parameter from `packetData` to `payloadBytes`.
+- Preserved native byte count, callback dispatch and AT transport behavior.
+
 # Batch 2026-08-31: LoginServer world ID allocation locals
 
 - Normalized `WorldIdd` locals to `hasFallbackWorldId`, `registeredState`, `candidateWorldId` and `fallbackWorldId`.

@@ -100,11 +100,11 @@ namespace loginServer
 
 	// Gửi payload byte tới máy chủ xác thực qua socket hiện tại.
 	// Nghiệp vụ: gửi packet đã mã hóa từ LoginServer tới GameServer.
-		public virtual void Send(byte[] packetData, int payloadLength)
+		public virtual void Send(byte[] payloadBytes, int payloadLength)
 		{
 			try
 			{
-				connectionSocket.BeginSend(packetData, 0, payloadLength, SocketFlags.None, OnSendCompleted, this);
+				connectionSocket.BeginSend(payloadBytes, 0, payloadLength, SocketFlags.None, OnSendCompleted, this);
 			}
 			catch (SocketException ex)
 			{
