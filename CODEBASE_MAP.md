@@ -1431,3 +1431,9 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Dispatch `7194`/`7195` -> personal-shop query handlers; response opcodes `50200`, `6428`, `12316`, `5660` and existing `Write2`/`Write4` layouts are protected.
 - Personal-shop response helpers use opcodes `2588`, `3100` and `3868`; all `Write2`/`Write4`/`Write8`, `SendPacket` arguments, offsets and client-facing literals are protected during identifier refactor.
 - Safe refactor boundary: private handler/helper names and semantic locals may be renamed only after every direct caller is enumerated; dispatch opcode values and packet construction must remain byte-for-byte equivalent.
+
+# Runtime audit 2026-08-31: GS startup resource manifest
+
+- `Form1.InitializeComponent()` required `xxjhServer.Form1.resources`; the project previously emitted a mismatched logical resource name and GS exited before listener startup.
+- Project-only fix aligned the root namespace and `Form1.resx` logical name, while removing the unsupported net461 preserialized resource package configuration.
+- Verified x86 Debug rebuild and process smoke test; packet dispatch and protocol constants were unchanged.

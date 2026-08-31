@@ -8093,3 +8093,9 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Mapped dispatch opcodes `6402`, `7179`, `7181`, `7194` and `7195` and their handler offsets before any rename.
 - Protected request offsets `10`, `11`, `13`, `14`, `22`, `29`, `31`, response opcodes `793`, `2588`, `3100`, `3868`, `12316`, `50200`, `6428`, `5660`, and all packet write ordering.
 - Next code batch may rename only private methods/semantic locals after direct-caller and overload audit; it must not alter packet values or protected fields.
+
+## Runtime fix 2026-08-31: GS startup resource manifest
+
+- Corrected SDK resource naming for `Form1.resx` in the GS project so the WinForms startup path resolves `xxjhServer.Form1.resources`.
+- Removed the unsupported net461 preserialized-resource configuration; no gameplay or protocol code changed.
+- Rebuilt x86 Debug and confirmed the GS process stayed alive during a six-second startup smoke test.

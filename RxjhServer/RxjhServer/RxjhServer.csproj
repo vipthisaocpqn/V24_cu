@@ -2,7 +2,6 @@
   <PropertyGroup>
     <AssemblyName>RxjhServer</AssemblyName>
     <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
-    <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
     <OutputType>WinExe</OutputType>
     <UseWindowsForms>True</UseWindowsForms>
     <TargetFramework>net461</TargetFramework>
@@ -15,12 +14,11 @@
   </PropertyGroup>
   <PropertyGroup>
     <ApplicationIcon>app.ico</ApplicationIcon>
-    <RootNamespace />
+    <RootNamespace>xxjhServer</RootNamespace>
     <AnalysisLevel>none</AnalysisLevel>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="KeraLua" Version="1.4.6" />
-    <PackageReference Include="System.Resources.Extensions" Version="8.0.0" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System.Data" />
@@ -47,6 +45,9 @@
     <EmbeddedResource Update="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="RxjhServer\Form1.resx">
+      <LogicalName>xxjhServer.Form1.resources</LogicalName>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>

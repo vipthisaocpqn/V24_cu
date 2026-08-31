@@ -407,6 +407,12 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 - Mapped item-combination and personal-shop dispatch handlers before refactor: `6402`, `7179`, `7181`, `7194`, `7195`.
 - Recorded protected request offsets and response packet opcodes in `CODEBASE_MAP.md`; no packet bytes or protocol constants changed.
 - The personal-shop workflow is selected as the next implementation candidate once direct callers and private helper overloads are fully enumerated.
+
+## 2026-08-31 - GS startup resource fix
+
+- Diagnosed GS startup exit as `MissingManifestResourceException` in `Form1.InitializeComponent()`.
+- Corrected project root namespace/resource logical name and removed unsupported net461 preserialized resource configuration.
+- GS x86 Debug rebuild passed and six-second process smoke test stayed alive; no packet or gameplay code changed.
 - Summary: continued immediately into the next login/session batch by moving relog, exit, and LS kick dispatch onto English entry points while preserving the original Chinese implementations and packet bytes.
 - Evidence:
   - routed opcode `3` packet dispatch through `HandleExitGame(...)`
