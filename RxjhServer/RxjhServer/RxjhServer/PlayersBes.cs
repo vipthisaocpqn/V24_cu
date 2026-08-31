@@ -9289,7 +9289,7 @@ public class PlayersBes : 气功属性
 			_NhanVatToaDo_X = float.Parse(dBToDataTable.Rows[0]["FLD_X"].ToString()) + (float)xNG.Next(-15, 15);
 			_NhanVatToaDo_Y = float.Parse(dBToDataTable.Rows[0]["FLD_Y"].ToString()) + (float)xNG.Next(-15, 15);
 			_NhanVatToaDo_Z = float.Parse(dBToDataTable.Rows[0]["FLD_Z"].ToString());
-			PhienBanDuLieuTrangBi = (int)dBToDataTable.Rows[0]["FLD_ZBVEx"];
+			PhienBanDuLieuTrangBi = (int)dBToDataTable.Rows[0]["FLD_ZBVER"];
 			_NhanVatToaDo_BanDo = (int)dBToDataTable.Rows[0]["FLD_MENOW"];
 			if ((_GioiTinhCuaNhanVat < 1 || _GioiTinhCuaNhanVat > 2) && Client != null)
 			{
@@ -9305,7 +9305,7 @@ public class PlayersBes : 气功属性
 			FLD_TinhNhan_MucDoTinhYeu = (int)dBToDataTable.Rows[0]["FLD_QlDu"];
 			KhacChuTrenNhan = dBToDataTable.Rows[0]["FLD_LOVE_WORD"].ToString();
 			DemNguocHuyQuanHe = (int)dBToDataTable.Rows[0]["FLD_MARITAL_STATUS"];
-			DaKetHonHayChua = (int)dBToDataTable.Rows[0]["FLD_MAxxIED"];
+			DaKetHonHayChua = (int)dBToDataTable.Rows[0]["FLD_MARRIED"];
 			DiemVoCongThangThien = (int)dBToDataTable.Rows[0]["FLD_升天武功点"];
 			升天历练数 = (int)dBToDataTable.Rows[0]["FLD_升天历练"];
 			_FLD_NgayKyNiemKetHon = (DateTime)dBToDataTable.Rows[0]["FLD_JH_DATE"];
@@ -10349,7 +10349,7 @@ public class PlayersBes : 气功属性
 				Client.Dispose();
 			}
 			byte[] array48 = (byte[])userPublicWarehouse.Rows[0]["FLD_ITEM"];
-			PhienBanDuLieuKhoLuuChung = (int)userPublicWarehouse.Rows[0]["FLD_ZBVEx"];
+			PhienBanDuLieuKhoLuuChung = (int)userPublicWarehouse.Rows[0]["FLD_ZBVER"];
 			try
 			{
 				SoTienTrongKhoLuuChung = long.Parse(userPublicWarehouse.Rows[0]["FLD_MONEY"].ToString());

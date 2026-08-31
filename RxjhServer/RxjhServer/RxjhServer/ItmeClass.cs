@@ -76,7 +76,7 @@ public class ItmeClass
 
 	private int _FLD_DEAL_LOCK;
 
-	private int _FLD_HEAD_WEAx;
+	private int _FLD_HEAD_WEAR;
 
 	private int _FLD_UP_LEVEL;
 
@@ -534,15 +534,15 @@ public class ItmeClass
 		}
 	}
 
-	public int FLD_HEAD_WEAx
+	public int FLD_HEAD_WEAR
 	{
 		get
 		{
-			return _FLD_HEAD_WEAx;
+			return _FLD_HEAD_WEAR;
 		}
 		set
 		{
-			_FLD_HEAD_WEAx = value;
+			_FLD_HEAD_WEAR = value;
 		}
 	}
 

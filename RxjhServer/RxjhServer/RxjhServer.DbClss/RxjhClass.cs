@@ -1693,7 +1693,7 @@ public class xxjhClass
 	// Nghiệp vụ: hủy liên kết quan hệ đôi lứa của nhân vật.
 	public static void RemoveCoupleRelation(string playerName)
 	{
-		DBA.ExeSqlCommand(string.Format("UPDATE  TBL_XWWL_Char  SET  FLD_QlNAME='{1}',FLD_QlDu={2},FLD_LOVE_WORD='{3}',FLD_MARITAL_STATUS={4},FLD_MAxxIED={5}  WHERE  FLD_NAME='{0}'", playerName, string.Empty, 0, string.Empty, 0, 0));
+		DBA.ExeSqlCommand(string.Format("UPDATE  TBL_XWWL_Char  SET  FLD_QlNAME='{1}',FLD_QlDu={2},FLD_LOVE_WORD='{3}',FLD_MARITAL_STATUS={4},FLD_MARRIED={5}  WHERE  FLD_NAME='{0}'", playerName, string.Empty, 0, string.Empty, 0, 0));
 	}
 
 	// Nghiệp vụ: tạo thư mới gửi từ một nhân vật đến nhân vật khác.

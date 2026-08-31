@@ -37784,7 +37784,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						Buffer.BlockCopy(bytes6, 0, array2, 151, 2);
 						byte[] dst3 = array2;
 						Buffer.BlockCopy(bytes7, 0, dst3, 153, 2);
-						int num = (int)dBToDataTable.Rows[i]["FLD_ZBVEx"];
+						int num = (int)dBToDataTable.Rows[i]["FLD_ZBVER"];
 						int num2 = 203;
 						int num3 = BitConverter.ToInt32(bytes5, 0);
 						if ((num3 == 12 && 人物模板类2.性别 != 1) || (num3 == 13 && 人物模板类2.性别 != 2))
@@ -58026,10 +58026,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		{
 			Form1.WriteLine(0, "Players_查累充数");
 		}
-		string sqlCommand = "select FLD_LCJx from [TBL_ACCOUNT] where FLD_ID=@Userid";
+		string sqlCommand = "select FLD_LCJR from [TBL_ACCOUNT] where FLD_ID=@Userid";
 		SqlParameter[] prams = new SqlParameter[1] { SqlDBA.MakeInParam("@Userid", SqlDbType.VarChar, 30, base.Userid) };
 		DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, prams, "rxjhaccount");
-		base.NapTichLuy = (int)dBToDataTable.Rows[0]["FLD_LCJx"];
+		base.NapTichLuy = (int)dBToDataTable.Rows[0]["FLD_LCJR"];
 		dBToDataTable.Dispose();
 	}
 
@@ -70641,9 +70641,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					if (TuiOTrangBi[i].FLD_强化数量 == 0 && TuiOTrangBi[i].Get物品ID == value.FLD_PID && value.回收字段.Contains("一键回收"))
 					{
 						xemoveItem(i, 1);
-						if (value.FLD_HEAD_WEAx != 0 && base.NapTichLuy != World.帐号总元宝上限)
+						if (value.FLD_HEAD_WEAR != 0 && base.NapTichLuy != World.帐号总元宝上限)
 						{
-							num += value.FLD_HEAD_WEAx;
+							num += value.FLD_HEAD_WEAR;
 						}
 					}
 				}

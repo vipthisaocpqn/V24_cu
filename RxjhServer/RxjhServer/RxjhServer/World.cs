@@ -8116,7 +8116,7 @@ public class World
                         itmeClass.FLD_NEED_FIGHTEXP = (int)dBToDataTable.Rows[i]["FLD_NEED_FIGHTEXP"];
                         itmeClass.FLD_INTEGRATION = (int)dBToDataTable.Rows[i]["FLD_INTEGRATION"];
                         itmeClass.FLD_SERIES = (int)dBToDataTable.Rows[i]["FLD_SERIES"];
-                        itmeClass.FLD_HEAD_WEAx = (int)dBToDataTable.Rows[i]["FLD_HEAD_WEAx"];
+                        itmeClass.FLD_HEAD_WEAR = (int)dBToDataTable.Rows[i]["FLD_HEAD_WEAR"];
                         itmeClass.ItmeDES = dBToDataTable.Rows[i]["FLD_ZBSJ"].ToString();
                         itmeClass.FLD_YCHP = (int)dBToDataTable.Rows[i]["FLD_YCHP"];
                         itmeClass.FLD_YCAT = (int)dBToDataTable.Rows[i]["FLD_YCAT"];
