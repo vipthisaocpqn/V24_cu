@@ -474,3 +474,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed local node/server/line configuration variables in `World.cs` to `nodeCount`, `nodeIndex`, `serverIndex`, `lineIndex`, `serverLine`, `lineFields`, `fallbackLine` and `fallbackFields`.
 - Preserved all INI section/key strings, indexes, server IDs and registry behavior; paired builds passed.
+
+# Batch 2026-08-31: LoginServer multi-login locals
+
+- Renamed local state in `GetAccountNetworkState` and `ProcessSerQueue` to `networkState`, `processedCount`, `loginRequest`, `queuedPlayer`, `multiLoginCount`, `multiLoginSummary` and `withinExceptionLimit`.
+- Preserved multi-login limits, SQL/account state, kick behavior and server routing; paired builds passed.

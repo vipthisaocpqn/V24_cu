@@ -533,11 +533,11 @@ namespace loginServer
 		// Nghiệp vụ: lấy trạng thái kết nối của tài khoản theo máy chủ thế giới.
 		public static NetState GetAccountNetworkState(int worldId)
 		{
-			if (!ConnectLst.TryGetValue(worldId, out var value))
+			if (!ConnectLst.TryGetValue(worldId, out var networkState))
 			{
 				return null;
 			}
-			return value;
+			return networkState;
 		}
 
 		// wrapper tương thích cho caller legacy tra cứu dữ liệu tài khoản.
@@ -553,59 +553,59 @@ namespace loginServer
 		{
 			try
 			{
-				int num = 0;
-				while (num < 200 && Connect.Count > 0)
+				int processedCount = 0;
+				while (processedCount < 200 && Connect.Count > 0)
 				{
-					num++;
-					SevConnClass sevConnClass = (SevConnClass)Connect.Dequeue();
+					processedCount++;
+					SevConnClass loginRequest = (SevConnClass)Connect.Dequeue();
 					try
 					{
-						if (sevConnClass.UserId.IndexOf(' ', sevConnClass.UserId.Length - 1) != -1)
+						if (loginRequest.UserId.IndexOf(' ', loginRequest.UserId.Length - 1) != -1)
 						{
-							Form1.WriteLine(1, "用户非法登陆[" + sevConnClass.UserId + "]" + sevConnClass.UserIp);
+							Form1.WriteLine(1, "用户非法登陆[" + loginRequest.UserId + "]" + loginRequest.UserIp);
 						}
 						else
 						{
-							if (!TryKickPlayer(sevConnClass.UserId))
+							if (!TryKickPlayer(loginRequest.UserId))
 							{
-								playerS playerS2 = QueryPlayer(sevConnClass.UserId);
-								if (playerS2 == null)
+								playerS queuedPlayer = QueryPlayer(loginRequest.UserId);
+								if (queuedPlayer == null)
 								{
 									continue;
 								}
-								string smsg = string.Empty;
-								int num2 = CountMultiLoginUsers(sevConnClass.BoundAccount, out smsg);
-				Form1.WriteLine(100, "IP[" + sevConnClass.UserIp + "]  目前多开为：" + num2 + "  允许多开：" + AllowedMultiLoginCount);
-				if (num2 > AllowedMultiLoginCount)
+								string multiLoginSummary = string.Empty;
+								int multiLoginCount = CountMultiLoginUsers(loginRequest.BoundAccount, out multiLoginSummary);
+				Form1.WriteLine(100, "IP[" + loginRequest.UserIp + "]  目前多开为：" + multiLoginCount + "  允许多开：" + AllowedMultiLoginCount);
+				if (multiLoginCount > AllowedMultiLoginCount)
 								{
-									bool flag = false;
-					if (RunMoreClass.TryGetValue(sevConnClass.BoundAccount, out var value) && DateTime.Now < value.ExpirationTime && num2 <= value.AllowedConcurrentSessions)
+									bool withinExceptionLimit = false;
+					if (RunMoreClass.TryGetValue(loginRequest.BoundAccount, out var value) && DateTime.Now < value.ExpirationTime && multiLoginCount <= value.AllowedConcurrentSessions)
 									{
-										flag = true;
+										withinExceptionLimit = true;
 									}
-									if (!flag)
+									if (!withinExceptionLimit)
 									{
-										Form1.WriteLine(6, "用户非法多开[" + sevConnClass.UserId + "]" + sevConnClass.BoundAccount + "其他多开账号：" + smsg);
+										Form1.WriteLine(6, "用户非法多开[" + loginRequest.UserId + "]" + loginRequest.BoundAccount + "其他多开账号：" + multiLoginSummary);
 						switch (MultiLoginAction)
 										{
 										case 1:
-											RxjhClass.SetUserIdONLINE(playerS2.UserId);
-									KickPlayerOnServer(sevConnClass.ServerIdentifier, sevConnClass.WorldIdentifier);
+											RxjhClass.SetUserIdONLINE(queuedPlayer.UserId);
+									KickPlayerOnServer(loginRequest.ServerIdentifier, loginRequest.WorldIdentifier);
 											lock (Players)
 											{
-												Players.Remove(playerS2.UserId);
+												Players.Remove(queuedPlayer.UserId);
 											}
-										playerS2.SessionActivityTimer.Dispose();
+										queuedPlayer.SessionActivityTimer.Dispose();
 											return;
 										case 2:
 											lock (Players)
 											{
 												foreach (playerS item in (IEnumerable<playerS>)Players.Values)
 												{
-											if (RxjhClass.IsEquals(item.BoundAccount, sevConnClass.BoundAccount) && int.Parse(item.OfflineTraining) == 0)
+											if (RxjhClass.IsEquals(item.BoundAccount, loginRequest.BoundAccount) && int.Parse(item.OfflineTraining) == 0)
 													{
-														RxjhClass.SetUserIdONLINE(playerS2.UserId);
-											KickPlayerOnServer(sevConnClass.ServerIdentifier, sevConnClass.WorldIdentifier);
+														RxjhClass.SetUserIdONLINE(queuedPlayer.UserId);
+											KickPlayerOnServer(loginRequest.ServerIdentifier, loginRequest.WorldIdentifier);
 														lock (Players)
 														{
 															Players.Remove(item.UserId);
@@ -615,39 +615,39 @@ namespace loginServer
 													}
 												}
 											}
-										playerS2.ConnectionState = 0;
-										playerS2.ServerId = sevConnClass.ServerIdentifier;
-										playerS2.WorldId = sevConnClass.WorldIdentifier;
-										playerS2.BoundAccount = sevConnClass.BoundAccount;
-											sevConnClass.Server.SendText("用户登陆|" + sevConnClass.UserId + "|" + sevConnClass.WorldID + "|不在线|" + playerS2.OriginalServerIp + "|" + playerS2.OriginalServerPort + "|" + playerS2.SilverSquareServerIp + "|" + playerS2.SilverSquareServerPort + "|" + playerS2.OriginalServerIndex + "|" + playerS2.OriginalServerId);
+										queuedPlayer.ConnectionState = 0;
+										queuedPlayer.ServerId = loginRequest.ServerIdentifier;
+										queuedPlayer.WorldId = loginRequest.WorldIdentifier;
+										queuedPlayer.BoundAccount = loginRequest.BoundAccount;
+											loginRequest.Server.SendText("用户登陆|" + loginRequest.UserId + "|" + loginRequest.WorldID + "|不在线|" + queuedPlayer.OriginalServerIp + "|" + queuedPlayer.OriginalServerPort + "|" + queuedPlayer.SilverSquareServerIp + "|" + queuedPlayer.SilverSquareServerPort + "|" + queuedPlayer.OriginalServerIndex + "|" + queuedPlayer.OriginalServerId);
 											break;
 										}
 									}
 									else
 									{
-										Form1.WriteLine(6, "白名单用户多开[" + sevConnClass.UserId + "]" + sevConnClass.BoundAccount + "其他多开账号：" + smsg);
-										playerS2.ConnectionState = 0;
-										playerS2.ServerId = sevConnClass.ServerIdentifier;
-										playerS2.WorldId = sevConnClass.WorldIdentifier;
-										playerS2.BoundAccount = sevConnClass.BoundAccount;
-										sevConnClass.Server.SendText("用户登陆|" + sevConnClass.UserId + "|" + sevConnClass.WorldID + "|不在线|" + playerS2.OriginalServerIp + "|" + playerS2.OriginalServerPort + "|" + playerS2.SilverSquareServerIp + "|" + playerS2.SilverSquareServerPort + "|" + playerS2.OriginalServerIndex + "|" + playerS2.OriginalServerId);
+										Form1.WriteLine(6, "白名单用户多开[" + loginRequest.UserId + "]" + loginRequest.BoundAccount + "其他多开账号：" + multiLoginSummary);
+										queuedPlayer.ConnectionState = 0;
+										queuedPlayer.ServerId = loginRequest.ServerIdentifier;
+										queuedPlayer.WorldId = loginRequest.WorldIdentifier;
+										queuedPlayer.BoundAccount = loginRequest.BoundAccount;
+										loginRequest.Server.SendText("用户登陆|" + loginRequest.UserId + "|" + loginRequest.WorldID + "|不在线|" + queuedPlayer.OriginalServerIp + "|" + queuedPlayer.OriginalServerPort + "|" + queuedPlayer.SilverSquareServerIp + "|" + queuedPlayer.SilverSquareServerPort + "|" + queuedPlayer.OriginalServerIndex + "|" + queuedPlayer.OriginalServerId);
 									}
 								}
 								else
 								{
-									playerS2.ConnectionState = 0;
-									playerS2.ServerId = sevConnClass.ServerIdentifier;
-									playerS2.WorldId = sevConnClass.WorldIdentifier;
-									playerS2.BoundAccount = sevConnClass.BoundAccount;
-									sevConnClass.Server.SendText("用户登陆|" + sevConnClass.UserId + "|" + sevConnClass.WorldID + "|不在线|" + playerS2.OriginalServerIp + "|" + playerS2.OriginalServerPort + "|" + playerS2.SilverSquareServerIp + "|" + playerS2.SilverSquareServerPort + "|" + playerS2.OriginalServerIndex + "|" + playerS2.OriginalServerId);
+									queuedPlayer.ConnectionState = 0;
+									queuedPlayer.ServerId = loginRequest.ServerIdentifier;
+									queuedPlayer.WorldId = loginRequest.WorldIdentifier;
+									queuedPlayer.BoundAccount = loginRequest.BoundAccount;
+									loginRequest.Server.SendText("用户登陆|" + loginRequest.UserId + "|" + loginRequest.WorldID + "|不在线|" + queuedPlayer.OriginalServerIp + "|" + queuedPlayer.OriginalServerPort + "|" + queuedPlayer.SilverSquareServerIp + "|" + queuedPlayer.SilverSquareServerPort + "|" + queuedPlayer.OriginalServerIndex + "|" + queuedPlayer.OriginalServerId);
 								}
 								continue;
 							}
 							lock (Players)
 							{
-								Players.Remove(sevConnClass.UserId);
+								Players.Remove(loginRequest.UserId);
 							}
-							KickPlayerOnServer(sevConnClass.ServerID, sevConnClass.WorldID);
+							KickPlayerOnServer(loginRequest.ServerID, loginRequest.WorldID);
 						}
 					}
 					catch (Exception ex)

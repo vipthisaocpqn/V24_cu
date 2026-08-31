@@ -7138,3 +7138,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize local node/server/line configuration variables in `World.cs`.
 - Keep INI keys, indexes, IDs and server registry behavior unchanged.
+
+## Batch 2026-08-31: LoginServer multi-login locals
+
+- Normalize local state in account network lookup and multi-login queue processing.
+- Preserve limits, SQL/account state, kick behavior and routing semantics.
