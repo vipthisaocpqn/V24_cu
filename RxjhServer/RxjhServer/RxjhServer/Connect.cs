@@ -183,12 +183,12 @@ public class Connect
 		RecheckUserLogins();
 	}
 
-	private void ConnectCallback(IAsyncResult ar)
+	private void ConnectCallback(IAsyncResult asyncResult)
 	{
 		try
 		{
-			Socket connectedSocket = (Socket)ar.AsyncState;
-			connectedSocket.EndConnect(ar);
+			Socket connectedSocket = (Socket)asyncResult.AsyncState;
+			connectedSocket.EndConnect(asyncResult);
 			try
 			{
 				SendText("服务器连接登陆|" + World.IDMayChu + "|" + World.SoNguoiOnlineToiDa + "|" + CxC32.GetExecCRC32());
@@ -276,11 +276,11 @@ public class Connect
 
 	// Hoàn tất callback gửi dữ liệu và xử lý lỗi socket nếu có.
 	// Nghiệp vụ: hoàn tất callback gửi dữ liệu liên server.
-	public void SendCompletedCallback(IAsyncResult ar)
+	public void SendCompletedCallback(IAsyncResult asyncResult)
 	{
 		try
 		{
-			connectionSocket.EndSend(ar);
+			connectionSocket.EndSend(asyncResult);
 		}
 		catch (Exception ex)
 		{

@@ -689,3 +689,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed the fixed-buffer native pointer to `packetPointer`.
 - Preserved fixed buffer, payload length, offset, native send ABI and wrapper behavior; paired builds passed.
+
+# Batch 2026-08-31: GS async callback parameters
+
+- Renamed private/connect-send callback parameters from `ar` to `asyncResult`.
+- Preserved callback delegate types, socket completion behavior and native transport contract; paired builds passed.

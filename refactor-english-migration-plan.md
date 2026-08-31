@@ -7353,3 +7353,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize the native framed-send pointer name.
 - Audit fixed buffer, payload length, offset, native ABI and wrapper behavior.
+
+## Batch 2026-08-31: GS async callback parameters
+
+- Normalize async callback parameter naming.
+- Audit delegate types, socket completion and native transport behavior.
