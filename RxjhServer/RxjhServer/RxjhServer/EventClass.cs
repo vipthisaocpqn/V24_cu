@@ -371,7 +371,7 @@ public class EventClass : IDisposable
 					DataTable rewardTable = xxjhClass.GetFactionPowerHonorData(value2.UserName, value2.ID_KhuVucNhanVat);
 					if (rewardTable != null)
 					{
-						int remainingSeconds = (int)rewardTable.Rows[0]["FLD_xY"];
+						int remainingSeconds = (int)rewardTable.Rows[0]["FLD_RY"];
 						xxjhClass.UpdateFactionPowerHonor(value2.UserName, value2.TenBangHoi, value2.Player_Zx, value2.Player_Level, value2.Player_Job, value2.Player_Job_leve, remainingSeconds + value.MonsterKillScore + value.PlayerKillScore, value2.ID_KhuVucNhanVat);
 					}
 					else
@@ -386,7 +386,7 @@ public class EventClass : IDisposable
 					DataTable secondaryRewardTable = xxjhClass.GetFactionPowerHonorData(value2.UserName, value2.ID_KhuVucNhanVat);
 					if (secondaryRewardTable != null)
 					{
-						int secondarySeconds = (int)secondaryRewardTable.Rows[0]["FLD_xY"];
+						int secondarySeconds = (int)secondaryRewardTable.Rows[0]["FLD_RY"];
 						xxjhClass.UpdateFactionPowerHonor(value2.UserName, value2.TenBangHoi, value2.Player_Zx, value2.Player_Level, value2.Player_Job, value2.Player_Job_leve, secondarySeconds + value.MonsterKillScore + value.PlayerKillScore, value2.ID_KhuVucNhanVat);
 					}
 					else

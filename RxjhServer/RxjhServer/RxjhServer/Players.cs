@@ -31650,7 +31650,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				DataTable dataTable = xxjhClass.GetFactionHonorData(base.TenBangHoi, base.ID_KhuVucNhanVat);
 				if (dataTable != null)
 				{
-					int num9 = (int)dataTable.Rows[0]["FLD_xY"];
+					int num9 = (int)dataTable.Rows[0]["FLD_RY"];
 					DataTable dataTable2 = xxjhClass.GetGuildData(base.TenBangHoi);
 					if (dataTable2 != null)
 					{
@@ -49303,7 +49303,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				DataTable dataTable = xxjhClass.GetSubjugationHonorData(base.UserName, base.ID_KhuVucNhanVat);
 				if (dataTable != null)
 				{
-					int num = (int)dataTable.Rows[0]["FLD_xY"];
+					int num = (int)dataTable.Rows[0]["FLD_RY"];
 					xxjhClass.UpdateSubjugationHonor(base.UserName, base.TenBangHoi, base.Player_Zx, base.Player_Level, base.Player_Job, base.Player_Job_leve, num + 攻击力, base.ID_KhuVucNhanVat);
 					dataTable.Dispose();
 				}
@@ -56002,7 +56002,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						DataTable dataTable = xxjhClass.GetMartialHonorData(base.UserName, base.ID_KhuVucNhanVat);
 						if (dataTable != null)
 						{
-							int num4 = (int)dataTable.Rows[0]["FLD_xY"];
+							int num4 = (int)dataTable.Rows[0]["FLD_RY"];
 							xxjhClass.UpdateMartialHonor(base.UserName, base.TenBangHoi, base.Player_Zx, base.Player_Level, base.Player_Job, base.Player_Job_leve, num4 + num2, base.ID_KhuVucNhanVat);
 							dataTable.Dispose();
 						}

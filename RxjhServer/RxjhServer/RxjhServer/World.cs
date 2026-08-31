@@ -8683,7 +8683,7 @@ public class World
     // Nghiệp vụ: nạp bảng xếp hạng danh dự môn phái.
     public void RefreshHonorGuildRankingsCore()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT TOP 10  * FROM 荣誉门派排行 where FLD_FQ='" + MaPhanKhu + "' Order By FLD_xY Desc"), "GameServer");
+        DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT TOP 10  * FROM 荣誉门派排行 where FLD_FQ='" + MaPhanKhu + "' Order By FLD_RY Desc"), "GameServer");
         if (dBToDataTable == null)
         {
             return;
@@ -8706,7 +8706,7 @@ public class World
                     门派职业 = (int)dBToDataTable.Rows[i]["FLD_JOB"],
                     门派转职 = (int)dBToDataTable.Rows[i]["FLD_JOB_LEVEL"],
                     门派人物等级 = (int)dBToDataTable.Rows[i]["FLD_LEVEL"],
-                    门派荣誉点 = (int)dBToDataTable.Rows[i]["FLD_xY"],
+                    门派荣誉点 = (int)dBToDataTable.Rows[i]["FLD_RY"],
                     门派分区ID = dBToDataTable.Rows[i]["FLD_FQ"].ToString()
                 };
                 门派排名数据.Add(item);
@@ -8718,7 +8718,7 @@ public class World
     // Nghiệp vụ: nạp bảng xếp hạng danh dự thế lực.
     public void RefreshHonorFactionRankingsCore()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT TOP 10  * FROM 荣誉势力排行 where FLD_FQ='" + MaPhanKhu + "' Order By FLD_xY Desc"), "GameServer");
+        DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT TOP 10  * FROM 荣誉势力排行 where FLD_FQ='" + MaPhanKhu + "' Order By FLD_RY Desc"), "GameServer");
         if (dBToDataTable == null)
         {
             return;
@@ -8741,7 +8741,7 @@ public class World
                     势力职业 = (int)dBToDataTable.Rows[i]["FLD_JOB"],
                     势力人物等级 = (int)dBToDataTable.Rows[i]["FLD_LEVEL"],
                     势力转职 = (int)dBToDataTable.Rows[i]["FLD_JOB_LEVEL"],
-                    势力荣誉点 = (int)dBToDataTable.Rows[i]["FLD_xY"],
+                    势力荣誉点 = (int)dBToDataTable.Rows[i]["FLD_RY"],
                     势力分区ID = dBToDataTable.Rows[i]["FLD_FQ"].ToString()
                 };
                 势力排名数据.Add(item);
@@ -8753,7 +8753,7 @@ public class World
     // Nghiệp vụ: nạp bảng xếp hạng danh dự võ lâm.
     public void RefreshHonorMartialRankingsCore()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT TOP 10  * FROM 荣誉武林排行 where FLD_FQ='" + MaPhanKhu + "'  Order By FLD_xY Desc"), "GameServer");
+        DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT TOP 10  * FROM 荣誉武林排行 where FLD_FQ='" + MaPhanKhu + "'  Order By FLD_RY Desc"), "GameServer");
         if (dBToDataTable == null)
         {
             return;
@@ -8776,7 +8776,7 @@ public class World
                     武林职业 = (int)dBToDataTable.Rows[i]["FLD_JOB"],
                     武林人物等级 = (int)dBToDataTable.Rows[i]["FLD_LEVEL"],
                     武林转职 = (int)dBToDataTable.Rows[i]["FLD_JOB_LEVEL"],
-                    武林荣誉点 = (int)dBToDataTable.Rows[i]["FLD_xY"],
+                    武林荣誉点 = (int)dBToDataTable.Rows[i]["FLD_RY"],
                     武林分区ID = dBToDataTable.Rows[i]["FLD_FQ"].ToString()
                 };
                 武林排名数据.Add(item);
@@ -8788,7 +8788,7 @@ public class World
     // Nghiệp vụ: nạp bảng xếp hạng danh dự truy nã và討伐.
     public void RefreshHonorHuntRankingsCore()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT TOP 10  * FROM 荣誉讨伐排行 where FLD_FQ='" + MaPhanKhu + "'  Order By FLD_xY Desc"), "GameServer");
+        DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT TOP 10  * FROM 荣誉讨伐排行 where FLD_FQ='" + MaPhanKhu + "'  Order By FLD_RY Desc"), "GameServer");
         if (dBToDataTable == null)
         {
             return;
@@ -8811,7 +8811,7 @@ public class World
                     讨伐职业 = (int)dBToDataTable.Rows[i]["FLD_JOB"],
                     讨伐人物等级 = (int)dBToDataTable.Rows[i]["FLD_LEVEL"],
                     讨伐转职 = (int)dBToDataTable.Rows[i]["FLD_JOB_LEVEL"],
-                    讨伐荣誉点 = (int)dBToDataTable.Rows[i]["FLD_xY"],
+                    讨伐荣誉点 = (int)dBToDataTable.Rows[i]["FLD_RY"],
                     讨伐分区ID = dBToDataTable.Rows[i]["FLD_FQ"].ToString()
                 };
                 讨伐排名数据.Add(item);
