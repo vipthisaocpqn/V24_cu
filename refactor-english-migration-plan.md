@@ -7118,3 +7118,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize the recheck collection/index/existing-player locals across the complete processing block.
 - Keep every positional field and cross-server contract unchanged.
+
+## Batch 2026-08-31: LoginServer character-query locals
+
+- Normalize the complete character-query local array chain and accumulator to English names.
+- Keep command text, delimiters, matching semantics and response payload unchanged.

@@ -454,3 +454,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed the recheck collection, loop index and existing-player local references to `recheckedPlayers`, `entryIndex` and `existingPlayer` across the complete block.
 - Preserved all recheck field indexes, session assignments, command text and GS mapping; paired builds passed.
+
+# Batch 2026-08-31: LoginServer character-query locals
+
+- Renamed local character-query arrays and accumulator variables to `characterNames`, `characterNameAliases`, `characterNameEntries`, `characterNameFields`, `characterName` and `matchedNames`.
+- Preserved the `查人物` command, semicolon delimiters, matching behavior and response payload; paired builds passed.

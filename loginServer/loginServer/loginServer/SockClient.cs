@@ -789,16 +789,16 @@ namespace loginServer
 				{
 					num = 36;
 					num = 37;
-					string[] array2 = array[2].Split(';');
-					string text2 = string.Empty;
+					string[] characterNames = array[2].Split(';');
+					string matchedNames = string.Empty;
 					num = 38;
-					string[] array3 = array2;
-					string[] array4 = array3;
-					string[] array5 = array4;
-					foreach (string text3 in array5)
+					string[] characterNameAliases = characterNames;
+					string[] characterNameEntries = characterNameAliases;
+					string[] characterNameFields = characterNameEntries;
+					foreach (string characterName in characterNameFields)
 					{
 						num = 39;
-						if (text3.Length <= 0)
+						if (characterName.Length <= 0)
 						{
 							continue;
 						}
@@ -806,18 +806,18 @@ namespace loginServer
 						foreach (playerS item2 in (IEnumerable<playerS>)World.Players.Values)
 						{
 							num = 41;
-							if (string.Compare(text3, item2.UserName) == 0)
+							if (string.Compare(characterName, item2.UserName) == 0)
 							{
 								num = 42;
-								text2 = text2 + item2.UserName + ";";
+								matchedNames = matchedNames + item2.UserName + ";";
 							}
 						}
 					}
 					num = 43;
-					if (text2.Length > 0)
+					if (matchedNames.Length > 0)
 					{
 						num = 44;
-						SendText("查人物|" + array[1] + "|" + text2);
+						SendText("查人物|" + array[1] + "|" + matchedNames);
 					}
 					break;
 				}
