@@ -739,3 +739,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Normalized IP, world lookup, constructor, send and packet-processing locals in `NetState.cs`.
 - Preserved world routing, native send pointer/length, packet dispatch and compatibility members.
+
+# Batch 2026-08-31: LoginServer NetState private fields
+
+- Renamed internal connection fields to `lastActivityTime`, `sessionKey`, `remoteAddress`, `connectionInfo`, `isRunning` and `connectionDescription`.
+- Added the required `Ljtime` compatibility bridge after caller audit; public legacy access remains functional.

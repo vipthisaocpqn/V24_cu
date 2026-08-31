@@ -6,9 +6,9 @@ namespace loginServer
 {
 	public class NetState
 	{
-		public DateTime Ljtime = DateTime.Now;
+		public DateTime lastActivityTime = DateTime.Now;
 
-		public byte[] g_cur_key = new byte[32]
+		public byte[] sessionKey = new byte[32]
 		{
 			201, 55, 147, 8, 162, 107, 81, 151, 165, 41,
 			136, 17, 184, 111, 78, 144, 233, 247, 211, 225,
@@ -16,7 +16,7 @@ namespace loginServer
 			89, 152
 		};
 
-		private IPAddress m_Address;
+		private IPAddress remoteAddress;
 
 		public int WorldId;
 
@@ -24,11 +24,11 @@ namespace loginServer
 
 		public Player Player;
 
-		private ClientInfo CI;
+		private ClientInfo connectionInfo;
 
-		private bool m_Running;
+		private bool isRunning;
 
-		private string m_ToString;
+		private string connectionDescription;
 
 		// Nghiệp vụ: mã world dùng để định tuyến kết nối client.
 		public int WorldIdentifier { get => WorldId; set => WorldId = value; }
@@ -37,25 +37,27 @@ namespace loginServer
 		// Nghiệp vụ: player LoginServer đang gắn với kết nối này.
 		public Player ConnectedPlayer { get => Player; set => Player = value; }
 		// Nghiệp vụ: thời điểm cuối dùng cho kiểm tra timeout phiên.
-		public DateTime LastActivityTime { get => Ljtime; set => Ljtime = value; }
+		public DateTime LastActivityTime { get => lastActivityTime; set => lastActivityTime = value; }
+		// wrapper tương thích cho caller legacy truy cập thời điểm hoạt động trực tiếp.
+		public DateTime Ljtime { get => lastActivityTime; set => lastActivityTime = value; }
 		// Nghiệp vụ: khóa mã hóa hiện tại của phiên client.
-		public byte[] CurrentSessionKey { get => g_cur_key; set => g_cur_key = value; }
+		public byte[] CurrentSessionKey { get => sessionKey; set => sessionKey = value; }
 		// Nghiệp vụ: địa chỉ mạng của client đang kết nối.
-		public IPAddress RemoteAddress { get => m_Address; }
+		public IPAddress RemoteAddress { get => remoteAddress; }
 		// Nghiệp vụ: mô tả chuỗi địa chỉ dùng trong log kết nối.
-		public string ConnectionDescription => m_ToString;
+		public string ConnectionDescription => connectionDescription;
 		// Nghiệp vụ: trạng thái socket đang chạy hay đã dừng.
-		public bool IsRunning => m_Running;
+		public bool IsRunning => isRunning;
 		// Nghiệp vụ: thông tin client native gắn với socket.
-		public ClientInfo ConnectionInfo => CI;
+		public ClientInfo ConnectionInfo => connectionInfo;
 		// Nghiệp vụ: khóa định danh kết nối native của client.
-		public IntPtr? ConnectionId => CI?.ConnId;
+		public IntPtr? ConnectionId => connectionInfo?.ConnId;
 
-		public bool Running => m_Running;
+		public bool Running => isRunning;
 
 		public override string ToString()
 		{
-			return m_ToString;
+			return connectionDescription;
 		}
 
 	// Nghiệp vụ: gắn mã world vào trạng thái kết nối client hiện tại.
@@ -99,18 +101,18 @@ namespace loginServer
 		public NetState(ClientInfo clientInfo)
 		{
 			clientInfo.NetworkState = this;
-			CI = clientInfo;
-			Ljtime = DateTime.Now;
-			m_Running = false;
+			connectionInfo = clientInfo;
+			lastActivityTime = DateTime.Now;
+			isRunning = false;
 			try
 			{
-				m_Address = new IPAddress((uint)IPAddress.HostToNetworkOrder((int)IpToInt(clientInfo.ClientIpAddress)));
-				m_ToString = clientInfo.ClientIpAddress;
+				remoteAddress = new IPAddress((uint)IPAddress.HostToNetworkOrder((int)IpToInt(clientInfo.ClientIpAddress)));
+				connectionDescription = clientInfo.ClientIpAddress;
 			}
 			catch
 			{
-				m_Address = IPAddress.None;
-				m_ToString = "(error)";
+				remoteAddress = IPAddress.None;
+				connectionDescription = "(error)";
 			}
 			WorldId = clientInfo.WorldIdentifier;
 			Player = new Player(this);
@@ -137,7 +139,7 @@ namespace loginServer
 	// Nghiệp vụ: khởi động xử lý trạng thái mạng của client.
 	public void StartNetworkProcessing()
 		{
-			m_Running = true;
+			isRunning = true;
 		}
 
 		// wrapper tương thích cho caller legacy khởi động NetState.
@@ -175,7 +177,7 @@ namespace loginServer
 			{
 				fixed (byte* payloadPointer = payloadBytes)
 				{
-					CI.ListenerServer.Send(CI.NativeConnectionId, (IntPtr)payloadPointer, payloadBytes.Length);
+					connectionInfo.ListenerServer.Send(connectionInfo.NativeConnectionId, (IntPtr)payloadPointer, payloadBytes.Length);
 				}
 			}
 			catch (Exception ex)
@@ -229,10 +231,10 @@ namespace loginServer
 			{
 				if (!World.m_Disposed.Contains(this))
 				{
-					CI.ListenerServer.Disconnect(CI.NativeConnectionId);
+					connectionInfo.ListenerServer.Disconnect(connectionInfo.NativeConnectionId);
 					World.m_Disposed.Enqueue(this);
-					m_Address = null;
-					m_Running = false;
+					remoteAddress = null;
+					isRunning = false;
 				}
 			}
 			catch (Exception ex)

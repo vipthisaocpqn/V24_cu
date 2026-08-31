@@ -7403,3 +7403,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize client address, world lookup, send and packet-processing locals.
 - Audit routing keys, native pointer/length, packet dispatch, callers and compatibility members.
+
+## Batch 2026-08-31: LoginServer NetState private fields
+
+- Normalize internal NetState connection fields to English names.
+- Audit direct callers and retain a one-way `Ljtime` compatibility bridge without changing routing or packet behavior.
