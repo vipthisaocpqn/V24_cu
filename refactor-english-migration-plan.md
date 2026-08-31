@@ -6913,6 +6913,12 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Preserved DB columns, packet offsets/lengths/payloads and all Chinese compatibility properties.
 - Verification: paired GS/LS `Debug|x86` builds passed with caller, overload and protected-surface audits.
 
+## Follow-up 2026-08-31: ground-item packet caller migration
+
+- Routed the ground-item add packet's byte and coordinate reads through English canonical properties.
+- Preserved opcode, offsets, lengths, ordering and the Chinese dispatch entry point pending reflection/callback mapping.
+- Verification: paired builds and protected packet audit passed.
+
 ## Batch 2026-08-31: GS routing and personal-mail caller migration
 
 - Migrated the mapped GS server-switch and personal-mail callers onto the English canonical model properties.

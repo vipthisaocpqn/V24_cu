@@ -219,6 +219,12 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - LoginServer has no matching item-state contract, so no artificial LS API was introduced; cross-project audit confirmed the change is GS-local and does not alter the LS-GS boundary.
 - Verification: compiler, wrapper direction, collision and protected-surface audits passed; paired GS/LS `Debug|x86` builds passed.
 
+# Follow-up 2026-08-31: ground-item packet caller migration
+
+- Routed the ground-item add packet caller to `GroundItemBytes`, `DropX` and `DropY` English canonical properties.
+- Preserved packet opcode `29184`, field offsets, lengths, ordering and the legacy `地面物品增加` dispatch entry point.
+- Verification: compiler, packet-protected-surface, caller, wrapper and collision audits passed; paired builds passed.
+
 # Batch 2026-08-31: GS personal-mail caller migration
 
 - Migrated 24 traced personal-mail creation, loading, listing, read-state and packet-building caller references to `LetterId`, `LetterSender`, `LetterContent`, `LetterTime`, `IsRead` and `IsNpc`.

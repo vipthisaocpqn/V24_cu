@@ -20520,13 +20520,13 @@ public class PlayersBes : 气功属性
 			发包类.Write4(Itmes.Count);
 			foreach (LoaiVatPhamTrenMatDat value in Itmes.Values)
 			{
-				发包类.Write(value.物品_byte, 0, 12);
+				发包类.Write(value.GroundItemBytes, 0, 12);
 				发包类.Write4(0);
-				发包类.Write(value.物品_byte, 12, 4);
-				发包类.Write(value.xxjh_X);
+				发包类.Write(value.GroundItemBytes, 12, 4);
+				发包类.Write(value.DropX);
 				发包类.Write(15f);
-				发包类.Write(value.xxjh_Y);
-				发包类.Write(value.物品_byte, 16, 60);
+				发包类.Write(value.DropY);
+				发包类.Write(value.GroundItemBytes, 16, 60);
 			}
 			if (Client != null)
 			{
