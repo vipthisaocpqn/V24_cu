@@ -3397,6 +3397,10 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Giữ nguyên server-list/hand-off properties, DB mapping, lock semantics và protected surfaces.
 - Audit residue/caller/type hoàn tất; GS và LoginServer `Debug|x86` build thành công.
 
+## Next batch: LoginServer gateway/session and GS event state
+
+- Đã chọn phạm vi tiếp theo để tiếp tục tự động: `WGHandler`, `ThreadParameter`, `EventClass`.
+
 ## Batch 2026-08-31: GS ranking model state
 
 - Đổi 19 private backing identifiers trong `GuildRanking` và `EventTopClass` sang English rõ nghĩa.

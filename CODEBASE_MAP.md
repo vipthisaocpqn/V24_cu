@@ -1167,3 +1167,7 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed 22 private backing identifiers across `ServerClass`, `ServerXlClass`, `RunMoreClass`, `Lock` and `EquipmentAttributexerollxule`.
 - Preserved public server-list/hand-off properties, DB-mapped property names and lock behavior.
+
+# Batch 2026-08-31: LoginServer gateway/session and GS event state
+
+- Next scope: `WGHandler`, `ThreadParameter` and `EventClass` private state; preserve gateway frame and faction-event protocol behavior.

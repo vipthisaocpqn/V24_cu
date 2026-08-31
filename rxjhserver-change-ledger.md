@@ -3781,3 +3781,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: renamed 19 GS GuildRanking/EventTopClass backing fields; preserved public properties, Chinese compatibility wrappers and ranking data mapping; protocol/SQL/Lua unchanged; paired build pending.
 2026-08-31: renamed 20 GS ChouJiangClass/BossClass private state identifiers; preserved FLD properties, timer/event behavior and protected surfaces; paired build pending.
 2026-08-31: renamed 22 private backing identifiers across LoginServer server models/Lock and GS equipment reroll rule; preserved public hand-off properties, DB mapping and protocol/config surfaces; paired build passed.
+2026-08-31: paired build verified for synchronized server-model batch; next scope recorded as LoginServer gateway/session and GS event state.

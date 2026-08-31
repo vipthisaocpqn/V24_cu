@@ -7828,6 +7828,10 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Renamed 22 private backing identifiers while preserving callers, public properties, types and DB mapping.
 - Paired audit and builds completed; protocol/config/schema surfaces were excluded.
 
+## Next batch: LoginServer gateway/session and GS event state
+
+- Continue with private state only after caller and event-subscription mapping; retain Chinese wrappers and protected protocol surfaces.
+
 ## Batch 2026-08-31: GS inter-server broadcast locals
 
 - Chuẩn hóa locals English trong 8 luồng broadcast liên server/client.
