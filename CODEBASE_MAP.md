@@ -540,6 +540,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Normalized server-client, target-player and registered-player locals in kick/disconnect paths on both sides.
 - Preserved Chinese kick commands, wrapper direction, session disposal and server/world routing; paired builds passed.
 
+# Batch 2026-08-31: LoginServer logout transport locals
+
+- Renamed text encoding and framed-packet locals in `SendText` and `SendFramedPacket`.
+- Preserved CC99 framing bytes, payload length, offsets, native send call and Chinese wrappers; paired builds passed.
+
 # Batch 2026-08-31: LoginServer session-switch locals
 
 - Renamed local session/world references in `NotifyPlayerServerSwitch`, `CompletePlayerServerSwitch`, `ProcessDisposedQueue`, and `RegisterLoggedInPlayer`.

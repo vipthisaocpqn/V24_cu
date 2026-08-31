@@ -7204,6 +7204,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Normalize kick/disconnect local roles across GS and LoginServer.
 - Audit server/world routing, disposal, Chinese wrappers and kick command strings.
 
+## Batch 2026-08-31: LoginServer logout transport locals
+
+- Normalize logout/transport local names in text and framed packet sending.
+- Audit framing bytes, length field, payload offset, native ABI and compatibility wrappers.
+
 ## Batch 2026-08-31: LoginServer session-switch locals
 
 - Normalize local session, world-id, disposal-queue and registration names.

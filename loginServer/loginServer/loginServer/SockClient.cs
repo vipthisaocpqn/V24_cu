@@ -894,8 +894,8 @@ namespace loginServer
 		// Nghiệp vụ: đóng gói và gửi command text tới GS qua frame hiện hữu.
 		public void SendText(string message)
 		{
-			byte[] bytes = Encoding.Default.GetBytes(message);
-			SendFramedPacket(bytes, bytes.Length);
+			byte[] messageBytes = Encoding.Default.GetBytes(message);
+			SendFramedPacket(messageBytes, messageBytes.Length);
 		}
 
 		// Chinese wrapper tương thích cho caller legacy gửi command text LS-GS.
@@ -908,14 +908,14 @@ namespace loginServer
 		{
 			try
 			{
-				byte[] array = new byte[packetLength + 6];
-				array[0] = 204;
-				array[1] = 153;
-				Buffer.BlockCopy(BitConverter.GetBytes(packetLength), 0, array, 2, 4);
-				Buffer.BlockCopy(packetData, 0, array, 6, packetLength);
-				fixed (byte* ptr = array)
+				byte[] framedPacket = new byte[packetLength + 6];
+				framedPacket[0] = 204;
+				framedPacket[1] = 153;
+				Buffer.BlockCopy(BitConverter.GetBytes(packetLength), 0, framedPacket, 2, 4);
+				Buffer.BlockCopy(packetData, 0, framedPacket, 6, packetLength);
+				fixed (byte* ptr = framedPacket)
 				{
-					ServerInfo.ListenerServer.Send(ServerInfo.NativeConnectionId, (IntPtr)ptr, array.Length);
+					ServerInfo.ListenerServer.Send(ServerInfo.NativeConnectionId, (IntPtr)ptr, framedPacket.Length);
 				}
 			}
 			catch (Exception ex)

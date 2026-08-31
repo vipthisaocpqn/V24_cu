@@ -3403,6 +3403,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Giữ nguyên command Chinese, wrapper, dispose session và định tuyến server/world.
 - GS và LoginServer `Debug|x86` build pass.
 
+### 2026-08-31 - LoginServer logout transport normalization
+
+- Chuẩn hóa biến text bytes và framed packet trong `SendText`/`SendFramedPacket`.
+- Giữ nguyên CC99 framing, độ dài, offset payload, native send và Chinese wrappers.
+- GS và LoginServer `Debug|x86` build pass.
+
 ### 2026-08-31 - LoginServer session-switch local normalization
 
 - Chuẩn hóa biến nội bộ trong `NotifyPlayerServerSwitch`, `CompletePlayerServerSwitch`, `ProcessDisposedQueue` và `RegisterLoggedInPlayer`.
