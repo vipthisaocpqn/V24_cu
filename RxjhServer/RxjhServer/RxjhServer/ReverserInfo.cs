@@ -10,10 +10,10 @@ public struct ReverserInfo
 
 	public enum Target
 	{
-		CUSTOMEx,
-		FOxM,
+		CUSTOMER,
+		FORM,
 		FIELD,
-		SExVEx
+		SERVER
 	}
 
 	public string name;

@@ -856,7 +856,7 @@ public class BigInteger
 		{
 			throw new ArgumentException("xadix must be >= 2 and <= 36");
 		}
-		string text = "ABCDEFGHIJKLMNOPQxSTUVWXYZ";
+		string text = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 		string text2 = "";
 		BigInteger bigInteger = this;
 		bool flag = false;

@@ -1740,7 +1740,7 @@ public class Form1 : Form
                     {
                         this.Text,
                         "_",
-                        "HIỆP KHÁCH GIANG HỒ [ VExSION 24.0 ]- KÊNH [ 1 ] - PHIÊN BẢN BUILD VExSION : ",
+                        "HIỆP KHÁCH GIANG HỒ [ VERSION 24.0 ]- KÊNH [ 1 ] - PHIÊN BẢN BUILD VERSION : ",
                         "_",
                         Assembly.GetExecutingAssembly().GetName().Version.ToString()
                     });
