@@ -508,32 +508,32 @@ namespace loginServer
 		public void HandleServerListRequest(byte[] packetData, int packetLength)
 		{
 			byte[] data = packetData; int length = packetLength;
-			List<byte[]> list = new List<byte[]>();
+			List<byte[]> regionPackets = new List<byte[]>();
 			int serverCount = World.ServerCount;
-			int num = 0;
-			for (int i = 0; i < serverCount; i++)
+			int regionPayloadLength = 0;
+			for (int regionIndex = 0; regionIndex < serverCount; regionIndex++)
 			{
-				byte[] array = BuildRegionPacket(i);
-				list.Add(array);
-				num += array.Length;
+				byte[] regionPacket = BuildRegionPacket(regionIndex);
+				regionPackets.Add(regionPacket);
+				regionPayloadLength += regionPacket.Length;
 			}
-			byte[] array2 = new byte[num];
-			int num2 = 0;
-			for (int j = 0; j < serverCount; j++)
+			byte[] combinedRegionPayload = new byte[regionPayloadLength];
+			int payloadOffset = 0;
+			for (int regionIndex = 0; regionIndex < serverCount; regionIndex++)
 			{
-				byte[] array3 = list[j];
-				Buffer.BlockCopy(array3, 0, array2, num2, array3.Length);
-				num2 += array3.Length;
+				byte[] regionPacket = regionPackets[regionIndex];
+				Buffer.BlockCopy(regionPacket, 0, combinedRegionPayload, payloadOffset, regionPacket.Length);
+				payloadOffset += regionPacket.Length;
 			}
-			byte[] bytes = BitConverter.GetBytes(array2.Length);
-			byte[] array4 = new byte[6 + array2.Length];
-			Buffer.BlockCopy(bytes, 0, array4, 2, 2);
-			array4[0] = 23;
-			array4[1] = 128;
-			array4[4] = (byte)serverCount;
-			array4[5] = 0;
-			Buffer.BlockCopy(array2, 0, array4, 6, array2.Length);
-			Client.Send(array4, array4.Length);
+			byte[] payloadLengthBytes = BitConverter.GetBytes(combinedRegionPayload.Length);
+			byte[] serverListPacket = new byte[6 + combinedRegionPayload.Length];
+			Buffer.BlockCopy(payloadLengthBytes, 0, serverListPacket, 2, 2);
+			serverListPacket[0] = 23;
+			serverListPacket[1] = 128;
+			serverListPacket[4] = (byte)serverCount;
+			serverListPacket[5] = 0;
+			Buffer.BlockCopy(combinedRegionPayload, 0, serverListPacket, 6, combinedRegionPayload.Length);
+			Client.Send(serverListPacket, serverListPacket.Length);
 			LoginProcessState = 2;
 		}
 

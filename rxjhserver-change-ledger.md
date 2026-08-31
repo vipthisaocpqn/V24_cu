@@ -3647,4 +3647,5 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: migrated LoginServer multi-login/broadcast locals to English role names; counting, queues, commands and payloads unchanged, paired builds passed.
 2026-08-31: migrated LoginServer `BuildLinePacket` locals to English role names; packet offsets, lengths, status values and wrapper behavior unchanged, paired builds passed.
 2026-08-31: migrated LoginServer `BuildRegionPacket` locals to English role names; packet order, offsets, lengths, server indexes and wrapper behavior unchanged, paired builds passed.
+2026-08-31: migrated LoginServer `HandleServerListRequest` locals to English role names; opcode 23, offsets, lengths, ordering and wrapper behavior unchanged, paired builds passed.
 2026-08-31: migrated LoginServer registry lookup/kick/online-count/disconnect locals to English business names; APIs, wrappers and session/server identity behavior unchanged, paired builds passed.
