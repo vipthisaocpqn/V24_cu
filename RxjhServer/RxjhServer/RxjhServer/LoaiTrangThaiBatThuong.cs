@@ -14,13 +14,13 @@ public class LoaiTrangThaiBatThuong : IDisposable
 
 	public DateTime time;
 
-	public Players Play;
+	public Players player;
 
-	public Players PlayS;
+	public Players playerS;
 
 	public NpcClass Npc;
 
-	public int NpcPlayId;
+	public int NpcplayerId;
 
 	// Nghiệp vụ: timer kết thúc hiệu ứng bất thường trên nhân vật.
 	public System.Timers.Timer StatusExpirationTimer { get => npcyd; set => npcyd = value; }
@@ -31,9 +31,9 @@ public class LoaiTrangThaiBatThuong : IDisposable
 	// Nghiệp vụ: thời điểm hiệu ứng hết hạn.
 	public DateTime ExpirationTime { get => time; set => time = value; }
 	// Nghiệp vụ: nhân vật đang chịu hiệu ứng.
-	public Players AffectedPlayer { get => Play; set => Play = value; }
+	public Players AffectedPlayer { get => player; set => player = value; }
 	// Nghiệp vụ: nhân vật phụ dùng cho hiệu ứng diện rộng.
-	public Players SecondaryAffectedPlayer { get => PlayS; set => PlayS = value; }
+	public Players SecondaryAffectedPlayer { get => playerS; set => playerS = value; }
 	// Nghiệp vụ: quái vật hoặc chủ thể liên quan tới hiệu ứng.
 	public NpcClass AffectedNpc { get => Npc; set => Npc = value; }
 	// Nghiệp vụ: mã nhân vật gây hiệu ứng độc.
@@ -89,7 +89,7 @@ public class LoaiTrangThaiBatThuong : IDisposable
 			yczt.Dispose();
 			yczt = null;
 		}
-		Play = null;
+		player = null;
 		Npc = null;
 	}
 
@@ -104,7 +104,7 @@ public class LoaiTrangThaiBatThuong : IDisposable
 		FLD_NUM = statusAmount;
 		time = DateTime.Now;
 		time = time.AddMilliseconds(duration);
-		Play = player;
+		player = player;
 		npcyd = new System.Timers.Timer(duration);
 		npcyd.Elapsed += HandleStatusExpiration;
 		npcyd.Enabled = true;
@@ -123,7 +123,7 @@ public class LoaiTrangThaiBatThuong : IDisposable
 		FLD_NUM = statusAmount;
 		time = DateTime.Now;
 		time = time.AddMilliseconds(duration);
-		Play = player;
+		player = player;
 		下毒人物 = poisonOwnerId;
 		npcyd = new System.Timers.Timer(duration);
 		npcyd.Elapsed += HandleStatusExpiration;
@@ -133,13 +133,13 @@ public class LoaiTrangThaiBatThuong : IDisposable
 	}
 
 	// Khởi tạo hiệu ứng chảy máu áp dụng lên nhân vật.
-	public void StartBleedingPlayerEffect(double ycztsll)
+	public void StartBleedingPlayerEffect(double effectAmount)
 	{
 		if (World.jlMsg == 1)
 		{
 			Form1.WriteLine(0, "异常状态类-异常状态类出血人物");
 		}
-		ycztsl = ycztsll;
+		ycztsl = effectAmount;
 		yczt = new System.Timers.Timer(1000.0);
 		yczt.Elapsed += yczt_Elapsed;
 		yczt.Enabled = true;
@@ -147,14 +147,14 @@ public class LoaiTrangThaiBatThuong : IDisposable
 	}
 
 	// Khởi tạo hiệu ứng chảy máu áp dụng lên quái vật.
-	public void StartBleedingMonsterEffect(Players Play, double ycztsll)
+	public void StartBleedingMonsterEffect(Players player, double effectAmount)
 	{
 		if (World.jlMsg == 1)
 		{
 			Form1.WriteLine(0, "异常状态类-异常状态类出血怪物");
 		}
-		PlayS = Play;
-		ycztsl = ycztsll;
+		playerS = player;
+		ycztsl = effectAmount;
 		yczt = new System.Timers.Timer(1000.0);
 		yczt.Elapsed += yczt_Elapsed;
 		yczt.Enabled = true;
@@ -162,13 +162,13 @@ public class LoaiTrangThaiBatThuong : IDisposable
 	}
 
 	// Khởi tạo hiệu ứng chảy máu diện rộng từ Hồng Triều Tán.
-	public void StartBleedingRedTideEffect(double ycztsll)
+	public void StartBleedingRedTideEffect(double effectAmount)
 	{
 		if (World.jlMsg == 1)
 		{
 			Form1.WriteLine(0, "异常状态类-异常状态类出血红潮散");
 		}
-		ycztsl = ycztsll;
+		ycztsl = effectAmount;
 		yczt = new System.Timers.Timer(3000.0);
 		yczt.Elapsed += yczt_Elapsed;
 		yczt.Enabled = true;
@@ -176,13 +176,13 @@ public class LoaiTrangThaiBatThuong : IDisposable
 	}
 
 	// Khởi tạo hiệu ứng giảm MP định kỳ trên nhân vật.
-	public void StartManaDrainEffect(double ycztsll)
+	public void StartManaDrainEffect(double effectAmount)
 	{
 		if (World.jlMsg == 1)
 		{
 			Form1.WriteLine(0, "异常状态类-异常状态类出血");
 		}
-		ycztsl = ycztsll;
+		ycztsl = effectAmount;
 		yczt = new System.Timers.Timer(3000.0);
 		yczt.Elapsed += HandleManaDrainTick;
 		yczt.Enabled = true;
@@ -196,14 +196,14 @@ public class LoaiTrangThaiBatThuong : IDisposable
 		{
 			Form1.WriteLine(0, "yczt_Elapsed");
 		}
-		if (Play != null && !Play.PlayerDeath && !Play.DangThoat && !Play.GiaoDich.DangGiaoDich && !Play.IsWarehouseOpen && !Play.DangVaoCuaHang)
+		if (player != null && !player.PlayerDeath && !player.DangThoat && !player.GiaoDich.DangGiaoDich && !player.IsWarehouseOpen && !player.DangVaoCuaHang)
 		{
-			Play.NhanVat_MP -= (int)ycztsl;
-			if (Play.NhanVat_MP <= 0)
+			player.NhanVat_MP -= (int)ycztsl;
+			if (player.NhanVat_MP <= 0)
 			{
-				Play.NhanVat_MP = 0;
+				player.NhanVat_MP = 0;
 			}
-			Play.UpdateHealthManaSp();
+			player.UpdateHealthManaSp();
 		}
 	}
 
@@ -213,16 +213,16 @@ public class LoaiTrangThaiBatThuong : IDisposable
 		{
 			Form1.WriteLine(0, "yczt_Elapsed");
 		}
-		if (Play != null)
+		if (player != null)
 		{
-			if (Play.PlayerDeath || Play.DangThoat || Play.GiaoDich.DangGiaoDich || Play.IsWarehouseOpen || Play.DangVaoCuaHang)
+			if (player.PlayerDeath || player.DangThoat || player.GiaoDich.DangGiaoDich || player.IsWarehouseOpen || player.DangVaoCuaHang)
 			{
 				return;
 			}
-			Play.HP_NhanVat -= (int)ycztsl;
-			if (Play.HP_NhanVat <= 0)
+			player.HP_NhanVat -= (int)ycztsl;
+			if (player.HP_NhanVat <= 0)
 			{
-				Play.HandleCharacterDeath(下毒人物);
+				player.HandleCharacterDeath(下毒人物);
 				if (yczt != null)
 				{
 					yczt.Enabled = false;
@@ -231,7 +231,7 @@ public class LoaiTrangThaiBatThuong : IDisposable
 					yczt = null;
 				}
 			}
-			Play.UpdateHealthManaSp();
+			player.UpdateHealthManaSp();
 		}
 		else
 		{
@@ -240,10 +240,10 @@ public class LoaiTrangThaiBatThuong : IDisposable
 				return;
 			}
 			Npc.xxjh_HP -= (int)ycztsl;
-			Npc.Play_Add(PlayS, (int)ycztsl);
+			Npc.Play_Add(playerS, (int)ycztsl);
 			if (Npc.xxjh_HP <= 0)
 			{
-				Npc.SendDeathData(NpcPlayId);
+				Npc.SendDeathData(NpcplayerId);
 				if (yczt != null)
 				{
 					yczt.Enabled = false;
@@ -258,7 +258,7 @@ public class LoaiTrangThaiBatThuong : IDisposable
 	// Nghiệp vụ: tạo hiệu ứng bất thường lên NPC và liên kết người chơi liên quan.
 	public LoaiTrangThaiBatThuong(NpcClass npc, int npcPlayerId, int duration, int statusId, double statusAmount)
 	{
-		NpcPlayId = npcPlayerId;
+		NpcplayerId = npcPlayerId;
 		FLD_PID = statusId;
 		time = DateTime.Now;
 		time = time.AddMilliseconds(duration);
@@ -274,8 +274,8 @@ public class LoaiTrangThaiBatThuong : IDisposable
 	// Nghiệp vụ: tạo hiệu ứng bất thường có cả người chơi và NPC tham gia.
 	public LoaiTrangThaiBatThuong(Players player, NpcClass npc, int npcPlayerId, int duration, int statusId, double statusAmount)
 	{
-		PlayS = player;
-		NpcPlayId = npcPlayerId;
+		playerS = player;
+		NpcplayerId = npcPlayerId;
 		FLD_PID = statusId;
 		time = DateTime.Now;
 		time = time.AddMilliseconds(duration);
@@ -291,7 +291,7 @@ public class LoaiTrangThaiBatThuong : IDisposable
 	// Nghiệp vụ: tạo hiệu ứng bất thường định kỳ trên NPC.
 	public LoaiTrangThaiBatThuong(NpcClass npc, int npcPlayerId, int duration, int statusId, double statusAmount, int tickInterval)
 	{
-		NpcPlayId = npcPlayerId;
+		NpcplayerId = npcPlayerId;
 		FLD_PID = statusId;
 		time = DateTime.Now;
 		time = time.AddMilliseconds(duration);
@@ -354,7 +354,7 @@ public class LoaiTrangThaiBatThuong : IDisposable
 				case 44:
 					if (World.CoBatVuNoDienxongCuaYamaHayKhong == 1)
 					{
-						Npc.TriggerYanwangBurst(PlayS, NpcPlayId);
+						Npc.TriggerYanwangBurst(playerS, NpcplayerId);
 					}
 					break;
 				}
@@ -363,71 +363,71 @@ public class LoaiTrangThaiBatThuong : IDisposable
 				num = 10;
 				Dispose();
 			}
-			else if (Play != null)
+			else if (player != null)
 			{
 				num = 11;
 				switch (FLD_PID)
 				{
 				case 1:
-					Play.NguCoMeHonHuong_GiamTanCong = 0.0;
-					Play.UpdateSkillsAndStatus();
+					player.NguCoMeHonHuong_GiamTanCong = 0.0;
+					player.UpdateSkillsAndStatus();
 					break;
 				case 13:
-					Play.ThapHuongNhuyenCanTan_GiamTanCong = 0.0;
-					Play.UpdateSkillsAndStatus();
+					player.ThapHuongNhuyenCanTan_GiamTanCong = 0.0;
+					player.UpdateSkillsAndStatus();
 					break;
 				case 22:
-					Play.CamSu_DuongMinhXuanHieu_GiamTanCong = 0.0;
-					Play.UpdateSkillsAndStatus();
+					player.CamSu_DuongMinhXuanHieu_GiamTanCong = 0.0;
+					player.UpdateSkillsAndStatus();
 					break;
 				case 14:
-					Play.TieuGapTan_GiamPhongThu = 0.0;
-					Play.UpdateSkillsAndStatus();
+					player.TieuGapTan_GiamPhongThu = 0.0;
+					player.UpdateSkillsAndStatus();
 					break;
 				case 25:
-					Play.CamSu_TieuHuongVuDa_GiamPhongThu = 0.0;
-					Play.UpdateSkillsAndStatus();
+					player.CamSu_TieuHuongVuDa_GiamPhongThu = 0.0;
+					player.UpdateSkillsAndStatus();
 					break;
 				case 3:
-					Play.TrungDoc = false;
+					player.TrungDoc = false;
 					break;
 				case 4:
-					Play.KhoaNhanVat = false;
+					player.KhoaNhanVat = false;
 					break;
 				case 12:
-					Play.ThienThuy_GiamSinhMenh = 0.0;
-					Play.UpdateHealthManaSp();
+					player.ThienThuy_GiamSinhMenh = 0.0;
+					player.UpdateHealthManaSp();
 					break;
 				case 15:
-					Play.MeHonTan_GiamNoiCong = 0.0;
-					Play.UpdateHealthManaSp();
+					player.MeHonTan_GiamNoiCong = 0.0;
+					player.UpdateHealthManaSp();
 					break;
 				case 8:
-					Play.KhoaNhanVat = false;
+					player.KhoaNhanVat = false;
 					break;
 				case 9:
-					Play.addFLD_追加百分比_防御(0.07);
-					Play.UpdateSkillsAndStatus();
+					player.addFLD_追加百分比_防御(0.07);
+					player.UpdateSkillsAndStatus();
 					break;
 				case 17:
-					Play.KhoaNhanVat = false;
+					player.KhoaNhanVat = false;
 					break;
 				case 26:
-					Play.KhoaNhanVat = false;
+					player.KhoaNhanVat = false;
 					break;
 				case 54:
-					Play.KhoaNhanVat = false;
+					player.KhoaNhanVat = false;
 					break;
 				case 28:
-					Play.CheDoAnToan = 1;
-					Play.KhoaNhanVat = false;
+					player.CheDoAnToan = 1;
+					player.KhoaNhanVat = false;
 					break;
 				}
 				num = 22;
-				if (Play.TrangThaiBatThuong != null)
+				if (player.TrangThaiBatThuong != null)
 				{
 					num = 23;
-					Play.TrangThaiBatThuong.TryRemove(FLD_PID, out value);
+					player.TrangThaiBatThuong.TryRemove(FLD_PID, out value);
 				}
 				num = 24;
 				ApplyStatusEffect(FLD_PID, 0, 0, 0);
@@ -437,7 +437,7 @@ public class LoaiTrangThaiBatThuong : IDisposable
 		}
 		catch (Exception ex)
 		{
-			PlayS.SoLanBaoLoi++;
+			playerS.SoLanBaoLoi++;
 			if (World.是否开启票红字2 == 1)
 			{
 				Form1.WriteLine(100, num + "|异常状态类时间结束事件出错[" + FLD_PID + "]" + ex);
@@ -465,15 +465,15 @@ public class LoaiTrangThaiBatThuong : IDisposable
 		Buffer.BlockCopy(BitConverter.GetBytes(durationValue), 0, array, 38, 4);
 		Buffer.BlockCopy(BitConverter.GetBytes(tickIntervalValue), 0, array, 54, 4);
 		Buffer.BlockCopy(BitConverter.GetBytes(statusAmountValue), 0, array, 42, 4);
-		if (Play != null)
+		if (player != null)
 		{
-			Buffer.BlockCopy(BitConverter.GetBytes(Play.ID_ToanServerCuaNhanVat), 0, array, 14, 2);
-			Buffer.BlockCopy(BitConverter.GetBytes(Play.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
-			if (Play.Client != null)
+			Buffer.BlockCopy(BitConverter.GetBytes(player.ID_ToanServerCuaNhanVat), 0, array, 14, 2);
+			Buffer.BlockCopy(BitConverter.GetBytes(player.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
+			if (player.Client != null)
 			{
-				Play.Client.SendMultiPacket(array, array.Length);
+				player.Client.SendMultiPacket(array, array.Length);
 			}
-			Play.BroadcastMultiplePacketsToNearbyPlayers(array, array.Length);
+			player.BroadcastMultiplePacketsToNearbyPlayers(array, array.Length);
 		}
 		else if (Npc != null)
 		{
@@ -498,15 +498,15 @@ public class LoaiTrangThaiBatThuong : IDisposable
 		Buffer.BlockCopy(BitConverter.GetBytes(enabledFlag), 0, array, 62, 4);
 		Buffer.BlockCopy(BitConverter.GetBytes(durationValue), 0, array, 38, 4);
 		Buffer.BlockCopy(BitConverter.GetBytes(statusAmountValue), 0, array, 42, 4);
-		if (Play != null)
+		if (player != null)
 		{
-			Buffer.BlockCopy(BitConverter.GetBytes(Play.ID_ToanServerCuaNhanVat), 0, array, 14, 2);
-			Buffer.BlockCopy(BitConverter.GetBytes(Play.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
-			if (Play.Client != null)
+			Buffer.BlockCopy(BitConverter.GetBytes(player.ID_ToanServerCuaNhanVat), 0, array, 14, 2);
+			Buffer.BlockCopy(BitConverter.GetBytes(player.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
+			if (player.Client != null)
 			{
-				Play.Client.SendMultiPacket(array, array.Length);
+				player.Client.SendMultiPacket(array, array.Length);
 			}
-			Play.BroadcastMultiplePacketsToNearbyPlayers(array, array.Length);
+			player.BroadcastMultiplePacketsToNearbyPlayers(array, array.Length);
 		}
 		else if (Npc != null)
 		{
@@ -530,11 +530,11 @@ public class LoaiTrangThaiBatThuong : IDisposable
 	public void 状态效果(int statusId, int enabled, int statusAmount, int duration) => ApplyStatusEffect(statusId, enabled, statusAmount, duration);
 
 	// wrapper tương thích cho hiệu ứng chảy máu nhân vật.
-	public void 异常状态类出血人物(double ycztsll) => StartBleedingPlayerEffect(ycztsll);
+	public void 异常状态类出血人物(double effectAmount) => StartBleedingPlayerEffect(effectAmount);
 	// wrapper tương thích cho hiệu ứng chảy máu quái vật.
-	public void 异常状态类出血怪物(Players Play, double ycztsll) => StartBleedingMonsterEffect(Play, ycztsll);
+	public void 异常状态类出血怪物(Players player, double effectAmount) => StartBleedingMonsterEffect(player, effectAmount);
 	// wrapper tương thích cho hiệu ứng chảy máu diện rộng.
-	public void 异常状态类出血红潮散(double ycztsll) => StartBleedingRedTideEffect(ycztsll);
+	public void 异常状态类出血红潮散(double effectAmount) => StartBleedingRedTideEffect(effectAmount);
 	// wrapper tương thích cho hiệu ứng giảm MP định kỳ.
-	public void 异常状态类掉蓝(double ycztsll) => StartManaDrainEffect(ycztsll);
+	public void 异常状态类掉蓝(double effectAmount) => StartManaDrainEffect(effectAmount);
 }

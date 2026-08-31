@@ -7872,6 +7872,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Refactored 20 private backing identifiers across item attribute and status models.
 - Verified property callers, wrapper direction, packet shape and paired builds.
 
+## Batch 2026-08-31: GS status-effect parameter normalization
+
+- Normalized effect amount/player parameters in status implementations and wrappers.
+- Substring audit restored protected identifiers; paired builds passed.
+
 ## Batch 2026-08-31: GS PVP and boss-siege lifecycle state
 
 - Refactored 20 private timer/player/event-state identifiers.

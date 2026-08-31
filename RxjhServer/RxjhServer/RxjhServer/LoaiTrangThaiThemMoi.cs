@@ -9,7 +9,7 @@ public class LoaiTrangThaiThemMoi : IDisposable
 
 	public DateTime time;
 
-	public Players Play;
+	public Players player;
 
 	private int statusOwnerIdValue;
 
@@ -74,7 +74,7 @@ public class LoaiTrangThaiThemMoi : IDisposable
 			npcyd.Dispose();
 			npcyd = null;
 		}
-		Play = null;
+		player = null;
 	}
 
 	// Nghiệp vụ: tạo hiệu ứng trạng thái mới theo vật phẩm và số lượng áp dụng.
@@ -85,7 +85,7 @@ public class LoaiTrangThaiThemMoi : IDisposable
 		this.数量类型 = quantityType;
 		time = DateTime.Now;
 		time = time.AddMilliseconds(duration);
-		Play = player;
+		player = player;
 		npcyd = new System.Timers.Timer(duration);
 		npcyd.Elapsed += HandleNewStatusTimer2;
 		npcyd.Enabled = true;
@@ -108,12 +108,12 @@ public class LoaiTrangThaiThemMoi : IDisposable
 			npcyd.Dispose();
 			npcyd = null;
 		}
-		if (Play == null)
+		if (player == null)
 		{
 			Dispose();
 			return;
 		}
-		if (!Play.DangThoat && Play.Client.xunning)
+		if (!player.DangThoat && player.Client.xunning)
 		{
 			try
 			{
@@ -122,207 +122,207 @@ public class LoaiTrangThaiThemMoi : IDisposable
 				case 1:
 					if (数量类型 == 2)
 					{
-						Play.delFLD_追加百分比_攻击(0.01 * (double)数量);
-						if (Play.FLD_ThemPhanTram_TanCong < 0.0)
+						player.delFLD_追加百分比_攻击(0.01 * (double)数量);
+						if (player.FLD_ThemPhanTram_TanCong < 0.0)
 						{
-							Play.FLD_ThemPhanTram_TanCong = 0.0;
+							player.FLD_ThemPhanTram_TanCong = 0.0;
 						}
 					}
 					else if (数量类型 == 1)
 					{
-						Play.FLD_NhanVat_Them_TanCong -= 数量;
-						if (Play.FLD_NhanVat_Them_TanCong < 0)
+						player.FLD_NhanVat_Them_TanCong -= 数量;
+						if (player.FLD_NhanVat_Them_TanCong < 0)
 						{
-							Play.FLD_NhanVat_Them_TanCong = 0;
+							player.FLD_NhanVat_Them_TanCong = 0;
 						}
 					}
-					Play.UpdateSkillsAndStatus();
+					player.UpdateSkillsAndStatus();
 					break;
 				case 2:
 					if (数量类型 == 2)
 					{
-						Play.delFLD_追加百分比_防御(0.01 * (double)数量);
-						if (Play.FLD_ThemPhanTram_PhongThu < 0.0)
+						player.delFLD_追加百分比_防御(0.01 * (double)数量);
+						if (player.FLD_ThemPhanTram_PhongThu < 0.0)
 						{
-							Play.FLD_ThemPhanTram_PhongThu = 0.0;
+							player.FLD_ThemPhanTram_PhongThu = 0.0;
 						}
 					}
 					else if (数量类型 == 1)
 					{
-						Play.FLD_NhanVat_Them_PhongThu -= 数量;
-						if (Play.FLD_NhanVat_Them_PhongThu < 0)
+						player.FLD_NhanVat_Them_PhongThu -= 数量;
+						if (player.FLD_NhanVat_Them_PhongThu < 0)
 						{
-							Play.FLD_NhanVat_Them_PhongThu = 0;
+							player.FLD_NhanVat_Them_PhongThu = 0;
 						}
 					}
-					Play.UpdateSkillsAndStatus();
+					player.UpdateSkillsAndStatus();
 					break;
 				case 3:
 					if (数量类型 == 2)
 					{
-						Play.FLD_ThemPhanTram_HP_Max -= 0.01 * (double)数量;
-						if (Play.FLD_ThemPhanTram_HP_Max < 0.0)
+						player.FLD_ThemPhanTram_HP_Max -= 0.01 * (double)数量;
+						if (player.FLD_ThemPhanTram_HP_Max < 0.0)
 						{
-							Play.FLD_ThemPhanTram_HP_Max = 0.0;
+							player.FLD_ThemPhanTram_HP_Max = 0.0;
 						}
 					}
 					else if (数量类型 == 1)
 					{
-						Play.NhanVatThemToiDa_HP -= 数量;
-						if (Play.NhanVatThemToiDa_HP < 0)
+						player.NhanVatThemToiDa_HP -= 数量;
+						if (player.NhanVatThemToiDa_HP < 0)
 						{
-							Play.NhanVatThemToiDa_HP = 0;
+							player.NhanVatThemToiDa_HP = 0;
 						}
 					}
-					if (Play.HP_NhanVat > Play.NhanVatToiDa_HP)
+					if (player.HP_NhanVat > player.NhanVatToiDa_HP)
 					{
-						Play.HP_NhanVat = Play.NhanVatToiDa_HP;
+						player.HP_NhanVat = player.NhanVatToiDa_HP;
 					}
-					Play.UpdateHealthManaSp();
+					player.UpdateHealthManaSp();
 					break;
 				case 4:
 					if (数量类型 == 2)
 					{
-						Play.FLD_ThemPhanTram_MP_Max -= 0.01 * (double)数量;
-						if (Play.FLD_ThemPhanTram_MP_Max < 0.0)
+						player.FLD_ThemPhanTram_MP_Max -= 0.01 * (double)数量;
+						if (player.FLD_ThemPhanTram_MP_Max < 0.0)
 						{
-							Play.FLD_ThemPhanTram_MP_Max = 0.0;
+							player.FLD_ThemPhanTram_MP_Max = 0.0;
 						}
 					}
 					else if (数量类型 == 1)
 					{
-						Play.NhanVatThemToiDa_MP -= 数量;
-						if (Play.NhanVatThemToiDa_MP < 0)
+						player.NhanVatThemToiDa_MP -= 数量;
+						if (player.NhanVatThemToiDa_MP < 0)
 						{
-							Play.NhanVatThemToiDa_MP = 0;
+							player.NhanVatThemToiDa_MP = 0;
 						}
 					}
-					if (Play.NhanVat_MP > Play.NhanVatToiDa_MP)
+					if (player.NhanVat_MP > player.NhanVatToiDa_MP)
 					{
-						Play.NhanVat_MP = Play.NhanVatToiDa_MP;
+						player.NhanVat_MP = player.NhanVatToiDa_MP;
 					}
-					Play.UpdateHealthManaSp();
+					player.UpdateHealthManaSp();
 					break;
 				case 5:
 					if (数量类型 == 2)
 					{
-						Play.FLD_ThemPhanTram_ChinhXac -= 0.01 * (double)数量;
-						if (Play.FLD_ThemPhanTram_ChinhXac < 0.0)
+						player.FLD_ThemPhanTram_ChinhXac -= 0.01 * (double)数量;
+						if (player.FLD_ThemPhanTram_ChinhXac < 0.0)
 						{
-							Play.FLD_ThemPhanTram_ChinhXac = 0.0;
+							player.FLD_ThemPhanTram_ChinhXac = 0.0;
 						}
-						Play.UpdateSkillsAndStatus();
+						player.UpdateSkillsAndStatus();
 					}
 					else if (数量类型 == 1)
 					{
-						Play.FLD_NhanVat_Them_ChinhXac -= 数量;
-						if (Play.FLD_NhanVat_Them_ChinhXac < 0)
+						player.FLD_NhanVat_Them_ChinhXac -= 数量;
+						if (player.FLD_NhanVat_Them_ChinhXac < 0)
 						{
-							Play.FLD_NhanVat_Them_ChinhXac = 0;
+							player.FLD_NhanVat_Them_ChinhXac = 0;
 						}
-						Play.UpdateSkillsAndStatus();
+						player.UpdateSkillsAndStatus();
 					}
 					break;
 				case 6:
 					if (数量类型 == 2)
 					{
-						Play.FLD_NhanVat_ThemPhanTram_NeTranh -= 0.01 * (double)数量;
-						if (Play.FLD_NhanVat_ThemPhanTram_NeTranh < 0.0)
+						player.FLD_NhanVat_ThemPhanTram_NeTranh -= 0.01 * (double)数量;
+						if (player.FLD_NhanVat_ThemPhanTram_NeTranh < 0.0)
 						{
-							Play.FLD_NhanVat_ThemPhanTram_NeTranh = 0.0;
+							player.FLD_NhanVat_ThemPhanTram_NeTranh = 0.0;
 						}
-						Play.UpdateSkillsAndStatus();
+						player.UpdateSkillsAndStatus();
 					}
 					else if (数量类型 == 1)
 					{
-						Play.FLD_NhanVat_Them_NeTranh -= 数量;
-						if (Play.FLD_NhanVat_Them_NeTranh < 0)
+						player.FLD_NhanVat_Them_NeTranh -= 数量;
+						if (player.FLD_NhanVat_Them_NeTranh < 0)
 						{
-							Play.FLD_NhanVat_Them_NeTranh = 0;
+							player.FLD_NhanVat_Them_NeTranh = 0;
 						}
-						Play.UpdateSkillsAndStatus();
+						player.UpdateSkillsAndStatus();
 					}
 					break;
 				case 7:
 					if (数量类型 == 2)
 					{
-						Play.FLD_NhanVat_PhanTramSucTanCongVoCong -= 0.01 * (double)数量;
-						if (Play.FLD_NhanVat_PhanTramSucTanCongVoCong < 0.0)
+						player.FLD_NhanVat_PhanTramSucTanCongVoCong -= 0.01 * (double)数量;
+						if (player.FLD_NhanVat_PhanTramSucTanCongVoCong < 0.0)
 						{
-							Play.FLD_NhanVat_PhanTramSucTanCongVoCong = 0.0;
+							player.FLD_NhanVat_PhanTramSucTanCongVoCong = 0.0;
 						}
 					}
-					Play.UpdateSkillsAndStatus();
+					player.UpdateSkillsAndStatus();
 					break;
 				case 8:
 					if (数量类型 == 2)
 					{
-						Play.FLD_NhanVat_PhanTramPhongThuVoCong -= 0.01 * (double)数量;
-						if (Play.FLD_NhanVat_PhanTramPhongThuVoCong < 0.0)
+						player.FLD_NhanVat_PhanTramPhongThuVoCong -= 0.01 * (double)数量;
+						if (player.FLD_NhanVat_PhanTramPhongThuVoCong < 0.0)
 						{
-							Play.FLD_NhanVat_PhanTramPhongThuVoCong = 0.0;
+							player.FLD_NhanVat_PhanTramPhongThuVoCong = 0.0;
 						}
 					}
 					else if (数量类型 == 1)
 					{
-						Play.FLD_NhanVat_Them_NeTranh -= 数量;
-						if (Play.FLD_NhanVat_Them_NeTranh < 0)
+						player.FLD_NhanVat_Them_NeTranh -= 数量;
+						if (player.FLD_NhanVat_Them_NeTranh < 0)
 						{
-							Play.FLD_NhanVat_Them_NeTranh = 0;
+							player.FLD_NhanVat_Them_NeTranh = 0;
 						}
-						Play.UpdateSkillsAndStatus();
+						player.UpdateSkillsAndStatus();
 					}
-					Play.UpdateSkillsAndStatus();
+					player.UpdateSkillsAndStatus();
 					break;
 				case 9:
 					if (数量类型 == 2)
 					{
-						Play.FLD_NhanVat_Them_KinhNghiemTheoPhanTram -= 0.01 * (double)数量;
-						if (Play.FLD_NhanVat_Them_KinhNghiemTheoPhanTram < 0.0)
+						player.FLD_NhanVat_Them_KinhNghiemTheoPhanTram -= 0.01 * (double)数量;
+						if (player.FLD_NhanVat_Them_KinhNghiemTheoPhanTram < 0.0)
 						{
-							Play.FLD_NhanVat_Them_KinhNghiemTheoPhanTram = 0.0;
+							player.FLD_NhanVat_Them_KinhNghiemTheoPhanTram = 0.0;
 						}
 					}
 					break;
 				case 10:
 					if (数量类型 == 2)
 					{
-						Play.FLD_NhanVat_Them_PhanTramTyLeHopThanh -= 0.01 * (double)数量;
+						player.FLD_NhanVat_Them_PhanTramTyLeHopThanh -= 0.01 * (double)数量;
 					}
 					break;
 				case 12:
 					if (数量类型 == 2)
 					{
-						Play.FLD_NhanVat_Them_GoldTheoPhanTram -= 0.01 * (double)数量;
+						player.FLD_NhanVat_Them_GoldTheoPhanTram -= 0.01 * (double)数量;
 					}
 					break;
 				case 13:
 					if (数量类型 == 2)
 					{
-						Play.FLD_NhanVat_Them_PhanTramXacSuatxoiVatPham -= 0.01 * (double)数量;
+						player.FLD_NhanVat_Them_PhanTramXacSuatxoiVatPham -= 0.01 * (double)数量;
 					}
 					break;
 				case 14:
-					Play.FLD_NhanVat_Them_KhiCong -= 数量;
-					Play.RecalculateQiGongStats();
-					Play.UpdateSkillsAndStatus();
+					player.FLD_NhanVat_Them_KhiCong -= 数量;
+					player.RecalculateQiGongStats();
+					player.UpdateSkillsAndStatus();
 					break;
 				case 15:
 					if (数量类型 == 2)
 					{
-						Play.FLD_NhanVat_Them_KyNangTheoPhanTram -= 0.01 * (double)数量;
-						if (Play.FLD_NhanVat_Them_KyNangTheoPhanTram < 0.0)
+						player.FLD_NhanVat_Them_KyNangTheoPhanTram -= 0.01 * (double)数量;
+						if (player.FLD_NhanVat_Them_KyNangTheoPhanTram < 0.0)
 						{
-							Play.FLD_NhanVat_Them_KyNangTheoPhanTram = 0.0;
+							player.FLD_NhanVat_Them_KyNangTheoPhanTram = 0.0;
 						}
 					}
 					break;
 				}
-				if (Play.DanhSachTrangThaiThemMoi != null)
+				if (player.DanhSachTrangThaiThemMoi != null)
 				{
-					Play.DanhSachTrangThaiThemMoi.TryRemove(FLD_PID, out var _);
+					player.DanhSachTrangThaiThemMoi.TryRemove(FLD_PID, out var _);
 				}
-				Play.ApplyNewStatusEffect(FLD_PID, 0, FLD_sj, 数量, 数量类型);
+				player.ApplyNewStatusEffect(FLD_PID, 0, FLD_sj, 数量, 数量类型);
 				Dispose();
 				return;
 			}
@@ -336,9 +336,9 @@ public class LoaiTrangThaiThemMoi : IDisposable
 				Dispose();
 			}
 		}
-		if (Play.DanhSachTrangThaiThemMoi != null)
+		if (player.DanhSachTrangThaiThemMoi != null)
 		{
-			Play.DanhSachTrangThaiThemMoi.Clear();
+			player.DanhSachTrangThaiThemMoi.Clear();
 		}
 		Dispose();
 	}

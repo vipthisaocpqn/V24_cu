@@ -12,7 +12,7 @@ public class LoaiTrangThaiBatThuongCuaThanNu : IDisposable
 
 	public DateTime time;
 
-	public Players Play;
+	public Players player;
 
 	public NpcClass Npc;
 
@@ -29,7 +29,7 @@ public class LoaiTrangThaiBatThuongCuaThanNu : IDisposable
 	// Nghiệp vụ: thời điểm hiệu ứng Thần Nữ hết hạn.
 	public DateTime DeityStatusExpiration { get => time; set => time = value; }
 	// Nghiệp vụ: nhân vật chịu hiệu ứng Thần Nữ.
-	public Players DeityAffectedPlayer { get => Play; set => Play = value; }
+	public Players DeityAffectedPlayer { get => player; set => player = value; }
 
 	public int FLD_PID
 	{
@@ -87,7 +87,7 @@ public class LoaiTrangThaiBatThuongCuaThanNu : IDisposable
 			yczt.Dispose();
 			yczt = null;
 		}
-		Play = null;
+		player = null;
 		Npc = null;
 	}
 
@@ -103,7 +103,7 @@ public class LoaiTrangThaiBatThuongCuaThanNu : IDisposable
 		this.伤害 = damage;
 		time = DateTime.Now;
 		time = time.AddMilliseconds(duration);
-		Play = player;
+		player = player;
 		npcyd = new System.Timers.Timer(duration);
 		npcyd.Elapsed += HandleGoddessStatusExpiration;
 		npcyd.Enabled = true;
@@ -131,63 +131,63 @@ public class LoaiTrangThaiBatThuongCuaThanNu : IDisposable
 			npcyd.Dispose();
 			npcyd = null;
 		}
-		if (Play == null || Play.Client.IsOfflineTraining)
+		if (player == null || player.Client.IsOfflineTraining)
 		{
 			Dispose();
 			return;
 		}
-		if (!Play.DangThoat && Play.Client.xunning)
+		if (!player.DangThoat && player.Client.xunning)
 		{
 			try
 			{
 				switch (FLD_PID)
 				{
 				case 52:
-					Play.FLD_ThanNu_Them_TanCong = 0;
-					Play.FLD_ThanNu_Them_PhongThu = 0;
-					Play.UpdateSkillsAndStatus();
+					player.FLD_ThanNu_Them_TanCong = 0;
+					player.FLD_ThanNu_Them_PhongThu = 0;
+					player.UpdateSkillsAndStatus();
 					break;
 				case 34:
-					Play.FLD_ThanNu_Giam_TanCong = 0;
-					Play.FLD_ThanNu_Giam_PhongThu = 0;
-					Play.UpdateSkillsAndStatus();
+					player.FLD_ThanNu_Giam_TanCong = 0;
+					player.FLD_ThanNu_Giam_PhongThu = 0;
+					player.UpdateSkillsAndStatus();
 					break;
 				case 35:
-					Play.FLD_ThanNu_Giam_TanCong = 0;
-					Play.FLD_ThanNu_Giam_PhongThu = 0;
-					Play.UpdateSkillsAndStatus();
+					player.FLD_ThanNu_Giam_TanCong = 0;
+					player.FLD_ThanNu_Giam_PhongThu = 0;
+					player.UpdateSkillsAndStatus();
 					break;
 				case 42:
-					Play.属性封印 = 0.0;
-					Play.UpdateSkillsAndStatus();
+					player.属性封印 = 0.0;
+					player.UpdateSkillsAndStatus();
 					break;
 				case 44:
-					Play.触发人物阎王爆();
+					player.触发人物阎王爆();
 					break;
 				case 882:
-					Play.FLD_SoAmVoHuanGiamSatThuong = 0.0;
-					Play.UpdateHealthManaSp();
+					player.FLD_SoAmVoHuanGiamSatThuong = 0.0;
+					player.UpdateHealthManaSp();
 					break;
 				case 242:
-					Play.FLD_NhanVat_Them_TanCong -= 15;
-					if (Play.FLD_NhanVat_Them_TanCong < 0)
+					player.FLD_NhanVat_Them_TanCong -= 15;
+					if (player.FLD_NhanVat_Them_TanCong < 0)
 					{
-						Play.FLD_NhanVat_Them_TanCong = 0;
+						player.FLD_NhanVat_Them_TanCong = 0;
 					}
-					Play.FLD_NhanVat_Them_PhongThu -= 15;
-					if (Play.FLD_NhanVat_Them_PhongThu < 0)
+					player.FLD_NhanVat_Them_PhongThu -= 15;
+					if (player.FLD_NhanVat_Them_PhongThu < 0)
 					{
-						Play.FLD_NhanVat_Them_PhongThu = 0;
+						player.FLD_NhanVat_Them_PhongThu = 0;
 					}
-					Play.NhanVatThemToiDa_HP -= 300;
-					Play.NhanVatThemToiDa_MP -= 300;
-					Play.FLD_NhanVat_Them_KinhNghiemTheoPhanTram -= 0.2;
-					Play.FLD_QuaCuoi_Them_DaThuocTinh = 0;
-					Play.UpdateSkillsAndStatus();
-					Play.UpdateHealthManaSp();
+					player.NhanVatThemToiDa_HP -= 300;
+					player.NhanVatThemToiDa_MP -= 300;
+					player.FLD_NhanVat_Them_KinhNghiemTheoPhanTram -= 0.2;
+					player.FLD_QuaCuoi_Them_DaThuocTinh = 0;
+					player.UpdateSkillsAndStatus();
+					player.UpdateHealthManaSp();
 					break;
 				}
-				Play.TrangThaiBatThuongCuaThanNu.TryRemove(FLD_PID, out var _);
+				player.TrangThaiBatThuongCuaThanNu.TryRemove(FLD_PID, out var _);
 				神女状态效果(FLD_PID);
 				Dispose();
 				return;
@@ -202,9 +202,9 @@ public class LoaiTrangThaiBatThuongCuaThanNu : IDisposable
 				Dispose();
 			}
 		}
-		if (Play.TrangThaiBatThuongCuaThanNu != null)
+		if (player.TrangThaiBatThuongCuaThanNu != null)
 		{
-			Play.TrangThaiBatThuongCuaThanNu.Clear();
+			player.TrangThaiBatThuongCuaThanNu.Clear();
 		}
 		Dispose();
 	}
@@ -219,15 +219,15 @@ public class LoaiTrangThaiBatThuongCuaThanNu : IDisposable
 		}
 		byte[] array = Converter.hexStringToByte("AA553E00250040153800000000002500000034000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000055AA");
 		Buffer.BlockCopy(BitConverter.GetBytes(statusIdentifier), 0, array, 18, 4);
-		if (Play != null)
+		if (player != null)
 		{
-			Buffer.BlockCopy(BitConverter.GetBytes(Play.ID_ToanServerCuaNhanVat), 0, array, 14, 2);
-			Buffer.BlockCopy(BitConverter.GetBytes(Play.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
-			if (Play.Client != null)
+			Buffer.BlockCopy(BitConverter.GetBytes(player.ID_ToanServerCuaNhanVat), 0, array, 14, 2);
+			Buffer.BlockCopy(BitConverter.GetBytes(player.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
+			if (player.Client != null)
 			{
-				Play.Client.Send(array, array.Length);
+				player.Client.Send(array, array.Length);
 			}
-			Play.BroadcastDataToNearbyPlayers(array, array.Length);
+			player.BroadcastDataToNearbyPlayers(array, array.Length);
 		}
 	}
 
@@ -245,15 +245,15 @@ public class LoaiTrangThaiBatThuongCuaThanNu : IDisposable
 		Buffer.BlockCopy(BitConverter.GetBytes(enabledFlag), 0, array, 62, 4);
 		Buffer.BlockCopy(BitConverter.GetBytes(durationValue), 0, array, 38, 4);
 		Buffer.BlockCopy(BitConverter.GetBytes(statusAmountValue), 0, array, 42, 4);
-		if (Play != null)
+		if (player != null)
 		{
-			Buffer.BlockCopy(BitConverter.GetBytes(Play.ID_ToanServerCuaNhanVat), 0, array, 14, 2);
-			Buffer.BlockCopy(BitConverter.GetBytes(Play.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
-			if (Play.Client != null)
+			Buffer.BlockCopy(BitConverter.GetBytes(player.ID_ToanServerCuaNhanVat), 0, array, 14, 2);
+			Buffer.BlockCopy(BitConverter.GetBytes(player.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
+			if (player.Client != null)
 			{
-				Play.Client.SendMultiPacket(array, array.Length);
+				player.Client.SendMultiPacket(array, array.Length);
 			}
-			Play.BroadcastMultiplePacketsToNearbyPlayers(array, array.Length);
+			player.BroadcastMultiplePacketsToNearbyPlayers(array, array.Length);
 		}
 		else if (Npc != null)
 		{

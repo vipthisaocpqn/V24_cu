@@ -3397,6 +3397,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Giữ nguyên public API, Chinese wrapper, packet shape và timer contract.
 - Audit và build GS/LoginServer thành công.
 
+## Batch 2026-08-31: GS status-effect parameter normalization
+
+- Chuẩn hóa tham số effect/player trong ba status class.
+- Audit sửa các substring residue nhưng giữ nguyên public/wrapper/protocol surface.
+- GS và LoginServer `Debug|x86` build thành công.
+
 ## Batch 2026-08-31: GS PVP and boss-siege lifecycle state
 
 - Chuẩn hóa 20 private timer/player/event state trong `EvePVPClass` và `boss攻城`.

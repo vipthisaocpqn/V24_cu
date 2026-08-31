@@ -1217,6 +1217,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed 20 private backing identifiers in `HcItimesClass`, `LoaiTrangThaiThemMoi` and `LoaiTrangThaiBatThuong`.
 - Preserved public item/status methods, Chinese wrappers, packet data shape and timer contracts.
 
+# Batch 2026-08-31: GS status-effect parameter normalization
+
+- Normalized status-effect parameters across three status classes.
+- Preserved Chinese wrappers, overloads, public properties, timer contracts and packet behavior.
+
 # Batch 2026-08-31: GS PVP and boss-siege lifecycle state
 
 - Renamed 20 private timer/player/event-state identifiers in `EvePVPClass` and `boss攻城`.
