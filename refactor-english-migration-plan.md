@@ -8065,5 +8065,10 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 ## Batch 2026-08-31: GS equipment display helper normalization
 
+## Batch 2026-08-31: GS dungeon and recharge helper bridge
+
+- Normalize six private map/monster and cumulative-recharge lookup helpers to English implementations.
+- Keep one-way Chinese compatibility wrappers and preserve all reward/map behavior.
+
 - Normalize five private equipment enhancement, soul, evolution and attribute text helpers in `PlayersBes`.
 - Keep client-facing Chinese text and packet data unchanged; audit callers and parsing offsets.

@@ -3857,3 +3857,5 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: normalized GS DropClass internal method parameters; preserved overloads, wrappers, FLD mapping and drop behavior; paired build passed.
 
 2026-08-31: renamed five `PlayersBes` private equipment display helpers to English canonical names; audited callers, overloads, substring residue and protected literals; paired builds passed.
+
+2026-08-31: added six English canonical private dungeon/recharge helpers and one-way Chinese compatibility wrappers; preserved map/reward identifiers and behavior; paired builds passed.

@@ -1386,6 +1386,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 # Batch 2026-08-31: GS equipment display helper normalization
 
+# Batch 2026-08-31: GS dungeon and recharge helper bridge
+
+- Added English canonical implementations for six private dungeon/recharge lookup helpers in `Players`.
+- Preserved Chinese caller wrappers, game data types, reward thresholds and map identifiers.
+
 - Renamed five private `PlayersBes` equipment display helpers and parsing identifiers to English semantic names.
 - Preserved Chinese display literals, packet construction, offsets, callers and gameplay behavior.
 

@@ -4838,7 +4838,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			反制气功类2.反制气功ID = value.反制气功ID;
 			if (!GetFZQG(反制气功类2.反制气功ID))
 			{
-				KhiCongPhanChe.Add(反制气功类2.反制气功ID, 反制气功类2);
+			KhiCongPhanChe.Add(反制气功类2.反制气功ID, 反制气功类2);
 			}
 		}
 	}
@@ -29683,44 +29683,54 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		return "移动完成，收取手续费10000金币";
 	}
 
-	private int 得到充值礼包(int 档次)
+	// Nghiệp vụ: lấy mã vật phẩm gói thưởng theo bậc nạp tích lũy.
+	private int GetCumulativeRechargeRewardPackage(int tier)
 	{
 		int result = 0;
-		foreach (CumulativeRechargeRewardTier value in World.累计充值称号.Values)
+		foreach (CumulativeRechargeRewardTier rewardTier in World.累计充值称号.Values)
 		{
-			if (value.Tier == 档次)
+			if (rewardTier.Tier == tier)
 			{
-				result = value.xewardPackageId;
+				result = rewardTier.xewardPackageId;
 			}
 		}
 		return result;
 	}
 
-	private int 累计充值最小(int 档次)
+	// Nghiệp vụ: lấy ngưỡng nạp tối thiểu của bậc thưởng tích lũy.
+	private int GetCumulativeRechargeMinimum(int tier)
 	{
 		int result = 0;
-		foreach (CumulativeRechargeRewardTier value in World.累计充值称号.Values)
+		foreach (CumulativeRechargeRewardTier rewardTier in World.累计充值称号.Values)
 		{
-			if (value.Tier == 档次)
+			if (rewardTier.Tier == tier)
 			{
-					result = value.MinimumRecharge;
+					result = rewardTier.MinimumRecharge;
 			}
 		}
 		return result;
 	}
 
-	private int 累计充值最大(int 档次)
+	// Nghiệp vụ: lấy ngưỡng nạp tối đa của bậc thưởng tích lũy.
+	private int GetCumulativeRechargeMaximum(int tier)
 	{
 		int result = 0;
-		foreach (CumulativeRechargeRewardTier value in World.累计充值称号.Values)
+		foreach (CumulativeRechargeRewardTier rewardTier in World.累计充值称号.Values)
 		{
-			if (value.Tier == 档次)
+			if (rewardTier.Tier == tier)
 			{
-					result = value.MaximumRecharge;
+					result = rewardTier.MaximumRecharge;
 			}
 		}
 		return result;
 	}
+
+	// wrapper tương thích: giữ tên Chinese cho các caller thưởng nạp tích lũy hiện hữu.
+	private int 得到充值礼包(int tier) => GetCumulativeRechargeRewardPackage(tier);
+	// wrapper tương thích: giữ tên Chinese cho caller lấy ngưỡng tối thiểu.
+	private int 累计充值最小(int tier) => GetCumulativeRechargeMinimum(tier);
+	// wrapper tương thích: giữ tên Chinese cho caller lấy ngưỡng tối đa.
+	private int 累计充值最大(int tier) => GetCumulativeRechargeMaximum(tier);
 
 	public string 领取充值奖励(int sl, int yuanbao)
 	{
@@ -41678,13 +41688,13 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			MoveCharacter(560f, 1550f, 15f, 101);
 			}
 			num = 23;
-			if (base.NhanVatToaDo_BanDo == 活动副本地图(2) && (int)ThoiGianHoatDongCuaDungeon.Subtract(DateTime.Now).TotalSeconds <= 0)
+			if (base.NhanVatToaDo_BanDo == GetEventDungeonMap(2) && (int)ThoiGianHoatDongCuaDungeon.Subtract(DateTime.Now).TotalSeconds <= 0)
 			{
 				SendSystemMessage("内部结界时间结束,自动传送到虎峡谷。");
 			MoveCharacter(-1263f, 2134f, 15f, 25100);
 			}
 			num = 24;
-			if (base.NhanVatToaDo_BanDo == 活动副本地图(1) && (int)ThoiGianHoatDongCuaDungeon.Subtract(DateTime.Now).TotalSeconds <= 0)
+			if (base.NhanVatToaDo_BanDo == GetEventDungeonMap(1) && (int)ThoiGianHoatDongCuaDungeon.Subtract(DateTime.Now).TotalSeconds <= 0)
 			{
 				SendSystemMessage("玄冰地宫时间结束,自动传送到北海冰宫。");
 			MoveCharacter(-1979f, 2133f, 15f, 5001);
@@ -42515,14 +42525,14 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				break;
 			case 5201:
-				if (World.冰宫内城副怪是否死亡 < 4 && npcTemp.FLD_PID == 冰宫内城怪物(1))
+				if (World.冰宫内城副怪是否死亡 < 4 && npcTemp.FLD_PID == GetIcePalaceInnerMonster(1))
 				{
 					SendSystemMessage("冰宫内城副本攻击主怪需要击杀所有副怪。");
 					return false;
 				}
 				break;
 			case 21001:
-				if (World.伏魔洞副怪是否死亡 < 4 && npcTemp.FLD_PID == 伏魔洞怪物(1))
+				if (World.伏魔洞副怪是否死亡 < 4 && npcTemp.FLD_PID == GetFumodongMonster(1))
 				{
 					SendSystemMessage("伏魔洞副本攻击主怪需要击杀所有副怪。");
 					return false;
@@ -42622,40 +42632,43 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		return true;
 	}
 
-	private int 伏魔洞怪物(int 档次)
+	// Nghiệp vụ: lấy mã quái vật theo bậc của bản đồ Phục Ma Động.
+	private int GetFumodongMonster(int tier)
 	{
 		int result = 0;
-		foreach (伏魔洞怪物 item in World.伏魔洞怪物列表)
+		foreach (伏魔洞怪物 monsterEntry in World.伏魔洞怪物列表)
 		{
-			if (item.ID == 档次)
+			if (monsterEntry.ID == tier)
 			{
-				result = item.FLD_PID;
+				result = monsterEntry.FLD_PID;
 			}
 		}
 		return result;
 	}
 
-	private int 冰宫内城怪物(int 档次)
+	// Nghiệp vụ: lấy mã quái vật theo bậc của nội thành Băng Cung.
+	private int GetIcePalaceInnerMonster(int tier)
 	{
 		int result = 0;
-		foreach (冰宫内城怪物 item in World.冰宫内城怪物列表)
+		foreach (冰宫内城怪物 monsterEntry in World.冰宫内城怪物列表)
 		{
-			if (item.ID == 档次)
+			if (monsterEntry.ID == tier)
 			{
-				result = item.FLD_PID;
+				result = monsterEntry.FLD_PID;
 			}
 		}
 		return result;
 	}
 
-	private int 活动副本地图(int 档次)
+	// Nghiệp vụ: lấy mã bản đồ phụ bản hoạt động theo bậc.
+	private int GetEventDungeonMap(int tier)
 	{
 		int result = 0;
-		foreach (活动副本怪物 item in World.活动副本怪物列表)
+		foreach (活动副本怪物 dungeonEntry in World.活动副本怪物列表)
 		{
-			if (item.ID == 档次)
+			if (dungeonEntry.ID == tier)
 			{
-				result = item.FLD_MID;
+				result = dungeonEntry.FLD_MID;
 			}
 		}
 		return result;
