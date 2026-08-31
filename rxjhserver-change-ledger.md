@@ -3729,3 +3729,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: normalized LoginServer `Listener.WorldIdd` allocation locals; scan ranges, routing lookup conditions and allocated world ID behavior unchanged; paired builds passed.
 2026-08-31: renamed private LoginServer `WorldIdd` to `AllocateWorldId` with required Vietnamese comment and normalized IPv4 locals; allocation/routing behavior unchanged; paired builds passed.
 2026-08-31: renamed LoginServer private AT fields `atPort`/`automaticConnectionTimer` to `authenticationPort`/`connectionRetryTimer`; all references audited and paired builds passed.
+2026-08-31: renamed LoginServer private listener lifecycle field `m_Disposed` to `isDisposed`; no public/protocol surface changed; paired builds passed.

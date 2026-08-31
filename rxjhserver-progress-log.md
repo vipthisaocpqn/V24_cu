@@ -3384,6 +3384,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Đã thêm 12 Chinese compatibility wrapper, tổng 24 method surface.
 - Audit hướng gọi: English public -> English core; Chinese wrapper -> English public; không recursion.
 - GS và LoginServer `Debug|x86` build thành công.
+2026-08-31: renamed LoginServer private listener lifecycle field `m_Disposed` to `isDisposed`; constructor/Stop/Dispose references audited and paired builds passed.
 2026-08-31: renamed GS private receive alias `mBuffer` to `receiveQueue`; public buffer compatibility, lock scope, queue operations and packet processing preserved; paired builds passed.
 2026-08-31: normalized LoginServer `AtServerConnect` decryption/callback locals; key indexing, packet contents, callback flow, socket operations and offsets preserved; paired builds passed.
 2026-08-31: renamed LoginServer AT setup endpoint local `remoteEP` to `gameServerEndpoint`; address/port, callback and AT protocol behavior preserved; paired builds passed.

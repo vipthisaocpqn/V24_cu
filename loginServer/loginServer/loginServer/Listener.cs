@@ -15,7 +15,7 @@ namespace loginServer
 
 		private Extra<ClientInfo> extra = new Extra<ClientInfo>();
 
-		private bool m_Disposed;
+		private bool isDisposed;
 
 		private ShowMsg AddMsgDelegate;
 
@@ -35,7 +35,7 @@ namespace loginServer
 		{
 			try
 			{
-				m_Disposed = false;
+				isDisposed = false;
 				SetServerState();
 				Start(listenerPort);
 			}
@@ -74,11 +74,11 @@ namespace loginServer
 	// Nghiệp vụ: giải phóng listener và các tài nguyên liên lạc LoginServer.
 	public void Dispose()
 		{
-			if (!m_Disposed)
+			if (!isDisposed)
 			{
 				World.MainSocketEnabled = false;
 				Form1.WriteLine(1, "关闭登陆服务监听端口");
-				m_Disposed = true;
+				isDisposed = true;
 				try
 				{
 					Server.Destroy();
@@ -98,12 +98,12 @@ namespace loginServer
 			{
 				SetAppState(AppState.Stoping);
 				World.MainSocketEnabled = false;
-				if (!m_Disposed)
+				if (!isDisposed)
 				{
 					if (Server.StopTcpServer())
 					{
 						SetAppState(AppState.Stoped);
-						m_Disposed = true;
+						isDisposed = true;
 					}
 					else
 					{

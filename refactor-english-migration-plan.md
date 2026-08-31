@@ -7568,3 +7568,9 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize private AT port and retry-timer state.
 - Audit all references, diagnostic logging, retry interval, callback and transport behavior.
+
+## Batch 2026-08-31: LoginServer listener disposal state
+
+- Chuẩn hóa private lifecycle field `m_Disposed` thành `isDisposed`.
+- Audit constructor/Stop/Dispose, recursion, collision và protected surfaces; không đổi hành vi listener.
+- GS và LoginServer `Debug|x86` build thành công.

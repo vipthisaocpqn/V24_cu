@@ -904,3 +904,9 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed private AT fields `atPort` and `automaticConnectionTimer` to `authenticationPort` and `connectionRetryTimer`.
 - Audited and fixed the remaining diagnostic reference; preserved retry interval, endpoint, callback and transport behavior.
+
+# Batch 2026-08-31: LoginServer listener disposal state
+
+- Renamed private listener lifecycle field `m_Disposed` to `isDisposed`.
+- Audited constructor, Stop and Dispose references; preserved native listener lifecycle and socket behavior.
+- No public API, protocol payload, opcode, SQL or Lua surface changed.
