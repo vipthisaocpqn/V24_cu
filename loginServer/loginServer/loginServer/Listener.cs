@@ -165,22 +165,22 @@ namespace loginServer
 
 		private int WorldIdd()
 		{
-			bool flag = false;
-			NetState value;
-			for (int i = 300; i < 65500; i++)
+			bool hasFallbackWorldId = false;
+			NetState registeredState;
+			for (int candidateWorldId = 300; candidateWorldId < 65500; candidateWorldId++)
 			{
-				if (!World.ConnectLst.TryGetValue(i, out value) && i < 3000)
+				if (!World.ConnectLst.TryGetValue(candidateWorldId, out registeredState) && candidateWorldId < 3000)
 				{
-					return i;
+					return candidateWorldId;
 				}
 			}
-			if (!flag)
+			if (!hasFallbackWorldId)
 			{
-				for (int j = 300; j < 65500; j++)
+				for (int fallbackWorldId = 300; fallbackWorldId < 65500; fallbackWorldId++)
 				{
-					if (!World.ConnectLst.TryGetValue(j, out value))
+					if (!World.ConnectLst.TryGetValue(fallbackWorldId, out registeredState))
 					{
-						return j;
+						return fallbackWorldId;
 					}
 				}
 			}
