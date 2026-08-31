@@ -229,24 +229,25 @@ namespace loginServer
 			{
 				string encryptedText = Encoding.Default.GetString(commandPacket);
 				string commandText = new Class21().Decrypt(encryptedText);
-				string[] array = commandText.Split('|');
-				switch (array[0])
+				string[] commandFields = commandText.Split('|');
+				string[] array = commandFields;
+				switch (commandFields[0])
 				{
 				case "KILLID":
 					World.KillList.Add(array[1], new KillClass
 					{
-						UserId = array[1],
+						UserId = commandFields[1],
 						conn = 5,
 						time = DateTime.Now.AddMinutes(5.0)
 					});
 					break;
 				case "PVP":
 				{
-					for (int l = 1; l < array.Length; l++)
+					for (int l = 1; l < commandFields.Length; l++)
 					{
 						try
 						{
-							string[] pvpFields = array[l].Split(';');
+							string[] pvpFields = commandFields[l].Split(';');
 							int existingScore = 0;
 							if (World.PVPList.TryGetValue(pvpFields[0], out existingScore))
 							{
@@ -284,96 +285,96 @@ namespace loginServer
 					commandCode = 1;
 					foreach (SockClient disconnectClient in World.ServerLst.Values)
 					{
-						disconnectClient.SendText("仙魔大战掉线|" + array[1] + "|" + array[2]);
+						disconnectClient.SendText("仙魔大战掉线|" + commandFields[1] + "|" + commandFields[2]);
 					}
 					break;
 				case "移除仙魔大战掉线":
 					commandCode = 2;
 					foreach (SockClient removalClient in World.ServerLst.Values)
 					{
-						removalClient.SendText("移除仙魔大战掉线|" + array[1] + "|" + array[2]);
+						removalClient.SendText("移除仙魔大战掉线|" + commandFields[1] + "|" + commandFields[2]);
 					}
 					break;
 				case "仙魔大战进程":
 					commandCode = 3;
 					foreach (SockClient eventClient in World.ServerLst.Values)
 					{
-						eventClient.SendText("仙魔大战进程|" + array[1]);
+						eventClient.SendText("仙魔大战进程|" + commandFields[1]);
 					}
 					break;
 				case "仙魔大战人数":
 					commandCode = 4;
 					foreach (SockClient countClient in World.ServerLst.Values)
 					{
-						countClient.SendText("仙魔大战人数|" + array[1] + "|" + array[2]);
+						countClient.SendText("仙魔大战人数|" + commandFields[1] + "|" + commandFields[2]);
 					}
 					break;
 				case "发送公告":
 					commandCode = 5;
 					foreach (SockClient announcementClient in World.ServerLst.Values)
 					{
-						announcementClient.SendText("发送公告|" + array[1] + "|" + array[2]);
+						announcementClient.SendText("发送公告|" + commandFields[1] + "|" + commandFields[2]);
 					}
 					break;
 				case "狮吼功":
 					commandCode = 6;
 					foreach (SockClient shoutClient in World.ServerLst.Values)
 					{
-						shoutClient.SendText("狮吼功|" + array[1] + "|" + array[2] + "|" + array[3]);
+						shoutClient.SendText("狮吼功|" + commandFields[1] + "|" + commandFields[2] + "|" + commandFields[3]);
 					}
 					break;
 				case "刷怪掉宝":
 					commandCode = 7;
 					foreach (SockClient dropClient in World.ServerLst.Values)
 					{
-						dropClient.SendText("刷怪掉宝|" + array[1] + "|" + array[2] + "|" + array[3]);
+						dropClient.SendText("刷怪掉宝|" + commandFields[1] + "|" + commandFields[2] + "|" + commandFields[3]);
 					}
 					break;
 				case "全线提示":
 					commandCode = 8;
 					foreach (SockClient lineNoticeClient in World.ServerLst.Values)
 					{
-						lineNoticeClient.SendText("全线提示|" + array[1] + "|" + array[2] + "|" + array[3]);
+						lineNoticeClient.SendText("全线提示|" + commandFields[1] + "|" + commandFields[2] + "|" + commandFields[3]);
 					}
 					break;
 				case "情侣提示":
 					commandCode = 9;
 					foreach (SockClient coupleClient in World.ServerLst.Values)
 					{
-						coupleClient.SendText("情侣提示|" + array[1] + "|" + array[2]);
+						coupleClient.SendText("情侣提示|" + commandFields[1] + "|" + commandFields[2]);
 					}
 					break;
 				case "PK提示":
 					commandCode = 10;
 					foreach (SockClient pkClient in World.ServerLst.Values)
 					{
-						pkClient.SendText("PK提示|" + array[1] + "|" + array[2]);
+						pkClient.SendText("PK提示|" + commandFields[1] + "|" + commandFields[2]);
 					}
 					break;
 				case "开启宝盒":
 					commandCode = 11;
 					foreach (SockClient boxClient in World.ServerLst.Values)
 					{
-						boxClient.SendText("开启宝盒|" + array[1] + "|" + array[2] + "|" + array[3]);
+						boxClient.SendText("开启宝盒|" + commandFields[1] + "|" + commandFields[2] + "|" + commandFields[3]);
 					}
 					break;
 				case "百宝抽奖":
 					commandCode = 12;
 					foreach (SockClient lotteryClient in World.ServerLst.Values)
 					{
-						lotteryClient.SendText("百宝抽奖|" + array[1] + "|" + array[2] + "|" + array[3]);
+						lotteryClient.SendText("百宝抽奖|" + commandFields[1] + "|" + commandFields[2] + "|" + commandFields[3]);
 					}
 					break;
 				case "更新原服务器":
 				{
 					commandCode = 13;
-					playerS originalServerPlayer = World.QueryPlayer(array[1]);
+					playerS originalServerPlayer = World.QueryPlayer(commandFields[1]);
 					if (originalServerPlayer != null)
 					{
-						originalServerPlayer.OriginalServerIndex = int.Parse(array[2]);
-						originalServerPlayer.OriginalServerIp = array[3];
-						originalServerPlayer.OriginalServerPort = array[4];
-						originalServerPlayer.OriginalServerId = int.Parse(array[5]);
+						originalServerPlayer.OriginalServerIndex = int.Parse(commandFields[2]);
+						originalServerPlayer.OriginalServerIp = commandFields[3];
+						originalServerPlayer.OriginalServerPort = commandFields[4];
+						originalServerPlayer.OriginalServerId = int.Parse(commandFields[5]);
 					}
 					break;
 				}
@@ -381,7 +382,7 @@ namespace loginServer
 				{
 					commandCode = 14;
 					_ = array[2];
-					string requestedServerIp = array[3];
+					string requestedServerIp = commandFields[3];
 					_ = array[4];
 					_ = array[5];
 					bool serverFound = false;
@@ -406,7 +407,7 @@ namespace loginServer
 					{
 						break;
 					}
-					playerS serverListPlayer = World.QueryPlayer(array[1]);
+					playerS serverListPlayer = World.QueryPlayer(commandFields[1]);
 					if (serverListPlayer != null)
 					{
 						string serverListMessage = "获取服务器列表|" + serverListPlayer.UserId + "|";
@@ -422,7 +423,7 @@ namespace loginServer
 				{
 					commandCode = 15;
 					Dictionary<string, playerS> recheckedPlayers = new Dictionary<string, playerS>();
-					string[] recheckEntries = array[1].Split(',');
+					string[] recheckEntries = commandFields[1].Split(',');
 					if (recheckEntries.Length <= 1)
 					{
 						break;
@@ -498,9 +499,9 @@ namespace loginServer
 					try
 					{
 						commandCode = 16;
-						if (World.TryKickPlayer(array[1]))
+					if (World.TryKickPlayer(commandFields[1]))
 						{
-							SendText("踢出玩家成功   ID：   " + array[1]);
+							SendText("踢出玩家成功   ID：   " + commandFields[1]);
 						}
 						else
 						{

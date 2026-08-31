@@ -7585,6 +7585,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Chuẩn hóa locals parser frame và dispatcher command trong `SockClient.cs`.
 - Audit length/header/offset/payload và wrapper; GS + LoginServer `Debug|x86` đều pass.
 
+## Batch 2026-08-31: LoginServer hand-off dispatcher field naming
+
+- Chuẩn hóa nhóm lớn các lần đọc field dispatcher sang `commandFields` trong luồng auth/broadcast/kick.
+- Giữ alias nội bộ tạm thời cho nhánh chưa chuyển hết, không đổi literal command hoặc payload index; build hai phía pass.
+
 ## Batch 2026-08-31: LoginServer message model backing fields
 
 - Chuẩn hóa các private backing fields của `LionRoarEntry` và `TxtClass` sang English.

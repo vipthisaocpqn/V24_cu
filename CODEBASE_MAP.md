@@ -930,3 +930,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Normalized frame parser and command dispatcher locals in `SockClient.cs`.
 - Preserved CC99 framing, length checks, byte offsets, command literals and payload field order.
+
+# Batch 2026-08-31: LoginServer hand-off dispatcher field naming
+
+- Introduced `commandFields` as the English canonical local for the GS command dispatcher and migrated auth/broadcast/kick field reads in this batch.
+- Kept the legacy local alias only for remaining dispatcher branches; command literals and payload indexes remain unchanged.
