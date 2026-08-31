@@ -296,24 +296,24 @@ namespace loginServer
 			return HandleResult.Ok;
 		}
 
-		private HandleResult OnSend(IntPtr connId, byte[] bytes)
+		private HandleResult OnSend(IntPtr connId, byte[] sentBytes)
 		{
 			return HandleResult.Ok;
 		}
 
 		private HandleResult OnPointerDataReceive(IntPtr connId, IntPtr pData, int packetLength)
 		{
-			int length = packetLength;
+			int payloadLength = packetLength;
 			try
 			{
 				ClientInfo clientInfo = extra.Get(connId);
-				if (clientInfo == null || length <= 0)
+				if (clientInfo == null || payloadLength <= 0)
 				{
 					return HandleResult.Error;
 				}
-				byte[] array = new byte[length];
-				Marshal.Copy(pData, array, 0, length);
-				clientInfo.NetworkState.ProcessReceivedPacket(array, length);
+				byte[] packetBuffer = new byte[payloadLength];
+				Marshal.Copy(pData, packetBuffer, 0, payloadLength);
+				clientInfo.NetworkState.ProcessReceivedPacket(packetBuffer, payloadLength);
 				return HandleResult.Ok;
 			}
 			catch (Exception)
