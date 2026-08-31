@@ -3401,6 +3401,8 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 
 2026-08-31: aligned party leadership and Fangtian bonus locals to English semantic names; Chinese wrappers and status keys preserved; GS and LoginServer Debug|x86 builds passed.
 
+2026-08-31: normalized Taiji and special party-bonus locals to English semantic names; residue audit passed and GS/LoginServer Debug|x86 builds passed.
+
 ## Batch 2026-08-31: LoginServer socket/session state
 
 - Chuẩn hóa identifier nội bộ của `NetState`, `WGSockClient`, `SockClient`.

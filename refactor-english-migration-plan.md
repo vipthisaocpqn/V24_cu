@@ -7962,3 +7962,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Migrate leadership-transfer and Fangtian bonus locals while retaining Chinese wrapper entry points.
 - Audit residue, wrapper direction, status keys and paired builds.
+
+## Batch 2026-08-31: GS party bonus local normalization
+
+- Normalize Taiji and special party-bonus locals using exact method scope.
+- Audit status-key literals, thresholds, wrappers and paired builds.

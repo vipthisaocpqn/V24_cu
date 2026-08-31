@@ -3814,4 +3814,6 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: renamed party-removal core parameter and internal references; preserved Chinese notifications, IDs, offline-member state and protocol behavior; paired builds passed.
 
 2026-08-31: aligned party leadership and Fangtian bonus locals; preserved wrappers, notifications, status keys and behavior; paired builds passed.
+
+2026-08-31: normalized Taiji and special party-bonus locals; preserved status keys, thresholds, wrappers and calculation behavior; paired builds passed.
 2026-08-31: normalized GS DropClass internal method parameters; preserved overloads, wrappers, FLD mapping and drop behavior; paired build passed.

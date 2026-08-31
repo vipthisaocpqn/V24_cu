@@ -1292,6 +1292,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Aligned leadership transfer and Fangtian party-bonus locals to English semantic names.
 - Preserved Chinese wrappers, notification calls, IDs, status keys and behavior.
 
+# Batch 2026-08-31: GS party bonus local normalization
+
+- Renamed Taiji and special party-bonus locals to English semantic names.
+- Preserved Chinese status keys, wrapper calls, thresholds and calculation behavior.
+
 # Batch 2026-08-31: GS drop API parameter normalization
 
 - Normalized abbreviated internal parameters in `DropClass` methods to English semantic names.

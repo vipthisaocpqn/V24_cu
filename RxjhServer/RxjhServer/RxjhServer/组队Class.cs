@@ -408,36 +408,36 @@ public class 组队Class : IDisposable
 	// Nghiệp vụ: tính bonus party từ Thái Cực Thần Đan.
 	public void CalculateTaijiPartyBonusCore()
 	{
-		foreach (Players value in 组队列表.Values)
+		foreach (Players partyMember in 组队列表.Values)
 		{
-			value.FLD_PhanTramThemToDoiCuaThaiCucThanDan = 0.0;
+			partyMember.FLD_PhanTramThemToDoiCuaThaiCucThanDan = 0.0;
 		}
-		double num = 0.0;
-		foreach (Players value2 in 组队列表.Values)
+		double bonusRate = 0.0;
+		foreach (Players partyCandidate in 组队列表.Values)
 		{
-			if (value2.DanhSachTrangThaiThem != null && value2.DanhSachTrangThaiThem.ContainsKey(1008000188))
+			if (partyCandidate.DanhSachTrangThaiThem != null && partyCandidate.DanhSachTrangThaiThem.ContainsKey(1008000188))
 			{
-				num += 0.01;
+				bonusRate += 0.01;
 			}
 		}
-		if (num > 0.0)
+		if (bonusRate > 0.0)
 		{
-			num -= 0.01;
+			bonusRate -= 0.01;
 		}
-		if (num < 0.0)
+		if (bonusRate < 0.0)
 		{
-			num = 0.0;
+			bonusRate = 0.0;
 		}
-		if (num > 0.07)
+		if (bonusRate > 0.07)
 		{
-			num = 0.07;
+			bonusRate = 0.07;
 		}
-		foreach (Players value3 in 组队列表.Values)
+		foreach (Players eligibleMember in 组队列表.Values)
 		{
-			if (value3.DanhSachTrangThaiThem != null && value3.DanhSachTrangThaiThem.ContainsKey(1008000188))
+			if (eligibleMember.DanhSachTrangThaiThem != null && eligibleMember.DanhSachTrangThaiThem.ContainsKey(1008000188))
 			{
-				value3.FLD_PhanTramThemToDoiCuaThaiCucThanDan = num;
-				value3.UpdateSkillsAndStatus();
+				eligibleMember.FLD_PhanTramThemToDoiCuaThaiCucThanDan = bonusRate;
+				eligibleMember.UpdateSkillsAndStatus();
 			}
 		}
 	}
@@ -445,36 +445,36 @@ public class 组队Class : IDisposable
 	// Nghiệp vụ: tính bonus party từ hiệu ứng đặc biệt của nhóm.
 	public void CalculateSpecialPartyBonusCore()
 	{
-		foreach (Players value in 组队列表.Values)
+		foreach (Players partyMember in 组队列表.Values)
 		{
-			value.FLD_PhanTramThemBuffToDoi = 0.0;
+			partyMember.FLD_PhanTramThemBuffToDoi = 0.0;
 		}
-		double num = 0.0;
-		foreach (Players value2 in 组队列表.Values)
+		double bonusRate = 0.0;
+		foreach (Players partyCandidate in 组队列表.Values)
 		{
-			if (value2.DanhSachTrangThaiThem != null && value2.DanhSachTrangThaiThem.ContainsKey(1008000243))
+			if (partyCandidate.DanhSachTrangThaiThem != null && partyCandidate.DanhSachTrangThaiThem.ContainsKey(1008000243))
 			{
-				num += 0.01;
+				bonusRate += 0.01;
 			}
 		}
-		if (num > 0.0)
+		if (bonusRate > 0.0)
 		{
-			num -= 0.01;
+			bonusRate -= 0.01;
 		}
-		if (num < 0.0)
+		if (bonusRate < 0.0)
 		{
-			num = 0.0;
+			bonusRate = 0.0;
 		}
-		if (num > 0.07)
+		if (bonusRate > 0.07)
 		{
-			num = 0.07;
+			bonusRate = 0.07;
 		}
-		foreach (Players value3 in 组队列表.Values)
+		foreach (Players eligibleMember in 组队列表.Values)
 		{
-			if (value3.DanhSachTrangThaiThem != null && value3.DanhSachTrangThaiThem.ContainsKey(1008000243))
+			if (eligibleMember.DanhSachTrangThaiThem != null && eligibleMember.DanhSachTrangThaiThem.ContainsKey(1008000243))
 			{
-				value3.FLD_PhanTramThemBuffToDoi = num;
-				value3.UpdateSkillsAndStatus();
+				eligibleMember.FLD_PhanTramThemBuffToDoi = bonusRate;
+				eligibleMember.UpdateSkillsAndStatus();
 			}
 		}
 	}
