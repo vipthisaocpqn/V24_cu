@@ -4235,7 +4235,8 @@ public class World
     // wrapper tương thích cho caller legacy thông báo PK bản đồ.
     public static void 发送地图PK公告(int msg) => BroadcastMapPkNotice(msg);
 
-    private void 世界时间事件()
+    // Xử lý sự kiện thời gian thế giới và kích hoạt các tác vụ định kỳ của máy chủ.
+    private void HandleWorldTimeEvent()
     {
         try
         {
@@ -4558,14 +4559,14 @@ public class World
     /// </summary>
     public World()
     {
-        Timer.DelayCall(TimeSpan.FromMilliseconds(1000.0), TimeSpan.FromMilliseconds(1000.0), 世界时间事件);
-        Timer.DelayCall(TimeSpan.FromMilliseconds(1000.0), TimeSpan.FromMilliseconds(1000.0), 卡黑屏核查);
-        Timer.DelayCall(TimeSpan.FromMilliseconds(1500.0), TimeSpan.FromMilliseconds(1500.0), 内挂打怪);
-        Timer.DelayCall(TimeSpan.FromMilliseconds(1500.0), TimeSpan.FromMilliseconds(1500.0), 内挂云挂机);
-        Timer.DelayCall(TimeSpan.FromMilliseconds(1500.0), TimeSpan.FromMilliseconds(1500.0), 内挂小助手);
-        Timer.DelayCall(TimeSpan.FromMilliseconds(1500.0), TimeSpan.FromMilliseconds(1500.0), 内挂打架);
-        Timer.DelayCall(TimeSpan.FromMilliseconds(1500.0), TimeSpan.FromMilliseconds(1500.0), 接受组队核查);
-        Timer.DelayCall(TimeSpan.FromMilliseconds(1500.0), TimeSpan.FromMilliseconds(1500.0), 发送组队核查);
+        Timer.DelayCall(TimeSpan.FromMilliseconds(1000.0), TimeSpan.FromMilliseconds(1000.0), HandleWorldTimeEvent);
+        Timer.DelayCall(TimeSpan.FromMilliseconds(1000.0), TimeSpan.FromMilliseconds(1000.0), ValidateBlackScreenState);
+        Timer.DelayCall(TimeSpan.FromMilliseconds(1500.0), TimeSpan.FromMilliseconds(1500.0), RunOfflineHunting);
+        Timer.DelayCall(TimeSpan.FromMilliseconds(1500.0), TimeSpan.FromMilliseconds(1500.0), RunCloudAutoPlay);
+        Timer.DelayCall(TimeSpan.FromMilliseconds(1500.0), TimeSpan.FromMilliseconds(1500.0), RunOfflineAssistant);
+        Timer.DelayCall(TimeSpan.FromMilliseconds(1500.0), TimeSpan.FromMilliseconds(1500.0), RunOfflineCombat);
+        Timer.DelayCall(TimeSpan.FromMilliseconds(1500.0), TimeSpan.FromMilliseconds(1500.0), HandlePartyValidation);
+        Timer.DelayCall(TimeSpan.FromMilliseconds(1500.0), TimeSpan.FromMilliseconds(1500.0), SendPartyValidation);
         Timer.DelayCall(TimeSpan.FromMilliseconds(60000.0), TimeSpan.FromMilliseconds(1500.0), new TimerCallback(this.WorldEventTimer1minute));
     }
 
@@ -4963,7 +4964,8 @@ public class World
         }
     }
 
-    private void 接受组队核查()
+    // Kiểm tra trạng thái tổ đội để bảo đảm dữ liệu thành viên nhất quán.
+    private void HandlePartyValidation()
     {
         try
         {
@@ -4981,7 +4983,8 @@ public class World
         }
     }
 
-    private void 发送组队核查()
+    // Gửi yêu cầu kiểm tra tổ đội để đồng bộ trạng thái giữa các người chơi.
+    private void SendPartyValidation()
     {
         try
         {
@@ -4999,7 +5002,8 @@ public class World
         }
     }
 
-    private void 内挂打怪()
+    // Thực thi luồng tự động đánh quái cho người chơi offline.
+    private void RunOfflineHunting()
     {
         try
         {
@@ -5017,7 +5021,8 @@ public class World
         }
     }
 
-    private void 内挂小助手()
+    // Thực thi các tác vụ định kỳ của trợ lý tự động offline.
+    private void RunOfflineAssistant()
     {
         try
         {
@@ -5035,7 +5040,8 @@ public class World
         }
     }
 
-    private void 内挂云挂机()
+    // Thực thi luồng tự động chơi trên dịch vụ cloud.
+    private void RunCloudAutoPlay()
     {
         try
         {
@@ -5053,7 +5059,8 @@ public class World
         }
     }
 
-    private void 内挂打架()
+    // Thực thi luồng chiến đấu tự động cho người chơi offline.
+    private void RunOfflineCombat()
     {
         try
         {
@@ -5071,7 +5078,8 @@ public class World
         }
     }
 
-    private void 卡黑屏核查()
+    // Kiểm tra trạng thái màn hình đen và kích hoạt xử lý khôi phục cần thiết.
+    private void ValidateBlackScreenState()
     {
         try
         {

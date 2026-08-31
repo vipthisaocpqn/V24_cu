@@ -3385,6 +3385,8 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Audit hướng gọi: English public -> English core; Chinese wrapper -> English public; không recursion.
 - GS và LoginServer `Debug|x86` build thành công.
 
+2026-08-31: renamed eight private GS World lifecycle/timer helpers with Vietnamese business comments; preserved timer intervals and callback wiring; GS and LoginServer Debug|x86 builds passed.
+
 ## Batch 2026-08-31: LoginServer socket/session state
 
 - Chuẩn hóa identifier nội bộ của `NetState`, `WGSockClient`, `SockClient`.

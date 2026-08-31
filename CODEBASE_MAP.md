@@ -1252,6 +1252,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed 20 private backing fields across LoginServer `World` and GS `ConfigClass`.
 - Preserved config keys, public properties, default values and cross-server behavior.
 
+# Batch 2026-08-31: GS world lifecycle helpers
+
+- Renamed eight private World timer/lifecycle helpers to English with Vietnamese business comments.
+- Preserved timer intervals, callback wiring, world logic and all protocol/config surfaces.
+
 # Batch 2026-08-31: GS drop API parameter normalization
 
 - Normalized abbreviated internal parameters in `DropClass` methods to English semantic names.

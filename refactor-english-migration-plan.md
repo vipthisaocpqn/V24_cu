@@ -7922,3 +7922,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Chuẩn hóa locals English trong 8 luồng broadcast liên server/client.
 - Audit wrapper direction, substring collision, notice index/style và protected protocol strings.
 - GS và LoginServer `Debug|x86` build thành công.
+
+## Batch 2026-08-31: GS world lifecycle helpers
+
+- Rename eight private world timer and offline-play helpers with Vietnamese business comments.
+- Preserve timer intervals and callback wiring; paired build passed.
