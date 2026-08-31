@@ -8048,6 +8048,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Canonicalize thirteen remaining tier-5 effect and equipment-stat backing fields.
 - Preserve legacy accessors and audit value/type mapping and paired builds.
 
+## Batch 2026-08-31: GS remaining ascension/stat bridge
+
+- Canonicalize thirteen remaining tier-5 effect and equipment-stat backing fields.
+- Preserve legacy accessors and verify value/type mapping and paired builds.
+
 ## Batch 2026-08-31: GS HP/MP experience backing bridge
 
 - Introduce English canonical backing fields for HP/MP/experience and reduction values.

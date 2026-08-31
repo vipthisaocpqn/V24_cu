@@ -3435,6 +3435,8 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 
 2026-08-31: added thirteen English canonical remaining tier-5/equipment-stat backing fields with compatibility accessors; build and collision audit passed.
 
+2026-08-31: added thirteen English canonical remaining tier-5/stat backing fields with compatibility accessors; duplicate/residue audit and paired builds passed.
+
 2026-08-31: added fifteen English canonical HP/MP/experience backing fields with private Chinese compatibility accessors; GS and LoginServer Debug|x86 builds passed.
 
 ## Batch 2026-08-31: LoginServer socket/session state
