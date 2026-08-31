@@ -121,21 +121,21 @@ namespace loginServer
 		private static int MultiLoginLimitValue = 0;
 
 		// Nghiệp vụ: bật kiểm tra lại các phiên multi-login.
-		private static int _recheckMultiLoginEnabled = 0;
+		private static int recheckMultiLoginEnabledValue = 0;
 
 		// Nghiệp vụ: chọn cách xử lý khi recheck phát hiện multi-login.
-		private static int _recheckMultiLoginAction = 0;
+		private static int recheckMultiLoginActionValue = 0;
 
 		// Nghiệp vụ: giới hạn số phiên xử lý trong một lần recheck.
-		private static int _recheckMultiLoginLimit = 0;
+		private static int recheckMultiLoginLimitValue = 0;
 
 		// Nghiệp vụ: bật hoặc tắt node server phục vụ định tuyến.
-		private static int _nodeEnabled = 0;
+		private static int nodeEnabledValue = 0;
 
 		// Nghiệp vụ: bật hoặc tắt hiển thị chữ đỏ cho vé trong LoginServer.
-		private static int _ticketRedTextEnabled = 0;
+		private static int ticketRedTextEnabledValue = 0;
 		// Nghiệp vụ: cung cấp trạng thái hiển thị chữ đỏ cho logic runtime.
-		public static int TicketRedTextEnabled { get => _ticketRedTextEnabled; set => _ticketRedTextEnabled = value; }
+		public static int TicketRedTextEnabled { get => ticketRedTextEnabledValue; set => ticketRedTextEnabledValue = value; }
 		// wrapper tương thích cho cờ chữ đỏ legacy.
 		public static int 是否开启票红字 { get => TicketRedTextEnabled; set => TicketRedTextEnabled = value; }
 
@@ -144,18 +144,18 @@ namespace loginServer
 		public static byte[] bNodeServer = null;
 
 		// Nghiệp vụ: lưu địa chỉ IP mặc định của GS để LoginServer kết nối.
-		private static string _gameServerIp = "127.0.0.1";
+		private static string gameServerIpValue = "127.0.0.1";
 
 		// Nghiệp vụ: hệ số cấp phát bộ đệm nhận dữ liệu mạng.
-		private static int _bufferMultiplier = 1000;
+		private static int bufferMultiplierValue = 1000;
 
 		public static int aaaaaa = 1;
 
 		// Nghiệp vụ: bật mã hóa dữ liệu giữa LoginServer và dịch vụ AT.
-		private static int _encryptionEnabled = 1;
+		private static int encryptionEnabledValue = 1;
 
 		// Nghiệp vụ: lưu tên hiển thị của cụm LoginServer.
-		private static string _serverName;
+		private static string serverNameValue;
 
 		// wrapper tương thích cho cổng gateway legacy.
 		public static int 转发器网关服务端口 { get => GatewayPort; set => GatewayPort = value; }
@@ -251,8 +251,8 @@ namespace loginServer
 		public static int AutoMultiLoginCheck { get => AutoMultiLoginCheckValue; set => AutoMultiLoginCheckValue = value; }
 		public static int MultiLoginOperation { get => MultiLoginActionValue; set => MultiLoginActionValue = value; }
 		public static int MultiLoginLimit { get => MultiLoginLimitValue; set => MultiLoginLimitValue = value; }
-		public static int RecheckMultiLoginOperation { get => _recheckMultiLoginAction; set => _recheckMultiLoginAction = value; }
-		public static int RecheckMultiLoginLimit { get => _recheckMultiLoginLimit; set => _recheckMultiLoginLimit = value; }
+		public static int RecheckMultiLoginOperation { get => recheckMultiLoginActionValue; set => recheckMultiLoginActionValue = value; }
+		public static int RecheckMultiLoginLimit { get => recheckMultiLoginLimitValue; set => recheckMultiLoginLimitValue = value; }
 
 		// Nghiệp vụ: cổng gateway tiếp nhận kết nối điều phối.
 		public static int GatewayPort { get => GatewayPortValue; set => GatewayPortValue = value; }
@@ -279,7 +279,7 @@ namespace loginServer
 		// Nghiệp vụ: bật hoặc tắt chuyển line thực tế.
 		public static int RealLineSwitchEnabled { get => RealLineSwitchEnabledValue; set => RealLineSwitchEnabledValue = value; }
 		// Nghiệp vụ: bật hoặc tắt node server trong LoginServer.
-		public static int NodeEnabled { get => _nodeEnabled; set => _nodeEnabled = value; }
+		public static int NodeEnabled { get => nodeEnabledValue; set => nodeEnabledValue = value; }
 		// Nghiệp vụ: thao tác xử lý khi phát hiện đăng nhập nhiều tài khoản.
 		public static int MultiLoginAction { get => MultiLoginActionValue; set => MultiLoginActionValue = value; }
 		// Nghiệp vụ: danh sách khu vực bị hạn chế đăng nhập.
@@ -289,7 +289,7 @@ namespace loginServer
 		// Nghiệp vụ: địa chỉ website đăng ký tài khoản.
 		public static string RegistrationWebsite { get => RegistrationWebsiteValue; set => RegistrationWebsiteValue = value; }
 		// Nghiệp vụ: địa chỉ IP mặc định của game server.
-		public static string GameServerIp { get => _gameServerIp; set => _gameServerIp = value; }
+		public static string GameServerIp { get => gameServerIpValue; set => gameServerIpValue = value; }
 		// Nghiệp vụ: khoảng thời gian tự động kết nối lại server.
 		public static int ConnectionInterval { get => ConnectionRetryMillisecondsValue; set => ConnectionRetryMillisecondsValue = value; }
 		// Nghiệp vụ: trạng thái socket chính của LoginServer.
@@ -305,20 +305,20 @@ namespace loginServer
 		// Nghiệp vụ: giới hạn số tài khoản được phép đăng nhập đồng thời.
 		public static int AllowedMultiLoginCount { get => MultiLoginLimitValue; set => MultiLoginLimitValue = value; }
 		// Nghiệp vụ: tên hiển thị của cụm LoginServer.
-		public static string ServerName { get => _serverName; set => _serverName = value; }
+		public static string ServerName { get => serverNameValue; set => serverNameValue = value; }
 		// Nghiệp vụ: bật kiểm tra lại các phiên đăng nhập nhiều tài khoản.
-		public static int RecheckMultiLoginEnabled { get => _recheckMultiLoginEnabled; set => _recheckMultiLoginEnabled = value; }
+		public static int RecheckMultiLoginEnabled { get => recheckMultiLoginEnabledValue; set => recheckMultiLoginEnabledValue = value; }
 		// Nghiệp vụ: giới hạn số phiên trong lần kiểm tra lại multi-login.
-		public static int RecheckMultiLoginCount { get => _recheckMultiLoginLimit; set => _recheckMultiLoginLimit = value; }
+		public static int RecheckMultiLoginCount { get => recheckMultiLoginLimitValue; set => recheckMultiLoginLimitValue = value; }
 		// Nghiệp vụ: thao tác xử lý khi phát hiện multi-login trong lần kiểm tra lại.
-		public static int RecheckMultiLoginAction { get => _recheckMultiLoginAction; set => _recheckMultiLoginAction = value; }
+		public static int RecheckMultiLoginAction { get => recheckMultiLoginActionValue; set => recheckMultiLoginActionValue = value; }
 		// Nghiệp vụ: kiểm tra và xử lý các tài khoản đang bị cấm.
 		// Nghiệp vụ: kiểm tra và làm mới danh sách tài khoản bị cấm.
 		public static void QueryBannedAccounts() => RefreshBannedAccounts();
 		// Nghiệp vụ: hệ số cấp phát bộ đệm nhận dữ liệu mạng.
-		public static int ReceiveBufferMultiplier { get => _bufferMultiplier; set => _bufferMultiplier = value; }
+		public static int ReceiveBufferMultiplier { get => bufferMultiplierValue; set => bufferMultiplierValue = value; }
 		// Nghiệp vụ: bật mã hóa dữ liệu giữa LoginServer và máy chủ AT.
-		public static int EncryptionEnabled { get => _encryptionEnabled; set => _encryptionEnabled = value; }
+		public static int EncryptionEnabled { get => encryptionEnabledValue; set => encryptionEnabledValue = value; }
 		// Nghiệp vụ: danh sách khu vực được phép ngoại lệ khỏi lệnh cấm.
 		public static string UnbannedRegion { get => UnblockedRegionValue; set => UnblockedRegionValue = value; }
 		// Nghiệp vụ: trạng thái line của từng khu vực server.

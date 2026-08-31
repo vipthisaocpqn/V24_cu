@@ -1247,6 +1247,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed 25 private backing identifiers in `World.cs`.
 - Preserved config keys, public properties, defaults, session routing and protocol values.
 
+# Batch 2026-08-31: paired configuration backing state
+
+- Renamed 20 private backing fields across LoginServer `World` and GS `ConfigClass`.
+- Preserved config keys, public properties, default values and cross-server behavior.
+
 # Batch 2026-08-31: GS drop API parameter normalization
 
 - Normalized abbreviated internal parameters in `DropClass` methods to English semantic names.

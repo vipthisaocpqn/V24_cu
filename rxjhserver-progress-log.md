@@ -3432,6 +3432,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Giữ nguyên config keys, public properties, defaults, routing session và protocol values.
 - Audit residue/caller/type và build GS/LoginServer `Debug|x86` thành công.
 
+## Batch 2026-08-31: paired configuration backing state
+
+- Chuẩn hóa 20 private config backing fields ở LoginServer `World` và GS `ConfigClass`.
+- Giữ nguyên config keys, public properties, default values và cross-server behavior.
+- Audit và build hai server thành công.
+
 ## Batch 2026-08-31: GS NPC death-reward locals
 
 - Chuẩn hóa tên tham số/biến trung gian trong luồng quest drop, death và reward.

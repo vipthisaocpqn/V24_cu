@@ -3797,4 +3797,5 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: renamed six private NpcClass instance map/NPC helpers with Vietnamese business comments; preserved callers, IDs and public/protocol surfaces; paired build passed.
 2026-08-31: renamed LoginServer KillClass/playerS private session backing state; preserved public properties, wrappers and hand-off identifiers; paired build passed.
 2026-08-31: renamed 25 LoginServer World private backing identifiers; preserved config keys, public properties, defaults and routing/protocol values; paired build passed.
+2026-08-31: renamed 20 paired World/ConfigClass private backing identifiers; preserved config keys, properties, defaults and cross-server behavior; paired build passed.
 2026-08-31: normalized GS DropClass internal method parameters; preserved overloads, wrappers, FLD mapping and drop behavior; paired build passed.

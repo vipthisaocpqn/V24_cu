@@ -7902,6 +7902,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Refactored 25 private backing identifiers in `World.cs`.
 - Verified config-key preservation, callers, types and paired builds; no protocol value changed.
 
+## Batch 2026-08-31: paired configuration backing state
+
+- Refactored 20 private configuration backing identifiers across LoginServer and GS.
+- Residue/collision/caller/type audit and paired builds passed; keys and protocol values unchanged.
+
 ## Batch 2026-08-31: GS drop API parameter normalization
 
 - Normalized `leve`, `play`, `MID`, `NID` internal parameters across drop methods.
