@@ -61,9 +61,9 @@ namespace loginServer
 
 		private bool _skillStuck;
 
-		private Thread _magicMonsterAttack;
+		private Thread magicMonsterAttackThreadState;
 
-		private ParameterizedThreadStart _startMagicMonsterAttack;
+		private ParameterizedThreadStart magicMonsterAttackStarterState;
 
 		private Thread magicMonsterAttackVariant1ThreadState;
 
@@ -85,9 +85,9 @@ namespace loginServer
 
 		private ParameterizedThreadStart physicalMonsterAttackStarter;
 
-		private Thread _magicPlayerAttack;
+		private Thread magicPlayerAttackThreadState;
 
-		private ParameterizedThreadStart _startMagicPlayerAttack;
+		private ParameterizedThreadStart magicPlayerAttackStarterState;
 
 		private Thread physicalPlayerAttackThread;
 
@@ -654,10 +654,10 @@ namespace loginServer
 		}
 
 		// Quản lý thread MagicMonsterAttackThread phục vụ luồng tự động chiến đấu LoginServer.
-		public Thread MagicMonsterAttackThread { get => _magicMonsterAttack; set => _magicMonsterAttack = value; }
+		public Thread MagicMonsterAttackThread { get => magicMonsterAttackThreadState; set => magicMonsterAttackThreadState = value; }
 
 		// Quản lý thread StartMagicMonsterAttack phục vụ luồng tự động chiến đấu LoginServer.
-		public ParameterizedThreadStart StartMagicMonsterAttack { get => _startMagicMonsterAttack; set => _startMagicMonsterAttack = value; }
+		public ParameterizedThreadStart StartMagicMonsterAttack { get => magicMonsterAttackStarterState; set => magicMonsterAttackStarterState = value; }
 
 		// Quản lý thread MagicMonsterAttackThread1 phục vụ luồng tự động chiến đấu LoginServer.
 		public Thread MagicMonsterAttackThread1 { get => magicMonsterAttackVariant1ThreadState; set => magicMonsterAttackVariant1ThreadState = value; }
@@ -690,10 +690,10 @@ namespace loginServer
 		public ParameterizedThreadStart StartPhysicalMonsterAttack { get => physicalMonsterAttackStarter; set => physicalMonsterAttackStarter = value; }
 
 		// Quản lý thread MagicPlayerAttackThread phục vụ luồng tự động chiến đấu LoginServer.
-		public Thread MagicPlayerAttackThread { get => _magicPlayerAttack; set => _magicPlayerAttack = value; }
+		public Thread MagicPlayerAttackThread { get => magicPlayerAttackThreadState; set => magicPlayerAttackThreadState = value; }
 
 		// Quản lý thread StartMagicPlayerAttack phục vụ luồng tự động chiến đấu LoginServer.
-		public ParameterizedThreadStart StartMagicPlayerAttack { get => _startMagicPlayerAttack; set => _startMagicPlayerAttack = value; }
+		public ParameterizedThreadStart StartMagicPlayerAttack { get => magicPlayerAttackStarterState; set => magicPlayerAttackStarterState = value; }
 
 		// Quản lý thread PhysicalPlayerAttackThread phục vụ luồng tự động chiến đấu LoginServer.
 		public Thread PhysicalPlayerAttackThread { get => physicalPlayerAttackThread; set => physicalPlayerAttackThread = value; }

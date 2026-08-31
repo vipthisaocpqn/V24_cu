@@ -3761,3 +3761,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: renamed private LoginServer `playerS` physical attack worker fields; public/session surface unchanged; paired builds passed.
 2026-08-31: renamed private LoginServer `playerS` magic-monster worker fields for variants 1-2; preserved public properties and Chinese compatibility wrappers; paired build pending.
 2026-08-31: renamed private LoginServer `playerS` magic variants 3-4 and physical variant 1 worker fields; preserved public properties and Chinese compatibility wrappers; paired build pending.
+2026-08-31: renamed private LoginServer base magic worker fields; preserved public properties and Chinese compatibility wrappers; paired build pending.
