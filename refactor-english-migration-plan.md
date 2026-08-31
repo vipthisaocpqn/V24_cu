@@ -7575,6 +7575,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Audit constructor/Stop/Dispose, recursion, collision và protected surfaces; không đổi hành vi listener.
 - GS và LoginServer `Debug|x86` build thành công.
 
+## Batch 2026-08-31: GS async callback parameter naming
+
+- Chuẩn hóa callback parameters `ar` thành `asyncResult` trong receive/send flow GS.
+- Giữ nguyên callback dispatch và socket completion behavior; hai build pass.
+
 ## Batch 2026-08-31: LoginServer hand-off state fields
 
 - Chuẩn hóa private timer/session/server-switch backing fields trong `playerS.cs`.

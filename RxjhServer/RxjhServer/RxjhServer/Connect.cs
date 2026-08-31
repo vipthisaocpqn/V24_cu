@@ -214,11 +214,11 @@ public class Connect
 
 	// Nhận và phân tích dữ liệu bất đồng bộ từ LoginServer.
 	// Nghiệp vụ: tiếp nhận dữ liệu bất đồng bộ từ LoginServer.
-	public virtual void ReceiveCallback(IAsyncResult ar)
+	public virtual void ReceiveCallback(IAsyncResult asyncResult)
 	{
 		try
 		{
-			int receivedLength = connectionSocket.EndReceive(ar);
+			int receivedLength = connectionSocket.EndReceive(asyncResult);
 			if (receivedLength > 0 && connectionSocket.Connected)
 			{
 				ProcessReceivedFrame(receiveBuffer, receivedLength);
@@ -250,7 +250,7 @@ public class Connect
 	}
 
 	// wrapper tương thích cho callback nhận dữ liệu legacy.
-	public virtual void OnReceiveData(IAsyncResult ar) => ReceiveCallback(ar);
+	public virtual void OnReceiveData(IAsyncResult asyncResult) => ReceiveCallback(asyncResult);
 
 	// Gửi payload nhị phân qua kết nối liên server.
 	public virtual void Send(byte[] toSendBuff, int len)
@@ -631,7 +631,7 @@ public class Connect
 	}
 
 	// wrapper tương thích cho callback gửi dữ liệu legacy.
-	public void OnSended2(IAsyncResult ar) => SendCompletedCallback(ar);
+	public void OnSended2(IAsyncResult asyncResult) => SendCompletedCallback(asyncResult);
 
 	// Hoàn tất đăng nhập người chơi từ LoginServer vào GS.
 	// Nghiệp vụ: hoàn tất đăng nhập người chơi và đồng bộ thông tin server.

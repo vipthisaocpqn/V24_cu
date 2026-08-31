@@ -1045,3 +1045,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Removed the remaining dispatcher alias `array`; all command branches now read payload fields through `commandFields`.
 - Preserved every command literal, payload index, session route and message behavior.
+
+# Batch 2026-08-31: GS async callback parameter naming
+
+- Renamed GS receive/send callback parameters from `ar` to `asyncResult`.
+- Preserved callback dispatch and socket completion behavior.

@@ -3757,3 +3757,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: renamed private LoginServer network address helper parameters/locals; no connection or protocol behavior change; paired builds passed.
 2026-08-31: renamed GS frame transport parameters to descriptive English names; header, offsets and dispatch behavior unchanged; paired builds passed.
 2026-08-31: removed LoginServer dispatcher alias `array`; canonical `commandFields` is now used across all branches without protocol or payload changes; paired builds passed.
+2026-08-31: renamed GS receive/send async callback parameters to `asyncResult`; callback and native socket behavior unchanged; paired builds passed.
