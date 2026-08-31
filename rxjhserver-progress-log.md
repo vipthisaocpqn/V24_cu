@@ -3384,6 +3384,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Đã thêm 12 Chinese compatibility wrapper, tổng 24 method surface.
 - Audit hướng gọi: English public -> English core; Chinese wrapper -> English public; không recursion.
 - GS và LoginServer `Debug|x86` build thành công.
+2026-08-31: renamed all LoginServer `DispatchReceivedCommand` status-code locals from `num` to `commandCode`; numeric mapping 1-46, command strings, packet fields and GS compatibility preserved; paired GS/LS Debug|x86 builds pending verification.
 
 ### 2026-08-31 - GS RecheckUserLogins normalization
 

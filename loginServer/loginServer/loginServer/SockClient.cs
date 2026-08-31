@@ -224,7 +224,7 @@ namespace loginServer
 		public byte[] DispatchReceivedCommand(byte[] packetData, int packetLength)
 		{
 			byte[] data = packetData; int length = packetLength;
-			int num = 0;
+			int commandCode = 0;
 			try
 			{
 				string encryptedText = Encoding.Default.GetString(data);
@@ -281,84 +281,84 @@ namespace loginServer
 					break;
 				}
 				case "仙魔大战掉线":
-					num = 1;
+					commandCode = 1;
 					foreach (SockClient disconnectClient in World.ServerLst.Values)
 					{
 						disconnectClient.SendText("仙魔大战掉线|" + array[1] + "|" + array[2]);
 					}
 					break;
 				case "移除仙魔大战掉线":
-					num = 2;
+					commandCode = 2;
 					foreach (SockClient removalClient in World.ServerLst.Values)
 					{
 						removalClient.SendText("移除仙魔大战掉线|" + array[1] + "|" + array[2]);
 					}
 					break;
 				case "仙魔大战进程":
-					num = 3;
+					commandCode = 3;
 					foreach (SockClient eventClient in World.ServerLst.Values)
 					{
 						eventClient.SendText("仙魔大战进程|" + array[1]);
 					}
 					break;
 				case "仙魔大战人数":
-					num = 4;
+					commandCode = 4;
 					foreach (SockClient countClient in World.ServerLst.Values)
 					{
 						countClient.SendText("仙魔大战人数|" + array[1] + "|" + array[2]);
 					}
 					break;
 				case "发送公告":
-					num = 5;
+					commandCode = 5;
 					foreach (SockClient announcementClient in World.ServerLst.Values)
 					{
 						announcementClient.SendText("发送公告|" + array[1] + "|" + array[2]);
 					}
 					break;
 				case "狮吼功":
-					num = 6;
+					commandCode = 6;
 					foreach (SockClient shoutClient in World.ServerLst.Values)
 					{
 						shoutClient.SendText("狮吼功|" + array[1] + "|" + array[2] + "|" + array[3]);
 					}
 					break;
 				case "刷怪掉宝":
-					num = 7;
+					commandCode = 7;
 					foreach (SockClient dropClient in World.ServerLst.Values)
 					{
 						dropClient.SendText("刷怪掉宝|" + array[1] + "|" + array[2] + "|" + array[3]);
 					}
 					break;
 				case "全线提示":
-					num = 8;
+					commandCode = 8;
 					foreach (SockClient lineNoticeClient in World.ServerLst.Values)
 					{
 						lineNoticeClient.SendText("全线提示|" + array[1] + "|" + array[2] + "|" + array[3]);
 					}
 					break;
 				case "情侣提示":
-					num = 9;
+					commandCode = 9;
 					foreach (SockClient coupleClient in World.ServerLst.Values)
 					{
 						coupleClient.SendText("情侣提示|" + array[1] + "|" + array[2]);
 					}
 					break;
 				case "PK提示":
-					num = 10;
+					commandCode = 10;
 					foreach (SockClient pkClient in World.ServerLst.Values)
 					{
 						pkClient.SendText("PK提示|" + array[1] + "|" + array[2]);
 					}
 					break;
 				case "开启宝盒":
-					num = 11;
+					commandCode = 11;
 					foreach (SockClient boxClient in World.ServerLst.Values)
 					{
 						boxClient.SendText("开启宝盒|" + array[1] + "|" + array[2] + "|" + array[3]);
 					}
 					break;
 				case "百宝抽奖":
-					num = 12;
+					commandCode = 12;
 					foreach (SockClient lotteryClient in World.ServerLst.Values)
 					{
 						lotteryClient.SendText("百宝抽奖|" + array[1] + "|" + array[2] + "|" + array[3]);
@@ -366,7 +366,7 @@ namespace loginServer
 					break;
 				case "更新原服务器":
 				{
-					num = 13;
+					commandCode = 13;
 					playerS originalServerPlayer = World.QueryPlayer(array[1]);
 					if (originalServerPlayer != null)
 					{
@@ -379,7 +379,7 @@ namespace loginServer
 				}
 				case "获取服务器列表":
 				{
-					num = 14;
+					commandCode = 14;
 					_ = array[2];
 					string requestedServerIp = array[3];
 					_ = array[4];
@@ -420,7 +420,7 @@ namespace loginServer
 				}
 				case "复查用户登陆":
 				{
-					num = 15;
+					commandCode = 15;
 					Dictionary<string, playerS> recheckedPlayers = new Dictionary<string, playerS>();
 					string[] recheckEntries = array[1].Split(',');
 					if (recheckEntries.Length <= 1)
@@ -497,7 +497,7 @@ namespace loginServer
 				case "踢出玩家用户":
 					try
 					{
-						num = 16;
+						commandCode = 16;
 						if (World.TryKickPlayer(array[1]))
 						{
 							SendText("踢出玩家成功   ID：   " + array[1]);
@@ -516,7 +516,7 @@ namespace loginServer
 				case "踢出玩家ID":
 					try
 					{
-						num = 17;
+						commandCode = 17;
 						if (World.TryKickPlayer(array[2]))
 						{
 							SendText("踢出玩家成功   ID：   " + array[1]);
@@ -534,7 +534,7 @@ namespace loginServer
 					break;
 				case "用户换线通知":
 				{
-					num = 18;
+					commandCode = 18;
 					if (array[2] != "1")
 					{
 						World.TryKickPlayer(array[1]);
@@ -554,7 +554,7 @@ namespace loginServer
 				}
 				case "用户换线登陆":
 				{
-					num = 20;
+					commandCode = 20;
 					playerS targetPlayer = World.QueryPlayer(array[1]);
 					if (targetPlayer != null)
 					{
@@ -642,7 +642,7 @@ namespace loginServer
 				}
 				case "换线登陆":
 				{
-					num = 21;
+					commandCode = 21;
 					playerS switchedAccount = World.QueryAccountPlayer(array[1]);
 					if (switchedAccount != null)
 					{
@@ -675,7 +675,7 @@ namespace loginServer
 					break;
 				}
 				case "用户登陆":
-					num = 22;
+					commandCode = 22;
 					if (array.Length == 8)
 					{
 						connectionSession = new SevConnClass();
@@ -711,20 +711,20 @@ namespace loginServer
 					Form1.WriteLine(3, "帐号验证收到：" + commandText);
 					break;
 				case "用户登出":
-					num = 23;
+					commandCode = 23;
 					HandleUserLogout(array[1], commandText);
 					break;
 				case "更新服务器配置":
-					num = 24;
+					commandCode = 24;
 					MaxOnlinePlayers = int.Parse(array[2]);
 					Form1.WriteLine(3, "帐号验证收到：" + commandText);
 					break;
 				case "服务器连接登陆":
-					num = 25;
+					commandCode = 25;
 					HandleServerConnectionLogin(array[1], array[2], commandText);
 					break;
 				case "狮子吼":
-					num = 30;
+					commandCode = 30;
 					if (World.LionRoarQueue.Count < World.LionRoarMaxCount)
 					{
 						World.LionRoarQueue.Enqueue(new 狮子吼Class
@@ -753,19 +753,19 @@ namespace loginServer
 					}
 					break;
 				case "传音消息":
-					num = 31;
+					commandCode = 31;
 					World.SendVoiceMessage(array[1], array[2], array[3], array[4], int.Parse(array[5]), array[6]);
 					break;
 				case "帮派消息":
-					num = 32;
+					commandCode = 32;
 					World.SendFactionMessage(array[1], array[3]);
 					break;
 				case "同盟聊天":
-					num = 33;
+					commandCode = 33;
 					World.SendAllianceMessage(array[1], array[2], array[3], array[4]);
 					break;
 				case "全线公告":
-					num = 34;
+					commandCode = 34;
 					foreach (SockClient globalNoticeClient in World.ServerLst.Values)
 					{
 						globalNoticeClient.SendText("全线公告|" + array[1] + "|" + array[2] + "|" + array[3]);
@@ -773,7 +773,7 @@ namespace loginServer
 					break;
 				case "离线挂机":
 				{
-					num = 35;
+					commandCode = 35;
 					if (World.Players.TryGetValue(array[1], out var onlinePlayer))
 					{
 						onlinePlayer.OfflineTraining = "1";
@@ -787,43 +787,43 @@ namespace loginServer
 				}
 				case "查人物":
 				{
-					num = 36;
-					num = 37;
+					commandCode = 36;
+					commandCode = 37;
 					string[] characterNames = array[2].Split(';');
 					string matchedNames = string.Empty;
-					num = 38;
+					commandCode = 38;
 					string[] characterNameAliases = characterNames;
 					string[] characterNameEntries = characterNameAliases;
 					string[] characterNameFields = characterNameEntries;
 					foreach (string characterName in characterNameFields)
 					{
-						num = 39;
+						commandCode = 39;
 						if (characterName.Length <= 0)
 						{
 							continue;
 						}
-						num = 40;
+						commandCode = 40;
 						foreach (playerS registeredPlayer in (IEnumerable<playerS>)World.Players.Values)
 						{
-							num = 41;
+							commandCode = 41;
 							if (string.Compare(characterName, registeredPlayer.UserName) == 0)
 							{
-								num = 42;
+								commandCode = 42;
 								matchedNames = matchedNames + registeredPlayer.UserName + ";";
 							}
 						}
 					}
-					num = 43;
+					commandCode = 43;
 					if (matchedNames.Length > 0)
 					{
-						num = 44;
+						commandCode = 44;
 						SendText("查人物|" + array[1] + "|" + matchedNames);
 					}
 					break;
 				}
 				case "更新服务器端口":
 				{
-					num = 45;
+					commandCode = 45;
 					string targetZoneId = array[1];
 					string targetServerPort = array[2];
 					foreach (ServerClass serverGroup in World.ServerList)
@@ -841,7 +841,7 @@ namespace loginServer
 				}
 				case "StartTV":
 				{
-					num = 46;
+					commandCode = 46;
 					playerS tvPlayer = World.QueryPlayer(array[1]);
 					if (tvPlayer != null)
 					{
@@ -860,7 +860,7 @@ namespace loginServer
 			}
 			catch (Exception ex)
 			{
-				Form1.WriteLine(1, "帐号验证服务器DataReceived：" + ex.Message + "|" + num);
+				Form1.WriteLine(1, "帐号验证服务器DataReceived：" + ex.Message + "|" + commandCode);
 				return null;
 			}
 		}

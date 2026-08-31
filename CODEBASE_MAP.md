@@ -704,3 +704,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Normalized remaining `value3` references in the `全线公告` event branch to `connectedPlayer`.
 - Preserved event-specific conditions, player updates, command fields and activity-state behavior; paired builds passed.
+
+# Batch 2026-08-31: LoginServer command status locals
+
+- Renamed all `DispatchReceivedCommand` status-code locals from `num` to `commandCode`.
+- Preserved numeric status mapping 1-46, command strings, packet fields, callbacks and GS compatibility.

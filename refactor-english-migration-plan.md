@@ -7368,3 +7368,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize event-branch recipient naming.
 - Audit event conditions, player updates, command fields and activity state.
+
+## Batch 2026-08-31: LoginServer command status locals
+
+- Normalize all `DispatchReceivedCommand` status-code locals to `commandCode`.
+- Audit numeric mapping, command strings, packet fields, callbacks, wrappers and GS callers.

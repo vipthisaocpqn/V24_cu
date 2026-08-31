@@ -3689,3 +3689,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: renamed GS async callback parameters from `ar` to `asyncResult`; delegate types, socket completion and native transport contract unchanged, paired builds passed.
 2026-08-31: migrated LoginServer raw decoded command local from `@string` to `encryptedText`; decrypt input, field splitting, command mapping and errors unchanged, paired builds passed.
 2026-08-31: migrated remaining GS `全线公告` recipient locals from `value3` to `connectedPlayer`; event conditions, updates, command fields and activity state unchanged, paired builds passed.
+2026-08-31: renamed all LoginServer `DispatchReceivedCommand` status-code locals from `num` to `commandCode`; numeric mapping 1-46, command strings, packet fields, callbacks and GS interoperability unchanged; paired builds pending verification.
