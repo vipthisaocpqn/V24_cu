@@ -393,3 +393,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Migrated 20+ `帮战Class` applicant-list callers in `帮派战_血战.cs` and `帮派战_门战.cs` to inherited English `ApplicantCharacters`.
 - Preserved legacy wrappers, logging literals, SQL identifiers, ranking packet writers and guild-war behavior; paired builds passed.
+
+# Batch 2026-08-31: guild-war score and identity callers
+
+- Migrated additional mapped guild-war callers to `AppliedGuildName`, `AppliedGuildId` and `CurrentScore` in `帮派战_门战.cs`.
+- Preserved SQL/log strings, wrapper surfaces, packet behavior and guild-war state semantics; paired builds passed.

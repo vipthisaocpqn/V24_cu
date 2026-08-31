@@ -7058,3 +7058,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Migrate mapped `帮战Class` applicant collection callers to `ApplicantCharacters` in guild-war processing.
 - Keep Chinese wrapper surfaces and all logging/SQL/packet contracts unchanged; audit type binding and collection semantics.
+
+## Batch 2026-08-31: guild-war score and identity callers
+
+- Continue the mapped `GuildWarEntry` caller migration for guild identity and score state.
+- Keep SQL/log literals and packet-facing ranking code unchanged; verify overload and wrapper direction.

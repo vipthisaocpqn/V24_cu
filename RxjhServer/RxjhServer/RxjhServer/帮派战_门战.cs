@@ -131,19 +131,19 @@ public class 帮派战_门战
 					{
 						continue;
 					}
-					Form1.WriteLine(88, "帮派[" + value3.申请帮派名称 + "]成员[" + value4.UserName + "]不符合参加门战条件|等级:" + value4.Player_Level + "|地图:" + value4.NhanVatToaDo_BanDo + "|生命:" + value4.HP_NhanVat + "|退出:" + value4.DangThoat + "|进店:" + value4.DangVaoCuaHang + "|死亡:" + value4.PlayerDeath);
+					Form1.WriteLine(88, "帮派[" + value3.AppliedGuildName + "]成员[" + value4.UserName + "]不符合参加门战条件|等级:" + value4.Player_Level + "|地图:" + value4.NhanVatToaDo_BanDo + "|生命:" + value4.HP_NhanVat + "|退出:" + value4.DangThoat + "|进店:" + value4.DangVaoCuaHang + "|死亡:" + value4.PlayerDeath);
 					value3.ApplicantCharacters.TryRemove(value4.ID_ToanServerCuaNhanVat, out var _);
 					if (value3.ApplicantCharacters.Count >= 5)
 					{
 						continue;
 					}
-					Form1.WriteLine(88, "帮派[" + value3.申请帮派名称 + "]参战人数小于5人被取消参战资格。");
+					Form1.WriteLine(88, "帮派[" + value3.AppliedGuildName + "]参战人数小于5人被取消参战资格。");
 					using (new Lock(World.帮战list, "帮战list"))
 					{
-						World.帮战list.TryRemove(value3.申请帮派ID, out var value2);
-						if (World.帮战Namelist != null && World.帮战Namelist.Count > 0 && World.帮战Namelist.ContainsKey(value3.申请帮派ID))
+						World.帮战list.TryRemove(value3.AppliedGuildId, out var value2);
+						if (World.帮战Namelist != null && World.帮战Namelist.Count > 0 && World.帮战Namelist.ContainsKey(value3.AppliedGuildId))
 						{
-							World.帮战Namelist.TryRemove(value3.申请帮派ID, out value2);
+							World.帮战Namelist.TryRemove(value3.AppliedGuildId, out value2);
 						}
 					}
 				}
@@ -210,7 +210,7 @@ public class 帮派战_门战
 					num3 = 0;
 					break;
 				}
-				using (new Lock(value7.申请人物列表, "帮战申请人物列表"))
+				using (new Lock(value7.ApplicantCharacters, "帮战申请人物列表"))
 				{
 					foreach (Players value8 in value7.ApplicantCharacters.Values)
 					{
@@ -239,7 +239,7 @@ public class 帮派战_门战
 			int num = (int)_battleStartTime.Subtract(DateTime.Now).TotalSeconds;
 			foreach (帮战Class value in World.帮战list.Values)
 			{
-				_guildWarScores.TryAdd(value.申请帮派名称, value.当前分数);
+				_guildWarScores.TryAdd(value.AppliedGuildName, value.CurrentScore);
 			}
 			int num2 = 0;
 			string text = string.Empty;
@@ -267,7 +267,7 @@ public class 帮派战_门战
 			{
 				foreach (帮战Class value4 in World.帮战list.Values)
 				{
-					foreach (Players value5 in value4.申请人物列表.Values)
+				foreach (Players value5 in value4.ApplicantCharacters.Values)
 					{
 						if (value5.NhanVatToaDo_BanDo == 7301)
 						{
@@ -284,7 +284,7 @@ public class 帮派战_门战
 			World.是否开启门战系统 = 0;
 			foreach (帮战Class value6 in World.帮战list.Values)
 			{
-				foreach (Players value7 in value6.申请人物列表.Values)
+				foreach (Players value7 in value6.ApplicantCharacters.Values)
 				{
 					if (value7.NhanVatToaDo_BanDo == 7301)
 					{
@@ -319,7 +319,7 @@ public class 帮派战_门战
 			int num3 = 0;
 			foreach (帮战Class value2 in World.帮战list.Values)
 			{
-				foreach (Players value3 in value2.申请人物列表.Values)
+				foreach (Players value3 in value2.ApplicantCharacters.Values)
 				{
 					if (value3.NhanVatToaDo_BanDo == 7301)
 					{
@@ -329,11 +329,11 @@ public class 帮派战_门战
 			}
 			foreach (帮战Class value4 in World.帮战list.Values)
 			{
-				if (value4.当前分数 > num3)
+				if (value4.CurrentScore > num3)
 				{
-					num = value4.当前分数;
-					num2 = value4.申请帮派ID;
-					num3 = value4.当前分数;
+					num = value4.CurrentScore;
+					num2 = value4.AppliedGuildId;
+					num3 = value4.CurrentScore;
 				}
 			}
 			if (num > 0)
@@ -341,7 +341,7 @@ public class 帮派战_门战
 				int num4 = 0;
 				foreach (帮战Class value5 in World.帮战list.Values)
 				{
-					if (value5.当前分数 == num)
+					if (value5.CurrentScore == num)
 					{
 						num4++;
 					}
@@ -351,7 +351,7 @@ public class 帮派战_门战
 					foreach (帮战Class value6 in World.帮战list.Values)
 					{
 						帮战Class value;
-						if (value6.申请帮派ID == num2)
+						if (value6.AppliedGuildId == num2)
 						{
 							DBA.ExeSqlCommand($"UPDATE TBL_XWWL_Guild SET 门派武勋=门派武勋+5000,名声=名声+3,胜=胜+1 WHExE ID='{value6.申请帮派ID}'");
 							Players players = World.检查玩家name(value6.帮派门主);
