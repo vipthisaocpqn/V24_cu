@@ -3576,3 +3576,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 - Added: six Chinese compatibility wrappers with Vietnamese business comments.
 - Preserved: item calculations, packet behavior, SQL/schema and protected runtime names.
 - Verification: paired Debug|x86 builds passed; core/wrapper delegation audit passed.
+- 2026-08-31: changed six package/inventory aliases to direct English canonical calls; protected combat and packet names unchanged.

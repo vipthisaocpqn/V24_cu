@@ -3404,3 +3404,4 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Đã giữ 12 wrapper tương thích cho caller legacy.
 - Audit 24 method: không recursion, không collision overload, không đổi SQL hoặc protocol.
 - GS và LoginServer `Debug|x86` build thành công.
+- 2026-08-31: six inventory aliases were connected directly to English canonical methods; paired builds passed.

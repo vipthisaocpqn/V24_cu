@@ -200,3 +200,4 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Refactored 12 `Set...` GS implementations to English `Core` methods and retained 12 legacy `Set...` compatibility wrappers.
 - English public loaders now call English cores; legacy Chinese/mixed names delegate one way to the English public loaders.
 - Audited 24 methods, caller compatibility, overloads, and collision paths; no SQL, schema, packet, or event payload changed.
+- Follow-up 2026-08-31: six package/inventory aliases now call English inventory canonical methods directly; packet-facing and combat helpers remain protected.
