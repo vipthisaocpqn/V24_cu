@@ -498,30 +498,30 @@ public class Connect
 			case "全线公告":
 				SendGlobalAnnouncement(int.Parse(array[1]), array[2]);
 				{
-					foreach (Players value3 in World.allConnectedChars.Values)
+					foreach (Players connectedPlayer in World.allConnectedChars.Values)
 					{
 						if (World.CoMoThiTruongTienBacDungChungKhong == 1 && int.Parse(array[1]) != 1)
 						{
-							if (array[3] == "势力战" && value3.Player_Job_leve >= 2)
+							if (array[3] == "势力战" && connectedPlayer.Player_Job_leve >= 2)
 							{
-								value3.InviteSilverCoinMarket();
+								connectedPlayer.InviteSilverCoinMarket();
 							}
-							if (array[3] == "攻城战" && value3.CongBoTanCongThanh != 0)
+							if (array[3] == "攻城战" && connectedPlayer.CongBoTanCongThanh != 0)
 							{
-								value3.InviteSilverCoinMarket();
+								connectedPlayer.InviteSilverCoinMarket();
 							}
-							if (array[3] == "仙魔大战" && value3.Player_Job_leve >= 2)
+							if (array[3] == "仙魔大战" && connectedPlayer.Player_Job_leve >= 2)
 							{
-								value3.InviteSilverCoinMarket();
+								connectedPlayer.InviteSilverCoinMarket();
 							}
-							if (array[3] == "帮派战" && value3.TenBangHoi != string.Empty)
+							if (array[3] == "帮派战" && connectedPlayer.TenBangHoi != string.Empty)
 							{
-								value3.InviteSilverCoinMarket();
+								connectedPlayer.InviteSilverCoinMarket();
 							}
-							if (array[3] == "武林血战" && value3.Player_Job_leve >= 3)
+							if (array[3] == "武林血战" && connectedPlayer.Player_Job_leve >= 3)
 							{
-								value3.SoNguoiBiGietTrongVoLam = 0;
-								value3.InviteSilverCoinMarket();
+								connectedPlayer.SoNguoiBiGietTrongVoLam = 0;
+								connectedPlayer.InviteSilverCoinMarket();
 							}
 						}
 						World.活动开启中 = int.Parse(array[1]);

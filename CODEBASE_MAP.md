@@ -699,3 +699,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed the raw decoded command text local from `@string` to `encryptedText`.
 - Preserved decrypt input, field splitting, command mapping and error behavior; paired builds passed.
+
+# Batch 2026-08-31: GS global-event recipient locals
+
+- Normalized remaining `value3` references in the `全线公告` event branch to `connectedPlayer`.
+- Preserved event-specific conditions, player updates, command fields and activity-state behavior; paired builds passed.

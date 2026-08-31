@@ -7363,3 +7363,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize raw decoded command-text naming before decrypt.
 - Audit decrypt input, field splitting, command mapping and errors.
+
+## Batch 2026-08-31: GS global-event recipient locals
+
+- Normalize event-branch recipient naming.
+- Audit event conditions, player updates, command fields and activity state.
