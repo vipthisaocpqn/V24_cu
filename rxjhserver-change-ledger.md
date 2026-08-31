@@ -3741,3 +3741,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: migrated additional `用户换线登陆` session/account field reads to `commandFields`; registry and protocol behavior unchanged; paired builds passed.
 2026-08-31: migrated `换线登陆` and `用户登陆` session field reads to `commandFields`; payload order and LoginServer/GS mapping unchanged; paired builds passed.
 2026-08-31: migrated LoginServer logout/configuration/message/session field reads to `commandFields`; protocol literals and indexes unchanged; paired builds passed.
+2026-08-31: normalized LoginServer StartTV lookup and `SendText`/`SendFramedPacket` locals; transport bytes and payload behavior unchanged; paired builds passed.

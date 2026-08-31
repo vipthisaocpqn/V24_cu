@@ -965,3 +965,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Migrated logout, server configuration, server connection, shout/chat, offline and character lookup field reads to `commandFields`.
 - Preserved command literals, message routing, configuration indexes and session state behavior.
+
+# Batch 2026-08-31: LoginServer port/StartTV transport locals
+
+- Normalized StartTV account lookup and outgoing command/framing locals in `SockClient.cs`.
+- Preserved StartTV operation code, port values, CC99 header bytes, length and payload copy offsets.

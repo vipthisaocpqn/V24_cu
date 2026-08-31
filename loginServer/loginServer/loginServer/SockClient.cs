@@ -843,7 +843,7 @@ namespace loginServer
 				case "StartTV":
 				{
 					commandCode = 46;
-					playerS tvPlayer = World.QueryPlayer(array[1]);
+					playerS tvPlayer = World.QueryPlayer(commandFields[1]);
 					if (tvPlayer != null)
 					{
 						World.SendClientOperation(tvPlayer.ServerId, tvPlayer.WorldId, "6");
@@ -851,7 +851,7 @@ namespace loginServer
 					}
 					else
 					{
-						SendText("账号" + array[1] + "不在线");
+						SendText("账号" + commandFields[1] + "不在线");
 					}
 					Dispose();
 					break;
@@ -895,8 +895,8 @@ namespace loginServer
 		// Nghiệp vụ: đóng gói và gửi command text tới GS qua frame hiện hữu.
 		public void SendText(string message)
 		{
-			byte[] messageBytes = Encoding.Default.GetBytes(message);
-			SendFramedPacket(messageBytes, messageBytes.Length);
+			byte[] commandBytes = Encoding.Default.GetBytes(message);
+			SendFramedPacket(commandBytes, commandBytes.Length);
 		}
 
 		// Chinese wrapper tương thích cho caller legacy gửi command text LS-GS.
@@ -909,14 +909,14 @@ namespace loginServer
 		{
 			try
 			{
-				byte[] framedPacket = new byte[packetLength + 6];
-				framedPacket[0] = 204;
-				framedPacket[1] = 153;
-				Buffer.BlockCopy(BitConverter.GetBytes(packetLength), 0, framedPacket, 2, 4);
-				Buffer.BlockCopy(packetData, 0, framedPacket, 6, packetLength);
-				fixed (byte* packetPointer = framedPacket)
+				byte[] framedPayload = new byte[packetLength + 6];
+				framedPayload[0] = 204;
+				framedPayload[1] = 153;
+				Buffer.BlockCopy(BitConverter.GetBytes(packetLength), 0, framedPayload, 2, 4);
+				Buffer.BlockCopy(packetData, 0, framedPayload, 6, packetLength);
+				fixed (byte* packetPointer = framedPayload)
 				{
-					serverInfo.ListenerServer.Send(serverInfo.NativeConnectionId, (IntPtr)packetPointer, framedPacket.Length);
+					serverInfo.ListenerServer.Send(serverInfo.NativeConnectionId, (IntPtr)packetPointer, framedPayload.Length);
 				}
 			}
 			catch (Exception ex)

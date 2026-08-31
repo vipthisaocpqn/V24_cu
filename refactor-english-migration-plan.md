@@ -7620,6 +7620,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Chuẩn hóa field reads của logout, cấu hình server, message routing, offline và tra cứu nhân vật.
 - Audit command literal, index cấu hình, session state và caller; GS + LoginServer `Debug|x86` pass.
 
+## Batch 2026-08-31: LoginServer port/StartTV transport locals
+
+- Chuẩn hóa locals tra cứu StartTV và đóng khung/gửi command.
+- Audit operation code, port, header CC99, length và offset copy; hai build `Debug|x86` pass.
+
 ## Batch 2026-08-31: LoginServer message model backing fields
 
 - Chuẩn hóa các private backing fields của `LionRoarEntry` và `TxtClass` sang English.
