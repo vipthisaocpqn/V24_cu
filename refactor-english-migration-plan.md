@@ -7348,3 +7348,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Name the connected socket context in the callback.
 - Audit async completion, endpoint/session commands and receive startup.
+
+## Batch 2026-08-31: LoginServer framed-send pointer local
+
+- Normalize the native framed-send pointer name.
+- Audit fixed buffer, payload length, offset, native ABI and wrapper behavior.

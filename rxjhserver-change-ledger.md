@@ -3685,3 +3685,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: migrated LoginServer dispatch decrypted command context from `text` to `commandText`; field array, commands, status codes, callback mapping and compatibility unchanged, paired builds passed.
 2026-08-31: migrated LoginServer `查人物` iteration local from `item2` to `registeredPlayer`; matching, delimiter, command and response payload unchanged, paired builds passed.
 2026-08-31: named GS `ConnectCallback` socket context `connectedSocket`; async completion, endpoint/session commands and receive startup unchanged, paired builds passed.
+2026-08-31: renamed LoginServer framed-send native pointer to `packetPointer`; fixed buffer, payload length, offset, native ABI and wrapper behavior unchanged, paired builds passed.

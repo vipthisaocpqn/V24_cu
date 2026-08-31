@@ -684,3 +684,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Named the connected socket context `connectedSocket` in `ConnectCallback`.
 - Preserved async connect completion, endpoint/session commands and receive startup; paired builds passed.
+
+# Batch 2026-08-31: LoginServer framed-send pointer local
+
+- Renamed the fixed-buffer native pointer to `packetPointer`.
+- Preserved fixed buffer, payload length, offset, native send ABI and wrapper behavior; paired builds passed.

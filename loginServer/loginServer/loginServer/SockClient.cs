@@ -913,9 +913,9 @@ namespace loginServer
 				framedPacket[1] = 153;
 				Buffer.BlockCopy(BitConverter.GetBytes(packetLength), 0, framedPacket, 2, 4);
 				Buffer.BlockCopy(packetData, 0, framedPacket, 6, packetLength);
-				fixed (byte* ptr = framedPacket)
+				fixed (byte* packetPointer = framedPacket)
 				{
-					serverInfo.ListenerServer.Send(serverInfo.NativeConnectionId, (IntPtr)ptr, framedPacket.Length);
+					serverInfo.ListenerServer.Send(serverInfo.NativeConnectionId, (IntPtr)packetPointer, framedPacket.Length);
 				}
 			}
 			catch (Exception ex)

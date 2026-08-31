@@ -3391,6 +3391,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Đối chiếu đủ 15 vị trí field, delimiter, command `复查用户登陆`, GC và wrapper; payload không đổi.
 - GS và LoginServer `Debug|x86` build pass.
 
+### 2026-08-31 - LoginServer framed-send pointer normalization
+
+- Đổi native pointer fixed-buffer thành `packetPointer`.
+- Giữ nguyên buffer, length, offset, native send ABI và wrapper.
+- GS và LoginServer `Debug|x86` build pass.
+
 ### 2026-08-31 - GS connect callback normalization
 
 - Đặt tên context socket callback là `connectedSocket`.
