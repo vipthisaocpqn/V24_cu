@@ -875,6 +875,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed listener constructor/start parameters to `listenerPort` and client initialization parameters to `connectionId`, `remoteIp`, `remotePort`.
 - Preserved listener port, native ID, client registration and socket lifecycle behavior.
 
+# Batch 2026-08-31: LoginServer listener network helper parameters
+
+- Normalized private listener helper parameters to `connectionId`, `listenSocketHandle`, `remoteIp` and `addressSeparator`.
+- Preserved disconnect logging, listener callback registration and IPv4 conversion behavior.
+
 # Batch 2026-08-31: LoginServer world ID allocation locals
 
 - Normalized `WorldIdd` locals to `hasFallbackWorldId`, `registeredState`, `candidateWorldId` and `fallbackWorldId`.

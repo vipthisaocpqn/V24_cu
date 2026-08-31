@@ -123,15 +123,15 @@ namespace loginServer
 			return HandleResult.Ok;
 		}
 
-		private void Disconnect(IntPtr connId)
+		private void Disconnect(IntPtr connectionId)
 		{
 			try
 			{
-				if (!Server.Disconnect(connId))
+				if (!Server.Disconnect(connectionId))
 				{
-					throw new Exception($"断开连接({connId}) 错误");
+					throw new Exception($"断开连接({connectionId}) 错误");
 				}
-				AddMsg($"$({connId}) 断开连接");
+				AddMsg($"$({connectionId}) 断开连接");
 			}
 			catch (Exception ex)
 			{
@@ -139,7 +139,7 @@ namespace loginServer
 			}
 		}
 
-		private HandleResult OnPrepareListen(IntPtr soListen)
+		private HandleResult OnPrepareListen(IntPtr listenSocketHandle)
 		{
 			return HandleResult.Ok;
 		}
@@ -188,10 +188,10 @@ namespace loginServer
 			return 0;
 		}
 
-		private static long IpToInt(string ip)
+		private static long IpToInt(string remoteIp)
 		{
-			char[] separator = new char[1] { '.' };
-			string[] addressParts = ip.Split(separator);
+			char[] addressSeparator = new char[1] { '.' };
+			string[] addressParts = remoteIp.Split(addressSeparator);
 			return (long.Parse(addressParts[0]) << 24) | (long.Parse(addressParts[1]) << 16) | (long.Parse(addressParts[2]) << 8) | long.Parse(addressParts[3]);
 		}
 
