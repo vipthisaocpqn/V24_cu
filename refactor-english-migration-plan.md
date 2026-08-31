@@ -7837,6 +7837,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Refactored 20+ internal identifiers in `WGHandler` and `ThreadParameter`.
 - Audit caught and fixed two stale local references; paired builds then passed.
 
+## Batch 2026-08-31: GS faction-event lifecycle state
+
+- Refactored 20+ internal identifiers in `EventClass`.
+- Verified wrapper direction, timer/event references, local collisions and paired builds; protected surfaces unchanged.
+
 ## Batch 2026-08-31: GS inter-server broadcast locals
 
 - Chuẩn hóa locals English trong 8 luồng broadcast liên server/client.

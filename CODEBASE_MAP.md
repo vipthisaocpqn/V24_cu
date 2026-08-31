@@ -1176,3 +1176,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed gateway state, frame parsing locals and `ThreadParameter` backing state/parameters to English.
 - Preserved AA66 frame layout, command strings, public properties, wrapper direction and hand-off behavior.
+
+# Batch 2026-08-31: GS faction-event lifecycle state
+
+- Renamed private event timers/deadlines/NPC state and local event calculations in `EventClass`.
+- Preserved public English methods, Chinese compatibility wrappers, event subscriptions and gameplay data flow.
