@@ -795,6 +795,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed constructor/callback/packet parameters to `clientInfo`, `callbackSource`, `elapsedEventArgs` and `fullPacketBytes`.
 - Preserved timer callback registration, V22 native send behavior, method signatures and protocol payloads.
 
+# Batch 2026-08-31: GS Send input packet locals
+
+- Renamed `NetState.Send` input buffer/index locals to `inputPacket`, `copyIndex` and `fallbackIndex`.
+- Preserved normal/fallback framing formulas, offsets, marker values and native send behavior.
+
 # Batch 2026-08-31: GS packet API parameter alignment
 
 - Aligned packet API parameters to `packetTemplate`, `packetBytes`, `payloadLength` and `encryptionMode` across send paths.

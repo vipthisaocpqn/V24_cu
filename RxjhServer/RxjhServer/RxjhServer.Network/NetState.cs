@@ -393,7 +393,7 @@ public class NetState : IDisposable
 	}
 
 	// Nghiệp vụ: gửi buffer packet thường qua kết nối mạng.
-	public void Send(byte[] packetData, int packetLength)
+	public void Send(byte[] inputPacket, int inputLength)
 	{
 		if (!isRunning)
 		{
@@ -401,12 +401,12 @@ public class NetState : IDisposable
 		}
 		try
 		{
-			ushort payloadLength = BitConverter.ToUInt16(packetData, 8);
+			ushort payloadLength = BitConverter.ToUInt16(inputPacket, 8);
 			ushort framedPayloadLength = (ushort)(payloadLength + 6);
 			byte[] framedPacket = new byte[framedPayloadLength + 6];
-			for (int i = 0; 4 + i < packetData.Length && i < framedPayloadLength; i++)
+			for (int copyIndex = 0; 4 + copyIndex < inputPacket.Length && copyIndex < framedPayloadLength; copyIndex++)
 			{
-				framedPacket[4 + i] = packetData[4 + i];
+				framedPacket[4 + copyIndex] = inputPacket[4 + copyIndex];
 			}
 			Buffer.BlockCopy(BitConverter.GetBytes((ushort)21930), 0, framedPacket, 0, 2);
 			Buffer.BlockCopy(BitConverter.GetBytes(framedPayloadLength), 0, framedPacket, 2, 2);
@@ -418,12 +418,12 @@ public class NetState : IDisposable
 		{
 			try
 			{
-				ushort fallbackPayloadLength = (ushort)(packetData.Length - 12);
+				ushort fallbackPayloadLength = (ushort)(inputPacket.Length - 12);
 				ushort fallbackFramedLength = (ushort)(fallbackPayloadLength + 6);
 				byte[] fallbackPacket = new byte[fallbackFramedLength + 6];
-				for (int j = 0; 4 + j < packetData.Length && j < fallbackFramedLength; j++)
+				for (int fallbackIndex = 0; 4 + fallbackIndex < inputPacket.Length && fallbackIndex < fallbackFramedLength; fallbackIndex++)
 				{
-					fallbackPacket[4 + j] = packetData[4 + j];
+					fallbackPacket[4 + fallbackIndex] = inputPacket[4 + fallbackIndex];
 				}
 				Buffer.BlockCopy(BitConverter.GetBytes((ushort)21930), 0, fallbackPacket, 0, 2);
 				Buffer.BlockCopy(BitConverter.GetBytes(fallbackFramedLength), 0, fallbackPacket, 2, 2);
@@ -434,7 +434,7 @@ public class NetState : IDisposable
 			catch (Exception ex)
 			{
 				Form1.WriteLine(1, "GS存在错包1，已取消发送。" + ex.Message + "。");
-				Form1.WriteLine(1, Converter.ToString(packetData) ?? "");
+				Form1.WriteLine(1, Converter.ToString(inputPacket) ?? "");
 			}
 		}
 	}

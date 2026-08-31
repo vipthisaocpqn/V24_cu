@@ -3709,3 +3709,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: aligned GS packet API parameter names across multi/single send paths; method names, wrappers, markers, offsets, lengths and payload invariants unchanged; paired builds passed.
 2026-08-31: renamed GS `HandleReceive`/logout callback parameters to `networkState`/`socketOperation`; listener caller, wrapper forwarding, signatures and disconnect behavior unchanged; paired builds passed.
 2026-08-31: normalized GS `NetState` constructor, timer callback and V22 packet parameters; callback registration, native send, signatures and payload invariants unchanged; paired builds passed.
+2026-08-31: renamed GS `NetState.Send` input/copy locals to `inputPacket`, `copyIndex` and `fallbackIndex`; framing formulas, offsets, markers and native send unchanged; paired builds passed.
