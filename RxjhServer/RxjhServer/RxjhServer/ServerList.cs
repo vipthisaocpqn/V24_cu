@@ -8,15 +8,22 @@ public class ServerList
 
 	private int _serverId;
 
+	// Nghiệp vụ: cung cấp địa chỉ IP của server cho luồng chuyển tuyến.
+	public string ServerIp { get => _serverIp; set => _serverIp = value; }
+	// Nghiệp vụ: cung cấp cổng kết nối của server cho luồng chuyển tuyến.
+	public int ServerPort { get => _serverPort; set => _serverPort = value; }
+	// Nghiệp vụ: cung cấp định danh server trong danh sách tuyến.
+	public int ServerId { get => _serverId; set => _serverId = value; }
+
 	public string 服务器IP
 	{
 		get
 		{
-			return _serverIp;
+			return ServerIp;
 		}
 		set
 		{
-			_serverIp = value;
+			ServerIp = value;
 		}
 	}
 
@@ -24,11 +31,11 @@ public class ServerList
 	{
 		get
 		{
-			return _serverPort;
+			return ServerPort;
 		}
 		set
 		{
-			_serverPort = value;
+			ServerPort = value;
 		}
 	}
 
@@ -36,11 +43,11 @@ public class ServerList
 	{
 		get
 		{
-			return _serverId;
+			return ServerId;
 		}
 		set
 		{
-			_serverId = value;
+			ServerId = value;
 		}
 	}
 }

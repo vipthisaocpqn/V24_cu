@@ -219,6 +219,12 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - LoginServer has no matching item-state contract, so no artificial LS API was introduced; cross-project audit confirmed the change is GS-local and does not alter the LS-GS boundary.
 - Verification: compiler, wrapper direction, collision and protected-surface audits passed; paired GS/LS `Debug|x86` builds passed.
 
+# Batch 2026-08-31: GS routing, mail and ground-item model properties
+
+- Added 21 documented English canonical properties across `ServerList`, `LoaiThuCaNhan` and `LoaiVatPhamTrenMatDat` for server routing, personal mail and ground-drop state.
+- Preserved legacy Chinese property names and all existing server-selection fields, mail DB fields, drop coordinates, IDs, byte data and packet consumers; no LS contract or protected surface changed.
+- Verification: compiler, caller, type, collision and protected-surface audits passed; paired GS/LS `Debug|x86` builds passed.
+
 # Batch 2026-08-31: GS composition item model properties
 
 - Canonicalized 18 `HcItimesClass` item-composition properties under English names for slot, raw item/ID data, quantity, attributes, enhancement/stage state, qigong state and four composition attributes.

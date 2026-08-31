@@ -40,6 +40,35 @@ public class LoaiVatPhamTrenMatDat : IDisposable
 
 	private string int_4;
 
+	// Nghiệp vụ: cung cấp thời điểm tồn tại của vật phẩm rơi.
+	public DateTime DropTime { get => _time; set => _time = value; }
+	// Nghiệp vụ: cung cấp vật phẩm đang nằm trên mặt đất.
+	public LoaiVatPham GroundItem { get => _groundItem; set => _groundItem = value; }
+	// Nghiệp vụ: cung cấp dữ liệu byte của vật phẩm rơi.
+	public byte[] GroundItemBytes { get => _groundItemBytes; set => _groundItemBytes = value; }
+	// Nghiệp vụ: cung cấp tọa độ X của vật phẩm rơi.
+	public float DropX { get => _xxjh_X; set => _xxjh_X = value; }
+	// Nghiệp vụ: cung cấp tọa độ Y của vật phẩm rơi.
+	public float DropY { get => _xxjh_Y; set => _xxjh_Y = value; }
+	// Nghiệp vụ: cung cấp tọa độ Z của vật phẩm rơi.
+	public float DropZ { get => _xxjh_Z; set => _xxjh_Z = value; }
+	// Nghiệp vụ: cung cấp mã bản đồ của vật phẩm rơi.
+	public int DropMapId { get => _xxjh_Map; set => _xxjh_Map = value; }
+	// Nghiệp vụ: cung cấp nhân vật được ưu tiên nhặt vật phẩm.
+	public Players PriorityPlayer { get => _itemPriorityPlayer; set => _itemPriorityPlayer = value; }
+	// Nghiệp vụ: cung cấp nguồn phát sinh vật phẩm rơi.
+	public int ItemSource { get => _itemSource; set => _itemSource = value; }
+	// Nghiệp vụ: cung cấp mã quái vật tạo ra vật phẩm.
+	public int MonsterId { get => int_1; set => int_1 = value; }
+	// Nghiệp vụ: xác định vật phẩm rơi có phải từ Boss hay không.
+	public int IsBoss { get => _isBoss; set => _isBoss = value; }
+	// Nghiệp vụ: xác định vật phẩm rơi có bật thông báo hay không.
+	public int AnnouncementEnabled { get => int_2; set => int_2 = value; }
+	// Nghiệp vụ: lưu tên quái vật và vật phẩm phục vụ thông báo rơi.
+	public string MonsterName { get => int_3; set => int_3 = value; }
+	// Nghiệp vụ: lưu tên vật phẩm hiển thị khi nhặt.
+	public string ItemName { get => int_4; set => int_4 = value; }
+
 	public DateTime time
 	{
 		get

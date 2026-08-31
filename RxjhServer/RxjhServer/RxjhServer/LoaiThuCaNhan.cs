@@ -16,15 +16,28 @@ public class LoaiThuCaNhan
 
 	private int _isNpc;
 
+	// Nghiệp vụ: lưu định danh thư cá nhân.
+	public int LetterId { get => _letterId; set => _letterId = value; }
+	// Nghiệp vụ: lưu người gửi thư cá nhân.
+	public string LetterSender { get => _letterSender; set => _letterSender = value; }
+	// Nghiệp vụ: lưu nội dung thư cá nhân.
+	public string LetterContent { get => _letterContent; set => _letterContent = value; }
+	// Nghiệp vụ: lưu thời điểm tạo thư cá nhân.
+	public DateTime LetterTime { get => _letterTime; set => _letterTime = value; }
+	// Nghiệp vụ: lưu trạng thái đã đọc của thư cá nhân.
+	public int IsRead { get => _isRead; set => _isRead = value; }
+	// Nghiệp vụ: đánh dấu thư được gửi bởi NPC.
+	public int IsNpc { get => _isNpc; set => _isNpc = value; }
+
 	public int 传书ID
 	{
 		get
 		{
-			return _letterId;
+			return LetterId;
 		}
 		set
 		{
-			_letterId = value;
+			LetterId = value;
 		}
 	}
 
@@ -32,11 +45,11 @@ public class LoaiThuCaNhan
 	{
 		get
 		{
-			return _letterSender;
+			return LetterSender;
 		}
 		set
 		{
-			_letterSender = value;
+			LetterSender = value;
 		}
 	}
 
@@ -44,11 +57,11 @@ public class LoaiThuCaNhan
 	{
 		get
 		{
-			return _letterContent;
+			return LetterContent;
 		}
 		set
 		{
-			_letterContent = value;
+			LetterContent = value;
 		}
 	}
 
@@ -56,11 +69,11 @@ public class LoaiThuCaNhan
 	{
 		get
 		{
-			return _letterTime;
+			return LetterTime;
 		}
 		set
 		{
-			_letterTime = value;
+			LetterTime = value;
 		}
 	}
 
@@ -68,11 +81,11 @@ public class LoaiThuCaNhan
 	{
 		get
 		{
-			return _isRead;
+			return IsRead;
 		}
 		set
 		{
-			_isRead = value;
+			IsRead = value;
 		}
 	}
 
@@ -80,11 +93,11 @@ public class LoaiThuCaNhan
 	{
 		get
 		{
-			return _isNpc;
+			return IsNpc;
 		}
 		set
 		{
-			_isNpc = value;
+			IsNpc = value;
 		}
 	}
 }
