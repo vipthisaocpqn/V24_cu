@@ -3391,6 +3391,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Giữ nguyên FLD/public DB mapping, socket lifecycle, command và protocol surface.
 - Audit residue/caller/type hoàn tất; hai build `Debug|x86` thành công.
 
+## Batch 2026-08-31: LoginServer connection worker state
+
+- Chuẩn hóa hơn 20 identifier nội bộ trong `AtServerConnect`, `ATSockClient`, `BbcServer`.
+- Giữ nguyên callback public/wrapper, socket lifecycle, command và wire protocol.
+- Audit và build GS/LoginServer `Debug|x86` thành công.
+
 ## Batch 2026-08-31: GS faction-event lifecycle state
 
 - Chuẩn hóa private state và locals tính thời gian/kết quả trong `EventClass`.

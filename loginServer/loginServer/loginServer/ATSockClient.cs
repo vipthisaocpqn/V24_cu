@@ -7,17 +7,17 @@ namespace loginServer
 	{
 		public Socket clientSocket;
 
-		private ATRemoveClientDelegate removeFromTheServerList;
+		private ATRemoveClientDelegate removeClientCallback;
 
-		private byte[] receiveBuffer;
+		private byte[] incomingBuffer;
 
-		private bool isDisposed;
+		private bool disposed;
 
 		public ATSockClient(Socket from, ATRemoveClientDelegate rftsl)
 		{
-			receiveBuffer = new byte[1024 * World.ReceiveBufferMultiplier];
-			isDisposed = false;
-			removeFromTheServerList = rftsl;
+			incomingBuffer = new byte[1024 * World.ReceiveBufferMultiplier];
+			disposed = false;
+			removeClientCallback = rftsl;
 			clientSocket = from;
 		}
 
@@ -25,9 +25,9 @@ namespace loginServer
 	// Nghiệp vụ: giải phóng socket và trạng thái kết nối AT của LoginServer.
 	public void Dispose()
 		{
-			if (!isDisposed)
+			if (!disposed)
 			{
-				isDisposed = true;
+				disposed = true;
 				try
 				{
 					clientSocket.Shutdown(SocketShutdown.Both);
@@ -40,36 +40,36 @@ namespace loginServer
 					clientSocket.Close();
 				}
 				clientSocket = null;
-				if (removeFromTheServerList != null)
+				if (removeClientCallback != null)
 				{
-					removeFromTheServerList(this);
+					removeClientCallback(this);
 				}
 			}
 		}
 
 	// Nhận dữ liệu bất đồng bộ từ client AT.
-	public virtual void OnReceiveData(IAsyncResult ar)
+	public virtual void OnReceiveData(IAsyncResult sendAsyncResult)
 		{
 			try
 			{
-				if (isDisposed)
+				if (disposed)
 				{
 					return;
 				}
-				int num = clientSocket.EndReceive(ar);
+				int num = clientSocket.EndReceive(sendAsyncResult);
 				if (num <= 0)
 				{
 					Dispose();
 					return;
 				}
-				byte[] array = ((World.aaaaaa != 1) ? DataReceived2(receiveBuffer, num) : ProcessDataReceived(receiveBuffer, num));
+				byte[] array = ((World.aaaaaa != 1) ? DataReceived2(incomingBuffer, num) : ProcessDataReceived(incomingBuffer, num));
 				if (array != null)
 				{
 					clientSocket.BeginSend(array, 0, array.Length, SocketFlags.None, OnSendCompleted, this);
 				}
 				else
 				{
-					clientSocket.BeginReceive(receiveBuffer, 0, receiveBuffer.Length, SocketFlags.None, OnReceiveData, this);
+					clientSocket.BeginReceive(incomingBuffer, 0, incomingBuffer.Length, SocketFlags.None, OnReceiveData, this);
 				}
 			}
 			catch (Exception ex)
@@ -81,14 +81,14 @@ namespace loginServer
 
 	// Hoàn tất callback gửi dữ liệu tới client AT.
 	// Nghiệp vụ: xử lý hoàn tất gửi packet AT và tiếp tục vòng nhận dữ liệu.
-	public void OnSendCompleted(IAsyncResult ar)
+	public void OnSendCompleted(IAsyncResult sendAsyncResult)
 		{
 			try
 			{
-				if (!isDisposed)
+				if (!disposed)
 				{
-					clientSocket.EndSend(ar);
-					clientSocket.BeginReceive((ar.AsyncState as ATSockClient).receiveBuffer, 0, (ar.AsyncState as ATSockClient).receiveBuffer.Length, SocketFlags.None, OnReceiveData, ar.AsyncState);
+					clientSocket.EndSend(sendAsyncResult);
+					clientSocket.BeginReceive((sendAsyncResult.AsyncState as ATSockClient).incomingBuffer, 0, (sendAsyncResult.AsyncState as ATSockClient).incomingBuffer.Length, SocketFlags.None, OnReceiveData, sendAsyncResult.AsyncState);
 				}
 			}
 			catch
@@ -97,7 +97,7 @@ namespace loginServer
 		}
 
 	// wrapper tương thích cho callback gửi dữ liệu AT legacy.
-	public void OnSended(IAsyncResult ar) => OnSendCompleted(ar);
+	public void OnSended(IAsyncResult sendAsyncResult) => OnSendCompleted(sendAsyncResult);
 
 	// Phân tích frame AT trước khi chuyển tới xử lý nghiệp vụ.
 	public virtual byte[] ProcessDataReceived(byte[] packetData, int packetLength)
@@ -140,13 +140,13 @@ namespace loginServer
 
 	// Hoàn tất callback gửi payload AT phụ.
 	// Nghiệp vụ: xác nhận hoàn tất gửi frame AT phụ trên socket.
-	public void OnAuxiliarySendCompleted(IAsyncResult ar)
+	public void OnAuxiliarySendCompleted(IAsyncResult sendAsyncResult)
 		{
 			try
 			{
-				if (!isDisposed)
+				if (!disposed)
 				{
-					clientSocket.EndSend(ar);
+					clientSocket.EndSend(sendAsyncResult);
 				}
 			}
 			catch (Exception)
@@ -155,13 +155,13 @@ namespace loginServer
 		}
 
 	// wrapper tương thích cho callback gửi payload AT phụ legacy.
-	public void OnSended2(IAsyncResult ar) => OnAuxiliarySendCompleted(ar);
+	public void OnSended2(IAsyncResult sendAsyncResult) => OnAuxiliarySendCompleted(sendAsyncResult);
 
 	// Khởi động vòng đời socket client AT.
 	// Nghiệp vụ: khởi động vòng nhận dữ liệu của kết nối AT.
 	public void Start()
 		{
-			clientSocket.BeginReceive(receiveBuffer, 0, receiveBuffer.Length, SocketFlags.None, OnReceiveData, this);
+			clientSocket.BeginReceive(incomingBuffer, 0, incomingBuffer.Length, SocketFlags.None, OnReceiveData, this);
 		}
 	}
 }

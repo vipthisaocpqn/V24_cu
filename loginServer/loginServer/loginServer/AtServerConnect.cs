@@ -10,22 +10,22 @@ namespace loginServer
 {
 	public class AtServerConnect
 	{
-		private int authenticationPort;
+		private int loginServerPort;
 
-		private Socket connectionSocket;
+		private Socket serverConnectionSocket;
 
-		private System.Timers.Timer connectionRetryTimer;
+		private System.Timers.Timer automaticReconnectTimer;
 
 		public byte[] g_cur_key = new byte[8] { 54, 50, 51, 203, 80, 71, 40, 233 };
 
 	// Nghiệp vụ: khởi tạo kết nối LoginServer tới dịch vụ AT của GameServer.
 	public AtServerConnect(int port)
 		{
-			authenticationPort = port;
-			connectionRetryTimer = new System.Timers.Timer(5000.0);
-			connectionRetryTimer.Elapsed += HandleAutomaticServerConnection;
-			connectionRetryTimer.AutoReset = true;
-			connectionRetryTimer.Enabled = true;
+			loginServerPort = port;
+			automaticReconnectTimer = new System.Timers.Timer(5000.0);
+			automaticReconnectTimer.Elapsed += HandleAutomaticServerConnection;
+			automaticReconnectTimer.AutoReset = true;
+			automaticReconnectTimer.Enabled = true;
 		}
 
 	// Giải mã dữ liệu kết nối máy chủ xác thực theo cơ chế hiện hữu.
@@ -45,14 +45,14 @@ namespace loginServer
 	// Hoàn tất kết nối bất đồng bộ tới máy chủ xác thực.
 	// Nghiệp vụ: hoàn tất callback sau khi LoginServer kết nối tới game server.
 	// Nghiệp vụ: hoàn tất bắt tay bất đồng bộ và xác nhận kết nối AT.
-	private void ConnectCallback(IAsyncResult asyncResult)
+	private void ConnectCallback(IAsyncResult connectAsyncResult)
 		{
 			try
 			{
-				((Socket)asyncResult.AsyncState).EndConnect(asyncResult);
+				((Socket)connectAsyncResult.AsyncState).EndConnect(connectAsyncResult);
 				try
 				{
-					Form1.WriteLine(2, "攻击伺服器连接成功 IP " + World.GameServerIp.ToString() + " 端口 " + authenticationPort);
+					Form1.WriteLine(2, "攻击伺服器连接成功 IP " + World.GameServerIp.ToString() + " 端口 " + loginServerPort);
 					Thread.Sleep(10);
 					byte[] handshakePacket = Converter.hexStringToByte("AA551A002C0114200C00CF070000A102000024010000000000000000000055AA");
 					if (World.EncryptionEnabled == 1)
@@ -83,11 +83,11 @@ namespace loginServer
 
 	// Hoàn tất gửi dữ liệu trên kết nối máy chủ xác thực.
 	// Nghiệp vụ: xử lý hoàn tất gửi dữ liệu điều khiển liên server.
-	public void OnSendCompleted(IAsyncResult asyncResult)
+	public void OnSendCompleted(IAsyncResult connectAsyncResult)
 		{
 			try
 			{
-				connectionSocket.EndSend(asyncResult);
+				serverConnectionSocket.EndSend(connectAsyncResult);
 			}
 			catch (Exception ex)
 			{
@@ -96,7 +96,7 @@ namespace loginServer
 		}
 
 	// wrapper tương thích cho callback gửi dữ liệu liên server legacy.
-	public void OnSended2(IAsyncResult asyncResult) => OnSendCompleted(asyncResult);
+	public void OnSended2(IAsyncResult connectAsyncResult) => OnSendCompleted(connectAsyncResult);
 
 	// Gửi payload byte tới máy chủ xác thực qua socket hiện tại.
 	// Nghiệp vụ: gửi packet đã mã hóa từ LoginServer tới GameServer.
@@ -104,7 +104,7 @@ namespace loginServer
 		{
 			try
 			{
-				connectionSocket.BeginSend(payloadBytes, 0, payloadLength, SocketFlags.None, OnSendCompleted, this);
+				serverConnectionSocket.BeginSend(payloadBytes, 0, payloadLength, SocketFlags.None, OnSendCompleted, this);
 			}
 			catch (SocketException ex)
 			{
@@ -120,16 +120,16 @@ namespace loginServer
 		// Nghiệp vụ: thiết lập kết nối và cổng liên lạc với game server.
 		// Nghiệp vụ: thiết lập hoặc khởi động lại kết nối AT tới GameServer.
 		// Nghiệp vụ: thiết lập hoặc khởi động lại kết nối AT tới GameServer.
-		public void Setup(int serverPort)
+		public void Setup(int targetServerPort)
 		{
 			try
 			{
-				IPEndPoint gameServerEndpoint = new IPEndPoint(IPAddress.Parse(World.GameServerIp), serverPort);
-				connectionSocket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
-				connectionSocket.UseOnlyOverlappedIO = true;
-				connectionSocket.LingerState.Enabled = false;
-				connectionSocket.ExclusiveAddressUse = false;
-				connectionSocket.BeginConnect(gameServerEndpoint, ConnectCallback, connectionSocket);
+				IPEndPoint gameServerEndpoint = new IPEndPoint(IPAddress.Parse(World.GameServerIp), targetServerPort);
+				serverConnectionSocket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
+				serverConnectionSocket.UseOnlyOverlappedIO = true;
+				serverConnectionSocket.LingerState.Enabled = false;
+				serverConnectionSocket.ExclusiveAddressUse = false;
+				serverConnectionSocket.BeginConnect(gameServerEndpoint, ConnectCallback, serverConnectionSocket);
 			}
 			catch (Exception ex)
 			{
@@ -138,16 +138,16 @@ namespace loginServer
 		}
 
 		// wrapper tương thích cho API legacy khởi động kết nối AT.
-		public void Sestup(int serverPort) => Setup(serverPort);
+		public void Sestup(int targetServerPort) => Setup(targetServerPort);
 
 		// Tự động duy trì kết nối giữa LoginServer và dịch vụ máy chủ đích.
 		// Nghiệp vụ: tự động duy trì và khôi phục kết nối tới game server.
 		// Nghiệp vụ: tự động thử kết nối lại khi kênh AT bị gián đoạn.
-	private void HandleAutomaticServerConnection(object timerSource, ElapsedEventArgs elapsedEventArgs)
+	private void HandleAutomaticServerConnection(object reconnectTimerSource, ElapsedEventArgs reconnectEventArgs)
 		{
-			if (connectionSocket != null && !connectionSocket.Connected)
+			if (serverConnectionSocket != null && !serverConnectionSocket.Connected)
 			{
-				Setup(authenticationPort);
+				Setup(loginServerPort);
 			}
 		}
 	}

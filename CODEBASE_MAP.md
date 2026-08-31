@@ -1186,3 +1186,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed 25 private backing/listener identifiers in `DropClass` and `BbdServer`.
 - Preserved FLD/public DB mapping, socket lifecycle, command strings and protected protocol surfaces.
+
+# Batch 2026-08-31: LoginServer connection worker state
+
+- Renamed 20+ internal state, callback and parsing identifiers across `AtServerConnect`, `ATSockClient` and `BbcServer`.
+- Preserved public callback wrappers, socket behavior, command strings and wire protocol.

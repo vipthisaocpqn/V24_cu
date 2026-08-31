@@ -7842,6 +7842,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Refactored 25 private identifiers across drop mapping and BBD listener state.
 - Residue/collision/caller/type audit passed; paired builds passed with only legacy warnings.
 
+## Batch 2026-08-31: LoginServer connection worker state
+
+- Refactored 20+ internal connection/reconnect/send/broadcast identifiers.
+- Verified callback direction, overloads, socket lifecycle and protected wire surfaces; paired builds passed.
+
 ## Batch 2026-08-31: GS faction-event lifecycle state
 
 - Refactored 20+ internal identifiers in `EventClass`.

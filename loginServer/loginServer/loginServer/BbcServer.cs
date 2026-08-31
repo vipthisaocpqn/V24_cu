@@ -5,15 +5,15 @@ namespace loginServer
 {
 	public class BbcServer
 	{
-		private delegate void ShowMsg(string msg);
+		private delegate void ShowMsg(string messageText);
 
-		private AppState appState = AppState.Stoped;
+		private AppState broadcastAppState = AppState.Stoped;
 
-		private TcpServer Server = new TcpServer();
+		private TcpServer broadcastTcpServer = new TcpServer();
 
-		private Extra<ServerInfo> extra = new Extra<ServerInfo>();
+		private Extra<ServerInfo> serverMetadata = new Extra<ServerInfo>();
 
-		private ShowMsg AddMsgDelegate;
+		private ShowMsg appendMessageCallback;
 
 		// Nghiệp vụ: khởi tạo máy chủ xác thực tài khoản và cổng lắng nghe.
 		public BbcServer(string i, int pt)
@@ -22,18 +22,18 @@ namespace loginServer
 			{
 				SetAppState(AppState.Starting);
 				SetServerState();
-				Server.IpAddress = "0.0.0.0";
-				Server.Port = (ushort)pt;
-				Server.SocketBufferSize = 409600u;
-				Server.SendPolicy = SendPolicy.Direct;
-				if (Server.StartTcpServer(0))
+				broadcastTcpServer.IpAddress = "0.0.0.0";
+				broadcastTcpServer.Port = (ushort)pt;
+				broadcastTcpServer.SocketBufferSize = 409600u;
+				broadcastTcpServer.SendPolicy = SendPolicy.Direct;
+				if (broadcastTcpServer.StartTcpServer(0))
 				{
 					AddMsg(string.Format("开始监听端口 {0}:{1}", "0.0.0.0", pt));
 					SetAppState(AppState.Started);
 					return;
 				}
 				SetAppState(AppState.Stoped);
-				throw new Exception($"监听端口失败 -> {Server.ErrorMessage}({Server.ErrorCode})");
+				throw new Exception($"监听端口失败 -> {broadcastTcpServer.ErrorMessage}({broadcastTcpServer.ErrorCode})");
 			}
 			catch (Exception ex)
 			{
@@ -44,13 +44,13 @@ namespace loginServer
 		// Nghiệp vụ: cập nhật trạng thái hoạt động của máy chủ xác thực.
 		private void SetServerState()
 		{
-			AddMsgDelegate = AddMsg;
-			Server.OnPrepareListen += OnPrepareListen;
-			Server.OnAccept += OnAccept;
-			Server.OnSend += OnSend;
-			Server.OnPointerDataReceive += OnPointerDataReceive;
-			Server.OnClose += OnClose;
-			Server.OnShutdown += OnShutdown;
+			appendMessageCallback = AddMsg;
+			broadcastTcpServer.OnPrepareListen += OnPrepareListen;
+			broadcastTcpServer.OnAccept += OnAccept;
+			broadcastTcpServer.OnSend += OnSend;
+			broadcastTcpServer.OnPointerDataReceive += OnPointerDataReceive;
+			broadcastTcpServer.OnClose += OnClose;
+			broadcastTcpServer.OnShutdown += OnShutdown;
 			SetAppState(AppState.Stoped);
 		}
 
@@ -66,14 +66,14 @@ namespace loginServer
 					foreach (SockClient value in World.ServerLst.Values)
 					{
 						value.SendText("帐号服务器断开连接|" + value.ServerId);
-						Server.Disconnect(value._ServerInfo.NativeConnectionId);
+						broadcastTcpServer.Disconnect(value._ServerInfo.NativeConnectionId);
 						value.Dispose();
 					}
 				}
-				if (Server != null)
+				if (broadcastTcpServer != null)
 				{
-					Server.Destroy();
-					Server = null;
+					broadcastTcpServer.Destroy();
+					broadcastTcpServer = null;
 				}
 			}
 			catch (Exception ex)
@@ -102,14 +102,14 @@ namespace loginServer
 			{
 				string ip = string.Empty;
 				ushort port = 0;
-				if (Server.GetRemoteAddress(connId, ref ip, ref port))
+				if (broadcastTcpServer.GetRemoteAddress(connId, ref ip, ref port))
 				{
 					ServerInfo serverInfo = InitClientData(connId, ip, port);
 					if (serverInfo == null)
 					{
 						return HandleResult.Error;
 					}
-					if (extra.Set(connId, serverInfo))
+					if (serverMetadata.Set(connId, serverInfo))
 					{
 						new SockClient(serverInfo).StartConnectionProcessing();
 						return HandleResult.Ok;
@@ -139,7 +139,7 @@ namespace loginServer
 			int length = packetLength;
 			try
 			{
-				ServerInfo serverInfo = extra.Get(connId);
+				ServerInfo serverInfo = serverMetadata.Get(connId);
 				if (serverInfo == null || length <= 0)
 				{
 					return HandleResult.Error;
@@ -160,7 +160,7 @@ namespace loginServer
 		{
 			try
 			{
-				if (extra.Remove(connId))
+				if (serverMetadata.Remove(connId))
 				{
 					if (World.ServerLst.TryGetValue(connId, out var value))
 					{
@@ -188,7 +188,7 @@ namespace loginServer
 					NativeConnectionId = connId,
 					GameServerIpAddress = ip,
 					GameServerPort = port,
-					ListenerServer = Server
+					ListenerServer = broadcastTcpServer
 				};
 			}
 			catch
@@ -198,15 +198,15 @@ namespace loginServer
 		}
 
 		// Nghiệp vụ: đồng bộ trạng thái ứng dụng của máy chủ xác thực.
-		private void SetAppState(AppState state)
+		private void SetAppState(AppState newAppState)
 		{
-			appState = state;
+			broadcastAppState = newAppState;
 		}
 
 		// Nghiệp vụ: ghi thông báo vận hành của máy chủ xác thực.
-		private void AddMsg(string msg)
+		private void AddMsg(string messageText)
 		{
-			Form1.WriteLine(3, msg);
+			Form1.WriteLine(3, messageText);
 		}
 	}
 }
