@@ -219,6 +219,12 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - LoginServer has no matching item-state contract, so no artificial LS API was introduced; cross-project audit confirmed the change is GS-local and does not alter the LS-GS boundary.
 - Verification: compiler, wrapper direction, collision and protected-surface audits passed; paired GS/LS `Debug|x86` builds passed.
 
+# Batch 2026-08-31: GS personal-mail caller migration
+
+- Migrated 24 traced personal-mail creation, loading, listing, read-state and packet-building caller references to `LetterId`, `LetterSender`, `LetterContent`, `LetterTime`, `IsRead` and `IsNpc`.
+- Preserved DB column literals, mail packet offsets/lengths, payload values and legacy compatibility properties.
+- Verification: caller/type/overload, wrapper direction, recursion, collision and protected-surface audits passed; paired builds passed.
+
 # Batch 2026-08-31: GS routing and personal-mail caller migration
 
 - Migrated the traced GS callers for server switching and personal-mail loading/display to `ServerIp`, `ServerPort`, `ServerId`, `LetterId`, `LetterSender`, `LetterTime`, `IsRead`, and `IsNpc`.

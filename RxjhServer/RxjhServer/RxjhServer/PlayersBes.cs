@@ -24393,13 +24393,13 @@ public class PlayersBes : 气功属性
 		if (xxjhClass.GetUserName(recipientName) != 1 && 得到人物数据(recipientName) != null)
 		{
 			LoaiThuCaNhan 个人传书类2 = new LoaiThuCaNhan();
-			个人传书类2.传书ID = (int)xxjhClass.GetDBItmeId();
-			个人传书类2.传书发送人 = senderName;
-			个人传书类2.传书内容 = messageContent;
-			个人传书类2.传书时间 = DateTime.Now;
-			个人传书类2.是否NPC = 1;
-			个人传书类2.是否已读 = 0;
-			DanhSachGuiThu.TryAdd(个人传书类2.传书ID, 个人传书类2);
+			个人传书类2.LetterId = (int)xxjhClass.GetDBItmeId();
+			个人传书类2.LetterSender = senderName;
+			个人传书类2.LetterContent = messageContent;
+			个人传书类2.LetterTime = DateTime.Now;
+			个人传书类2.IsNpc = 1;
+			个人传书类2.IsRead = 0;
+			DanhSachGuiThu.TryAdd(个人传书类2.LetterId, 个人传书类2);
 			有新传书提示(2, 0);
 		}
 	}

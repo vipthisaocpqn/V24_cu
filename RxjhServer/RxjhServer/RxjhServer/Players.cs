@@ -49795,13 +49795,13 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			被杀者.UpdateMoneyAndWeight();
 			string text = string.Format("杀的就是你，不服来干我呀！！！ \n\n 输入：!复仇 可以传送至仇人处 \n\n名字： {0}\n等级： {1}\n职业： {2}\n转职： {3}\n势力： {4}\n门派： {5}\n生命力： {6}\n最终致命一击： {7}\n被击杀地图： {8}", 杀人者.UserName, 杀人者.Player_Level, World.得到职业文本(杀人者.Player_Job), 杀人者.Player_Job_leve, (杀人者.Player_Level == 1) ? "正" : "邪", 杀人者.TenBangHoi, 杀人者.NhanVatToiDa_HP, 被杀者.最终致命一击, 坐标Class.getmapname(杀人者.NhanVatToaDo_BanDo));
 			LoaiThuCaNhan 个人传书类2 = new LoaiThuCaNhan();
-			个人传书类2.传书ID = (int)xxjhClass.GetDBItmeId();
-			个人传书类2.传书发送人 = 杀人者.UserName;
-			个人传书类2.传书内容 = text;
-			个人传书类2.传书时间 = DateTime.Now;
-			个人传书类2.是否NPC = 0;
-			个人传书类2.是否已读 = 0;
-			被杀者.DanhSachGuiThu.TryAdd(个人传书类2.传书ID, 个人传书类2);
+			个人传书类2.LetterId = (int)xxjhClass.GetDBItmeId();
+			个人传书类2.LetterSender = 杀人者.UserName;
+			个人传书类2.LetterContent = text;
+			个人传书类2.LetterTime = DateTime.Now;
+			个人传书类2.IsNpc = 0;
+			个人传书类2.IsRead = 0;
+			被杀者.DanhSachGuiThu.TryAdd(个人传书类2.LetterId, 个人传书类2);
 			被杀者.有新传书提示(2, 0);
 			byte[] array = Converter.hexStringToByte("AA5507000000B40001000055AA");
 			被杀者.Client.Send(array, array.Length);
@@ -76907,13 +76907,13 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				if (players != null)
 				{
 					LoaiThuCaNhan 个人传书类2 = new LoaiThuCaNhan();
-					个人传书类2.传书ID = (int)xxjhClass.GetDBItmeId();
-					个人传书类2.传书发送人 = base.UserName;
-					个人传书类2.传书内容 = 消息内容;
-					个人传书类2.传书时间 = DateTime.Now;
-					个人传书类2.是否NPC = 0;
-					个人传书类2.是否已读 = 0;
-					players.DanhSachGuiThu.TryAdd(个人传书类2.传书ID, 个人传书类2);
+					个人传书类2.LetterId = (int)xxjhClass.GetDBItmeId();
+					个人传书类2.LetterSender = base.UserName;
+					个人传书类2.LetterContent = 消息内容;
+					个人传书类2.LetterTime = DateTime.Now;
+					个人传书类2.IsNpc = 0;
+					个人传书类2.IsRead = 0;
+					players.DanhSachGuiThu.TryAdd(个人传书类2.LetterId, 个人传书类2);
 					players.有新传书提示(消息类型, 数量);
 				}
 				byte[] array = Converter.hexStringToByte("AA5507000000B40001000055AA");
@@ -76943,15 +76943,15 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			byte[] array2 = Converter.hexStringToByte("55AA");
 			foreach (LoaiThuCaNhan value in DanhSachGuiThu.Values)
 			{
-				if (value.传书ID == num)
+				if (value.LetterId == num)
 				{
-					if (value.是否已读 == 0)
+					if (value.IsRead == 0)
 					{
-						value.是否已读 = 1;
+						value.IsRead = 1;
 						xxjhClass.MarkMailAsRead(num, 1);
 						查看传书();
 					}
-					byte[] bytes = Encoding.Default.GetBytes(value.传书内容);
+					byte[] bytes = Encoding.Default.GetBytes(value.LetterContent);
 					byte[] array3 = new byte[array.Length + array2.Length + bytes.Length + 6];
 					Buffer.BlockCopy(array, 0, array3, 0, array.Length);
 					Buffer.BlockCopy(array2, 0, array3, array3.Length - array2.Length, array2.Length);
