@@ -644,68 +644,68 @@ namespace loginServer
 				case "换线登陆":
 				{
 					commandCode = 21;
-					playerS switchedAccount = World.QueryAccountPlayer(array[1]);
+					playerS switchedAccount = World.QueryAccountPlayer(commandFields[1]);
 					if (switchedAccount != null)
 					{
-						switchedAccount.UserId = array[1];
-						switchedAccount.BoundAccount = array[5];
-						switchedAccount.OfflineTraining = array[6];
-						switchedAccount.PlayerIp = array[2];
-						switchedAccount.ServerId = array[3];
-						switchedAccount.WorldId = array[4];
+						switchedAccount.UserId = commandFields[1];
+						switchedAccount.BoundAccount = commandFields[5];
+						switchedAccount.OfflineTraining = commandFields[6];
+						switchedAccount.PlayerIp = commandFields[2];
+						switchedAccount.ServerId = commandFields[3];
+						switchedAccount.WorldId = commandFields[4];
 					}
-					playerS switchedPlayer = World.QueryPlayer(array[1]);
+					playerS switchedPlayer = World.QueryPlayer(commandFields[1]);
 					if (switchedPlayer != null)
 					{
-						switchedPlayer.UserId = array[1];
-						switchedPlayer.ServerId = array[3];
-						switchedPlayer.WorldId = array[4];
-						switchedPlayer.BoundAccount = array[5];
-						switchedPlayer.OfflineTraining = array[6];
+						switchedPlayer.UserId = commandFields[1];
+						switchedPlayer.ServerId = commandFields[3];
+						switchedPlayer.WorldId = commandFields[4];
+						switchedPlayer.BoundAccount = commandFields[5];
+						switchedPlayer.OfflineTraining = commandFields[6];
 						switchedPlayer.CompleteServerSwitch();
-						if (array[7].Length > 12)
+						if (commandFields[7].Length > 12)
 						{
-							SendText("更新配置|" + switchedPlayer.UserId + "|" + array[7]);
+							SendText("更新配置|" + switchedPlayer.UserId + "|" + commandFields[7]);
 						}
 					}
 					else
 					{
-						SendText("用户踢出|" + array[4]);
-						World.TryKickPlayer(array[1]);
+						SendText("用户踢出|" + commandFields[4]);
+						World.TryKickPlayer(commandFields[1]);
 					}
 					break;
 				}
 				case "用户登陆":
 					commandCode = 22;
-					if (array.Length == 8)
+					if (commandFields.Length == 8)
 					{
 						connectionSession = new SevConnClass();
 						connectionSession.Server = this;
-						connectionSession.UserId = array[1];
-						connectionSession.ServerIdentifier = array[3];
-						connectionSession.WorldIdentifier = array[4];
-						connectionSession.BoundAccount = array[5];
-						connectionSession.OfflineTraining = array[6];
-						if (World.Players.TryGetValue(array[1], out var activeSession))
+						connectionSession.UserId = commandFields[1];
+						connectionSession.ServerIdentifier = commandFields[3];
+						connectionSession.WorldIdentifier = commandFields[4];
+						connectionSession.BoundAccount = commandFields[5];
+						connectionSession.OfflineTraining = commandFields[6];
+						if (World.Players.TryGetValue(commandFields[1], out var activeSession))
 						{
-							activeSession.BoundAccount = array[5];
-							activeSession.OfflineTraining = array[6];
-							activeSession.UserName = array[7];
+							activeSession.BoundAccount = commandFields[5];
+							activeSession.OfflineTraining = commandFields[6];
+							activeSession.UserName = commandFields[7];
 							connectionSession.UserIp = activeSession.UserIp;
 						}
 						else
 						{
-							connectionSession.UserIp = array[2];
+							connectionSession.UserIp = commandFields[2];
 						}
-						playerS loginAccount = World.QueryAccountPlayer(array[1]);
+						playerS loginAccount = World.QueryAccountPlayer(commandFields[1]);
 						if (loginAccount != null)
 						{
-							loginAccount.BoundAccount = array[5];
-							loginAccount.OfflineTraining = array[6];
-							loginAccount.UserName = array[7];
-							loginAccount.PlayerIp = array[2];
-							loginAccount.ServerId = array[3];
-							loginAccount.WorldId = array[4];
+							loginAccount.BoundAccount = commandFields[5];
+							loginAccount.OfflineTraining = commandFields[6];
+							loginAccount.UserName = commandFields[7];
+							loginAccount.PlayerIp = commandFields[2];
+							loginAccount.ServerId = commandFields[3];
+							loginAccount.WorldId = commandFields[4];
 						}
 						World.Connect.Enqueue(connectionSession);
 					}
@@ -713,7 +713,7 @@ namespace loginServer
 					break;
 				case "用户登出":
 					commandCode = 23;
-					HandleUserLogout(array[1], commandText);
+					HandleUserLogout(commandFields[1], commandText);
 					break;
 				case "更新服务器配置":
 					commandCode = 24;

@@ -955,3 +955,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Migrated additional `用户换线登陆` session/account registry reads from `array` to `commandFields`.
 - Preserved fallback routing, registry locks, command literals and payload indexes.
+
+# Batch 2026-08-31: LoginServer login/switch session fields
+
+- Migrated remaining `换线登陆` and `用户登陆` session field reads to `commandFields`.
+- Preserved account/world/server/IP/username mapping, connection queue behavior and command payload order.
