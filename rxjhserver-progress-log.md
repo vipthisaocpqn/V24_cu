@@ -3385,6 +3385,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Audit hướng gọi: English public -> English core; Chinese wrapper -> English public; không recursion.
 - GS và LoginServer `Debug|x86` build thành công.
 
+# 2026-08-31 - GS martial-skill state
+
+- Thêm `SkillLevel` và `SkillIdBytes` làm API English canonical trong `LoaiVoCong`.
+- Giữ property Chinese là `wrapper tương thích`, chuyển 2 caller khởi tạo võ công sang English.
+- GS/LoginServer `Debug|x86` build thành công.
+
 # 2026-08-31 - GS local inventory identifier batch
 
 - Đổi hơn 20 occurrence biến cục bộ Chinese sang English trong `Players.cs` và `PlayersBes.cs`.

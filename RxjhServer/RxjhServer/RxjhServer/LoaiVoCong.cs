@@ -65,15 +65,18 @@ public class LoaiVoCong : IDisposable
 	// Nghiệp vụ: lưu cấp tu luyện cộng thêm theo từng cấp võ công.
 	private int _FLD_TrainingLevelPerSkillLevel;
 
+	// Nghiệp vụ: cấp hiện tại của võ công trong dữ liệu nhân vật.
+	public int SkillLevel { get => _skillLevel; set => _skillLevel = value; }
+	// wrapper tương thích cho cấp võ công legacy.
 	public int 武功_等级
 	{
 		get
 		{
-			return _skillLevel;
+			return SkillLevel;
 		}
 		set
 		{
-			_skillLevel = value;
+			SkillLevel = value;
 		}
 	}
 
@@ -365,7 +368,10 @@ public class LoaiVoCong : IDisposable
 		}
 	}
 
-	public byte[] 武功ID_byte => BitConverter.GetBytes(FLD_PID);
+	// Nghiệp vụ: tạo mã byte của võ công để truyền vào dữ liệu game.
+	public byte[] SkillIdBytes => BitConverter.GetBytes(FLD_PID);
+	// wrapper tương thích cho mã byte võ công legacy.
+	public byte[] 武功ID_byte => SkillIdBytes;
 
 	// Nghiệp vụ: khởi tạo đối tượng võ công mặc định trước khi nạp dữ liệu.
 	public LoaiVoCong()
@@ -501,11 +507,11 @@ public class LoaiVoCong : IDisposable
 			Playe.VoCongMoi[wg.FLD_武功类型, wg.FLD_INDEX] = new LoaiVoCong(wg.FLD_PID);
 			if (wg.FLD_武功类型 == 3)
 			{
-				Playe.VoCongMoi[wg.FLD_武功类型, wg.FLD_INDEX].武功_等级 = 1;
+				Playe.VoCongMoi[wg.FLD_武功类型, wg.FLD_INDEX].SkillLevel = 1;
 			}
 			if ((Playe.Player_Job == 8 || Playe.Player_Job == 9) && (wg.FLD_武功类型 == 0 || wg.FLD_武功类型 == 3))
 			{
-				Playe.VoCongMoi[wg.FLD_武功类型, wg.FLD_INDEX].武功_等级 = 1;
+				Playe.VoCongMoi[wg.FLD_武功类型, wg.FLD_INDEX].SkillLevel = 1;
 			}
 		}
 	}

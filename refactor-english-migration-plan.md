@@ -7008,3 +7008,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Canonicalized local inventory variables in `SuDungVatPham` without changing packet writes, state transitions, public wrappers or protected fields.
 - Paired GS/LS `Debug|x86` builds passed after compiler-guided reference audit.
+
+## Batch 2026-08-31: GS martial-skill state properties
+
+- Canonicalized two `LoaiVoCong` state properties and migrated their internal callers.
+- Preserved skill values, byte serialization, wrappers and protected surfaces; paired GS/LS builds passed.

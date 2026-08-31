@@ -342,3 +342,9 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed the local Chinese identifiers in the `SuDungVatPham` inventory-use flow to English.
 - Preserved packet write order, inventory state, public compatibility surface and protected fields.
 - Verification: compiler and protected-surface audit passed; paired GS/LS `Debug|x86` builds passed.
+
+# Batch 2026-08-31: GS martial-skill state properties
+
+- Added English canonical `SkillLevel` and `SkillIdBytes` to `LoaiVoCong` with Vietnamese business comments.
+- Chinese properties remain one-way `wrapper tương thích`; two internal skill initialization callers use English APIs.
+- Skill byte serialization and state behavior unchanged; paired builds passed.

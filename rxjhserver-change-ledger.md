@@ -3613,3 +3613,5 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: migrated traced OpenClass callers to English canonical properties; SQL literals, packet behavior and compatibility wrappers unchanged. Paired builds passed.
 
 2026-08-31: converted seven `DropClass` Chinese properties to one-way compatibility wrappers over existing English properties; drop state and protected contracts unchanged. Paired builds passed.
+
+2026-08-31: canonicalized `LoaiVoCong` skill level/ID-byte properties and migrated two callers; byte serialization, wrappers and protected surfaces unchanged. Paired builds passed.
