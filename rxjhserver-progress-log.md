@@ -3423,3 +3423,10 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - 2026-08-31: routing/mail/ground-item batch added 21 English canonical model properties; legacy properties and packet/DB contracts preserved. GS/LS Debug|x86 passed.
 - 2026-08-31: `HcItimesClass` composition-item batch canonicalized 18 properties to English and retained marked Chinese compatibility wrappers; byte serialization and protected contracts unchanged. GS/LS `Debug|x86` passed.
 - 2026-08-31: item-state batch promoted seven `LoaiVatPham` properties to English canonical accessors; legacy properties remain `wrapper tương thích`, offsets and serialization unchanged. GS/LS Debug|x86 passed.
+
+# 2026-08-31 - LoginServer session/protocol audit
+
+- Đối chiếu 22 entry point Chinese trong `Player`, `playerS` và `ATPlayerHandler`.
+- Xác nhận toàn bộ là wrapper/delegate tương thích gọi vào implementation English; không còn implementation Chinese độc lập trong phạm vi này.
+- Giữ nguyên callback packet, opcode, offset, command string và tên nhạy reflection.
+- GS và LoginServer `Debug|x86` build thành công.

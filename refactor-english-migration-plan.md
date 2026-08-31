@@ -6907,6 +6907,13 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - LoginServer was checked and has no corresponding composition-item contract; no artificial LS change was made.
 - Verification: full delegation/collision/protected-surface audit passed and both `Debug|x86` projects built successfully.
 
+## Audit 2026-08-31: LoginServer session/protocol entry points
+
+- Re-audited 22 Chinese public entry points in `Player`, `playerS` and `ATPlayerHandler`.
+- Confirmed they are compatibility/delegate surfaces over English implementations; no independent Chinese implementation or internal caller remains to migrate safely in this scope.
+- Kept packet callbacks, opcodes, offsets, command strings and reflection-sensitive names unchanged.
+- Paired GS/LS `Debug|x86` builds passed; next selection moves to the next mapped GS business cluster.
+
 ## Batch 2026-08-31: GS personal-mail caller migration
 
 - Migrated 24 GS personal-mail caller references to the English canonical model properties.

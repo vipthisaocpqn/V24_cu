@@ -289,3 +289,10 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Canonicalized 18 `HcItimesClass` item-composition properties under English names for slot, raw item/ID data, quantity, attributes, enhancement/stage state, qigong state and four composition attributes.
 - Chinese properties remain one-way `wrapper tương thích`; backing fields, byte serialization, packet data, SQL/schema, Lua, reflection and LoginServer contracts were unchanged.
 - Verification: comment, wrapper-direction, recursion, overload/collision and protected-surface audits passed; paired GS/LS `Debug|x86` builds passed.
+
+# Audit 2026-08-31: LoginServer session/protocol entry points
+
+- Rechecked 22 Chinese public entry points across `Player`, `playerS` and `ATPlayerHandler`.
+- All are compatibility/delegate surfaces over English implementations; no independent Chinese implementation or internal typo caller remains in this scope.
+- Packet callbacks, opcodes, offsets, command strings and reflection-sensitive names remain protected.
+- Verification: paired GS/LS `Debug|x86` builds passed.

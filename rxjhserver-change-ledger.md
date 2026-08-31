@@ -3595,3 +3595,5 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 - 2026-08-31: added 21 English canonical properties for GS server routing, personal mail and ground-item models; existing data fields and protected LS/GS contracts unchanged. Paired builds passed.
 - 2026-08-31: `HcItimesClass` composition-item batch canonicalized 18 properties with one-way compatibility wrappers; backing fields, bytes, SQL/schema, protocol and Lua unchanged. Paired builds passed.
 - 2026-08-31: `LoaiVatPham` item-state batch added seven English canonical properties with marked compatibility accessors; protected byte, SQL, protocol and Lua surfaces unchanged. Paired builds passed.
+
+2026-08-31: audited 22 LoginServer session/protocol Chinese entry points; all are one-way compatibility delegates over English implementations. Packet/reflection protected names unchanged; paired GS/LS Debug|x86 passed.
