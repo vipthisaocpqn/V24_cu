@@ -560,6 +560,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Normalized connected-player locals in GS broadcast and global-announcement paths.
 - Preserved notice text, announcement type IDs, Chinese compatibility wrappers and caller routing; paired builds passed.
 
+# Batch 2026-08-31: GS broadcast template locals
+
+- Normalized notice template/style locals across six GS broadcast methods.
+- Preserved configuration indexes, notice payloads, broadcast routing and Chinese wrappers; paired builds passed.
+
 # Batch 2026-08-31: LoginServer session-switch locals
 
 - Renamed local session/world references in `NotifyPlayerServerSwitch`, `CompletePlayerServerSwitch`, `ProcessDisposedQueue`, and `RegisterLoggedInPlayer`.

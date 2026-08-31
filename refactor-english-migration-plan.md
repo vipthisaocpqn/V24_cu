@@ -7224,6 +7224,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Normalize recipient references in broadcast/announcement methods.
 - Audit notice payload text, type IDs, wrappers and callers without changing protocol commands.
 
+## Batch 2026-08-31: GS broadcast template locals
+
+- Normalize template/style local names across drop, line, couple, PK, box and lottery broadcasts.
+- Audit configuration indexes and outgoing notice payloads.
+
 ## Batch 2026-08-31: LoginServer session-switch locals
 
 - Normalize local session, world-id, disposal-queue and registration names.

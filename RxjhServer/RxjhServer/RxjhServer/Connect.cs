@@ -706,9 +706,9 @@ public class Connect
 		string name = characterName; string message = noticeText; string lineId = serverLineId;
 		try
 		{
-			string text = World.NoiDungThongBaoxoiDoMoHopGietNguoi[0];
-			int type = int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[0]);
-			World.BroadcastDropGlobalNotice(lineId + "线" + text, type, message);
+			string noticeTemplate = World.NoiDungThongBaoxoiDoMoHopGietNguoi[0];
+			int noticeStyle = int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[0]);
+			World.BroadcastDropGlobalNotice(lineId + "线" + noticeTemplate, noticeStyle, message);
 		}
 		catch (Exception ex)
 		{
@@ -723,9 +723,9 @@ public class Connect
 		string name = characterName; string message = noticeText; string lineId = serverLineId;
 		try
 		{
-			string text = World.NoiDungThongBaoxoiDoMoHopGietNguoi[3];
-			int type = int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[3]);
-			World.BroadcastGlobalNotice(lineId + "线" + text, type, message);
+			string noticeTemplate = World.NoiDungThongBaoxoiDoMoHopGietNguoi[3];
+			int noticeStyle = int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[3]);
+			World.BroadcastGlobalNotice(lineId + "线" + noticeTemplate, noticeStyle, message);
 		}
 		catch (Exception ex)
 		{
@@ -740,9 +740,9 @@ public class Connect
 		string name = characterName; string message = noticeText;
 		try
 		{
-			string text = World.NoiDungThongBaoxoiDoMoHopGietNguoi[4];
-			int type = int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[4]);
-			World.BroadcastGlobalNotice(text ?? "", type, message);
+			string noticeTemplate = World.NoiDungThongBaoxoiDoMoHopGietNguoi[4];
+			int noticeStyle = int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[4]);
+			World.BroadcastGlobalNotice(noticeTemplate ?? "", noticeStyle, message);
 		}
 		catch (Exception ex)
 		{
@@ -757,9 +757,9 @@ public class Connect
 		string name = characterName; string message = noticeText;
 		try
 		{
-			string text = World.NoiDungThongBaoxoiDoMoHopGietNguoi[2];
-			int type = int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[2]);
-			World.BroadcastPkGlobalNotice(text ?? "", type, message);
+			string noticeTemplate = World.NoiDungThongBaoxoiDoMoHopGietNguoi[2];
+			int noticeStyle = int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[2]);
+			World.BroadcastPkGlobalNotice(noticeTemplate ?? "", noticeStyle, message);
 		}
 		catch (Exception ex)
 		{
@@ -774,9 +774,9 @@ public class Connect
 		string name = characterName; string message = noticeText; string lineId = serverLineId;
 		try
 		{
-			string text = World.NoiDungThongBaoxoiDoMoHopGietNguoi[1];
-			int type = int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[1]);
-			World.BroadcastBoxGlobalNotice(lineId + "线" + text, type, message);
+			string noticeTemplate = World.NoiDungThongBaoxoiDoMoHopGietNguoi[1];
+			int noticeStyle = int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[1]);
+			World.BroadcastBoxGlobalNotice(lineId + "线" + noticeTemplate, noticeStyle, message);
 		}
 		catch (Exception ex)
 		{
@@ -791,9 +791,9 @@ public class Connect
 		string name = characterName; string message = noticeText; string lineId = serverLineId;
 		try
 		{
-			string text = World.NoiDungThongBaoxoiDoMoHopGietNguoi[5];
-			int type = int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[5]);
-			World.BroadcastBoxGlobalNotice(text ?? "", type, message);
+			string noticeTemplate = World.NoiDungThongBaoxoiDoMoHopGietNguoi[5];
+			int noticeStyle = int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[5]);
+			World.BroadcastBoxGlobalNotice(noticeTemplate ?? "", noticeStyle, message);
 		}
 		catch (Exception ex)
 		{
