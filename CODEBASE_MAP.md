@@ -991,6 +991,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Removed the remaining GS `Connect` dispatcher `array` alias and migrated event/session reads to `commandFields`.
 - Preserved event literals, payload indexes, online/session state and LoginServer interoperability.
 
+# Batch 2026-08-31: GS logout/kick session locals
+
+- Renamed the GS user-kick session local from generic `players` to `targetPlayer`.
+- Preserved offline/cloud/bot cleanup counters, logout commands and LoginServer synchronization.
+
 # Batch 2026-08-31: LoginServer dispatcher canonical payload fields
 
 - Removed the remaining dispatcher alias `array`; all command branches now read payload fields through `commandFields`.

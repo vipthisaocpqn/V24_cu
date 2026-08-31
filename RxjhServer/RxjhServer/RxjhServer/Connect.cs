@@ -923,55 +923,55 @@ public class Connect
 	{
 		try
 		{
-			Players players = World.FindPlayerByUserId(userId);
+			Players targetPlayer = World.FindPlayerByUserId(userId);
 			string unusedAccountField = string.Empty;
 			string unusedCharacterField = string.Empty;
 			string unusedSessionField = string.Empty;
-			if (players == null)
+			if (targetPlayer == null)
 			{
 				return;
 			}
-			string playerUserId = players.Userid;
-			string userName = players.UserName;
-			players.Client.ToString();
-			if (players.Client.IsBot)
+			string playerUserId = targetPlayer.Userid;
+			string userName = targetPlayer.UserName;
+			targetPlayer.Client.ToString();
+			if (targetPlayer.Client.IsBot)
 			{
-				players.Client.DisposeOfflineSession();
+				targetPlayer.Client.DisposeOfflineSession();
 				World.假人数量--;
 				if (World.假人数量 < 0)
 				{
 					World.假人数量 = 0;
 				}
-				xxjhClass.SetAccountOnlineStatus(players.Userid, 0);
+				xxjhClass.SetAccountOnlineStatus(targetPlayer.Userid, 0);
 			}
-			if (players.Client.IsCloudTraining)
+			if (targetPlayer.Client.IsCloudTraining)
 			{
-				players.Client.DisposeOfflineSession();
+				targetPlayer.Client.DisposeOfflineSession();
 				World.SoLuongTreoMayTrenDamMay--;
 				if (World.SoLuongTreoMayTrenDamMay < 0)
 				{
 					World.SoLuongTreoMayTrenDamMay = 0;
 				}
 			}
-			if (players.Client.IsOfflineTraining)
+			if (targetPlayer.Client.IsOfflineTraining)
 			{
-				players.Client.DisposeOfflineSession();
+				targetPlayer.Client.DisposeOfflineSession();
 				World.离线数量--;
 				if (World.离线数量 < 0)
 				{
 					World.离线数量 = 0;
 				}
-				xxjhClass.SetAccountOnlineStatus(players.Userid, 0);
+				xxjhClass.SetAccountOnlineStatus(targetPlayer.Userid, 0);
 			}
 			else
 			{
-				players.SendClientOperation(1);
-				players.kickidlog("玩家重复登陆 - 用户踢出ID()");
-				players.Logout(World.IDMayChu + "线退出1");
-				players.Client.Dispose();
+				targetPlayer.SendClientOperation(1);
+				targetPlayer.kickidlog("玩家重复登陆 - 用户踢出ID()");
+				targetPlayer.Logout(World.IDMayChu + "线退出1");
+				targetPlayer.Client.Dispose();
 			}
 			World.conn.SendText("踢出玩家ID|" + World.IDMayChu + "|" + userId);
-			Form1.WriteLine(3, "玩家重复登陆-用户踢出ID [" + players.Userid + "]-[" + players.UserName + "]" + players.Client.ToString());
+			Form1.WriteLine(3, "玩家重复登陆-用户踢出ID [" + targetPlayer.Userid + "]-[" + targetPlayer.UserName + "]" + targetPlayer.Client.ToString());
 		}
 		catch (Exception ex)
 		{

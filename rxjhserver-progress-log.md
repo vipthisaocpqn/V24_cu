@@ -3384,6 +3384,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Đã thêm 12 Chinese compatibility wrapper, tổng 24 method surface.
 - Audit hướng gọi: English public -> English core; Chinese wrapper -> English public; không recursion.
 - GS và LoginServer `Debug|x86` build thành công.
+2026-08-31: normalized GS user-kick session local `players` to `targetPlayer`; cleanup counters, logout and LS sync preserved; paired builds passed.
 2026-08-31: renamed private LoginServer message-model backing fields in `狮子吼Class.cs`/`TxtClass.cs`; public properties and Chinese compatibility wrappers preserved; paired builds passed.
 2026-08-31: normalized GS Connect broadcast locals for shout/drop/line/couple/PK/box/lottery/announcement; packet strings and wrappers preserved; paired builds passed.
 2026-08-31: renamed LoginServer `playerS` hand-off backing fields for timers, account, source server, switch state and packet flag; public wrappers/payload preserved; paired builds passed.

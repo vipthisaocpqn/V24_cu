@@ -7645,6 +7645,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Loại bỏ alias `array` khỏi dispatcher GS, chuẩn hóa reads sang `commandFields`.
 - Audit event literal, payload index, session state và interoperability; hai build pass.
 
+## Batch 2026-08-31: GS logout/kick session locals
+
+- Chuẩn hóa local phiên bị kick từ `players` thành `targetPlayer`.
+- Audit cleanup offline/cloud/bot, logout command và đồng bộ LoginServer; hai build pass.
+
 ## Batch 2026-08-31: LoginServer dispatcher canonical payload fields
 
 - Loại bỏ hoàn toàn alias `array` khỏi dispatcher; dùng thống nhất `commandFields`.
