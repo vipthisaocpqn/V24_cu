@@ -7987,3 +7987,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize member and gift-status locals in the automatic party timer.
 - Audit status ID, packet payload/offsets and paired builds.
+
+## Batch 2026-08-31: GS secondary party timer locals
+
+- Normalize stale-member locals in secondary timer cleanup and disconnect cleanup.
+- Audit member ID removal and paired builds.

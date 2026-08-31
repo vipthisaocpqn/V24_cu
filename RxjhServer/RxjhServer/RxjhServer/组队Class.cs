@@ -262,13 +262,13 @@ public class 组队Class : IDisposable
 			}
 			if (tem != null)
 			{
-				foreach (Players item2 in tem)
+				foreach (Players disconnectedMember in tem)
 				{
-					if (组队列表 != null && 组队列表.TryGetValue(item2.ID_ToanServerCuaNhanVat, out connectedMember))
+					if (组队列表 != null && 组队列表.TryGetValue(disconnectedMember.ID_ToanServerCuaNhanVat, out connectedMember))
 					{
-						组队列表.TryRemove(item2.ID_ToanServerCuaNhanVat, out var _);
-						item2.组队id = 0;
-						item2.GiaiDoanToDoi = 0;
+						组队列表.TryRemove(disconnectedMember.ID_ToanServerCuaNhanVat, out var _);
+						disconnectedMember.组队id = 0;
+						disconnectedMember.GiaiDoanToDoi = 0;
 					}
 				}
 			}
@@ -293,9 +293,9 @@ public class 组队Class : IDisposable
 				Dispose();
 				return;
 			}
-			foreach (Players item in tem)
+			foreach (Players staleMember in tem)
 			{
-				组队列表.TryRemove(item.ID_ToanServerCuaNhanVat, out var _);
+				组队列表.TryRemove(staleMember.ID_ToanServerCuaNhanVat, out var _);
 			}
 			if (tem.Count > 0)
 			{

@@ -1317,6 +1317,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed timer-loop member/status locals to English semantic names.
 - Preserved status ID `1000000050`, packet bytes/offsets and Chinese API calls.
 
+# Batch 2026-08-31: GS secondary party timer locals
+
+- Renamed stale/disconnected member locals in both party timer cleanup paths.
+- Preserved member IDs, removal flow and all packet/API surfaces.
+
 # Batch 2026-08-31: GS drop API parameter normalization
 
 - Normalized abbreviated internal parameters in `DropClass` methods to English semantic names.

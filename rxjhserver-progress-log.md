@@ -3411,6 +3411,8 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 
 2026-08-31: normalized automatic party timer member and status locals; preserved status ID, packet bytes/offsets and Chinese API calls; paired builds passed.
 
+2026-08-31: normalized secondary party timer stale/disconnected member locals; preserved IDs, removal flow and protocol surfaces; paired builds passed.
+
 ## Batch 2026-08-31: LoginServer socket/session state
 
 - Chuẩn hóa identifier nội bộ của `NetState`, `WGSockClient`, `SockClient`.
