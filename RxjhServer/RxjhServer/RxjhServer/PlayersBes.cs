@@ -901,27 +901,27 @@ public class PlayersBes : 气功属性
 
 	private double _FLD_Pet_AdditionalSkillDefense;
 
-	private double _FLD_人物_追加_贩卖价格百分比;
+	private double _FLD_Character_AdditionalSellPricePercent;
 
-	private double _FLD_人物_追加_武勋获得量百分比;
+	private double _FLD_Character_AdditionalHonorGainPercent;
 
-	private double _FLD_人物_追加_吸魂几率百分比;
+	private double _FLD_Character_AdditionalSoulDrainChancePercent;
 
-	private double _FLD_人物_追加_获得游戏币百分比;
+	private double _FLD_Character_AdditionalCoinGainPercent;
 
-	private double _FLD_人物_追加_物品掉落概率百分比;
+	private double _FLD_Character_AdditionalItemDropPercent;
 
-	private double _FLD_装备_追加_合成成功率百分比;
+	private double _FLD_Equipment_AdditionalCraftSuccessPercent;
 
-	private double _FLD_装备_追加_获得游戏币百分比;
+	private double _FLD_Equipment_AdditionalCoinGainPercent;
 
-	private double _FLD_装备_武功攻击力增加百分比;
+	private double _FLD_Equipment_SkillAttackIncreasePercent;
 
-	private double _FLD_装备_武功攻击力石头百分比;
+	private double _FLD_Equipment_SkillAttackStonePercent;
 
-	private double _FLD_负数武勋伤害减少;
+	private double _FLD_NegativeHonorDamageReduction;
 
-	private double _FLD_装备_武功防御力;
+	private double _FLD_Equipment_SkillDefensePower;
 
 	private int _FLD_Equipment_AdditionalAttack;
 
@@ -942,6 +942,19 @@ public class PlayersBes : 气功属性
 	private double _FLD_Equipment_AdditionalAttackReductionPercent;
 
 	private double _FLD_Equipment_AdditionalDefenseReductionPercent;
+
+	// wrapper tương thích nội bộ cho backing combat legacy; English fields là canonical.
+	private double _FLD_人物_追加_贩卖价格百分比 { get => _FLD_Character_AdditionalSellPricePercent; set => _FLD_Character_AdditionalSellPricePercent = value; }
+	private double _FLD_人物_追加_武勋获得量百分比 { get => _FLD_Character_AdditionalHonorGainPercent; set => _FLD_Character_AdditionalHonorGainPercent = value; }
+	private double _FLD_人物_追加_吸魂几率百分比 { get => _FLD_Character_AdditionalSoulDrainChancePercent; set => _FLD_Character_AdditionalSoulDrainChancePercent = value; }
+	private double _FLD_人物_追加_获得游戏币百分比 { get => _FLD_Character_AdditionalCoinGainPercent; set => _FLD_Character_AdditionalCoinGainPercent = value; }
+	private double _FLD_人物_追加_物品掉落概率百分比 { get => _FLD_Character_AdditionalItemDropPercent; set => _FLD_Character_AdditionalItemDropPercent = value; }
+	private double _FLD_装备_追加_合成成功率百分比 { get => _FLD_Equipment_AdditionalCraftSuccessPercent; set => _FLD_Equipment_AdditionalCraftSuccessPercent = value; }
+	private double _FLD_装备_追加_获得游戏币百分比 { get => _FLD_Equipment_AdditionalCoinGainPercent; set => _FLD_Equipment_AdditionalCoinGainPercent = value; }
+	private double _FLD_装备_武功攻击力增加百分比 { get => _FLD_Equipment_SkillAttackIncreasePercent; set => _FLD_Equipment_SkillAttackIncreasePercent = value; }
+	private double _FLD_装备_武功攻击力石头百分比 { get => _FLD_Equipment_SkillAttackStonePercent; set => _FLD_Equipment_SkillAttackStonePercent = value; }
+	private double _FLD_负数武勋伤害减少 { get => _FLD_NegativeHonorDamageReduction; set => _FLD_NegativeHonorDamageReduction = value; }
+	private double _FLD_装备_武功防御力 { get => _FLD_Equipment_SkillDefensePower; set => _FLD_Equipment_SkillDefensePower = value; }
 
 	private double _FLD_装备_追加_隐藏百分比攻击;
 
