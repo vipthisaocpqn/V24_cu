@@ -7626,6 +7626,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Scope: `HandleServerListRequest` aliases and `BuildLinePacket` parameter names.
 - Protected: packet byte layout, status calculation, lengths, offsets and protocol compatibility wrapper.
 
+## Batch 2026-08-31: LoginServer region packet builder locals
+
+- Scope: descriptive local names in `BuildRegionPacket`.
+- Protected: region index, line cap, packet headers, lengths, offsets and payload ordering.
+
 ## Batch 2026-08-31: LoginServer GS command parser locals
 
 - Chuẩn hóa locals parser frame và dispatcher command trong `SockClient.cs`.

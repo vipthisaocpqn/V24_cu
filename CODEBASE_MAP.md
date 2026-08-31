@@ -1090,3 +1090,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Clarified request aliases and line-packet builder identifiers.
 - Preserved line/region packet layout, status bytes, lengths and server ordering.
+
+# Batch 2026-08-31: LoginServer region packet builder locals
+
+- Clarified region server and built-line packet locals in `BuildRegionPacket`.
+- Preserved region/line ordering, packet headers, lengths, offsets and compatibility wrapper.

@@ -647,29 +647,29 @@ namespace loginServer
 		// Nghiệp vụ: tạo packet thông tin khu vực server cho danh sách đăng nhập.
 		public byte[] BuildRegionPacket(int regionId)
 		{
-			ServerClass serverClass = World.ServerList[regionId];
-			int lineCount = serverClass.ServerCount;
+			ServerClass regionServer = World.ServerList[regionId];
+			int lineCount = regionServer.ServerCount;
 			if (lineCount > 20)
 			{
 				lineCount = 20;
 			}
-			byte[] regionNameBytes = Encoding.Default.GetBytes(serverClass.SERVER_NAME);
+			byte[] regionNameBytes = Encoding.Default.GetBytes(regionServer.SERVER_NAME);
 			int linePayloadLength = 0;
 			List<byte[]> linePackets = new List<byte[]>();
 			for (int lineIndex = 0; lineIndex < lineCount; lineIndex++)
 			{
-				byte[] linePacket = BuildLinePacket(World.RegionLineStatus[lineIndex], serverClass.ServerList[lineIndex].ServerId, serverClass.ServerList[lineIndex].ServerZId, serverClass.ServerList[lineIndex].SERVER_NAME);
-				linePayloadLength += linePacket.Length;
-				linePackets.Add(linePacket);
+				byte[] builtLinePacket = BuildLinePacket(World.RegionLineStatus[lineIndex], regionServer.ServerList[lineIndex].ServerId, regionServer.ServerList[lineIndex].ServerZId, regionServer.ServerList[lineIndex].SERVER_NAME);
+				linePayloadLength += builtLinePacket.Length;
+				linePackets.Add(builtLinePacket);
 			}
 			byte[] regionHeader = new byte[14 + regionNameBytes.Length];
 			byte[] regionPacket = new byte[linePayloadLength + regionHeader.Length];
 			int payloadOffset = 0;
 			for (int lineIndex = 0; lineIndex < lineCount; lineIndex++)
 			{
-				byte[] linePacket = linePackets[lineIndex];
-				Buffer.BlockCopy(linePacket, 0, regionPacket, regionHeader.Length + payloadOffset, linePacket.Length);
-				payloadOffset += linePacket.Length;
+				byte[] builtLinePacket = linePackets[lineIndex];
+				Buffer.BlockCopy(builtLinePacket, 0, regionPacket, regionHeader.Length + payloadOffset, builtLinePacket.Length);
+				payloadOffset += builtLinePacket.Length;
 			}
 			byte[] regionIdBytes = BitConverter.GetBytes(regionId + 1);
 			byte[] lineCountBytes = BitConverter.GetBytes(lineCount);
