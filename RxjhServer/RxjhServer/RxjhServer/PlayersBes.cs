@@ -1046,36 +1046,53 @@ public class PlayersBes : 气功属性
 	private int _FLD_装备_追加_MP { get => _FLD_Equipment_AdditionalMp; set => _FLD_Equipment_AdditionalMp = value; }
 	private int _FLD_装备_追加_障力 { get => _FLD_Equipment_AdditionalBarrier; set => _FLD_Equipment_AdditionalBarrier = value; }
 
-	private double _FLD_装备_追加_升天一遁出逆境;
+	private double _FLD_Equipment_AdditionalAscension1_EscapeAdversity;
 
 
-	private double _FLD_装备_追加_升天一破甲刺魂;
+	private double _FLD_Equipment_AdditionalAscension1_ArmorPiercing;
 
-	private double _FLD_装备_追加_升天一绝影射魂;
+	private double _FLD_Equipment_AdditionalAscension1_ShadowShot;
 
-	private double _FLD_装备_追加_升天三怒意之火;
+	private double _FLD_Equipment_AdditionalAscension3_RageFire;
 
-	private double _FLD_装备_追加_升天一夜魔缠身;
+	private double _FLD_Equipment_AdditionalAscension1_NightDemonBind;
 
-	private double _FLD_装备_追加_升天一力劈华山;
+	private double _FLD_Equipment_AdditionalAscension1_MountainCleaver;
 
-	private double _FLD_装备_追加_升天一长虹贯日;
+	private double _FLD_Equipment_AdditionalAscension1_RainbowPierce;
 
-	private double _FLD_装备_追加_升天一金钟罡气;
+	private double _FLD_Equipment_AdditionalAscension1_GoldenBellAura;
 
-	private double _FLD_装备_追加_升天一运气行心;
+	private double _FLD_Equipment_AdditionalAscension1_CirculatingQi;
 
-	private double _FLD_装备_追加_升天一正本培源;
+	private double _FLD_Equipment_AdditionalAscension1_RestoreSource;
 
-	private double _FLD_装备_追加_升天一运气疗伤;
+	private double _FLD_Equipment_AdditionalAscension1_HealingQi;
 
-	private double _FLD_装备_追加_升天一百变神行;
+	private double _FLD_Equipment_AdditionalAscension1_ManyForms;
 
-	private double _FLD_装备_追加_升天一狂风天意;
+	private double _FLD_Equipment_AdditionalAscension1_WildWind;
 
-	private double _FLD_装备_追加_升天一飞花点翠;
+	private double _FLD_Equipment_AdditionalAscension1_FlyingFlower;
 
-	private double _FLD_装备_追加_升天一行风弄舞;
+	private double _FLD_Equipment_AdditionalAscension1_WindDance;
+
+	// wrapper tương thích nội bộ cho backing skill legacy; English fields là canonical.
+	private double _FLD_装备_追加_升天一遁出逆境 { get => _FLD_Equipment_AdditionalAscension1_EscapeAdversity; set => _FLD_Equipment_AdditionalAscension1_EscapeAdversity = value; }
+	private double _FLD_装备_追加_升天一破甲刺魂 { get => _FLD_Equipment_AdditionalAscension1_ArmorPiercing; set => _FLD_Equipment_AdditionalAscension1_ArmorPiercing = value; }
+	private double _FLD_装备_追加_升天一绝影射魂 { get => _FLD_Equipment_AdditionalAscension1_ShadowShot; set => _FLD_Equipment_AdditionalAscension1_ShadowShot = value; }
+	private double _FLD_装备_追加_升天三怒意之火 { get => _FLD_Equipment_AdditionalAscension3_RageFire; set => _FLD_Equipment_AdditionalAscension3_RageFire = value; }
+	private double _FLD_装备_追加_升天一夜魔缠身 { get => _FLD_Equipment_AdditionalAscension1_NightDemonBind; set => _FLD_Equipment_AdditionalAscension1_NightDemonBind = value; }
+	private double _FLD_装备_追加_升天一力劈华山 { get => _FLD_Equipment_AdditionalAscension1_MountainCleaver; set => _FLD_Equipment_AdditionalAscension1_MountainCleaver = value; }
+	private double _FLD_装备_追加_升天一长虹贯日 { get => _FLD_Equipment_AdditionalAscension1_RainbowPierce; set => _FLD_Equipment_AdditionalAscension1_RainbowPierce = value; }
+	private double _FLD_装备_追加_升天一金钟罡气 { get => _FLD_Equipment_AdditionalAscension1_GoldenBellAura; set => _FLD_Equipment_AdditionalAscension1_GoldenBellAura = value; }
+	private double _FLD_装备_追加_升天一运气行心 { get => _FLD_Equipment_AdditionalAscension1_CirculatingQi; set => _FLD_Equipment_AdditionalAscension1_CirculatingQi = value; }
+	private double _FLD_装备_追加_升天一正本培源 { get => _FLD_Equipment_AdditionalAscension1_RestoreSource; set => _FLD_Equipment_AdditionalAscension1_RestoreSource = value; }
+	private double _FLD_装备_追加_升天一运气疗伤 { get => _FLD_Equipment_AdditionalAscension1_HealingQi; set => _FLD_Equipment_AdditionalAscension1_HealingQi = value; }
+	private double _FLD_装备_追加_升天一百变神行 { get => _FLD_Equipment_AdditionalAscension1_ManyForms; set => _FLD_Equipment_AdditionalAscension1_ManyForms = value; }
+	private double _FLD_装备_追加_升天一狂风天意 { get => _FLD_Equipment_AdditionalAscension1_WildWind; set => _FLD_Equipment_AdditionalAscension1_WildWind = value; }
+	private double _FLD_装备_追加_升天一飞花点翠 { get => _FLD_Equipment_AdditionalAscension1_FlyingFlower; set => _FLD_Equipment_AdditionalAscension1_FlyingFlower = value; }
+	private double _FLD_装备_追加_升天一行风弄舞 { get => _FLD_Equipment_AdditionalAscension1_WindDance; set => _FLD_Equipment_AdditionalAscension1_WindDance = value; }
 
 	private double _FLD_装备_追加_升天二穷途末路;
 

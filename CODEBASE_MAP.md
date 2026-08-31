@@ -1352,6 +1352,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed fifteen additional HP/MP/experience/reduction backing declarations to English.
 - Reused the existing private Chinese compatibility accessors without duplication.
 
+# Batch 2026-08-31: GS ascension skill backing bridge
+
+- Added fifteen English canonical backing fields for ascension skill effects.
+- Retained Chinese backing accessors as one-way compatibility bridges; skill values unchanged.
+
 # Batch 2026-08-31: GS HP/MP experience backing bridge
 
 - Added English canonical backing fields for fifteen HP/MP/experience/reduction values.

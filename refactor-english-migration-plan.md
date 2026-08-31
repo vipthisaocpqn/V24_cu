@@ -8023,6 +8023,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Rename the next HP/MP/experience/reduction declarations while retaining existing legacy accessors.
 - Audit duplicate aliases, getter/setter types and paired builds.
 
+## Batch 2026-08-31: GS ascension skill backing bridge
+
+- Introduce English canonical fields for fifteen ascension skill effects with legacy accessors preserved.
+- Audit skill index/value mapping, duplicate names and paired builds.
+
 ## Batch 2026-08-31: GS HP/MP experience backing bridge
 
 - Introduce English canonical backing fields for HP/MP/experience and reduction values.
