@@ -3415,6 +3415,8 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 
 2026-08-31: audited LoginServer SockClient frame/session hand-off; English implementations and one-way wrapper direction verified; wire command strings and payload ordering unchanged.
 
+2026-08-31: renamed seven GS PlayersBes private backing fields for pet/wedding/special-party state; public accessors and types preserved; paired builds passed.
+
 ## Batch 2026-08-31: LoginServer socket/session state
 
 - Chuẩn hóa identifier nội bộ của `NetState`, `WGSockClient`, `SockClient`.

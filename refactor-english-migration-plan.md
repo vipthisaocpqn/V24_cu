@@ -7997,3 +7997,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Keep existing English frame/session handlers as canonical implementation.
 - Do not rename Chinese wire commands; continue with private non-protocol state only.
+
+## Batch 2026-08-31: GS pet/wedding backing state
+
+- Rename seven private PlayersBes backing fields while preserving public accessors and types.
+- Audit getter/setter pairs, caller residue and paired builds.

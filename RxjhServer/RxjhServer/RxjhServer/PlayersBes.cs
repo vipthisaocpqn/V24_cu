@@ -703,7 +703,7 @@ public class PlayersBes : 气功属性
 
 	private double _FLD_PhanTramThemToDoiCuaThaiCucThanDan;
 
-	private double _FLD_囧组队增加百分比;
+	private double _FLD_SpecialPartyBonusPercent;
 
 	private int _ThucTinhHoaLongTrongKhoangThoiGian;
 
@@ -887,19 +887,19 @@ public class PlayersBes : 气功属性
 
 	private int _FLD_HoTroVoChong_Them_VuKhi_ThuocTinh;
 
-	private int _FLD_结婚礼物_追加_属性石;
+	private int _FLD_WeddingGift_AdditionalAttributeStone;
 
 	public long SoKinhNghiemMatKhiChet;
 
-	private int _FLD_宠物_追加_最大HP;
+	private int _FLD_Pet_AdditionalMaxHp;
 
-	private int _FLD_宠物_追加_攻击;
+	private int _FLD_Pet_AdditionalAttack;
 
-	private int _FLD_宠物_追加_防御;
+	private int _FLD_Pet_AdditionalDefense;
 
-	private double _FLD_宠物_追加_武功攻击;
+	private double _FLD_Pet_AdditionalSkillAttack;
 
-	private double _FLD_宠物_追加_武功防御;
+	private double _FLD_Pet_AdditionalSkillDefense;
 
 	private double _FLD_人物_追加_贩卖价格百分比;
 
@@ -2941,11 +2941,11 @@ public class PlayersBes : 气功属性
     {
 		get
 		{
-			return _FLD_囧组队增加百分比;
+			return _FLD_SpecialPartyBonusPercent;
 		}
 		set
 		{
-			_FLD_囧组队增加百分比 = value;
+			_FLD_SpecialPartyBonusPercent = value;
 		}
 	}
 
@@ -4500,11 +4500,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_结婚礼物_追加_属性石;
+			return _FLD_WeddingGift_AdditionalAttributeStone;
 		}
 		set
 		{
-			_FLD_结婚礼物_追加_属性石 = value;
+			_FLD_WeddingGift_AdditionalAttributeStone = value;
 		}
 	}
 
@@ -4512,11 +4512,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_宠物_追加_最大HP;
+			return _FLD_Pet_AdditionalMaxHp;
 		}
 		set
 		{
-			_FLD_宠物_追加_最大HP = value;
+			_FLD_Pet_AdditionalMaxHp = value;
 		}
 	}
 
@@ -4524,11 +4524,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_宠物_追加_武功攻击;
+			return _FLD_Pet_AdditionalSkillAttack;
 		}
 		set
 		{
-			_FLD_宠物_追加_武功攻击 = value;
+			_FLD_Pet_AdditionalSkillAttack = value;
 		}
 	}
 
@@ -4536,11 +4536,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_宠物_追加_武功防御;
+			return _FLD_Pet_AdditionalSkillDefense;
 		}
 		set
 		{
-			_FLD_宠物_追加_武功防御 = value;
+			_FLD_Pet_AdditionalSkillDefense = value;
 		}
 	}
 
@@ -4548,11 +4548,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_宠物_追加_攻击;
+			return _FLD_Pet_AdditionalAttack;
 		}
 		set
 		{
-			_FLD_宠物_追加_攻击 = value;
+			_FLD_Pet_AdditionalAttack = value;
 		}
 	}
 
@@ -4560,11 +4560,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_宠物_追加_防御;
+			return _FLD_Pet_AdditionalDefense;
 		}
 		set
 		{
-			_FLD_宠物_追加_防御 = value;
+			_FLD_Pet_AdditionalDefense = value;
 		}
 	}
 
