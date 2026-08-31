@@ -3676,3 +3676,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: aligned LoginServer `ProcessReceivedFrames` locals with GS frame terminology; CC99 markers, length reads, payload offset, multi-frame loop and dispatch unchanged, paired builds passed.
 2026-08-31: migrated LoginServer server-list callback locals to English business names; command, server/line ordering, field values, trim behavior and GS caller mapping unchanged, paired builds passed.
 2026-08-31: renamed GS private receive buffer `dataxeceive` to `receiveBuffer`; buffer size, async callbacks, parser input and connection state unchanged, paired builds passed.
+2026-08-31: renamed GS private socket field `listenSocket` to `connectionSocket`; socket lifecycle, async callbacks and native semantics unchanged, paired builds passed.

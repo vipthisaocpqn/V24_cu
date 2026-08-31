@@ -18,7 +18,7 @@ public class Connect
 	public void 更新配置(string userId, string date) => ApplyServerSwitchConfiguration(userId, date);
 	private System.Timers.Timer autoConnectTimer;
 
-	private Socket listenSocket;
+	private Socket connectionSocket;
 
 	private byte[] receiveBuffer;
 
@@ -35,7 +35,7 @@ public class Connect
 	// Nghiệp vụ: tự động khôi phục kết nối GS tới LoginServer khi socket mất.
 	private void HandleAutomaticConnectionTimerElapsed(object source, ElapsedEventArgs e)
 	{
-		if (!listenSocket.Connected)
+		if (!connectionSocket.Connected)
 		{
 			Setup();
 		}
@@ -48,8 +48,8 @@ public class Connect
 		try
 		{
 			IPEndPoint remoteEP = new IPEndPoint(IPAddress.Parse(World.IPMayChuXacThucTaiKhoan), World.PortMayChuXacThucTaiKhoan);
-			listenSocket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
-			listenSocket.BeginConnect(remoteEP, ConnectCallback, listenSocket);
+			connectionSocket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
+			connectionSocket.BeginConnect(remoteEP, ConnectCallback, connectionSocket);
 		}
 		catch (Exception ex)
 		{
@@ -69,16 +69,16 @@ public class Connect
 		}
 		try
 		{
-			listenSocket.Shutdown(SocketShutdown.Both);
+			connectionSocket.Shutdown(SocketShutdown.Both);
 		}
 		catch
 		{
 		}
-		if (listenSocket != null)
+		if (connectionSocket != null)
 		{
-			listenSocket.Close();
+			connectionSocket.Close();
 		}
-		listenSocket = null;
+		connectionSocket = null;
 	}
 
 	// Gửi yêu cầu đối chiếu lại các phiên đăng nhập với LoginServer.
@@ -192,7 +192,7 @@ public class Connect
 			{
 				SendText("服务器连接登陆|" + World.IDMayChu + "|" + World.SoNguoiOnlineToiDa + "|" + CxC32.GetExecCRC32());
 				Form1.WriteLine(2, "Kết nối thành công với cổng máy chủ tài khoản : [" + World.PortMayChuXacThucTaiKhoan + "] IP：" + World.IPMayChuXacThucTaiKhoan);
-				listenSocket.BeginReceive(receiveBuffer, 0, receiveBuffer.Length, SocketFlags.None, ReceiveCallback, this);
+				connectionSocket.BeginReceive(receiveBuffer, 0, receiveBuffer.Length, SocketFlags.None, ReceiveCallback, this);
 				Thread.Sleep(500);
 				SendText("更新服务器端口|" + World.IDMayChu + "|" + World.游戏服务器端口2);
 				RecheckUserLogins();
@@ -217,11 +217,11 @@ public class Connect
 	{
 		try
 		{
-			int receivedLength = listenSocket.EndReceive(ar);
-			if (receivedLength > 0 && listenSocket.Connected)
+			int receivedLength = connectionSocket.EndReceive(ar);
+			if (receivedLength > 0 && connectionSocket.Connected)
 			{
 				ProcessReceivedFrame(receiveBuffer, receivedLength);
-				listenSocket.BeginReceive(receiveBuffer, 0, receiveBuffer.Length, SocketFlags.None, ReceiveCallback, this);
+				connectionSocket.BeginReceive(receiveBuffer, 0, receiveBuffer.Length, SocketFlags.None, ReceiveCallback, this);
 			}
 		}
 		catch (Exception ex)
@@ -236,7 +236,7 @@ public class Connect
 	{
 		try
 		{
-			if (listenSocket != null && listenSocket.Connected)
+			if (connectionSocket != null && connectionSocket.Connected)
 			{
 				byte[] messageBytes = Encoding.Default.GetBytes(message);
 				Send(messageBytes, messageBytes.Length);
@@ -261,7 +261,7 @@ public class Connect
 			framedPacket[1] = 153;
 			Buffer.BlockCopy(BitConverter.GetBytes(len), 0, framedPacket, 2, 4);
 			Buffer.BlockCopy(toSendBuff, 0, framedPacket, 6, len);
-			listenSocket.BeginSend(framedPacket, 0, len + 6, SocketFlags.None, SendCompletedCallback, this);
+			connectionSocket.BeginSend(framedPacket, 0, len + 6, SocketFlags.None, SendCompletedCallback, this);
 		}
 		catch (SocketException ex)
 		{
@@ -279,7 +279,7 @@ public class Connect
 	{
 		try
 		{
-			listenSocket.EndSend(ar);
+			connectionSocket.EndSend(ar);
 		}
 		catch (Exception ex)
 		{
@@ -359,9 +359,9 @@ public class Connect
 				break;
 			}
 			case "帐号服务器断开连接":
-				if (listenSocket != null)
+				if (connectionSocket != null)
 				{
-					listenSocket.Close();
+					connectionSocket.Close();
 				}
 				break;
 			case "PVP":

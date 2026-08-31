@@ -7303,3 +7303,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Rename the private receive-buffer component to English.
 - Audit buffer size, callback references, parser input and connection state.
+
+## Batch 2026-08-31: GS connection socket component
+
+- Rename the private GS socket field to English terminology.
+- Audit all lifecycle references and preserve async/native socket semantics.

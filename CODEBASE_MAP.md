@@ -639,3 +639,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed private socket receive buffer `dataxeceive` to `receiveBuffer`.
 - Preserved buffer size, async socket calls, parser input and connection-state behavior; paired builds passed.
+
+# Batch 2026-08-31: GS connection socket component
+
+- Renamed private `listenSocket` to `connectionSocket` across the full GS socket lifecycle.
+- Preserved setup, connect, receive, send, shutdown, close and callback semantics; paired builds passed.
