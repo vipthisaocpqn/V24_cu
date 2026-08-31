@@ -91,34 +91,34 @@ namespace loginServer
 	private static long IpToInt(string ip)
 		{
 			char[] separator = new char[1] { '.' };
-			string[] array = ip.Split(separator);
-			return (long.Parse(array[0]) << 24) | (long.Parse(array[1]) << 16) | (long.Parse(array[2]) << 8) | long.Parse(array[3]);
+			string[] addressParts = ip.Split(separator);
+			return (long.Parse(addressParts[0]) << 24) | (long.Parse(addressParts[1]) << 16) | (long.Parse(addressParts[2]) << 8) | long.Parse(addressParts[3]);
 		}
 
 	// Nghiệp vụ: khởi tạo trạng thái mạng và đăng ký client vào world tương ứng.
-	public NetState(ClientInfo ClientInfo)
+		public NetState(ClientInfo clientInfo)
 		{
-			ClientInfo.NetworkState = this;
-			CI = ClientInfo;
+			clientInfo.NetworkState = this;
+			CI = clientInfo;
 			Ljtime = DateTime.Now;
 			m_Running = false;
 			try
 			{
-				m_Address = new IPAddress((uint)IPAddress.HostToNetworkOrder((int)IpToInt(ClientInfo.ClientIpAddress)));
-				m_ToString = ClientInfo.ClientIpAddress;
+				m_Address = new IPAddress((uint)IPAddress.HostToNetworkOrder((int)IpToInt(clientInfo.ClientIpAddress)));
+				m_ToString = clientInfo.ClientIpAddress;
 			}
 			catch
 			{
 				m_Address = IPAddress.None;
 				m_ToString = "(error)";
 			}
-			WorldId = ClientInfo.WorldIdentifier;
+			WorldId = clientInfo.WorldIdentifier;
 			Player = new Player(this);
 			using (new Lock(World.ConnectLst, "listLock"))
 			{
-				if (!InList(ClientInfo.WorldIdentifier))
+				if (!InList(clientInfo.WorldIdentifier))
 				{
-					World.ConnectLst.Add(ClientInfo.WorldIdentifier, this);
+					World.ConnectLst.Add(clientInfo.WorldIdentifier, this);
 				}
 				else
 				{
@@ -128,10 +128,10 @@ namespace loginServer
 		}
 
 	// Nghiệp vụ: kiểm tra world đã có trạng thái mạng đăng ký hay chưa.
-	private bool InList(int key)
+		private bool InList(int worldId)
 		{
-			NetState value;
-			return World.ConnectLst.TryGetValue(key, out value);
+			NetState registeredState;
+			return World.ConnectLst.TryGetValue(worldId, out registeredState);
 		}
 
 	// Nghiệp vụ: khởi động xử lý trạng thái mạng của client.
@@ -144,12 +144,12 @@ namespace loginServer
 		public void Start() => StartNetworkProcessing();
 
 		// Nghiệp vụ: gửi command text tới game server qua trạng thái mạng hiện tại.
-		public void SendText(string msg)
+		public void SendText(string messageText)
 		{
 			try
 			{
-				byte[] bytes = Encoding.Default.GetBytes(msg);
-				Send(bytes, bytes.Length);
+				byte[] messageBytes = Encoding.Default.GetBytes(messageText);
+				Send(messageBytes, messageBytes.Length);
 			}
 			catch (Exception)
 			{
@@ -169,13 +169,13 @@ namespace loginServer
 		public void 发送(string message) => SendText(message);
 
 	// Nghiệp vụ: gửi payload nhị phân qua trạng thái kết nối client.
-	public unsafe void Send(byte[] toSendBuff, int len)
+	public unsafe void Send(byte[] payloadBytes, int payloadLength)
 		{
 			try
 			{
-				fixed (byte* ptr = toSendBuff)
+				fixed (byte* payloadPointer = payloadBytes)
 				{
-					CI.ListenerServer.Send(CI.NativeConnectionId, (IntPtr)ptr, toSendBuff.Length);
+					CI.ListenerServer.Send(CI.NativeConnectionId, (IntPtr)payloadPointer, payloadBytes.Length);
 				}
 			}
 			catch (Exception ex)
@@ -186,9 +186,9 @@ namespace loginServer
 		}
 
 	// Nghiệp vụ: phân tích packet nhận được và chuyển vào bộ xử lý đăng nhập.
-	public void ProcessReceivedPacket(byte[] packetData, int packetLength)
+	public void ProcessReceivedPacket(byte[] packetBytes, int packetLength)
 	{
-		byte[] data = packetData; int length = packetLength;
+		byte[] packetData = packetBytes; int payloadLength = packetLength;
 			try
 			{
 				packconn++;
@@ -197,17 +197,17 @@ namespace loginServer
 					packconn = 0;
 				}
 				byte[] array = new byte[4];
-				Buffer.BlockCopy(data, 0, array, 0, 2);
+				Buffer.BlockCopy(packetData, 0, array, 0, 2);
 				switch (BitConverter.ToInt32(array, 0))
 				{
 				case 32768:
 				case 32778:
 				case 32780:
 				case 32790:
-					Player.ManagePacket(data, length);
+					Player.ManagePacket(packetData, payloadLength);
 					break;
 				default:
-					Player.ManagePacket(data, length);
+					Player.ManagePacket(packetData, payloadLength);
 					break;
 				}
 			}

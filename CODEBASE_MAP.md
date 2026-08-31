@@ -734,3 +734,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed private gateway callback state to `removeGatewayClient` and constructor parameters to `acceptedSocket` and `removeClientCallback`.
 - Preserved public socket field, delegate type, disposal callback timing and connection behavior.
+
+# Batch 2026-08-31: LoginServer client NetState locals
+
+- Normalized IP, world lookup, constructor, send and packet-processing locals in `NetState.cs`.
+- Preserved world routing, native send pointer/length, packet dispatch and compatibility members.

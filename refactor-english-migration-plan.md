@@ -7398,3 +7398,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize gateway constructor and private removal-callback names.
 - Audit public socket surface, delegate type, callback timing, disposal and lifecycle behavior.
+
+## Batch 2026-08-31: LoginServer client NetState locals
+
+- Normalize client address, world lookup, send and packet-processing locals.
+- Audit routing keys, native pointer/length, packet dispatch, callers and compatibility members.
