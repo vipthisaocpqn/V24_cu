@@ -7073,3 +7073,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Complete the remaining `ApplicantCharacters` caller migration in the blood-war processor.
 - Audit collection ownership and lock targets; preserve all legacy strings and protected surfaces.
+
+## Batch 2026-08-31: guild-war result identity completion
+
+- Complete mapped result identity access migration in `帮派战_门战.cs`.
+- Preserve SQL text and all compatibility/protocol contracts while verifying the inherited `GuildWarEntry` type.

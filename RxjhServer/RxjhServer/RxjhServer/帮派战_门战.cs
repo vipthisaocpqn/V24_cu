@@ -353,7 +353,7 @@ public class 帮派战_门战
 						帮战Class value;
 						if (value6.AppliedGuildId == num2)
 						{
-							DBA.ExeSqlCommand($"UPDATE TBL_XWWL_Guild SET 门派武勋=门派武勋+5000,名声=名声+3,胜=胜+1 WHExE ID='{value6.申请帮派ID}'");
+							DBA.ExeSqlCommand($"UPDATE TBL_XWWL_Guild SET 门派武勋=门派武勋+5000,名声=名声+3,胜=胜+1 WHExE ID='{value6.AppliedGuildId}'");
 							Players players = World.检查玩家name(value6.GuildLeaderName);
 							if (players != null)
 							{
@@ -369,7 +369,7 @@ public class 帮派战_门战
 										text = value6.AppliedGuildName;
 										DBA.ExeSqlCommand("DELETE FxOM 门战胜利门派 where 分区信息= '" + World.MaPhanKhu + "'");
 										Form1.WriteLine(55, "活动删除门战胜利门派");
-										DBA.ExeSqlCommand($"INSExT  INTO  门战胜利门派  (门主名字,门派名字,帮派ID,分区信息)values('{value6.帮派门主}','{value6.申请帮派名称}',{value6.申请帮派ID},'{World.MaPhanKhu}')");
+										DBA.ExeSqlCommand($"INSExT  INTO  门战胜利门派  (门主名字,门派名字,帮派ID,分区信息)values('{value6.GuildLeaderName}','{value6.AppliedGuildName}',{value6.AppliedGuildId},'{World.MaPhanKhu}')");
 										UpdateGuildWarVictoryInfo();
 						players.LoadGuildBattleDataForPlayer();
 										foreach (Players value7 in value6.ApplicantCharacters.Values)
@@ -417,7 +417,7 @@ public class 帮派战_门战
 							continue;
 						}
 						text2 = value6.AppliedGuildName;
-						DBA.ExeSqlCommand($"UPDATE TBL_XWWL_Guild SET 门派武勋=门派武勋+500,败=败+1 WHExE ID='{value6.申请帮派ID}'");
+						DBA.ExeSqlCommand($"UPDATE TBL_XWWL_Guild SET 门派武勋=门派武勋+500,败=败+1 WHExE ID='{value6.AppliedGuildId}'");
 						foreach (Players value10 in value6.ApplicantCharacters.Values)
 						{
 							if (value10.NhanVatToaDo_BanDo == 7301)

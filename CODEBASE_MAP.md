@@ -408,3 +408,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Migrated the remaining mapped applicant collection reads/locks in `帮派战_血战.cs` to `ApplicantCharacters`.
 - Chinese compatibility accessors remain available; logging literals, SQL and packet surfaces are unchanged.
+
+# Batch 2026-08-31: guild-war result identity completion
+
+- Migrated remaining mapped result identity reads to `GuildLeaderName`, `AppliedGuildName` and `AppliedGuildId`.
+- SQL command text, table/column identifiers, logs, wrappers and packet surfaces remain unchanged; paired builds passed.
