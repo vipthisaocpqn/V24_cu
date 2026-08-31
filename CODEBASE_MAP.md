@@ -579,3 +579,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed session mode, player identity, original-server, silver-square, VIP/job and payload-builder locals.
 - Preserved all 15 `复查用户登陆` field positions, delimiters, command string, GC behavior and Chinese wrapper; paired builds passed.
+
+# Batch 2026-08-31: LoginServer server-list callback locals
+
+- Renamed requested IP, match flag, line-server and server-list message locals.
+- Preserved `获取服务器列表` command, server/line ordering, field values, trim behavior and callers; paired builds passed.

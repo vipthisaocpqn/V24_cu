@@ -381,23 +381,23 @@ namespace loginServer
 				{
 					num = 14;
 					_ = array[2];
-					string str = array[3];
+					string requestedServerIp = array[3];
 					_ = array[4];
 					_ = array[5];
-					bool flag = false;
+					bool serverFound = false;
 					ServerClass serverClass = new ServerClass();
 					foreach (ServerClass server in World.ServerList)
 					{
-						foreach (ServerXlClass server2 in server.ServerList)
+						foreach (ServerXlClass lineServer in server.ServerList)
 						{
-							if (RxjhClass.IsEquals(server2.SERVER_IP, str))
+							if (RxjhClass.IsEquals(lineServer.SERVER_IP, requestedServerIp))
 							{
 								serverClass = server;
-								flag = true;
+								serverFound = true;
 								break;
 							}
 						}
-						if (flag)
+						if (serverFound)
 						{
 							break;
 						}
@@ -409,12 +409,12 @@ namespace loginServer
 					playerS serverListPlayer = World.QueryPlayer(array[1]);
 					if (serverListPlayer != null)
 					{
-						string text4 = "获取服务器列表|" + serverListPlayer.UserId + "|";
+						string serverListMessage = "获取服务器列表|" + serverListPlayer.UserId + "|";
 						for (int k = 0; k < serverClass.ServerList.Count; k++)
 						{
-							text4 = text4 + serverClass.ServerList[k].ServerId + "," + serverClass.ServerList[k].SERVER_IP + "," + serverClass.ServerList[k].SERVER_PORT + "," + serverClass.ServerList[k].ServerZId + "|";
+							serverListMessage = serverListMessage + serverClass.ServerList[k].ServerId + "," + serverClass.ServerList[k].SERVER_IP + "," + serverClass.ServerList[k].SERVER_PORT + "," + serverClass.ServerList[k].ServerZId + "|";
 						}
-						SendText(text4.TrimEnd('|'));
+						SendText(serverListMessage.TrimEnd('|'));
 					}
 					break;
 				}

@@ -7243,3 +7243,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize recheck session-state locals and builder naming.
 - Audit every payload append position, delimiter, command, caller and wrapper direction.
+
+## Batch 2026-08-31: LoginServer server-list callback locals
+
+- Normalize server-list lookup and response-builder local names.
+- Audit command, line ordering, field values, trimming and GS counterpart behavior.

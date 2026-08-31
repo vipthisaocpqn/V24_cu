@@ -3391,6 +3391,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Đối chiếu đủ 15 vị trí field, delimiter, command `复查用户登陆`, GC và wrapper; payload không đổi.
 - GS và LoginServer `Debug|x86` build pass.
 
+### 2026-08-31 - LoginServer server-list callback normalization
+
+- Chuẩn hóa IP yêu cầu, cờ match, line server và message builder trong `获取服务器列表`.
+- Giữ nguyên command, thứ tự server/line, field values, trim và caller.
+- GS và LoginServer `Debug|x86` build pass.
+
 ### 2026-08-31 - LoginServer configuration and duplicate-session normalization
 
 - Chuẩn hóa biến vùng/line, seed, IPv4, node buffer và duplicate-session.
