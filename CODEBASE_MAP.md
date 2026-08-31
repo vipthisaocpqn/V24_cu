@@ -429,3 +429,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed additional local player references in switch notification, hand-off fallback, account lookup and reconnect branches to `switchingPlayer`, `targetPlayer`, `accountLookup` and `newPlayer`.
 - Preserved all command strings, positional packet fields, fallback values and GS hand-off semantics; paired builds passed.
+
+# Batch 2026-08-31: LoginServer login/switch local state
+
+- Renamed 20+ local references in `SockClient.cs` login, line-switch and StartTV branches to `switchedAccount`, `switchedPlayer`, `loginAccount` and `tvPlayer`.
+- Preserved command strings, packet indexes, payload values, session properties and GS mapping; paired builds passed.

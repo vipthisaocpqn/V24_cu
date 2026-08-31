@@ -7093,3 +7093,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize 20+ local references in switch notification, hand-off fallback, account lookup and reconnect branches.
 - Keep wire commands, indexes, fallback literals and cross-server state behavior unchanged.
+
+## Batch 2026-08-31: LoginServer login/switch local state
+
+- Normalize 20+ local references in LoginServer login, line-switch and StartTV processing.
+- Retain all wire contracts and continue to the next session-state cluster after checkpoint.

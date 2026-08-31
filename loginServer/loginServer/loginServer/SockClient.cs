@@ -643,28 +643,28 @@ namespace loginServer
 				case "换线登陆":
 				{
 					num = 21;
-					playerS playerS12 = World.QueryAccountPlayer(array[1]);
-					if (playerS12 != null)
+					playerS switchedAccount = World.QueryAccountPlayer(array[1]);
+					if (switchedAccount != null)
 					{
-						playerS12.UserId = array[1];
-						playerS12.BoundAccount = array[5];
-						playerS12.OfflineTraining = array[6];
-						playerS12.PlayerIp = array[2];
-						playerS12.ServerId = array[3];
-						playerS12.WorldId = array[4];
+						switchedAccount.UserId = array[1];
+						switchedAccount.BoundAccount = array[5];
+						switchedAccount.OfflineTraining = array[6];
+						switchedAccount.PlayerIp = array[2];
+						switchedAccount.ServerId = array[3];
+						switchedAccount.WorldId = array[4];
 					}
-					playerS playerS13 = World.QueryPlayer(array[1]);
-					if (playerS13 != null)
+					playerS switchedPlayer = World.QueryPlayer(array[1]);
+					if (switchedPlayer != null)
 					{
-						playerS13.UserId = array[1];
-						playerS13.ServerId = array[3];
-						playerS13.WorldId = array[4];
-						playerS13.BoundAccount = array[5];
-						playerS13.OfflineTraining = array[6];
-						playerS13.CompleteServerSwitch();
+						switchedPlayer.UserId = array[1];
+						switchedPlayer.ServerId = array[3];
+						switchedPlayer.WorldId = array[4];
+						switchedPlayer.BoundAccount = array[5];
+						switchedPlayer.OfflineTraining = array[6];
+						switchedPlayer.CompleteServerSwitch();
 						if (array[7].Length > 12)
 						{
-							SendText("更新配置|" + playerS13.UserId + "|" + array[7]);
+							SendText("更新配置|" + switchedPlayer.UserId + "|" + array[7]);
 						}
 					}
 					else
@@ -696,15 +696,15 @@ namespace loginServer
 						{
 							SevConn.UserIp = array[2];
 						}
-						playerS playerS10 = World.QueryAccountPlayer(array[1]);
-						if (playerS10 != null)
+						playerS loginAccount = World.QueryAccountPlayer(array[1]);
+						if (loginAccount != null)
 						{
-							playerS10.BoundAccount = array[5];
-							playerS10.OfflineTraining = array[6];
-							playerS10.UserName = array[7];
-							playerS10.PlayerIp = array[2];
-							playerS10.ServerId = array[3];
-							playerS10.WorldId = array[4];
+							loginAccount.BoundAccount = array[5];
+							loginAccount.OfflineTraining = array[6];
+							loginAccount.UserName = array[7];
+							loginAccount.PlayerIp = array[2];
+							loginAccount.ServerId = array[3];
+							loginAccount.WorldId = array[4];
 						}
 						World.Connect.Enqueue(SevConn);
 					}
@@ -842,10 +842,10 @@ namespace loginServer
 				case "StartTV":
 				{
 					num = 46;
-					playerS playerS2 = World.QueryPlayer(array[1]);
-					if (playerS2 != null)
+					playerS tvPlayer = World.QueryPlayer(array[1]);
+					if (tvPlayer != null)
 					{
-						World.SendClientOperation(playerS2.ServerId, playerS2.WorldId, "6");
+						World.SendClientOperation(tvPlayer.ServerId, tvPlayer.WorldId, "6");
 						SendText("OK");
 					}
 					else
