@@ -7964,7 +7964,7 @@ public class World
                 {
                     FLD_NAME = dBToDataTable.Rows[i]["FLD_NAME"].ToString(),
                     FLD_AT = (int)dBToDataTable.Rows[i]["FLD_AT"],
-                    FLD_EFFExT = (int)dBToDataTable.Rows[i]["FLD_EFFExT"],
+                    FLD_EFFERT = (int)dBToDataTable.Rows[i]["FLD_EFFERT"],
                     FLD_INDEX = (int)dBToDataTable.Rows[i]["FLD_INDEX"],
                     FLD_JOB = (int)dBToDataTable.Rows[i]["FLD_JOB"],
                     FLD_JOBLEVEL = (int)dBToDataTable.Rows[i]["FLD_JOBLEVEL"],

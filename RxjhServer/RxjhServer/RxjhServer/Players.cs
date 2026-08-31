@@ -49171,7 +49171,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			Buffer.BlockCopy(BitConverter.GetBytes(人物ID), 0, array, 10, 4);
 			Buffer.BlockCopy(BitConverter.GetBytes(组队.组队列表.Count), 0, array, 16, 1);
 			Buffer.BlockCopy(BitConverter.GetBytes(武功ID), 0, array, 20, 4);
-			Buffer.BlockCopy(BitConverter.GetBytes(武功.FLD_EFFExT), 0, array, 24, 4);
+			Buffer.BlockCopy(BitConverter.GetBytes(武功.FLD_EFFERT), 0, array, 24, 4);
 			Buffer.BlockCopy(BitConverter.GetBytes(base.NhanVatToaDo_X), 0, array, 28, 4);
 			Buffer.BlockCopy(BitConverter.GetBytes(base.NhanVatToaDo_Y), 0, array, 36, 4);
 			Buffer.BlockCopy(BitConverter.GetBytes(15f), 0, array, 32, 4);
@@ -49221,7 +49221,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			Buffer.BlockCopy(BitConverter.GetBytes(人物ID), 0, array, 10, 2);
 			Buffer.BlockCopy(BitConverter.GetBytes(组队.组队列表.Count), 0, array, 16, 1);
 			Buffer.BlockCopy(BitConverter.GetBytes(武功ID), 0, array, 20, 4);
-			Buffer.BlockCopy(BitConverter.GetBytes(武功.FLD_EFFExT), 0, array, 24, 4);
+			Buffer.BlockCopy(BitConverter.GetBytes(武功.FLD_EFFERT), 0, array, 24, 4);
 			Buffer.BlockCopy(BitConverter.GetBytes(base.NhanVatToaDo_X), 0, array, 28, 4);
 			Buffer.BlockCopy(BitConverter.GetBytes(15f), 0, array, 32, 4);
 			Buffer.BlockCopy(BitConverter.GetBytes(base.NhanVatToaDo_Y), 0, array, 36, 4);
@@ -49446,13 +49446,13 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						{
 							攻击力 = (int)((double)攻击力 * (1.0 + base.神女神力激发));
 						}
-						攻击类2 = ((Play.Player_Job == 13 && 触发杀星义气虎) ? new LoaiTanCong(人物ID, 武功ID, 攻击力, value.FLD_EFFExT, value.FLD_TYPE, 触发杀星义气虎) : ((Play.Player_Job != 13 || !KichHoatSatTinhNghiaKhi) ? new LoaiTanCong(人物ID, 武功ID, 攻击力, value.FLD_EFFExT, value.FLD_TYPE, KichHoatLuuTinhManThien) : new LoaiTanCong(人物ID, 武功ID, 攻击力, value.FLD_EFFExT, value.FLD_TYPE, KichHoatSatTinhNghiaKhi)));
+						攻击类2 = ((Play.Player_Job == 13 && 触发杀星义气虎) ? new LoaiTanCong(人物ID, 武功ID, 攻击力, value.FLD_EFFERT, value.FLD_TYPE, 触发杀星义气虎) : ((Play.Player_Job != 13 || !KichHoatSatTinhNghiaKhi) ? new LoaiTanCong(人物ID, 武功ID, 攻击力, value.FLD_EFFERT, value.FLD_TYPE, KichHoatLuuTinhManThien) : new LoaiTanCong(人物ID, 武功ID, 攻击力, value.FLD_EFFERT, value.FLD_TYPE, KichHoatSatTinhNghiaKhi)));
 						if (npc == null)
 						{
 							return;
 						}
 						num = 5;
-						攻击类2.群攻.Add(new 群攻击类(人物ID, 武功ID, 攻击力, value.FLD_EFFExT)
+						攻击类2.群攻.Add(new 群攻击类(人物ID, 武功ID, 攻击力, value.FLD_EFFERT)
 						{
 							剩余血量 = npc.xxjh_HP,
 							总血量 = npc.Max_xxjh_HP
@@ -49465,7 +49465,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							foreach (NpcClass item in list)
 							{
 								num7 = random.Next(num7 - 15, num7 + 15);
-								攻击类2.群攻.Add(new 群攻击类(item.FLD_INDEX, 武功ID, num7, value.FLD_EFFExT)
+								攻击类2.群攻.Add(new 群攻击类(item.FLD_INDEX, 武功ID, num7, value.FLD_EFFERT)
 								{
 									剩余血量 = item.xxjh_HP,
 									总血量 = item.Max_xxjh_HP
@@ -49481,7 +49481,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							宠物攻击力 = 人物灵兽.灵兽基本攻击 + 人物灵兽.灵兽基本命中 + num2;
 						}
 						num = 6;
-						发送群攻攻击数据(Play, 攻击类2.群攻, 人物ID, 武功ID, 攻击力, value.FLD_EFFExT, 宠物攻击力);
+						发送群攻攻击数据(Play, 攻击类2.群攻, 人物ID, 武功ID, 攻击力, value.FLD_EFFERT, 宠物攻击力);
 					}
 					else
 					{
@@ -49493,9 +49493,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						{
 							宠物攻击力 = 人物灵兽.灵兽基本攻击 + 人物灵兽.灵兽基本命中 + num2;
 						}
-						攻击类2 = new LoaiTanCong(人物ID, 武功ID, 攻击力, value.FLD_EFFExT);
+						攻击类2 = new LoaiTanCong(人物ID, 武功ID, 攻击力, value.FLD_EFFERT);
 						num = 7;
-					SendPlayerAttackData(Play, 人物ID, 武功ID, 攻击力, value.FLD_EFFExT, 最后血量, 障力吸收, 宠物攻击力);
+					SendPlayerAttackData(Play, 人物ID, 武功ID, 攻击力, value.FLD_EFFERT, 最后血量, 障力吸收, 宠物攻击力);
 					}
 					num = 8;
 					DanhSachTanCong.Clear();
@@ -49532,11 +49532,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						宠物攻击力 = 人物灵兽.灵兽基本攻击 + 人物灵兽.灵兽基本命中 + num2;
 					}
 					num = 10;
-					LoaiTanCong 攻击类3 = new LoaiTanCong(Play.ID_ToanServerCuaNhanVat, 武功ID, 攻击力, value.FLD_EFFExT, value.FLD_TYPE, isLuFengLang: false);
+					LoaiTanCong 攻击类3 = new LoaiTanCong(Play.ID_ToanServerCuaNhanVat, 武功ID, 攻击力, value.FLD_EFFERT, value.FLD_TYPE, isLuFengLang: false);
 					Players players = World.FindPlayerByWorldId(人物ID);
 					if (players != null)
 					{
-						攻击类3.群攻.Add(new 群攻击类(人物ID, 武功ID, 攻击力, value.FLD_EFFExT)
+						攻击类3.群攻.Add(new 群攻击类(人物ID, 武功ID, 攻击力, value.FLD_EFFERT)
 						{
 							剩余血量 = players.HP_NhanVat,
 							总血量 = players.NhanVatToiDa_HP
@@ -49550,7 +49550,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							{
 								num9 = random2.Next(num9 - 15, num9 + 15);
 								num = 11;
-								攻击类3.群攻.Add(new 群攻击类(item2.ID_ToanServerCuaNhanVat, 武功ID, num9, value.FLD_EFFExT)
+								攻击类3.群攻.Add(new 群攻击类(item2.ID_ToanServerCuaNhanVat, 武功ID, num9, value.FLD_EFFERT)
 								{
 									剩余血量 = item2.HP_NhanVat,
 									总血量 = item2.NhanVatToiDa_HP
@@ -49567,7 +49567,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						武功ID = 400001;
 					}
 					num = 12;
-					发送群攻攻击数据(Play, 攻击类3.群攻, 人物ID, 武功ID, 攻击力, value.FLD_EFFExT, 宠物攻击力);
+					发送群攻攻击数据(Play, 攻击类3.群攻, 人物ID, 武功ID, 攻击力, value.FLD_EFFERT, 宠物攻击力);
 					DanhSachTanCong.Clear();
 				}
 				else
@@ -49577,7 +49577,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						宠物攻击力 = 人物灵兽.灵兽基本攻击 + 人物灵兽.灵兽基本命中 + num2;
 					}
 					num = 13;
-					SendPlayerAttackData(Play, 人物ID, 武功ID, 攻击力, value.FLD_EFFExT, 最后血量, 障力吸收, 宠物攻击力);
+					SendPlayerAttackData(Play, 人物ID, 武功ID, 攻击力, value.FLD_EFFERT, 最后血量, 障力吸收, 宠物攻击力);
 					if (World.BatKyNangKhoa == 0)
 					{
 						DanhSachTanCong.Clear();
@@ -49587,7 +49587,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				using (new Lock(DanhSachTanCong, "攻击列表"))
 				{
 					num = 14;
-					DanhSachTanCong.Add(new LoaiTanCong(人物ID, 武功ID, 攻击力, value.FLD_EFFExT));
+					DanhSachTanCong.Add(new LoaiTanCong(人物ID, 武功ID, 攻击力, value.FLD_EFFERT));
 				}
 				num = 15;
 				SendPack(Play.ID_ToanServerCuaNhanVat, 人物ID, 攻击类型, value.FLD_PID, 1000);
@@ -74626,12 +74626,12 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			发包类.Write4(武功ID);
 			if (player.Player_Job == 4 && 武功类2.FLD_TYPE == 4 && player.CungThu_TanCongDienxong_KichHoat_NgungThan)
 			{
-				发包类.Write4(武功类2.FLD_EFFExT);
+				发包类.Write4(武功类2.FLD_EFFERT);
 				player.CungThu_TanCongDienxong_KichHoat_NgungThan = false;
 			}
 			else
 			{
-				发包类.Write4(武功类2.FLD_EFFExT);
+				发包类.Write4(武功类2.FLD_EFFERT);
 			}
 			发包类.Write(player.NhanVatToaDo_X);
 			发包类.Write(15f);
@@ -74883,7 +74883,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 					else
 					{
-						发包类.Write4(value.FLD_EFFExT);
+						发包类.Write4(value.FLD_EFFERT);
 					}
 					发包类.Write(Play.NhanVatToaDo_X);
 					发包类.Write(15f);
