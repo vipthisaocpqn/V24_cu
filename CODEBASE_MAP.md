@@ -1055,3 +1055,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed private physical attack thread/starter fields in `playerS.cs` to descriptive English names.
 - Preserved public property names, thread assignment lifecycle and session behavior.
+
+# Batch 2026-08-31: LoginServer magic-monster worker state variants 1-2
+
+- Renamed four private thread/starter backing fields to descriptive English variant-specific names.
+- Preserved public English properties, Chinese compatibility wrappers, thread lifecycle and protocol surfaces.

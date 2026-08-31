@@ -7575,6 +7575,12 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Audit constructor/Stop/Dispose, recursion, collision và protected surfaces; không đổi hành vi listener.
 - GS và LoginServer `Debug|x86` build thành công.
 
+## Batch 2026-08-31: LoginServer magic-monster worker state variants 1-2
+
+- Scope: four private `Thread`/`ParameterizedThreadStart` backing fields in `playerS.cs`.
+- English names remain behind existing public properties and Chinese compatibility wrappers.
+- Required follow-up: paired GS/LoginServer `Debug|x86` build and next worker-state batch.
+
 ## Batch 2026-08-31: LoginServer player worker-thread state
 
 - Chuẩn hóa private physical attack thread/starter fields trong `playerS.cs`.
