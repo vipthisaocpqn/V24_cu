@@ -805,6 +805,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed dictionary temporary variables in offline/socket logout flows to `connectedCharacter` and `registeredState`.
 - Preserved world keys, remove operations, cleanup ordering and LoginServer logout interoperability.
 
+# Batch 2026-08-31: GS NetState private player/account state
+
+- Renamed private fields `_Player` and `_boundAccount` to `playerInstance` and `boundAccountValue`.
+- Preserved public property accessors, offline/logout flows and account/session behavior.
+
 # Batch 2026-08-31: GS packet API parameter alignment
 
 - Aligned packet API parameters to `packetTemplate`, `packetBytes`, `payloadLength` and `encryptionMode` across send paths.

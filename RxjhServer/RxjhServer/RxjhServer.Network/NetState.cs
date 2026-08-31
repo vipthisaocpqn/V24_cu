@@ -52,7 +52,7 @@ public class NetState : IDisposable
 	// Nghiệp vụ: xác định client đã vượt qua bước kiểm tra phiên bản.
 	public bool IsVersionVerified { get => _isVersionVerified; set => _isVersionVerified = value; }
 
-	private Players _Player;
+	private Players playerInstance;
 
 	// Nghiệp vụ: lưu trạng thái offline training của phiên kết nối.
 	private bool _offlineTraining;
@@ -70,17 +70,17 @@ public class NetState : IDisposable
 	private bool _cloudTraining;
 
 	// Nghiệp vụ: liên kết tài khoản gốc với phiên nhân vật trên GS.
-	private string _boundAccount = string.Empty;
+	private string boundAccountValue = string.Empty;
 
 	public Players Player
 	{
 		get
 		{
-			return _Player;
+			return playerInstance;
 		}
 		set
 		{
-			_Player = value;
+			playerInstance = value;
 		}
 	}
 
@@ -88,11 +88,11 @@ public class NetState : IDisposable
 	{
 		get
 		{
-			return _boundAccount;
+			return boundAccountValue;
 		}
 		set
 		{
-			_boundAccount = value;
+			boundAccountValue = value;
 		}
 	}
 	// Nghiệp vụ: liên kết tài khoản LoginServer với kết nối GS hiện tại.
