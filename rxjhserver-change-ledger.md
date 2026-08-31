@@ -3717,4 +3717,5 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: renamed LoginServer AT endpoint local `remoteEP` to `gameServerEndpoint`; address/port, callback and AT protocol behavior unchanged; paired builds passed.
 2026-08-31: renamed private LoginServer AT socket `listenSocket` to `connectionSocket`; socket options, callbacks, endpoint, reconnect and transport behavior unchanged; paired builds passed.
 2026-08-31: renamed LoginServer AT decrypt/timer callback parameters to `encryptedPacket`, `timerSource` and `elapsedEventArgs`; XOR, key indexing, timer registration and transport unchanged; paired builds passed.
+2026-08-31: renamed LoginServer `AtServerConnect.Send` length parameter to `payloadLength`; native send length, packet bytes, callback and AT transport unchanged; paired builds passed.
 2026-08-31: renamed LoginServer private AT fields `atPort`/`automaticConnectionTimer` to `authenticationPort`/`connectionRetryTimer`; all references audited and paired builds passed.
