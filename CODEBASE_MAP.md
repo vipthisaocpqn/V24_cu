@@ -784,3 +784,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed decryption state to `previousCipherByte`, `payloadIndex`, `cipherByte` and framing locals to `payloadBytes`, `framedPacket`.
 - Preserved XOR order, key indexing, marker bytes, offsets, lengths and send behavior.
+
+# Batch 2026-08-31: GS full-packet core method naming
+
+- Renamed private typo `SendFullPakct` to `SendFullPacketFramedCore` and added its Vietnamese business comment.
+- Preserved all callers, public compatibility wrappers, native send and framing behavior.

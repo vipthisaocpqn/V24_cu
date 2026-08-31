@@ -7448,3 +7448,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize encryption-loop and SendPacket framing locals.
 - Audit XOR order, key indexing, markers, offsets, lengths, wrappers and callers.
+
+## Batch 2026-08-31: GS full-packet core method naming
+
+- Correct the private full-packet framing method name and document its business behavior.
+- Audit all callers, wrapper direction, overloads, native send and framing invariants.

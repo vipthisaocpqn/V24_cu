@@ -3705,3 +3705,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: renamed GS offline disposal diagnostic locals to `connectionNumber`, `disposeStep` and `connectionText`; cleanup order, logout flow, world registration and diagnostics unchanged; paired builds passed.
 2026-08-31: renamed GS socket logout diagnostic locals to `disconnectStep`, `connectionNumber` and `connectionText`; guards, cleanup order, logout flow, world registration and diagnostics unchanged; paired builds passed.
 2026-08-31: renamed GS encryption-loop and `SendPacket` locals; XOR order, key indexing, marker bytes, offsets, lengths, wrappers and send behavior unchanged; paired builds passed.
+2026-08-31: renamed private GS `SendFullPakct` to `SendFullPacketFramedCore` with required Vietnamese business comment; callers, wrappers, native send and framing unchanged; paired builds passed.

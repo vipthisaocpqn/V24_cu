@@ -412,7 +412,7 @@ public class NetState : IDisposable
 			Buffer.BlockCopy(BitConverter.GetBytes(framedPayloadLength), 0, framedPacket, 2, 2);
 			Buffer.BlockCopy(BitConverter.GetBytes(payloadLength), 0, framedPacket, 8, 2);
 			Buffer.BlockCopy(BitConverter.GetBytes((ushort)43605), 0, framedPacket, framedPacket.Length - 2, 2);
-			SendFullPakct(CInfo.ConnId, framedPacket, framedPacket.Length);
+			SendFullPacketFramedCore(CInfo.ConnId, framedPacket, framedPacket.Length);
 		}
 		catch (Exception)
 		{
@@ -429,7 +429,7 @@ public class NetState : IDisposable
 				Buffer.BlockCopy(BitConverter.GetBytes(fallbackFramedLength), 0, fallbackPacket, 2, 2);
 				Buffer.BlockCopy(BitConverter.GetBytes(fallbackPayloadLength), 0, fallbackPacket, 8, 2);
 				Buffer.BlockCopy(BitConverter.GetBytes((ushort)43605), 0, fallbackPacket, fallbackPacket.Length - 2, 2);
-				SendFullPakct(CInfo.ConnId, fallbackPacket, fallbackPacket.Length);
+				SendFullPacketFramedCore(CInfo.ConnId, fallbackPacket, fallbackPacket.Length);
 			}
 			catch (Exception ex)
 			{
@@ -439,7 +439,8 @@ public class NetState : IDisposable
 		}
 	}
 
-	private void SendFullPakct(IntPtr connectionId, byte[] fullPacket, int packetLength)
+	// Nghiệp vụ: bổ sung header độ dài và gửi packet đầy đủ qua socket native của client.
+	private void SendFullPacketFramedCore(IntPtr connectionId, byte[] fullPacket, int packetLength)
 	{
 		try
 		{
