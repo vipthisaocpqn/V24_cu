@@ -19,7 +19,8 @@ public class ArenaPointxewardTier
 
 	private string _singleItem;
 
-	public int xanking
+	// Nghiệp vụ: lưu thứ hạng dùng để xác định phần thưởng đấu trường.
+	public int Ranking
 	{
 		get
 		{
@@ -30,6 +31,9 @@ public class ArenaPointxewardTier
 			_ranking = value;
 		}
 	}
+
+	// wrapper tương thích cho tên xếp hạng legacy bị sai chính tả.
+	public int xanking { get => Ranking; set => Ranking = value; }
 
 	public int Placement
 	{

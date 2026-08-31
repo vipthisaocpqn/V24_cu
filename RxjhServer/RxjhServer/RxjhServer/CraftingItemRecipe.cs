@@ -18,9 +18,16 @@ public class CraftingItemRecipe
 
 	public int CraftLevel;
 
-	public int xequiredVitalEnergy;
+	// Nghiệp vụ: lưu sinh lực cần thiết để chế tạo công thức.
+	public int RequiredVitalEnergy;
 
-	public int Successxate;
+	// Nghiệp vụ: lưu tỷ lệ thành công của công thức chế tạo.
+	public int SuccessRate;
+
+	// wrapper tương thích cho tên sinh lực legacy bị sai chính tả.
+	public int xequiredVitalEnergy { get => RequiredVitalEnergy; set => RequiredVitalEnergy = value; }
+	// wrapper tương thích cho tên tỷ lệ thành công legacy bị sai chính tả.
+	public int Successxate { get => SuccessRate; set => SuccessRate = value; }
 
 	// Nghiệp vụ: lọc các công thức chế tạo khả dụng theo loại và cấp chế tạo.
 	public static ConcurrentDictionary<int, CraftingItemRecipe> GetAvailableRecipes(int craftType, int craftLevel)

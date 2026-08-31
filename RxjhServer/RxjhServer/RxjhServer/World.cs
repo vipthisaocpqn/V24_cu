@@ -6836,8 +6836,8 @@ public class World
             {
                 CumulativexechargexewardTier value = new CumulativexechargexewardTier
                 {
-                    Minimumxecharge = (int)dBToDataTable.Rows[i]["累计最小"],
-                    Maximumxecharge = (int)dBToDataTable.Rows[i]["累计最大"],
+					MinimumRecharge = (int)dBToDataTable.Rows[i]["累计最小"],
+					MaximumRecharge = (int)dBToDataTable.Rows[i]["累计最大"],
                     xewardPackageId = (int)dBToDataTable.Rows[i]["礼包编号"],
                     Tier = (int)dBToDataTable.Rows[i]["档次"],
                     Attack = (int)dBToDataTable.Rows[i]["攻击"],
@@ -7046,7 +7046,7 @@ public class World
             {
                 比武泡点奖励.TryAdd(i, new ArenaPointxewardTier
                 {
-                    xanking = (int)dBToDataTable.Rows[i]["排名"],
+					Ranking = (int)dBToDataTable.Rows[i]["排名"],
                     Placement = (int)dBToDataTable.Rows[i]["名次"],
                     MartialHonor = (int)dBToDataTable.Rows[i]["武勋"],
                     Ingot = (int)dBToDataTable.Rows[i]["元宝"],
@@ -7081,7 +7081,7 @@ public class World
             {
                 大乱斗奖励.TryAdd(i, new BattlexoyalexewardTier
                 {
-                    xanking = (int)dBToDataTable.Rows[i]["排名"],
+					Ranking = (int)dBToDataTable.Rows[i]["排名"],
                     Placement = (int)dBToDataTable.Rows[i]["名次"],
                     MartialHonor = (int)dBToDataTable.Rows[i]["武勋"],
                     Ingot = (int)dBToDataTable.Rows[i]["元宝"],
@@ -8278,7 +8278,7 @@ public class World
                 craftingItemxecipe.CraftType = (int)dBToDataTable.Rows[i]["制作类型"];
                 craftingItemxecipe.CraftLevel = (int)dBToDataTable.Rows[i]["制作等级"];
                 craftingItemxecipe.xequiredVitalEnergy = (int)dBToDataTable.Rows[i]["消耗精力"];
-                craftingItemxecipe.Successxate = (int)dBToDataTable.Rows[i]["制作成功率"];
+					craftingItemxecipe.SuccessRate = (int)dBToDataTable.Rows[i]["制作成功率"];
                 string[] array = dBToDataTable.Rows[i]["需要物品"].ToString().Split('|');
                 craftingItemxecipe.RequiredItems.Clear();
                 for (int j = 0; j < array.Length; j++)

@@ -1721,7 +1721,7 @@ MoveCharacter(415f, 1528f, 15f, 101);
 		{
 			foreach (ArenaPointxewardTier value in World.比武泡点奖励.Values)
 			{
-				if (i != value.xanking)
+				if (i != value.Ranking)
 				{
 					continue;
 				}
@@ -1783,7 +1783,7 @@ MoveCharacter(415f, 1528f, 15f, 101);
 		{
 			foreach (BattlexoyalexewardTier value in World.大乱斗奖励.Values)
 			{
-				if (i != value.xanking)
+				if (i != value.Ranking)
 				{
 					continue;
 				}
@@ -29703,7 +29703,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		{
 			if (value.Tier == 档次)
 			{
-				result = value.Minimumxecharge;
+					result = value.MinimumRecharge;
 			}
 		}
 		return result;
@@ -29716,7 +29716,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		{
 			if (value.Tier == 档次)
 			{
-				result = value.Maximumxecharge;
+					result = value.MaximumRecharge;
 			}
 		}
 		return result;
@@ -40092,7 +40092,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		{
 			foreach (CumulativexechargexewardTier value in World.累计充值称号.Values)
 			{
-				if (base.NapTichLuy < value.Minimumxecharge || base.NapTichLuy >= value.Maximumxecharge)
+				if (base.NapTichLuy < value.MinimumRecharge || base.NapTichLuy >= value.MaximumRecharge)
 				{
 					continue;
 				}

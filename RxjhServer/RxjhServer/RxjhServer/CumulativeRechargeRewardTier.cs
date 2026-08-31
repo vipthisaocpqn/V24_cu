@@ -25,7 +25,8 @@ public class CumulativexechargexewardTier
 
 	private string _loginMessage;
 
-	public int Minimumxecharge
+	// Nghiệp vụ: lưu ngưỡng nạp tối thiểu của gói thưởng.
+	public int MinimumRecharge
 	{
 		get
 		{
@@ -37,7 +38,11 @@ public class CumulativexechargexewardTier
 		}
 	}
 
-	public int Maximumxecharge
+	// wrapper tương thích cho tên ngưỡng nạp tối thiểu legacy.
+	public int Minimumxecharge { get => MinimumRecharge; set => MinimumRecharge = value; }
+
+	// Nghiệp vụ: lưu ngưỡng nạp tối đa của gói thưởng.
+	public int MaximumRecharge
 	{
 		get
 		{
@@ -48,6 +53,9 @@ public class CumulativexechargexewardTier
 			_maximumxecharge = value;
 		}
 	}
+
+	// wrapper tương thích cho tên ngưỡng nạp tối đa legacy.
+	public int Maximumxecharge { get => MaximumRecharge; set => MaximumRecharge = value; }
 
 	public int xewardPackageId
 	{

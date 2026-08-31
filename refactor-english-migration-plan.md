@@ -6913,6 +6913,12 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Preserved DB columns, packet offsets/lengths/payloads and all Chinese compatibility properties.
 - Verification: paired GS/LS `Debug|x86` builds passed with caller, overload and protected-surface audits.
 
+## Batch 2026-08-31: GS reward/ranking identifier canonicalization
+
+- Promoted ranking, recharge-threshold, required-vital-energy and crafting-success identifiers to correct English canonical names across four GS models.
+- Retained typo aliases as one-way compatibility wrappers and preserved SQL columns, reward behavior, packet layout and LS boundaries.
+- Verification: paired builds and full caller/wrapper/protected-surface audit passed.
+
 ## Batch 2026-08-31: guild/event model business comments
 
 - Documented 14 English canonical guild/event model members and their 14 Chinese compatibility accessors.

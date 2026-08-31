@@ -3587,6 +3587,7 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 - 2026-08-31: migrated 24 GS personal-mail caller references to English canonical properties; DB columns and packet layout unchanged. Paired builds passed.
 - 2026-08-31: ground-item add packet caller now uses English canonical bytes/coordinates; opcode 29184 and packet layout unchanged. Paired builds passed.
 - 2026-08-31: added Vietnamese business comments to 14 English guild/event members and explicit compatibility-wrapper comments to 14 legacy properties. Protected surfaces unchanged.
+- 2026-08-31: reward/ranking/crafting batch corrected typo identifiers with one-way compatibility aliases and migrated callers; DB, packet and LS contracts unchanged. Paired builds passed.
 - 2026-08-31: migrated mapped GS routing/mail callers to English canonical properties; preserved wrappers, command strings, packet layout and DB fields. Paired builds passed.
 - 2026-08-31: added 21 English canonical properties for GS server routing, personal mail and ground-item models; existing data fields and protected LS/GS contracts unchanged. Paired builds passed.
 - 2026-08-31: `HcItimesClass` composition-item batch canonicalized 18 properties with one-way compatibility wrappers; backing fields, bytes, SQL/schema, protocol and Lua unchanged. Paired builds passed.

@@ -19011,7 +19011,7 @@ public class PlayersBes : 气功属性
 			{
 				发包类.Write8(value.ItemId);
 				发包类.Write2(0);
-				发包类.Write2(value.Successxate);
+				发包类.Write2(value.SuccessRate);
 				发包类.Write2(0);
 				发包类.Write2(1);
 				发包类.Write2(value.xequiredVitalEnergy);

@@ -219,6 +219,12 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - LoginServer has no matching item-state contract, so no artificial LS API was introduced; cross-project audit confirmed the change is GS-local and does not alter the LS-GS boundary.
 - Verification: compiler, wrapper direction, collision and protected-surface audits passed; paired GS/LS `Debug|x86` builds passed.
 
+# Batch 2026-08-31: GS reward/ranking identifier canonicalization
+
+- Canonicalized reward/ranking identifiers across `BattleRoyaleRewardTier`, `ArenaPointRewardTier`, `CumulativeRechargeRewardTier` and `CraftingItemRecipe`, then migrated traced GS loaders and consumers.
+- Preserved legacy typo aliases as one-way `wrapper tương thích`; DB column names, reward formulas, packet field order and LoginServer contracts were unchanged.
+- Verification: caller/type/overload, recursion, collision, protected-surface and paired-build audits passed.
+
 # Batch 2026-08-31: guild/event model business comments
 
 - Added Vietnamese business comments above 14 English guild-war, guild-battle-record and guild-alliance model members.
