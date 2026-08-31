@@ -230,11 +230,10 @@ namespace loginServer
 				string encryptedText = Encoding.Default.GetString(commandPacket);
 				string commandText = new Class21().Decrypt(encryptedText);
 				string[] commandFields = commandText.Split('|');
-				string[] array = commandFields;
 				switch (commandFields[0])
 				{
 				case "KILLID":
-					World.KillList.Add(array[1], new KillClass
+					World.KillList.Add(commandFields[1], new KillClass
 					{
 						UserId = commandFields[1],
 						conn = 5,
@@ -381,10 +380,10 @@ namespace loginServer
 				case "获取服务器列表":
 				{
 					commandCode = 14;
-					_ = array[2];
+					_ = commandFields[2];
 					string requestedServerIp = commandFields[3];
-					_ = array[4];
-					_ = array[5];
+					_ = commandFields[4];
+					_ = commandFields[5];
 					bool serverFound = false;
 					ServerClass serverClass = new ServerClass();
 					foreach (ServerClass server in World.ServerList)
