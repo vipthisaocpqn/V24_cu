@@ -7443,3 +7443,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize socket logout diagnostic locals to English business names.
 - Audit offline guards, logout/dispose ordering, world cleanup and step values.
+
+## Batch 2026-08-31: GS NetState encryption and SendPacket locals
+
+- Normalize encryption-loop and SendPacket framing locals.
+- Audit XOR order, key indexing, markers, offsets, lengths, wrappers and callers.

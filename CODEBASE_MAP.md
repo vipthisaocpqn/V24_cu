@@ -779,3 +779,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed `HandleSocketLogout` locals to `disconnectStep`, `connectionNumber` and `connectionText`.
 - Preserved offline guards, logout/dispose ordering, world cleanup and diagnostic step values.
+
+# Batch 2026-08-31: GS NetState encryption and SendPacket locals
+
+- Renamed decryption state to `previousCipherByte`, `payloadIndex`, `cipherByte` and framing locals to `payloadBytes`, `framedPacket`.
+- Preserved XOR order, key indexing, marker bytes, offsets, lengths and send behavior.

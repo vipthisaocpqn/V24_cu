@@ -179,14 +179,14 @@ public class NetState : IDisposable
 	}
 
 	// Nghiệp vụ: giải mã dữ liệu packet nhận từ LoginServer hoặc client.
-	private void DecryptPacketPayload(ref byte[] buff)
+	private void DecryptPacketPayload(ref byte[] packetBuffer)
 	{
-		byte b = 0;
-		for (int i = 0; i < buff.Length - 7; i++)
+		byte previousCipherByte = 0;
+		for (int payloadIndex = 0; payloadIndex < packetBuffer.Length - 7; payloadIndex++)
 		{
-			byte b2 = buff[5 + i];
-			buff[5 + i] = (byte)(buff[5 + i] ^ g_cur_key[i % 8] ^ b);
-			b = b2;
+			byte cipherByte = packetBuffer[5 + payloadIndex];
+			packetBuffer[5 + payloadIndex] = (byte)(packetBuffer[5 + payloadIndex] ^ g_cur_key[payloadIndex % 8] ^ previousCipherByte);
+			previousCipherByte = cipherByte;
 		}
 	}
 
@@ -301,15 +301,15 @@ public class NetState : IDisposable
 	{
 		try
 		{
-			byte[] array = packet.ToArray2(operationId, worldId);
-			byte[] array2 = new byte[array.Length + 15];
-			array2[0] = 170;
-			array2[1] = 85;
-			Buffer.BlockCopy(BitConverter.GetBytes(array.Length + 9), 0, array2, 2, 2);
-			Buffer.BlockCopy(array, 0, array2, 4, array.Length);
-			array2[array2.Length - 2] = 85;
-			array2[array2.Length - 1] = 170;
-			Send(array2, array2.Length);
+			byte[] payloadBytes = packet.ToArray2(operationId, worldId);
+			byte[] framedPacket = new byte[payloadBytes.Length + 15];
+			framedPacket[0] = 170;
+			framedPacket[1] = 85;
+			Buffer.BlockCopy(BitConverter.GetBytes(payloadBytes.Length + 9), 0, framedPacket, 2, 2);
+			Buffer.BlockCopy(payloadBytes, 0, framedPacket, 4, payloadBytes.Length);
+			framedPacket[framedPacket.Length - 2] = 85;
+			framedPacket[framedPacket.Length - 1] = 170;
+			Send(framedPacket, framedPacket.Length);
 		}
 		catch (Exception)
 		{
