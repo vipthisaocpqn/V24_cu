@@ -6914,6 +6914,12 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Kept packet callbacks, opcodes, offsets, command strings and reflection-sensitive names unchanged.
 - Paired GS/LS `Debug|x86` builds passed; next selection moves to the next mapped GS business cluster.
 
+## Batch 2026-08-31: GS local item/recipe identifier normalization
+
+- Renamed more than 20 local Chinese identifiers to English in `Players.cs` and `SendItem.cs` for item insertion/checking, skill-book grants and recipe rewards.
+- Kept public Chinese compatibility wrappers, packet layout, protocol strings, SQL/schema and reflection-sensitive members unchanged.
+- Audit caught and fixed two stale recipe references; final paired `Debug|x86` builds passed.
+
 ## Batch 2026-08-31: GS personal-mail caller migration
 
 - Migrated 24 GS personal-mail caller references to the English canonical model properties.

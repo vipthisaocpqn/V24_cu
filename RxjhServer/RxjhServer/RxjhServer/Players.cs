@@ -4326,31 +4326,31 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	// Nghiệp vụ: thực hiện lõi thêm vật phẩm do script yêu cầu.
 	public void AddScriptItem(int itemId, int slot, int quantity)
 	{
-		int 物品ID = itemId; int 空位 = slot; int 数量 = quantity;
+		int scriptItemId = itemId; int inventorySlot = slot; int itemQuantity = quantity;
 		byte[] array = new byte[60];
-		if (World.Itme.TryGetValue(物品ID, out var value))
+		if (World.Itme.TryGetValue(scriptItemId, out var value))
 		{
 			Buffer.BlockCopy(BitConverter.GetBytes(value.FLD_MAGIC0), 0, array, 0, 4);
 			Buffer.BlockCopy(BitConverter.GetBytes(value.FLD_MAGIC1), 0, array, 4, 4);
 			Buffer.BlockCopy(BitConverter.GetBytes(value.FLD_MAGIC2), 0, array, 8, 4);
 			Buffer.BlockCopy(BitConverter.GetBytes(value.FLD_MAGIC3), 0, array, 12, 4);
 			Buffer.BlockCopy(BitConverter.GetBytes(value.FLD_MAGIC4), 0, array, 16, 4);
-			AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(物品ID), 空位, BitConverter.GetBytes(数量), array);
+			AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(scriptItemId), inventorySlot, BitConverter.GetBytes(itemQuantity), array);
 		}
 	}
 
 	// Nghiệp vụ: kiểm tra nhân vật có đủ số lượng vật phẩm yêu cầu.
 	public bool CheckItem(int itemId, int itemQuantity)
 	{
-		int 物品ID = itemId; int 物品数量 = itemQuantity;
+		int requestedItemId = itemId; int requestedQuantity = itemQuantity;
 		bool result = false;
-		if (World.Itme.TryGetValue(物品ID, out var value))
+		if (World.Itme.TryGetValue(requestedItemId, out var value))
 		{
 			if (value.FLD_QUESTITEM == 1)
 			{
 				for (int i = 0; i < VatPhamNhiemVu.Length; i++)
 				{
-					if (VatPhamNhiemVu[i].物品ID == 物品ID && VatPhamNhiemVu[i].物品数量 >= 物品数量)
+					if (VatPhamNhiemVu[i].物品ID == requestedItemId && VatPhamNhiemVu[i].物品数量 >= requestedQuantity)
 					{
 						result = true;
 					}
@@ -4358,16 +4358,16 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			else
 			{
-				switch (物品ID)
+				switch (requestedItemId)
 				{
 				case 909000001:
-					if (base.KinhNghiemNhanVat >= 物品数量)
+					if (base.KinhNghiemNhanVat >= requestedQuantity)
 					{
 						result = true;
 					}
 					break;
 				case 909000002:
-					if (base.Player_ExpErience >= 物品数量)
+					if (base.Player_ExpErience >= requestedQuantity)
 					{
 						result = true;
 					}
@@ -4377,9 +4377,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					LoaiVatPham[] array = TuiOTrangBi;
 					LoaiVatPham[] array2 = array;
 					LoaiVatPham[] array3 = array2;
-					foreach (LoaiVatPham 物品类2 in array3)
+					foreach (LoaiVatPham inventoryItem in array3)
 					{
-						if (物品类2.Get物品ID == 物品ID && 物品类2.Get物品数量 >= 物品数量)
+						if (inventoryItem.Get物品ID == requestedItemId && inventoryItem.Get物品数量 >= requestedQuantity)
 						{
 							result = true;
 						}
@@ -4387,13 +4387,13 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					break;
 				}
 				case 909000004:
-					if (base.Player_Money >= 物品数量)
+					if (base.Player_Money >= requestedQuantity)
 					{
 						result = true;
 					}
 					break;
 				case 909000005:
-					if (base.Player_WuXun >= 物品数量)
+					if (base.Player_WuXun >= requestedQuantity)
 					{
 						result = true;
 					}
@@ -4412,7 +4412,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	// Nghiệp vụ: tạo và cấp sách kỹ năng chuyển chức lần sáu.
 	public void SendSixthTurnSkillBook(int slot)
 	{
-		int 空位 = slot;
+		int inventorySlot = slot;
 		byte[] bytes = BitConverter.GetBytes(xxjhClass.GetDBItmeId());
 		int value = 0;
 		switch (base.Player_Job)
@@ -4469,7 +4469,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	// Nghiệp vụ: tạo và cấp sách kỹ năng chuyển chức lần bảy.
 	public void SendSeventhTurnSkillBook(int slot)
 	{
-		int 空位 = slot;
+		int inventorySlot = slot;
 		byte[] bytes = BitConverter.GetBytes(xxjhClass.GetDBItmeId());
 		int value = 0;
 		switch (base.Player_Job)
@@ -4511,7 +4511,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			value = 1000001286;
 			break;
 		}
-		AddItem(bytes, BitConverter.GetBytes(value), 空位, BitConverter.GetBytes(1), new byte[60]);
+			AddItem(bytes, BitConverter.GetBytes(value), inventorySlot, BitConverter.GetBytes(1), new byte[60]);
 	}
 
 	// Nghiệp vụ: gửi sách kỹ năng chuyển chức lần tám tới nhân vật.
@@ -4521,7 +4521,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	// Nghiệp vụ: tạo và cấp sách kỹ năng chuyển chức lần tám.
 	public void SendEighthTurnSkillBook(int slot)
 	{
-		int 空位 = slot;
+		int inventorySlot = slot;
 		byte[] bytes = BitConverter.GetBytes(xxjhClass.GetDBItmeId());
 		int value = 0;
 		switch (base.Player_Job)
@@ -4566,7 +4566,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			value = 1000001287;
 			break;
 		}
-		AddItem(bytes, BitConverter.GetBytes(value), 空位, BitConverter.GetBytes(1), new byte[60]);
+			AddItem(bytes, BitConverter.GetBytes(value), inventorySlot, BitConverter.GetBytes(1), new byte[60]);
 	}
 
 	// Nghiệp vụ: gửi sách kỹ năng chuyển chức lần chín tới nhân vật.
@@ -10437,7 +10437,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	// Tạo vật phẩm chế tạo thành công và ghi vào ô trống trong hành trang.
 	public void CreateCraftedItem(CraftingItemRecipe item, int emptySlot)
 	{
-		CraftingItemRecipe 物品 = item; int 空位 = emptySlot;
+		CraftingItemRecipe recipe = item; int inventorySlot = emptySlot;
 		try
 		{
 			byte[] bytes = BitConverter.GetBytes(xxjhClass.GetDBItmeId());
@@ -10453,12 +10453,12 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				num2 = 1;
 			}
 			Buffer.BlockCopy(BitConverter.GetBytes(num2), 0, array, 52, 2);
-			AddItem(bytes, BitConverter.GetBytes(物品.ItemId), 空位, BitConverter.GetBytes(1), array);
+			AddItem(bytes, BitConverter.GetBytes(recipe.ItemId), inventorySlot, BitConverter.GetBytes(1), array);
 			if (num2 != 0)
 			{
-				SendEnhancementNews(base.UserName, num2, BitConverter.GetBytes(物品.ItemId), base.Player_Zx, 4);
+				SendEnhancementNews(base.UserName, num2, BitConverter.GetBytes(recipe.ItemId), base.Player_Zx, 4);
 			}
-			Form1.WriteLine(5, "制作物品[" + base.Userid + "][" + base.UserName + "]物品名[" + 物品.ItemName + "]全局ID=[" + BitConverter.ToInt32(bytes, 0) + "]LV[" + num2 + "]");
+			Form1.WriteLine(5, "制作物品[" + base.Userid + "][" + base.UserName + "]物品名[" + recipe.ItemName + "]全局ID=[" + BitConverter.ToInt32(bytes, 0) + "]LV[" + num2 + "]");
 		}
 		catch (Exception ex)
 		{

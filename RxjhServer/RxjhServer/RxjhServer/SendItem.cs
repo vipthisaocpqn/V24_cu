@@ -421,19 +421,19 @@ public class SendItem : Form
 				return;
 			}
 			int num2 = int.Parse(textBox13.Text);
-			int 数量 = int.Parse(textBox1.Text);
-			int 物品属性 = int.Parse(textBox6.Text);
-			int 物品属性2 = int.Parse(textBox7.Text);
-			int 物品属性3 = int.Parse(textBox8.Text);
-			int 物品属性4 = int.Parse(textBox9.Text);
-			int 物品属性5 = int.Parse(textBox10.Text);
-			Player.AddItemWithAttributes(num2, num, 数量, 物品属性, 物品属性2, 物品属性3, 物品属性4, 物品属性5, 0, 0, 0, 0, 0);
+			int itemQuantity = int.Parse(textBox1.Text);
+			int itemAttribute0 = int.Parse(textBox6.Text);
+			int itemAttribute1 = int.Parse(textBox7.Text);
+			int itemAttribute2 = int.Parse(textBox8.Text);
+			int itemAttribute3 = int.Parse(textBox9.Text);
+			int itemAttribute4 = int.Parse(textBox10.Text);
+			Player.AddItemWithAttributes(num2, num, itemQuantity, itemAttribute0, itemAttribute1, itemAttribute2, itemAttribute3, itemAttribute4, 0, 0, 0, 0, 0);
 			if (checkBox1.Checked && textBox15.Text != "")
 			{
 				string text = "恭喜[" + Player.UserName + "]从[" + 坐标Class.getmapname(Player.NhanVatToaDo_BanDo) + "]的[" + FLD_Name + "]身上获得了[" + textBox15.Text + "]";
 				World.conn.SendText("刷怪掉宝|" + int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[0]) + "|" + text + "|" + World.IDMayChu);
 			}
-			xxjhClass.RecordItemEvolution(Player.Userid, Player.UserName, num2, "GS内置工具1", 数量, (int)xxjhClass.GetDBItmeId(), ItmeClass.GetItemName(num2), World.MaPhanKhu);
+			xxjhClass.RecordItemEvolution(Player.Userid, Player.UserName, num2, "GS内置工具1", itemQuantity, (int)xxjhClass.GetDBItmeId(), ItmeClass.GetItemName(num2), World.MaPhanKhu);
 			MessageBox.Show("发送成功，人物:" + Player.UserName + " 物品: " + listBox3.SelectedItem);
 		}
 		else

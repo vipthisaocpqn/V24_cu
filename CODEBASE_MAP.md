@@ -296,3 +296,9 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - All are compatibility/delegate surfaces over English implementations; no independent Chinese implementation or internal typo caller remains in this scope.
 - Packet callbacks, opcodes, offsets, command strings and reflection-sensitive names remain protected.
 - Verification: paired GS/LS `Debug|x86` builds passed.
+
+# Batch 2026-08-31: GS local item/recipe identifier normalization
+
+- Renamed more than 20 Chinese local identifiers to English in `Players.cs` and `SendItem.cs` across item insertion, inventory checks, skill-book grants and recipe reward handling.
+- Public methods, legacy wrappers, packet bytes/offsets, SQL/schema, command strings and protected fields were unchanged.
+- Verification: caller/scope audit passed; paired GS/LS `Debug|x86` builds passed.

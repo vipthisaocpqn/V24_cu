@@ -3597,3 +3597,5 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 - 2026-08-31: `LoaiVatPham` item-state batch added seven English canonical properties with marked compatibility accessors; protected byte, SQL, protocol and Lua surfaces unchanged. Paired builds passed.
 
 2026-08-31: audited 22 LoginServer session/protocol Chinese entry points; all are one-way compatibility delegates over English implementations. Packet/reflection protected names unchanged; paired GS/LS Debug|x86 passed.
+
+2026-08-31: renamed 20+ GS local item/recipe identifiers to English in `Players.cs` and `SendItem.cs`; public wrappers, packet/SQL/protocol protected surfaces unchanged. Paired GS/LS Debug|x86 passed.
