@@ -1191,3 +1191,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed 20+ internal state, callback and parsing identifiers across `AtServerConnect`, `ATSockClient` and `BbcServer`.
 - Preserved public callback wrappers, socket behavior, command strings and wire protocol.
+
+# Batch 2026-08-31: GS drop API parameter normalization
+
+- Normalized abbreviated internal parameters in `DropClass` methods to English semantic names.
+- Preserved method names, overloads, public FLD mapping, Chinese wrappers and drop behavior.

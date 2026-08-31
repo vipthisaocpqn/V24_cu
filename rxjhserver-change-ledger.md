@@ -3786,3 +3786,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: refactored 20+ GS EventClass lifecycle identifiers; preserved faction-event methods, Chinese wrappers, timer subscriptions and gameplay data; paired build passed.
 2026-08-31: refactored 25 private DropClass/BbdServer identifiers; preserved FLD DB mapping, socket lifecycle and protected protocol surfaces; paired build passed.
 2026-08-31: refactored 20+ LoginServer connection worker identifiers; preserved callbacks, socket lifecycle and wire protocol; paired build passed.
+2026-08-31: normalized GS DropClass internal method parameters; preserved overloads, wrappers, FLD mapping and drop behavior; paired build passed.

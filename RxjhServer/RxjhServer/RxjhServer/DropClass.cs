@@ -350,14 +350,14 @@ public class DropClass
 		}
 	}
 
-	public static DropClass GetkpDrop(int leve)
+	public static DropClass GetkpDrop(int level)
 	{
 		List<DropClass> list = new List<DropClass>();
 		new List<DropClass>();
 		int num = xNG.Next(1, 8000);
 		foreach (DropClass item in World.BossDrop)
 		{
-			if (item.FLD_PP != 0 && item.FLD_PP != 0 && item.FLD_LEVEL1 <= leve && item.FLD_LEVEL2 >= leve && item.FLD_PP + World.TyLexoiDo / 6 >= num)
+			if (item.FLD_PP != 0 && item.FLD_PP != 0 && item.FLD_LEVEL1 <= level && item.FLD_LEVEL2 >= level && item.FLD_PP + World.TyLexoiDo / 6 >= num)
 			{
 				list.Add(item);
 			}
@@ -469,7 +469,7 @@ public class DropClass
 		return null;
 	}
 
-	public static List<DropClass> GetBossDrop(Players play, int leve, int MID, int NID)
+	public static List<DropClass> GetBossDrop(Players player, int level, int mapIdInput, int monsterIdInput)
 	{
 		try
 		{
@@ -478,13 +478,13 @@ public class DropClass
 			int num = 0;
 			foreach (DropClass item in World.BossDrop)
 			{
-				if ((item.MAPID != 0 && MID != item.MAPID) || (item.NPCPID != 0 && NID != item.NPCPID) || item.FLD_PP == 0 || item.FLD_LEVEL1 > leve || item.FLD_LEVEL2 < leve)
+				if ((item.MAPID != 0 && mapIdInput != item.MAPID) || (item.NPCPID != 0 && monsterIdInput != item.NPCPID) || item.FLD_PP == 0 || item.FLD_LEVEL1 > level || item.FLD_LEVEL2 < level)
 				{
 					continue;
 				}
 				if (item.MemberDropEnabled == 1)
 				{
-					if (play.HasGoldTalisman())
+					if (player.HasGoldTalisman())
 					{
 						list.Add(item);
 						num += item.FLD_PP;
@@ -492,7 +492,7 @@ public class DropClass
 				}
 				else if (item.MemberDropEnabled == 2)
 				{
-					if (play.FLD_VIP == 1)
+					if (player.FLD_VIP == 1)
 					{
 						list.Add(item);
 						num += item.FLD_PP;
@@ -527,12 +527,12 @@ public class DropClass
 		}
 		catch (Exception ex)
 		{
-			Form1.WriteLine(1, "BOSS掉落出错leve[" + leve + "]" + ex.Message);
+			Form1.WriteLine(1, "BOSS掉落出错level[" + level + "]" + ex.Message);
 			return null;
 		}
 	}
 
-	public static List<DropClass> GetGSDrop(Players play, int leve, int MID, int NID, int num)
+	public static List<DropClass> GetGSDrop(Players player, int level, int mapIdInput, int monsterIdInput, int num)
 	{
 		try
 		{
@@ -541,13 +541,13 @@ public class DropClass
 			Random random = new Random(DateTime.Now.Millisecond);
 			foreach (DropClass drop_G in World.Drop_GS)
 			{
-				if ((drop_G.MAPID != 0 && MID != drop_G.MAPID) || (drop_G.NPCPID != 0 && NID != drop_G.NPCPID) || drop_G.FLD_PP == 0 || drop_G.FLD_LEVEL1 > leve || drop_G.FLD_LEVEL2 < leve)
+				if ((drop_G.MAPID != 0 && mapIdInput != drop_G.MAPID) || (drop_G.NPCPID != 0 && monsterIdInput != drop_G.NPCPID) || drop_G.FLD_PP == 0 || drop_G.FLD_LEVEL1 > level || drop_G.FLD_LEVEL2 < level)
 				{
 					continue;
 				}
 				if (drop_G.MemberDropEnabled == 1)
 				{
-					if (play.HasGoldTalisman())
+					if (player.HasGoldTalisman())
 					{
 						list.Add(drop_G);
 						num += drop_G.FLD_PP;
@@ -555,7 +555,7 @@ public class DropClass
 				}
 				else if (drop_G.MemberDropEnabled == 2)
 				{
-					if (play.FLD_VIP == 1)
+					if (player.FLD_VIP == 1)
 					{
 						list.Add(drop_G);
 						num += drop_G.FLD_PP;
@@ -587,12 +587,12 @@ public class DropClass
 		}
 		catch (Exception ex)
 		{
-			Form1.WriteLine(1, "高手怪掉落出错leve[" + leve + "]" + ex.Message);
+			Form1.WriteLine(1, "高手怪掉落出错level[" + level + "]" + ex.Message);
 			return null;
 		}
 	}
 
-	public static DropClass GetDrop(Players play, int leve, int MID, int NID)
+	public static DropClass GetDrop(Players player, int level, int mapIdInput, int monsterIdInput)
 	{
 		try
 		{
@@ -600,13 +600,13 @@ public class DropClass
 			int num = 0;
 			foreach (DropClass item in World.Drop)
 			{
-				if ((item.MAPID != 0 && MID != item.MAPID) || (item.NPCPID != 0 && NID != item.NPCPID) || item.FLD_PP == 0 || item.FLD_LEVEL1 > leve || item.FLD_LEVEL2 < leve)
+				if ((item.MAPID != 0 && mapIdInput != item.MAPID) || (item.NPCPID != 0 && monsterIdInput != item.NPCPID) || item.FLD_PP == 0 || item.FLD_LEVEL1 > level || item.FLD_LEVEL2 < level)
 				{
 					continue;
 				}
 				if (item.MemberDropEnabled == 1)
 				{
-					if (play.HasGoldTalisman())
+					if (player.HasGoldTalisman())
 					{
 						list.Add(item);
 						num += item.FLD_PP;
@@ -614,7 +614,7 @@ public class DropClass
 				}
 				else if (item.MemberDropEnabled == 2)
 				{
-					if (play.FLD_VIP == 1)
+					if (player.FLD_VIP == 1)
 					{
 						list.Add(item);
 						num += item.FLD_PP;
@@ -655,7 +655,7 @@ public class DropClass
 		}
 		catch (Exception ex)
 		{
-			Form1.WriteLine(1, "普通怪掉落出错leve[" + leve + "]" + ex.Message);
+			Form1.WriteLine(1, "普通怪掉落出错level[" + level + "]" + ex.Message);
 			return null;
 		}
 	}
