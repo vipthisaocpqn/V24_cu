@@ -3502,6 +3502,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 2026-08-31: migrated 20+ internal `HcItimesClass` nested attribute calculation accesses to English canonical properties; paired GS/LS Debug|x86 builds passed.
 2026-08-31: migrated `Itimesx.ParseAttributeStage` internal parser state to English canonical names; substring branches and encoded output preserved, paired builds passed.
 2026-08-31: added 20 commented English accessors over GS abnormal-status state fields in four models; timer/status behavior preserved, paired builds passed.
+2026-08-31: migrated 20+ guild-war applicant collection callers to `ApplicantCharacters` across GS guild-war processors; GS/LS Debug|x86 passed.
 
 - Đối chiếu 22 entry point Chinese trong `Player`, `playerS` và `ATPlayerHandler`.
 - Xác nhận toàn bộ là wrapper/delegate tương thích gọi vào implementation English; không còn implementation Chinese độc lập trong phạm vi này.

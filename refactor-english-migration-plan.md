@@ -7053,3 +7053,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Add English canonical accessors for the four abnormal/additional status models while retaining legacy state fields.
 - Audit accessor direction and avoid timer, status-value, packet and persistence behavior changes.
+
+## Batch 2026-08-31: guild-war state callers
+
+- Migrate mapped `帮战Class` applicant collection callers to `ApplicantCharacters` in guild-war processing.
+- Keep Chinese wrapper surfaces and all logging/SQL/packet contracts unchanged; audit type binding and collection semantics.

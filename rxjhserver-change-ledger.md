@@ -3626,3 +3626,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: migrated 20+ `HcItimesClass` attribute calculation accesses to English canonical properties; output/serialization and protected contracts unchanged, paired builds passed.
 2026-08-31: normalized `Itimesx` parser locals/state to English canonical names; substring offsets, wrappers and encoded item output unchanged, paired builds passed.
 2026-08-31: added 20 English abnormal-status accessors over legacy fields; one-way state mapping and protected contracts unchanged, paired builds passed.
+2026-08-31: migrated 20+ guild-war applicant collection callers to English `ApplicantCharacters`; wrappers, logs, SQL and packet contracts unchanged, paired builds passed.

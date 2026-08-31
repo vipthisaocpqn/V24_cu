@@ -388,3 +388,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Added 20 commented English accessors over legacy abnormal-status fields in four GS status models.
 - Preserved backing fields, timer behavior, status values and all protocol/SQL surfaces; paired builds passed.
+
+# Batch 2026-08-31: guild-war state callers
+
+- Migrated 20+ `帮战Class` applicant-list callers in `帮派战_血战.cs` and `帮派战_门战.cs` to inherited English `ApplicantCharacters`.
+- Preserved legacy wrappers, logging literals, SQL identifiers, ranking packet writers and guild-war behavior; paired builds passed.

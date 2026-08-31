@@ -101,7 +101,7 @@ public class 帮派战_血战
 			_battleStartTimer.Elapsed += HandleBloodGuildWarTimer;
 			_battleStartTimer.Enabled = true;
 			_battleStartTimer.AutoReset = true;
-			using (new Lock(帮战主方.申请人物列表, "帮战客方.申请人物列表"))
+			using (new Lock(帮战主方.ApplicantCharacters, "帮战客方.申请人物列表"))
 			{
 				foreach (Players value3 in 帮战主方.申请人物列表.Values)
 				{
@@ -133,7 +133,7 @@ public class 帮派战_血战
 			int num2 = 0;
 			using (new Lock(帮战主方.申请人物列表, "帮战客方.申请人物列表"))
 			{
-				foreach (Players value in 帮战主方.申请人物列表.Values)
+				foreach (Players value in 帮战主方.ApplicantCharacters.Values)
 				{
 					if (value.关起来 == 1)
 					{
@@ -142,9 +142,9 @@ public class 帮派战_血战
 					value.UpdateGuildWarScore(主方分数, 客方分数);
 				}
 			}
-			using (new Lock(帮战客方.申请人物列表, "帮战客方.申请人物列表"))
+			using (new Lock(帮战客方.ApplicantCharacters, "帮战客方.申请人物列表"))
 			{
-				foreach (Players value2 in 帮战客方.申请人物列表.Values)
+				foreach (Players value2 in 帮战客方.ApplicantCharacters.Values)
 				{
 					if (value2.关起来 == 1)
 					{
@@ -183,7 +183,7 @@ public class 帮派战_血战
 		{
 			if (主方分数 > 客方分数)
 			{
-				using (new Lock(帮战主方.申请人物列表, "帮战客方.申请人物列表"))
+				using (new Lock(帮战主方.ApplicantCharacters, "帮战客方.申请人物列表"))
 				{
 					foreach (Players value in 帮战主方.申请人物列表.Values)
 					{
@@ -231,7 +231,7 @@ public class 帮派战_血战
 			{
 				using (new Lock(帮战主方.申请人物列表, "帮战客方.申请人物列表"))
 				{
-					foreach (Players value3 in 帮战主方.申请人物列表.Values)
+					foreach (Players value3 in 帮战主方.ApplicantCharacters.Values)
 					{
 						if (value3.CapDo_NhanVat_TrongBangHoi == 6)
 						{
@@ -249,9 +249,9 @@ public class 帮派战_血战
 					value3.MoveCharacter(0f, 0f, 15f, 1201);
 					}
 				}
-				using (new Lock(帮战客方.申请人物列表, "帮战客方.申请人物列表"))
+				using (new Lock(帮战客方.ApplicantCharacters, "帮战客方.申请人物列表"))
 				{
-					foreach (Players value4 in 帮战客方.申请人物列表.Values)
+					foreach (Players value4 in 帮战客方.ApplicantCharacters.Values)
 					{
 						if (value4.CapDo_NhanVat_TrongBangHoi == 6)
 						{
@@ -275,9 +275,9 @@ public class 帮派战_血战
 			}
 			else if (客方分数 == 主方分数)
 			{
-				using (new Lock(帮战主方.申请人物列表, "帮战客方.申请人物列表"))
+				using (new Lock(帮战主方.ApplicantCharacters, "帮战客方.申请人物列表"))
 				{
-					foreach (Players value5 in 帮战主方.申请人物列表.Values)
+					foreach (Players value5 in 帮战主方.ApplicantCharacters.Values)
 					{
 						if (value5.CapDo_NhanVat_TrongBangHoi == 6)
 						{
@@ -298,9 +298,9 @@ public class 帮派战_血战
 					value5.MoveCharacter(0f, 0f, 15f, 1201);
 					}
 				}
-				using (new Lock(帮战客方.申请人物列表, "帮战客方.申请人物列表"))
+				using (new Lock(帮战客方.ApplicantCharacters, "帮战客方.申请人物列表"))
 				{
-					foreach (Players value6 in 帮战客方.申请人物列表.Values)
+					foreach (Players value6 in 帮战客方.ApplicantCharacters.Values)
 					{
 						if (value6.CapDo_NhanVat_TrongBangHoi == 6)
 						{
