@@ -7358,3 +7358,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize async callback parameter naming.
 - Audit delegate types, socket completion and native transport behavior.
+
+## Batch 2026-08-31: LoginServer encrypted command context
+
+- Normalize raw decoded command-text naming before decrypt.
+- Audit decrypt input, field splitting, command mapping and errors.

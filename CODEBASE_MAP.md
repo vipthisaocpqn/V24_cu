@@ -694,3 +694,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed private/connect-send callback parameters from `ar` to `asyncResult`.
 - Preserved callback delegate types, socket completion behavior and native transport contract; paired builds passed.
+
+# Batch 2026-08-31: LoginServer encrypted command context
+
+- Renamed the raw decoded command text local from `@string` to `encryptedText`.
+- Preserved decrypt input, field splitting, command mapping and error behavior; paired builds passed.

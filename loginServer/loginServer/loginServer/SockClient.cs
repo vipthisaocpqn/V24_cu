@@ -227,8 +227,8 @@ namespace loginServer
 			int num = 0;
 			try
 			{
-				string @string = Encoding.Default.GetString(data);
-				string commandText = new Class21().Decrypt(@string);
+				string encryptedText = Encoding.Default.GetString(data);
+				string commandText = new Class21().Decrypt(encryptedText);
 				string[] array = commandText.Split('|');
 				switch (array[0])
 				{
