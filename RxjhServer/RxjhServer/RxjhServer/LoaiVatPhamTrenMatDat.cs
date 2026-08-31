@@ -69,173 +69,47 @@ public class LoaiVatPhamTrenMatDat : IDisposable
 	// Nghiệp vụ: lưu tên vật phẩm hiển thị khi nhặt.
 	public string ItemName { get => int_4; set => int_4 = value; }
 
-	public DateTime time
-	{
-		get
-		{
-			return _time;
-		}
-		set
-		{
-			_time = value;
-		}
-	}
+	// wrapper tương thích cho API legacy đọc/ghi thời điểm vật phẩm rơi.
+	public DateTime time { get => DropTime; set => DropTime = value; }
 
-	public LoaiVatPham 物品
-	{
-		get
-		{
-			return _groundItem;
-		}
-		set
-		{
-			_groundItem = value;
-		}
-	}
+	// wrapper tương thích cho API legacy đọc/ghi vật phẩm mặt đất.
+	public LoaiVatPham 物品 { get => GroundItem; set => GroundItem = value; }
 
-	public byte[] 物品_byte
-	{
-		get
-		{
-			return _groundItemBytes;
-		}
-		set
-		{
-			_groundItemBytes = value;
-		}
-	}
+	// wrapper tương thích cho API legacy đọc/ghi bytes vật phẩm mặt đất.
+	public byte[] 物品_byte { get => GroundItemBytes; set => GroundItemBytes = value; }
 
-	public float xxjh_X
-	{
-		get
-		{
-			return _xxjh_X;
-		}
-		set
-		{
-			_xxjh_X = value;
-		}
-	}
+	// wrapper tương thích cho API legacy đọc/ghi tọa độ X.
+	public float xxjh_X { get => DropX; set => DropX = value; }
 
-	public float xxjh_Y
-	{
-		get
-		{
-			return _xxjh_Y;
-		}
-		set
-		{
-			_xxjh_Y = value;
-		}
-	}
+	// wrapper tương thích cho API legacy đọc/ghi tọa độ Y.
+	public float xxjh_Y { get => DropY; set => DropY = value; }
 
-	public float xxjh_Z
-	{
-		get
-		{
-			return _xxjh_Z;
-		}
-		set
-		{
-			_xxjh_Z = value;
-		}
-	}
+	// wrapper tương thích cho API legacy đọc/ghi tọa độ Z.
+	public float xxjh_Z { get => DropZ; set => DropZ = value; }
 
-	public int xxjh_Map
-	{
-		get
-		{
-			return _xxjh_Map;
-		}
-		set
-		{
-			_xxjh_Map = value;
-		}
-	}
+	// wrapper tương thích cho API legacy đọc/ghi mã bản đồ.
+	public int xxjh_Map { get => DropMapId; set => DropMapId = value; }
 
-	public Players 物品优先权
-	{
-		get
-		{
-			return _itemPriorityPlayer;
-		}
-		set
-		{
-			_itemPriorityPlayer = value;
-		}
-	}
+	// wrapper tương thích cho API legacy đọc/ghi nhân vật ưu tiên nhặt.
+	public Players 物品优先权 { get => PriorityPlayer; set => PriorityPlayer = value; }
 
-	public int 物品来源
-	{
-		get
-		{
-			return _itemSource;
-		}
-		set
-		{
-			_itemSource = value;
-		}
-	}
+	// wrapper tương thích cho API legacy đọc/ghi nguồn vật phẩm.
+	public int 物品来源 { get => ItemSource; set => ItemSource = value; }
 
-	public int 怪物PID
-	{
-		get
-		{
-			return int_1;
-		}
-		set
-		{
-			int_1 = value;
-		}
-	}
+	// wrapper tương thích cho API legacy đọc/ghi mã quái vật nguồn.
+	public int 怪物PID { get => MonsterId; set => MonsterId = value; }
 
-	public int 是否BOSS
-	{
-		get
-		{
-			return _isBoss;
-		}
-		set
-		{
-			_isBoss = value;
-		}
-	}
+	// wrapper tương thích cho API legacy đọc/ghi cờ Boss.
+	public int 是否BOSS { get => IsBoss; set => IsBoss = value; }
 
-	public int 开启公告
-	{
-		get
-		{
-			return int_2;
-		}
-		set
-		{
-			int_2 = value;
-		}
-	}
+	// wrapper tương thích cho API legacy đọc/ghi cờ thông báo.
+	public int 开启公告 { get => AnnouncementEnabled; set => AnnouncementEnabled = value; }
 
-	public string 怪物名字
-	{
-		get
-		{
-			return int_3;
-		}
-		set
-		{
-			int_3 = value;
-		}
-	}
+	// wrapper tương thích cho API legacy đọc/ghi tên quái vật.
+	public string 怪物名字 { get => MonsterName; set => MonsterName = value; }
 
-	public string 物品名字
-	{
-		get
-		{
-			return int_4;
-		}
-		set
-		{
-			int_4 = value;
-		}
-	}
+	// wrapper tương thích cho API legacy đọc/ghi tên vật phẩm.
+	public string 物品名字 { get => ItemName; set => ItemName = value; }
 
 	public void Dispose()
 	{

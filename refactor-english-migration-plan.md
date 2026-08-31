@@ -6888,6 +6888,12 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Cleanup tiếp theo: nối 10 English facade Players trực tiếp vào English core, không thay đổi contract.
 - Party batch started: seven `组队Class` implementations moved to English core with preserved Chinese compatibility wrappers; expand with matching event helpers before batch close.
 
+## Follow-up 2026-08-31: ground-item compatibility wrappers
+
+- Completed the ground-item model follow-up by routing all 13 Chinese legacy properties one-way to their English canonical properties.
+- Preserved coordinate, map, owner, source, Boss, announcement, naming and raw-byte behavior; no packet, SQL/schema, Lua, reflection or LS contract changed.
+- Verification: wrapper/collision/compiler audit passed and both projects built `Debug|x86` successfully.
+
 ## Batch 2026-08-31: GS routing, mail and ground-item model properties
 
 - Added 21 English canonical properties across the GS server-list, personal-mail and ground-item models.

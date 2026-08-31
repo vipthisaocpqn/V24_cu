@@ -219,6 +219,12 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - LoginServer has no matching item-state contract, so no artificial LS API was introduced; cross-project audit confirmed the change is GS-local and does not alter the LS-GS boundary.
 - Verification: compiler, wrapper direction, collision and protected-surface audits passed; paired GS/LS `Debug|x86` builds passed.
 
+# Follow-up 2026-08-31: ground-item compatibility wrappers
+
+- Converted the 13 legacy ground-item properties in `LoaiVatPhamTrenMatDat` to explicit one-way `wrapper tương thích` accessors over the English canonical properties.
+- Preserved all coordinate values, map IDs, owner/source/Boss flags, names, raw bytes and packet consumers.
+- Verification: wrapper direction, recursion/collision and compiler audits passed; paired GS/LS `Debug|x86` builds passed.
+
 # Batch 2026-08-31: GS routing, mail and ground-item model properties
 
 - Added 21 documented English canonical properties across `ServerList`, `LoaiThuCaNhan` and `LoaiVatPhamTrenMatDat` for server routing, personal mail and ground-drop state.
