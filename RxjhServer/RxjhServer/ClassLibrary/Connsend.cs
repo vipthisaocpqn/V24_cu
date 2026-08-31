@@ -7,10 +7,10 @@ namespace ClassLibrary;
 
 public class Connsend
 {
-	public static bool Send(string sql, string 服务器名, string 玩家IP, string QQ)
+	public static bool Send(string sql, string serverName, string playerIp, string qq)
 	{
-		string text = 玩家IP;
-		if (玩家IP == 服务器名)
+		string text = playerIp;
+		if (playerIp == serverName)
 		{
 			IPHostEntry hostEntry = Dns.GetHostEntry(Dns.GetHostName());
 			IPAddress[] addressList = hostEntry.AddressList;
@@ -21,26 +21,26 @@ public class Connsend
 			}
 		}
 		MailMessage mailMessage = new MailMessage();
-		if (玩家IP == "杀人传书")
+		if (playerIp == "杀人传书")
 		{
-			mailMessage.To.Add(QQ);
+			mailMessage.To.Add(qq);
 		}
-		else if (玩家IP == "异地登陆")
+		else if (playerIp == "异地登陆")
 		{
-			mailMessage.To.Add(QQ);
+			mailMessage.To.Add(qq);
 		}
 		else
 		{
 			mailMessage.To.Add("anqi@foxmail.com");
 		}
 		mailMessage.From = new MailAddress("long@foxmail.com ", World.TenMayChu);
-		mailMessage.Subject = 服务器名;
+		mailMessage.Subject = serverName;
 		mailMessage.SubjectEncoding = Encoding.UTF8;
-		if (玩家IP == "杀人传书")
+		if (playerIp == "杀人传书")
 		{
 			mailMessage.Body = "杀手信息:" + sql;
 		}
-		else if (玩家IP == "异地登陆")
+		else if (playerIp == "异地登陆")
 		{
 			mailMessage.Body = "异地登陆:" + sql;
 		}

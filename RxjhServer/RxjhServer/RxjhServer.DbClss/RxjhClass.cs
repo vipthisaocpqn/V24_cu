@@ -375,7 +375,7 @@ public class xxjhClass
 
 	// Lấy danh sách tài khoản offline thuộc mã giới thiệu được chỉ định.
 	// wrapper tương thích cho API Chinese lưu dữ liệu tiền tệ tài khoản.
-	public static void 保存元宝数据(string Userid, int rxpiont, int rxpiontx, int zjf, int SPxEADEx_LEVEL, string 名字) => SaveAccountCurrencyData(Userid, rxpiont, rxpiontx, zjf, SPxEADEx_LEVEL, 名字);
+	public static void 保存元宝数据(string userId, int currencyAmount, int bonusAmount, int referralScore, int spreaderLevel, string accountName) => SaveAccountCurrencyData(userId, currencyAmount, bonusAmount, referralScore, spreaderLevel, accountName);
 
 	// Lấy danh sách tài khoản offline thuộc mã giới thiệu được chỉ định.
 	public static DataTable GetOfflineAccounts(string strSpId)
@@ -467,7 +467,7 @@ public class xxjhClass
 	}
 
 	// wrapper tương thích cho API Chinese ghi lịch sử cửa hàng.
-	public static void 商店记录(string UserId, string UserName, int 物品ID, string 物品名, string 类型, int 数量, long 单价, int MAGIC0, int MAGIC1, int MAGIC2, int MAGIC3, int MAGIC4, long 全局ID, string 分区) => RecordStoreTransaction(UserId, UserName, 物品ID, 物品名, 类型, 数量, 单价, MAGIC0, MAGIC1, MAGIC2, MAGIC3, MAGIC4, 全局ID, 分区);
+	public static void 商店记录(string userId, string userName, int itemId, string itemName, string transactionType, int quantity, long unitPrice, int magic0, int magic1, int magic2, int magic3, int magic4, long globalItemId, string regionId) => RecordStoreTransaction(userId, userName, itemId, itemName, transactionType, quantity, unitPrice, magic0, magic1, magic2, magic3, magic4, globalItemId, regionId);
 
 	// Ghi lịch sử thay đổi vật phẩm trong kho của nhân vật vào GameLog.
 	public static void RecordWarehouseTransaction(string userId, string userName, int itemId, string itemName, string transactionType, int quantity, long unitPrice, int magic0, int magic1, int magic2, int magic3, int magic4, long globalItemId, string regionId)
@@ -503,7 +503,7 @@ public class xxjhClass
 	}
 
 	// wrapper tương thích cho API Chinese ghi lịch sử kho.
-	public static void 仓库记录(string UserId, string UserName, int 物品ID, string 物品名, string 类型, int 数量, long 单价, int MAGIC0, int MAGIC1, int MAGIC2, int MAGIC3, int MAGIC4, long 全局ID, string 分区) => RecordWarehouseTransaction(UserId, UserName, 物品ID, 物品名, 类型, 数量, 单价, MAGIC0, MAGIC1, MAGIC2, MAGIC3, MAGIC4, 全局ID, 分区);
+	public static void 仓库记录(string userId, string userName, int itemId, string itemName, string transactionType, int quantity, long unitPrice, int magic0, int magic1, int magic2, int magic3, int magic4, long globalItemId, string regionId) => RecordWarehouseTransaction(userId, userName, itemId, itemName, transactionType, quantity, unitPrice, magic0, magic1, magic2, magic3, magic4, globalItemId, regionId);
 
 	// Ghi nhận lịch sử sử dụng thuốc/vật phẩm tiêu hao của nhân vật vào GameLog.
 	public static void RecordMedicineUsage(string userId, string userName, int itemId, string itemName, int quantity, string regionId)

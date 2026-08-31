@@ -3861,3 +3861,5 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: added six English canonical private dungeon/recharge helpers and one-way Chinese compatibility wrappers; preserved map/reward identifiers and behavior; paired builds passed.
 
 2026-08-31: added five English canonical GS item/NPC utility helpers and audited wrapper direction/callers; preserved generated codes, literals and protected payload surfaces; paired builds passed.
+
+2026-08-31: normalized 20+ English parameter identifiers in GS DB transaction wrappers and `Connsend.Send`; no method, SQL, schema, command or payload surface changed; paired builds passed.

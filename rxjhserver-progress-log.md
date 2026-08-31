@@ -3445,6 +3445,8 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 
 2026-08-31: normalized five GS item/NPC utility helpers to English canonical implementations; retained required Chinese wrappers, preserved item codes and packet literals; paired Debug|x86 builds passed.
 
+2026-08-31: normalized 20+ GS DB wrapper/notification parameter identifiers to English; protected SQL, table/column names, email literals and behavior; paired Debug|x86 builds passed.
+
 2026-08-31: added fifteen English canonical HP/MP/experience backing fields with private Chinese compatibility accessors; GS and LoginServer Debug|x86 builds passed.
 
 ## Batch 2026-08-31: LoginServer socket/session state

@@ -8069,6 +8069,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 ## Batch 2026-08-31: GS item utility helper bridge
 
+## Batch 2026-08-31: GS DB wrapper parameter normalization
+
+- Normalize 20+ Chinese parameter identifiers in DB transaction wrappers and notification delivery.
+- Keep method names as compatibility surfaces and preserve SQL, email literals and database mappings.
+
 - Normalize five private item attribute and NPC lookup helpers to English canonical names.
 - Audit caller direction and retain one-way Chinese compatibility wrappers without altering generated codes or payload data.
 

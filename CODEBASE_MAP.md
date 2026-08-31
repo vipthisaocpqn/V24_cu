@@ -1390,6 +1390,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 # Batch 2026-08-31: GS item utility helper bridge
 
+# Batch 2026-08-31: GS DB wrapper parameter normalization
+
+- Normalized English parameter identifiers in GS currency/store/warehouse wrappers and `Connsend.Send`.
+- Preserved Chinese method names, SQL/table/column names, email text and all runtime behavior.
+
 - Added English canonical implementations for five internal item/NPC code helpers in `RWSXB`, `LoaiVatPham` and `NpcList`.
 - Preserved Chinese compatibility wrappers where callers remain legacy; item codes, display literals and packet behavior unchanged.
 
