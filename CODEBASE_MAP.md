@@ -839,3 +839,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed private `AtServerConnect.listenSocket` to `connectionSocket` across send/setup/reconnect paths.
 - Preserved socket options, callback state, endpoint and AT transport behavior.
+
+# Batch 2026-08-31: LoginServer AT decrypt callback parameters
+
+- Renamed AT decrypt input to `encryptedPacket` and timer callback parameters to `timerSource`/`elapsedEventArgs`.
+- Preserved XOR processing, key indexing, timer registration and AT transport behavior.

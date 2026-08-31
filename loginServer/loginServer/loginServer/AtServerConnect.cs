@@ -32,13 +32,13 @@ namespace loginServer
 	// Nghiệp vụ: giải mã dữ liệu kết nối giữa LoginServer và game server.
 	// Nghiệp vụ: giải mã buffer packet nhận từ kênh AT trước khi xử lý.
 	// Nghiệp vụ: giải mã buffer packet nhận từ kênh AT trước khi xử lý.
-	private void DecryptServerPacket(ref byte[] packetData)
+	private void DecryptServerPacket(ref byte[] encryptedPacket)
 		{
 			byte previousCipherByte = 0;
-			for (int payloadIndex = 0; payloadIndex < packetData.Length - 7; payloadIndex++)
+			for (int payloadIndex = 0; payloadIndex < encryptedPacket.Length - 7; payloadIndex++)
 			{
-				packetData[5 + payloadIndex] = (byte)(packetData[5 + payloadIndex] ^ g_cur_key[payloadIndex % 8] ^ previousCipherByte);
-				previousCipherByte = packetData[5 + payloadIndex];
+				encryptedPacket[5 + payloadIndex] = (byte)(encryptedPacket[5 + payloadIndex] ^ g_cur_key[payloadIndex % 8] ^ previousCipherByte);
+				previousCipherByte = encryptedPacket[5 + payloadIndex];
 			}
 		}
 
@@ -143,7 +143,7 @@ namespace loginServer
 		// Tự động duy trì kết nối giữa LoginServer và dịch vụ máy chủ đích.
 		// Nghiệp vụ: tự động duy trì và khôi phục kết nối tới game server.
 		// Nghiệp vụ: tự động thử kết nối lại khi kênh AT bị gián đoạn.
-		private void HandleAutomaticServerConnection(object sender, ElapsedEventArgs e)
+	private void HandleAutomaticServerConnection(object timerSource, ElapsedEventArgs elapsedEventArgs)
 		{
 			if (connectionSocket != null && !connectionSocket.Connected)
 			{

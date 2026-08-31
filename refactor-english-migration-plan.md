@@ -7503,3 +7503,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize the private AT socket field across lifecycle paths.
 - Audit socket options, callback state, endpoint, reconnect logic and transport behavior.
+
+## Batch 2026-08-31: LoginServer AT decrypt callback parameters
+
+- Normalize AT decrypt and timer callback parameter names.
+- Audit XOR processing, key indexing, timer registration and transport behavior.
