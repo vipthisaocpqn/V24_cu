@@ -545,6 +545,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed text encoding and framed-packet locals in `SendText` and `SendFramedPacket`.
 - Preserved CC99 framing bytes, payload length, offsets, native send call and Chinese wrappers; paired builds passed.
 
+# Batch 2026-08-31: login/logout session routing locals
+
+- Normalized LoginServer active-session lookup and GS target-world routing locals for login and hand-off callbacks.
+- Preserved command fields, server IDs, overloads, wrapper direction and session hand-off behavior; paired builds passed.
+
 # Batch 2026-08-31: LoginServer session-switch locals
 
 - Renamed local session/world references in `NotifyPlayerServerSwitch`, `CompletePlayerServerSwitch`, `ProcessDisposedQueue`, and `RegisterLoggedInPlayer`.

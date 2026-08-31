@@ -636,12 +636,12 @@ public class Connect
 	// Nghiệp vụ: hoàn tất đăng nhập người chơi và đồng bộ thông tin server.
 	public void HandleUserLogin(string gameServerId, string userId, string onlineState, string originalServerIp, string originalPort, string silverCoinIp, string silverCoinPort, string serverIndex, string serverInternalId)
 	{
-		string serverId = gameServerId;
+		string targetServerId = gameServerId;
 		try
 		{
-			if (World.list.TryGetValue(int.Parse(serverId), out var value))
+			if (World.list.TryGetValue(int.Parse(targetServerId), out var targetWorld))
 			{
-				value.Player.CompleteConnectionLogin(userId, onlineState, originalServerIp, originalPort, silverCoinIp, silverCoinPort, serverIndex, serverInternalId);
+				targetWorld.Player.CompleteConnectionLogin(userId, onlineState, originalServerIp, originalPort, silverCoinIp, silverCoinPort, serverIndex, serverInternalId);
 			}
 		}
 		catch (Exception ex)
@@ -660,12 +660,12 @@ public class Connect
 	// Nghiệp vụ: xử lý đăng nhập lại sau hand-off nhân vật sang server mới.
 	public void HandleUserServerSwitchLogin(int worldId, string userId, string gameServerId, string characterIndex, string boundAccount, string originalServerIp, string originalServerPort, string silverSquareIp, string silverSquarePort, string originalServerIndex, string originalServerId, string newServerId, string packetLoginFlag)
 	{
-		string serverId = gameServerId;
+		string targetServerId = gameServerId;
 		try
 		{
-			if (World.list.TryGetValue(worldId, out var value))
+			if (World.list.TryGetValue(worldId, out var targetWorld))
 			{
-				value.Player.HandleServerSwitchAccountLogin(userId, int.Parse(serverId), int.Parse(characterIndex), worldId, boundAccount, originalServerIp, originalServerPort, silverSquareIp, silverSquarePort, originalServerIndex, originalServerId, newServerId, packetLoginFlag);
+				targetWorld.Player.HandleServerSwitchAccountLogin(userId, int.Parse(targetServerId), int.Parse(characterIndex), worldId, boundAccount, originalServerIp, originalServerPort, silverSquareIp, silverSquarePort, originalServerIndex, originalServerId, newServerId, packetLoginFlag);
 			}
 		}
 		catch (Exception ex)

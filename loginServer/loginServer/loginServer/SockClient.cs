@@ -685,12 +685,12 @@ namespace loginServer
 						SevConn.WorldIdentifier = array[4];
 						SevConn.BoundAccount = array[5];
 						SevConn.OfflineTraining = array[6];
-						if (World.Players.TryGetValue(array[1], out var value3))
+						if (World.Players.TryGetValue(array[1], out var activeSession))
 						{
-							value3.BoundAccount = array[5];
-							value3.OfflineTraining = array[6];
-							value3.UserName = array[7];
-							SevConn.UserIp = value3.UserIp;
+							activeSession.BoundAccount = array[5];
+							activeSession.OfflineTraining = array[6];
+							activeSession.UserName = array[7];
+							SevConn.UserIp = activeSession.UserIp;
 						}
 						else
 						{

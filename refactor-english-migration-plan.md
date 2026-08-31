@@ -7209,6 +7209,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Normalize logout/transport local names in text and framed packet sending.
 - Audit framing bytes, length field, payload offset, native ABI and compatibility wrappers.
 
+## Batch 2026-08-31: login/logout session routing locals
+
+- Normalize active-session and target-world references across LoginServer and GS callbacks.
+- Audit callers, overloads, server IDs, field indexes and hand-off behavior without changing protocol strings.
+
 ## Batch 2026-08-31: LoginServer session-switch locals
 
 - Normalize local session, world-id, disposal-queue and registration names.
