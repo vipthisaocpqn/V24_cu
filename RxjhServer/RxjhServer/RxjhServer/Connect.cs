@@ -187,7 +187,8 @@ public class Connect
 	{
 		try
 		{
-			((Socket)ar.AsyncState).EndConnect(ar);
+			Socket connectedSocket = (Socket)ar.AsyncState;
+			connectedSocket.EndConnect(ar);
 			try
 			{
 				SendText("服务器连接登陆|" + World.IDMayChu + "|" + World.SoNguoiOnlineToiDa + "|" + CxC32.GetExecCRC32());

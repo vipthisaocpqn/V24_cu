@@ -679,3 +679,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed the registered-player iteration local to `registeredPlayer` in the `查人物` branch.
 - Preserved name matching, semicolon delimiter, command and response payload behavior; paired builds passed.
+
+# Batch 2026-08-31: GS connect callback socket local
+
+- Named the connected socket context `connectedSocket` in `ConnectCallback`.
+- Preserved async connect completion, endpoint/session commands and receive startup; paired builds passed.

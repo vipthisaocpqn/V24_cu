@@ -7343,3 +7343,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize the registered-player iteration reference.
 - Audit name matching, delimiters, command and response payload.
+
+## Batch 2026-08-31: GS connect callback socket local
+
+- Name the connected socket context in the callback.
+- Audit async completion, endpoint/session commands and receive startup.
