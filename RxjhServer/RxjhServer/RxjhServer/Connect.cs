@@ -294,26 +294,26 @@ public class Connect
 	{
 		try
 		{
-			int num = 0;
+			int frameOffset = 0;
 			if (204 == data[0] && 153 == data[1])
 			{
-				byte[] array = new byte[4];
-				Buffer.BlockCopy(data, 2, array, 0, 4);
-				int num2 = BitConverter.ToInt32(array, 0);
-				if (length < num2 + 6)
+				byte[] lengthBytes = new byte[4];
+				Buffer.BlockCopy(data, 2, lengthBytes, 0, 4);
+				int frameLength = BitConverter.ToInt32(lengthBytes, 0);
+				if (length < frameLength + 6)
 				{
 					return;
 				}
 				while (true)
 				{
-					byte[] array2 = new byte[num2];
-					Buffer.BlockCopy(data, num + 6, array2, 0, num2);
-					num += num2 + 6;
-					DispatchReceivedData(array2, num2);
-					if (num < length && data[num] == 204 && data[num + 1] == 153)
+					byte[] framePayload = new byte[frameLength];
+					Buffer.BlockCopy(data, frameOffset + 6, framePayload, 0, frameLength);
+					frameOffset += frameLength + 6;
+					DispatchReceivedData(framePayload, frameLength);
+					if (frameOffset < length && data[frameOffset] == 204 && data[frameOffset + 1] == 153)
 					{
-						Buffer.BlockCopy(data, num + 2, array, 0, 4);
-						num2 = BitConverter.ToInt16(array, 0);
+						Buffer.BlockCopy(data, frameOffset + 2, lengthBytes, 0, 4);
+						frameLength = BitConverter.ToInt16(lengthBytes, 0);
 						continue;
 					}
 					break;

@@ -585,6 +585,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed player references in `查人物`, `PVP` and `获取服务器列表` dispatch branches.
 - Preserved payload field indexes, command strings, player update semantics and English/wrapper handler mapping; paired builds passed.
 
+# Batch 2026-08-31: GS frame parser locals
+
+- Aligned `ProcessReceivedFrame` locals with LoginServer naming: `frameOffset`, `lengthBytes`, `frameLength`, `framePayload`.
+- Preserved CC99 markers, length reads, +6 payload offset, multi-frame loop and dispatch mapping; paired builds passed.
+
 # Batch 2026-08-31: LoginServer server-list callback locals
 
 - Renamed requested IP, match flag, line-server and server-list message locals.

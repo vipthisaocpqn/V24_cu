@@ -3391,6 +3391,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Đối chiếu đủ 15 vị trí field, delimiter, command `复查用户登陆`, GC và wrapper; payload không đổi.
 - GS và LoginServer `Debug|x86` build pass.
 
+### 2026-08-31 - GS frame parser normalization
+
+- Đồng bộ tên local parser GS với LoginServer: `frameOffset`, `lengthBytes`, `frameLength`, `framePayload`.
+- Giữ nguyên marker CC99, length, offset +6, multi-frame và dispatch.
+- GS và LoginServer `Debug|x86` build pass.
+
 ### 2026-08-31 - GS dispatch player-reference normalization
 
 - Chuẩn hóa biến player trong ba nhánh `查人物`, `PVP`, `获取服务器列表`.
