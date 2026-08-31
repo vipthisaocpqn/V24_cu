@@ -6877,3 +6877,4 @@ Batch `PlayersBes.cs` đã triển khai: chuẩn hóa helper inventory sang Engl
 - Follow-up inventory: six package aliases now call English canonical methods directly; remaining helpers await independent contract verification.
 Batch `Players.cs` auto-play/movement đã triển khai 20 implementation English core và 20 Chinese compatibility wrapper; English facades là đường gọi chính, tham số packet và logic giữ nguyên.
 - `Players.cs` movement/mentor extension: 10 English core implementations plus 10 Chinese compatibility wrappers, paired build passed.
+- Auto-play extension completed: pickup/attack packet, movement speed, command movement, death movement, siege timer, and event reward now use English core with Chinese compatibility wrappers.

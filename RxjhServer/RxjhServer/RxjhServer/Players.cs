@@ -40663,7 +40663,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public void 更新移动速度()
+	// Nghiệp vụ: cập nhật tốc độ di chuyển hiện tại của nhân vật.
+	public void UpdateMovementSpeedCore()
 	{
 		try
 		{
@@ -71242,7 +71243,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public void 死亡移动(float x, float y, float z, int map)
+	// Nghiệp vụ: di chuyển nhân vật sau khi chết tới tọa độ hồi sinh.
+	public void MoveAfterDeathCore(float x, float y, float z, int map)
 	{
 		int num = 0;
 		try
@@ -71824,7 +71826,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public void 活动奖励系统(int 赠送大类)
+	// Nghiệp vụ: xử lý phát thưởng theo nhóm hoạt động của nhân vật.
+	public void GrantEventRewardCore(int 赠送大类)
 	{
 		try
 		{
@@ -77867,7 +77870,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	}
 
 	// wrapper tương thích cho API thời gian công thành legacy.
-	public void 发送攻城战剩余时间(int 剩余时间)
+	// Nghiệp vụ: gửi thời gian còn lại của chiến tranh công thành.
+	public void SendSiegeRemainingTimeCore(int 剩余时间)
 	{
 		string hex = "AA55860067055301800007000A000000010001000000000000007706000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000055AA";
 		byte[] array = Converter.hexStringToByte(hex);
@@ -78032,7 +78036,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public void 命令移动(byte[] packetData, int packetLength)
+	// Nghiệp vụ: xử lý packet lệnh di chuyển của nhân vật.
+	public void HandleCommandMovementCore(byte[] packetData, int packetLength)
 	{
 		ModifyPacket(packetData, packetLength);
 		int mapid = BitConverter.ToInt32(packetData, 10);
@@ -83256,7 +83261,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		return result;
 	}
 
-	public void 内挂拾取物品包(Players player, long dmwpid)
+	// Nghiệp vụ: tạo packet nhặt vật phẩm cho nhân vật auto-play.
+	public void SendAutoPickupPacketCore(Players player, long dmwpid)
 	{
 		string hex = "AA5517002C010B000800C676600000000000000000000000000055AA";
 		byte[] array = Converter.hexStringToByte(hex);
@@ -83283,7 +83289,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		player.HandleCharacterMovement(array, array.Length);
 	}
 
-	public void 内挂攻击包(Players player)
+	// Nghiệp vụ: tạo packet tấn công tự động cho nhân vật auto-play.
+	public void SendAutoAttackPacketCore(Players player)
 	{
 		byte[] array = Converter.hexStringToByte("AA5522002C0109001C002F2973C500000000D5D573C5000070415A1707C52F290000AA00000055AA");
 		Buffer.BlockCopy(BitConverter.GetBytes(player.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
@@ -84826,10 +84833,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
     private void 打开商店(int shopId, int operationId, int page) => OpenShop(shopId, operationId, page);
 
     // Nghiệp vụ: tạo và gửi packet nhặt vật phẩm trong chế độ nội quải.
-    public void SendAutoPickupPacket(Players player, long groundItemId) => 内挂拾取物品包(player, groundItemId);
+    public void SendAutoPickupPacket(Players player, long groundItemId) => SendAutoPickupPacketCore(player, groundItemId);
 
     // Nghiệp vụ: tạo và gửi packet tấn công tự động theo mục tiêu hiện tại.
-    public void SendAutoAttackPacket(Players player) => 内挂攻击包(player);
+    public void SendAutoAttackPacket(Players player) => SendAutoAttackPacketCore(player);
 
     // Nghiệp vụ: đọc bản đồ nội quải theo bậc chuyển chức của nhân vật.
     public void ReadAutoPlayMap(Players player, int jobLevel) => ReadAutoPlayMapCore(player, jobLevel);
@@ -84910,7 +84917,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
     public void UpdateStealthState(int state) => 潜行状态(state);
 
     // Nghiệp vụ: đồng bộ tốc độ di chuyển hiện tại của nhân vật với trạng thái trang bị và hiệu ứng.
-    public void UpdateMovementSpeed() => 更新移动速度();
+    public void UpdateMovementSpeed() => UpdateMovementSpeedCore();
 
     // Nghiệp vụ: cập nhật hiệu ứng trạng thái của linh thú và gửi packet trạng thái tương ứng.
     public void ApplyPetStatusEffect(byte[] petSkillId, int enabledState, int duration) => 状态效果人物灵兽(petSkillId, enabledState, duration);
@@ -84919,7 +84926,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
     public void UpdateAttackSpeed() => 更新攻击速度();
 
     // Nghiệp vụ: gửi packet thời gian còn lại của cuộc công thành tới client.
-    public void SendSiegeRemainingTime(int remainingSeconds) => 发送攻城战剩余时间(remainingSeconds);
+    public void SendSiegeRemainingTime(int remainingSeconds) => SendSiegeRemainingTimeCore(remainingSeconds);
 
     // Nghiệp vụ: gửi packet cập nhật tinh thần châu và kinh nghiệm tương ứng cho nhân vật.
     public void SendSpiritOrbPacket(int orbId, double experience) => SendSpiritOrbPacketCore(orbId, experience);
@@ -84937,15 +84944,15 @@ MoveCharacter(1022f, -695f, 15f, 30100);
     public void MoveCharacter(float x, float y, float z, int map) => 移动(x, y, z, map);
 
     // Nghiệp vụ: xử lý packet command movement của game client, giữ nguyên payload hiện hữu.
-    public void HandleCommandMovement(byte[] packetData, int packetLength) => 命令移动(packetData, packetLength);
+    public void HandleCommandMovement(byte[] packetData, int packetLength) => HandleCommandMovementCore(packetData, packetLength);
     // Nghiệp vụ: nạp dữ liệu chiến tranh môn phái vào trạng thái nhân vật.
     public void LoadGuildBattleDataForPlayer() => LoadGuildBattleDataForPlayerCore();
     // Nghiệp vụ: đưa nhân vật ra khỏi trạng thái tham gia faction war.
     public void RemoveFromFactionWar() => 移出势力战();
     // Nghiệp vụ: di chuyển nhân vật sau khi chết tới vị trí hồi sinh của event.
-    public void MoveAfterDeath(float x, float y, float z, int map) => 死亡移动(x, y, z, map);
+    public void MoveAfterDeath(float x, float y, float z, int map) => MoveAfterDeathCore(x, y, z, map);
     // Nghiệp vụ: cấp phần thưởng event theo nhóm phần thưởng được chỉ định.
-    public void GrantEventReward(int category) => 活动奖励系统(category);
+    public void GrantEventReward(int category) => GrantEventRewardCore(category);
     // wrapper tương thích cho API Chinese chuyển chế độ PK.
     public void 切换PK模式(int PK) => SetPvpModeCore(PK);
     // wrapper tương thích cho API phần thưởng lên cấp legacy.
@@ -85078,6 +85085,20 @@ MoveCharacter(1022f, -695f, 15f, 30100);
     public void 师傅更新师徒系统(int index) => UpdateMasterMentorStateCore(index);
     // wrapper tương thích cho API Chinese nạp dữ liệu chiến tranh môn phái.
     public void 加载门战数据() => LoadGuildBattleDataForPlayerCore();
+    // wrapper tương thích cho API Chinese tạo packet nhặt vật phẩm.
+    public void 内挂拾取物品包(Players player, long dmwpid) => SendAutoPickupPacketCore(player, dmwpid);
+    // wrapper tương thích cho API Chinese tạo packet tấn công tự động.
+    public void 内挂攻击包(Players player) => SendAutoAttackPacketCore(player);
+    // wrapper tương thích cho API Chinese cập nhật tốc độ di chuyển.
+    public void 更新移动速度() => UpdateMovementSpeedCore();
+    // wrapper tương thích cho API Chinese di chuyển sau khi chết.
+    public void 死亡移动(float x, float y, float z, int map) => MoveAfterDeathCore(x, y, z, map);
+    // wrapper tương thích cho API Chinese phát thưởng event.
+    public void 活动奖励系统(int 赠送大类) => GrantEventRewardCore(赠送大类);
+    // wrapper tương thích cho API Chinese gửi thời gian công thành.
+    public void 发送攻城战剩余时间(int 剩余时间) => SendSiegeRemainingTimeCore(剩余时间);
+    // wrapper tương thích cho API Chinese xử lý lệnh di chuyển.
+    public void 命令移动(byte[] packetData, int packetLength) => HandleCommandMovementCore(packetData, packetLength);
 
     private void LearnSkillIf(int group, int id, bool condition = true)
     {

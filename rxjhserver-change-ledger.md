@@ -3579,3 +3579,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 - 2026-08-31: changed six package/inventory aliases to direct English canonical calls; protected combat and packet names unchanged.
 2026-08-31: `Players.cs` auto-play/movement: đổi 20 implementation sang English core, giữ wrapper tương thích; packet/SQL/schema không đổi.
 - 2026-08-31: changed ten Players movement/mentor/helper implementations to English core and added ten compatibility wrappers; protected surfaces unchanged.
+- 2026-08-31: changed seven Players auto-play/movement implementations to English core and added seven compatibility wrappers; protocol, SQL, and schema preserved.
