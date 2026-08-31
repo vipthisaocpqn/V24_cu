@@ -7947,3 +7947,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Introduce English parameter names for core party operations while preserving legacy aliases and wrappers.
 - Audit parameter types/callers and paired builds before the next party batch.
+
+## Batch 2026-08-31: GS party member variable alignment
+
+- Align add-member internal variables with the English core method contract.
+- Verify callers and paired builds; leave Chinese API names unchanged.

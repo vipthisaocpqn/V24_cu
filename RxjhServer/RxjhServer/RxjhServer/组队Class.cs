@@ -328,19 +328,19 @@ public class 组队Class : IDisposable
 	// Nghiệp vụ: gửi thông báo và cập nhật hiệu ứng khi thêm thành viên party.
 	public void AddPartyMemberPromptCore(Players partyMember)
 	{
-		Players 队员 = partyMember;
+		Players memberToAdd = partyMember;
 		try
 		{
 			计算方天灵盾组队加成();
 			计算太极神丹组队加成();
 			计算囧组队加成();
-			if (队员.FLD_DoiTuongTinhNhan != "")
+			if (memberToAdd.FLD_DoiTuongTinhNhan != "")
 			{
 				foreach (Players value2 in 组队列表.Values)
 				{
-					if (value2.UserName == 队员.FLD_DoiTuongTinhNhan)
+					if (value2.UserName == memberToAdd.FLD_DoiTuongTinhNhan)
 					{
-						队员.DangLapToDoiVoChong = true;
+						memberToAdd.DangLapToDoiVoChong = true;
 						value2.DangLapToDoiVoChong = true;
 						break;
 					}
@@ -348,10 +348,10 @@ public class 组队Class : IDisposable
 			}
 			foreach (Players value3 in 组队列表.Values)
 			{
-				if (队员 != value3)
+				if (memberToAdd != value3)
 				{
-					value3.加入组队提示(队员);
-					队员.加入组队提示(value3);
+					value3.加入组队提示(memberToAdd);
+					memberToAdd.加入组队提示(value3);
 				}
 				value3.DisplayPartyMembers();
 			}
@@ -359,9 +359,9 @@ public class 组队Class : IDisposable
 			{
 				自动显示.Enabled = true;
 			}
-			if (离线队员列表.ContainsKey(队员.Userid))
+			if (离线队员列表.ContainsKey(memberToAdd.Userid))
 			{
-				离线队员列表.TryRemove(队员.Userid, out var _);
+				离线队员列表.TryRemove(memberToAdd.Userid, out var _);
 			}
 		}
 		catch (Exception ex)

@@ -1277,6 +1277,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Added English semantic parameter names to party leader transfer and member add/remove core methods.
 - Preserved Chinese local aliases and wrappers, party behavior and all protocol surfaces.
 
+# Batch 2026-08-31: GS party member variable alignment
+
+- Renamed internal add-member variable references to English semantic naming.
+- Preserved Chinese API calls, party state transitions and protocol behavior.
+
 # Batch 2026-08-31: GS drop API parameter normalization
 
 - Normalized abbreviated internal parameters in `DropClass` methods to English semantic names.
