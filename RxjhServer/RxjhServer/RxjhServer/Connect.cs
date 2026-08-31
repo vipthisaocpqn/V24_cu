@@ -441,85 +441,85 @@ public class Connect
 			case "刷怪掉宝":
 				if (int.Parse(World.CongTacThongBaoxoiDoMoHopGietNguoi[0]) == 1)
 				{
-					BroadcastDropNotice(array[1], array[2], array[3]);
+					BroadcastDropNotice(commandFields[1], commandFields[2], commandFields[3]);
 				}
 				break;
 			case "情侣提示":
 				if (int.Parse(World.CongTacThongBaoxoiDoMoHopGietNguoi[4]) == 1)
 				{
-					BroadcastCoupleNotice(array[1], array[2]);
+					BroadcastCoupleNotice(commandFields[1], commandFields[2]);
 				}
 				break;
 			case "PK提示":
 				if (int.Parse(World.CongTacThongBaoxoiDoMoHopGietNguoi[2]) == 1)
 				{
-					BroadcastPkNotice(array[1], array[2]);
+					BroadcastPkNotice(commandFields[1], commandFields[2]);
 				}
 				break;
 			case "开启宝盒":
 				if (int.Parse(World.CongTacThongBaoxoiDoMoHopGietNguoi[1]) == 1)
 				{
-					BroadcastBoxNotice(array[1], array[2], array[3]);
+					BroadcastBoxNotice(commandFields[1], commandFields[2], commandFields[3]);
 				}
 				break;
 			case "百宝抽奖":
 				if (int.Parse(World.CongTacThongBaoxoiDoMoHopGietNguoi[5]) == 1)
 				{
-					BroadcastLotteryNotice(array[1], array[2], array[3]);
+					BroadcastLotteryNotice(commandFields[1], commandFields[2], commandFields[3]);
 				}
 				break;
 			case "狮子吼":
 			{
 				NetState targetSession;
-				if (array[1] == "OK")
+				if (commandFields[1] == "OK")
 				{
-					World.BroadcastGlobalServerShoutPacket(int.Parse(array[2]), array[3], int.Parse(array[4]), array[5], int.Parse(array[6]), int.Parse(array[7]), int.Parse(array[8]));
+					World.BroadcastGlobalServerShoutPacket(int.Parse(commandFields[2]), commandFields[3], int.Parse(commandFields[4]), commandFields[5], int.Parse(commandFields[6]), int.Parse(commandFields[7]), int.Parse(commandFields[8]));
 				}
-				else if (World.list.TryGetValue(int.Parse(array[2]), out targetSession))
+				else if (World.list.TryGetValue(int.Parse(commandFields[2]), out targetSession))
 				{
 					targetSession.Player.SendSystemMessage("狮子吼列队以满请等待.....");
 				}
 				break;
 			}
 			case "同盟聊天":
-				if (array[1] == "OK")
+				if (commandFields[1] == "OK")
 				{
-					World.SendAllianceChat(array[2], array[3], array[4], int.Parse(array[5]));
+					World.SendAllianceChat(commandFields[2], commandFields[3], commandFields[4], int.Parse(commandFields[5]));
 				}
 				break;
 			case "传音消息":
-				World.SendVoiceMessage(int.Parse(array[1]), array[2], array[3], array[4], int.Parse(array[5]), array[6]);
+				World.SendVoiceMessage(int.Parse(commandFields[1]), commandFields[2], commandFields[3], commandFields[4], int.Parse(commandFields[5]), commandFields[6]);
 				break;
 			case "帮派消息":
 			{
-				byte[] factionPayload = StringToHexBytes(array[2]);
-				World.SendFactionPacket(array[1], factionPayload, factionPayload.Length);
+				byte[] factionPayload = StringToHexBytes(commandFields[2]);
+				World.SendFactionPacket(commandFields[1], factionPayload, factionPayload.Length);
 				break;
 			}
 			case "全线公告":
-				SendGlobalAnnouncement(int.Parse(array[1]), array[2]);
+				SendGlobalAnnouncement(int.Parse(commandFields[1]), commandFields[2]);
 				{
 					foreach (Players connectedPlayer in World.allConnectedChars.Values)
 					{
-						if (World.CoMoThiTruongTienBacDungChungKhong == 1 && int.Parse(array[1]) != 1)
+						if (World.CoMoThiTruongTienBacDungChungKhong == 1 && int.Parse(commandFields[1]) != 1)
 						{
-							if (array[3] == "势力战" && connectedPlayer.Player_Job_leve >= 2)
+							if (commandFields[3] == "势力战" && connectedPlayer.Player_Job_leve >= 2)
 							{
 								connectedPlayer.InviteSilverCoinMarket();
 							}
-							if (array[3] == "攻城战" && connectedPlayer.CongBoTanCongThanh != 0)
+							if (commandFields[3] == "攻城战" && connectedPlayer.CongBoTanCongThanh != 0)
 							{
 								connectedPlayer.InviteSilverCoinMarket();
 							}
-							if (array[3] == "仙魔大战" && connectedPlayer.Player_Job_leve >= 2)
+							if (commandFields[3] == "仙魔大战" && connectedPlayer.Player_Job_leve >= 2)
 							{
 								connectedPlayer.InviteSilverCoinMarket();
 							}
-							if (array[3] == "帮派战" && connectedPlayer.TenBangHoi != string.Empty)
+							if (commandFields[3] == "帮派战" && connectedPlayer.TenBangHoi != string.Empty)
 							{
 								connectedPlayer.InviteSilverCoinMarket();
 							}
-							if (array[3] == "武林血战" && connectedPlayer.Player_Job_leve >= 3)
+							if (commandFields[3] == "武林血战" && connectedPlayer.Player_Job_leve >= 3)
 							{
 								connectedPlayer.SoNguoiBiGietTrongVoLam = 0;
 								connectedPlayer.InviteSilverCoinMarket();

@@ -3744,4 +3744,5 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: normalized LoginServer StartTV lookup and `SendText`/`SendFramedPacket` locals; transport bytes and payload behavior unchanged; paired builds passed.
 2026-08-31: renamed LoginServer close-session parameter `connId` to `connectionId`; no native, protocol or compatibility surface change; paired builds passed.
 2026-08-31: introduced GS `Connect.commandFields` and migrated 20+ dispatcher field reads; command literals and payload positions unchanged; paired builds passed.
+2026-08-31: migrated additional GS broadcast/chat/faction/session field reads to `commandFields`; LoginServer interoperability unchanged; paired builds passed.
 2026-08-31: removed LoginServer dispatcher alias `array`; canonical `commandFields` is now used across all branches without protocol or payload changes; paired builds passed.
