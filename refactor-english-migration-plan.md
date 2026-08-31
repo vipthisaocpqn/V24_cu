@@ -7600,6 +7600,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Scope: selector local naming in `DataReceived`.
 - Protected: byte offset `20`, switch cases, worker properties and delegate mapping.
 
+## Batch 2026-08-31: LoginServer AT sender state
+
+- Scope: private sender field and its two setup references.
+- Protected: handshake command text, parsed server ID and connection setup behavior.
+
 ## Batch 2026-08-31: LoginServer magic-monster worker state variants 1-2
 
 - Scope: four private `Thread`/`ParameterizedThreadStart` backing fields in `playerS.cs`.

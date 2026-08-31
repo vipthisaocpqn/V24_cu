@@ -8,7 +8,7 @@ namespace loginServer
 {
 	public class ATPlayerHandler : ATSockClient
 	{
-		private AtServerConnect AtSend;
+		private AtServerConnect atServerSender;
 
 		// Nghiệp vụ: khởi tạo handler AT và gắn socket với cơ chế loại bỏ client.
 		public ATPlayerHandler(Socket from, ATRemoveClientDelegate rftsl)
@@ -475,8 +475,8 @@ namespace loginServer
 				try
 				{
 					string[] array = Encoding.Default.GetString(data).Split('|');
-					AtSend = new AtServerConnect(int.Parse(array[1]));
-					AtSend.Setup(int.Parse(array[1]));
+					atServerSender = new AtServerConnect(int.Parse(array[1]));
+					atServerSender.Setup(int.Parse(array[1]));
 				}
 				catch (Exception ex)
 				{

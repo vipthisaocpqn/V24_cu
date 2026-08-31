@@ -1120,3 +1120,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed the AT attack selector local in `DataReceived`.
 - Preserved selector byte offset `20`, switch cases and worker dispatch mapping.
+
+# Batch 2026-08-31: LoginServer AT sender state
+
+- Renamed private `AtSend` state to descriptive English `atServerSender`.
+- Preserved AT handshake command parsing, server ID and setup lifecycle.
