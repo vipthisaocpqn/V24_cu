@@ -3703,3 +3703,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: normalized GS `NetState` packet-send locals across multi/single framing; marker bytes, offsets, lengths, encryption mode and send order unchanged; paired builds passed.
 2026-08-31: normalized GS full-packet framing locals and `SendFullPakct` parameters; special offsets, marker values, fallback lengths, native send and packet order unchanged; paired builds passed.
 2026-08-31: renamed GS offline disposal diagnostic locals to `connectionNumber`, `disposeStep` and `connectionText`; cleanup order, logout flow, world registration and diagnostics unchanged; paired builds passed.
+2026-08-31: renamed GS socket logout diagnostic locals to `disconnectStep`, `connectionNumber` and `connectionText`; guards, cleanup order, logout flow, world registration and diagnostics unchanged; paired builds passed.

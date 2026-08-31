@@ -7438,3 +7438,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize offline-session disposal diagnostic locals.
 - Audit cleanup order, world registration, logout flow and diagnostic step values.
+
+## Batch 2026-08-31: GS socket logout diagnostics
+
+- Normalize socket logout diagnostic locals to English business names.
+- Audit offline guards, logout/dispose ordering, world cleanup and step values.

@@ -774,3 +774,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed offline disposal diagnostics to `connectionNumber`, `disposeStep` and `connectionText`.
 - Preserved disposal ordering, world cleanup, logout command flow and diagnostic values.
+
+# Batch 2026-08-31: GS socket logout diagnostics
+
+- Renamed `HandleSocketLogout` locals to `disconnectStep`, `connectionNumber` and `connectionText`.
+- Preserved offline guards, logout/dispose ordering, world cleanup and diagnostic step values.
