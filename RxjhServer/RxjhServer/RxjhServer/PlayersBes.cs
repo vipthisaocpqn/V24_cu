@@ -1235,31 +1235,46 @@ public class PlayersBes : 气功属性
 	private double _FLD_装备_追加_升天五形移妖相 { get => _FLD_Equipment_AdditionalAscension5_ShiftingDemonForm; set => _FLD_Equipment_AdditionalAscension5_ShiftingDemonForm = value; }
 	private double _FLD_装备_追加_升天五一招杀神 { get => _FLD_Equipment_AdditionalAscension5_OneMoveGodslayer; set => _FLD_Equipment_AdditionalAscension5_OneMoveGodslayer = value; }
 
-	private double _FLD_装备_追加_升天五龙爪纤指手;
+	private double _FLD_Equipment_AdditionalAscension5_DragonClaw;
 
-	private double _FLD_装备_追加_升天五不死之躯;
+	private double _FLD_Equipment_AdditionalAscension5_ImmortalBody;
 
-	private double _FLD_装备_追加_升天五天魔之力;
+	private double _FLD_Equipment_AdditionalAscension5_DemonPower;
 
-	private double _FLD_装备_追加_升天五惊涛骇浪;
+	private double _FLD_Equipment_AdditionalAscension5_RagingTide;
 
-	private double _FLD_装备_追加_升天五魔魂之力;
+	private double _FLD_Equipment_AdditionalAscension5_DemonSoulPower;
 
-	private double _FLD_装备_追加_升天五破空坠星;
+	private double _FLD_Equipment_AdditionalAscension5_SkyfallStar;
 
-	private double _FLD_装备_追加_升天五尸毒爆发;
+	private double _FLD_Equipment_AdditionalAscension5_CorpsePoisonBurst;
 
-	private int _FLD_装备_追加_心;
+	private int _FLD_Equipment_AdditionalHeart;
 
-	private int _FLD_装备_追加_体;
+	private int _FLD_Equipment_AdditionalBody;
 
-	private int _FLD_装备_追加_力;
+	private int _FLD_Equipment_AdditionalStrength;
 
-	private int _FLD_装备_追加_身;
+	private int _FLD_Equipment_AdditionalAgility;
 
-	private int _FLD_装备_追加_觉醒;
+	private int _FLD_Equipment_AdditionalAwakening;
 
-	private int _FLD_装备_追加_罡气;
+	private int _FLD_Equipment_AdditionalAura;
+
+	// wrapper tương thích nội bộ cho backing skill legacy; English fields là canonical.
+	private double _FLD_装备_追加_升天五龙爪纤指手 { get => _FLD_Equipment_AdditionalAscension5_DragonClaw; set => _FLD_Equipment_AdditionalAscension5_DragonClaw = value; }
+	private double _FLD_装备_追加_升天五不死之躯 { get => _FLD_Equipment_AdditionalAscension5_ImmortalBody; set => _FLD_Equipment_AdditionalAscension5_ImmortalBody = value; }
+	private double _FLD_装备_追加_升天五天魔之力 { get => _FLD_Equipment_AdditionalAscension5_DemonPower; set => _FLD_Equipment_AdditionalAscension5_DemonPower = value; }
+	private double _FLD_装备_追加_升天五惊涛骇浪 { get => _FLD_Equipment_AdditionalAscension5_RagingTide; set => _FLD_Equipment_AdditionalAscension5_RagingTide = value; }
+	private double _FLD_装备_追加_升天五魔魂之力 { get => _FLD_Equipment_AdditionalAscension5_DemonSoulPower; set => _FLD_Equipment_AdditionalAscension5_DemonSoulPower = value; }
+	private double _FLD_装备_追加_升天五破空坠星 { get => _FLD_Equipment_AdditionalAscension5_SkyfallStar; set => _FLD_Equipment_AdditionalAscension5_SkyfallStar = value; }
+	private double _FLD_装备_追加_升天五尸毒爆发 { get => _FLD_Equipment_AdditionalAscension5_CorpsePoisonBurst; set => _FLD_Equipment_AdditionalAscension5_CorpsePoisonBurst = value; }
+	private int _FLD_装备_追加_心 { get => _FLD_Equipment_AdditionalHeart; set => _FLD_Equipment_AdditionalHeart = value; }
+	private int _FLD_装备_追加_体 { get => _FLD_Equipment_AdditionalBody; set => _FLD_Equipment_AdditionalBody = value; }
+	private int _FLD_装备_追加_力 { get => _FLD_Equipment_AdditionalStrength; set => _FLD_Equipment_AdditionalStrength = value; }
+	private int _FLD_装备_追加_身 { get => _FLD_Equipment_AdditionalAgility; set => _FLD_Equipment_AdditionalAgility = value; }
+	private int _FLD_装备_追加_觉醒 { get => _FLD_Equipment_AdditionalAwakening; set => _FLD_Equipment_AdditionalAwakening = value; }
+	private int _FLD_装备_追加_罡气 { get => _FLD_Equipment_AdditionalAura; set => _FLD_Equipment_AdditionalAura = value; }
 
 	private int _FLD_灵宠_追加_罡气;
 
