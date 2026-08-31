@@ -16,7 +16,9 @@ public class 组队Class : IDisposable
 	// Nghiệp vụ: quản lý danh sách nhân vật thuộc cùng một nhóm để broadcast và điều phối party.
 	public ConcurrentDictionary<int, Players> PartyMembers { get => 组队列表; set => 组队列表 = value; }
 
-	private ConcurrentDictionary<string, 离线队员> 离线队员列表;
+	private ConcurrentDictionary<string, 离线队员> offlineMemberList;
+	// wrapper tương thích cho danh sách thành viên offline legacy.
+	private ConcurrentDictionary<string, 离线队员> 离线队员列表 { get => offlineMemberList; set => offlineMemberList = value; }
 
 	public string 队长;
 
@@ -42,7 +44,9 @@ public class 组队Class : IDisposable
 
 	public System.Timers.Timer 自动显示;
 
-	private int 计数;
+	private int validationCounter;
+	// wrapper tương thích cho bộ đếm kiểm tra legacy.
+	private int 计数 { get => validationCounter; set => validationCounter = value; }
 
 	public 组队Class(Players 队长_)
 	{

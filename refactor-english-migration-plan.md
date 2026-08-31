@@ -7972,3 +7972,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Compared English login/session implementations with Chinese public compatibility surfaces.
 - Defer packet-handler renames until full payload/caller mapping is complete; preserve protocol contract.
+
+## Batch 2026-08-31: GS party canonical backing state
+
+- Make offline-member and validation-counter English fields canonical while retaining Chinese compatibility accessors.
+- Verify accessor direction and paired builds before migrating remaining party callers.

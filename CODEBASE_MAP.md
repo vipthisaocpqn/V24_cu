@@ -1302,6 +1302,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Audited `Player`, `playerS` and `NetState` Chinese symbols against English handlers.
 - Remaining Chinese symbols in this scope are compatibility properties/wrappers or packet handlers; no unsafe rename applied.
 
+# Batch 2026-08-31: GS party canonical backing state
+
+- Added English canonical backing fields for offline-member tracking and validation count.
+- Retained Chinese names as one-way compatibility accessors; behavior and party APIs unchanged.
+
 # Batch 2026-08-31: GS drop API parameter normalization
 
 - Normalized abbreviated internal parameters in `DropClass` methods to English semantic names.
