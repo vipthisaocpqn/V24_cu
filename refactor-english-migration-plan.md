@@ -7199,6 +7199,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Normalize only the non-payload dispatch text local.
 - Keep payload field arrays and protocol command/framing surfaces unchanged.
 
+## Batch 2026-08-31: GS/LoginServer disconnect locals
+
+- Normalize kick/disconnect local roles across GS and LoginServer.
+- Audit server/world routing, disposal, Chinese wrappers and kick command strings.
+
 ## Batch 2026-08-31: LoginServer session-switch locals
 
 - Normalize local session, world-id, disposal-queue and registration names.

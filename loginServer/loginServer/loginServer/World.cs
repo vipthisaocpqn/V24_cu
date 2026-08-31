@@ -1176,9 +1176,9 @@ namespace loginServer
 		{
 			try
 			{
-				foreach (SockClient value in ServerLst.Values)
+				foreach (SockClient serverClient in ServerLst.Values)
 				{
-					value.SendText("用户踢出ID|" + userId);
+					serverClient.SendText("用户踢出ID|" + userId);
 				}
 			}
 			catch (Exception)
@@ -1196,11 +1196,11 @@ namespace loginServer
 				{
 					return;
 				}
-				foreach (SockClient value in ServerLst.Values)
+				foreach (SockClient serverClient in ServerLst.Values)
 				{
-					if (RxjhClass.IsEquals(value.ServerId, serverId))
+					if (RxjhClass.IsEquals(serverClient.ServerId, serverId))
 					{
-						value.SendText("用户踢出|" + userId);
+						serverClient.SendText("用户踢出|" + userId);
 						break;
 					}
 				}

@@ -3397,6 +3397,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Không đổi mảng field payload, command string, opcode/length hoặc handler mapping.
 - Build GS và LoginServer `Debug|x86` pass.
 
+### 2026-08-31 - GS/LoginServer disconnect normalization
+
+- Chuẩn hóa biến kết nối server, player đích và registration trong luồng kick/disconnect hai phía.
+- Giữ nguyên command Chinese, wrapper, dispose session và định tuyến server/world.
+- GS và LoginServer `Debug|x86` build pass.
+
 ### 2026-08-31 - LoginServer session-switch local normalization
 
 - Chuẩn hóa biến nội bộ trong `NotifyPlayerServerSwitch`, `CompletePlayerServerSwitch`, `ProcessDisposedQueue` và `RegisterLoggedInPlayer`.

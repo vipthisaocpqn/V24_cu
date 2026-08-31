@@ -892,23 +892,23 @@ public class Connect
 	{
 		try
 		{
-			Players players = World.FindPlayerByWorldId(worldId);
-			if (players != null)
+			Players targetPlayer = World.FindPlayerByWorldId(worldId);
+			if (targetPlayer != null)
 			{
-				if (players.Client.IsBot || players.Client.IsOfflineTraining || players.Client.IsCloudTraining)
+				if (targetPlayer.Client.IsBot || targetPlayer.Client.IsOfflineTraining || targetPlayer.Client.IsCloudTraining)
 				{
-					players.Client.DisposeOfflineSession();
-					if (players.Client.IsBot) World.假人数量 = Math.Max(0, World.假人数量 - 1);
-					if (players.Client.IsOfflineTraining) World.离线数量 = Math.Max(0, World.离线数量 - 1);
-					if (players.Client.IsCloudTraining) World.SoLuongTreoMayTrenDamMay = Math.Max(0, World.SoLuongTreoMayTrenDamMay - 1);
-					xxjhClass.SetAccountOnlineStatus(players.Userid, 0);
+					targetPlayer.Client.DisposeOfflineSession();
+					if (targetPlayer.Client.IsBot) World.假人数量 = Math.Max(0, World.假人数量 - 1);
+					if (targetPlayer.Client.IsOfflineTraining) World.离线数量 = Math.Max(0, World.离线数量 - 1);
+					if (targetPlayer.Client.IsCloudTraining) World.SoLuongTreoMayTrenDamMay = Math.Max(0, World.SoLuongTreoMayTrenDamMay - 1);
+					xxjhClass.SetAccountOnlineStatus(targetPlayer.Userid, 0);
 				}
-				else players.Client.Dispose();
+				else targetPlayer.Client.Dispose();
 			}
-			if (World.list.TryGetValue(worldId, out var value))
+			if (World.list.TryGetValue(worldId, out var registeredPlayer))
 			{
-				value.RemoveWorldRegistration();
-				value.Dispose();
+				registeredPlayer.RemoveWorldRegistration();
+				registeredPlayer.Dispose();
 			}
 		}
 		catch (Exception ex)
