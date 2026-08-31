@@ -459,7 +459,7 @@ public class NetState : IDisposable
 	}
 
 	// Nghiệp vụ: điều phối dữ liệu nhận vào bộ xử lý kết nối GS.
-	public void HandleReceive(NetState ns)
+	public void HandleReceive(NetState networkState)
 	{
 		if (World.jlMsg == 1)
 		{
@@ -701,7 +701,7 @@ public class NetState : IDisposable
 	}
 
 	// Nghiệp vụ: xử lý callback socket đóng và dọn state phiên người chơi trên GS.
-	public void HandleSocketLogout(SocketOperation enOperation, int errorCode)
+	public void HandleSocketLogout(SocketOperation socketOperation, int errorCode)
 	{
 		try
 		{
@@ -782,5 +782,5 @@ public class NetState : IDisposable
 	public void DisposedOffline() => DisposeOfflineSession();
 
 	// wrapper tương thích cho callback socket logout legacy.
-	public void logout(SocketOperation enOperation, int errorCode) => HandleSocketLogout(enOperation, errorCode);
+	public void logout(SocketOperation socketOperation, int errorCode) => HandleSocketLogout(socketOperation, errorCode);
 }
