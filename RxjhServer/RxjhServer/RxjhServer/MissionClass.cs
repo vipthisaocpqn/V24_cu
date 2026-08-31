@@ -21,6 +21,7 @@ public class MissionClass : IDisposable
 		Play = Playr;
 	}
 
+	// Nghiệp vụ: giải phóng tham chiếu nhân vật khi kết thúc vòng đời xử lý nhiệm vụ.
 	public void Dispose()
 	{
 		Play = null;
