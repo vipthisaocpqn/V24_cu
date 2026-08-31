@@ -7393,3 +7393,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize payload buffer, offset and length parameter names across gateway send overloads.
 - Audit overload resolution, copy offsets, frame lengths, callbacks, wrappers and protocol invariants.
+
+## Batch 2026-08-31: LoginServer gateway construction state
+
+- Normalize gateway constructor and private removal-callback names.
+- Audit public socket surface, delegate type, callback timing, disposal and lifecycle behavior.

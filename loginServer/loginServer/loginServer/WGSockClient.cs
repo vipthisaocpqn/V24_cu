@@ -9,7 +9,7 @@ namespace loginServer
 	{
 		public Socket clientSocket;
 
-		private RemoveWGClientDelegate removeFromTheServerList;
+		private RemoveWGClientDelegate removeGatewayClient;
 
 		private byte[] receiveBuffer;
 
@@ -31,12 +31,12 @@ namespace loginServer
 			}
 		}
 
-		public WGSockClient(Socket from, RemoveWGClientDelegate rftsl)
+		public WGSockClient(Socket acceptedSocket, RemoveWGClientDelegate removeClientCallback)
 		{
 			receiveBuffer = new byte[102400];
 			isDisposed = false;
-			removeFromTheServerList = rftsl;
-			clientSocket = from;
+			removeGatewayClient = removeClientCallback;
+			clientSocket = acceptedSocket;
 		}
 
 	// Đóng kết nối gateway và giải phóng socket client.
@@ -52,9 +52,9 @@ namespace loginServer
 					clientSocket.Close();
 				}
 				clientSocket = null;
-				if (removeFromTheServerList != null)
+				if (removeGatewayClient != null)
 				{
-					removeFromTheServerList(this);
+					removeGatewayClient(this);
 				}
 			}
 		}

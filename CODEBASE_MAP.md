@@ -729,3 +729,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed `WGSockClient` payload parameters to `payloadBytes`, `payloadChars`, `payloadLength` and `payloadOffset`.
 - Preserved overload resolution, byte-copy offsets, frame lengths, callback flow and gateway protocol.
+
+# Batch 2026-08-31: LoginServer gateway construction state
+
+- Renamed private gateway callback state to `removeGatewayClient` and constructor parameters to `acceptedSocket` and `removeClientCallback`.
+- Preserved public socket field, delegate type, disposal callback timing and connection behavior.
