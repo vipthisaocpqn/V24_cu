@@ -971,15 +971,15 @@ public class PlayersBes : 气功属性
 
 	private double _FLD_Equipment_AdditionalExperiencePercent;
 
-	private double _FLD_装备_隐藏_经验百分比;
+	private double _FLD_Equipment_HiddenExperiencePercent;
 
 	private double _lsDropRatePercentReduction;
 
-	private double _LS_降低_经验百分比;
+	private double _LoginServer_ExperienceReductionPercent;
 
-	private double _LS_降低_金钱百分比;
+	private double _LoginServer_MoneyReductionPercent;
 
-	private double _LS_降低_历练百分比;
+	private double _LoginServer_PracticeReductionPercent;
 
 	private double _FLD_装备_追加_死亡损失经验减少;
 
@@ -1007,27 +1007,44 @@ public class PlayersBes : 气功属性
 
 	private double _FLD_Equipment_AdditionalChi_11;
 
-	private int _FLD_装备_追加_HP;
+	private int _FLD_Equipment_AdditionalHp;
 
-	private int _FLD_装备_隐藏_HP;
+	private int _FLD_Equipment_HiddenHp;
 
-	private int _FLD_装备_隐藏_ZL;
+	private int _FLD_Equipment_HiddenBarrier;
 
-	private int _FLD_装备_隐藏_DF;
+	private int _FLD_Equipment_HiddenDefense;
 
-	private int _FLD_装备_隐藏_AT;
+	private int _FLD_Equipment_HiddenAttack;
 
-	private int _FLD_强化_追加_HP;
+	private int _FLD_Enhancement_AdditionalHp;
 
-	private int _FLD_强化_追加_DF;
+	private int _FLD_Enhancement_AdditionalDefense;
 
-	private int _FLD_强化_追加_AT;
+	private int _FLD_Enhancement_AdditionalAttack;
 
-	private int _FLD_装备_追加_障力恢复量;
+	private int _FLD_Equipment_AdditionalBarrierRecovery;
 
-	private int _FLD_装备_追加_MP;
+	private int _FLD_Equipment_AdditionalMp;
 
-	private int _FLD_装备_追加_障力;
+	private int _FLD_Equipment_AdditionalBarrier;
+
+	// wrapper tương thích nội bộ cho các accessor legacy còn lại.
+	private double _FLD_装备_隐藏_经验百分比 { get => _FLD_Equipment_HiddenExperiencePercent; set => _FLD_Equipment_HiddenExperiencePercent = value; }
+	private double _LS_降低_经验百分比 { get => _LoginServer_ExperienceReductionPercent; set => _LoginServer_ExperienceReductionPercent = value; }
+	private double _LS_降低_金钱百分比 { get => _LoginServer_MoneyReductionPercent; set => _LoginServer_MoneyReductionPercent = value; }
+	private double _LS_降低_历练百分比 { get => _LoginServer_PracticeReductionPercent; set => _LoginServer_PracticeReductionPercent = value; }
+	private int _FLD_装备_追加_HP { get => _FLD_Equipment_AdditionalHp; set => _FLD_Equipment_AdditionalHp = value; }
+	private int _FLD_装备_隐藏_HP { get => _FLD_Equipment_HiddenHp; set => _FLD_Equipment_HiddenHp = value; }
+	private int _FLD_装备_隐藏_ZL { get => _FLD_Equipment_HiddenBarrier; set => _FLD_Equipment_HiddenBarrier = value; }
+	private int _FLD_装备_隐藏_DF { get => _FLD_Equipment_HiddenDefense; set => _FLD_Equipment_HiddenDefense = value; }
+	private int _FLD_装备_隐藏_AT { get => _FLD_Equipment_HiddenAttack; set => _FLD_Equipment_HiddenAttack = value; }
+	private int _FLD_强化_追加_HP { get => _FLD_Enhancement_AdditionalHp; set => _FLD_Enhancement_AdditionalHp = value; }
+	private int _FLD_强化_追加_DF { get => _FLD_Enhancement_AdditionalDefense; set => _FLD_Enhancement_AdditionalDefense = value; }
+	private int _FLD_强化_追加_AT { get => _FLD_Enhancement_AdditionalAttack; set => _FLD_Enhancement_AdditionalAttack = value; }
+	private int _FLD_装备_追加_障力恢复量 { get => _FLD_Equipment_AdditionalBarrierRecovery; set => _FLD_Equipment_AdditionalBarrierRecovery = value; }
+	private int _FLD_装备_追加_MP { get => _FLD_Equipment_AdditionalMp; set => _FLD_Equipment_AdditionalMp = value; }
+	private int _FLD_装备_追加_障力 { get => _FLD_Equipment_AdditionalBarrier; set => _FLD_Equipment_AdditionalBarrier = value; }
 
 	private double _FLD_装备_追加_升天一遁出逆境;
 

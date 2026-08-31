@@ -8017,3 +8017,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Rename the twelve indexed equipment Chi backing fields through their getter/setter pairs.
 - Audit index mapping, types and public property compatibility; paired builds passed.
+
+## Batch 2026-08-31: GS HP/MP experience backing bridge
+
+- Introduce English canonical backing fields for HP/MP/experience and reduction values.
+- Retain private Chinese accessors as compatibility bridges and verify paired builds.

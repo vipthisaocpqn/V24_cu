@@ -3423,6 +3423,8 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 
 2026-08-31: renamed twelve indexed GS PlayersBes equipment Chi backing fields; index mapping, residue and accessor audits passed; paired builds passed.
 
+2026-08-31: added fifteen English canonical HP/MP/experience backing fields with private Chinese compatibility accessors; GS and LoginServer Debug|x86 builds passed.
+
 ## Batch 2026-08-31: LoginServer socket/session state
 
 - Chuẩn hóa identifier nội bộ của `NetState`, `WGSockClient`, `SockClient`.

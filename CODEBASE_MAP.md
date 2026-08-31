@@ -1347,6 +1347,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed twelve indexed equipment Chi backing fields and accessor references to English.
 - Preserved public properties, numeric types and skill-stat behavior.
 
+# Batch 2026-08-31: GS HP/MP experience backing bridge
+
+- Added English canonical backing fields for fifteen HP/MP/experience/reduction values.
+- Kept private Chinese accessor names as one-way compatibility accessors; public contracts unchanged.
+
 # Batch 2026-08-31: GS drop API parameter normalization
 
 - Normalized abbreviated internal parameters in `DropClass` methods to English semantic names.
