@@ -945,3 +945,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Migrated hand-off notification/login branch reads from legacy `array` alias to `commandFields`.
 - Preserved `用户换线通知`/`用户换线登陆` literals, field positions, fallback endpoints and account/session routing.
+
+# Batch 2026-08-31: LoginServer kick/disconnect command fields
+
+- Migrated kick and disconnect branch payload reads from legacy `array` to `commandFields`.
+- Preserved kick command literals, player ID positions, switch-state checks and disconnect behavior.

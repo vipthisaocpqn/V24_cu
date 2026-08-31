@@ -505,7 +505,7 @@ namespace loginServer
 						}
 						else
 						{
-							SendText("踢出玩家失败   ID：   " + array[1] + "   不在线");
+							SendText("踢出玩家失败   ID：   " + commandFields[1] + "   不在线");
 						}
 						Form1.WriteLine(3, "帐号验证收到：" + commandText);
 					}
@@ -518,13 +518,13 @@ namespace loginServer
 					try
 					{
 						commandCode = 17;
-						if (World.TryKickPlayer(array[2]))
+						if (World.TryKickPlayer(commandFields[2]))
 						{
-							SendText("踢出玩家成功   ID：   " + array[1]);
+							SendText("踢出玩家成功   ID：   " + commandFields[1]);
 						}
 						else
 						{
-							SendText("踢出玩家失败   ID：   " + array[1]);
+							SendText("踢出玩家失败   ID：   " + commandFields[1]);
 						}
 						Form1.WriteLine(3, "帐号验证收到：" + commandText);
 					}
@@ -536,9 +536,9 @@ namespace loginServer
 				case "用户换线通知":
 				{
 					commandCode = 18;
-					if (array[2] != "1")
+					if (commandFields[2] != "1")
 					{
-						World.TryKickPlayer(array[1]);
+						World.TryKickPlayer(commandFields[1]);
 						break;
 					}
 					playerS switchingPlayer = World.QueryPlayer(commandFields[1]);
