@@ -7832,6 +7832,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Continue with private state only after caller and event-subscription mapping; retain Chinese wrappers and protected protocol surfaces.
 
+## Batch 2026-08-31: LoginServer gateway frame/session locals
+
+- Refactored 20+ internal identifiers in `WGHandler` and `ThreadParameter`.
+- Audit caught and fixed two stale local references; paired builds then passed.
+
 ## Batch 2026-08-31: GS inter-server broadcast locals
 
 - Chuẩn hóa locals English trong 8 luồng broadcast liên server/client.

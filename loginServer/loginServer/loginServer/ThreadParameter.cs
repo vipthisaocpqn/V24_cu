@@ -2,19 +2,19 @@ namespace loginServer
 {
 	public class ThreadParameter
 	{
-		private byte[] _databyte;
+		private byte[] packetDataValue;
 
-		private playerS Playes;
+		private playerS playerSessionValue;
 
 		public byte[] Databyte
 		{
 			get
 			{
-				return _databyte;
+				return packetDataValue;
 			}
 			set
 			{
-				_databyte = value;
+				packetDataValue = value;
 			}
 		}
 
@@ -22,23 +22,23 @@ namespace loginServer
 		{
 			get
 			{
-				return Playes;
+				return playerSessionValue;
 			}
 			set
 			{
-				Playes = value;
+				playerSessionValue = value;
 			}
 		}
 
-		public ThreadParameter(byte[] date)
+		public ThreadParameter(byte[] packetData)
 		{
-			Databyte = date;
+			Databyte = packetData;
 		}
 
-		public ThreadParameter(byte[] date, playerS play)
+		public ThreadParameter(byte[] packetData, playerS playerSession)
 		{
-			Databyte = date;
-			players = play;
+			Databyte = packetData;
+			players = playerSession;
 		}
 	}
 }

@@ -1171,3 +1171,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 # Batch 2026-08-31: LoginServer gateway/session and GS event state
 
 - Next scope: `WGHandler`, `ThreadParameter` and `EventClass` private state; preserve gateway frame and faction-event protocol behavior.
+
+# Batch 2026-08-31: LoginServer gateway frame/session locals
+
+- Renamed gateway state, frame parsing locals and `ThreadParameter` backing state/parameters to English.
+- Preserved AA66 frame layout, command strings, public properties, wrapper direction and hand-off behavior.

@@ -6,17 +6,17 @@ namespace loginServer
 {
 	public class WGHandler : WGSockClient
 	{
-		private string _ServerId;
+		private string gatewayServerIdValue;
 
 		public string ServerId
 		{
 			get
 			{
-				return _ServerId;
+				return gatewayServerIdValue;
 			}
 			set
 			{
-				_ServerId = value;
+				gatewayServerIdValue = value;
 			}
 		}
 
@@ -26,44 +26,44 @@ namespace loginServer
 			Form1.WriteLine(3, "网关服务器已断开 ID：" + ServerId);
 		}
 
-		public WGHandler(Socket from, RemoveWGClientDelegate rftsl)
-			: base(from, rftsl)
+		public WGHandler(Socket socket, RemoveWGClientDelegate removeClient)
+			: base(socket, removeClient)
 		{
 		}
 
 		// Phân tích frame AA66 từ gateway server theo protocol hiện hữu.
 		public override byte[] ProcessDataReceived(byte[] packetData, int packetLength)
 		{
-			byte[] data = packetData; int length = packetLength;
+			byte[] receivedData = packetData; int receivedLength = packetLength;
 			try
 			{
-				int num = 0;
-				if (170 == data[0] && 102 == data[1])
+				int frameOffset = 0;
+				if (170 == receivedData[0] && 102 == receivedData[1])
 				{
 					byte[] array = new byte[4];
-					Buffer.BlockCopy(data, 2, array, 0, 4);
-					int num2 = BitConverter.ToInt32(array, 0);
-					if (length < num2 + 6)
+					Buffer.BlockCopy(receivedData, 2, array, 0, 4);
+					int payloadLength = BitConverter.ToInt32(array, 0);
+					if (receivedLength < payloadLength + 6)
 					{
 						return null;
 					}
 					while (true)
 					{
-						byte[] array2 = new byte[num2];
-						Buffer.BlockCopy(data, num + 6, array2, 0, num2);
-						num += num2 + 6;
-						DataReceived(array2, num2);
-						if (num >= length || data[num] != 170 || data[num + 1] != 102)
+						byte[] payload = new byte[payloadLength];
+						Buffer.BlockCopy(receivedData, frameOffset + 6, payload, 0, payloadLength);
+						frameOffset += payloadLength + 6;
+						DataReceived(payload, payloadLength);
+						if (frameOffset >= receivedLength || receivedData[frameOffset] != 170 || receivedData[frameOffset + 1] != 102)
 						{
 							break;
 						}
-						Buffer.BlockCopy(data, num + 2, array, 0, 4);
-						num2 = BitConverter.ToInt16(array, 0);
+						Buffer.BlockCopy(receivedData, frameOffset + 2, array, 0, 4);
+						payloadLength = BitConverter.ToInt16(array, 0);
 					}
 				}
 				else if (World.TicketRedTextEnabled == 1)
 				{
-					Form1.WriteLine(1, "错包：" + data[0] + " " + data[1]);
+					Form1.WriteLine(1, "错包：" + receivedData[0] + " " + receivedData[1]);
 				}
 				return null;
 			}
@@ -77,26 +77,26 @@ namespace loginServer
 		// Điều phối command gateway nhận được tới handler LoginServer.
 		public byte[] DataReceived(byte[] packetData, int packetLength)
 		{
-			byte[] data = packetData; int length = packetLength;
-			int num = 0;
+			byte[] receivedData = packetData; int receivedLength = packetLength;
+			int parseStage = 0;
 			try
 			{
-				string @string = Encoding.Default.GetString(data);
-				num = 11;
-				Form1.WriteLine(3, "网关服务器收到：" + @string);
-				num = 1;
-				string[] array = @string.Split('|');
-				num = 2;
-				string text = array[0];
-				if (text != null && text == "服务器连接登陆")
+				string commandText = Encoding.Default.GetString(receivedData);
+				parseStage = 11;
+				Form1.WriteLine(3, "网关服务器收到：" + commandText);
+				parseStage = 1;
+				string[] commandParts = commandText.Split('|');
+				parseStage = 2;
+				string commandName = commandParts[0];
+				if (commandName != null && commandName == "服务器连接登陆")
 				{
-					HandleServerConnectionLogin(array[1]);
+					HandleServerConnectionLogin(commandParts[1]);
 				}
 				return null;
 			}
 			catch (Exception ex)
 			{
-				Form1.WriteLine(1, num + "|出错：" + ex.Message);
+				Form1.WriteLine(1, parseStage + "|出错：" + ex.Message);
 				return null;
 			}
 		}
