@@ -309,6 +309,12 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Preserved public methods, Chinese compatibility wrappers, packet offsets/lengths, SQL/schema, command strings and protected fields.
 - Verification: scope/caller/recursion/collision audit passed; paired GS/LS `Debug|x86` builds passed.
 
+# Batch 2026-08-31: GS drop caller migration
+
+- Migrated traced `DropClass` callers in `World`, `NpcClass` and `SendItem` to English canonical properties.
+- Preserved Chinese SQL column names, drop state values, packet construction and legacy wrappers.
+- Verification: residue/caller/protected-surface audit passed; paired GS/LS `Debug|x86` builds passed.
+
 # Batch 2026-08-31: GS drop property wrappers
 
 - Converted seven `DropClass` Chinese properties to one-way `wrapper tương thích` accessors over existing English canonical properties.

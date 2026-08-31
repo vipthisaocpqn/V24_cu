@@ -8407,13 +8407,13 @@ public class World
                         dropClass.FLD_MAGICNew2 = (int)dBToDataTable.Rows[i]["FLD_MAGIC2"];
                         dropClass.FLD_MAGICNew3 = (int)dBToDataTable.Rows[i]["FLD_MAGIC3"];
                         dropClass.FLD_MAGICNew4 = (int)dBToDataTable.Rows[i]["FLD_MAGIC4"];
-                        dropClass.是否开启公告 = (int)dBToDataTable.Rows[i]["是否开启公告"];
-                        dropClass.会员掉落 = (int)dBToDataTable.Rows[i]["会员掉落"];
+                        dropClass.DropNoticeEnabled = (int)dBToDataTable.Rows[i]["是否开启公告"];
+                        dropClass.MemberDropEnabled = (int)dBToDataTable.Rows[i]["会员掉落"];
                         dropClass.MAPID = (int)dBToDataTable.Rows[i]["掉落地图ID"];
                         dropClass.NPCPID = (int)dBToDataTable.Rows[i]["掉落怪物ID"];
-                        dropClass.数量控制 = (int)dBToDataTable.Rows[i]["数量控制"];
-                        dropClass.当前数量 = (int)dBToDataTable.Rows[i]["当前数量"];
-                        dropClass.最大数量 = (int)dBToDataTable.Rows[i]["最大数量"];
+                        dropClass.QuantityControl = (int)dBToDataTable.Rows[i]["数量控制"];
+                        dropClass.CurrentQuantity = (int)dBToDataTable.Rows[i]["当前数量"];
+                        dropClass.MaximumQuantity = (int)dBToDataTable.Rows[i]["最大数量"];
                         dropClass.FLD_SUNX = (int)dBToDataTable.Rows[i]["FLD_SUNX"];
                         dropClass.FLD_SUND = (int)dBToDataTable.Rows[i]["FLD_SUND"];
                         Drop.Add(dropClass);
@@ -8480,13 +8480,13 @@ public class World
                     dropClass.FLD_MAGICNew2 = (int)dBToDataTable.Rows[i]["FLD_MAGIC2"];
                     dropClass.FLD_MAGICNew3 = (int)dBToDataTable.Rows[i]["FLD_MAGIC3"];
                     dropClass.FLD_MAGICNew4 = (int)dBToDataTable.Rows[i]["FLD_MAGIC4"];
-                    dropClass.是否开启公告 = (int)dBToDataTable.Rows[i]["是否开启公告"];
-                    dropClass.会员掉落 = (int)dBToDataTable.Rows[i]["会员掉落"];
+                    dropClass.DropNoticeEnabled = (int)dBToDataTable.Rows[i]["是否开启公告"];
+                    dropClass.MemberDropEnabled = (int)dBToDataTable.Rows[i]["会员掉落"];
                     dropClass.MAPID = (int)dBToDataTable.Rows[i]["掉落地图ID"];
                     dropClass.NPCPID = (int)dBToDataTable.Rows[i]["掉落怪物ID"];
                     dropClass.FLD_SUNX = (int)dBToDataTable.Rows[i]["FLD_SUNX"];
                     dropClass.FLD_SUND = (int)dBToDataTable.Rows[i]["FLD_SUND"];
-                    dropClass.是否必掉 = (int)dBToDataTable.Rows[i]["是否必掉"];
+                    dropClass.GuaranteedDrop = (int)dBToDataTable.Rows[i]["是否必掉"];
                     Drop_GS.Add(dropClass);
                 }
                 catch (Exception ex)
@@ -8546,13 +8546,13 @@ public class World
                     dropClass.FLD_MAGICNew2 = (int)dBToDataTable.Rows[i]["FLD_MAGIC2"];
                     dropClass.FLD_MAGICNew3 = (int)dBToDataTable.Rows[i]["FLD_MAGIC3"];
                     dropClass.FLD_MAGICNew4 = (int)dBToDataTable.Rows[i]["FLD_MAGIC4"];
-                    dropClass.是否开启公告 = (int)dBToDataTable.Rows[i]["是否开启公告"];
-                    dropClass.会员掉落 = (int)dBToDataTable.Rows[i]["会员掉落"];
+                    dropClass.DropNoticeEnabled = (int)dBToDataTable.Rows[i]["是否开启公告"];
+                    dropClass.MemberDropEnabled = (int)dBToDataTable.Rows[i]["会员掉落"];
                     dropClass.MAPID = (int)dBToDataTable.Rows[i]["掉落地图ID"];
                     dropClass.NPCPID = (int)dBToDataTable.Rows[i]["掉落怪物ID"];
                     dropClass.FLD_SUNX = (int)dBToDataTable.Rows[i]["FLD_SUNX"];
                     dropClass.FLD_SUND = (int)dBToDataTable.Rows[i]["FLD_SUND"];
-                    dropClass.是否必掉 = (int)dBToDataTable.Rows[i]["是否必掉"];
+                    dropClass.GuaranteedDrop = (int)dBToDataTable.Rows[i]["是否必掉"];
                     BossDrop.Add(dropClass);
                 }
                 catch (Exception ex)

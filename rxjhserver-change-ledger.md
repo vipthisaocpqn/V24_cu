@@ -3606,4 +3606,6 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 
 2026-08-31: canonicalized GS GM local item/gold/martial-merit identifiers; UI inputs, business calls and protected SQL/protocol surfaces unchanged. Paired builds passed.
 
+2026-08-31: migrated traced GS `DropClass` callers to English canonical properties; SQL column literals, packet behavior and compatibility wrappers unchanged. Paired builds passed.
+
 2026-08-31: converted seven `DropClass` Chinese properties to one-way compatibility wrappers over existing English properties; drop state and protected contracts unchanged. Paired builds passed.

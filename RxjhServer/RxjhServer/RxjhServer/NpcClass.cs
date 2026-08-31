@@ -3685,7 +3685,7 @@ public class NpcClass : IDisposable
 				{
 					if (FLD_BOSS == 0)
 					{
-						地面物品类2 = new LoaiVatPhamTrenMatDat(array, xxjh_X, xxjh_Y, xxjh_Z, xxjh_Map, yxqname, 0, FLD_PID, drop.是否开启公告, Name, drop.FLD_NAME, FLD_BOSS);
+						地面物品类2 = new LoaiVatPhamTrenMatDat(array, xxjh_X, xxjh_Y, xxjh_Z, xxjh_Map, yxqname, 0, FLD_PID, drop.DropNoticeEnabled, Name, drop.FLD_NAME, FLD_BOSS);
 					}
 					else
 					{
@@ -3786,7 +3786,7 @@ public class NpcClass : IDisposable
 							num4 = xxjh_Y + (float)xNG.Next(-10, 10);
 							break;
 						}
-						地面物品类2 = new LoaiVatPhamTrenMatDat(array, (float)num3, (float)num4, xxjh_Z, xxjh_Map, yxqname, 0, FLD_PID, drop.是否开启公告, Name, drop.FLD_NAME, FLD_BOSS);
+						地面物品类2 = new LoaiVatPhamTrenMatDat(array, (float)num3, (float)num4, xxjh_Z, xxjh_Map, yxqname, 0, FLD_PID, drop.DropNoticeEnabled, Name, drop.FLD_NAME, FLD_BOSS);
 					}
 					if (地面物品类2 == null)
 					{

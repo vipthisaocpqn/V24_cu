@@ -660,7 +660,7 @@ public class SendItem : Form
 				textBox8.Text = item.FLD_MAGIC2.ToString();
 				textBox9.Text = item.FLD_MAGIC3.ToString();
 				textBox10.Text = item.FLD_MAGIC4.ToString();
-				if (item.是否开启公告 == 1)
+				if (item.DropNoticeEnabled == 1)
 				{
 					checkBox1.Checked = true;
 				}
@@ -1066,7 +1066,7 @@ public class SendItem : Form
 					{
 						Form1.WriteLine(4, "物品掉落--物品名:" + drop.FLD_NAME + " 属性1[" + drop.FLD_MAGIC0 + "]属性2[" + drop.FLD_MAGIC1 + "]属性3[" + drop.FLD_MAGIC2 + "]属性4[" + drop.FLD_MAGIC3 + "]属性5[" + drop.FLD_MAGIC4 + "]");
 					}
-					if (drop.是否开启公告 == 1)
+					if (drop.DropNoticeEnabled == 1)
 					{
 						string text = "恭喜[" + yxqname.UserName + "]从[" + 坐标Class.getmapname(Player.NhanVatToaDo_BanDo) + "]的[" + FLD_Name + "]身上获得了[" + drop.FLD_NAME + "]";
 						World.conn.SendText("刷怪掉宝|" + int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[0]) + "|" + text + "|" + World.IDMayChu);
