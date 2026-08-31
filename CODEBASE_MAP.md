@@ -1156,3 +1156,9 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed nine private backing fields across first-drop and stage reward models.
 - Preserved public property names, reward mapping and database-facing class compatibility.
+
+# Batch 2026-08-31: GS lottery and boss event state
+
+- Renamed 20 private state identifiers in `ChouJiangClass` and `BossClass` to English.
+- Preserved `FLD_*` public data properties, event handlers, timer behavior and legacy Chinese surfaces.
+- No SQL/schema, packet/opcode, command or Lua export surface changed.

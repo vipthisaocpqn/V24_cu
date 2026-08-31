@@ -3385,6 +3385,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Audit hướng gọi: English public -> English core; Chinese wrapper -> English public; không recursion.
 - GS và LoginServer `Debug|x86` build thành công.
 
+## Batch 2026-08-31: GS lottery and boss event state
+
+- Chuẩn hóa 20 private identifiers trong `ChouJiangClass` và `BossClass` sang English.
+- Giữ nguyên `FLD_*`, timer/event handler, dữ liệu phần thưởng và Chinese compatibility wrapper.
+- Audit residue/collision/event reference hoàn tất; build đôi đang xác minh.
+
 ## Batch 2026-08-31: GS ranking model state
 
 - Đổi 19 private backing identifiers trong `GuildRanking` và `EventTopClass` sang English rõ nghĩa.

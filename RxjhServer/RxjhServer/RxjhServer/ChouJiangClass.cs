@@ -5,43 +5,43 @@ namespace xxjhServer;
 
 public class ChouJiangClass
 {
-	private int _FLD_PID;
+	private int lotteryProductIdValue;
 
-	private string _FLD_NAME;
+	private string lotteryNameValue;
 
-	private int _FLD_PP;
+	private int lotteryProbabilityValue;
 
-	private int _FLD_NUMBEx;
+	private int lotteryNumberValue;
 
-	private int _FLD_MAGIC0;
+	private int magicValue0;
 
-	private int _FLD_MAGIC1;
+	private int magicValue1;
 
-	private int _FLD_MAGIC2;
+	private int magicValue2;
 
-	private int _FLD_MAGIC3;
+	private int magicValue3;
 
-	private int _FLD_MAGIC4;
+	private int magicValue4;
 
-	private int _FLD_MAGIC5;
+	private int magicValue5;
 
-	private int _noticeEnabled;
+	private int noticeEnabledValue;
 
-	private int _bindingEnabled;
+	private int bindingEnabledValue;
 
-	private int _displayEnabled;
+	private int displayEnabledValue;
 
-	private int _usageDays;
+	private int usageDaysValue;
 
 	public int FLD_PID
 	{
 		get
 		{
-			return _FLD_PID;
+			return lotteryProductIdValue;
 		}
 		set
 		{
-			_FLD_PID = value;
+			lotteryProductIdValue = value;
 		}
 	}
 
@@ -49,11 +49,11 @@ public class ChouJiangClass
 	{
 		get
 		{
-			return _FLD_NAME;
+			return lotteryNameValue;
 		}
 		set
 		{
-			_FLD_NAME = value;
+			lotteryNameValue = value;
 		}
 	}
 
@@ -61,11 +61,11 @@ public class ChouJiangClass
 	{
 		get
 		{
-			return _FLD_PP;
+			return lotteryProbabilityValue;
 		}
 		set
 		{
-			_FLD_PP = value;
+			lotteryProbabilityValue = value;
 		}
 	}
 
@@ -73,11 +73,11 @@ public class ChouJiangClass
 	{
 		get
 		{
-			return _FLD_MAGIC0;
+			return magicValue0;
 		}
 		set
 		{
-			_FLD_MAGIC0 = value;
+			magicValue0 = value;
 		}
 	}
 
@@ -85,11 +85,11 @@ public class ChouJiangClass
 	{
 		get
 		{
-			return _FLD_MAGIC1;
+			return magicValue1;
 		}
 		set
 		{
-			_FLD_MAGIC1 = value;
+			magicValue1 = value;
 		}
 	}
 
@@ -97,11 +97,11 @@ public class ChouJiangClass
 	{
 		get
 		{
-			return _FLD_MAGIC2;
+			return magicValue2;
 		}
 		set
 		{
-			_FLD_MAGIC2 = value;
+			magicValue2 = value;
 		}
 	}
 
@@ -109,11 +109,11 @@ public class ChouJiangClass
 	{
 		get
 		{
-			return _FLD_MAGIC3;
+			return magicValue3;
 		}
 		set
 		{
-			_FLD_MAGIC3 = value;
+			magicValue3 = value;
 		}
 	}
 
@@ -121,11 +121,11 @@ public class ChouJiangClass
 	{
 		get
 		{
-			return _FLD_MAGIC4;
+			return magicValue4;
 		}
 		set
 		{
-			_FLD_MAGIC4 = value;
+			magicValue4 = value;
 		}
 	}
 
@@ -133,22 +133,22 @@ public class ChouJiangClass
 	{
 		get
 		{
-			return _FLD_MAGIC5;
+			return magicValue5;
 		}
 		set
 		{
-			_FLD_MAGIC5 = value;
+			magicValue5 = value;
 		}
 	}
 
 	// Nghiệp vụ: xác định kết quả xổ số có được phát thông báo hay không.
-	public int NoticeEnabled { get => _noticeEnabled; set => _noticeEnabled = value; }
+	public int NoticeEnabled { get => noticeEnabledValue; set => noticeEnabledValue = value; }
 	// Nghiệp vụ: xác định vật phẩm trúng thưởng có bị ràng buộc hay không.
-	public int BindingEnabled { get => _bindingEnabled; set => _bindingEnabled = value; }
+	public int BindingEnabled { get => bindingEnabledValue; set => bindingEnabledValue = value; }
 	// Nghiệp vụ: xác định phần thưởng có được hiển thị cho người chơi hay không.
-	public int DisplayEnabled { get => _displayEnabled; set => _displayEnabled = value; }
+	public int DisplayEnabled { get => displayEnabledValue; set => displayEnabledValue = value; }
 	// Nghiệp vụ: lưu số ngày sử dụng của phần thưởng xổ số.
-	public int UsageDays { get => _usageDays; set => _usageDays = value; }
+	public int UsageDays { get => usageDaysValue; set => usageDaysValue = value; }
 
 	// wrapper tương thích cho cờ thông báo lottery legacy.
 	public int 是否提示 { get => NoticeEnabled; set => NoticeEnabled = value; }
@@ -163,11 +163,11 @@ public class ChouJiangClass
 	{
 		get
 		{
-			return _FLD_NUMBEx;
+			return lotteryNumberValue;
 		}
 		set
 		{
-			_FLD_NUMBEx = value;
+			lotteryNumberValue = value;
 		}
 	}
 

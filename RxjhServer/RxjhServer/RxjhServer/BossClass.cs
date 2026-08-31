@@ -5,29 +5,29 @@ namespace xxjhServer;
 
 public class BossClass : IDisposable
 {
-	private System.Timers.Timer _nanlinCountdownTimer;
+	private System.Timers.Timer nanlinCountdownTimer;
 
-	private System.Timers.Timer _nanlinStartTimer;
+	private System.Timers.Timer nanlinStartTimer;
 
-	private System.Timers.Timer _nanlinEndTimer;
+	private System.Timers.Timer nanlinEndTimer;
 
-	private DateTime _nanlinDeadline;
+	private DateTime nanlinDeadline;
 
-	private float x = 0f;
+	private float bossSpawnX = 0f;
 
-	private float y = 0f;
+	private float bossSpawnY = 0f;
 
 	public BossClass()
 	{
-		_nanlinDeadline = DateTime.Now.AddMinutes(5.0);
-		_nanlinCountdownTimer = new System.Timers.Timer(60000.0);
-		_nanlinCountdownTimer.Elapsed += BroadcastNanlinZhongliCountdown;
-		_nanlinCountdownTimer.Enabled = true;
-		_nanlinCountdownTimer.AutoReset = true;
+		nanlinDeadline = DateTime.Now.AddMinutes(5.0);
+		nanlinCountdownTimer = new System.Timers.Timer(60000.0);
+		nanlinCountdownTimer.Elapsed += BroadcastNanlinZhongliCountdown;
+		nanlinCountdownTimer.Enabled = true;
+		nanlinCountdownTimer.AutoReset = true;
 		BroadcastNanlinZhongliCountdown(null, null);
-		_nanlinStartTimer = new System.Timers.Timer(300000.0);
-		_nanlinStartTimer.Elapsed += StartNanlinZhongliEvent;
-		_nanlinStartTimer.Enabled = true;
+		nanlinStartTimer = new System.Timers.Timer(300000.0);
+		nanlinStartTimer.Elapsed += StartNanlinZhongliEvent;
+		nanlinStartTimer.Enabled = true;
 	}
 
 	// Phát thông báo đếm ngược trước khi sự kiện Nam Lâm Chung Ly bắt đầu.
@@ -35,7 +35,7 @@ public class BossClass : IDisposable
 	{
 		try
 		{
-			int num = (int)_nanlinDeadline.Subtract(DateTime.Now).TotalSeconds;
+			int num = (int)nanlinDeadline.Subtract(DateTime.Now).TotalSeconds;
 			if (num == 0 || num <= 60)
 			{
 				return;
@@ -62,112 +62,112 @@ public class BossClass : IDisposable
 	// Khởi tạo boss và trạng thái chiến đấu của sự kiện Nam Lâm Chung Ly.
 	public void StartNanlinZhongliEvent(object y1, ElapsedEventArgs y2)
 	{
-		_nanlinCountdownTimer.Enabled = false;
-		_nanlinCountdownTimer.Close();
-		_nanlinCountdownTimer.Dispose();
-		_nanlinStartTimer.Enabled = false;
-		_nanlinStartTimer.Close();
-		_nanlinStartTimer.Dispose();
-		_nanlinEndTimer = new System.Timers.Timer((double)World.南林钟离总时间 * 60000.0);
-		_nanlinEndTimer.Elapsed += EndNanlinZhongliEvent;
-		_nanlinEndTimer.Enabled = true;
+		nanlinCountdownTimer.Enabled = false;
+		nanlinCountdownTimer.Close();
+		nanlinCountdownTimer.Dispose();
+		nanlinStartTimer.Enabled = false;
+		nanlinStartTimer.Close();
+		nanlinStartTimer.Dispose();
+		nanlinEndTimer = new System.Timers.Timer((double)World.南林钟离总时间 * 60000.0);
+		nanlinEndTimer.Elapsed += EndNanlinZhongliEvent;
+		nanlinEndTimer.Enabled = true;
 		switch (xNG.Next(1, 24))
 		{
 		case 1:
-			x = -1885f;
-			y = -105f;
+			bossSpawnX = -1885f;
+			bossSpawnY = -105f;
 			break;
 		case 2:
-			x = -1705f;
-			y = -431f;
+			bossSpawnX = -1705f;
+			bossSpawnY = -431f;
 			break;
 		case 3:
-			x = -1785f;
-			y = -1142f;
+			bossSpawnX = -1785f;
+			bossSpawnY = -1142f;
 			break;
 		case 4:
-			x = -2109f;
-			y = -1609f;
+			bossSpawnX = -2109f;
+			bossSpawnY = -1609f;
 			break;
 		case 5:
-			x = -1536f;
-			y = -2005f;
+			bossSpawnX = -1536f;
+			bossSpawnY = -2005f;
 			break;
 		case 6:
-			x = -863f;
-			y = -1498f;
+			bossSpawnX = -863f;
+			bossSpawnY = -1498f;
 			break;
 		case 7:
-			x = 836f;
-			y = -1717f;
+			bossSpawnX = 836f;
+			bossSpawnY = -1717f;
 			break;
 		case 8:
-			x = 1613f;
-			y = -1567f;
+			bossSpawnX = 1613f;
+			bossSpawnY = -1567f;
 			break;
 		case 9:
-			x = 2272f;
-			y = -2128f;
+			bossSpawnX = 2272f;
+			bossSpawnY = -2128f;
 			break;
 		case 10:
-			x = 1456f;
-			y = -176f;
+			bossSpawnX = 1456f;
+			bossSpawnY = -176f;
 			break;
 		case 11:
-			x = 2032f;
-			y = -112f;
+			bossSpawnX = 2032f;
+			bossSpawnY = -112f;
 			break;
 		case 12:
-			x = 1408f;
-			y = 208f;
+			bossSpawnX = 1408f;
+			bossSpawnY = 208f;
 			break;
 		case 13:
-			x = 1984f;
-			y = 1184f;
+			bossSpawnX = 1984f;
+			bossSpawnY = 1184f;
 			break;
 		case 14:
-			x = 1232f;
-			y = 1328f;
+			bossSpawnX = 1232f;
+			bossSpawnY = 1328f;
 			break;
 		case 15:
-			x = 1008f;
-			y = 1536f;
+			bossSpawnX = 1008f;
+			bossSpawnY = 1536f;
 			break;
 		case 16:
-			x = 752f;
-			y = 1504f;
+			bossSpawnX = 752f;
+			bossSpawnY = 1504f;
 			break;
 		case 17:
-			x = 320f;
-			y = 1936f;
+			bossSpawnX = 320f;
+			bossSpawnY = 1936f;
 			break;
 		case 18:
-			x = 80f;
-			y = 1856f;
+			bossSpawnX = 80f;
+			bossSpawnY = 1856f;
 			break;
 		case 19:
-			x = -560f;
-			y = 1856f;
+			bossSpawnX = -560f;
+			bossSpawnY = 1856f;
 			break;
 		case 20:
-			x = -1120f;
-			y = 992f;
+			bossSpawnX = -1120f;
+			bossSpawnY = 992f;
 			break;
 		case 21:
-			x = -2288f;
-			y = 2020f;
+			bossSpawnX = -2288f;
+			bossSpawnY = 2020f;
 			break;
 		case 22:
-			x = -2160f;
-			y = 1600f;
+			bossSpawnX = -2160f;
+			bossSpawnY = 1600f;
 			break;
 		case 23:
-			x = -1840f;
-			y = 912f;
+			bossSpawnX = -1840f;
+			bossSpawnY = 912f;
 			break;
 		}
 		string[] array = World.南林钟离一参数.Split(';');
-		World.AddBossEveNpc(int.Parse(array[0]), x, y, int.Parse(array[1]));
+		World.AddBossEveNpc(int.Parse(array[0]), bossSpawnX, bossSpawnY, int.Parse(array[1]));
 		try
 		{
 			if (World.MonSter.TryGetValue(int.Parse(array[0]), out var value))
@@ -184,31 +184,31 @@ public class BossClass : IDisposable
 	// Kết thúc timer và giải phóng tài nguyên sự kiện Nam Lâm Chung Ly.
 	public void EndNanlinZhongliEvent(object y1, ElapsedEventArgs y2)
 	{
-		_nanlinEndTimer.Enabled = false;
-		_nanlinEndTimer.Close();
-		_nanlinEndTimer.Dispose();
+		nanlinEndTimer.Enabled = false;
+		nanlinEndTimer.Close();
+		nanlinEndTimer.Dispose();
 		Dispose();
 	}
 
 	public void Dispose()
 	{
-		if (_nanlinCountdownTimer != null)
+		if (nanlinCountdownTimer != null)
 		{
-			_nanlinCountdownTimer.Enabled = false;
-			_nanlinCountdownTimer.Close();
-			_nanlinCountdownTimer.Dispose();
+			nanlinCountdownTimer.Enabled = false;
+			nanlinCountdownTimer.Close();
+			nanlinCountdownTimer.Dispose();
 		}
-		if (_nanlinStartTimer != null)
+		if (nanlinStartTimer != null)
 		{
-			_nanlinStartTimer.Enabled = false;
-			_nanlinStartTimer.Close();
-			_nanlinStartTimer.Dispose();
+			nanlinStartTimer.Enabled = false;
+			nanlinStartTimer.Close();
+			nanlinStartTimer.Dispose();
 		}
-		if (_nanlinEndTimer != null)
+		if (nanlinEndTimer != null)
 		{
-			_nanlinEndTimer.Enabled = false;
-			_nanlinEndTimer.Close();
-			_nanlinEndTimer.Dispose();
+			nanlinEndTimer.Enabled = false;
+			nanlinEndTimer.Close();
+			nanlinEndTimer.Dispose();
 		}
 		World.南林钟离 = null;
 	}
