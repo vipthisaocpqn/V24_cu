@@ -500,6 +500,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed local region list, payload, offset and packet variables in `HandleServerListRequest` to English business names.
 - Preserved opcode `23`, offsets, length bytes, region ordering and Chinese compatibility wrapper behavior; paired builds passed.
 
+# Batch 2026-08-31: LoginServer server-selection packet locals
+
+- Renamed local selection buffers, server identifiers, status messages and selected-player references in `HandleServerSelection` to English business names.
+- Preserved selection opcode/offsets/lengths, error messages, hand-off properties and Chinese compatibility entry point; paired builds passed.
+
 # Batch 2026-08-31: LoginServer registry lookup/disconnect locals
 
 - Renamed local player/session and server registry variables in `World.cs` lookup, kick, online-count and disconnect flows to English business names.

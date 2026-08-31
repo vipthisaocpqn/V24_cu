@@ -7164,6 +7164,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Normalize local buffers/counts/indexes in `HandleServerListRequest`.
 - Keep opcode, offsets, length bytes, ordering and wrapper behavior unchanged.
 
+## Batch 2026-08-31: LoginServer server-selection packet locals
+
+- Normalize local buffers and selected-player state in `HandleServerSelection`.
+- Keep all wire fields, offsets, lengths, messages and compatibility entry points unchanged.
+
 ## Batch 2026-08-31: LoginServer registry lookup/disconnect locals
 
 - Normalize local state in player lookup, kick, online-count and server disconnect flows.

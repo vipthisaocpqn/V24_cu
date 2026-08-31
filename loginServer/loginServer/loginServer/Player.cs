@@ -422,19 +422,19 @@ namespace loginServer
 			{
 				if (RxjhClass.DAXIE(UserIdentifier) == -1)
 				{
-					if (World.KillList.TryGetValue(UserIdentifier, out var value))
+					if (World.KillList.TryGetValue(UserIdentifier, out var movementRecord))
 					{
-						if (value.MovementAttemptCount < 3)
+						if (movementRecord.MovementAttemptCount < 3)
 						{
-							value.MovementAttemptCount++;
+							movementRecord.MovementAttemptCount++;
 							byte[] array = SetMsg("检查到你使用非法复制软件\r\n连续3次使用非法注入封永久\r\n请重新登录游戏(2)");
 							Client.Send(array, array.Length);
 						}
 						else
 						{
 						DBA.ExeSqlCommand("UPDATE  TBL_ACCOUNT  SET  FLD_ZT=99999  WHERE  FLD_ID='" + UserIdentifier + "'", "rxjhaccount");
-							byte[] array2 = SetMsg("检查到你使用非法复制软件\r\n连续3次使用非法注入封永久\r\n请重新登录游戏(3)");
-							Client.Send(array2, array2.Length);
+							byte[] repeatedLoginMessage = SetMsg("检查到你使用非法复制软件\r\n连续3次使用非法注入封永久\r\n请重新登录游戏(3)");
+							Client.Send(repeatedLoginMessage, repeatedLoginMessage.Length);
 						}
 					}
 					else
@@ -444,62 +444,62 @@ namespace loginServer
 							UserId = UserIdentifier,
 							move = 1
 						});
-						byte[] array3 = SetMsg("检查到你使用非法复制软件\r\n连续3次使用非法注入封永久\r\n请重新登录游戏(1)");
-						Client.Send(array3, array3.Length);
+						byte[] initialBlockMessage = SetMsg("检查到你使用非法复制软件\r\n连续3次使用非法注入封永久\r\n请重新登录游戏(1)");
+						Client.Send(initialBlockMessage, initialBlockMessage.Length);
 					}
 					return;
 				}
-				playerS playerS2 = World.QueryPlayer(UserIdentifier);
-				if (playerS2 != null)
+				playerS selectedPlayer = World.QueryPlayer(UserIdentifier);
+				if (selectedPlayer != null)
 				{
-					if (playerS2.LoginOut)
+					if (selectedPlayer.LoginOut)
 					{
-						byte[] array4 = SetMsg("已踢出离线或卡号人物\r\n请重新登录游戏");
-						Client.Send(array4, array4.Length);
+						byte[] kickedPlayerMessage = SetMsg("已踢出离线或卡号人物\r\n请重新登录游戏");
+						Client.Send(kickedPlayerMessage, kickedPlayerMessage.Length);
 						return;
 					}
-					int num = data[4];
-					int num2 = data[8];
-					ServerClass serverClass = World.ServerList[num - 1];
-					byte[] bytes = Encoding.Default.GetBytes(serverClass.ServerList[num2 - 1].SERVER_IP);
-					byte[] bytes2 = BitConverter.GetBytes(int.Parse(serverClass.ServerList[num2 - 1].SERVER_PORT));
-					byte[] bytes3 = Encoding.Default.GetBytes(serverClass.ServerList[num2 - 1].SERVER_NAME);
-					byte[] bytes4 = BitConverter.GetBytes(bytes.Length);
-					byte[] bytes5 = BitConverter.GetBytes(bytes3.Length);
-					byte[] array5 = new byte[6 + bytes.Length + bytes2.Length + bytes3.Length + 2 + bytes3.Length];
-					array5[0] = 100;
-					array5[1] = 128;
-					array5[4] = bytes4[0];
-					Buffer.BlockCopy(BitConverter.GetBytes(array5.Length - 4), 0, array5, 2, 2);
-					Buffer.BlockCopy(bytes, 0, array5, 6, bytes.Length);
-					Buffer.BlockCopy(bytes2, 0, array5, 6 + bytes.Length, bytes2.Length);
-					Buffer.BlockCopy(bytes3, 0, array5, array5.Length - bytes3.Length - bytes3.Length - 2, bytes3.Length);
-					Buffer.BlockCopy(bytes3, 0, array5, array5.Length - bytes3.Length, bytes3.Length);
-					array5[array5.Length - bytes3.Length - 2] = bytes5[0];
-					array5[array5.Length - bytes3.Length - 2 - bytes3.Length - 2] = bytes5[0];
-					byte[] array6 = new byte[array5.Length + 4];
-					Buffer.BlockCopy(array5, 0, array6, 0, array5.Length);
-					Buffer.BlockCopy(BitConverter.GetBytes(serverClass.ServerList[num2 - 1].ServerZId), 0, array6, array6.Length - 2, 2);
-					Client.Send(array6, array6.Length);
-					playerS2.OriginalServerIndex = serverClass.ServerList[num2 - 1].ServerId;
-					playerS2.OriginalServerIp = serverClass.ServerList[num2 - 1].SERVER_IP;
-					playerS2.OriginalServerPort = serverClass.ServerList[num2 - 1].SERVER_PORT;
-					playerS2.OriginalServerId = serverClass.ServerList[num2 - 1].ServerZId;
-					playerS2.SilverSquareServerIp = serverClass.ServerList[20].SERVER_IP;
-					playerS2.SilverSquareServerPort = serverClass.ServerList[20].SERVER_PORT;
+					int selectedRegionIndex = data[4];
+					int selectedLineIndex = data[8];
+					ServerClass serverClass = World.ServerList[selectedRegionIndex - 1];
+					byte[] serverIpBytes = Encoding.Default.GetBytes(serverClass.ServerList[selectedLineIndex - 1].SERVER_IP);
+					byte[] serverPortBytes = BitConverter.GetBytes(int.Parse(serverClass.ServerList[selectedLineIndex - 1].SERVER_PORT));
+					byte[] serverNameBytes = Encoding.Default.GetBytes(serverClass.ServerList[selectedLineIndex - 1].SERVER_NAME);
+					byte[] serverIpLengthBytes = BitConverter.GetBytes(serverIpBytes.Length);
+					byte[] serverNameLengthBytes = BitConverter.GetBytes(serverNameBytes.Length);
+					byte[] serverSelectionPacket = new byte[6 + serverIpBytes.Length + serverPortBytes.Length + serverNameBytes.Length + 2 + serverNameBytes.Length];
+					serverSelectionPacket[0] = 100;
+					serverSelectionPacket[1] = 128;
+					serverSelectionPacket[4] = serverIpLengthBytes[0];
+					Buffer.BlockCopy(BitConverter.GetBytes(serverSelectionPacket.Length - 4), 0, serverSelectionPacket, 2, 2);
+					Buffer.BlockCopy(serverIpBytes, 0, serverSelectionPacket, 6, serverIpBytes.Length);
+					Buffer.BlockCopy(serverPortBytes, 0, serverSelectionPacket, 6 + serverIpBytes.Length, serverPortBytes.Length);
+					Buffer.BlockCopy(serverNameBytes, 0, serverSelectionPacket, serverSelectionPacket.Length - serverNameBytes.Length - serverNameBytes.Length - 2, serverNameBytes.Length);
+					Buffer.BlockCopy(serverNameBytes, 0, serverSelectionPacket, serverSelectionPacket.Length - serverNameBytes.Length, serverNameBytes.Length);
+					serverSelectionPacket[serverSelectionPacket.Length - serverNameBytes.Length - 2] = serverNameLengthBytes[0];
+					serverSelectionPacket[serverSelectionPacket.Length - serverNameBytes.Length - 2 - serverNameBytes.Length - 2] = serverNameLengthBytes[0];
+					byte[] serverSelectionResponse = new byte[serverSelectionPacket.Length + 4];
+					Buffer.BlockCopy(serverSelectionPacket, 0, serverSelectionResponse, 0, serverSelectionPacket.Length);
+					Buffer.BlockCopy(BitConverter.GetBytes(serverClass.ServerList[selectedLineIndex - 1].ServerZId), 0, serverSelectionResponse, serverSelectionResponse.Length - 2, 2);
+					Client.Send(serverSelectionResponse, serverSelectionResponse.Length);
+					selectedPlayer.OriginalServerIndex = serverClass.ServerList[selectedLineIndex - 1].ServerId;
+					selectedPlayer.OriginalServerIp = serverClass.ServerList[selectedLineIndex - 1].SERVER_IP;
+					selectedPlayer.OriginalServerPort = serverClass.ServerList[selectedLineIndex - 1].SERVER_PORT;
+					selectedPlayer.OriginalServerId = serverClass.ServerList[selectedLineIndex - 1].ServerZId;
+					selectedPlayer.SilverSquareServerIp = serverClass.ServerList[20].SERVER_IP;
+					selectedPlayer.SilverSquareServerPort = serverClass.ServerList[20].SERVER_PORT;
 					LoginProcessState = 3;
 				}
 				else
 				{
-					byte[] array7 = SetMsg("已踢出离线或卡号人物\r\n请重新登录游戏");
-					Client.Send(array7, array7.Length);
+					byte[] loginOutMessage = SetMsg("已踢出离线或卡号人物\r\n请重新登录游戏");
+					Client.Send(loginOutMessage, loginOutMessage.Length);
 				}
 			}
 			catch (Exception ex)
 			{
-				byte[] array8 = SetMsg("系统错误,请联系客服人员");
+				byte[] selectionErrorMessage = SetMsg("系统错误,请联系客服人员");
 				Form1.WriteLine(1, "选定服务器列表  错误" + ex.Message);
-				Client.Send(array8, array8.Length);
+				Client.Send(selectionErrorMessage, selectionErrorMessage.Length);
 			}
 		}
 
