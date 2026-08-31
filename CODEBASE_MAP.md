@@ -920,3 +920,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Normalized English local identifiers across shout, drop, line, couple, PK, box, lottery and global announcement flows.
 - Preserved Chinese command strings, notice indexes/styles, packet behavior and compatibility wrappers.
+
+# Batch 2026-08-31: LoginServer hand-off state fields
+
+- Renamed private `playerS` session, timer and server-switch backing fields to English.
+- Preserved public property names, Chinese wrappers, command strings and hand-off payload mapping.

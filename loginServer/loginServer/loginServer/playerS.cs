@@ -7,45 +7,45 @@ namespace loginServer
 {
 	public class playerS
 	{
-		private System.Timers.Timer _sessionActivityTimer = new System.Timers.Timer(600000.0);
+		private System.Timers.Timer sessionActivityTimer = new System.Timers.Timer(600000.0);
 
-		private System.Timers.Timer _serverSwitchTimer = new System.Timers.Timer(15000.0);
+		private System.Timers.Timer serverSwitchTimer = new System.Timers.Timer(15000.0);
 
 		// wrapper tương thích cho timer hoạt động phiên legacy.
-		public System.Timers.Timer npcyd { get => _sessionActivityTimer; set => _sessionActivityTimer = value; }
+		public System.Timers.Timer npcyd { get => sessionActivityTimer; set => sessionActivityTimer = value; }
 		// wrapper tương thích cho timer chuyển line legacy.
-		public System.Timers.Timer 换线timer { get => _serverSwitchTimer; set => _serverSwitchTimer = value; }
+		public System.Timers.Timer 换线timer { get => serverSwitchTimer; set => serverSwitchTimer = value; }
 
 		// Quản lý timer timeout cho quy trình hand-off chuyển line của LoginServer.
-		public System.Timers.Timer ServerSwitchTimer { get => _serverSwitchTimer; set => _serverSwitchTimer = value; }
+		public System.Timers.Timer ServerSwitchTimer { get => serverSwitchTimer; set => serverSwitchTimer = value; }
 		// Nghiệp vụ: quản lý timer theo dõi thời gian hoạt động của phiên đăng nhập.
-		public System.Timers.Timer SessionActivityTimer { get => _sessionActivityTimer; set => _sessionActivityTimer = value; }
+		public System.Timers.Timer SessionActivityTimer { get => sessionActivityTimer; set => sessionActivityTimer = value; }
 
-		private string _boundAccount = string.Empty;
+		private string boundAccount = string.Empty;
 
 		public DateTime time;
 
 		private string userId;
 
-		private int _originalServerIndex;
+		private int originalServerIndex;
 
-		private string _originalServerIp;
+		private string originalServerIp;
 
-		private string _originalServerPort;
+		private string originalServerPort;
 
-		private int _originalServerId;
+		private int originalServerId;
 
-		private string _silverSquareServerIp;
+		private string silverSquareServerIp;
 
-		private string _silverSquareServerPort;
+		private string silverSquareServerPort;
 
 		private string userName;
 
-		private bool _loginout;
+		private bool isLoggedOut;
 
-		private string _offlineTraining;
+		private string offlineTraining;
 
-		private int _isServerSwitching;
+		private int serverSwitchState;
 
 		private string _UserIp;
 
@@ -98,7 +98,7 @@ namespace loginServer
 		private ParameterizedThreadStart _startPhysicalMonsterAttack1;
 
 		// Nghiệp vụ: lưu cờ packet dùng trong quy trình hand-off chuyển server.
-		private int _packetServerSwitchFlag;
+		private int packetServerSwitchFlag;
 
 		public string UserId
 		{
@@ -221,17 +221,17 @@ namespace loginServer
 		{
 			get
 			{
-				return _loginout;
+				return isLoggedOut;
 			}
 			set
 			{
-				_loginout = value;
+				isLoggedOut = value;
 			}
 		}
 
 		// Nghiệp vụ: English aliases cho state phiên, giữ field legacy làm backing state.
 		// Nghiệp vụ: trạng thái packet yêu cầu chuyển server của phiên người chơi.
-		public int PacketServerSwitch { get => _packetServerSwitchFlag; set => _packetServerSwitchFlag = value; }
+		public int PacketServerSwitch { get => packetServerSwitchFlag; set => packetServerSwitchFlag = value; }
 		// Nghiệp vụ: tên nhân vật/tài khoản dùng trong các bước hand-off.
 		public string UserName { get => userName; set => userName = value; }
 		// Nghiệp vụ: định danh tài khoản dùng xuyên suốt phiên LoginServer.
@@ -239,11 +239,11 @@ namespace loginServer
 		// Nghiệp vụ: thời điểm bắt đầu phiên để tính timeout hoạt động.
 		public DateTime SessionStartTime { get => time; set => time = value; }
 		// Nghiệp vụ: xác định phiên đã đăng xuất hoặc đóng hay chưa.
-		public bool IsLoggedOut { get => _loginout; set => _loginout = value; }
+		public bool IsLoggedOut { get => isLoggedOut; set => isLoggedOut = value; }
 		// Nghiệp vụ: trạng thái luyện công offline của người chơi.
-		public string OfflineTraining { get => _offlineTraining; set => _offlineTraining = value; }
+		public string OfflineTraining { get => offlineTraining; set => offlineTraining = value; }
 		// Nghiệp vụ: cờ phiên đang thực hiện chuyển server.
-		public int IsServerSwitching { get => _isServerSwitching; set => _isServerSwitching = value; }
+		public int IsServerSwitching { get => serverSwitchState; set => serverSwitchState = value; }
 		// Nghiệp vụ: địa chỉ IP dùng để kiểm tra và theo dõi phiên.
 		public string PlayerIp { get => UserIp; set => UserIp = value; }
 		// Nghiệp vụ: mã server hiện tại của người chơi.
@@ -261,9 +261,9 @@ namespace loginServer
 		// Nghiệp vụ: trạng thái kết nối hiện tại của phiên người chơi.
 		public int ConnectionState { get => conn; set => conn = value; }
 		// Nghiệp vụ: lưu trạng thái luyện công offline của phiên.
-		public string OfflineTrainingState { get => _offlineTraining; set => _offlineTraining = value; }
+		public string OfflineTrainingState { get => offlineTraining; set => offlineTraining = value; }
 		// Nghiệp vụ: lưu cờ phiên đang chuyển line/server.
-		public int ServerSwitchingState { get => _isServerSwitching; set => _isServerSwitching = value; }
+		public int ServerSwitchingState { get => serverSwitchState; set => serverSwitchState = value; }
 		// Nghiệp vụ: lưu trạng thái bùa vàng của nhân vật.
 		public string GoldTalismanState { get => _goldTalisman; set => _goldTalisman = value; }
 		// Nghiệp vụ: lưu nghề nghiệp dùng trong xác thực phiên.
@@ -794,25 +794,25 @@ namespace loginServer
 		public bool SkillExecutionBlocked { get => _skillStuck; set => _skillStuck = value; }
 
 		// Nghiệp vụ: lưu số thứ tự server nguồn trong quy trình chuyển line.
-		public int OriginalServerIndex { get => _originalServerIndex; set => _originalServerIndex = value; }
+		public int OriginalServerIndex { get => originalServerIndex; set => originalServerIndex = value; }
 		// Nghiệp vụ: lưu địa chỉ IP server nguồn để hoàn tất hand-off.
-		public string OriginalServerIp { get => _originalServerIp; set => _originalServerIp = value; }
+		public string OriginalServerIp { get => originalServerIp; set => originalServerIp = value; }
 		// Nghiệp vụ: lưu cổng kết nối của server nguồn.
-		public string OriginalServerPort { get => _originalServerPort; set => _originalServerPort = value; }
+		public string OriginalServerPort { get => originalServerPort; set => originalServerPort = value; }
 		// Nghiệp vụ: lưu ID server nguồn trong phiên đăng nhập.
-		public int OriginalServerId { get => _originalServerId; set => _originalServerId = value; }
+		public int OriginalServerId { get => originalServerId; set => originalServerId = value; }
 		// Nghiệp vụ: lưu IP quảng trường bạc được dùng khi chuyển server.
-		public string SilverSquareServerIp { get => _silverSquareServerIp; set => _silverSquareServerIp = value; }
+		public string SilverSquareServerIp { get => silverSquareServerIp; set => silverSquareServerIp = value; }
 		// Nghiệp vụ: lưu cổng quảng trường bạc trong phiên hand-off.
-		public string SilverSquareServerPort { get => _silverSquareServerPort; set => _silverSquareServerPort = value; }
+		public string SilverSquareServerPort { get => silverSquareServerPort; set => silverSquareServerPort = value; }
 		// Nghiệp vụ: liên kết tài khoản gốc với nhân vật đang hand-off.
-		public string BoundAccount { get => _boundAccount; set => _boundAccount = value; }
+		public string BoundAccount { get => boundAccount; set => boundAccount = value; }
 		// Nghiệp vụ: lưu trạng thái treo máy/offline của phiên người chơi.
-		public string OfflineMode { get => _offlineTraining; set => _offlineTraining = value; }
+		public string OfflineMode { get => offlineTraining; set => offlineTraining = value; }
 		// Nghiệp vụ: lưu trạng thái đang chuyển server của phiên hand-off.
-		public int ServerSwitchState { get => _isServerSwitching; set => _isServerSwitching = value; }
+		public int ServerSwitchState { get => serverSwitchState; set => serverSwitchState = value; }
 		// Nghiệp vụ: lưu cờ packet chuyển server theo hợp đồng giao tiếp hiện hữu.
-		public int PacketServerSwitchFlag { get => _packetServerSwitchFlag; set => _packetServerSwitchFlag = value; }
+		public int PacketServerSwitchFlag { get => packetServerSwitchFlag; set => packetServerSwitchFlag = value; }
 
 		// wrapper tương thích cho caller legacy bắt đầu chuyển line.
 		// wrapper tương thích cho API bắt đầu chuyển line legacy.

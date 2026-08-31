@@ -3732,3 +3732,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: renamed LoginServer private listener lifecycle field `m_Disposed` to `isDisposed`; no public/protocol surface changed; paired builds passed.
 2026-08-31: renamed private LoginServer message-model backing fields to `fieldIndex`, `userName`, `textId`, `messageText`, `userClientIp`, `mapId` and `messageType`; public/compatibility surfaces unchanged; paired builds passed.
 2026-08-31: normalized GS Connect broadcast locals to `characterNameValue`, `noticeMessage`, `serverLineValue` and `announcementMessage`; no protocol or payload change; paired builds passed.
+2026-08-31: renamed private LoginServer `playerS` hand-off backing fields to English; public property and Chinese compatibility surfaces unchanged; paired builds passed.
