@@ -1416,3 +1416,18 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Normalized abbreviated internal parameters in `DropClass` methods to English semantic names.
 - Preserved method names, overloads, public FLD mapping, Chinese wrappers and drop behavior.
+
+# Audit 2026-08-31: LoginServer World auth/session hand-off alignment
+
+- Confirmed English canonical implementations for account registration, player query, login/logout, kick, online-count, server disconnect, server lookup and player server-switch notification in `loginServer/loginServer/loginServer/World.cs`.
+- Chinese public names in this workflow are retained as one-way compatibility wrappers or protocol/reflection-facing surfaces; no Chinese-vs-English implementation mismatch was found.
+- Preserved server IDs, hand-off routing, wire command strings, delimiters, payload fields, packet lengths and disconnect ordering. No rename applied where the symbol could be a wire/reflection contract.
+
+# Protocol map 2026-08-31: GS personal-shop and item-combination handlers
+
+- Dispatch `6402` -> item combination handler; request reads item ID at offset `14` and quantity at offset `22`; result packet uses opcode `793` with unchanged fields.
+- Dispatch `7179` -> personal-shop owner operation handler; sub-operation is read from byte `10`, shop-name length from offset `11`, and shop-name bytes from offset `13`.
+- Dispatch `7181` -> enter personal-shop handler; target player ID is read at offset `11` and sub-operation remains byte `10`.
+- Dispatch `7194`/`7195` -> personal-shop query handlers; response opcodes `50200`, `6428`, `12316`, `5660` and existing `Write2`/`Write4` layouts are protected.
+- Personal-shop response helpers use opcodes `2588`, `3100` and `3868`; all `Write2`/`Write4`/`Write8`, `SendPacket` arguments, offsets and client-facing literals are protected during identifier refactor.
+- Safe refactor boundary: private handler/helper names and semantic locals may be renamed only after every direct caller is enumerated; dispatch opcode values and packet construction must remain byte-for-byte equivalent.

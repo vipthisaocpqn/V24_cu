@@ -395,6 +395,18 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 
 - Status: completed
 - Topic: GS batch REF-151 session teardown and relog wrapper migration
+
+## 2026-08-31 - LoginServer World auth/session hand-off audit
+
+- Compared LoginServer `World.cs` English canonical methods with Chinese public compatibility wrappers across login, logout, kick, online count, server lookup, disconnect and server-switch paths.
+- Verified no internal caller still requires a Chinese implementation in this mapped scope; preserved wire commands, delimiters, payload values and hand-off ordering.
+- This audit strengthens the GS/LS mapping but is not counted as a rename batch because changing these public surfaces would add protocol/reflection risk without a safe caller migration.
+
+## 2026-08-31 - GS personal-shop packet mapping
+
+- Mapped item-combination and personal-shop dispatch handlers before refactor: `6402`, `7179`, `7181`, `7194`, `7195`.
+- Recorded protected request offsets and response packet opcodes in `CODEBASE_MAP.md`; no packet bytes or protocol constants changed.
+- The personal-shop workflow is selected as the next implementation candidate once direct callers and private helper overloads are fully enumerated.
 - Summary: continued immediately into the next login/session batch by moving relog, exit, and LS kick dispatch onto English entry points while preserving the original Chinese implementations and packet bytes.
 - Evidence:
   - routed opcode `3` packet dispatch through `HandleExitGame(...)`

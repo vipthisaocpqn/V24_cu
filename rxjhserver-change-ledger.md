@@ -2487,6 +2487,20 @@ Purpose: line-level audit trail for every meaningful planning, environment, and 
 - Verification: paired Debug|x86 builds passed with 0 errors; LoginServer 0 warnings and GS 133 pre-existing warnings.
 ### REF-218
 
+### REF-230
+
+- Scope: LoginServer `World.cs` auth/session and GS hand-off mapping audit.
+- Result: English methods remain canonical; Chinese names are retained only as one-way compatibility/protected surfaces in the audited workflow.
+- Safety: no SQL/schema, wire command, packet payload/opcode/length/offset, Lua export, reflection name or hand-off ordering changed.
+- Verification: declaration/caller comparison completed; no safe 20-method rename batch identified in this public protocol-facing scope.
+
+### REF-231
+
+- Scope: GS personal-shop/item-combination protocol mapping.
+- Result: dispatch, request offsets, response opcodes and packet write boundaries recorded for the next identifier batch.
+- Safety: mapping-only change; no C# behavior, SQL, packet payload, opcode, length or offset changed.
+- Verification: direct handler declarations and dispatch references cross-checked in `Players.cs`.
+
 - Date: 2026-08-29
 - Scope: GS expedition-team and dungeon lifecycle classes
 - Change type: English API migration

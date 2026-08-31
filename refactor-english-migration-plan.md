@@ -8082,3 +8082,14 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize five private equipment enhancement, soul, evolution and attribute text helpers in `PlayersBes`.
 - Keep client-facing Chinese text and packet data unchanged; audit callers and parsing offsets.
+
+## Audit 2026-08-31: LoginServer World auth/session hand-off alignment
+
+- Cross-checked `World.cs` English implementations and Chinese compatibility surfaces for login, logout, player/server lookup, kick, disconnect and server-switch flows.
+- No unsafe public rename was applied: remaining Chinese symbols are wrappers or protected protocol/reflection surfaces. The English implementations remain canonical for internal logic.
+
+## Mapping 2026-08-31: GS personal-shop packet boundary
+
+- Mapped dispatch opcodes `6402`, `7179`, `7181`, `7194` and `7195` and their handler offsets before any rename.
+- Protected request offsets `10`, `11`, `13`, `14`, `22`, `29`, `31`, response opcodes `793`, `2588`, `3100`, `3868`, `12316`, `50200`, `6428`, `5660`, and all packet write ordering.
+- Next code batch may rename only private methods/semantic locals after direct-caller and overload audit; it must not alter packet values or protected fields.
