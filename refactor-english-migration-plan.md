@@ -7665,6 +7665,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Chuẩn hóa locals `ProcessReceivedPacket` thành `receivedPacket`, `payloadLength`, `opcodeBytes`.
 - Giữ nguyên opcode read, packet length, dispatch payload và protocol client; hai build pass.
 
+## Batch 2026-08-31: LoginServer network address helper naming
+
+- Chuẩn hóa tham số/local của `NetState.IpToInt` thành `remoteIp`/`addressSeparator`.
+- Giữ nguyên IPv4 parsing, network byte order và connection registration; hai build pass.
+
 ## Batch 2026-08-31: LoginServer session/config loop indices
 
 - Chuẩn hóa loop indices cấu hình và database row thành `regionIndex`/`rowIndex`.

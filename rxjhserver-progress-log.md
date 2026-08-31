@@ -3391,6 +3391,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 2026-08-31: renamed GS parser/kick locals to descriptive player identifiers; lookup, cleanup and LoginServer synchronization preserved; paired builds passed.
 2026-08-31: renamed GS duplicate-login parse result `result` to `duplicateServerId`; routing and LS command mapping preserved; paired builds passed.
 2026-08-31: renamed LoginServer `NetState` packet locals to `receivedPacket`/`opcodeBytes`; opcode read and payload dispatch preserved; paired builds passed.
+2026-08-31: renamed LoginServer `NetState.IpToInt` locals to descriptive English names; IPv4 parsing and network conversion preserved; paired builds passed.
 2026-08-31: renamed private LoginServer message-model backing fields in `狮子吼Class.cs`/`TxtClass.cs`; public properties and Chinese compatibility wrappers preserved; paired builds passed.
 2026-08-31: normalized GS Connect broadcast locals for shout/drop/line/couple/PK/box/lottery/announcement; packet strings and wrappers preserved; paired builds passed.
 2026-08-31: renamed LoginServer `playerS` hand-off backing fields for timers, account, source server, switch state and packet flag; public wrappers/payload preserved; paired builds passed.

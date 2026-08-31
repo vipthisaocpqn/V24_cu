@@ -90,10 +90,10 @@ namespace loginServer
 		}
 
 	// Nghiệp vụ: chuyển địa chỉ IPv4 sang số để quản lý kết nối.
-	private static long IpToInt(string ip)
+	private static long IpToInt(string remoteIp)
 		{
-			char[] separator = new char[1] { '.' };
-			string[] addressParts = ip.Split(separator);
+			char[] addressSeparator = new char[1] { '.' };
+			string[] addressParts = remoteIp.Split(addressSeparator);
 			return (long.Parse(addressParts[0]) << 24) | (long.Parse(addressParts[1]) << 16) | (long.Parse(addressParts[2]) << 8) | long.Parse(addressParts[3]);
 		}
 

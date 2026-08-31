@@ -1011,6 +1011,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed `NetState.ProcessReceivedPacket` locals to `receivedPacket`, `payloadLength` and `opcodeBytes`.
 - Preserved opcode reads, packet length, payload dispatch and client protocol behavior.
 
+# Batch 2026-08-31: LoginServer network address helper naming
+
+- Renamed private `NetState.IpToInt` parameters/locals to `remoteIp` and `addressSeparator`.
+- Preserved IPv4 parsing order, network byte conversion and connection registration behavior.
+
 # Batch 2026-08-31: LoginServer session/config loop indices
 
 - Renamed configuration and database-row loop indices to `regionIndex` and `rowIndex` in `World.cs`.
