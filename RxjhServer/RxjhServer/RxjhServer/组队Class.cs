@@ -228,35 +228,35 @@ public class 组队Class : IDisposable
 				红包 = false;
 				红包时间 = 0;
 			}
-			Players value2;
+			Players connectedMember;
 			if (组队列表 != null)
 			{
-				foreach (Players value5 in 组队列表.Values)
+				foreach (Players partyMember in 组队列表.Values)
 				{
-					if (World.allConnectedChars.TryGetValue(value5.ID_ToanServerCuaNhanVat, out value2))
+					if (World.allConnectedChars.TryGetValue(partyMember.ID_ToanServerCuaNhanVat, out connectedMember))
 					{
-						if (value5.组队id == 0)
+						if (partyMember.组队id == 0)
 						{
-							退出(value5, 0);
+							退出(partyMember, 0);
 						}
-						value5.DisplayPartyMembers();
+						partyMember.DisplayPartyMembers();
 						if (红包 && 红包时间 > 0)
 						{
-							if (value5.DanhSachTrangThaiThem != null && !value5.GetAddState(1000000050))
+							if (partyMember.DanhSachTrangThaiThem != null && !partyMember.GetAddState(1000000050))
 							{
-								LoaiTrangThaiThem 追加状态类2 = new LoaiTrangThaiThem(value5, 红包时间, 1000000050, 0);
-								value5.DanhSachTrangThaiThem.TryAdd(追加状态类2.FLD_PID, 追加状态类2);
-								value5.ApplyStatusEffect(BitConverter.GetBytes(1000000050), 1, 红包时间);
+								LoaiTrangThaiThem partyGiftStatus = new LoaiTrangThaiThem(partyMember, 红包时间, 1000000050, 0);
+								partyMember.DanhSachTrangThaiThem.TryAdd(partyGiftStatus.FLD_PID, partyGiftStatus);
+								partyMember.ApplyStatusEffect(BitConverter.GetBytes(1000000050), 1, 红包时间);
 							}
 						}
-						else if (value5.DanhSachTrangThaiThem != null && value5.GetAddState(1000000050))
+						else if (partyMember.DanhSachTrangThaiThem != null && partyMember.GetAddState(1000000050))
 						{
-							value5.DanhSachTrangThaiThem[1000000050].ClearAdditionalStatus();
+							partyMember.DanhSachTrangThaiThem[1000000050].ClearAdditionalStatus();
 						}
 					}
-					else if (tem != null && !tem.Contains(value5))
+					else if (tem != null && !tem.Contains(partyMember))
 					{
-						tem.Add(value5);
+						tem.Add(partyMember);
 					}
 				}
 			}
@@ -264,7 +264,7 @@ public class 组队Class : IDisposable
 			{
 				foreach (Players item2 in tem)
 				{
-					if (组队列表 != null && 组队列表.TryGetValue(item2.ID_ToanServerCuaNhanVat, out value2))
+					if (组队列表 != null && 组队列表.TryGetValue(item2.ID_ToanServerCuaNhanVat, out connectedMember))
 					{
 						组队列表.TryRemove(item2.ID_ToanServerCuaNhanVat, out var _);
 						item2.组队id = 0;

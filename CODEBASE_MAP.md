@@ -1312,6 +1312,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Migrated party disposal and automatic offline-member validation callers to English backing state and locals.
 - Preserved packet hex payloads, offsets, Chinese notification APIs and party transitions.
 
+# Batch 2026-08-31: GS party timer local normalization
+
+- Renamed timer-loop member/status locals to English semantic names.
+- Preserved status ID `1000000050`, packet bytes/offsets and Chinese API calls.
+
 # Batch 2026-08-31: GS drop API parameter normalization
 
 - Normalized abbreviated internal parameters in `DropClass` methods to English semantic names.

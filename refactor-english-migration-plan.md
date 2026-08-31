@@ -7982,3 +7982,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Migrate disposal and automatic offline-member validation callers to canonical English state.
 - Audit packet constants/offsets, Chinese notification calls and paired builds.
+
+## Batch 2026-08-31: GS party timer local normalization
+
+- Normalize member and gift-status locals in the automatic party timer.
+- Audit status ID, packet payload/offsets and paired builds.
