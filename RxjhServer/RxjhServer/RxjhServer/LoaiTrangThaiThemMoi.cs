@@ -17,6 +17,11 @@ public class LoaiTrangThaiThemMoi : IDisposable
 
 	private int _quantityType;
 
+	// Nghiệp vụ: timer kết thúc trạng thái cộng thêm mới.
+	public System.Timers.Timer NewAdditionalStatusTimer { get => npcyd; set => npcyd = value; }
+	// Nghiệp vụ: thời điểm trạng thái cộng thêm mới hết hạn.
+	public DateTime NewAdditionalStatusExpiration { get => time; set => time = value; }
+
 	public int FLD_PID
 	{
 		get

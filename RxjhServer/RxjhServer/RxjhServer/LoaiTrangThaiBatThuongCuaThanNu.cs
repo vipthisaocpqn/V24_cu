@@ -22,6 +22,15 @@ public class LoaiTrangThaiBatThuongCuaThanNu : IDisposable
 
 	private double _damage;
 
+	// Nghiệp vụ: timer kết thúc hiệu ứng bất thường của Thần Nữ.
+	public System.Timers.Timer DeityStatusTimer { get => npcyd; set => npcyd = value; }
+	// Nghiệp vụ: timer xử lý nhịp hiệu ứng của Thần Nữ.
+	public System.Timers.Timer DeityPeriodicTimer { get => yczt; set => yczt = value; }
+	// Nghiệp vụ: thời điểm hiệu ứng Thần Nữ hết hạn.
+	public DateTime DeityStatusExpiration { get => time; set => time = value; }
+	// Nghiệp vụ: nhân vật chịu hiệu ứng Thần Nữ.
+	public Players DeityAffectedPlayer { get => Play; set => Play = value; }
+
 	public int FLD_PID
 	{
 		get

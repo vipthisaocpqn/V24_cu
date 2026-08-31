@@ -17,6 +17,19 @@ public class LoaiTrangThaiThem : IDisposable
 
 	private int _FLD_xESIDE1;
 
+	// Nghiệp vụ: timer kết thúc trạng thái cộng thêm.
+	public System.Timers.Timer AdditionalStatusTimer { get => npcyd; set => npcyd = value; }
+	// Nghiệp vụ: thời điểm trạng thái cộng thêm hết hạn.
+	public DateTime AdditionalStatusExpiration { get => time; set => time = value; }
+	// Nghiệp vụ: nhân vật nhận trạng thái cộng thêm.
+	public Players TargetPlayer { get => Play; set => Play = value; }
+	// Nghiệp vụ: giá trị số thực của trạng thái cộng thêm.
+	public double AdditionalStatusValue { get => vale; set => vale = value; }
+	// Nghiệp vụ: mã vật phẩm hoặc hiệu ứng tạo trạng thái.
+	public int AdditionalStatusId { get => FLD_PID; set => FLD_PID = value; }
+	// Nghiệp vụ: vị trí trang bị liên quan tới trạng thái.
+	public int EquipmentSlot { get => FLD_xESIDE1; set => FLD_xESIDE1 = value; }
+
 	private double vale
 	{
 		get

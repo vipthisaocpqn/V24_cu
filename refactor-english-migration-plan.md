@@ -7048,3 +7048,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize the parser's internal locals and canonical state properties after confirming every substring offset.
 - Keep the Chinese parsing wrapper and encoded attribute output unchanged.
+
+## Batch 2026-08-31: abnormal-status state accessors
+
+- Add English canonical accessors for the four abnormal/additional status models while retaining legacy state fields.
+- Audit accessor direction and avoid timer, status-value, packet and persistence behavior changes.

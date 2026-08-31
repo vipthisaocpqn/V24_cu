@@ -383,3 +383,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Migrated the internal parser state in `Itimesx.ParseAttributeStage` to `attributeBytes`, `Quantity`, `AttributeType`, `QigongAttributeType` and `AttributeQuantity`.
 - Preserved substring offsets, length branches, Chinese wrappers and item encoding behavior; paired builds passed.
+
+# Batch 2026-08-31: abnormal-status state accessors
+
+- Added 20 commented English accessors over legacy abnormal-status fields in four GS status models.
+- Preserved backing fields, timer behavior, status values and all protocol/SQL surfaces; paired builds passed.

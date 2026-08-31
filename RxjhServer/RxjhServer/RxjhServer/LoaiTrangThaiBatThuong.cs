@@ -22,6 +22,23 @@ public class LoaiTrangThaiBatThuong : IDisposable
 
 	public int NpcPlayId;
 
+	// Nghiệp vụ: timer kết thúc hiệu ứng bất thường trên nhân vật.
+	public System.Timers.Timer StatusExpirationTimer { get => npcyd; set => npcyd = value; }
+	// Nghiệp vụ: timer xử lý nhịp hiệu ứng chảy máu hoặc giảm mana.
+	public System.Timers.Timer PeriodicEffectTimer { get => yczt; set => yczt = value; }
+	// Nghiệp vụ: lượng sát thương định kỳ của hiệu ứng.
+	public double PeriodicEffectAmount { get => ycztsl; set => ycztsl = value; }
+	// Nghiệp vụ: thời điểm hiệu ứng hết hạn.
+	public DateTime ExpirationTime { get => time; set => time = value; }
+	// Nghiệp vụ: nhân vật đang chịu hiệu ứng.
+	public Players AffectedPlayer { get => Play; set => Play = value; }
+	// Nghiệp vụ: nhân vật phụ dùng cho hiệu ứng diện rộng.
+	public Players SecondaryAffectedPlayer { get => PlayS; set => PlayS = value; }
+	// Nghiệp vụ: quái vật hoặc chủ thể liên quan tới hiệu ứng.
+	public NpcClass AffectedNpc { get => Npc; set => Npc = value; }
+	// Nghiệp vụ: mã nhân vật gây hiệu ứng độc.
+	public int EffectSourcePlayerId { get => 下毒人物; set => 下毒人物 = value; }
+
 	private int _FLD_PID;
 
 	private double _FLD_NUM;
