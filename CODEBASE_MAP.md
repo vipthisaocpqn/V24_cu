@@ -444,3 +444,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed local frame parser and PVP aggregation variables to `frameLength`, `framePayload`, `pvpScore`, `pvpEntryCount` and `pvpEntries`.
 - Preserved CC99 framing, length calculations, PVP command and forwarded fields; paired builds passed.
+
+# Batch 2026-08-31: LoginServer login-recheck field locals
+
+- Renamed the complete `复查用户登陆` block locals from `array6/array7` to `recheckEntries/entryFields` while preserving every positional index and field mapping.
+- Recheck command, session properties, GS mapping and all protocol data remain unchanged; paired builds passed.

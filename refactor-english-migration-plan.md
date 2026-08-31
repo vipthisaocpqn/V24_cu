@@ -7108,3 +7108,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize the frame parser and PVP aggregation locals to English role names.
 - Keep CC99 framing, length math, command strings and forwarded fields byte-compatible.
+
+## Batch 2026-08-31: LoginServer login-recheck field locals
+
+- Rename the complete `复查用户登陆` local arrays to English names in one block.
+- Preserve positional indexes, session state and GS hand-off mapping exactly.
