@@ -7847,6 +7847,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Refactored 20+ internal connection/reconnect/send/broadcast identifiers.
 - Verified callback direction, overloads, socket lifecycle and protected wire surfaces; paired builds passed.
 
+## Batch 2026-08-31: GS NPC state backing fields
+
+- Renamed 19 private `NpcClass` identifiers; retained public `templayer` after compiler protected-surface audit.
+- GS/LoginServer paired builds passed; packet, DB and wrapper surfaces unchanged.
+
 ## Batch 2026-08-31: GS drop API parameter normalization
 
 - Normalized `leve`, `play`, `MID`, `NID` internal parameters across drop methods.

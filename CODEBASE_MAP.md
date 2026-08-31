@@ -1192,6 +1192,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed 20+ internal state, callback and parsing identifiers across `AtServerConnect`, `ATSockClient` and `BbcServer`.
 - Preserved public callback wrappers, socket behavior, command strings and wire protocol.
 
+# Batch 2026-08-31: GS NPC state backing fields
+
+- Renamed 19 private `NpcClass` state identifiers for companion, NPC and reward lifecycle state.
+- Preserved public fields such as `templayer`, public properties, Chinese/reflection surfaces and gameplay behavior.
+
 # Batch 2026-08-31: GS drop API parameter normalization
 
 - Normalized abbreviated internal parameters in `DropClass` methods to English semantic names.

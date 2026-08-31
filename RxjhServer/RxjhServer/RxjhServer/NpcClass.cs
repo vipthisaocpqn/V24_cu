@@ -11,17 +11,17 @@ namespace xxjhServer;
 
 public class NpcClass : IDisposable
 {
-	private static readonly PlayGjClass asfd = new PlayGjClass();
+	private static readonly PlayGjClass attackComparerTemplate = new PlayGjClass();
 
-	private readonly object object_0 = new object();
+	private readonly object npcSyncLock = new object();
 
-	public Reverser<PlayGjClass> reverser = new Reverser<PlayGjClass>(asfd.GetType(), "攻击数量", ReverserInfo.Direction.DESC);
+	public Reverser<PlayGjClass> reverser = new Reverser<PlayGjClass>(attackComparerTemplate.GetType(), "攻击数量", ReverserInfo.Direction.DESC);
 
 	public List<PlayGjClass> PlayGjList = new List<PlayGjClass>();
 
 	public ConcurrentDictionary<int, Players> templayer = new ConcurrentDictionary<int, Players>();
 
-	private ConcurrentDictionary<int, Players> PlayList;
+	private ConcurrentDictionary<int, Players> playerAttackers;
 
 	public System.Timers.Timer 自动移动;
 
@@ -29,19 +29,19 @@ public class NpcClass : IDisposable
 
 	public System.Timers.Timer 自动复活;
 
-	private static Random xan;
+	private static Random randomGenerator;
 
 	public ConcurrentDictionary<int, LoaiTrangThaiBatThuong> 异常状态;
 
-	private 灵兽类 _PlayCw;
+	private 灵兽类 beastCompanionValue;
 
 	private float _FLD_FACE1;
 
 	private float _FLD_FACE2;
 
-	private int _IsNpc;
+	private int isNpcValue;
 
-	private string _Name;
+	private string nameValue;
 
 	private int _FLD_INDEX;
 
@@ -71,9 +71,9 @@ public class NpcClass : IDisposable
 
 	private int _xxjh_HP;
 
-	private int _yanwangBlastAccumulatedDamage;
+	private int yanwangBlastDamageValue;
 
-	private int _Level;
+	private int levelValue;
 
 	private double _FLD_DF;
 
@@ -89,33 +89,33 @@ public class NpcClass : IDisposable
 
 	private bool _NPC死亡;
 
-	private bool _oneTimeMonster;
+	private bool oneTimeMonsterValue;
 
-	private bool _monsterYanwangBlast;
+	private bool yanwangBlastEnabledValue;
 
 	public int 怪物数字;
 
-	private bool _isFatalSkillDeath;
+	private bool fatalSkillDeathValue;
 
-	private double _fatalSkillDeathDropRateBonus;
+	private double fatalDropRateBonusValue;
 
-	private double _fatalSkillDeathExperienceBonus;
+	private double fatalExperienceBonusValue;
 
-	private double _fatalSkillDeathMartialMeritBonus;
+	private double fatalMartialMeritBonusValue;
 
-	private double _fatalSkillDeathMoneyBonus;
+	private double fatalMoneyBonusValue;
 
-	private static List<int> 有技能的BOSS列表 = new List<int> { 15419, 15420, 15421, 15422, 15423, 15424, 16403, 16404 };
+	private static List<int> bossesWithSkills = new List<int> { 15419, 15420, 15421, 15422, 15423, 15424, 16403, 16404 };
 
 	public 灵兽类 PlayCw
 	{
 		get
 		{
-			return _PlayCw;
+			return beastCompanionValue;
 		}
 		set
 		{
-			_PlayCw = value;
+			beastCompanionValue = value;
 		}
 	}
 
@@ -202,11 +202,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _IsNpc;
+			return isNpcValue;
 		}
 		set
 		{
-			_IsNpc = value;
+			isNpcValue = value;
 		}
 	}
 
@@ -214,11 +214,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _Name;
+			return nameValue;
 		}
 		set
 		{
-			_Name = value;
+			nameValue = value;
 		}
 	}
 
@@ -382,11 +382,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _yanwangBlastAccumulatedDamage;
+			return yanwangBlastDamageValue;
 		}
 		set
 		{
-			_yanwangBlastAccumulatedDamage = value;
+			yanwangBlastDamageValue = value;
 		}
 	}
 
@@ -394,11 +394,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _Level;
+			return levelValue;
 		}
 		set
 		{
-			_Level = value;
+			levelValue = value;
 		}
 	}
 
@@ -502,11 +502,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _oneTimeMonster;
+			return oneTimeMonsterValue;
 		}
 		set
 		{
-			_oneTimeMonster = value;
+			oneTimeMonsterValue = value;
 		}
 	}
 
@@ -514,11 +514,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _monsterYanwangBlast;
+			return yanwangBlastEnabledValue;
 		}
 		set
 		{
-			_monsterYanwangBlast = value;
+			yanwangBlastEnabledValue = value;
 		}
 	}
 
@@ -526,11 +526,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _isFatalSkillDeath;
+			return fatalSkillDeathValue;
 		}
 		set
 		{
-			_isFatalSkillDeath = value;
+			fatalSkillDeathValue = value;
 		}
 	}
 
@@ -538,11 +538,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _fatalSkillDeathDropRateBonus;
+			return fatalDropRateBonusValue;
 		}
 		set
 		{
-			_fatalSkillDeathDropRateBonus = value;
+			fatalDropRateBonusValue = value;
 		}
 	}
 
@@ -550,11 +550,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _fatalSkillDeathExperienceBonus;
+			return fatalExperienceBonusValue;
 		}
 		set
 		{
-			_fatalSkillDeathExperienceBonus = value;
+			fatalExperienceBonusValue = value;
 		}
 	}
 
@@ -562,11 +562,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _fatalSkillDeathMartialMeritBonus;
+			return fatalMartialMeritBonusValue;
 		}
 		set
 		{
-			_fatalSkillDeathMartialMeritBonus = value;
+			fatalMartialMeritBonusValue = value;
 		}
 	}
 
@@ -574,11 +574,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _fatalSkillDeathMoneyBonus;
+			return fatalMoneyBonusValue;
 		}
 		set
 		{
-			_fatalSkillDeathMoneyBonus = value;
+			fatalMoneyBonusValue = value;
 		}
 	}
 
@@ -804,9 +804,9 @@ public class NpcClass : IDisposable
 
 	public NpcClass()
 	{
-		xan = new Random(DateTime.Now.Millisecond);
-		PlayList = new ConcurrentDictionary<int, Players>();
-		double interval = xan.Next(5000, 15000);
+		randomGenerator = new Random(DateTime.Now.Millisecond);
+		playerAttackers = new ConcurrentDictionary<int, Players>();
+		double interval = randomGenerator.Next(5000, 15000);
 		自动移动 = new System.Timers.Timer(interval);
 		自动移动.Elapsed += HandleAutomaticMovementTimer;
 		自动移动.AutoReset = true;
@@ -829,7 +829,7 @@ public class NpcClass : IDisposable
 	{
 		if (!Play.Client.IsOfflineTraining && !Contains(Play))
 		{
-			PlayList.TryAdd(Play.ID_ToanServerCuaNhanVat, Play);
+			playerAttackers.TryAdd(Play.ID_ToanServerCuaNhanVat, Play);
 		}
 	}
 
@@ -838,7 +838,7 @@ public class NpcClass : IDisposable
 	{
 		if (Contains(payer))
 		{
-			PlayList.TryRemove(payer.ID_ToanServerCuaNhanVat, out var _);
+			playerAttackers.TryRemove(payer.ID_ToanServerCuaNhanVat, out var _);
 		}
 	}
 
@@ -846,7 +846,7 @@ public class NpcClass : IDisposable
 	public bool Contains(Players payer)
 	{
 		Players value;
-		return PlayList != null && PlayList.Count != 0 && PlayList.TryGetValue(payer.ID_ToanServerCuaNhanVat, out value);
+		return playerAttackers != null && playerAttackers.Count != 0 && playerAttackers.TryGetValue(payer.ID_ToanServerCuaNhanVat, out value);
 	}
 
 	// Nghiệp vụ: ghi nhận người chơi và lượng HP liên quan trong trạng thái NPC.
@@ -859,7 +859,7 @@ public class NpcClass : IDisposable
 			{
 				return;
 			}
-			using (new Lock(object_0, "Play_Add"))
+			using (new Lock(npcSyncLock, "Play_Add"))
 			{
 				for (int i = 0; i < PlayGjList.Count; i++)
 				{
@@ -974,10 +974,10 @@ public class NpcClass : IDisposable
 			{
 				templayer.Clear();
 			}
-			if (PlayList != null)
+			if (playerAttackers != null)
 			{
-				PlayList.Clear();
-				PlayList = null;
+				playerAttackers.Clear();
+				playerAttackers = null;
 			}
 		}
 		catch (Exception ex)
@@ -990,14 +990,14 @@ public class NpcClass : IDisposable
 	// Nghiệp vụ: phát packet loại NPC khỏi vùng nhìn của người chơi.
 	public void SendDespawnPacketToNearbyPlayers()
 	{
-		if (PlayList == null)
+		if (playerAttackers == null)
 		{
 			return;
 		}
 		int num = 0;
 		try
 		{
-			foreach (Players value2 in PlayList.Values)
+			foreach (Players value2 in playerAttackers.Values)
 			{
 				num = 1;
 				if (value2.Client != null)
@@ -1013,10 +1013,10 @@ public class NpcClass : IDisposable
 				}
 			}
 			num = 4;
-			if (PlayList != null)
+			if (playerAttackers != null)
 			{
 				num = 5;
-				PlayList.Clear();
+				playerAttackers.Clear();
 				num = 6;
 			}
 		}
@@ -1035,29 +1035,29 @@ public class NpcClass : IDisposable
 
 	public void getbl()
 	{
-		if (PlayList.Count > 0)
+		if (playerAttackers.Count > 0)
 		{
-			Form1.WriteLine(2, _Name + "   人物：" + PlayList.Count);
+			Form1.WriteLine(2, nameValue + "   人物：" + playerAttackers.Count);
 			if (自动移动 != null)
 			{
-				Form1.WriteLine(2, _Name + "   人物_自动移动：" + 自动移动.Enabled);
+				Form1.WriteLine(2, nameValue + "   人物_自动移动：" + 自动移动.Enabled);
 			}
 			if (自动攻击 != null)
 			{
-				Form1.WriteLine(2, _Name + "   人物_自动攻击：" + 自动攻击.Enabled);
+				Form1.WriteLine(2, nameValue + "   人物_自动攻击：" + 自动攻击.Enabled);
 			}
 			if (自动复活 != null)
 			{
-				Form1.WriteLine(2, _Name + "   人物_自动复活：" + 自动复活.Enabled);
+				Form1.WriteLine(2, nameValue + "   人物_自动复活：" + 自动复活.Enabled);
 			}
 		}
 		if (PlayGjList.Count > 0)
 		{
-			Form1.WriteLine(2, _Name + "   攻击：" + PlayGjList.Count);
+			Form1.WriteLine(2, nameValue + "   攻击：" + PlayGjList.Count);
 		}
 		if (PlayCw != null)
 		{
-			Form1.WriteLine(2, _Name + "   灵兽：" + PlayCw.Name + "主人名：" + PlayCw.ZrName);
+			Form1.WriteLine(2, nameValue + "   灵兽：" + PlayCw.Name + "主人名：" + PlayCw.ZrName);
 		}
 	}
 
@@ -1097,7 +1097,7 @@ public class NpcClass : IDisposable
 			{
 				自动移动.Enabled = false;
 			}
-			else if (!NPC死亡 && FLD_AT > 0.0 && PlayList.Count >= 1)
+			else if (!NPC死亡 && FLD_AT > 0.0 && playerAttackers.Count >= 1)
 			{
 				num = 2;
 				Random random2 = new Random(DateTime.Now.Millisecond);
@@ -1231,7 +1231,7 @@ public class NpcClass : IDisposable
 			Random random = new Random(DateTime.Now.Millisecond);
 			num = 5;
 			int num3 = random.Next(num2 - 8, num2 + 8);
-			if (PlayList.TryGetValue(PlayerWid, out var value))
+			if (playerAttackers.TryGetValue(PlayerWid, out var value))
 			{
 				switch (value.Player_Zx)
 				{
@@ -2176,7 +2176,7 @@ public class NpcClass : IDisposable
 	{
 		try
 		{
-			if (attackType == 29 && 有技能的BOSS列表.Contains(FLD_PID))
+			if (attackType == 29 && bossesWithSkills.Contains(FLD_PID))
 			{
 				using 发包类 发包类 = new 发包类();
 				发包类.Write4(playerWorldId);
@@ -2278,11 +2278,11 @@ public class NpcClass : IDisposable
 		}
 		try
 		{
-			if (PlayList == null)
+			if (playerAttackers == null)
 			{
 				return;
 			}
-			foreach (Players value2 in PlayList.Values)
+			foreach (Players value2 in playerAttackers.Values)
 			{
 				if (value2.Client != null && value2.Client.xunning)
 				{
@@ -2295,7 +2295,7 @@ public class NpcClass : IDisposable
 				Players value;
 				if (Contains(value2))
 				{
-					PlayList.TryRemove(value2.ID_ToanServerCuaNhanVat, out value);
+					playerAttackers.TryRemove(value2.ID_ToanServerCuaNhanVat, out value);
 				}
 				if (value2.NpcList != null && value2.NpcList.Count > 0)
 				{
@@ -2303,7 +2303,7 @@ public class NpcClass : IDisposable
 					{
 						if (value3.Contains(value2))
 						{
-							value3.PlayList.TryRemove(value2.ID_ToanServerCuaNhanVat, out value);
+							value3.playerAttackers.TryRemove(value2.ID_ToanServerCuaNhanVat, out value);
 						}
 					}
 				}
@@ -2729,7 +2729,7 @@ public class NpcClass : IDisposable
 		}
 		NPC死亡 = true;
 		int num = 0;
-		if (!PlayList.TryGetValue(UserWorldId, out var value))
+		if (!playerAttackers.TryGetValue(UserWorldId, out var value))
 		{
 			return;
 		}
@@ -4717,7 +4717,7 @@ public class NpcClass : IDisposable
 		}
 		try
 		{
-			foreach (Players value2 in PlayList.Values)
+			foreach (Players value2 in playerAttackers.Values)
 			{
 				Players value;
 				if (value2.Client != null)
@@ -4730,7 +4730,7 @@ public class NpcClass : IDisposable
 				else
 				{
 					value2.Client.Dispose();
-					PlayList.TryRemove(value2.ID_ToanServerCuaNhanVat, out value);
+					playerAttackers.TryRemove(value2.ID_ToanServerCuaNhanVat, out value);
 				}
 				if (!World.allConnectedChars.ContainsKey(value2.Client.WorldId))
 				{
@@ -4738,7 +4738,7 @@ public class NpcClass : IDisposable
 					{
 						value2.Client.Dispose();
 					}
-					PlayList.TryRemove(value2.ID_ToanServerCuaNhanVat, out value);
+					playerAttackers.TryRemove(value2.ID_ToanServerCuaNhanVat, out value);
 				}
 			}
 		}

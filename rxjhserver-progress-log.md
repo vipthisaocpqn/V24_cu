@@ -3397,6 +3397,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Giữ nguyên callback public/wrapper, socket lifecycle, command và wire protocol.
 - Audit và build GS/LoginServer `Debug|x86` thành công.
 
+## Batch 2026-08-31: GS NPC state backing fields
+
+- Chuẩn hóa 19 private state trong `NpcClass`.
+- Compiler audit buộc giữ nguyên public field `templayer`; các state private còn lại đã đổi an toàn.
+- GS và LoginServer `Debug|x86` build thành công.
+
 ## Batch 2026-08-31: GS drop API parameter normalization
 
 - Chuẩn hóa tham số viết tắt trong các method drop sang tên English rõ nghiệp vụ.
