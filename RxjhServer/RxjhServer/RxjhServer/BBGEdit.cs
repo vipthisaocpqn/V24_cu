@@ -530,7 +530,7 @@ public class BBGEdit : Form
             this.groupBox1.Size = new System.Drawing.Size(229, 585);
             this.groupBox1.TabIndex = 19;
             this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "物品列表";
+            this.groupBox1.Text = "Danh sách vật phẩm";
             // 
             // label28
             // 
@@ -549,7 +549,7 @@ public class BBGEdit : Form
             this.label27.Name = "label27";
             this.label27.Size = new System.Drawing.Size(59, 12);
             this.label27.TabIndex = 13;
-            this.label27.Text = "物品总数:";
+            this.label27.Text = "Tổng số vật phẩm:";
             // 
             // listBox1
             // 
@@ -573,7 +573,7 @@ public class BBGEdit : Form
             this.groupBox3.Size = new System.Drawing.Size(484, 48);
             this.groupBox3.TabIndex = 21;
             this.groupBox3.TabStop = false;
-            this.groupBox3.Text = "百宝阁内物品";
+            this.groupBox3.Text = "Vật phẩm trong Bách Bảo Các";
             // 
             // comboBox1
             // 
@@ -594,7 +594,7 @@ public class BBGEdit : Form
             this.label17.Name = "label17";
             this.label17.Size = new System.Drawing.Size(65, 12);
             this.label17.TabIndex = 55;
-            this.label17.Text = "按条件查找";
+            this.label17.Text = "Tìm theo điều kiện";
             // 
             // button3
             // 
@@ -602,7 +602,7 @@ public class BBGEdit : Form
             this.button3.Name = "button3";
             this.button3.Size = new System.Drawing.Size(92, 23);
             this.button3.TabIndex = 54;
-            this.button3.Text = "查看所有物品";
+            this.button3.Text = "Xem tất cả vật phẩm";
             this.button3.UseVisualStyleBackColor = true;
             this.button3.Click += new System.EventHandler(this.button3_Click);
             // 
@@ -612,7 +612,7 @@ public class BBGEdit : Form
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(67, 23);
             this.button2.TabIndex = 9;
-            this.button2.Text = "查找";
+            this.button2.Text = "Tìm kiếm";
             this.button2.UseVisualStyleBackColor = true;
             this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
@@ -675,7 +675,7 @@ public class BBGEdit : Form
             this.groupBox2.Size = new System.Drawing.Size(404, 585);
             this.groupBox2.TabIndex = 20;
             this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "物品属性";
+            this.groupBox2.Text = "Thuộc tính vật phẩm";
             // 
             // textBox21
             // 
@@ -691,7 +691,7 @@ public class BBGEdit : Form
             this.label21.Name = "label21";
             this.label21.Size = new System.Drawing.Size(59, 12);
             this.label21.TabIndex = 75;
-            this.label21.Text = "FLD_小时:";
+            this.label21.Text = "FLD_HOUR:";
             // 
             // textBox20
             // 
@@ -723,7 +723,7 @@ public class BBGEdit : Form
             this.label18.Name = "label18";
             this.label18.Size = new System.Drawing.Size(59, 12);
             this.label18.TabIndex = 71;
-            this.label18.Text = "FLD_披风:";
+            this.label18.Text = "FLD_CLOAK:";
             // 
             // button6
             // 
@@ -731,7 +731,7 @@ public class BBGEdit : Form
             this.button6.Name = "button6";
             this.button6.Size = new System.Drawing.Size(67, 23);
             this.button6.TabIndex = 70;
-            this.button6.Text = "选择物品";
+            this.button6.Text = "Chọn vật phẩm";
             this.button6.UseVisualStyleBackColor = true;
             this.button6.Click += new System.EventHandler(this.button6_Click);
             // 
@@ -765,7 +765,7 @@ public class BBGEdit : Form
             this.label15.Name = "label15";
             this.label15.Size = new System.Drawing.Size(59, 12);
             this.label15.TabIndex = 66;
-            this.label15.Text = "FLD_绑定:";
+            this.label15.Text = "FLD_BIND:";
             // 
             // textBox16
             // 
@@ -781,7 +781,7 @@ public class BBGEdit : Form
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(59, 12);
             this.label14.TabIndex = 64;
-            this.label14.Text = "FLD_进化:";
+            this.label14.Text = "FLD_EVOLUTION:";
             // 
             // textBox13
             // 
@@ -797,7 +797,7 @@ public class BBGEdit : Form
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(83, 12);
             this.label9.TabIndex = 62;
-            this.label9.Text = "FLD_中级附魂:";
+            this.label9.Text = "FLD_MID_SOUL:";
             // 
             // textBox2
             // 
@@ -813,7 +813,7 @@ public class BBGEdit : Form
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(83, 12);
             this.label3.TabIndex = 60;
-            this.label3.Text = "FLD_初级附魂:";
+            this.label3.Text = "FLD_LOW_SOUL:";
             // 
             // button5
             // 
@@ -821,7 +821,7 @@ public class BBGEdit : Form
             this.button5.Name = "button5";
             this.button5.Size = new System.Drawing.Size(75, 23);
             this.button5.TabIndex = 59;
-            this.button5.Text = "删除";
+            this.button5.Text = "Xóa";
             this.button5.UseVisualStyleBackColor = true;
             this.button5.Click += new System.EventHandler(this.button5_Click);
             // 
@@ -831,7 +831,7 @@ public class BBGEdit : Form
             this.button4.Name = "button4";
             this.button4.Size = new System.Drawing.Size(75, 23);
             this.button4.TabIndex = 54;
-            this.button4.Text = "添加";
+            this.button4.Text = "Thêm";
             this.button4.UseVisualStyleBackColor = true;
             this.button4.Click += new System.EventHandler(this.button4_Click);
             // 
@@ -842,7 +842,7 @@ public class BBGEdit : Form
             this.label20.Name = "label20";
             this.label20.Size = new System.Drawing.Size(77, 12);
             this.label20.TabIndex = 53;
-            this.label20.Text = "注:120字以内";
+            this.label20.Text = "Ghi chú: tối đa 120 ký tự";
             // 
             // button1
             // 
@@ -850,7 +850,7 @@ public class BBGEdit : Form
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(75, 23);
             this.button1.TabIndex = 52;
-            this.button1.Text = "修改";
+            this.button1.Text = "Sửa";
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
@@ -1065,7 +1065,7 @@ public class BBGEdit : Form
             this.label40.Name = "label40";
             this.label40.Size = new System.Drawing.Size(53, 12);
             this.label40.TabIndex = 42;
-            this.label40.Text = "物品种类";
+            this.label40.Text = "Loại vật phẩm";
             // 
             // listBox3
             // 
@@ -1090,7 +1090,7 @@ public class BBGEdit : Form
             this.Controls.Add(this.groupBox2);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "BBGEdit";
-            this.Text = "百宝阁修改";
+            this.Text = "Chỉnh sửa Bách Bảo Các";
             this.Load += new System.EventHandler(this.BBGEdit_Load);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();

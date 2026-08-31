@@ -301,23 +301,23 @@ namespace loginServer
 			this.listView1.View = System.Windows.Forms.View.Details;
 			this.columnHeader5.Text = "id";
 			this.columnHeader5.Width = 95;
-			this.columnHeader9.Text = "人物";
+			this.columnHeader9.Text = "Nhân vật";
 			this.columnHeader9.Width = 139;
-			this.columnHeader1.Text = "用户IP";
+			this.columnHeader1.Text = "IP người dùng";
 			this.columnHeader1.Width = 124;
-			this.columnHeader7.Text = "绑定帐号";
+			this.columnHeader7.Text = "Tài khoản liên kết";
 			this.columnHeader7.Width = 124;
-			this.columnHeader8.Text = "人物状态";
+			this.columnHeader8.Text = "Trạng thái nhân vật";
 			this.columnHeader8.Width = 72;
-			this.columnHeader6.Text = "地区";
+			this.columnHeader6.Text = "Khu vực";
 			this.columnHeader6.Width = 104;
-			this.columnHeader2.Text = "所在服务器";
+			this.columnHeader2.Text = "Máy chủ";
 			this.columnHeader2.Width = 72;
-			this.columnHeader3.Text = "在线时长";
+			this.columnHeader3.Text = "Thời gian online";
 			this.columnHeader3.Width = 75;
 			this.columnHeader4.Text = "conn";
 			this.columnHeader10.Text = "VIP";
-			this.columnHeader11.Text = "职业";
+			this.columnHeader11.Text = "Nghề nghiệp";
 			this.contextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[13]
 			{
 				this.踢IDToolStripMenuItem, this.封号ToolStripMenuItem, this.封IPToolStripMenuItem, this.封绑定帐号ToolStripMenuItem, this.加入限制ToolStripMenuItem, this.启动teamViewerToolStripMenuItem, this.关闭登陆器ToolStripMenuItem, this.关闭客户端ToolStripMenuItem, this.禁用自动登陆ToolStripMenuItem, this.关机ToolStripMenuItem,
@@ -327,51 +327,51 @@ namespace loginServer
 			this.contextMenuStrip1.Size = new System.Drawing.Size(149, 290);
 			this.踢IDToolStripMenuItem.Name = "踢IDToolStripMenuItem";
 			this.踢IDToolStripMenuItem.Size = new System.Drawing.Size(148, 22);
-			this.踢IDToolStripMenuItem.Text = "踢ID";
+			this.踢IDToolStripMenuItem.Text = "Ngắt ID";
 			this.踢IDToolStripMenuItem.Click += new System.EventHandler(HandleKickSelectedUserById);
 			this.封号ToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[5] { this.天ToolStripMenuItem, this.天ToolStripMenuItem1, this.天ToolStripMenuItem2, this.月ToolStripMenuItem, this.永久ToolStripMenuItem });
 			this.封号ToolStripMenuItem.Name = "封号ToolStripMenuItem";
 			this.封号ToolStripMenuItem.Size = new System.Drawing.Size(148, 22);
-			this.封号ToolStripMenuItem.Text = "封ID";
+			this.封号ToolStripMenuItem.Text = "Khóa ID";
 			this.天ToolStripMenuItem.Name = "天ToolStripMenuItem";
 			this.天ToolStripMenuItem.Size = new System.Drawing.Size(100, 22);
-			this.天ToolStripMenuItem.Text = "1天";
+			this.天ToolStripMenuItem.Text = "1 ngày";
 			this.天ToolStripMenuItem.Click += new System.EventHandler(HandleBanSelectedUserForShortTerm);
 			this.天ToolStripMenuItem1.Name = "天ToolStripMenuItem1";
 			this.天ToolStripMenuItem1.Size = new System.Drawing.Size(100, 22);
-			this.天ToolStripMenuItem1.Text = "3天";
+			this.天ToolStripMenuItem1.Text = "3 ngày";
 			this.天ToolStripMenuItem1.Click += new System.EventHandler(HandleBanSelectedUserForMediumTerm);
 			this.天ToolStripMenuItem2.Name = "天ToolStripMenuItem2";
 			this.天ToolStripMenuItem2.Size = new System.Drawing.Size(100, 22);
-			this.天ToolStripMenuItem2.Text = "7天";
+			this.天ToolStripMenuItem2.Text = "7 ngày";
 			this.天ToolStripMenuItem2.Click += new System.EventHandler(HandleBanSelectedUserForLongTerm);
 			this.月ToolStripMenuItem.Name = "月ToolStripMenuItem";
 			this.月ToolStripMenuItem.Size = new System.Drawing.Size(100, 22);
-			this.月ToolStripMenuItem.Text = "1月";
+			this.月ToolStripMenuItem.Text = "1 tháng";
 			this.月ToolStripMenuItem.Click += new System.EventHandler(HandleBanSelectedUserForOneMonth);
 			this.永久ToolStripMenuItem.Name = "永久ToolStripMenuItem";
 			this.永久ToolStripMenuItem.Size = new System.Drawing.Size(100, 22);
-			this.永久ToolStripMenuItem.Text = "永久";
+			this.永久ToolStripMenuItem.Text = "Vĩnh viễn";
 			this.永久ToolStripMenuItem.Click += new System.EventHandler(HandleBanSelectedUserPermanently);
 			this.封IPToolStripMenuItem.Name = "封IPToolStripMenuItem";
 			this.封IPToolStripMenuItem.Size = new System.Drawing.Size(148, 22);
-			this.封IPToolStripMenuItem.Text = "封IP";
+			this.封IPToolStripMenuItem.Text = "Khóa IP";
 			this.封IPToolStripMenuItem.Click += new System.EventHandler(HandleBanSelectedUserIpAddress);
 			this.封绑定帐号ToolStripMenuItem.Name = "封绑定帐号ToolStripMenuItem";
 			this.封绑定帐号ToolStripMenuItem.Size = new System.Drawing.Size(148, 22);
-			this.封绑定帐号ToolStripMenuItem.Text = "封绑定帐号";
+			this.封绑定帐号ToolStripMenuItem.Text = "Khóa tài khoản liên kết";
 			this.封绑定帐号ToolStripMenuItem.Click += new System.EventHandler(HandleBanSelectedBoundAccount);
 			this.加入限制ToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[4] { this.降低爆率ToolStripMenuItem, this.降低经验ToolStripMenuItem, this.降低金钱ToolStripMenuItem, this.降低历练ToolStripMenuItem });
 			this.加入限制ToolStripMenuItem.Name = "加入限制ToolStripMenuItem";
 			this.加入限制ToolStripMenuItem.Size = new System.Drawing.Size(148, 22);
-			this.加入限制ToolStripMenuItem.Text = "加入限制";
+			this.加入限制ToolStripMenuItem.Text = "Thêm hạn chế";
 			this.降低爆率ToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[10] { this.toolStripMenuItem32, this.toolStripMenuItem33, this.toolStripMenuItem34, this.toolStripMenuItem35, this.toolStripMenuItem36, this.toolStripMenuItem37, this.toolStripMenuItem38, this.toolStripMenuItem39, this.toolStripMenuItem40, this.toolStripMenuItem41 });
 			this.降低爆率ToolStripMenuItem.Name = "降低爆率ToolStripMenuItem";
 			this.降低爆率ToolStripMenuItem.Size = new System.Drawing.Size(124, 22);
-			this.降低爆率ToolStripMenuItem.Text = "降低爆率";
+			this.降低爆率ToolStripMenuItem.Text = "Giảm tỷ lệ rơi";
 			this.toolStripMenuItem32.Name = "toolStripMenuItem32";
 			this.toolStripMenuItem32.Size = new System.Drawing.Size(101, 22);
-			this.toolStripMenuItem32.Text = "解除";
+			this.toolStripMenuItem32.Text = "Gỡ hạn chế";
 			this.toolStripMenuItem32.Click += new System.EventHandler(toolStripMenuItem32_Click);
 			this.toolStripMenuItem33.Name = "toolStripMenuItem33";
 			this.toolStripMenuItem33.Size = new System.Drawing.Size(101, 22);
@@ -412,10 +412,10 @@ namespace loginServer
 			this.降低经验ToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[10] { this.toolStripMenuItem22, this.toolStripMenuItem23, this.toolStripMenuItem24, this.toolStripMenuItem25, this.toolStripMenuItem26, this.toolStripMenuItem27, this.toolStripMenuItem28, this.toolStripMenuItem29, this.toolStripMenuItem30, this.toolStripMenuItem31 });
 			this.降低经验ToolStripMenuItem.Name = "降低经验ToolStripMenuItem";
 			this.降低经验ToolStripMenuItem.Size = new System.Drawing.Size(124, 22);
-			this.降低经验ToolStripMenuItem.Text = "降低经验";
+			this.降低经验ToolStripMenuItem.Text = "Giảm kinh nghiệm";
 			this.toolStripMenuItem22.Name = "toolStripMenuItem22";
 			this.toolStripMenuItem22.Size = new System.Drawing.Size(101, 22);
-			this.toolStripMenuItem22.Text = "解除";
+			this.toolStripMenuItem22.Text = "Gỡ hạn chế";
 			this.toolStripMenuItem22.Click += new System.EventHandler(toolStripMenuItem22_Click);
 			this.toolStripMenuItem23.Name = "toolStripMenuItem23";
 			this.toolStripMenuItem23.Size = new System.Drawing.Size(101, 22);
@@ -456,10 +456,10 @@ namespace loginServer
 			this.降低金钱ToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[10] { this.toolStripMenuItem12, this.toolStripMenuItem13, this.toolStripMenuItem14, this.toolStripMenuItem15, this.toolStripMenuItem16, this.toolStripMenuItem17, this.toolStripMenuItem18, this.toolStripMenuItem19, this.toolStripMenuItem20, this.toolStripMenuItem21 });
 			this.降低金钱ToolStripMenuItem.Name = "降低金钱ToolStripMenuItem";
 			this.降低金钱ToolStripMenuItem.Size = new System.Drawing.Size(124, 22);
-			this.降低金钱ToolStripMenuItem.Text = "降低金钱";
+			this.降低金钱ToolStripMenuItem.Text = "Giảm tiền";
 			this.toolStripMenuItem12.Name = "toolStripMenuItem12";
 			this.toolStripMenuItem12.Size = new System.Drawing.Size(101, 22);
-			this.toolStripMenuItem12.Text = "解除";
+			this.toolStripMenuItem12.Text = "Gỡ hạn chế";
 			this.toolStripMenuItem12.Click += new System.EventHandler(toolStripMenuItem12_Click);
 			this.toolStripMenuItem13.Name = "toolStripMenuItem13";
 			this.toolStripMenuItem13.Size = new System.Drawing.Size(101, 22);
@@ -500,10 +500,10 @@ namespace loginServer
 			this.降低历练ToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[10] { this.toolStripMenuItem2, this.toolStripMenuItem3, this.toolStripMenuItem4, this.toolStripMenuItem5, this.toolStripMenuItem6, this.toolStripMenuItem7, this.toolStripMenuItem8, this.toolStripMenuItem9, this.toolStripMenuItem10, this.toolStripMenuItem11 });
 			this.降低历练ToolStripMenuItem.Name = "降低历练ToolStripMenuItem";
 			this.降低历练ToolStripMenuItem.Size = new System.Drawing.Size(124, 22);
-			this.降低历练ToolStripMenuItem.Text = "降低历练";
+			this.降低历练ToolStripMenuItem.Text = "Giảm lịch luyện";
 			this.toolStripMenuItem2.Name = "toolStripMenuItem2";
 			this.toolStripMenuItem2.Size = new System.Drawing.Size(101, 22);
-			this.toolStripMenuItem2.Text = "解除";
+			this.toolStripMenuItem2.Text = "Gỡ hạn chế";
 			this.toolStripMenuItem2.Click += new System.EventHandler(toolStripMenuItem2_Click);
 			this.toolStripMenuItem3.Name = "toolStripMenuItem3";
 			this.toolStripMenuItem3.Size = new System.Drawing.Size(101, 22);
@@ -543,35 +543,35 @@ namespace loginServer
 			this.toolStripMenuItem11.Click += new System.EventHandler(toolStripMenuItem11_Click);
 			this.启动teamViewerToolStripMenuItem.Name = "启动teamViewerToolStripMenuItem";
 			this.启动teamViewerToolStripMenuItem.Size = new System.Drawing.Size(148, 22);
-			this.启动teamViewerToolStripMenuItem.Text = "teamViewer";
+			this.启动teamViewerToolStripMenuItem.Text = "Mở TeamViewer";
 			this.启动teamViewerToolStripMenuItem.Click += new System.EventHandler(HandleStartRemoteSupportTool);
 			this.关闭登陆器ToolStripMenuItem.Name = "关闭登陆器ToolStripMenuItem";
 			this.关闭登陆器ToolStripMenuItem.Size = new System.Drawing.Size(148, 22);
-			this.关闭登陆器ToolStripMenuItem.Text = "关闭登陆器";
+			this.关闭登陆器ToolStripMenuItem.Text = "Đóng launcher";
 			this.关闭登陆器ToolStripMenuItem.Click += new System.EventHandler(HandleCloseSelectedLauncher);
 			this.关闭客户端ToolStripMenuItem.Name = "关闭客户端ToolStripMenuItem";
 			this.关闭客户端ToolStripMenuItem.Size = new System.Drawing.Size(148, 22);
-			this.关闭客户端ToolStripMenuItem.Text = "关闭客户端";
+			this.关闭客户端ToolStripMenuItem.Text = "Đóng client";
 			this.关闭客户端ToolStripMenuItem.Click += new System.EventHandler(HandleCloseSelectedGameClient);
 			this.禁用自动登陆ToolStripMenuItem.Name = "禁用自动登陆ToolStripMenuItem";
 			this.禁用自动登陆ToolStripMenuItem.Size = new System.Drawing.Size(148, 22);
-			this.禁用自动登陆ToolStripMenuItem.Text = "禁用自动登陆";
+			this.禁用自动登陆ToolStripMenuItem.Text = "Tắt tự động đăng nhập";
 			this.禁用自动登陆ToolStripMenuItem.Click += new System.EventHandler(HandleDisableSelectedAutoLogin);
 			this.关机ToolStripMenuItem.Name = "关机ToolStripMenuItem";
 			this.关机ToolStripMenuItem.Size = new System.Drawing.Size(148, 22);
-			this.关机ToolStripMenuItem.Text = "关机";
+			this.关机ToolStripMenuItem.Text = "Tắt máy";
 			this.关机ToolStripMenuItem.Click += new System.EventHandler(HandleShutdownSelectedClientMachine);
 			this.重启ToolStripMenuItem.Name = "重启ToolStripMenuItem";
 			this.重启ToolStripMenuItem.Size = new System.Drawing.Size(148, 22);
-			this.重启ToolStripMenuItem.Text = "重启";
+			this.重启ToolStripMenuItem.Text = "Khởi động lại";
 			this.重启ToolStripMenuItem.Click += new System.EventHandler(HandleRestartSelectedClientMachine);
 			this.停止挂机ToolStripMenuItem.Name = "停止挂机ToolStripMenuItem";
 			this.停止挂机ToolStripMenuItem.Size = new System.Drawing.Size(148, 22);
-			this.停止挂机ToolStripMenuItem.Text = "停止挂机";
+			this.停止挂机ToolStripMenuItem.Text = "Dừng treo máy";
 			this.停止挂机ToolStripMenuItem.Click += new System.EventHandler(HandleStopSelectedAfkTask);
 			this.开始挂机ToolStripMenuItem.Name = "开始挂机ToolStripMenuItem";
 			this.开始挂机ToolStripMenuItem.Size = new System.Drawing.Size(148, 22);
-			this.开始挂机ToolStripMenuItem.Text = "开始挂机";
+			this.开始挂机ToolStripMenuItem.Text = "Bắt đầu treo máy";
 			this.开始挂机ToolStripMenuItem.Click += new System.EventHandler(HandleStartSelectedAfkTask);
 			this.textBox2.Location = new System.Drawing.Point(11, 64);
 			this.textBox2.MaxLength = 1;
@@ -583,14 +583,14 @@ namespace loginServer
 			this.button2.Name = "button2";
 			this.button2.Size = new System.Drawing.Size(74, 23);
 			this.button2.TabIndex = 2;
-			this.button2.Text = "查绑定数";
+			this.button2.Text = "Kiểm tra số liên kết";
 			this.button2.UseVisualStyleBackColor = true;
 			this.button2.Click += new System.EventHandler(button2_Click);
 			this.button1.Location = new System.Drawing.Point(129, 33);
 			this.button1.Name = "button1";
 			this.button1.Size = new System.Drawing.Size(74, 23);
 			this.button1.TabIndex = 1;
-			this.button1.Text = "查询帐号";
+			this.button1.Text = "Tra cứu tài khoản";
 			this.button1.UseVisualStyleBackColor = true;
 			this.button1.Click += new System.EventHandler(button1_Click);
 			this.textBox1.Location = new System.Drawing.Point(11, 35);
@@ -630,19 +630,19 @@ namespace loginServer
 					string text = string.Empty;
 					if (item.OfflineTraining == "0")
 					{
-						text = "在线";
+						text = "Online";
 					}
 					else if (item.OfflineTraining == "1")
 					{
-						text = "挂店";
+						text = "Mở cửa hàng";
 					}
 					else if (item.OfflineTraining == "2")
 					{
-						text = "假人";
+						text = "Nhân vật máy";
 					}
 					else if (item.OfflineTraining == "3")
 					{
-						text = "云挂机";
+						text = "Treo máy đám mây";
 					}
 					if (item != null)
 					{
@@ -735,19 +735,19 @@ namespace loginServer
 				string text = string.Empty;
 				if (value.OfflineTraining == "0")
 				{
-					text = "在线";
+					text = "Online";
 				}
 				else if (value.OfflineTraining == "1")
 				{
-					text = "挂店";
+					text = "Mở cửa hàng";
 				}
 				else if (value.OfflineTraining == "2")
 				{
-					text = "假人";
+					text = "Nhân vật máy";
 				}
 				else if (value.OfflineTraining == "3")
 				{
-					text = "云挂机";
+					text = "Treo máy đám mây";
 				}
 				string text2 = string.Empty;
 				if (value.Profession == "0")
@@ -990,19 +990,19 @@ namespace loginServer
 					string text = string.Empty;
 				if (value.OfflineTraining == "0")
 					{
-						text = "在线";
+					text = "Online";
 					}
 				else if (value.OfflineTraining == "1")
 					{
-						text = "挂店";
+					text = "Mở cửa hàng";
 					}
 				else if (value.OfflineTraining == "2")
 					{
-						text = "假人";
+					text = "Nhân vật máy";
 					}
 				else if (value.OfflineTraining == "3")
 					{
-						text = "云挂机";
+					text = "Treo máy đám mây";
 					}
 					string text2 = string.Empty;
 				if (value.Profession == "0")

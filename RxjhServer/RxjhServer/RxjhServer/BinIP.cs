@@ -264,7 +264,7 @@ public class BinIP : Form
             // 
             this.删除ToolStripMenuItem.Name = "删除ToolStripMenuItem";
             this.删除ToolStripMenuItem.Size = new System.Drawing.Size(100, 22);
-            this.删除ToolStripMenuItem.Text = "删除";
+            this.删除ToolStripMenuItem.Text = "Xóa";
             this.删除ToolStripMenuItem.Click += new System.EventHandler(this.删除ToolStripMenuItem_Click);
             // 
             // button1
@@ -273,7 +273,7 @@ public class BinIP : Form
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(75, 23);
             this.button1.TabIndex = 4;
-            this.button1.Text = "确定";
+            this.button1.Text = "Xác nhận";
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
@@ -285,7 +285,7 @@ public class BinIP : Form
             this.groupBox1.Size = new System.Drawing.Size(151, 280);
             this.groupBox1.TabIndex = 6;
             this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "当前连接";
+            this.groupBox1.Text = "Kết nối hiện tại";
             // 
             // listView2
             // 
@@ -326,14 +326,14 @@ public class BinIP : Form
             // 
             this.toolStripMenuItem1.Name = "toolStripMenuItem1";
             this.toolStripMenuItem1.Size = new System.Drawing.Size(124, 22);
-            this.toolStripMenuItem1.Text = "断开连接";
+            this.toolStripMenuItem1.Text = "Ngắt kết nối";
             this.toolStripMenuItem1.Click += new System.EventHandler(this.toolStripMenuItem1_Click);
             // 
             // toolStripMenuItem2
             // 
             this.toolStripMenuItem2.Name = "toolStripMenuItem2";
             this.toolStripMenuItem2.Size = new System.Drawing.Size(124, 22);
-            this.toolStripMenuItem2.Text = "封玩家IP";
+            this.toolStripMenuItem2.Text = "Khóa IP người chơi";
             this.toolStripMenuItem2.Click += new System.EventHandler(this.toolStripMenuItem2_Click);
             // 
             // groupBox2
@@ -344,7 +344,7 @@ public class BinIP : Form
             this.groupBox2.Size = new System.Drawing.Size(156, 280);
             this.groupBox2.TabIndex = 7;
             this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "过滤列表";
+            this.groupBox2.Text = "Danh sách lọc";
             // 
             // listView1
             // 
@@ -384,7 +384,7 @@ public class BinIP : Form
             this.groupBox3.Size = new System.Drawing.Size(162, 280);
             this.groupBox3.TabIndex = 8;
             this.groupBox3.TabStop = false;
-            this.groupBox3.Text = "攻击保护";
+            this.groupBox3.Text = "Bảo vệ chống tấn công";
             // 
             // label5
             // 
@@ -393,7 +393,7 @@ public class BinIP : Form
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(17, 12);
             this.label5.TabIndex = 18;
-            this.label5.Text = "秒";
+            this.label5.Text = "giây";
             // 
             // numericUpDown3
             // 
@@ -419,7 +419,7 @@ public class BinIP : Form
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(53, 12);
             this.label6.TabIndex = 16;
-            this.label6.Text = "连接时间";
+            this.label6.Text = "Thời gian kết nối";
             // 
             // groupBox5
             // 
@@ -435,7 +435,7 @@ public class BinIP : Form
             this.groupBox5.Size = new System.Drawing.Size(150, 90);
             this.groupBox5.TabIndex = 15;
             this.groupBox5.TabStop = false;
-            this.groupBox5.Text = "新攻击保护";
+            this.groupBox5.Text = "新Bảo vệ chống tấn công";
             // 
             // checkBox6
             // 
@@ -444,7 +444,7 @@ public class BinIP : Form
             this.checkBox6.Name = "checkBox6";
             this.checkBox6.Size = new System.Drawing.Size(108, 16);
             this.checkBox6.TabIndex = 9;
-            this.checkBox6.Text = "开启新攻击保护";
+            this.checkBox6.Text = "Đang bật新Bảo vệ chống tấn công";
             this.checkBox6.UseVisualStyleBackColor = true;
             // 
             // label7
@@ -454,7 +454,7 @@ public class BinIP : Form
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(53, 12);
             this.label7.TabIndex = 10;
-            this.label7.Text = "连接限制";
+            this.label7.Text = "Giới hạn kết nối";
             // 
             // label10
             // 
@@ -463,7 +463,7 @@ public class BinIP : Form
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(17, 12);
             this.label10.TabIndex = 19;
-            this.label10.Text = "秒";
+            this.label10.Text = "giây";
             // 
             // numericUpDown4
             // 
@@ -506,7 +506,7 @@ public class BinIP : Form
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(47, 12);
             this.label8.TabIndex = 12;
-            this.label8.Text = "连接/IP";
+            this.label8.Text = "Kết nối/IP";
             // 
             // label9
             // 
@@ -515,7 +515,7 @@ public class BinIP : Form
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(53, 12);
             this.label9.TabIndex = 17;
-            this.label9.Text = "连接时间";
+            this.label9.Text = "Thời gian kết nối";
             // 
             // groupBox4
             // 
@@ -526,7 +526,7 @@ public class BinIP : Form
             this.groupBox4.Size = new System.Drawing.Size(150, 61);
             this.groupBox4.TabIndex = 7;
             this.groupBox4.TabStop = false;
-            this.groupBox4.Text = "攻击操作";
+            this.groupBox4.Text = "Thao tác chống tấn công";
             // 
             // checkBox3
             // 
@@ -535,7 +535,7 @@ public class BinIP : Form
             this.checkBox3.Name = "checkBox3";
             this.checkBox3.Size = new System.Drawing.Size(96, 16);
             this.checkBox3.TabIndex = 13;
-            this.checkBox3.Text = "加入过滤列表";
+            this.checkBox3.Text = "加入Danh sách lọc";
             this.checkBox3.UseVisualStyleBackColor = true;
             // 
             // checkBox2
@@ -545,7 +545,7 @@ public class BinIP : Form
             this.checkBox2.Name = "checkBox2";
             this.checkBox2.Size = new System.Drawing.Size(72, 16);
             this.checkBox2.TabIndex = 12;
-            this.checkBox2.Text = "断开连接";
+            this.checkBox2.Text = "Ngắt kết nối";
             this.checkBox2.UseVisualStyleBackColor = true;
             // 
             // checkBox1
@@ -555,7 +555,7 @@ public class BinIP : Form
             this.checkBox1.Name = "checkBox1";
             this.checkBox1.Size = new System.Drawing.Size(96, 16);
             this.checkBox1.TabIndex = 6;
-            this.checkBox1.Text = "开启攻击保护";
+            this.checkBox1.Text = "Đang bậtBảo vệ chống tấn công";
             this.checkBox1.UseVisualStyleBackColor = true;
             // 
             // label2
@@ -565,7 +565,7 @@ public class BinIP : Form
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(47, 12);
             this.label2.TabIndex = 2;
-            this.label2.Text = "连接/IP";
+            this.label2.Text = "Kết nối/IP";
             // 
             // numericUpDown1
             // 
@@ -591,7 +591,7 @@ public class BinIP : Form
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(53, 12);
             this.label1.TabIndex = 0;
-            this.label1.Text = "连接限制";
+            this.label1.Text = "Giới hạn kết nối";
             // 
             // BinIP
             // 
@@ -604,7 +604,7 @@ public class BinIP : Form
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MaximizeBox = false;
             this.Name = "BinIP";
-            this.Text = "防CC设置";
+            this.Text = "Thiết lập chống CC";
             this.Load += new System.EventHandler(this.BinIP_Load);
             this.contextMenuStrip1.ResumeLayout(false);
             this.groupBox1.ResumeLayout(false);

@@ -62,11 +62,11 @@ namespace loginServer
 			this.listView1.View = System.Windows.Forms.View.Details;
 			this.columnHeader5.Text = "id";
 			this.columnHeader5.Width = 95;
-			this.columnHeader1.Text = "用户IP";
+			this.columnHeader1.Text = "IP người dùng";
 			this.columnHeader1.Width = 124;
-			this.columnHeader2.Text = "所在服务器";
+			this.columnHeader2.Text = "Máy chủ";
 			this.columnHeader2.Width = 135;
-			this.columnHeader3.Text = "在线时长";
+			this.columnHeader3.Text = "Thời gian online";
 			this.columnHeader3.Width = 75;
 			this.columnHeader4.Text = "conn";
 			this.contextMenuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[1] { this.封IPToolStripMenuItem });
@@ -74,7 +74,7 @@ namespace loginServer
 			this.contextMenuStrip1.Size = new System.Drawing.Size(100, 26);
 			this.封IPToolStripMenuItem.Name = "封IPToolStripMenuItem";
 			this.封IPToolStripMenuItem.Size = new System.Drawing.Size(99, 22);
-			this.封IPToolStripMenuItem.Text = "封IP";
+			this.封IPToolStripMenuItem.Text = "Khóa IP";
 			this.封IPToolStripMenuItem.Click += new System.EventHandler(HandleBanSelectedIpAddress);
 			base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 12f);
 			base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;

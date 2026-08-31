@@ -87,7 +87,7 @@ public class Form4 : Form
             this.groupBox1.Size = new System.Drawing.Size(460, 221);
             this.groupBox1.TabIndex = 0;
             this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "角色换名";
+            this.groupBox1.Text = "Đổi tên nhân vật";
             // 
             // button7
             // 
@@ -95,7 +95,7 @@ public class Form4 : Form
             this.button7.Name = "button7";
             this.button7.Size = new System.Drawing.Size(75, 23);
             this.button7.TabIndex = 9;
-            this.button7.Text = "查找";
+            this.button7.Text = "Tìm kiếm";
             this.button7.UseVisualStyleBackColor = true;
             this.button7.Click += new System.EventHandler(this.button7_Click);
             // 
@@ -106,7 +106,7 @@ public class Form4 : Form
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(53, 12);
             this.label4.TabIndex = 8;
-            this.label4.Text = "角色列表";
+            this.label4.Text = "Danh sách nhân vật";
             // 
             // listBox2
             // 
@@ -125,7 +125,7 @@ public class Form4 : Form
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(89, 12);
             this.label3.TabIndex = 6;
-            this.label3.Text = "请输入玩家帐号";
+            this.label3.Text = "Nhập tài khoản người chơi";
             // 
             // textBox3
             // 
@@ -141,7 +141,7 @@ public class Form4 : Form
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(101, 12);
             this.label2.TabIndex = 4;
-            this.label2.Text = "更改后的角色名字";
+            this.label2.Text = "Tên nhân vật mới";
             // 
             // textBox2
             // 
@@ -157,7 +157,7 @@ public class Form4 : Form
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(89, 12);
             this.label1.TabIndex = 2;
-            this.label1.Text = "请输入角色名字";
+            this.label1.Text = "Nhập tên nhân vật";
             // 
             // textBox1
             // 
@@ -172,7 +172,7 @@ public class Form4 : Form
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(100, 29);
             this.button1.TabIndex = 0;
-            this.button1.Text = "确认更改";
+            this.button1.Text = "Xác nhận thay đổi";
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
@@ -191,7 +191,7 @@ public class Form4 : Form
             // 
             this.toolStripStatusLabel1.Name = "toolStripStatusLabel1";
             this.toolStripStatusLabel1.Size = new System.Drawing.Size(68, 17);
-            this.toolStripStatusLabel1.Text = "信息提示：";
+            this.toolStripStatusLabel1.Text = "Thông tin: ";
             // 
             // tishi
             // 
@@ -208,7 +208,7 @@ public class Form4 : Form
             this.Controls.Add(this.groupBox1);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "Form4";
-            this.Text = "角色换名工具";
+            this.Text = "Công cụ đổi tên nhân vật";
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             this.statusStrip1.ResumeLayout(false);
@@ -286,7 +286,7 @@ public class Form4 : Form
 			{
 				listBox2.Items.Add(dBToDataTable.Rows[i]["FLD_NAME"].ToString());
 			}
-			tishi.Text = "查询完毕";
+			tishi.Text = "Tra cứu完毕";
 		}
 		catch
 		{

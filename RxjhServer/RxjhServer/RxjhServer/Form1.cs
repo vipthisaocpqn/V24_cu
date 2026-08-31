@@ -539,7 +539,7 @@ public class Form1 : Form
             // 
             this.statusBarPanel1.Alignment = System.Windows.Forms.HorizontalAlignment.Right;
             this.statusBarPanel1.Name = "statusBarPanel1";
-            this.statusBarPanel1.Text = "连接 1000 在线 1000";
+            this.statusBarPanel1.Text = "Kết nối 1000  Online 1000";
             this.statusBarPanel1.Width = 300;
             // 
             // statusBarPanel2
@@ -809,7 +809,7 @@ public class Form1 : Form
             // menuItem60
             // 
             this.menuItem60.Index = 14;
-            this.menuItem60.Text = "仙魔大战  未开";
+            this.menuItem60.Text = "仙魔大战  Chưa bật";
             this.menuItem60.Click += new System.EventHandler(this.menuItem60_Click);
             // 
             // menuItem61
@@ -833,13 +833,13 @@ public class Form1 : Form
             // menuItem65
             // 
             this.menuItem65.Index = 18;
-            this.menuItem65.Text = "异口同声  未开";
+            this.menuItem65.Text = "异口同声  Chưa bật";
             this.menuItem65.Click += new System.EventHandler(this.menuItem65_Click);
             // 
             // menuItem66
             // 
             this.menuItem66.Index = 19;
-            this.menuItem66.Text = "全服双倍  未开";
+            this.menuItem66.Text = "全服双倍  Chưa bật";
             this.menuItem66.Click += new System.EventHandler(this.menuItem66_Click);
             // 
             // menuItem67
@@ -950,234 +950,234 @@ public class Form1 : Form
             this.menuItem109,
             this.menuItem112,
             this.menuItem127});
-            this.menuItem6.Text = "Reload Cơ Sở Dữ Liệu";
+            this.menuItem6.Text = "Nạp lại Cơ Sở Dữ Liệu";
             // 
             // menuItem7
             // 
             this.menuItem7.Index = 0;
-            this.menuItem7.Text = "Reload toàn bộ cấu hình";
+            this.menuItem7.Text = "Nạp lại toàn bộ cấu hình";
             this.menuItem7.Click += new System.EventHandler(this.menuItem7_Click);
             // 
             // menuItem30
             // 
             this.menuItem30.Index = 1;
-            this.menuItem30.Text = "Reload TBL_XWWL_KONGFU";
+            this.menuItem30.Text = "Nạp lại TBL_XWWL_KONGFU";
             this.menuItem30.Click += new System.EventHandler(this.menuItem30_Click);
             // 
             // menuItem28
             // 
             this.menuItem28.Index = 2;
-            this.menuItem28.Text = "Reload XWWL_kill";
+            this.menuItem28.Text = "Nạp lại XWWL_kill";
             this.menuItem28.Click += new System.EventHandler(this.menuItem28_Click);
             // 
             // menuItem8
             // 
             this.menuItem8.Index = 3;
-            this.menuItem8.Text = "Reload TBL_XWWL_NPC";
+            this.menuItem8.Text = "Nạp lại TBL_XWWL_NPC";
             this.menuItem8.Click += new System.EventHandler(this.menuItem8_Click);
             // 
             // menuItem22
             // 
             this.menuItem22.Index = 4;
-            this.menuItem22.Text = "Reload TBL_XWWL_MONSTER";
+            this.menuItem22.Text = "Nạp lại TBL_XWWL_MONSTER";
             this.menuItem22.Click += new System.EventHandler(this.menuItem22_Click);
             // 
             // menuItem23
             // 
             this.menuItem23.Index = 5;
-            this.menuItem23.Text = "Reload TBL_XWWL_BossDROP";
+            this.menuItem23.Text = "Nạp lại TBL_XWWL_BossDROP";
             this.menuItem23.Click += new System.EventHandler(this.menuItem23_Click);
             // 
             // menuItem9
             // 
             this.menuItem9.Index = 6;
-            this.menuItem9.Text = "Reload TBL_XWWL_DROP";
+            this.menuItem9.Text = "Nạp lại TBL_XWWL_DROP";
             this.menuItem9.Click += new System.EventHandler(this.menuItem9_Click);
             // 
             // menuItem25
             // 
             this.menuItem25.Index = 7;
-            this.menuItem25.Text = "Reload TBL_XWWL_DROP_GS";
+            this.menuItem25.Text = "Nạp lại TBL_XWWL_DROP_GS";
             this.menuItem25.Click += new System.EventHandler(this.menuItem25_Click);
             // 
             // menuItem10
             // 
             this.menuItem10.Index = 8;
-            this.menuItem10.Text = "Reload TBL_XWWL_OPEN";
+            this.menuItem10.Text = "Nạp lại TBL_XWWL_OPEN";
             this.menuItem10.Click += new System.EventHandler(this.menuItem10_Click);
             // 
             // menuItem11
             // 
             this.menuItem11.Index = 9;
-            this.menuItem11.Text = "Reload TBL_XWWL_ITEM";
+            this.menuItem11.Text = "Nạp lại TBL_XWWL_ITEM";
             this.menuItem11.Click += new System.EventHandler(this.menuItem11_Click);
             // 
             // menuItem12
             // 
             this.menuItem12.Index = 10;
-            this.menuItem12.Text = "Reload TBL_XWWL_SELL";
+            this.menuItem12.Text = "Nạp lại TBL_XWWL_SELL";
             this.menuItem12.Click += new System.EventHandler(this.menuItem12_Click);
             // 
             // menuItem13
             // 
             this.menuItem13.Index = 11;
-            this.menuItem13.Text = "Reload TBL_XWWL_VOME";
+            this.menuItem13.Text = "Nạp lại TBL_XWWL_VOME";
             this.menuItem13.Click += new System.EventHandler(this.menuItem13_Click);
             // 
             // menuItem50
             // 
             this.menuItem50.Index = 12;
-            this.menuItem50.Text = "Reload TBL_XWWL_MAP";
+            this.menuItem50.Text = "Nạp lại TBL_XWWL_MAP";
             this.menuItem50.Click += new System.EventHandler(this.menuItem50_Click);
             // 
             // menuItem14
             // 
             this.menuItem14.Index = 13;
-            this.menuItem14.Text = "Reload TBL_XWWL_Gg";
+            this.menuItem14.Text = "Nạp lại TBL_XWWL_Gg";
             this.menuItem14.Click += new System.EventHandler(this.menuItem14_Click);
             // 
             // menuItem16
             // 
             this.menuItem16.Index = 14;
-            this.menuItem16.Text = "Reload config.ini";
+            this.menuItem16.Text = "Nạp lại config.ini";
             this.menuItem16.Click += new System.EventHandler(this.menuItem16_Click);
             // 
             // menuItem39
             // 
             this.menuItem39.Index = 15;
-            this.menuItem39.Text = "Reload Script";
+            this.menuItem39.Text = "Nạp lại Script";
             this.menuItem39.Click += new System.EventHandler(this.menuItem39_Click);
             // 
             // menuItem42
             // 
             this.menuItem42.Index = 16;
-            this.menuItem42.Text = "Reload 制作物品列表";
+            this.menuItem42.Text = "Nạp lại 制作Danh sách vật phẩm";
             this.menuItem42.Click += new System.EventHandler(this.menuItem42_Click);
             // 
             // menuItem43
             // 
             this.menuItem43.Index = 17;
-            this.menuItem43.Text = "Reload ITEMSELL";
+            this.menuItem43.Text = "Nạp lại ITEMSELL";
             this.menuItem43.Click += new System.EventHandler(this.menuItem43_Click);
             // 
             // menuItem44
             // 
             this.menuItem44.Index = 18;
-            this.menuItem44.Text = "Reload ITMECLSS";
+            this.menuItem44.Text = "Nạp lại ITMECLSS";
             this.menuItem44.Click += new System.EventHandler(this.menuItem44_Click);
             // 
             // menuItem45
             // 
             this.menuItem45.Index = 19;
-            this.menuItem45.Text = "Reload 等级奖励";
+            this.menuItem45.Text = "Nạp lại 等级奖励";
             this.menuItem45.Click += new System.EventHandler(this.menuItem45_Click);
             // 
             // menuItem24
             // 
             this.menuItem24.Index = 20;
-            this.menuItem24.Text = "Reload 物品兑换";
+            this.menuItem24.Text = "Nạp lại 物品兑换";
             this.menuItem24.Click += new System.EventHandler(this.menuItem24_Click);
             // 
             // menuItem52
             // 
             this.menuItem52.Index = 21;
-            this.menuItem52.Text = "Reload TBL_XWWL_MISSION";
+            this.menuItem52.Text = "Nạp lại TBL_XWWL_MISSION";
             this.menuItem52.Click += new System.EventHandler(this.menuItem52_Click);
             // 
             // menuItem46
             // 
             this.menuItem46.Index = 22;
-            this.menuItem46.Text = "Reload TBL_XWWL_SKILL";
+            this.menuItem46.Text = "Nạp lại TBL_XWWL_SKILL";
             this.menuItem46.Click += new System.EventHandler(this.menuItem46_Click);
             // 
             // menuItem53
             // 
             this.menuItem53.Index = 23;
-            this.menuItem53.Text = "Reload TBL_XWWL_STONE";
+            this.menuItem53.Text = "Nạp lại TBL_XWWL_STONE";
             this.menuItem53.Click += new System.EventHandler(this.menuItem53_Click);
             // 
             // menuItem41
             // 
             this.menuItem41.Index = 24;
-            this.menuItem41.Text = "Reload TBL_装备洗髓";
+            this.menuItem41.Text = "Nạp lại TBL_装备洗髓";
             this.menuItem41.Click += new System.EventHandler(this.menuItem41_Click_1);
             // 
             // menuItem68
             // 
             this.menuItem68.Index = 25;
-            this.menuItem68.Text = "Reload TBL_英雄职业武器";
+            this.menuItem68.Text = "Nạp lại TBL_英雄职业武器";
             this.menuItem68.Click += new System.EventHandler(this.menuItem68_Click);
             // 
             // menuItem80
             // 
             this.menuItem80.Index = 26;
-            this.menuItem80.Text = "Reload TBL_XWWL_攻城BOSS";
+            this.menuItem80.Text = "Nạp lại TBL_XWWL_攻城BOSS";
             this.menuItem80.Click += new System.EventHandler(this.menuItem80_Click);
             // 
             // menuItem82
             // 
             this.menuItem82.Index = 27;
-            this.menuItem82.Text = "Reload quái vật trong phụ bản hoạt động";
+            this.menuItem82.Text = "Nạp lại quái vật trong phụ bản hoạt động";
             this.menuItem82.Click += new System.EventHandler(this.menuItem82_Click);
             // 
             // menuItem83
             // 
             this.menuItem83.Index = 28;
-            this.menuItem83.Text = "Reload 物品回收";
+            this.menuItem83.Text = "Nạp lại 物品回收";
             this.menuItem83.Click += new System.EventHandler(this.menuItem83_Click);
             // 
             // menuItem89
             // 
             this.menuItem89.Index = 29;
-            this.menuItem89.Text = "Reload nạp tích lũy";
+            this.menuItem89.Text = "Nạp lại nạp tích lũy";
             this.menuItem89.Click += new System.EventHandler(this.menuItem89_Click);
             // 
             // menuItem90
             // 
             this.menuItem90.Index = 30;
-            this.menuItem90.Text = "Reload 假人等级奖励";
+            this.menuItem90.Text = "Nạp lại Nhân vật máy等级奖励";
             this.menuItem90.Click += new System.EventHandler(this.menuItem90_Click);
             // 
             // menuItem92
             // 
             this.menuItem92.Index = 31;
-            this.menuItem92.Text = "Reload bản đồ vượt ải";
+            this.menuItem92.Text = "Nạp lại bản đồ vượt ải";
             this.menuItem92.Click += new System.EventHandler(this.menuItem92_Click);
             // 
             // menuItem33
             // 
             this.menuItem33.Index = 32;
-            this.menuItem33.Text = "Reload phần thưởng tích điểm";
+            this.menuItem33.Text = "Nạp lại phần thưởng tích điểm";
             this.menuItem33.Click += new System.EventHandler(this.menuItem33_Click);
             // 
             // menuItem35
             // 
             this.menuItem35.Index = 33;
-            this.menuItem35.Text = "Reload TBL_XWWL_职业参数";
+            this.menuItem35.Text = "Nạp lại TBL_XWWL_职业参数";
             this.menuItem35.Click += new System.EventHandler(this.menuItem35_Click);
             // 
             // menuItem36
             // 
             this.menuItem36.Index = 34;
-            this.menuItem36.Text = "Reload TBL_XWWL_强化参数";
+            this.menuItem36.Text = "Nạp lại TBL_XWWL_强化参数";
             this.menuItem36.Click += new System.EventHandler(this.menuItem36_Click_1);
             // 
             // menuItem109
             // 
             this.menuItem109.Index = 35;
-            this.menuItem109.Text = "Reload phần thưởng đại loạn đấu";
+            this.menuItem109.Text = "Nạp lại phần thưởng đại loạn đấu";
             this.menuItem109.Click += new System.EventHandler(this.menuItem109_Click);
             // 
             // menuItem112
             // 
             this.menuItem112.Index = 36;
-            this.menuItem112.Text = "Reload TBL_假人出售物品";
+            this.menuItem112.Text = "Nạp lại TBL_Nhân vật máy出售物品";
             this.menuItem112.Click += new System.EventHandler(this.menuItem112_Click);
             // 
             // menuItem127
             // 
             this.menuItem127.Index = 37;
-            this.menuItem127.Text = "Reload tổ hợp đạo cụ";
+            this.menuItem127.Text = "Nạp lại tổ hợp đạo cụ";
             this.menuItem127.Click += new System.EventHandler(this.menuItem127_Click);
             // 
             // menuItem40
@@ -1328,31 +1328,31 @@ public class Form1 : Form
             // menuItem97
             // 
             this.menuItem97.Index = 6;
-            this.menuItem97.Text = "清理90天未登录账号";
+            this.menuItem97.Text = "Xóa tài khoản không đăng nhập trong 90 ngày";
             this.menuItem97.Click += new System.EventHandler(this.menuItem97_Click);
             // 
             // menuItem98
             // 
             this.menuItem98.Index = 7;
-            this.menuItem98.Text = "清理无账号人物数据";
+            this.menuItem98.Text = "Xóa nhân vật không có tài khoản";
             this.menuItem98.Click += new System.EventHandler(this.menuItem98_Click);
             // 
             // menuItem99
             // 
             this.menuItem99.Index = 8;
-            this.menuItem99.Text = "清理无账号综合仓库";
+            this.menuItem99.Text = "Xóa kho tổng không có tài khoản";
             this.menuItem99.Click += new System.EventHandler(this.menuItem99_Click);
             // 
             // menuItem100
             // 
             this.menuItem100.Index = 9;
-            this.menuItem100.Text = "清理无账号个人仓库";
+            this.menuItem100.Text = "Xóa kho cá nhân không có tài khoản";
             this.menuItem100.Click += new System.EventHandler(this.menuItem100_Click);
             // 
             // menuItem101
             // 
             this.menuItem101.Index = 10;
-            this.menuItem101.Text = "清理无账号帮派数据";
+            this.menuItem101.Text = "Xóa dữ liệu bang hội không có tài khoản";
             this.menuItem101.Click += new System.EventHandler(this.menuItem101_Click);
             // 
             // menuItem113
@@ -2054,7 +2054,7 @@ public class Form1 : Form
         StatusBarPanel statusBarPanel = this.statusBarPanel2;
         string text = World.ItmeTeM.Count.ToString();
         string text2 = MapClass.GetNpcConn().ToString();
-        statusBarPanel.Text = "地图物品:" + text + "  怪物:" + text2;
+        statusBarPanel.Text = "Bản đồ物品:" + text + "  怪物:" + text2;
         double num = World.接收速度 / World.CoSoPhatBaoLiXi;
         double num2 = World.发送速度 / World.CoSoPhatBaoLiXi;
         string text3 = ((!(num >= 1024.0)) ? (Math.Round(num, 0) + "B") : (Math.Round(num / 1024.0, 0) + "K"));
@@ -2065,7 +2065,7 @@ public class Form1 : Form
         TimeSpan timeSpan = DateTime.Now.Subtract(sj);
         StatusBarPanel statusBarPanel2 = statusBarPanel4;
         statusBarPanel2.Text = timeSpan.Days + "天" + timeSpan.Hours + "时" + timeSpan.Minutes + "分" + timeSpan.Seconds + "秒";
-        statusBarPanel5.Text = "账号验证端口:" + World.PortMayChuXacThucTaiKhoan;
+        statusBarPanel5.Text = "Cổng xác thực tài khoản:" + World.PortMayChuXacThucTaiKhoan;
     }
 
     private void menuItem5_Click(object sender, EventArgs e)
@@ -2712,139 +2712,139 @@ public class Form1 : Form
     {
         if (World.仙魔大战 != null)
         {
-            menuItem60.Text = "仙魔大战  开启";
+            menuItem60.Text = "仙魔大战  Đang bật";
         }
         else
         {
-            menuItem60.Text = "仙魔大战  未开";
+            menuItem60.Text = "仙魔大战  Chưa bật";
         }
         if (World.攻城 != null)
         {
-            menuItem61.Text = "攻城战  开启";
+            menuItem61.Text = "攻城战  Đang bật";
         }
         else
         {
-            menuItem61.Text = "攻城战  未开";
+            menuItem61.Text = "攻城战  Chưa bật";
         }
         if (World.帮战 != null)
         {
-            menuItem62.Text = "帮战  开启";
+            menuItem62.Text = "帮战  Đang bật";
         }
         else
         {
-            menuItem62.Text = "帮战  未开";
+            menuItem62.Text = "帮战  Chưa bật";
         }
         if (World.武林血战进程 != 0)
         {
-            menuItem63.Text = "武林血战  开启";
+            menuItem63.Text = "武林血战  Đang bật";
         }
         else
         {
-            menuItem63.Text = "武林血战  未开";
+            menuItem63.Text = "武林血战  Chưa bật";
         }
         if (World.开启异口同声 != null)
         {
-            menuItem65.Text = "异口同声  开启";
+            menuItem65.Text = "异口同声  Đang bật";
         }
         else
         {
-            menuItem65.Text = "异口同声  未开";
+            menuItem65.Text = "异口同声  Chưa bật";
         }
         if (World.开启全服经验 != null)
         {
-            menuItem66.Text = "全服双倍  开启";
+            menuItem66.Text = "全服双倍  Đang bật";
         }
         else
         {
-            menuItem66.Text = "全服双倍  未开";
+            menuItem66.Text = "全服双倍  Chưa bật";
         }
         if (World.开启幸运玩家 != null)
         {
-            menuItem67.Text = "幸运玩家  开启";
+            menuItem67.Text = "幸运玩家  Đang bật";
         }
         else
         {
-            menuItem67.Text = "幸运玩家  未开";
+            menuItem67.Text = "幸运玩家  Chưa bật";
         }
         if (World.boss攻城 != null)
         {
-            menuItem70.Text = "boss攻城  开启";
+            menuItem70.Text = "boss攻城  Đang bật";
         }
         else
         {
-            menuItem70.Text = "boss攻城  未开";
+            menuItem70.Text = "boss攻城  Chưa bật";
         }
         if (World.世界boss != null)
         {
-            menuItem71.Text = "世界boss  开启";
+            menuItem71.Text = "世界boss  Đang bật";
         }
         else
         {
-            menuItem71.Text = "世界boss  未开";
+            menuItem71.Text = "世界boss  Chưa bật";
         }
         if (World.红包雨 != null)
         {
-            menuItem104.Text = "天降红包 开始";
+            menuItem104.Text = "天降红包 Bắt đầu";
         }
         else
         {
-            menuItem104.Text = "天降红包 未开";
+            menuItem104.Text = "天降红包 Chưa bật";
         }
         if (World.南林钟离 != null)
         {
-            menuItem105.Text = "南林钟离 开启";
+            menuItem105.Text = "南林钟离 Đang bật";
         }
         else
         {
-            menuItem105.Text = "南林钟离 未开";
+            menuItem105.Text = "南林钟离 Chưa bật";
         }
         if (World.大乱斗 != null)
         {
-            menuItem108.Text = "大乱斗 开始";
+            menuItem108.Text = "大乱斗 Bắt đầu";
         }
         else
         {
-            menuItem108.Text = "大乱斗 未开";
+            menuItem108.Text = "大乱斗 Chưa bật";
         }
         if (World.开启死亡无敌 == 0)
         {
-            menuItem93.Text = "死亡无敌  未开";
+            menuItem93.Text = "死亡无敌  Chưa bật";
         }
         else
         {
-            menuItem93.Text = "死亡无敌  开启";
+            menuItem93.Text = "死亡无敌  Đang bật";
         }
         if (World.极限比武台服务.IsCompetitionStarted())
         {
-            menuItem125.Text = "极限比武 开始";
+            menuItem125.Text = "极限比武 Bắt đầu";
         }
         else
         {
-            menuItem125.Text = "极限比武 未开";
+            menuItem125.Text = "极限比武 Chưa bật";
         }
         if (World.比武泡点 != null)
         {
-            menuItem34.Text = "比武泡点 开启";
+            menuItem34.Text = "比武泡点 Đang bật";
         }
         else
         {
-            menuItem34.Text = "比武泡点 未开";
+            menuItem34.Text = "比武泡点 Chưa bật";
         }
         if (World.野外boss != null)
         {
-            menuItem81.Text = "野外boss  开启";
+            menuItem81.Text = "野外boss  Đang bật";
         }
         else
         {
-            menuItem81.Text = "野外boss  未开";
+            menuItem81.Text = "野外boss  Chưa bật";
         }
         if (World.eve != null)
         {
-            menuItem79.Text = "势力战  开启";
+            menuItem79.Text = "势力战  Đang bật";
         }
         else
         {
-            menuItem79.Text = "势力战  未开";
+            menuItem79.Text = "势力战  Chưa bật";
         }
     }
 
@@ -2978,13 +2978,13 @@ public class Form1 : Form
             WriteLine(55, "活动删除荣誉仙魔排行");
             World.仙魔大战 = new 仙魔大战Class();
             WriteLine(2, "仙魔大战开始啦再次点击关闭仙魔大战");
-            menuItem60.Text = "仙魔大战  开启";
+            menuItem60.Text = "仙魔大战  Đang bật";
         }
         else
         {
             World.仙魔大战.Dispose();
             WriteLine(2, "仙魔大战结束啦再次点击开启仙魔大战");
-            menuItem60.Text = "仙魔大战  未开";
+            menuItem60.Text = "仙魔大战  Chưa bật";
         }
     }
 
@@ -2994,13 +2994,13 @@ public class Form1 : Form
         {
             World.攻城 = new 攻城战();
             WriteLine(2, "单线攻城战开启成功");
-            menuItem61.Text = "攻城战  开启";
+            menuItem61.Text = "攻城战  Đang bật";
         }
         else
         {
             World.攻城.Dispose();
             WriteLine(2, "单线攻城战结束");
-            menuItem61.Text = "攻城战  未开";
+            menuItem61.Text = "攻城战  Chưa bật";
         }
     }
 
@@ -3012,7 +3012,7 @@ public class Form1 : Form
             World.胜利帮派ID = 0;
             World.帮战 = new 帮派战_门战();
             WriteLine(2, "帮战开始成功");
-            menuItem62.Text = "帮战  开启";
+            menuItem62.Text = "帮战  Đang bật";
         }
         else
         {
@@ -3020,7 +3020,7 @@ public class Form1 : Form
             World.帮战.Dispose();
             World.帮战 = null;
             WriteLine(2, "帮战结束成功");
-            menuItem62.Text = "帮战  未开";
+            menuItem62.Text = "帮战  Chưa bật";
         }
     }
 
@@ -3037,7 +3037,7 @@ public class Form1 : Form
                 }
                 World.个人血战 = new 武林血战();
                 WriteLine(1, "武林血战开始！");
-                menuItem63.Text = "武林血战  开启";
+                menuItem63.Text = "武林血战  Đang bật";
             }
             else if (MessageBox.Show("个人血战正在进行中确定要结束么？", "警告", MessageBoxButtons.YesNo) == DialogResult.Yes)
             {
@@ -3047,7 +3047,7 @@ public class Form1 : Form
                     World.个人血战 = null;
                 }
                 WriteLine(1, "武林血战结束！");
-                menuItem63.Text = "武林血战  未开";
+                menuItem63.Text = "武林血战  Chưa bật";
             }
         }
         catch (Exception)
@@ -3091,14 +3091,14 @@ public class Form1 : Form
         {
             World.开启异口同声 = new 异口同声();
             WriteLine(2, "异口同声开启完成");
-            menuItem65.Text = "异口同声  开启";
+            menuItem65.Text = "异口同声  Đang bật";
         }
         else
         {
             World.开启异口同声.Dispose();
             World.开启异口同声 = null;
             WriteLine(2, "异口同声结束完成");
-            menuItem65.Text = "异口同声  未开";
+            menuItem65.Text = "异口同声  Chưa bật";
         }
     }
 
@@ -3109,14 +3109,14 @@ public class Form1 : Form
             World.开启全服经验 = new 全服经验();
             World.BroadcastSystemNotice("全服双倍已经开启,请各位大侠做好准备", 6, "公告");
             WriteLine(2, "双倍经验开始");
-            menuItem66.Text = "全服双倍  开启";
+            menuItem66.Text = "全服双倍  Đang bật";
         }
         else
         {
             World.开启全服经验.Dispose();
             World.开启全服经验 = null;
             WriteLine(2, "双倍经验结束");
-            menuItem66.Text = "全服双倍  未开";
+            menuItem66.Text = "全服双倍  Chưa bật";
         }
     }
 
@@ -3126,14 +3126,14 @@ public class Form1 : Form
         {
             World.开启幸运玩家 = new 幸运玩家();
             WriteLine(2, "幸运奖开始");
-            menuItem67.Text = "幸运玩家  开启";
+            menuItem67.Text = "幸运玩家  Đang bật";
         }
         else
         {
             World.开启幸运玩家.Dispose();
             World.开启幸运玩家 = null;
             WriteLine(2, "幸运奖开始结束");
-            menuItem67.Text = "幸运玩家  未开";
+            menuItem67.Text = "幸运玩家  Chưa bật";
         }
     }
 
@@ -3162,14 +3162,14 @@ public class Form1 : Form
         {
             World.boss攻城 = new boss攻城();
             WriteLine(2, "boss开始");
-            menuItem70.Text = "boss攻城  开启";
+            menuItem70.Text = "boss攻城  Đang bật";
         }
         else
         {
             World.boss攻城.Dispose();
             World.boss攻城 = null;
             WriteLine(2, "boss结束");
-            menuItem70.Text = "boss攻城  未开";
+            menuItem70.Text = "boss攻城  Chưa bật";
         }
     }
 
@@ -3179,14 +3179,14 @@ public class Form1 : Form
         {
             World.世界boss = new 世界BOSS();
             WriteLine(2, "世界boss开始");
-            menuItem71.Text = "世界boss  开启";
+            menuItem71.Text = "世界boss  Đang bật";
         }
         else
         {
             World.世界boss.Dispose();
             World.世界boss = null;
             WriteLine(2, "世界boss结束");
-            menuItem71.Text = "世界boss  未开";
+            menuItem71.Text = "世界boss  Chưa bật";
         }
     }
 
@@ -3256,14 +3256,14 @@ public class Form1 : Form
             World.eve = new EventClass();
             World.BroadcastFactionBattleOpeningNotice(World.势力战参加最低转职, World.势力战参加最高转职);
             WriteLine(2, "势力战开始啦再次点击关闭势力战");
-            menuItem79.Text = "势力战  开启";
+            menuItem79.Text = "势力战  Đang bật";
         }
         else
         {
             World.eve.Dispose();
             World.eve = null;
             WriteLine(2, "势力战结束啦再次点击开启势力战");
-            menuItem79.Text = "势力战  未开";
+            menuItem79.Text = "势力战  Chưa bật";
         }
     }
 
@@ -3278,14 +3278,14 @@ public class Form1 : Form
         {
             World.野外boss = new 野外BOSS();
             WriteLine(2, "野外boss 开始");
-            menuItem81.Text = "野外boss  开启";
+            menuItem81.Text = "野外boss  Đang bật";
         }
         else
         {
             World.野外boss.Dispose();
             World.野外boss = null;
             WriteLine(2, "野外boss 结束");
-            menuItem81.Text = "野外boss  未开";
+            menuItem81.Text = "野外boss  Chưa bật";
         }
     }
 
@@ -3390,14 +3390,14 @@ public class Form1 : Form
             menuItem93.Checked = false;
             World.开启死亡无敌 = 0;
             WriteLine(2, "关闭死亡无敌完成");
-            menuItem93.Text = "死亡无敌  未开";
+            menuItem93.Text = "死亡无敌  Chưa bật";
         }
         else
         {
             menuItem93.Checked = true;
             World.开启死亡无敌 = 1;
             WriteLine(2, "开启死亡无敌完成");
-            menuItem93.Text = "死亡无敌  开启";
+            menuItem93.Text = "死亡无敌  Đang bật";
         }
     }
 
@@ -3508,14 +3508,14 @@ public class Form1 : Form
             DBA.ExeSqlCommand("DELETE FROM 荣誉比武排行 where 分区信息='" + World.MaPhanKhu + "'", "GameServer");
             World.比武泡点 = new 比武泡点系统();
             WriteLine(2, "比武泡点 开始");
-            menuItem34.Text = "结束比武泡点 ";
+            menuItem34.Text = "Kết thúc比武泡点 ";
         }
         else
         {
             World.比武泡点.Dispose();
             World.比武泡点 = null;
             WriteLine(2, "比武泡点 结束");
-            menuItem34.Text = "开启比武泡点 ";
+            menuItem34.Text = "Đang bật比武泡点 ";
         }
     }
 
@@ -3564,14 +3564,14 @@ public class Form1 : Form
         {
             World.红包雨 = new 红包雨系统();
             WriteLine(2, "天降红包 开始");
-            menuItem104.Text = "天降红包 开始";
+            menuItem104.Text = "天降红包 Bắt đầu";
         }
         else
         {
             World.红包雨.Dispose();
             World.红包雨 = null;
             WriteLine(2, "天降红包 结束");
-            menuItem104.Text = "天降红包 未开";
+            menuItem104.Text = "天降红包 Chưa bật";
         }
     }
 
@@ -3629,14 +3629,14 @@ public class Form1 : Form
         {
             World.南林钟离 = new BossClass();
             WriteLine(2, "南林钟离 开始");
-            menuItem105.Text = "南林钟离 开启";
+            menuItem105.Text = "南林钟离 Đang bật";
         }
         else
         {
             World.南林钟离.Dispose();
             World.南林钟离 = null;
             WriteLine(2, "南林钟离 结束");
-            menuItem105.Text = "南林钟离 未开";
+            menuItem105.Text = "南林钟离 Chưa bật";
         }
     }
 
@@ -3676,14 +3676,14 @@ public class Form1 : Form
             DBA.ExeSqlCommand("DELETE FROM 荣誉乱斗排行 where 分区信息='" + World.MaPhanKhu + "'", "GameServer");
             World.大乱斗 = new 大乱斗系统();
             WriteLine(2, "大乱斗 开始");
-            menuItem108.Text = "大乱斗 开始";
+            menuItem108.Text = "大乱斗 Bắt đầu";
         }
         else
         {
             World.大乱斗.Dispose();
             World.大乱斗 = null;
             WriteLine(2, "大乱斗 结束");
-            menuItem108.Text = "大乱斗 未开";
+            menuItem108.Text = "大乱斗 Chưa bật";
         }
     }
 
@@ -3799,13 +3799,13 @@ public class Form1 : Form
         {
             World.极限比武台服务.StartCompetition();
             WriteLine(2, "极限比武 开始");
-            menuItem125.Text = "极限比武 开始";
+            menuItem125.Text = "极限比武 Bắt đầu";
         }
         else
         {
             World.极限比武台服务.EndCompetition();
             WriteLine(2, "极限比武 结束");
-            menuItem125.Text = "极限比武 未开";
+            menuItem125.Text = "极限比武 Chưa bật";
         }
     }
 

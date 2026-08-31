@@ -101,7 +101,7 @@ public class Form5 : Form
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(75, 23);
             this.button1.TabIndex = 0;
-            this.button1.Text = "确认进行合区";
+            this.button1.Text = "Xác nhận gộp máy chủ";
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
@@ -112,7 +112,7 @@ public class Form5 : Form
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(71, 12);
             this.label1.TabIndex = 1;
-            this.label1.Text = "分区识别号:";
+            this.label1.Text = "Mã nhận diện khu vực:";
             // 
             // textBox1
             // 
@@ -121,7 +121,7 @@ public class Form5 : Form
             this.textBox1.Name = "textBox1";
             this.textBox1.Size = new System.Drawing.Size(100, 21);
             this.textBox1.TabIndex = 2;
-            this.textBox1.Text = "填需保留区号";
+            this.textBox1.Text = "Nhập khu vực cần giữ";
             this.textBox1.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // label2
@@ -132,7 +132,7 @@ public class Form5 : Form
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(264, 99);
             this.label2.TabIndex = 3;
-            this.label2.Text = "警告!!合区前请确认新区或者老区分区号,合区号为需要合到的区号...";
+            this.label2.Text = "Cảnh báo! Hãy xác nhận mã khu vực mới/cũ trước khi gộp; mã gộp là khu vực đích...";
             // 
             // Form5
             // 
@@ -145,7 +145,7 @@ public class Form5 : Form
             this.Controls.Add(this.button1);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "Form5";
-            this.Text = "合区工具";
+            this.Text = "Công cụ gộp máy chủ";
             this.ResumeLayout(false);
             this.PerformLayout();
 

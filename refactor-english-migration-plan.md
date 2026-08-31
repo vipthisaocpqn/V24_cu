@@ -8121,3 +8121,9 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Packet opcodes, payload offsets, Lua exports and intentional legacy resource alias `xWSXB` were preserved.
 
 - LoginServer log surface now uses a read-only selectable `RichTextBox` with colored messages, `Ctrl+C`, `Ctrl+A`, and Vietnamese copy/select-all context actions; socket/protocol behavior is unchanged.
+
+## UI translation batch 2026-08-31
+
+- Translated visible Vietnamese UI labels in LoginServer and GS administration/tool forms, including account administration, IP lists, announcements, item tools, CDK, parties, rename and merge tools.
+- Changed only quoted UI text assignments; Chinese identifiers, compatibility APIs, logs, SQL/schema names, protocol commands, packet payload/opcodes and Lua exports were not changed.
+- Build verification: LoginServer and GS `Debug|AnyCPU` succeeded at the canonical `bin\Debug\net461` outputs. The translation pass uses value-only replacements and an explicit `R/r -> x` audit.

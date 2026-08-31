@@ -83,7 +83,7 @@ public class FormCdkeyShow : Form
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(111, 23);
             this.button1.TabIndex = 2;
-            this.button1.Text = "复制内容";
+            this.button1.Text = "Sao chép nội dung";
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
@@ -96,7 +96,7 @@ public class FormCdkeyShow : Form
             this.Controls.Add(this.richTextBox1);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "FormCdkeyShow";
-            this.Text = "未使用CDK展示";
+            this.Text = "CDK chưa sử dụng";
             this.Load += new System.EventHandler(this.FormCdkeyShow_Load);
             this.ResumeLayout(false);
 

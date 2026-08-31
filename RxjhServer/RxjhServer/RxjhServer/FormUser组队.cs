@@ -215,17 +215,17 @@ public class FormUser组队 : Form
             // 
             // columnHeader5
             // 
-            this.columnHeader5.Text = "组队ID";
+            this.columnHeader5.Text = "ID tổ đội";
             this.columnHeader5.Width = 71;
             // 
             // columnHeader1
             // 
-            this.columnHeader1.Text = "队伍人数";
+            this.columnHeader1.Text = "Số thành viên";
             this.columnHeader1.Width = 90;
             // 
             // columnHeader21
             // 
-            this.columnHeader21.Text = "队伍队长";
+            this.columnHeader21.Text = "Đội trưởng";
             this.columnHeader21.Width = 90;
             // 
             // splitContainer1
@@ -282,7 +282,7 @@ public class FormUser组队 : Form
             // 
             // columnHeader2
             // 
-            this.columnHeader2.Text = "序号";
+            this.columnHeader2.Text = "STT";
             this.columnHeader2.Width = 36;
             // 
             // columnHeader3
@@ -292,7 +292,7 @@ public class FormUser组队 : Form
             // 
             // columnHeader4
             // 
-            this.columnHeader4.Text = "名字";
+            this.columnHeader4.Text = "Tên";
             this.columnHeader4.Width = 98;
             // 
             // columnHeader6
@@ -312,7 +312,7 @@ public class FormUser组队 : Form
             // 
             // columnHeader8
             // 
-            this.columnHeader8.Text = "地图";
+            this.columnHeader8.Text = "Bản đồ";
             this.columnHeader8.Width = 42;
             // 
             // columnHeader10
@@ -332,7 +332,7 @@ public class FormUser组队 : Form
             // 
             // columnHeader14
             // 
-            this.columnHeader14.Text = "攻加";
+            this.columnHeader14.Text = "Công cộng";
             this.columnHeader14.Width = 41;
             // 
             // columnHeader13
@@ -342,7 +342,7 @@ public class FormUser组队 : Form
             // 
             // columnHeader15
             // 
-            this.columnHeader15.Text = "防加";
+            this.columnHeader15.Text = "Thủ cộng";
             this.columnHeader15.Width = 39;
             // 
             // columnHeader16
@@ -352,22 +352,22 @@ public class FormUser组队 : Form
             // 
             // columnHeader17
             // 
-            this.columnHeader17.Text = "假人";
+            this.columnHeader17.Text = "Nhân vật máy";
             this.columnHeader17.Width = 39;
             // 
             // columnHeader18
             // 
-            this.columnHeader18.Text = "攻强";
+            this.columnHeader18.Text = "Công mạnh";
             this.columnHeader18.Width = 39;
             // 
             // columnHeader19
             // 
-            this.columnHeader19.Text = "防强";
+            this.columnHeader19.Text = "Thủ mạnh";
             this.columnHeader19.Width = 37;
             // 
             // columnHeader20
             // 
-            this.columnHeader20.Text = "云挂机";
+            this.columnHeader20.Text = "Treo máy đám mây";
             this.columnHeader20.Width = 59;
             // 
             // contextMenuStrip1
@@ -382,14 +382,14 @@ public class FormUser组队 : Form
             // 
             this.踢出人物.Name = "踢出人物";
             this.踢出人物.Size = new System.Drawing.Size(124, 22);
-            this.踢出人物.Text = "踢出组队";
+            this.踢出人物.Text = "Xóa khỏi tổ đội";
             this.踢出人物.Click += new System.EventHandler(this.踢出组队);
             // 
             // 刷新队伍ToolStripMenuItem
             // 
             this.刷新队伍ToolStripMenuItem.Name = "刷新队伍ToolStripMenuItem";
             this.刷新队伍ToolStripMenuItem.Size = new System.Drawing.Size(124, 22);
-            this.刷新队伍ToolStripMenuItem.Text = "刷新队伍";
+            this.刷新队伍ToolStripMenuItem.Text = "Làm mới tổ đội";
             this.刷新队伍ToolStripMenuItem.Click += new System.EventHandler(this.刷新队伍ToolStripMenuItem_Click);
             // 
             // FormUser组队
@@ -401,7 +401,7 @@ public class FormUser组队 : Form
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "FormUser组队";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "FormUser组队";
+            this.Text = "Quản lý tổ đội";
             this.Load += new System.EventHandler(this.FormUser组队_Load);
             this.splitContainer1.Panel1.ResumeLayout(false);
             this.splitContainer1.Panel2.ResumeLayout(false);

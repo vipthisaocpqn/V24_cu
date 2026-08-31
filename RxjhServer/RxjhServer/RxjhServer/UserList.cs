@@ -174,7 +174,7 @@ public class UserList : Form
             // 
             // columnHeader5
             // 
-            this.columnHeader5.Text = "序号";
+            this.columnHeader5.Text = "STT";
             this.columnHeader5.Width = 36;
             // 
             // columnHeader1
@@ -184,7 +184,7 @@ public class UserList : Form
             // 
             // columnHeader2
             // 
-            this.columnHeader2.Text = "名字";
+            this.columnHeader2.Text = "Tên";
             this.columnHeader2.Width = 98;
             // 
             // columnHeader3
@@ -219,7 +219,7 @@ public class UserList : Form
             // 
             // columnHeader6
             // 
-            this.columnHeader6.Text = "地图";
+            this.columnHeader6.Text = "Bản đồ";
             this.columnHeader6.Width = 45;
             // 
             // columnHeader7
@@ -239,7 +239,7 @@ public class UserList : Form
             // 
             // columnHeader14
             // 
-            this.columnHeader14.Text = "攻加";
+            this.columnHeader14.Text = "Công cộng";
             this.columnHeader14.Width = 41;
             // 
             // columnHeader11
@@ -249,7 +249,7 @@ public class UserList : Form
             // 
             // columnHeader15
             // 
-            this.columnHeader15.Text = "防加";
+            this.columnHeader15.Text = "Thủ cộng";
             this.columnHeader15.Width = 39;
             // 
             // columnHeader13
@@ -259,22 +259,22 @@ public class UserList : Form
             // 
             // columnHeader12
             // 
-            this.columnHeader12.Text = "假人";
+            this.columnHeader12.Text = "Nhân vật máy";
             this.columnHeader12.Width = 39;
             // 
             // columnHeader16
             // 
-            this.columnHeader16.Text = "攻强";
+            this.columnHeader16.Text = "Công mạnh";
             this.columnHeader16.Width = 39;
             // 
             // columnHeader17
             // 
-            this.columnHeader17.Text = "防强";
+            this.columnHeader17.Text = "Thủ mạnh";
             this.columnHeader17.Width = 37;
             // 
             // columnHeader21
             // 
-            this.columnHeader21.Text = "云挂机";
+            this.columnHeader21.Text = "Treo máy đám mây";
             this.columnHeader21.Width = 59;
             // 
             // columnHeader22
@@ -284,7 +284,7 @@ public class UserList : Form
             // 
             // columnHeader23
             // 
-            this.columnHeader23.Text = "死亡秒";
+            this.columnHeader23.Text = "死亡giây";
             this.columnHeader23.Width = 69;
             // 
             // columnHeader24

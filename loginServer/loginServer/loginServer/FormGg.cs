@@ -20,15 +20,15 @@ namespace loginServer
 
 		private void button1_Click(object sender, EventArgs e)
 		{
-			if (comboBox1.Text == "系统公告")
+			if (comboBox1.Text == "Thông báo hệ thống")
 			{
 				SendAnnouncement(0, textBox1.Text);
 			}
-			else if (comboBox1.Text == "系统滚动公告")
+			else if (comboBox1.Text == "Thông báo cuộn hệ thống")
 			{
 				SendAnnouncement(1, textBox1.Text);
 			}
-			else if (comboBox1.Text == "系统提示")
+			else if (comboBox1.Text == "Nhắc nhở hệ thống")
 			{
 				SendAnnouncement(2, textBox1.Text);
 			}
@@ -53,14 +53,14 @@ namespace loginServer
 			this.textBox1 = new System.Windows.Forms.TextBox();
 			this.button1 = new System.Windows.Forms.Button();
 			base.SuspendLayout();
-			this.comboBox1.AutoCompleteCustomSource.AddRange(new string[3] { "系统公告", "系统滚动公告", "系统提示" });
+			this.comboBox1.AutoCompleteCustomSource.AddRange(new string[3] { "Thông báo hệ thống", "Thông báo cuộn hệ thống", "Nhắc nhở hệ thống" });
 			this.comboBox1.FormattingEnabled = true;
-			this.comboBox1.Items.AddRange(new object[3] { "系统公告", "系统滚动公告", "系统提示" });
+			this.comboBox1.Items.AddRange(new object[3] { "Thông báo hệ thống", "Thông báo cuộn hệ thống", "Nhắc nhở hệ thống" });
 			this.comboBox1.Location = new System.Drawing.Point(12, 12);
 			this.comboBox1.Name = "comboBox1";
 			this.comboBox1.Size = new System.Drawing.Size(92, 20);
 			this.comboBox1.TabIndex = 0;
-			this.comboBox1.Text = "系统公告";
+			this.comboBox1.Text = "Thông báo hệ thống";
 			this.textBox1.Location = new System.Drawing.Point(12, 38);
 			this.textBox1.Multiline = true;
 			this.textBox1.Name = "textBox1";
@@ -70,7 +70,7 @@ namespace loginServer
 			this.button1.Name = "button1";
 			this.button1.Size = new System.Drawing.Size(75, 23);
 			this.button1.TabIndex = 2;
-			this.button1.Text = "发送";
+			this.button1.Text = "Gửi";
 			this.button1.UseVisualStyleBackColor = true;
 			this.button1.Click += new System.EventHandler(button1_Click);
 			base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 12f);

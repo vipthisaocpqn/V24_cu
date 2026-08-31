@@ -266,7 +266,7 @@ public class ItemSel : Form
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(92, 23);
             this.button1.TabIndex = 54;
-            this.button1.Text = "查看所有物品";
+            this.button1.Text = "Xem tất cả vật phẩm";
             this.button1.UseVisualStyleBackColor = true;
             // 
             // button2
@@ -275,7 +275,7 @@ public class ItemSel : Form
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(92, 23);
             this.button2.TabIndex = 9;
-            this.button2.Text = "查找";
+            this.button2.Text = "Tìm kiếm";
             this.button2.UseVisualStyleBackColor = true;
             this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
@@ -296,7 +296,7 @@ public class ItemSel : Form
             this.groupBox1.Size = new System.Drawing.Size(301, 421);
             this.groupBox1.TabIndex = 23;
             this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "物品列表";
+            this.groupBox1.Text = "Danh sách vật phẩm";
             // 
             // label28
             // 
@@ -315,7 +315,7 @@ public class ItemSel : Form
             this.label27.Name = "label27";
             this.label27.Size = new System.Drawing.Size(59, 12);
             this.label27.TabIndex = 13;
-            this.label27.Text = "物品总数:";
+            this.label27.Text = "Tổng số vật phẩm:";
             // 
             // listBox1
             // 

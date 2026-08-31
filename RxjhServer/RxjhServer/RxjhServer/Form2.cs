@@ -712,24 +712,24 @@ public class Form2 : Form
             // 
             // columnHeader2
             // 
-            this.columnHeader2.Text = "全局ID";
+            this.columnHeader2.Text = "ID toàn cục";
             this.columnHeader2.Width = 65;
             // 
             // columnHeader3
             // 
-            this.columnHeader3.Text = "物品ID";
+            this.columnHeader3.Text = "ID vật phẩm";
             this.columnHeader3.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.columnHeader3.Width = 79;
             // 
             // columnHeader4
             // 
-            this.columnHeader4.Text = "物品名";
+            this.columnHeader4.Text = "Tên vật phẩm";
             this.columnHeader4.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.columnHeader4.Width = 98;
             // 
             // columnHeader8
             // 
-            this.columnHeader8.Text = "地图";
+            this.columnHeader8.Text = "Bản đồ";
             this.columnHeader8.Width = 42;
             // 
             // columnHeader10
@@ -769,7 +769,7 @@ public class Form2 : Form
             // 
             // columnHeader17
             // 
-            this.columnHeader17.Text = "优先";
+            this.columnHeader17.Text = "Ưu tiên";
             this.columnHeader17.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             this.columnHeader17.Width = 56;
             // 
@@ -782,7 +782,7 @@ public class Form2 : Form
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "Form2";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "地面物品";
+            this.Text = "Vật phẩm trên bản đồ";
             this.Load += new System.EventHandler(this.Form2_Load);
             this.ResumeLayout(false);
 

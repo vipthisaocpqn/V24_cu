@@ -355,7 +355,7 @@ public class ItemEdit : Form
             this.label27.Name = "label27";
             this.label27.Size = new System.Drawing.Size(59, 12);
             this.label27.TabIndex = 13;
-            this.label27.Text = "物品总数:";
+            this.label27.Text = "Tổng số vật phẩm:";
             // 
             // groupBox2
             // 
@@ -424,7 +424,7 @@ public class ItemEdit : Form
             this.groupBox2.Size = new System.Drawing.Size(528, 585);
             this.groupBox2.TabIndex = 12;
             this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "物品属性";
+            this.groupBox2.Text = "Thuộc tính vật phẩm";
             // 
             // textBox30
             // 
@@ -597,7 +597,7 @@ public class ItemEdit : Form
             this.label20.Name = "label20";
             this.label20.Size = new System.Drawing.Size(77, 12);
             this.label20.TabIndex = 53;
-            this.label20.Text = "注:120字以内";
+            this.label20.Text = "Ghi chú: tối đa 120 ký tự";
             // 
             // button1
             // 
@@ -605,7 +605,7 @@ public class ItemEdit : Form
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(136, 23);
             this.button1.TabIndex = 52;
-            this.button1.Text = "修改(重读物品)";
+            this.button1.Text = "Sửa(重读物品)";
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
@@ -943,7 +943,7 @@ public class ItemEdit : Form
             this.groupBox1.Size = new System.Drawing.Size(251, 585);
             this.groupBox1.TabIndex = 11;
             this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "物品列表";
+            this.groupBox1.Text = "Danh sách vật phẩm";
             // 
             // label40
             // 
@@ -952,7 +952,7 @@ public class ItemEdit : Form
             this.label40.Name = "label40";
             this.label40.Size = new System.Drawing.Size(53, 12);
             this.label40.TabIndex = 41;
-            this.label40.Text = "物品类别";
+            this.label40.Text = "Loại vật phẩm";
             // 
             // comboBoxITEMTYPE
             // 
@@ -1030,7 +1030,7 @@ public class ItemEdit : Form
             this.label22.Name = "label22";
             this.label22.Size = new System.Drawing.Size(65, 12);
             this.label22.TabIndex = 55;
-            this.label22.Text = "按条件查找";
+            this.label22.Text = "Tìm theo điều kiện";
             // 
             // button2
             // 
@@ -1038,7 +1038,7 @@ public class ItemEdit : Form
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(92, 23);
             this.button2.TabIndex = 54;
-            this.button2.Text = "查看所有物品";
+            this.button2.Text = "Xem tất cả vật phẩm";
             this.button2.UseVisualStyleBackColor = true;
             this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
@@ -1048,7 +1048,7 @@ public class ItemEdit : Form
             this.button4.Name = "button4";
             this.button4.Size = new System.Drawing.Size(67, 23);
             this.button4.TabIndex = 9;
-            this.button4.Text = "查找";
+            this.button4.Text = "Tìm kiếm";
             this.button4.UseVisualStyleBackColor = true;
             this.button4.Click += new System.EventHandler(this.button4_Click);
             // 
@@ -1069,7 +1069,7 @@ public class ItemEdit : Form
             this.Controls.Add(this.groupBox1);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "ItemEdit";
-            this.Text = "物品数据库修改";
+            this.Text = "物品数据库Sửa";
             this.Load += new System.EventHandler(this.ItemEdit_Load);
             this.groupBox2.ResumeLayout(false);
             this.groupBox2.PerformLayout();

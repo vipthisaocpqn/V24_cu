@@ -254,22 +254,22 @@ public class YbiForm : Form
 		this.文件ToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[2] { this.打开YBIToolStripMenuItem, this.保存YBIToolStripMenuItem });
 		this.文件ToolStripMenuItem.Name = "文件ToolStripMenuItem";
 		this.文件ToolStripMenuItem.Size = new System.Drawing.Size(44, 21);
-		this.文件ToolStripMenuItem.Text = "文件";
+		this.文件ToolStripMenuItem.Text = "Tệp";
 		this.打开YBIToolStripMenuItem.Name = "打开YBIToolStripMenuItem";
 		this.打开YBIToolStripMenuItem.Size = new System.Drawing.Size(139, 22);
-		this.打开YBIToolStripMenuItem.Text = "打开YBi.cfg";
+		this.打开YBIToolStripMenuItem.Text = "Mở YBi.cfg";
 		this.打开YBIToolStripMenuItem.Click += new System.EventHandler(打开YBIToolStripMenuItem_Click);
 		this.保存YBIToolStripMenuItem.Name = "保存YBIToolStripMenuItem";
 		this.保存YBIToolStripMenuItem.Size = new System.Drawing.Size(139, 22);
-		this.保存YBIToolStripMenuItem.Text = "保存YBi.cfg";
+		this.保存YBIToolStripMenuItem.Text = "Lưu YBi.cfg";
 		this.保存YBIToolStripMenuItem.Click += new System.EventHandler(保存YBIToolStripMenuItem_Click);
 		this.功能ToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[1] { this.物品入库ToolStripMenuItem });
 		this.功能ToolStripMenuItem.Name = "功能ToolStripMenuItem";
 		this.功能ToolStripMenuItem.Size = new System.Drawing.Size(44, 21);
-		this.功能ToolStripMenuItem.Text = "功能";
+		this.功能ToolStripMenuItem.Text = "Chức năng";
 		this.物品入库ToolStripMenuItem.Name = "物品入库ToolStripMenuItem";
 		this.物品入库ToolStripMenuItem.Size = new System.Drawing.Size(124, 22);
-		this.物品入库ToolStripMenuItem.Text = "物品入库";
+		this.物品入库ToolStripMenuItem.Text = "Nhập vật phẩm";
 		this.物品入库ToolStripMenuItem.Click += new System.EventHandler(物品入库ToolStripMenuItem_Click);
 		this.listBox1.FormattingEnabled = true;
 		this.listBox1.ItemHeight = 12;
@@ -284,7 +284,7 @@ public class YbiForm : Form
 		this.groupBox1.Size = new System.Drawing.Size(225, 399);
 		this.groupBox1.TabIndex = 2;
 		this.groupBox1.TabStop = false;
-		this.groupBox1.Text = "物品列表";
+		this.groupBox1.Text = "Danh sách vật phẩm";
 		this.groupBox2.Controls.Add(this.textBox16);
 		this.groupBox2.Controls.Add(this.label22);
 		this.groupBox2.Controls.Add(this.label20);
@@ -334,7 +334,7 @@ public class YbiForm : Form
 		this.groupBox2.Size = new System.Drawing.Size(518, 399);
 		this.groupBox2.TabIndex = 3;
 		this.groupBox2.TabStop = false;
-		this.groupBox2.Text = "物品属性";
+		this.groupBox2.Text = "Thuộc tính vật phẩm";
 		this.textBox16.Location = new System.Drawing.Point(356, 194);
 		this.textBox16.Name = "textBox16";
 		this.textBox16.Size = new System.Drawing.Size(136, 21);
@@ -344,18 +344,18 @@ public class YbiForm : Form
 		this.label22.Name = "label22";
 		this.label22.Size = new System.Drawing.Size(47, 12);
 		this.label22.TabIndex = 54;
-		this.label22.Text = "持久力:";
+		this.label22.Text = "Độ bền:";
 		this.label20.AutoSize = true;
 		this.label20.Location = new System.Drawing.Point(274, 269);
 		this.label20.Name = "label20";
 		this.label20.Size = new System.Drawing.Size(77, 12);
 		this.label20.TabIndex = 53;
-		this.label20.Text = "注:120字以内";
+		this.label20.Text = "Ghi chú: tối đa 120 ký tự";
 		this.button1.Location = new System.Drawing.Point(417, 368);
 		this.button1.Name = "button1";
 		this.button1.Size = new System.Drawing.Size(75, 23);
 		this.button1.TabIndex = 52;
-		this.button1.Text = "修改";
+		this.button1.Text = "Sửa";
 		this.button1.UseVisualStyleBackColor = true;
 		this.button1.Click += new System.EventHandler(button1_Click);
 		this.textBox14.Location = new System.Drawing.Point(356, 288);
@@ -565,7 +565,7 @@ public class YbiForm : Form
 		this.label27.Name = "label27";
 		this.label27.Size = new System.Drawing.Size(59, 12);
 		this.label27.TabIndex = 4;
-		this.label27.Text = "物品总数:";
+		this.label27.Text = "Tổng số vật phẩm:";
 		this.label28.AutoSize = true;
 		this.label28.Location = new System.Drawing.Point(92, 502);
 		this.label28.Name = "label28";
@@ -590,13 +590,13 @@ public class YbiForm : Form
 		this.radioButton2.Size = new System.Drawing.Size(59, 16);
 		this.radioButton2.TabIndex = 8;
 		this.radioButton2.TabStop = true;
-		this.radioButton2.Text = "物品名";
+		this.radioButton2.Text = "Tên vật phẩm";
 		this.radioButton2.UseVisualStyleBackColor = true;
 		this.button2.Location = new System.Drawing.Point(537, 15);
 		this.button2.Name = "button2";
 		this.button2.Size = new System.Drawing.Size(67, 23);
 		this.button2.TabIndex = 9;
-		this.button2.Text = "确定";
+		this.button2.Text = "Xác nhận";
 		this.button2.UseVisualStyleBackColor = true;
 		this.button2.Click += new System.EventHandler(button2_Click);
 		this.groupBox3.Controls.Add(this.comboBox1);
@@ -610,7 +610,7 @@ public class YbiForm : Form
 		this.groupBox3.Size = new System.Drawing.Size(771, 48);
 		this.groupBox3.TabIndex = 10;
 		this.groupBox3.TabStop = false;
-		this.groupBox3.Text = "查找";
+		this.groupBox3.Text = "Tìm kiếm";
 		this.comboBox1.FormattingEnabled = true;
 		this.comboBox1.Items.AddRange(new object[17]
 		{
@@ -627,7 +627,7 @@ public class YbiForm : Form
 		this.label21.Name = "label21";
 		this.label21.Size = new System.Drawing.Size(59, 12);
 		this.label21.TabIndex = 10;
-		this.label21.Text = "物品类型:";
+		this.label21.Text = "Loại vật phẩm:";
 		base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 12f);
 		base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 		base.ClientSize = new System.Drawing.Size(799, 523);
@@ -639,7 +639,7 @@ public class YbiForm : Form
 		base.Controls.Add(this.menuStrip1);
 		base.MainMenuStrip = this.menuStrip1;
 		base.Name = "YbiForm";
-		this.Text = "YBI编辑器";
+		this.Text = "Trình chỉnh sửa YBI";
 		base.FormClosing += new System.Windows.Forms.FormClosingEventHandler(YbiForm_FormClosing);
 		base.Load += new System.EventHandler(YbiForm_Load);
 		this.menuStrip1.ResumeLayout(false);
@@ -1129,7 +1129,7 @@ public class YbiForm : Form
 	{
 		label28.Text = "0";
 		radioButton1.Checked = true;
-		comboBox1.SelectedText = "全部";
+		comboBox1.SelectedText = "Tất cả";
 	}
 
 	private void listBox1_SelectedValueChanged(object sender, EventArgs e)

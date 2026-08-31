@@ -799,7 +799,7 @@ public class NpcList : Form
             this.label20.Name = "label20";
             this.label20.Size = new System.Drawing.Size(35, 12);
             this.label20.TabIndex = 36;
-            this.label20.Text = "地图:";
+            this.label20.Text = "Bản đồ:";
             // 
             // comboBox2
             // 

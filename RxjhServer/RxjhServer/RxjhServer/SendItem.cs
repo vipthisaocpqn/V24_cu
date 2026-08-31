@@ -688,7 +688,7 @@ public class SendItem : Form
 		{
 			if (Player.个人商店 == null)
 			{
-				label29.Text = "当前商店未开";
+				label29.Text = "当前商店Chưa bật";
 				return;
 			}
 			if (Player.个人商店 != null && !Player.个人商店.个人商店是否开启)
@@ -698,7 +698,7 @@ public class SendItem : Form
 				{
 					listBox1.Items.Add(value.物品.Get物品全局ID);
 				}
-				label29.Text = "已上架，未开店";
+				label29.Text = "已上架，Chưa bật店";
 				return;
 			}
 			listBox1.Items.Clear();
@@ -1581,7 +1581,7 @@ public class SendItem : Form
             this.button12.Name = "button12";
             this.button12.Size = new System.Drawing.Size(82, 31);
             this.button12.TabIndex = 100;
-            this.button12.Text = "删除物品";
+            this.button12.Text = "Xóa物品";
             this.button12.UseVisualStyleBackColor = true;
             this.button12.Click += new System.EventHandler(this.button12_Click);
             // 
@@ -1691,7 +1691,7 @@ public class SendItem : Form
             this.button10.Name = "button10";
             this.button10.Size = new System.Drawing.Size(82, 31);
             this.button10.TabIndex = 90;
-            this.button10.Text = "添加物品";
+            this.button10.Text = "Thêm物品";
             this.button10.UseVisualStyleBackColor = true;
             this.button10.Click += new System.EventHandler(this.button10_Click);
             // 
@@ -1728,7 +1728,7 @@ public class SendItem : Form
             this.label25.Name = "label25";
             this.label25.Size = new System.Drawing.Size(31, 13);
             this.label25.TabIndex = 88;
-            this.label25.Text = "数量";
+            this.label25.Text = "Số lượng";
             // 
             // textBox20
             // 
@@ -1753,7 +1753,7 @@ public class SendItem : Form
             this.label23.Name = "label23";
             this.label23.Size = new System.Drawing.Size(43, 13);
             this.label23.TabIndex = 86;
-            this.label23.Text = "物品名";
+            this.label23.Text = "Tên vật phẩm";
             // 
             // textBox22
             // 
@@ -1770,7 +1770,7 @@ public class SendItem : Form
             this.label22.Name = "label22";
             this.label22.Size = new System.Drawing.Size(42, 13);
             this.label22.TabIndex = 85;
-            this.label22.Text = "全局ID";
+            this.label22.Text = "ID toàn cục";
             // 
             // textBox23
             // 
@@ -1787,7 +1787,7 @@ public class SendItem : Form
             this.label21.Name = "label21";
             this.label21.Size = new System.Drawing.Size(42, 13);
             this.label21.TabIndex = 72;
-            this.label21.Text = "物品ID";
+            this.label21.Text = "ID vật phẩm";
             // 
             // textBox24
             // 
@@ -2164,7 +2164,7 @@ public class SendItem : Form
             this.label28.Name = "label28";
             this.label28.Size = new System.Drawing.Size(31, 13);
             this.label28.TabIndex = 97;
-            this.label28.Text = "称号";
+            this.label28.Text = "Danh hiệu";
             // 
             // button7
             // 
@@ -2218,7 +2218,7 @@ public class SendItem : Form
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(31, 13);
             this.label12.TabIndex = 65;
-            this.label12.Text = "元宝";
+            this.label12.Text = "Kim nguyên bảo";
             // 
             // button5
             // 
@@ -2381,7 +2381,7 @@ public class SendItem : Form
             this.label15.Name = "label15";
             this.label15.Size = new System.Drawing.Size(67, 13);
             this.label15.TabIndex = 71;
-            this.label15.Text = "掉落物品名";
+            this.label15.Text = "掉落Tên vật phẩm";
             // 
             // textBox15
             // 
@@ -2404,7 +2404,7 @@ public class SendItem : Form
             this.label40.Name = "label40";
             this.label40.Size = new System.Drawing.Size(43, 13);
             this.label40.TabIndex = 39;
-            this.label40.Text = "物品名";
+            this.label40.Text = "Tên vật phẩm";
             // 
             // button1
             // 
@@ -2423,7 +2423,7 @@ public class SendItem : Form
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(31, 13);
             this.label3.TabIndex = 5;
-            this.label3.Text = "数量";
+            this.label3.Text = "Số lượng";
             // 
             // textBox1
             // 
@@ -2477,7 +2477,7 @@ public class SendItem : Form
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(42, 13);
             this.label14.TabIndex = 42;
-            this.label14.Text = "物品ID";
+            this.label14.Text = "ID vật phẩm";
             // 
             // label6
             // 

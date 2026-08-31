@@ -514,7 +514,7 @@ namespace loginServer
 		private void timer1_Tick(object sender, EventArgs e)
 		{
 			RefreshCopyableLogView();
-			connectionStatusLabel.Text = "连接:" + World.ConnectLst.Count + "  主Socket:" + World.MainSocketEnabled + "  服务器数量:" + World.ServerLst.Count + "  在线玩家:" + World.Players.Count + "  登陆列队:" + World.Connect.Count + "  狮子列队:" + World.LionRoarQueue.Count;
+			connectionStatusLabel.Text = "Kết nối: " + World.ConnectLst.Count + "  Socket chính: " + World.MainSocketEnabled + "  Số máy chủ: " + World.ServerLst.Count + "  Người chơi online: " + World.Players.Count + "  Hàng đợi đăng nhập: " + World.Connect.Count + "  Hàng đợi thông báo: " + World.LionRoarQueue.Count;
 		}
 
 		// Hiển thị log LoginServer dưới dạng văn bản có thể chọn và sao chép.
@@ -679,42 +679,42 @@ namespace loginServer
 			this.usersMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[9] { this.toolStripMenuItem1, this.toolStripMenuItem2, this.userListMenuItem, this.reloadConfigMenuItem, this.sendAnnouncementMenuItem, this.bannedIpListMenuItem, this.ipListMenuItem, this.kickAllUsersMenuItem, this.errorPromptEnabledMenuItem });
 			this.usersMenuItem.Name = "usersMenuItem";
 			this.usersMenuItem.Size = new System.Drawing.Size(44, 21);
-			this.usersMenuItem.Text = "用户";
+		this.usersMenuItem.Text = "Quản trị";
 			this.toolStripMenuItem1.Name = "toolStripMenuItem1";
 			this.toolStripMenuItem1.Size = new System.Drawing.Size(172, 22);
 			this.toolStripMenuItem1.Text = "automaticConnectionTimer";
 			this.toolStripMenuItem1.Click += new System.EventHandler(toolStripMenuItem1_Click);
 			this.toolStripMenuItem2.Name = "toolStripMenuItem2";
 			this.toolStripMenuItem2.Size = new System.Drawing.Size(172, 22);
-			this.toolStripMenuItem2.Text = "开始";
+		this.toolStripMenuItem2.Text = "Bắt đầu";
 			this.toolStripMenuItem2.Click += new System.EventHandler(toolStripMenuItem2_Click);
 			this.userListMenuItem.Name = "userListMenuItem";
 			this.userListMenuItem.Size = new System.Drawing.Size(172, 22);
-			this.userListMenuItem.Text = "用户列表";
+		this.userListMenuItem.Text = "Danh sách người dùng";
 			this.userListMenuItem.Click += new System.EventHandler(HandleOpenUserList);
 			this.reloadConfigMenuItem.Name = "reloadConfigMenuItem";
 			this.reloadConfigMenuItem.Size = new System.Drawing.Size(172, 22);
-			this.reloadConfigMenuItem.Text = "重读配置";
+		this.reloadConfigMenuItem.Text = "Đọc lại cấu hình";
 			this.reloadConfigMenuItem.Click += new System.EventHandler(HandleReloadServerConfiguration);
 			this.sendAnnouncementMenuItem.Name = "sendAnnouncementMenuItem";
 			this.sendAnnouncementMenuItem.Size = new System.Drawing.Size(172, 22);
-			this.sendAnnouncementMenuItem.Text = "公告发送";
+		this.sendAnnouncementMenuItem.Text = "Gửi thông báo";
 			this.sendAnnouncementMenuItem.Click += new System.EventHandler(HandleOpenAnnouncementSender);
 			this.bannedIpListMenuItem.Name = "bannedIpListMenuItem";
 			this.bannedIpListMenuItem.Size = new System.Drawing.Size(172, 22);
-			this.bannedIpListMenuItem.Text = "封IP列表";
+		this.bannedIpListMenuItem.Text = "Danh sách IP bị khóa";
 			this.bannedIpListMenuItem.Click += new System.EventHandler(HandleOpenBannedIpList);
 			this.ipListMenuItem.Name = "ipListMenuItem";
 			this.ipListMenuItem.Size = new System.Drawing.Size(172, 22);
-			this.ipListMenuItem.Text = "IP列表";
+		this.ipListMenuItem.Text = "Danh sách IP";
 			this.ipListMenuItem.Click += new System.EventHandler(ipListMenuItem_Click);
 			this.kickAllUsersMenuItem.Name = "kickAllUsersMenuItem";
 			this.kickAllUsersMenuItem.Size = new System.Drawing.Size(172, 22);
-			this.kickAllUsersMenuItem.Text = "踢出所有用户";
+		this.kickAllUsersMenuItem.Text = "Ngắt tất cả người dùng";
 			this.kickAllUsersMenuItem.Click += new System.EventHandler(HandleKickAllUsers);
 			this.errorPromptEnabledMenuItem.Name = "errorPromptEnabledMenuItem";
 			this.errorPromptEnabledMenuItem.Size = new System.Drawing.Size(172, 22);
-			this.errorPromptEnabledMenuItem.Text = "是否开启错误提示";
+		this.errorPromptEnabledMenuItem.Text = "Bật thông báo lỗi";
 			this.errorPromptEnabledMenuItem.Click += new System.EventHandler(HandleToggleErrorNotifications);
 			this.timer1.Enabled = true;
 			this.timer1.Interval = 500;
@@ -733,7 +733,7 @@ namespace loginServer
 			this.toolStripButton1.ImageTransparentColor = System.Drawing.Color.Magenta;
 			this.toolStripButton1.Name = "toolStripButton1";
 			this.toolStripButton1.Size = new System.Drawing.Size(36, 22);
-			this.toolStripButton1.Text = "发送";
+		this.toolStripButton1.Text = "Gửi";
 			this.toolStripButton1.Click += new System.EventHandler(toolStripButton1_Click);
 			this.timer2.Enabled = true;
 			this.timer2.Interval = 21000;

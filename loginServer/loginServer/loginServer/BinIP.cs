@@ -86,7 +86,7 @@ namespace loginServer
 			this.contextMenuStrip1.Size = new System.Drawing.Size(101, 26);
 			this.删除ToolStripMenuItem.Name = "删除ToolStripMenuItem";
 			this.删除ToolStripMenuItem.Size = new System.Drawing.Size(100, 22);
-			this.删除ToolStripMenuItem.Text = "删除";
+			this.删除ToolStripMenuItem.Text = "Xóa";
 			this.删除ToolStripMenuItem.Click += new System.EventHandler(删除ToolStripMenuItem_Click);
 			this.button1.Location = new System.Drawing.Point(155, 300);
 			this.button1.Name = "button1";

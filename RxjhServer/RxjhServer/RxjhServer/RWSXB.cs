@@ -2253,7 +2253,7 @@ public class xWSXB : Form
             this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
             this.tabPage2.Size = new System.Drawing.Size(1006, 464);
             this.tabPage2.TabIndex = 1;
-            this.tabPage2.Text = "属性修改";
+            this.tabPage2.Text = "属性Sửa";
             this.tabPage2.UseVisualStyleBackColor = true;
             // 
             // groupBox2
@@ -2562,7 +2562,7 @@ public class xWSXB : Form
             this.label51.Name = "label51";
             this.label51.Size = new System.Drawing.Size(59, 12);
             this.label51.TabIndex = 116;
-            this.label51.Text = "宝石称号:";
+            this.label51.Text = "宝石Danh hiệu:";
             // 
             // label50
             // 
@@ -2615,7 +2615,7 @@ public class xWSXB : Form
             this.label49.Name = "label49";
             this.label49.Size = new System.Drawing.Size(59, 12);
             this.label49.TabIndex = 109;
-            this.label49.Text = "玫瑰称号:";
+            this.label49.Text = "玫瑰Danh hiệu:";
             // 
             // textBox15
             // 
@@ -2737,7 +2737,7 @@ public class xWSXB : Form
             this.label43.Name = "label43";
             this.label43.Size = new System.Drawing.Size(83, 12);
             this.label43.TabIndex = 93;
-            this.label43.Text = "最后在线时间:";
+            this.label43.Text = "最后在线Thời gian:";
             // 
             // label42
             // 
@@ -2851,7 +2851,7 @@ public class xWSXB : Form
             this.buttonPlayerEdit.Name = "buttonPlayerEdit";
             this.buttonPlayerEdit.Size = new System.Drawing.Size(63, 23);
             this.buttonPlayerEdit.TabIndex = 80;
-            this.buttonPlayerEdit.Text = "修改";
+            this.buttonPlayerEdit.Text = "Sửa";
             this.buttonPlayerEdit.UseVisualStyleBackColor = true;
             this.buttonPlayerEdit.Click += new System.EventHandler(this.buttonPlayerEdit_Click);
             // 
@@ -3126,7 +3126,7 @@ public class xWSXB : Form
             this.label25.Name = "label25";
             this.label25.Size = new System.Drawing.Size(59, 12);
             this.label25.TabIndex = 4;
-            this.label25.Text = "当前地图:";
+            this.label25.Text = "当前Bản đồ:";
             // 
             // label26
             // 
@@ -3135,7 +3135,7 @@ public class xWSXB : Form
             this.label26.Name = "label26";
             this.label26.Size = new System.Drawing.Size(59, 12);
             this.label26.TabIndex = 3;
-            this.label26.Text = "共有元宝:";
+            this.label26.Text = "共有Kim nguyên bảo:";
             // 
             // label27
             // 
@@ -3225,7 +3225,7 @@ public class xWSXB : Form
             this.buttonITEMSelect.Name = "buttonITEMSelect";
             this.buttonITEMSelect.Size = new System.Drawing.Size(71, 23);
             this.buttonITEMSelect.TabIndex = 139;
-            this.buttonITEMSelect.Text = "选择物品";
+            this.buttonITEMSelect.Text = "Chọn vật phẩm";
             this.buttonITEMSelect.UseVisualStyleBackColor = true;
             this.buttonITEMSelect.Click += new System.EventHandler(this.buttonITEMSelect_Click);
             // 
@@ -3613,7 +3613,7 @@ public class xWSXB : Form
             this.label40.Name = "label40";
             this.label40.Size = new System.Drawing.Size(53, 12);
             this.label40.TabIndex = 39;
-            this.label40.Text = "物品类别";
+            this.label40.Text = "Loại vật phẩm";
             // 
             // buttonSendItem
             // 
@@ -3632,7 +3632,7 @@ public class xWSXB : Form
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(29, 12);
             this.label3.TabIndex = 5;
-            this.label3.Text = "数量";
+            this.label3.Text = "Số lượng";
             // 
             // textBoxNUM
             // 
@@ -3689,7 +3689,7 @@ public class xWSXB : Form
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(41, 12);
             this.label14.TabIndex = 42;
-            this.label14.Text = "物品ID";
+            this.label14.Text = "ID vật phẩm";
             // 
             // label6
             // 
@@ -3931,7 +3931,7 @@ public class xWSXB : Form
             // 
             // columnHeader_2
             // 
-            this.columnHeader_2.Text = "名字";
+            this.columnHeader_2.Text = "Tên";
             this.columnHeader_2.Width = 100;
             // 
             // columnHeader_3
@@ -3961,17 +3961,17 @@ public class xWSXB : Form
             // 
             // columnHeader1
             // 
-            this.columnHeader1.Text = "数量";
+            this.columnHeader1.Text = "Số lượng";
             this.columnHeader1.Width = 70;
             // 
             // columnHeader2
             // 
-            this.columnHeader2.Text = "物品全局ID";
+            this.columnHeader2.Text = "ID vật phẩm toàn cục";
             this.columnHeader2.Width = 100;
             // 
             // columnHeader3
             // 
-            this.columnHeader3.Text = "物品来源角色名字";
+            this.columnHeader3.Text = "物品来源角色Tên";
             this.columnHeader3.Width = 110;
             // 
             // columnHeader4
@@ -3996,7 +3996,7 @@ public class xWSXB : Form
             this.tabPage4.Name = "tabPage4";
             this.tabPage4.Size = new System.Drawing.Size(1006, 464);
             this.tabPage4.TabIndex = 3;
-            this.tabPage4.Text = "功能测试";
+            this.tabPage4.Text = "Chức năng测试";
             this.tabPage4.UseVisualStyleBackColor = true;
             // 
             // groupBox5
@@ -4160,7 +4160,7 @@ public class xWSXB : Form
             // 
             this.删除数据.Name = "删除数据";
             this.删除数据.Size = new System.Drawing.Size(124, 22);
-            this.删除数据.Text = "删除物品";
+            this.删除数据.Text = "Xóa物品";
             this.删除数据.Click += new System.EventHandler(this.删除物品);
             // 
             // 绑定物品
@@ -4193,7 +4193,7 @@ public class xWSXB : Form
             this.buttonShuaXin.Name = "buttonShuaXin";
             this.buttonShuaXin.Size = new System.Drawing.Size(49, 23);
             this.buttonShuaXin.TabIndex = 65;
-            this.buttonShuaXin.Text = "刷新";
+            this.buttonShuaXin.Text = "Làm mới";
             this.buttonShuaXin.UseVisualStyleBackColor = true;
             this.buttonShuaXin.Click += new System.EventHandler(this.buttonShuaXin_Click);
             // 
@@ -4219,7 +4219,7 @@ public class xWSXB : Form
             this.button4.Name = "button4";
             this.button4.Size = new System.Drawing.Size(57, 23);
             this.button4.TabIndex = 140;
-            this.button4.Text = "查名字";
+            this.button4.Text = "查Tên";
             this.button4.UseVisualStyleBackColor = true;
             this.button4.Click += new System.EventHandler(this.button4_Click);
             // 

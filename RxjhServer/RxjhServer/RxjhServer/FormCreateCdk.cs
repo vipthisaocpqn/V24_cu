@@ -441,7 +441,7 @@ public class FormCreateCdk : Form
             this.btnRefresh.Name = "btnRefresh";
             this.btnRefresh.Size = new System.Drawing.Size(89, 50);
             this.btnRefresh.TabIndex = 8;
-            this.btnRefresh.Text = "刷新";
+            this.btnRefresh.Text = "Làm mới";
             this.btnRefresh.UseVisualStyleBackColor = true;
             this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click);
             // 
@@ -452,7 +452,7 @@ public class FormCreateCdk : Form
             this.btnAddCdkey.Name = "btnAddCdkey";
             this.btnAddCdkey.Size = new System.Drawing.Size(89, 30);
             this.btnAddCdkey.TabIndex = 9;
-            this.btnAddCdkey.Text = "批量生成";
+            this.btnAddCdkey.Text = "Tạo hàng loạt";
             this.btnAddCdkey.UseVisualStyleBackColor = true;
             this.btnAddCdkey.Click += new System.EventHandler(this.btnAddCdkey_Click);
             // 
@@ -482,7 +482,7 @@ public class FormCreateCdk : Form
             // 
             // columnHeader7
             // 
-            this.columnHeader7.Text = "编号";
+            this.columnHeader7.Text = "Mã số";
             // 
             // columnHeader8
             // 
@@ -491,45 +491,45 @@ public class FormCreateCdk : Form
             // 
             // columnHeader9
             // 
-            this.columnHeader9.Text = "玩家名字";
+            this.columnHeader9.Text = "Tên người chơi";
             this.columnHeader9.Width = 120;
             // 
             // columnHeader15
             // 
-            this.columnHeader15.Text = "称号";
+            this.columnHeader15.Text = "Danh hiệu";
             // 
             // columnHeader16
             // 
-            this.columnHeader16.Text = "物品编号";
+            this.columnHeader16.Text = "Mã vật phẩm";
             this.columnHeader16.Width = 120;
             // 
             // columnHeader10
             // 
-            this.columnHeader10.Text = "元宝";
+            this.columnHeader10.Text = "Kim nguyên bảo";
             // 
             // columnHeader11
             // 
-            this.columnHeader11.Text = "IP地址";
+            this.columnHeader11.Text = "Địa chỉ IP";
             this.columnHeader11.Width = 120;
             // 
             // columnHeader12
             // 
-            this.columnHeader12.Text = "是否使用";
+            this.columnHeader12.Text = "Đã sử dụng";
             this.columnHeader12.Width = 120;
             // 
             // columnHeader13
             // 
-            this.columnHeader13.Text = "时间";
+            this.columnHeader13.Text = "Thời gian";
             this.columnHeader13.Width = 120;
             // 
             // columnHeader21
             // 
-            this.columnHeader21.Text = "说明";
+            this.columnHeader21.Text = "Mô tả";
             this.columnHeader21.Width = 120;
             // 
             // columnHeader14
             // 
-            this.columnHeader14.Text = "分区";
+            this.columnHeader14.Text = "Khu vực";
             // 
             // listView1
             // 
@@ -556,7 +556,7 @@ public class FormCreateCdk : Form
             // 
             // columnHeader1
             // 
-            this.columnHeader1.Text = "编号";
+            this.columnHeader1.Text = "Mã số";
             this.columnHeader1.Width = 80;
             // 
             // columnHeader5
@@ -566,39 +566,39 @@ public class FormCreateCdk : Form
             // 
             // columnHeader6
             // 
-            this.columnHeader6.Text = "玩家名字";
+            this.columnHeader6.Text = "Tên người chơi";
             // 
             // columnHeader2
             // 
-            this.columnHeader2.Text = "称号";
+            this.columnHeader2.Text = "Danh hiệu";
             // 
             // columnHeader3
             // 
-            this.columnHeader3.Text = "物品编号";
+            this.columnHeader3.Text = "Mã vật phẩm";
             this.columnHeader3.Width = 120;
             // 
             // columnHeader4
             // 
-            this.columnHeader4.Text = "元宝";
+            this.columnHeader4.Text = "Kim nguyên bảo";
             // 
             // columnHeader17
             // 
-            this.columnHeader17.Text = "IP地址";
+            this.columnHeader17.Text = "Địa chỉ IP";
             this.columnHeader17.Width = 120;
             // 
             // columnHeader18
             // 
-            this.columnHeader18.Text = "是否使用";
+            this.columnHeader18.Text = "Đã sử dụng";
             this.columnHeader18.Width = 120;
             // 
             // columnHeader19
             // 
-            this.columnHeader19.Text = "时间";
+            this.columnHeader19.Text = "Thời gian";
             this.columnHeader19.Width = 120;
             // 
             // columnHeader20
             // 
-            this.columnHeader20.Text = "说明";
+            this.columnHeader20.Text = "Mô tả";
             this.columnHeader20.Width = 120;
             // 
             // btnQuery
@@ -607,7 +607,7 @@ public class FormCreateCdk : Form
             this.btnQuery.Name = "btnQuery";
             this.btnQuery.Size = new System.Drawing.Size(75, 23);
             this.btnQuery.TabIndex = 13;
-            this.btnQuery.Text = "查询";
+            this.btnQuery.Text = "Tra cứu";
             this.btnQuery.UseVisualStyleBackColor = true;
             this.btnQuery.Click += new System.EventHandler(this.btnQuery_Click);
             // 
@@ -646,7 +646,7 @@ public class FormCreateCdk : Form
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(29, 12);
             this.label3.TabIndex = 14;
-            this.label3.Text = "称号";
+            this.label3.Text = "Danh hiệu";
             // 
             // txtFQ
             // 
@@ -664,7 +664,7 @@ public class FormCreateCdk : Form
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(29, 12);
             this.label2.TabIndex = 17;
-            this.label2.Text = "元宝";
+            this.label2.Text = "Kim nguyên bảo";
             // 
             // textBox1
             // 
@@ -680,7 +680,7 @@ public class FormCreateCdk : Form
             this.textBox2.Name = "textBox2";
             this.textBox2.Size = new System.Drawing.Size(101, 21);
             this.textBox2.TabIndex = 19;
-            this.textBox2.Text = "动态称号";
+            this.textBox2.Text = "Danh hiệu động";
             // 
             // label4
             // 
@@ -690,7 +690,7 @@ public class FormCreateCdk : Form
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(29, 12);
             this.label4.TabIndex = 20;
-            this.label4.Text = "说明";
+            this.label4.Text = "Mô tả";
             // 
             // txtRegenerateRobotSum
             // 
@@ -708,7 +708,7 @@ public class FormCreateCdk : Form
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(29, 12);
             this.label1.TabIndex = 22;
-            this.label1.Text = "数量";
+            this.label1.Text = "Số lượng";
             // 
             // label5
             // 
@@ -718,7 +718,7 @@ public class FormCreateCdk : Form
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(53, 12);
             this.label5.TabIndex = 23;
-            this.label5.Text = "物品编号";
+            this.label5.Text = "Mã vật phẩm";
             // 
             // textBox3
             // 
@@ -736,7 +736,7 @@ public class FormCreateCdk : Form
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(29, 12);
             this.label6.TabIndex = 25;
-            this.label6.Text = "分区";
+            this.label6.Text = "Khu vực";
             this.label6.Click += new System.EventHandler(this.label6_Click);
             // 
             // textBox4
