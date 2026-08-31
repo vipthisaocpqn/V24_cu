@@ -7323,3 +7323,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize private connection-registry lookup names.
 - Audit registry identity, callers and socket compatibility behavior.
+
+## Batch 2026-08-31: LoginServer connection backing fields
+
+- Normalize private connection-state backing fields.
+- Audit public property bridges, server identity and lifecycle semantics.

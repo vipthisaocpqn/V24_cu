@@ -659,3 +659,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Normalized private `InList` lookup names to `nativeConnectionId` and `registeredClient`.
 - Preserved registry identity, caller behavior and socket compatibility contract; paired builds passed.
+
+# Batch 2026-08-31: LoginServer connection backing fields
+
+- Normalized private backing fields to `isDisposed`, `serverId`, `maxOnlinePlayers` and `isRunning`.
+- Preserved public properties, wrappers, server identity and lifecycle semantics; paired builds passed.

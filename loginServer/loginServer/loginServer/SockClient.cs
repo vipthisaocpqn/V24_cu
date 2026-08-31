@@ -14,15 +14,15 @@ namespace loginServer
 		private ServerInfo serverInfo;
 
 		// Nghiệp vụ: đánh dấu socket LoginServer-GS đã được giải phóng.
-		private bool _isDisposed;
+		private bool isDisposed;
 
 		// Nghiệp vụ: lưu mã game server của kết nối liên server.
-		private string _serverId;
+		private string serverId;
 
-		private int _maxOnlinePlayers;
+		private int maxOnlinePlayers;
 
 		// Nghiệp vụ: theo dõi kết nối đã bắt đầu xử lý dữ liệu hay chưa.
-		private bool _isRunning;
+		private bool isRunning;
 
 		// Nghiệp vụ: truy cập thông tin native/server gắn với socket.
 		public ServerInfo _ServerInfo
@@ -42,11 +42,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _serverId;
+				return serverId;
 			}
 			set
 			{
-				_serverId = value;
+				serverId = value;
 			}
 		}
 
@@ -67,12 +67,12 @@ namespace loginServer
 		public int 当前在线 => CurrentOnlinePlayers;
 
 		// Nghiệp vụ: cho biết kết nối LoginServer-GS còn đang hoạt động.
-		public bool Running => _isRunning;
+		public bool Running => isRunning;
 
 		// Nghiệp vụ: thông tin cấu hình server game đang kết nối.
 		public ServerInfo ConnectedServerInfo { get => serverInfo; set => serverInfo = value; }
 		// Nghiệp vụ: giới hạn số người chơi tối đa của server game.
-		public int MaxOnlinePlayers { get => _maxOnlinePlayers; set => _maxOnlinePlayers = value; }
+		public int MaxOnlinePlayers { get => maxOnlinePlayers; set => maxOnlinePlayers = value; }
 		// Nghiệp vụ: số người chơi hiện đang online trên server game.
 		public int CurrentOnlinePlayers => World.CountOnlinePlayers(ServerId);
 		// Nghiệp vụ: trạng thái vòng đời kết nối LoginServer-GS.
@@ -80,13 +80,13 @@ namespace loginServer
 		// Nghiệp vụ: phiên liên server gắn với server game này.
 		public SevConnClass ConnectionSession { get => connectionSession; set => connectionSession = value; }
 		// Nghiệp vụ: trạng thái kết nối đã được giải phóng hay chưa.
-		public bool IsDisposed => _isDisposed;
+		public bool IsDisposed => isDisposed;
 
 		// Nghiệp vụ: khởi tạo phiên socket và đăng ký server game vào LoginServer.
 		public SockClient(ServerInfo SI)
 		{
-			_isDisposed = false;
-			_isRunning = false;
+			isDisposed = false;
+			isRunning = false;
 			SI.ConnectionClient = this;
 			serverInfo = SI;
 			using (new Lock(World.ServerLst, "ServerlistLock"))
@@ -129,9 +129,9 @@ namespace loginServer
 		// Nghiệp vụ: giải phóng socket, listener và trạng thái phiên liên server.
 		public void Dispose()
 		{
-			if (!_isDisposed)
+			if (!isDisposed)
 			{
-				_isDisposed = true;
+				isDisposed = true;
 				try
 				{
 					serverInfo.ListenerServer.Disconnect(serverInfo.NativeConnectionId);
@@ -934,7 +934,7 @@ namespace loginServer
 		// Nghiệp vụ: bắt đầu vòng xử lý nhận dữ liệu của kết nối GS.
 		public void StartConnectionProcessing()
 		{
-			_isRunning = true;
+			isRunning = true;
 		}
 
 		// wrapper tương thích cho caller legacy khởi động SockClient.
