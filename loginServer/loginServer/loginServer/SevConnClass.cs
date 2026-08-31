@@ -2,15 +2,15 @@ namespace loginServer
 {
 	public class SevConnClass
 	{
-		private SockClient _Server;
+		private SockClient serverConnectionState;
 
 		private string userId;
 
-		private string _UserIp;
+		private string userIpState;
 
-		private string _ServerID;
+		private string serverIdentifierState;
 
-		private string _WorldID;
+		private string worldIdentifierState;
 
 		// Trạng thái tài khoản liên kết khi chuyển phiên giữa các line.
 		private string boundAccount;
@@ -23,11 +23,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _Server;
+				return serverConnectionState;
 			}
 			set
 			{
-				_Server = value;
+				serverConnectionState = value;
 			}
 		}
 
@@ -49,11 +49,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _UserIp;
+				return userIpState;
 			}
 			set
 			{
-				_UserIp = value;
+				userIpState = value;
 			}
 		}
 
@@ -62,11 +62,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _ServerID;
+				return serverIdentifierState;
 			}
 			set
 			{
-				_ServerID = value;
+				serverIdentifierState = value;
 			}
 		}
 
@@ -75,11 +75,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _WorldID;
+				return worldIdentifierState;
 			}
 			set
 			{
-				_WorldID = value;
+				worldIdentifierState = value;
 			}
 		}
 

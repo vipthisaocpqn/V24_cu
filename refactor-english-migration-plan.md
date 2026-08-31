@@ -7575,6 +7575,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Audit constructor/Stop/Dispose, recursion, collision và protected surfaces; không đổi hành vi listener.
 - GS và LoginServer `Debug|x86` build thành công.
 
+## Batch 2026-08-31: LoginServer inter-server session backing state
+
+- Scope: private backing fields in `SevConnClass`.
+- Protected: public English properties, Chinese wrappers, server/world identifiers and hand-off behavior.
+
 ## Batch 2026-08-31: LoginServer AT attack worker locals
 
 - Scope: local identifiers in physical/magic attack worker implementations.

@@ -1125,3 +1125,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed private `AtSend` state to descriptive English `atServerSender`.
 - Preserved AT handshake command parsing, server ID and setup lifecycle.
+
+# Batch 2026-08-31: LoginServer inter-server session backing state
+
+- Renamed four private `SevConnClass` connection/IP/server/world backing fields.
+- Preserved public properties, Chinese compatibility wrappers and hand-off state values.
