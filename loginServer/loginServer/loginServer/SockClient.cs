@@ -421,17 +421,17 @@ namespace loginServer
 				case "复查用户登陆":
 				{
 					num = 15;
-					Dictionary<string, playerS> dictionary = new Dictionary<string, playerS>();
+					Dictionary<string, playerS> recheckedPlayers = new Dictionary<string, playerS>();
 					string[] recheckEntries = array[1].Split(',');
 					if (recheckEntries.Length <= 1)
 					{
 						break;
 					}
-					for (int j = 0; j < recheckEntries.Length; j++)
+					for (int entryIndex = 0; entryIndex < recheckEntries.Length; entryIndex++)
 					{
 						try
 						{
-							string[] entryFields = recheckEntries[j].Split('-');
+							string[] entryFields = recheckEntries[entryIndex].Split('-');
 							playerS recheckedPlayer = new playerS();
 							recheckedPlayer.UserId = entryFields[0];
 							if (entryFields.Length >= 2)
@@ -451,21 +451,21 @@ namespace loginServer
 							recheckedPlayer.SilverSquareServerPort = entryFields[10];
 							recheckedPlayer.WorldId = entryFields[11];
 							recheckedPlayer.PlayerIp = entryFields[1];
-							if (World.Players.TryGetValue(recheckedPlayer.UserId, out var value2))
+							if (World.Players.TryGetValue(recheckedPlayer.UserId, out var existingPlayer))
 							{
-								value2.PlayerIp = entryFields[1];
-								value2.BoundAccount = entryFields[2];
-				value2.OfflineTraining = entryFields[3];
-				value2.UserName = entryFields[4];
-				value2.OriginalServerIndex = int.Parse(entryFields[5]);
-				value2.OriginalServerIp = entryFields[6];
-				value2.OriginalServerPort = entryFields[7];
-				value2.OriginalServerId = int.Parse(entryFields[8]);
-				value2.SilverSquareServerIp = entryFields[9];
-				value2.SilverSquareServerPort = entryFields[10];
-				value2.WorldId = entryFields[11];
-				value2.GoldTalisman = entryFields[12];
-				value2.Profession = entryFields[13];
+								existingPlayer.PlayerIp = entryFields[1];
+								existingPlayer.BoundAccount = entryFields[2];
+				existingPlayer.OfflineTraining = entryFields[3];
+				existingPlayer.UserName = entryFields[4];
+				existingPlayer.OriginalServerIndex = int.Parse(entryFields[5]);
+				existingPlayer.OriginalServerIp = entryFields[6];
+				existingPlayer.OriginalServerPort = entryFields[7];
+				existingPlayer.OriginalServerId = int.Parse(entryFields[8]);
+				existingPlayer.SilverSquareServerIp = entryFields[9];
+				existingPlayer.SilverSquareServerPort = entryFields[10];
+				existingPlayer.WorldId = entryFields[11];
+				existingPlayer.GoldTalisman = entryFields[12];
+				existingPlayer.Profession = entryFields[13];
 							}
 							playerS accountPlayer = World.QueryAccountPlayer(entryFields[0]);
 							if (accountPlayer != null)
@@ -484,13 +484,13 @@ namespace loginServer
 								accountPlayer.GoldTalisman = entryFields[12];
 								accountPlayer.Profession = entryFields[13];
 							}
-							dictionary.Add(entryFields[0], recheckedPlayer);
+							recheckedPlayers.Add(entryFields[0], recheckedPlayer);
 						}
 						catch
 						{
 						}
 					}
-					World.RecheckUserLogins(ServerId, dictionary);
+					World.RecheckUserLogins(ServerId, recheckedPlayers);
 					Form1.WriteLine(3, "帐号验证收到：复查用户登陆");
 					break;
 				}

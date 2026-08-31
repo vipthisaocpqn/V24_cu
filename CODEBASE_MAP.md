@@ -449,3 +449,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed the complete `复查用户登陆` block locals from `array6/array7` to `recheckEntries/entryFields` while preserving every positional index and field mapping.
 - Recheck command, session properties, GS mapping and all protocol data remain unchanged; paired builds passed.
+
+# Batch 2026-08-31: LoginServer recheck collection locals
+
+- Renamed the recheck collection, loop index and existing-player local references to `recheckedPlayers`, `entryIndex` and `existingPlayer` across the complete block.
+- Preserved all recheck field indexes, session assignments, command text and GS mapping; paired builds passed.

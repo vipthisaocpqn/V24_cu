@@ -3638,3 +3638,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: migrated 20+ LoginServer broadcast-loop locals to English role names; wire commands, forwarded fields and GS behavior unchanged, paired builds passed.
 2026-08-31: migrated LoginServer frame-parser/PVP locals to English role names; CC99 framing, length math, command and forwarded fields unchanged, paired builds passed.
 2026-08-31: migrated complete LoginServer login-recheck local arrays to `recheckEntries`/`entryFields`; packet indexes, session fields and GS mapping unchanged, paired builds passed.
+2026-08-31: migrated LoginServer recheck collection/index/existing-player locals to English role names; packet indexes, session fields and GS mapping unchanged, paired builds passed.

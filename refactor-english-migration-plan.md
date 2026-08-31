@@ -7113,3 +7113,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Rename the complete `复查用户登陆` local arrays to English names in one block.
 - Preserve positional indexes, session state and GS hand-off mapping exactly.
+
+## Batch 2026-08-31: LoginServer recheck collection locals
+
+- Normalize the recheck collection/index/existing-player locals across the complete processing block.
+- Keep every positional field and cross-server contract unchanged.
