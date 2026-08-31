@@ -1188,35 +1188,52 @@ public class PlayersBes : 气功属性
 	private double _FLD_装备_追加_升天四悬丝诊脉 { get => _FLD_Equipment_AdditionalAscension4_SilkPulse; set => _FLD_Equipment_AdditionalAscension4_SilkPulse = value; }
 	private double _FLD_装备_追加_升天五惊天动地 { get => _FLD_Equipment_AdditionalAscension5_ShockingEarth; set => _FLD_Equipment_AdditionalAscension5_ShockingEarth = value; }
 
-	private double _FLD_装备_追加_升天一玄武雷电;
+	private double _FLD_Equipment_AdditionalAscension1_TortoiseLightning;
 
-	private double _FLD_装备_追加_升天一陵劲淬砺;
+	private double _FLD_Equipment_AdditionalAscension1_TemperStrength;
 
-	private double _FLD_装备_追加_升天一愤怒调节;
+	private double _FLD_Equipment_AdditionalAscension1_RageControl;
 
-	private double _FLD_装备_追加_升天二玄武诅咒;
+	private double _FLD_Equipment_AdditionalAscension2_TortoiseCurse;
 
-	private double _FLD_装备_追加_升天二杀星光符;
+	private double _FLD_Equipment_AdditionalAscension2_StarKillerCharm;
 
-	private double _FLD_装备_追加_升天二蛊毒解除;
+	private double _FLD_Equipment_AdditionalAscension2_PoisonRemoval;
 
-	private double _FLD_装备_追加_升天三杀人鬼;
+	private double _FLD_Equipment_AdditionalAscension3_KillingGhost;
 
-	private double _FLD_装备_追加_升天三技冠群雄;
+	private double _FLD_Equipment_AdditionalAscension3_SkillChampion;
 
-	private double _FLD_装备_追加_升天三神力保护;
+	private double _FLD_Equipment_AdditionalAscension3_DivineProtection;
 
-	private double _FLD_装备_追加_升天五致残;
+	private double _FLD_Equipment_AdditionalAscension5_CripplingStrike;
 
-	private double _FLD_装备_追加_升天五龙魂附体;
+	private double _FLD_Equipment_AdditionalAscension5_DragonSoul;
 
-	private double _FLD_装备_追加_升天五灭世狂舞;
+	private double _FLD_Equipment_AdditionalAscension5_WorldDestroyingDance;
 
-	private double _FLD_装备_追加_升天五千里一击;
+	private double _FLD_Equipment_AdditionalAscension5_ThousandMileStrike;
 
-	private double _FLD_装备_追加_升天五形移妖相;
+	private double _FLD_Equipment_AdditionalAscension5_ShiftingDemonForm;
 
-	private double _FLD_装备_追加_升天五一招杀神;
+	private double _FLD_Equipment_AdditionalAscension5_OneMoveGodslayer;
+
+	// wrapper tương thích nội bộ cho backing skill legacy; English fields là canonical.
+	private double _FLD_装备_追加_升天一玄武雷电 { get => _FLD_Equipment_AdditionalAscension1_TortoiseLightning; set => _FLD_Equipment_AdditionalAscension1_TortoiseLightning = value; }
+	private double _FLD_装备_追加_升天一陵劲淬砺 { get => _FLD_Equipment_AdditionalAscension1_TemperStrength; set => _FLD_Equipment_AdditionalAscension1_TemperStrength = value; }
+	private double _FLD_装备_追加_升天一愤怒调节 { get => _FLD_Equipment_AdditionalAscension1_RageControl; set => _FLD_Equipment_AdditionalAscension1_RageControl = value; }
+	private double _FLD_装备_追加_升天二玄武诅咒 { get => _FLD_Equipment_AdditionalAscension2_TortoiseCurse; set => _FLD_Equipment_AdditionalAscension2_TortoiseCurse = value; }
+	private double _FLD_装备_追加_升天二杀星光符 { get => _FLD_Equipment_AdditionalAscension2_StarKillerCharm; set => _FLD_Equipment_AdditionalAscension2_StarKillerCharm = value; }
+	private double _FLD_装备_追加_升天二蛊毒解除 { get => _FLD_Equipment_AdditionalAscension2_PoisonRemoval; set => _FLD_Equipment_AdditionalAscension2_PoisonRemoval = value; }
+	private double _FLD_装备_追加_升天三杀人鬼 { get => _FLD_Equipment_AdditionalAscension3_KillingGhost; set => _FLD_Equipment_AdditionalAscension3_KillingGhost = value; }
+	private double _FLD_装备_追加_升天三技冠群雄 { get => _FLD_Equipment_AdditionalAscension3_SkillChampion; set => _FLD_Equipment_AdditionalAscension3_SkillChampion = value; }
+	private double _FLD_装备_追加_升天三神力保护 { get => _FLD_Equipment_AdditionalAscension3_DivineProtection; set => _FLD_Equipment_AdditionalAscension3_DivineProtection = value; }
+	private double _FLD_装备_追加_升天五致残 { get => _FLD_Equipment_AdditionalAscension5_CripplingStrike; set => _FLD_Equipment_AdditionalAscension5_CripplingStrike = value; }
+	private double _FLD_装备_追加_升天五龙魂附体 { get => _FLD_Equipment_AdditionalAscension5_DragonSoul; set => _FLD_Equipment_AdditionalAscension5_DragonSoul = value; }
+	private double _FLD_装备_追加_升天五灭世狂舞 { get => _FLD_Equipment_AdditionalAscension5_WorldDestroyingDance; set => _FLD_Equipment_AdditionalAscension5_WorldDestroyingDance = value; }
+	private double _FLD_装备_追加_升天五千里一击 { get => _FLD_Equipment_AdditionalAscension5_ThousandMileStrike; set => _FLD_Equipment_AdditionalAscension5_ThousandMileStrike = value; }
+	private double _FLD_装备_追加_升天五形移妖相 { get => _FLD_Equipment_AdditionalAscension5_ShiftingDemonForm; set => _FLD_Equipment_AdditionalAscension5_ShiftingDemonForm = value; }
+	private double _FLD_装备_追加_升天五一招杀神 { get => _FLD_Equipment_AdditionalAscension5_OneMoveGodslayer; set => _FLD_Equipment_AdditionalAscension5_OneMoveGodslayer = value; }
 
 	private double _FLD_装备_追加_升天五龙爪纤指手;
 

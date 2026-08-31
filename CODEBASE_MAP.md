@@ -1367,6 +1367,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Added fifteen English canonical backing fields for ascension tiers 3-5.
 - Retained Chinese accessor names as one-way compatibility bridges; skill values and types unchanged.
 
+# Batch 2026-08-31: GS ascension skill backing bridge IV
+
+- Added fifteen English canonical backing fields for remaining ascension tier 1-5 effects.
+- Retained Chinese accessors as one-way compatibility bridges; values, types and public contracts unchanged.
+
 # Batch 2026-08-31: GS HP/MP experience backing bridge
 
 - Added English canonical backing fields for fifteen HP/MP/experience/reduction values.
