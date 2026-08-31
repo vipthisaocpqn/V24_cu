@@ -157,16 +157,16 @@ namespace loginServer
 
 		// Gửi frame nhị phân tới gateway LoginServer theo header độ dài hiện hữu.
 		// Nghiệp vụ: đóng khung và gửi packet bytes tới GameServer.
-		public virtual void SendFramedBytes(byte[] toSendBuff, int len)
+		public virtual void SendFramedBytes(byte[] payloadBytes, int payloadLength)
 		{
 			try
 			{
-				byte[] framedPacket = new byte[len + 6];
+				byte[] framedPacket = new byte[payloadLength + 6];
 				framedPacket[0] = 170;
 				framedPacket[1] = 102;
-				Buffer.BlockCopy(BitConverter.GetBytes(len), 0, framedPacket, 2, 4);
-				Buffer.BlockCopy(toSendBuff, 0, framedPacket, 6, len);
-				clientSocket.BeginSend(framedPacket, 0, len + 6, SocketFlags.None, OnSended2, this);
+				Buffer.BlockCopy(BitConverter.GetBytes(payloadLength), 0, framedPacket, 2, 4);
+				Buffer.BlockCopy(payloadBytes, 0, framedPacket, 6, payloadLength);
+				clientSocket.BeginSend(framedPacket, 0, payloadLength + 6, SocketFlags.None, OnSended2, this);
 			}
 			catch (SocketException ex)
 			{
@@ -184,15 +184,15 @@ namespace loginServer
 	// Gửi payload byte tới gateway theo độ dài chỉ định.
 	// Gửi payload nhị phân qua kết nối gateway tới game server.
 	// Nghiệp vụ: gửi buffer bytes theo kênh socket liên server.
-	public virtual void Send(byte[] toSendBuff, int len)
+	public virtual void Send(byte[] payloadBytes, int payloadLength)
 		{
 			try
 			{
 				if (!isDisposed)
 				{
-					byte[] payloadCopy = new byte[len];
-					Buffer.BlockCopy(toSendBuff, 0, payloadCopy, 0, len);
-					clientSocket.BeginSend(payloadCopy, 0, len, SocketFlags.None, OnSended2, this);
+					byte[] payloadCopy = new byte[payloadLength];
+					Buffer.BlockCopy(payloadBytes, 0, payloadCopy, 0, payloadLength);
+					clientSocket.BeginSend(payloadCopy, 0, payloadLength, SocketFlags.None, OnSended2, this);
 				}
 			}
 			catch (Exception)
@@ -202,15 +202,15 @@ namespace loginServer
 
 	// Gửi payload ký tự tới gateway theo encoding hiện hữu.
 	// Nghiệp vụ: chuyển mảng ký tự thành dữ liệu và gửi qua socket.
-	public virtual void Send(char[] toSendBuff, int len)
+	public virtual void Send(char[] payloadChars, int payloadLength)
 		{
 			try
 			{
 				if (!isDisposed)
 				{
-					byte[] payloadCopy = new byte[len];
-					Buffer.BlockCopy(toSendBuff, 0, payloadCopy, 0, len);
-					clientSocket.BeginSend(payloadCopy, 0, len, SocketFlags.None, OnSended2, this);
+					byte[] payloadCopy = new byte[payloadLength];
+					Buffer.BlockCopy(payloadChars, 0, payloadCopy, 0, payloadLength);
+					clientSocket.BeginSend(payloadCopy, 0, payloadLength, SocketFlags.None, OnSended2, this);
 				}
 			}
 			catch (Exception)
@@ -220,17 +220,17 @@ namespace loginServer
 
 	// Gửi một đoạn payload byte tới gateway từ offset chỉ định.
 	// Nghiệp vụ: gửi một đoạn buffer với offset và độ dài chỉ định.
-	public virtual void Send(byte[] toSendBuff, int offset, int len)
+	public virtual void Send(byte[] payloadBytes, int payloadOffset, int payloadLength)
 		{
 			try
 			{
 				if (!isDisposed)
 				{
-					byte[] payloadCopy = new byte[len];
-					Buffer.BlockCopy(toSendBuff, offset, payloadCopy, 0, len);
+					byte[] payloadCopy = new byte[payloadLength];
+					Buffer.BlockCopy(payloadBytes, payloadOffset, payloadCopy, 0, payloadLength);
 					if (!isDisposed)
 					{
-						clientSocket.BeginSend(payloadCopy, 0, len, SocketFlags.None, OnSended2, this);
+						clientSocket.BeginSend(payloadCopy, 0, payloadLength, SocketFlags.None, OnSended2, this);
 					}
 				}
 			}
