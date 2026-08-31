@@ -8062,3 +8062,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Introduce English canonical backing fields for HP/MP/experience and reduction values.
 - Retain private Chinese accessors as compatibility bridges and verify paired builds.
+
+## Batch 2026-08-31: GS equipment display helper normalization
+
+- Normalize five private equipment enhancement, soul, evolution and attribute text helpers in `PlayersBes`.
+- Keep client-facing Chinese text and packet data unchanged; audit callers and parsing offsets.

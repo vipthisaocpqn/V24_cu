@@ -1384,6 +1384,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 # Batch 2026-08-31: GS character/equipment effect bridge
 
+# Batch 2026-08-31: GS equipment display helper normalization
+
+- Renamed five private `PlayersBes` equipment display helpers and parsing identifiers to English semantic names.
+- Preserved Chinese display literals, packet construction, offsets, callers and gameplay behavior.
+
 - Added eleven English canonical backing fields for character and equipment effects.
 - Retained Chinese accessors as one-way compatibility bridges; numeric behavior unchanged.
 

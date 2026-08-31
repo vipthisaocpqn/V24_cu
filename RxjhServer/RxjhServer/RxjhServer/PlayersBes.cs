@@ -24571,12 +24571,13 @@ public class PlayersBes : 气功属性
 		logo.kickid(Userid + "|" + UserName + "|" + Client.ToString() + "|" + dec);
 	}
 
-	private string 得到初级附魂字符(string ysqh)
+	// Nghiệp vụ: chuyển mã phụ hồn sơ cấp thành chuỗi hiển thị thuộc tính trang bị.
+	private string GetBasicSoulEnhancementText(string magicCode)
 	{
 		if (1 == 0)
 		{
 		}
-		string result = ysqh switch
+		string result = magicCode switch
 		{
 			"1" => "初级附魂1", 
 			"2" => "初级附魂2", 
@@ -24591,11 +24592,12 @@ public class PlayersBes : 气功属性
 		return result;
 	}
 
-	private string 得到进化字符(string ysqh)
+	// Nghiệp vụ: chuyển mã tiến hóa thành chuỗi cấp tiến hóa hiển thị cho người chơi.
+	private string GetEvolutionText(string magicCode)
 	{
-		if (!(ysqh == "1"))
+		if (!(magicCode == "1"))
 		{
-			if (ysqh == "2")
+			if (magicCode == "2")
 			{
 				return "进化Lv2";
 			}
@@ -24604,11 +24606,12 @@ public class PlayersBes : 气功属性
 		return "进化Lv1";
 	}
 
-	private string 得到中级附魂字符(string ysqh)
+	// Nghiệp vụ: chuyển mã phụ hồn trung cấp thành chuỗi hiệu ứng hiển thị.
+	private string GetAdvancedSoulEnhancementText(string magicCode)
 	{
-		if (!(ysqh == "1"))
+		if (!(magicCode == "1"))
 		{
-			if (ysqh == "2")
+			if (magicCode == "2")
 			{
 				return "心(防具-命中)2";
 			}
@@ -24617,13 +24620,14 @@ public class PlayersBes : 气功属性
 		return "心(防具-命中)1";
 	}
 
-	private string 得到强化字符(string ysqh)
+	// Nghiệp vụ: chuyển mã cường hóa thành chuỗi chỉ số trang bị hiển thị.
+	private string GetEnhancementText(string magicCode)
 	{
 		string result = "";
-		if (ysqh.Length == 6)
+		if (magicCode.Length == 6)
 		{
-			int num = int.Parse(ysqh.Substring(ysqh.Length - 2, 2));
-			switch (ysqh.Substring(0, 1))
+			int num = int.Parse(magicCode.Substring(magicCode.Length - 2, 2));
+			switch (magicCode.Substring(0, 1))
 			{
 			case "1":
 				result = "攻击力+" + num + " ";
@@ -24647,7 +24651,7 @@ public class PlayersBes : 气功属性
 				result = "武功攻击力+" + num + "% ";
 				break;
 			case "8":
-				switch (int.Parse(ysqh.Substring(2, 2)))
+				switch (int.Parse(magicCode.Substring(2, 2)))
 				{
 				case 0:
 					result = "全部气功等级+" + num + " ";
@@ -24833,10 +24837,10 @@ public class PlayersBes : 气功属性
 				break;
 			}
 		}
-		else if (ysqh.Length == 7)
+		else if (magicCode.Length == 7)
 		{
-			int num2 = int.Parse(ysqh.Substring(ysqh.Length - 2, 2));
-			string text = ysqh.Substring(0, 2);
+			int num2 = int.Parse(magicCode.Substring(magicCode.Length - 2, 2));
+			string text = magicCode.Substring(0, 2);
 			string text2 = text;
 			if (!(text2 == "10"))
 			{
@@ -24850,15 +24854,15 @@ public class PlayersBes : 气功属性
 				result = "追加伤害+" + num2 + " ";
 			}
 		}
-		else if (ysqh.Length == 8)
+		else if (magicCode.Length == 8)
 		{
-			result = "强化:" + int.Parse(ysqh.Substring(ysqh.Length - 2, 2));
+			result = "强化:" + int.Parse(magicCode.Substring(magicCode.Length - 2, 2));
 		}
-		else if (ysqh.Length == 10)
+		else if (magicCode.Length == 10)
 		{
-			int num3 = int.Parse(ysqh.Substring(ysqh.Length - 4, 1));
-			int num4 = int.Parse(ysqh.Substring(ysqh.Length - 3, 1)) + 1;
-			int num5 = int.Parse(ysqh.Substring(ysqh.Length - 2, 2));
+			int num3 = int.Parse(magicCode.Substring(magicCode.Length - 4, 1));
+			int num4 = int.Parse(magicCode.Substring(magicCode.Length - 3, 1)) + 1;
+			int num5 = int.Parse(magicCode.Substring(magicCode.Length - 2, 2));
 			switch (num3)
 			{
 			case 1:
@@ -24884,15 +24888,16 @@ public class PlayersBes : 气功属性
 		return result;
 	}
 
-	private string 得到属性字符(string ysqh)
+	// Nghiệp vụ: chuyển mã thuộc tính phụ thành chuỗi chỉ số hiển thị cho người chơi.
+	private string GetAttributeText(string magicCode)
 	{
 		string result = "";
-		switch (ysqh.Length)
+		switch (magicCode.Length)
 		{
 		case 6:
 		{
-			int num4 = int.Parse(ysqh.Substring(ysqh.Length - 2, 2));
-			switch (ysqh.Substring(0, 1))
+			int num4 = int.Parse(magicCode.Substring(magicCode.Length - 2, 2));
+			switch (magicCode.Substring(0, 1))
 			{
 			case "1":
 				result = "攻击力+" + num4 + " ";
@@ -24916,7 +24921,7 @@ public class PlayersBes : 气功属性
 				result = "武功攻击力+" + num4 + "% ";
 				break;
 			case "8":
-				switch (int.Parse(ysqh.Substring(2, 2)))
+				switch (int.Parse(magicCode.Substring(2, 2)))
 				{
 				case 0:
 					result = "全部气功等级+" + num4 + " ";
@@ -25105,8 +25110,8 @@ public class PlayersBes : 气功属性
 		}
 		case 7:
 		{
-			int num3 = int.Parse(ysqh.Substring(ysqh.Length - 2, 2));
-			string text = ysqh.Substring(0, 2);
+			int num3 = int.Parse(magicCode.Substring(magicCode.Length - 2, 2));
+			string text = magicCode.Substring(0, 2);
 			string text2 = text;
 			if (!(text2 == "10"))
 			{
@@ -25123,8 +25128,8 @@ public class PlayersBes : 气功属性
 		}
 		case 8:
 		{
-			int num2 = int.Parse(ysqh.Substring(6, 2));
-			switch (ysqh.Substring(0, 1))
+			int num2 = int.Parse(magicCode.Substring(6, 2));
+			switch (magicCode.Substring(0, 1))
 			{
 			case "1":
 				result = "攻击力+" + num2 + " ";
@@ -25148,7 +25153,7 @@ public class PlayersBes : 气功属性
 				result = "武功攻击力+" + num2 + "% ";
 				break;
 			case "8":
-				switch (int.Parse(ysqh.Substring(4, 2)))
+				switch (int.Parse(magicCode.Substring(4, 2)))
 				{
 				case 0:
 					result = "全部气功等级+" + num2 + " ";
@@ -25337,8 +25342,8 @@ public class PlayersBes : 气功属性
 		}
 		case 9:
 		{
-			int num = int.Parse(ysqh.Substring(ysqh.Length - 5, 5));
-			switch (ysqh.Substring(0, 2))
+			int num = int.Parse(magicCode.Substring(magicCode.Length - 5, 5));
+			switch (magicCode.Substring(0, 2))
 			{
 			case "10":
 				result = "追加伤害+" + num + " ";
@@ -25376,7 +25381,7 @@ public class PlayersBes : 气功属性
 			region = "三区";
 			break;
 		}
-		string text = "[" + 得到强化字符(magic0.ToString()) + 得到属性字符(magic1.ToString()) + 得到属性字符(magic2.ToString()) + 得到属性字符(magic3.ToString()) + 得到属性字符(magic4.ToString()) + "][" + 得到初级附魂字符(basicSoul.ToString()) + "][" + 得到中级附魂字符(advancedSoul.ToString()) + "][" + 得到进化字符(evolution.ToString()) + "]";
+		string text = "[" + GetEnhancementText(magic0.ToString()) + GetAttributeText(magic1.ToString()) + GetAttributeText(magic2.ToString()) + GetAttributeText(magic3.ToString()) + GetAttributeText(magic4.ToString()) + "][" + GetBasicSoulEnhancementText(basicSoul.ToString()) + "][" + GetAdvancedSoulEnhancementText(advancedSoul.ToString()) + "][" + GetEvolutionText(evolution.ToString()) + "]";
 		if (bindState > 0)
 		{
 			text += "-物品绑定，购买后无法交易";

@@ -3439,6 +3439,8 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 
 2026-08-31: added eleven English canonical character/equipment effect backing fields with compatibility accessors; numeric type/direction audit and paired builds passed.
 
+2026-08-31: normalized five private `PlayersBes` equipment display helpers and parsing identifiers to English; display literals, packet data and behavior preserved; GS/LoginServer Debug|x86 passed.
+
 2026-08-31: added fifteen English canonical HP/MP/experience backing fields with private Chinese compatibility accessors; GS and LoginServer Debug|x86 builds passed.
 
 ## Batch 2026-08-31: LoginServer socket/session state
