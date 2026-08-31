@@ -790,6 +790,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed private typo `SendFullPakct` to `SendFullPacketFramedCore` and added its Vietnamese business comment.
 - Preserved all callers, public compatibility wrappers, native send and framing behavior.
 
+# Batch 2026-08-31: GS packet API parameter alignment
+
+- Aligned packet API parameters to `packetTemplate`, `packetBytes`, `payloadLength` and `encryptionMode` across send paths.
+- Preserved method names, wrapper forwarding, packet markers, offsets, lengths and protocol payloads.
+
 # Batch 2026-08-31: GS receive callback parameters
 
 - Renamed `HandleReceive` parameter `ns` to `networkState` and logout callback parameter `enOperation` to `socketOperation`.

@@ -7454,6 +7454,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Correct the private full-packet framing method name and document its business behavior.
 - Audit all callers, wrapper direction, overloads, native send and framing invariants.
 
+## Batch 2026-08-31: GS packet API parameter alignment
+
+- Normalize packet API parameter names across multi/single send paths.
+- Audit overloads, wrapper forwarding, markers, offsets, lengths and payload invariants.
+
 ## Batch 2026-08-31: GS receive callback parameters
 
 - Normalize receive and logout callback parameter names.

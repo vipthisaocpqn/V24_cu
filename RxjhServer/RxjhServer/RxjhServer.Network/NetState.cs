@@ -297,11 +297,11 @@ public class NetState : IDisposable
 	}
 
 	// Nghiệp vụ: đóng gói và gửi packet tới client với mã thao tác và mã nhân vật.
-	public void SendPacket(发包类 packet, int operationId, int worldId)
+	public void SendPacket(发包类 packetTemplate, int operationId, int worldId)
 	{
 		try
 		{
-			byte[] payloadBytes = packet.ToArray2(operationId, worldId);
+			byte[] payloadBytes = packetTemplate.ToArray2(operationId, worldId);
 			byte[] framedPacket = new byte[payloadBytes.Length + 15];
 			framedPacket[0] = 170;
 			framedPacket[1] = 85;
@@ -320,14 +320,14 @@ public class NetState : IDisposable
 	public void SendPak(发包类 packet, int operationId, int worldId) => SendPacket(packet, operationId, worldId);
 
 	// Nghiệp vụ: gửi một packet nhiều phần qua lớp mã hóa của kết nối client.
-	public void SendMultiPacket(byte[] packetData, int packetLength) => SendMultiPacketCore(packetData, packetLength);
+	public void SendMultiPacket(byte[] packetBytes, int payloadLength) => SendMultiPacketCore(packetBytes, payloadLength);
 
 	// Nghiệp vụ: chuẩn bị phần dữ liệu packet nhiều phần trước khi đóng khung gửi client.
-	private void SendMultiPacketCore(byte[] packetData, int packetLength)
+	private void SendMultiPacketCore(byte[] packetBytes, int payloadLength)
 	{
-		int payloadLength = BitConverter.ToInt16(packetData, 8);
+		payloadLength = BitConverter.ToInt16(packetBytes, 8);
 		byte[] payloadPacket = new byte[payloadLength + 6];
-		Buffer.BlockCopy(packetData, 4, payloadPacket, 0, payloadPacket.Length);
+		Buffer.BlockCopy(packetBytes, 4, payloadPacket, 0, payloadPacket.Length);
 		SendMultiPacketEncrypted(payloadPacket, payloadPacket.Length, 1);
 	}
 
@@ -335,35 +335,35 @@ public class NetState : IDisposable
 	public void Send多包(byte[] packetData, int packetLength) => SendMultiPacketCore(packetData, packetLength);
 
 	// Nghiệp vụ: đóng khung và mã hóa dữ liệu packet nhiều phần trước khi gửi.
-	private void SendMultiPacketEncrypted(byte[] packetData, int packetLength, int encryptionMode)
+	private void SendMultiPacketEncrypted(byte[] packetBytes, int payloadLength, int encryptionMode)
 	{
 		try
 		{
-			byte[] framedPacket = new byte[packetData.Length + 15];
+			byte[] framedPacket = new byte[packetBytes.Length + 15];
 			framedPacket[0] = 170;
 			framedPacket[1] = 85;
-			Buffer.BlockCopy(BitConverter.GetBytes(packetData.Length + 9), 0, framedPacket, 2, 2);
-			Buffer.BlockCopy(packetData, 0, framedPacket, 4, packetData.Length);
+			Buffer.BlockCopy(BitConverter.GetBytes(packetBytes.Length + 9), 0, framedPacket, 2, 2);
+			Buffer.BlockCopy(packetBytes, 0, framedPacket, 4, packetBytes.Length);
 			framedPacket[framedPacket.Length - 2] = 85;
 			framedPacket[framedPacket.Length - 1] = 170;
 			Send(framedPacket, framedPacket.Length);
 		}
 		catch (Exception ex)
 		{
-			logo.FileTxtLog("包数据" + Converter.ToString(packetData));
-			Form1.WriteLine(1, "Send()_Send多包加密发送错误" + WorldId + "|" + ex.Message + $"\r\nlength={packetLength}, xl={encryptionMode}, toSendBuff={Converter.ToString(packetData)}\r\n{ex.StackTrace}");
+			logo.FileTxtLog("包数据" + Converter.ToString(packetBytes));
+			Form1.WriteLine(1, "Send()_Send多包加密发送错误" + WorldId + "|" + ex.Message + $"\r\nlength={payloadLength}, xl={encryptionMode}, toSendBuff={Converter.ToString(packetBytes)}\r\n{ex.StackTrace}");
 			Form1.WriteLine(1, "Send()_Send多包加密发送错误" + WorldId + "|" + ex.Message);
 		}
 	}
 
 	// Nghiệp vụ: đóng khung packet đơn theo định dạng kết nối client.
-	public void SendSinglePacketFramed(byte[] packetData, int packetLength)
+	public void SendSinglePacketFramed(byte[] packetBytes, int payloadLength)
 	{
-		byte[] framedPacket = new byte[packetLength + 15];
+		byte[] framedPacket = new byte[payloadLength + 15];
 		framedPacket[0] = 170;
 		framedPacket[1] = 85;
-		Buffer.BlockCopy(BitConverter.GetBytes(packetLength + 9), 0, framedPacket, 2, 2);
-		Buffer.BlockCopy(packetData, 0, framedPacket, 5, packetLength);
+		Buffer.BlockCopy(BitConverter.GetBytes(payloadLength + 9), 0, framedPacket, 2, 2);
+		Buffer.BlockCopy(packetBytes, 0, framedPacket, 5, payloadLength);
 		framedPacket[framedPacket.Length - 2] = 85;
 		framedPacket[framedPacket.Length - 1] = 170;
 		Send(framedPacket, framedPacket.Length);
@@ -373,7 +373,7 @@ public class NetState : IDisposable
 	public void Send单包封装发送(byte[] packetData, int packetLength) => SendSinglePacketFramed(packetData, packetLength);
 
 	// Nghiệp vụ: gửi packet đơn sau khi trích xuất phần dữ liệu cần đóng gói.
-	public void SendSinglePacket(byte[] packetData, int packetLength) => SendSinglePacketCore(packetData, packetLength);
+	public void SendSinglePacket(byte[] packetBytes, int payloadLength) => SendSinglePacketCore(packetBytes, payloadLength);
 
 	// Nghiệp vụ: chuẩn bị phần dữ liệu packet đơn trước khi đóng khung gửi client.
 	private void SendSinglePacketCore(byte[] packetData, int packetLength)
