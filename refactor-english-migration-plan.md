@@ -7033,3 +7033,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Documented 20 Chinese compatibility properties with Vietnamese business comments directly above each wrapper.
 - No runtime, protocol, SQL or Lua behavior changed; paired builds required before checkpoint.
+
+## Batch 2026-08-31: item attribute caller migration
+
+- Promote four `LoaiVatPham` attribute slots to English canonical aliases and migrate 20 internal readers.
+- Audit type binding before caller replacement; preserve all Chinese wrappers and protected serialization surfaces.

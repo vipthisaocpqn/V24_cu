@@ -368,3 +368,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Added Vietnamese business comments immediately above 20 Chinese compatibility properties across qigong and attack models.
 - Wrapper delegation, byte layout, packet/SQL surfaces and LoginServer contracts unchanged.
+
+# Batch 2026-08-31: item attribute caller migration
+
+- Added `Attribute1`-`Attribute4` canonical aliases to `LoaiVatPham` and migrated 20 `HPHCreateItem` attribute readers from Chinese accessors.
+- Kept Chinese wrappers, item byte layout, packet writers, SQL and LoginServer surfaces unchanged; paired builds passed.

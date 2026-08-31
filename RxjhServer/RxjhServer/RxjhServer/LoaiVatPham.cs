@@ -6108,6 +6108,15 @@ public class LoaiVatPham : IDisposable
 			Form1.WriteLine(1, "得到强化出错：" + ex);
 		}
 	}
+
+	// Nghiệp vụ: truy cập thuộc tính item thứ nhất bằng API English canonical.
+	public Itimesx Attribute1 { get => 属性1; set => 属性1 = value; }
+	// Nghiệp vụ: truy cập thuộc tính item thứ hai bằng API English canonical.
+	public Itimesx Attribute2 { get => 属性2; set => 属性2 = value; }
+	// Nghiệp vụ: truy cập thuộc tính item thứ ba bằng API English canonical.
+	public Itimesx Attribute3 { get => 属性3; set => 属性3 = value; }
+	// Nghiệp vụ: truy cập thuộc tính item thứ tư bằng API English canonical.
+	public Itimesx Attribute4 { get => 属性4; set => 属性4 = value; }
 		// wrapper tương thích cho caller legacy tạo chuỗi item.
 		public string 得到物品string() => BuildItemDataString();
 		// wrapper tương thích cho caller legacy lấy trọng lượng đơn vị.

@@ -3498,6 +3498,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 # 2026-08-31 - LoginServer session/protocol audit
 
 2026-08-31: audited 20 qigong/attack Chinese compatibility properties and added Vietnamese business comments directly above each wrapper; no runtime/protocol behavior changed.
+2026-08-31: added four commented `LoaiVatPham.Attribute1`-`Attribute4` aliases and migrated 20 GS item-attribute readers; GS/LS Debug|x86 passed.
 
 - Đối chiếu 22 entry point Chinese trong `Player`, `playerS` và `ATPlayerHandler`.
 - Xác nhận toàn bộ là wrapper/delegate tương thích gọi vào implementation English; không còn implementation Chinese độc lập trong phạm vi này.
