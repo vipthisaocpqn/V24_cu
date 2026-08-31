@@ -541,56 +541,56 @@ namespace loginServer
 						World.TryKickPlayer(array[1]);
 						break;
 					}
-					playerS switchingPlayer = World.QueryPlayer(array[1]);
+					playerS switchingPlayer = World.QueryPlayer(commandFields[1]);
 					if (switchingPlayer != null)
 					{
-						switchingPlayer.PacketServerSwitchFlag = int.Parse(array[2]);
+						switchingPlayer.PacketServerSwitchFlag = int.Parse(commandFields[2]);
 					}
-					if (World.NotifyPlayerServerSwitch(array[1]) == 0)
+					if (World.NotifyPlayerServerSwitch(commandFields[1]) == 0)
 					{
-						SendText("用户踢出|" + array[1]);
-						World.TryKickPlayer(array[1]);
+						SendText("用户踢出|" + commandFields[1]);
+						World.TryKickPlayer(commandFields[1]);
 					}
 					break;
 				}
 				case "用户换线登陆":
 				{
 					commandCode = 20;
-					playerS targetPlayer = World.QueryPlayer(array[1]);
+					playerS targetPlayer = World.QueryPlayer(commandFields[1]);
 					if (targetPlayer != null)
 					{
 						if (targetPlayer.OfflineTraining == "1")
 						{
-							SendText("OpClient|" + array[4] + "|1");
+							SendText("OpClient|" + commandFields[4] + "|1");
 							return null;
 						}
 						if (targetPlayer.ConnectionState == 0)
 						{
 							if (targetPlayer.BoundAccount != "NULL")
 							{
-								SendText("用户换线登陆|" + array[1] + "|" + array[2] + "|" + array[3] + "|" + array[4] + "|" + array[5] + "|" + array[6] + "|" + targetPlayer.BoundAccount + "|" + targetPlayer.OriginalServerIp + "|" + targetPlayer.OriginalServerPort + "|" + targetPlayer.SilverSquareServerIp + "|" + targetPlayer.SilverSquareServerPort + "|" + targetPlayer.OriginalServerIndex + "|" + targetPlayer.OriginalServerId + "|" + targetPlayer.PacketServerSwitchFlag);
+								SendText("用户换线登陆|" + commandFields[1] + "|" + commandFields[2] + "|" + commandFields[3] + "|" + commandFields[4] + "|" + commandFields[5] + "|" + commandFields[6] + "|" + targetPlayer.BoundAccount + "|" + targetPlayer.OriginalServerIp + "|" + targetPlayer.OriginalServerPort + "|" + targetPlayer.SilverSquareServerIp + "|" + targetPlayer.SilverSquareServerPort + "|" + targetPlayer.OriginalServerIndex + "|" + targetPlayer.OriginalServerId + "|" + targetPlayer.PacketServerSwitchFlag);
 							}
 							else
 							{
-								SendText("用户换线登陆|" + array[1] + "|" + array[2] + "|" + array[3] + "|" + array[4] + "|" + array[5] + "|" + array[6] + "|" + targetPlayer.BoundAccount + "|" + array[5] + "|13000|" + array[5] + "|13000|" + targetPlayer.OriginalServerIndex + "|" + targetPlayer.OriginalServerId + "|" + targetPlayer.PacketServerSwitchFlag);
+								SendText("用户换线登陆|" + commandFields[1] + "|" + commandFields[2] + "|" + commandFields[3] + "|" + commandFields[4] + "|" + commandFields[5] + "|" + commandFields[6] + "|" + targetPlayer.BoundAccount + "|" + commandFields[5] + "|13000|" + commandFields[5] + "|13000|" + targetPlayer.OriginalServerIndex + "|" + targetPlayer.OriginalServerId + "|" + targetPlayer.PacketServerSwitchFlag);
 							}
 							return null;
 						}
 					}
 					else
 					{
-						playerS accountLookup = World.QueryAccountPlayer(array[1]);
+					playerS accountLookup = World.QueryAccountPlayer(commandFields[1]);
 						if (accountLookup == null)
 						{
-							SendText("用户换线登陆|" + array[1] + "|" + array[2] + "|" + array[3] + "|" + array[4] + "|" + array[5] + "|" + array[6] + "|NULL|" + array[5] + "|13000|127.0.0.1|13000|0|" + array[6] + "|" + targetPlayer.PacketServerSwitchFlag);
+							SendText("用户换线登陆|" + commandFields[1] + "|" + commandFields[2] + "|" + commandFields[3] + "|" + commandFields[4] + "|" + commandFields[5] + "|" + commandFields[6] + "|NULL|" + commandFields[5] + "|13000|127.0.0.1|13000|0|" + commandFields[6] + "|" + targetPlayer.PacketServerSwitchFlag);
 							playerS newPlayer = new playerS();
-							newPlayer.UserId = array[1];
-							newPlayer.ServerId = array[6];
-							newPlayer.WorldId = array[4];
+							newPlayer.UserId = commandFields[1];
+							newPlayer.ServerId = commandFields[6];
+							newPlayer.WorldId = commandFields[4];
 							newPlayer.BoundAccount = "NULL";
 							newPlayer.OfflineTraining = "0";
 							newPlayer.UserName = "NULL";
-							newPlayer.PlayerIp = array[5];
+							newPlayer.PlayerIp = commandFields[5];
 							bool lockTaken = false;
 							Dictionary<string, playerS> playerRegistryLock = new Dictionary<string, playerS>();
 							try

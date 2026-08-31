@@ -940,3 +940,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed PVP and server-list loop indices to `fieldIndex` and `serverIndex`.
 - Preserved iteration bounds, payload field positions and server-list ordering.
+
+# Batch 2026-08-31: LoginServer hand-off command fields
+
+- Migrated hand-off notification/login branch reads from legacy `array` alias to `commandFields`.
+- Preserved `用户换线通知`/`用户换线登陆` literals, field positions, fallback endpoints and account/session routing.

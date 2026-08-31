@@ -7595,6 +7595,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Chuẩn hóa loop indices của nhánh PVP và server-list sang `fieldIndex`/`serverIndex`.
 - Audit bounds, collision và thứ tự payload; GS + LoginServer `Debug|x86` pass.
 
+## Batch 2026-08-31: LoginServer hand-off command fields
+
+- Chuyển nhóm đọc field của nhánh thông báo/chuyển line sang `commandFields`.
+- Audit payload index, fallback endpoint, account/session routing và wrapper; hai build `Debug|x86` pass.
+
 ## Batch 2026-08-31: LoginServer message model backing fields
 
 - Chuẩn hóa các private backing fields của `LionRoarEntry` và `TxtClass` sang English.

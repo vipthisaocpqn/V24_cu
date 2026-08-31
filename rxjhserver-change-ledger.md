@@ -3736,3 +3736,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: normalized LoginServer `SockClient` parser locals to `frameData`, `receivedLength`, `decodedText` and `commandPacket`; protocol surface unchanged; paired builds passed.
 2026-08-31: introduced `commandFields` in LoginServer `SockClient` dispatcher and migrated 20+ field reads; retained internal alias for untouched branches, with protocol mapping unchanged.
 2026-08-31: renamed LoginServer dispatcher loop indices to descriptive English names; no protocol, payload or ordering change; paired builds passed.
+2026-08-31: migrated LoginServer hand-off dispatcher reads from `array` to `commandFields`; `用户换线通知/用户换线登陆` protocol mapping unchanged; paired builds passed.
