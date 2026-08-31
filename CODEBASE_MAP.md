@@ -824,3 +824,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed private `mBuffer` alias to `receiveQueue` in the GS receive path.
 - Preserved public `m_Buffer`, lock scope, queue operations and packet processing behavior.
+
+# Batch 2026-08-31: LoginServer AT connection locals
+
+- Normalized AT decryption and callback locals to `previousCipherByte`, `payloadIndex`, `asyncResult` and `portMessageBytes`.
+- Preserved encryption key/indexing, packet contents, callback flow, socket operations and protocol offsets.

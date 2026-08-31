@@ -7488,3 +7488,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize the private receive-queue alias.
 - Audit public buffer compatibility, lock scope, queue operations and packet processing.
+
+## Batch 2026-08-31: LoginServer AT connection locals
+
+- Normalize AT decryption and asynchronous callback locals.
+- Audit key/indexing, packet contents, callback flow, socket operations and offsets.

@@ -3713,3 +3713,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: normalized GS disconnect collection locals to `connectedCharacter` and `registeredState`; world keys, remove operations, cleanup ordering and LS interoperability unchanged; paired builds passed.
 2026-08-31: renamed GS `NetState` private `_Player`/`_boundAccount` backing fields to `playerInstance`/`boundAccountValue`; accessors, offline/logout flows and session behavior unchanged; paired builds passed.
 2026-08-31: renamed GS private receive alias `mBuffer` to `receiveQueue`; public buffer compatibility, lock scope, queue operations and packet processing unchanged; paired builds passed.
+2026-08-31: normalized LoginServer `AtServerConnect` decryption/callback locals; key indexing, packet contents, callbacks, socket operations and offsets unchanged; paired builds passed.

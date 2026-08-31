@@ -34,22 +34,22 @@ namespace loginServer
 	// Nghiệp vụ: giải mã buffer packet nhận từ kênh AT trước khi xử lý.
 	private void DecryptServerPacket(ref byte[] packetData)
 		{
-			byte b = 0;
-			for (int i = 0; i < packetData.Length - 7; i++)
+			byte previousCipherByte = 0;
+			for (int payloadIndex = 0; payloadIndex < packetData.Length - 7; payloadIndex++)
 			{
-				packetData[5 + i] = (byte)(packetData[5 + i] ^ g_cur_key[i % 8] ^ b);
-				b = packetData[5 + i];
+				packetData[5 + payloadIndex] = (byte)(packetData[5 + payloadIndex] ^ g_cur_key[payloadIndex % 8] ^ previousCipherByte);
+				previousCipherByte = packetData[5 + payloadIndex];
 			}
 		}
 
 	// Hoàn tất kết nối bất đồng bộ tới máy chủ xác thực.
 	// Nghiệp vụ: hoàn tất callback sau khi LoginServer kết nối tới game server.
 	// Nghiệp vụ: hoàn tất bắt tay bất đồng bộ và xác nhận kết nối AT.
-	private void ConnectCallback(IAsyncResult ar)
+	private void ConnectCallback(IAsyncResult asyncResult)
 		{
 			try
 			{
-				((Socket)ar.AsyncState).EndConnect(ar);
+				((Socket)asyncResult.AsyncState).EndConnect(asyncResult);
 				try
 				{
 					Form1.WriteLine(2, "攻击伺服器连接成功 IP " + World.GameServerIp.ToString() + " 端口 " + atPort);
@@ -61,9 +61,9 @@ namespace loginServer
 					}
 					Send(buff, buff.Length);
 					Thread.Sleep(10);
-					byte[] bytes = Encoding.Default.GetBytes("ATport" + new Random(World.GetRandomSeed()).Next(13000, 65535));
+			byte[] portMessageBytes = Encoding.Default.GetBytes("ATport" + new Random(World.GetRandomSeed()).Next(13000, 65535));
 					byte[] buff2 = Converter.hexStringToByte("AA557200000001006400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005D1201003139322E3136382E302E32353400000035304535343945414142464400000000000000000000000055AA");
-					Buffer.BlockCopy(bytes, 0, buff2, 10, bytes.Length);
+					Buffer.BlockCopy(portMessageBytes, 0, buff2, 10, portMessageBytes.Length);
 					if (World.EncryptionEnabled == 1)
 					{
 						DecryptServerPacket(ref buff2);
@@ -83,11 +83,11 @@ namespace loginServer
 
 	// Hoàn tất gửi dữ liệu trên kết nối máy chủ xác thực.
 	// Nghiệp vụ: xử lý hoàn tất gửi dữ liệu điều khiển liên server.
-	public void OnSendCompleted(IAsyncResult ar)
+	public void OnSendCompleted(IAsyncResult asyncResult)
 		{
 			try
 			{
-				listenSocket.EndSend(ar);
+				listenSocket.EndSend(asyncResult);
 			}
 			catch (Exception ex)
 			{
@@ -96,7 +96,7 @@ namespace loginServer
 		}
 
 	// wrapper tương thích cho callback gửi dữ liệu liên server legacy.
-	public void OnSended2(IAsyncResult ar) => OnSendCompleted(ar);
+	public void OnSended2(IAsyncResult asyncResult) => OnSendCompleted(asyncResult);
 
 	// Gửi payload byte tới máy chủ xác thực qua socket hiện tại.
 	// Nghiệp vụ: gửi packet đã mã hóa từ LoginServer tới GameServer.
