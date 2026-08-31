@@ -282,7 +282,7 @@ public class 职业参数调整 : Form
 		}
 		catch
 		{
-			MessageBox.Show("输入错误,请检查!");
+			MessageBox.Show("输入Lỗi,请检查!");
 		}
 	}
 
@@ -305,13 +305,13 @@ public class 职业参数调整 : Form
 			int num = DBA.ExeSqlCommand(sqlCommand, "PublicDb");
 			if (num == -1)
 			{
-				MessageBox.Show("写入表错误1,请检查|");
+				MessageBox.Show("写入表Lỗi1,请检查|");
 				return -1;
 			}
 		}
 		catch
 		{
-			MessageBox.Show("写入表错误2,请检查|");
+			MessageBox.Show("写入表Lỗi2,请检查|");
 		}
 		return -1;
 	}

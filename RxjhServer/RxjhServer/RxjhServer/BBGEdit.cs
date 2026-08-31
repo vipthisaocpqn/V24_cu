@@ -192,7 +192,7 @@ public class BBGEdit : Form
 				textBox17.Text = dBToDataTable.Rows[0]["FLD_绑定"].ToString();
 				textBox18.Text = dBToDataTable.Rows[0]["FLD_DAYS"].ToString();
 				textBox14.Text = dBToDataTable.Rows[0]["FLD_DESC"].ToString();
-				textBox19.Text = dBToDataTable.Rows[0]["FLD_披风"].ToString();
+				textBox19.Text = dBToDataTable.Rows[0]["FLD_Áo choàng"].ToString();
 				textBox20.Text = dBToDataTable.Rows[0]["FLD_JF"].ToString();
 				DateTime dateTime = DateTime.Parse(dBToDataTable.Rows[0]["FLD_TIME"].ToString());
 				if (dateTime > DateTime.Now)
@@ -209,7 +209,7 @@ public class BBGEdit : Form
 		}
 		catch (Exception)
 		{
-			MessageBox.Show("未知错误!", "提示");
+			MessageBox.Show("Lỗi không xác định!", "Thông báo");
 		}
 	}
 
@@ -242,7 +242,7 @@ public class BBGEdit : Form
 				{
 					if (!int.TryParse(textBox15.Text, NumberStyles.Integer, NumberFormatInfo.CurrentInfo, out result))
 					{
-						MessageBox.Show("请输入正确的物品ID!", "提示");
+						MessageBox.Show("Vui lòng nhập đúng ID vật phẩm!", "Thông báo");
 						return;
 					}
 					if (int.Parse(textBox15.Text) <= 0)
@@ -261,7 +261,7 @@ public class BBGEdit : Form
 				{
 					if (!int.TryParse(textBox15.Text, NumberStyles.Integer, NumberFormatInfo.CurrentInfo, out result))
 					{
-						MessageBox.Show("请输入正确的物品种类!", "提示");
+						MessageBox.Show("Vui lòng nhập đúng loại vật phẩm!", "Thông báo");
 						return;
 					}
 					if (int.Parse(textBox15.Text) < 0)
@@ -289,18 +289,18 @@ public class BBGEdit : Form
 				}
 				else
 				{
-					MessageBox.Show("无此物品,请检查PID是否正确！", "提示");
+					MessageBox.Show("无此物品,Vui lòng kiểm tra PID！", "Thông báo");
 				}
 				dBToDataTable.Dispose();
 				return;
 			}
 			catch (Exception ex)
 			{
-				MessageBox.Show(ex.ToString(), "错误");
+				MessageBox.Show(ex.ToString(), "Lỗi");
 				return;
 			}
 		}
-		MessageBox.Show("请选择查询的类型", "提示");
+		MessageBox.Show("请选择Tra cứu的类型", "Thông báo");
 	}
 
 	// Nạp dữ liệu cửa hàng Bách Bảo Các cho server.
@@ -353,34 +353,34 @@ public class BBGEdit : Form
 	{
 		if (listBox1.Items.Count == 0)
 		{
-			MessageBox.Show("请先查询数据库!", "提示");
+			MessageBox.Show("请先Tra cứu数据库!", "Thông báo");
 			return;
 		}
 		if (textBox1.Text == "")
 		{
-			MessageBox.Show("请先选择要修改的物品!", "提示");
+			MessageBox.Show("请先选择要Sửa的物品!", "Thông báo");
 			return;
 		}
 		if (textBox14.Text.Length > 120)
 		{
-			MessageBox.Show("装备说明不能超过120个文字!");
+			MessageBox.Show("Mô tả trang bị không quá 120 ký tự!");
 			return;
 		}
 		if (textBox3.Text.Length > 15)
 		{
-			MessageBox.Show("装备名称不能超过15个文字!");
+			MessageBox.Show("Tên trang bị không quá 15 ký tự!");
 			return;
 		}
 		try
 		{
 			string sqlCommand = string.Format("UPDATE ITEMSELL  SET FLD_NAME='{1}',FLD_PRICE={2}, FLD_TYPE={3},FLD_RETURN={4},FLD_NUMBER={5},FLD_MAGIC0={6},FLD_MAGIC1={7},FLD_MAGIC2={8},FLD_MAGIC3={9},FLD_MAGIC4={10},FLD_DESC='{11}',FLD_初级附魂={12},FLD_中级附魂={13},FLD_进化={14},FLD_绑定={15},FLD_DAYS={16},FLD_披风={17},FLD_JF={18},FLD_TIME='{19}' WHERE FLD_PID={0}", int.Parse(textBox1.Text), textBox3.Text, int.Parse(textBox4.Text), int.Parse(textBox5.Text), int.Parse(textBox6.Text), int.Parse(textBox7.Text), int.Parse(textBox8.Text), int.Parse(textBox9.Text), int.Parse(textBox10.Text), int.Parse(textBox11.Text), int.Parse(textBox12.Text), textBox14.Text, int.Parse(textBox2.Text), int.Parse(textBox13.Text), int.Parse(textBox16.Text), int.Parse(textBox17.Text), int.Parse(textBox18.Text), int.Parse(textBox19.Text), int.Parse(textBox20.Text), DateTime.Now.AddHours(int.Parse(textBox21.Text)));
 			DBA.ExeSqlCommand(sqlCommand, "BBG");
-			MessageBox.Show("修改成功!");
+			MessageBox.Show("Sửa成功!");
 			加载百宝阁();
 		}
 		catch (Exception)
 		{
-			MessageBox.Show("修改出错!");
+			MessageBox.Show("Sửa出错!");
 		}
 	}
 
@@ -388,22 +388,22 @@ public class BBGEdit : Form
 	{
 		if (listBox1.Items.Count == 0)
 		{
-			MessageBox.Show("请先查询数据库!", "提示");
+			MessageBox.Show("请先Tra cứu数据库!", "Thông báo");
 			return;
 		}
 		if (textBox1.Text == "")
 		{
-			MessageBox.Show("请先选择要修改的物品!", "提示");
+			MessageBox.Show("请先选择要Sửa的物品!", "Thông báo");
 			return;
 		}
 		if (textBox14.Text.Length > 120)
 		{
-			MessageBox.Show("装备说明不能超过120个文字!");
+			MessageBox.Show("Mô tả trang bị không quá 120 ký tự!");
 			return;
 		}
 		if (textBox3.Text.Length > 15)
 		{
-			MessageBox.Show("装备名称不能超过15个文字!");
+			MessageBox.Show("Tên trang bị không quá 15 ký tự!");
 			return;
 		}
 		try
@@ -412,19 +412,19 @@ public class BBGEdit : Form
 			{
 				if (listBox1.Items[i].Equals(textBox3.Text))
 				{
-					MessageBox.Show("物品重复请重新添加!");
+					MessageBox.Show("物品重复请重新Thêm!");
 					return;
 				}
 			}
 			string sqlCommand = $"insert INTO ITEMSELL ( FLD_PID,FLD_NAME, FLD_PRICE,FLD_TYPE,FLD_RETURN,FLD_NUMBER,FLD_MAGIC0,FLD_MAGIC1,FLD_MAGIC2,FLD_MAGIC3,FLD_MAGIC4,FLD_DESC,FLD_初级附魂,FLD_中级附魂,FLD_进化,FLD_绑定,FLD_DAYS,FLD_披风,FLD_JF,FLD_TIME)VALUES({int.Parse(textBox1.Text)},'{textBox3.Text}',{int.Parse(textBox4.Text)},{int.Parse(textBox5.Text)},{int.Parse(textBox6.Text)},{int.Parse(textBox7.Text)},{int.Parse(textBox8.Text)},{int.Parse(textBox9.Text)},{int.Parse(textBox10.Text)},{int.Parse(textBox11.Text)},{int.Parse(textBox12.Text)},'{textBox14.Text}',{int.Parse(textBox2.Text)},{int.Parse(textBox13.Text)},{int.Parse(textBox16.Text)},{int.Parse(textBox17.Text)},{int.Parse(textBox18.Text)},{int.Parse(textBox19.Text)},{int.Parse(textBox20.Text)},'{DateTime.Now.AddHours(int.Parse(textBox21.Text))}')";
 			DBA.ExeSqlCommand(sqlCommand, "BBG");
-			MessageBox.Show("添加成功!");
+			MessageBox.Show("Thêm成功!");
 			加载百宝阁();
 			刷新();
 		}
 		catch (Exception)
 		{
-			MessageBox.Show("添加出错!");
+			MessageBox.Show("Thêm出错!");
 		}
 	}
 
@@ -435,12 +435,12 @@ public class BBGEdit : Form
 			string sqlCommand = "delete  from ITEMSELL where FLD_NAME='" + textBox3.Text + "'";
 			if (DBA.ExeSqlCommand(sqlCommand, "BBG") == -1)
 			{
-				MessageBox.Show("删除错误!");
+				MessageBox.Show("XóaLỗi!");
 				return;
 			}
 			加载百宝阁();
 			刷新();
-			MessageBox.Show("删除成功!");
+			MessageBox.Show("Xóa成功!");
 		}
 	}
 

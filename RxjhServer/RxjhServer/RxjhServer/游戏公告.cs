@@ -70,7 +70,7 @@ public class 游戏公告 : Form
 	{
 		if (textBox_1.Text.Length == 0)
 		{
-			MessageBox.Show("公告内容不可以为空");
+			MessageBox.Show("Thông báo内容不可以为空");
 			return;
 		}
 		string sqlCommand = "INSERT into TBL_XWWL_Gg(ID,txt,type)values(" + textBox1.Text + ",'" + textBox_1.Text + "'," + textBox_0.Text + ")";
@@ -82,7 +82,7 @@ public class 游戏公告 : Form
 	{
 		if (listBox_0.SelectedIndex < 0)
 		{
-			MessageBox.Show("请选择要删除的公告");
+			MessageBox.Show("请选择要Xóa的Thông báo");
 			return;
 		}
 		string sqlCommand = "DELETE TBL_XWWL_GG WHERE TXT='" + textBox_1.Text + "'";
@@ -145,7 +145,7 @@ public class 游戏公告 : Form
             this.label118.Name = "label118";
             this.label118.Size = new System.Drawing.Size(53, 12);
             this.label118.TabIndex = 19;
-            this.label118.Text = "公告内容";
+            this.label118.Text = "Thông báo内容";
             // 
             // textBox_0
             // 
@@ -179,7 +179,7 @@ public class 游戏公告 : Form
             this.button42.Name = "button42";
             this.button42.Size = new System.Drawing.Size(75, 23);
             this.button42.TabIndex = 15;
-            this.button42.Text = "修改";
+            this.button42.Text = "Sửa";
             this.button42.UseVisualStyleBackColor = true;
             this.button42.Click += new System.EventHandler(this.button42_Click);
             // 
@@ -189,7 +189,7 @@ public class 游戏公告 : Form
             this.button41.Name = "button41";
             this.button41.Size = new System.Drawing.Size(75, 23);
             this.button41.TabIndex = 14;
-            this.button41.Text = "删除";
+            this.button41.Text = "Xóa";
             this.button41.UseVisualStyleBackColor = true;
             this.button41.Click += new System.EventHandler(this.button41_Click);
             // 
@@ -199,7 +199,7 @@ public class 游戏公告 : Form
             this.button40.Name = "button40";
             this.button40.Size = new System.Drawing.Size(75, 23);
             this.button40.TabIndex = 13;
-            this.button40.Text = "添加";
+            this.button40.Text = "Thêm";
             this.button40.UseVisualStyleBackColor = true;
             this.button40.Click += new System.EventHandler(this.button40_Click);
             // 
@@ -230,7 +230,7 @@ public class 游戏公告 : Form
             this.label116.Name = "label116";
             this.label116.Size = new System.Drawing.Size(53, 12);
             this.label116.TabIndex = 10;
-            this.label116.Text = "公告列表";
+            this.label116.Text = "Thông báo列表";
             // 
             // dateTimePicker1
             // 
@@ -276,7 +276,7 @@ public class 游戏公告 : Form
             this.Controls.Add(this.label116);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "游戏公告";
-            this.Text = "游戏公告";
+            this.Text = "游戏Thông báo";
             this.ResumeLayout(false);
             this.PerformLayout();
 

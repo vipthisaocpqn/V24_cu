@@ -280,7 +280,7 @@ public class Move : Form
             this.groupBox1.Size = new System.Drawing.Size(170, 164);
             this.groupBox1.TabIndex = 0;
             this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "人物移动参数";
+            this.groupBox1.Text = "Thông số di chuyển nhân vật";
             // 
             // numericUpDown9
             // 
@@ -380,7 +380,7 @@ public class Move : Form
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(88, 35);
             this.button1.TabIndex = 3;
-            this.button1.Text = "保存并加载";
+            this.button1.Text = "Lưu và nạp";
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
@@ -393,7 +393,7 @@ public class Move : Form
             this.groupBox2.Size = new System.Drawing.Size(130, 48);
             this.groupBox2.TabIndex = 7;
             this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "坐骑移动参数";
+            this.groupBox2.Text = "Thông số di chuyển thú cưỡi";
             // 
             // numericUpDown6
             // 
@@ -415,7 +415,7 @@ public class Move : Form
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(53, 12);
             this.label4.TabIndex = 2;
-            this.label4.Text = "移动速度";
+            this.label4.Text = "Tốc độ di chuyển";
             // 
             // numericUpDown7
             // 
@@ -490,7 +490,7 @@ public class Move : Form
             this.checkBox1.Name = "checkBox1";
             this.checkBox1.Size = new System.Drawing.Size(96, 16);
             this.checkBox1.TabIndex = 8;
-            this.checkBox1.Text = "开启坐标显示";
+            this.checkBox1.Text = "Bật hiển thị tọa độ";
             this.checkBox1.UseVisualStyleBackColor = true;
             // 
             // groupBox3
@@ -502,7 +502,7 @@ public class Move : Form
             this.groupBox3.Size = new System.Drawing.Size(130, 48);
             this.groupBox3.TabIndex = 9;
             this.groupBox3.TabStop = false;
-            this.groupBox3.Text = "实时检测距离";
+            this.groupBox3.Text = "Khoảng cách kiểm tra thời gian thực";
             // 
             // label11
             // 
@@ -547,7 +547,7 @@ public class Move : Form
             this.toolStripStatusLabel1.ForeColor = System.Drawing.Color.Red;
             this.toolStripStatusLabel1.Name = "toolStripStatusLabel1";
             this.toolStripStatusLabel1.Size = new System.Drawing.Size(44, 17);
-            this.toolStripStatusLabel1.Text = "提示：";
+            this.toolStripStatusLabel1.Text = "Thông báo：";
             // 
             // tishi
             // 
@@ -564,7 +564,7 @@ public class Move : Form
             this.groupBox4.Size = new System.Drawing.Size(130, 48);
             this.groupBox4.TabIndex = 10;
             this.groupBox4.TabStop = false;
-            this.groupBox4.Text = "实时计算时间";
+            this.groupBox4.Text = "Thời gian tính toán thời gian thực";
             // 
             // NnAphShyEh
             // 

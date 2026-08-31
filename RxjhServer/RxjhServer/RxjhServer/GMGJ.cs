@@ -349,7 +349,7 @@ public class GMGJ : Form
 		textBox4.Text = Player_Zx;
 		textBox5.Text = Player_Job_leve;
 		textBox3.Text = Player_Sex;
-		tishi.Text = "请认真仔细填写，确认后即可生效！";
+		tishi.Text = "请认真仔细填写，Xác nhận后即可生效！";
 		comboBox13.Text = "无";
 		comboBox14.Text = "无";
 		comboBox15.Text = "无";
@@ -555,12 +555,12 @@ public class GMGJ : Form
 		{
 			if (textBox1.Text == string.Empty)
 			{
-				tishi.Text = "请输入玩家角色名";
+				tishi.Text = "Vui lòng nhập tên nhân vật";
 				return;
 			}
 			if (comboBox12.Text == string.Empty)
 			{
-				tishi.Text = "请选择物品ID";
+				tishi.Text = "Vui lòng chọn ID vật phẩm";
 				return;
 			}
 			int num = 0;
@@ -715,7 +715,7 @@ public class GMGJ : Form
 		if (players != null)
 		{
 			players.AuditGoldData(goldAmount, 1, "在线GM工具");
-			tishi.Text = "玩家后台刷取增加元宝成功";
+			tishi.Text = "玩家后台刷取Thêm元宝成功";
 		}
 		else
 		{
@@ -737,7 +737,7 @@ public class GMGJ : Form
 			players.UpdateMoneyAndWeight();
 			players.LuuDuLieuNhanVat();
 			players.SendSystemMessage("获得游戏币" + num + "个", 50, "");
-			tishi.Text = "玩家后台刷取增加金币成功";
+			tishi.Text = "玩家后台刷取Thêm金币成功";
 		}
 		else
 		{
@@ -758,7 +758,7 @@ public class GMGJ : Form
 			players.Player_ExpErience += num;
 			players.UpdateExperienceAndTraining();
 			players.LuuDuLieuNhanVat();
-			tishi.Text = "玩家后台刷取增加历练成功";
+			tishi.Text = "玩家后台刷取Thêm历练成功";
 		}
 		else
 		{
@@ -785,7 +785,7 @@ public class GMGJ : Form
 			players.UpdateSkillsAndStatus();
 			players.UpdateExperienceAndTraining();
 			players.LuuDuLieuNhanVat();
-			tishi.Text = "玩家后台刷取增加武勋成功";
+			tishi.Text = "玩家后台刷取Thêm武勋成功";
 		}
 		else
 		{
@@ -815,7 +815,7 @@ public class GMGJ : Form
 			players.UpdateExperienceAndTraining();
 			players.LuuDuLieuNhanVat();
 			players.SendSystemMessage("获得攻击" + num);
-			tishi.Text = "玩家后台刷取增加攻击成功";
+			tishi.Text = "玩家后台刷取Thêm攻击成功";
 		}
 		else
 		{
@@ -846,7 +846,7 @@ public class GMGJ : Form
 			players.UpdateMoneyAndWeight();
 			players.LuuDuLieuNhanVat();
 			players.SendSystemMessage("获得防御" + num);
-			tishi.Text = "玩家后台刷取增加防御成功";
+			tishi.Text = "玩家后台刷取Thêm防御成功";
 		}
 		else
 		{
@@ -878,7 +878,7 @@ public class GMGJ : Form
 			players.UpdateMoneyAndWeight();
 			players.LuuDuLieuNhanVat();
 			players.SendSystemMessage("获得武功防御" + num);
-			tishi.Text = "玩家后台刷取增加武功防御成功";
+			tishi.Text = "玩家后台刷取Thêm武功防御成功";
 		}
 		else
 		{
@@ -910,7 +910,7 @@ public class GMGJ : Form
 			players.UpdateMoneyAndWeight();
 			players.LuuDuLieuNhanVat();
 			players.SendSystemMessage("获得生命" + num);
-			tishi.Text = "玩家后台刷取增加生命成功";
+			tishi.Text = "玩家后台刷取Thêm生命成功";
 		}
 		else
 		{
@@ -936,7 +936,7 @@ public class GMGJ : Form
 			players.UpdateMoneyAndWeight();
 			players.LuuDuLieuNhanVat();
 			players.SendSystemMessage("获得内功" + num);
-			tishi.Text = "玩家后台刷取增加内功成功";
+			tishi.Text = "玩家后台刷取Thêm内功成功";
 		}
 		else
 		{
@@ -962,7 +962,7 @@ public class GMGJ : Form
 			players.UpdateMoneyAndWeight();
 			players.LuuDuLieuNhanVat();
 			players.SendSystemMessage("获得命中" + num);
-			tishi.Text = "玩家后台刷取增加命中成功";
+			tishi.Text = "玩家后台刷取Thêm命中成功";
 		}
 		else
 		{
@@ -988,7 +988,7 @@ public class GMGJ : Form
 			players.UpdateMoneyAndWeight();
 			players.LuuDuLieuNhanVat();
 			players.SendSystemMessage("获得回避" + num);
-			tishi.Text = "玩家后台刷取增加回避成功";
+			tishi.Text = "玩家后台刷取Thêm回避成功";
 		}
 		else
 		{
@@ -1011,64 +1011,64 @@ public class GMGJ : Form
 			case 1:
 				players.Player_Job = 1;
 				players.SendSystemMessage("成功修改职业为[刀客],请小退后重上!", 9, "GM提示");
-				tishi.Text = "玩家后台刷取职业修改成功";
+				tishi.Text = "玩家后台刷取职业Sửa成功";
 				break;
 			case 2:
 				players.Player_Job = 2;
 				players.SendSystemMessage("成功修改职业为[剑客],请小退后重上!", 9, "GM提示");
-				tishi.Text = "玩家后台刷取职业修改成功";
+				tishi.Text = "玩家后台刷取职业Sửa成功";
 				break;
 			case 3:
 				players.Player_Job = 3;
 				players.SendSystemMessage("成功修改职业为[枪客],请小退后重上!", 9, "GM提示");
-				tishi.Text = "玩家后台刷取职业修改成功";
+				tishi.Text = "玩家后台刷取职业Sửa成功";
 				break;
 			case 4:
 				players.Player_Job = 4;
 				players.SendSystemMessage("成功修改职业为[弓手],请小退后重上!", 9, "GM提示");
-				tishi.Text = "玩家后台刷取职业修改成功";
+				tishi.Text = "玩家后台刷取职业Sửa成功";
 				break;
 			case 5:
 				players.Player_Job = 5;
 				players.SendSystemMessage("成功修改职业为[医生],请小退后重上!", 9, "GM提示");
-				tishi.Text = "玩家后台刷取职业修改成功";
+				tishi.Text = "玩家后台刷取职业Sửa成功";
 				break;
 			case 6:
 				players.Player_Job = 6;
 				players.SendSystemMessage("成功修改职业为[刺客],请小退后重上!", 9, "GM提示");
-				tishi.Text = "玩家后台刷取职业修改成功";
+				tishi.Text = "玩家后台刷取职业Sửa成功";
 				break;
 			case 7:
 				players.Player_Job = 7;
 				players.SendSystemMessage("成功修改职业为[琴师],请小退后重上!", 9, "GM提示");
-				tishi.Text = "玩家后台刷取职业修改成功";
+				tishi.Text = "玩家后台刷取职业Sửa成功";
 				break;
 			case 8:
 				players.Player_Job = 8;
 				players.SendSystemMessage("成功修改职业为[韩飞官],请小退后重上!", 9, "GM提示");
-				tishi.Text = "玩家后台刷取职业修改成功";
+				tishi.Text = "玩家后台刷取职业Sửa成功";
 				break;
 			case 9:
 				players.Player_Job = 9;
 				players.SendSystemMessage("成功修改职业为[谭花灵],请小退后重上!", 9, "GM提示");
-				tishi.Text = "玩家后台刷取职业修改成功";
+				tishi.Text = "玩家后台刷取职业Sửa成功";
 				break;
 			case 10:
 				players.Player_Job = 10;
 				players.SendSystemMessage("成功修改职业为[拳师],请小退后重上!", 9, "GM提示");
-				tishi.Text = "玩家后台刷取职业修改成功";
+				tishi.Text = "玩家后台刷取职业Sửa成功";
 				break;
 			case 11:
 				players.Player_Job = 11;
 				players.SendSystemMessage("成功修改职业为[梅柳真],请小退后重上!", 9, "GM提示");
-				tishi.Text = "玩家后台刷取职业修改成功";
+				tishi.Text = "玩家后台刷取职业Sửa成功";
 				break;
 			case 12:
 				if (players.Player_Sex == 1)
 				{
 					players.Player_Job = 12;
 					players.SendSystemMessage("成功修改职业为[卢风郎],请小退后重上!", 9, "GM提示");
-					tishi.Text = "玩家后台刷取职业修改成功";
+					tishi.Text = "玩家后台刷取职业Sửa成功";
 					break;
 				}
 				players.SendSystemMessage("卢风郎,职业必须是男性才可以申请转换职业", 10, "系统提示");
@@ -1079,7 +1079,7 @@ public class GMGJ : Form
 					players.Player_Job = 13;
 					players.Player_Job = 13;
 					players.SendSystemMessage("成功修改职业为[东陵神女],请小退后重上!", 9, "GM提示");
-					tishi.Text = "玩家后台刷取职业修改成功";
+					tishi.Text = "玩家后台刷取职业Sửa成功";
 					break;
 				}
 				players.SendSystemMessage("东陵神女,职业必须是女性才可以申请转换职业", 10, "系统提示");
@@ -1113,13 +1113,13 @@ public class GMGJ : Form
 			{
 				players.Player_Zx = num;
 				players.SendSystemMessage("成功修改职业为[正/派],请小退后重上!", 9, "GM提示");
-				tishi.Text = "玩家后台刷取正邪修改成功";
+				tishi.Text = "玩家后台刷取正邪Sửa成功";
 			}
 			else if (num == num3)
 			{
 				players.Player_Zx = num;
 				players.SendSystemMessage("成功修改职业为[邪/派],请小退后重上!", 9, "GM提示");
-				tishi.Text = "玩家后台刷取正邪修改成功";
+				tishi.Text = "玩家后台刷取正邪Sửa成功";
 			}
 		}
 		else
@@ -1150,7 +1150,7 @@ public class GMGJ : Form
 			{
 				players.Player_Job_leve = num;
 				players.SendSystemMessage("您已成功修改为[" + num + "转],请小退后重上!", 9, "GM提示");
-				tishi.Text = "玩家后台刷取转职修改成功";
+				tishi.Text = "玩家后台刷取转职Sửa成功";
 			}
 		}
 		else
@@ -1188,7 +1188,7 @@ public class GMGJ : Form
 			players.LuuDuLieuNhanVat();
 			players.BroadcastPlayerData();
 			players.SendSystemMessage("您已成功修改为[" + player_Level + "级],请小退后重上!", 9, "GM提示");
-			tishi.Text = "玩家后台刷取等级修改成功";
+			tishi.Text = "玩家后台刷取等级Sửa成功";
 		}
 		else
 		{
@@ -1487,7 +1487,7 @@ public class GMGJ : Form
 			players.FLD_RXPIONTX += num;
 			players.LuuDuLieuCash();
 			players.SendSystemMessage("获得" + num + "钻石", 50, "");
-			tishi.Text = "玩家后台刷取增加钻石成功";
+			tishi.Text = "玩家后台刷取Thêm钻石成功";
 		}
 		else
 		{
@@ -1746,7 +1746,7 @@ public class GMGJ : Form
             this.groupBox1.Size = new System.Drawing.Size(940, 681);
             this.groupBox1.TabIndex = 63;
             this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "物品修改/添加";
+            this.groupBox1.Text = "物品Sửa/Thêm";
             // 
             // label25
             // 
@@ -1781,7 +1781,7 @@ public class GMGJ : Form
             this.button41.Name = "button41";
             this.button41.Size = new System.Drawing.Size(111, 26);
             this.button41.TabIndex = 202;
-            this.button41.Text = "搜索物品";
+            this.button41.Text = "Tìm vật phẩm";
             this.button41.UseVisualStyleBackColor = false;
             this.button41.Click += new System.EventHandler(this.button41_Click);
             // 
@@ -1803,7 +1803,7 @@ public class GMGJ : Form
             this.label24.Name = "label24";
             this.label24.Size = new System.Drawing.Size(75, 14);
             this.label24.TabIndex = 200;
-            this.label24.Text = "查找物品:";
+            this.label24.Text = "Tìm kiếm物品:";
             // 
             // textBoxJH
             // 
@@ -1896,7 +1896,7 @@ public class GMGJ : Form
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(123, 24);
             this.label4.TabIndex = 177;
-            this.label4.Text = "玩家名字:";
+            this.label4.Text = "Tên người chơi:";
             // 
             // textBox1
             // 
@@ -1932,7 +1932,7 @@ public class GMGJ : Form
             this.groupBox3.Size = new System.Drawing.Size(282, 244);
             this.groupBox3.TabIndex = 175;
             this.groupBox3.TabStop = false;
-            this.groupBox3.Text = "查询玩家";
+            this.groupBox3.Text = "Tra cứu玩家";
             // 
             // button_1
             // 
@@ -1941,7 +1941,7 @@ public class GMGJ : Form
             this.button_1.Name = "button_1";
             this.button_1.Size = new System.Drawing.Size(84, 27);
             this.button_1.TabIndex = 67;
-            this.button_1.Text = "确定修改";
+            this.button_1.Text = "确定Sửa";
             this.button_1.UseVisualStyleBackColor = true;
             this.button_1.Click += new System.EventHandler(this.button_1_Click);
             // 
@@ -1952,7 +1952,7 @@ public class GMGJ : Form
             this.button_3.Name = "button_3";
             this.button_3.Size = new System.Drawing.Size(83, 25);
             this.button_3.TabIndex = 183;
-            this.button_3.Text = "确定授权";
+            this.button_3.Text = "Xác nhận cấp quyền";
             this.button_3.UseVisualStyleBackColor = true;
             this.button_3.Click += new System.EventHandler(this.button_3_Click);
             // 
@@ -1990,7 +1990,7 @@ public class GMGJ : Form
             this.label_10.Name = "label_10";
             this.label_10.Size = new System.Drawing.Size(61, 14);
             this.label_10.TabIndex = 178;
-            this.label_10.Text = "GM权限:";
+            this.label_10.Text = "Quyền GM:";
             // 
             // textBox7
             // 
@@ -2006,7 +2006,7 @@ public class GMGJ : Form
             this.label15.Name = "label15";
             this.label15.Size = new System.Drawing.Size(75, 14);
             this.label15.TabIndex = 8;
-            this.label15.Text = "角色列表:";
+            this.label15.Text = "Danh sách nhân vật:";
             // 
             // button35
             // 
@@ -2018,7 +2018,7 @@ public class GMGJ : Form
             this.button35.Name = "button35";
             this.button35.Size = new System.Drawing.Size(83, 26);
             this.button35.TabIndex = 167;
-            this.button35.Text = "查积分";
+            this.button35.Text = "Tra cứu điểm";
             this.button35.UseVisualStyleBackColor = false;
             this.button35.Click += new System.EventHandler(this.button35_Click);
             // 
@@ -2047,7 +2047,7 @@ public class GMGJ : Form
             this.button7.Name = "button7";
             this.button7.Size = new System.Drawing.Size(83, 23);
             this.button7.TabIndex = 9;
-            this.button7.Text = "查找";
+            this.button7.Text = "Tìm kiếm";
             this.button7.UseVisualStyleBackColor = false;
             this.button7.Click += new System.EventHandler(this.button7_Click);
             // 
@@ -2072,7 +2072,7 @@ public class GMGJ : Form
             this.button11.Name = "button11";
             this.button11.Size = new System.Drawing.Size(83, 23);
             this.button11.TabIndex = 0;
-            this.button11.Text = "确认更改";
+            this.button11.Text = "Xác nhận更改";
             this.button11.UseVisualStyleBackColor = false;
             this.button11.Click += new System.EventHandler(this.button11_Click);
             // 
@@ -2145,7 +2145,7 @@ public class GMGJ : Form
             this.groupBox2.Size = new System.Drawing.Size(385, 291);
             this.groupBox2.TabIndex = 65;
             this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "属性修改";
+            this.groupBox2.Text = "属性Sửa";
             // 
             // button34
             // 
@@ -2167,7 +2167,7 @@ public class GMGJ : Form
             this.button33.Name = "button33";
             this.button33.Size = new System.Drawing.Size(89, 30);
             this.button33.TabIndex = 154;
-            this.button33.Text = "增加积分";
+            this.button33.Text = "Thêm积分";
             this.button33.UseVisualStyleBackColor = false;
             this.button33.Click += new System.EventHandler(this.button33_Click);
             // 
@@ -2324,7 +2324,7 @@ public class GMGJ : Form
             this.button18.Name = "button18";
             this.button18.Size = new System.Drawing.Size(89, 30);
             this.button18.TabIndex = 141;
-            this.button18.Text = "增加回避";
+            this.button18.Text = "Thêm回避";
             this.button18.UseVisualStyleBackColor = false;
             this.button18.Click += new System.EventHandler(this.button18_Click);
             // 
@@ -2337,7 +2337,7 @@ public class GMGJ : Form
             this.button17.Name = "button17";
             this.button17.Size = new System.Drawing.Size(89, 30);
             this.button17.TabIndex = 140;
-            this.button17.Text = "增加命中";
+            this.button17.Text = "Thêm命中";
             this.button17.UseVisualStyleBackColor = false;
             this.button17.Click += new System.EventHandler(this.button17_Click);
             // 
@@ -2350,7 +2350,7 @@ public class GMGJ : Form
             this.button16.Name = "button16";
             this.button16.Size = new System.Drawing.Size(89, 30);
             this.button16.TabIndex = 139;
-            this.button16.Text = "增加内功";
+            this.button16.Text = "Thêm内功";
             this.button16.UseVisualStyleBackColor = false;
             this.button16.Click += new System.EventHandler(this.button16_Click);
             // 
@@ -2363,7 +2363,7 @@ public class GMGJ : Form
             this.button15.Name = "button15";
             this.button15.Size = new System.Drawing.Size(89, 30);
             this.button15.TabIndex = 138;
-            this.button15.Text = "增加生命";
+            this.button15.Text = "Thêm生命";
             this.button15.UseVisualStyleBackColor = false;
             this.button15.Click += new System.EventHandler(this.button15_Click);
             // 
@@ -2376,7 +2376,7 @@ public class GMGJ : Form
             this.button14.Name = "button14";
             this.button14.Size = new System.Drawing.Size(89, 30);
             this.button14.TabIndex = 137;
-            this.button14.Text = "增加武防";
+            this.button14.Text = "Thêm武防";
             this.button14.UseVisualStyleBackColor = false;
             this.button14.Click += new System.EventHandler(this.button14_Click);
             // 
@@ -2389,7 +2389,7 @@ public class GMGJ : Form
             this.button13.Name = "button13";
             this.button13.Size = new System.Drawing.Size(89, 30);
             this.button13.TabIndex = 136;
-            this.button13.Text = "增加防御";
+            this.button13.Text = "Thêm防御";
             this.button13.UseVisualStyleBackColor = false;
             this.button13.Click += new System.EventHandler(this.button13_Click);
             // 
@@ -2402,7 +2402,7 @@ public class GMGJ : Form
             this.button12.Name = "button12";
             this.button12.Size = new System.Drawing.Size(89, 30);
             this.button12.TabIndex = 135;
-            this.button12.Text = "增加攻击";
+            this.button12.Text = "Thêm攻击";
             this.button12.UseVisualStyleBackColor = false;
             this.button12.Click += new System.EventHandler(this.button12_Click);
             // 
@@ -2415,7 +2415,7 @@ public class GMGJ : Form
             this.button6.Name = "button6";
             this.button6.Size = new System.Drawing.Size(89, 30);
             this.button6.TabIndex = 134;
-            this.button6.Text = "增加武勋";
+            this.button6.Text = "Thêm武勋";
             this.button6.UseVisualStyleBackColor = false;
             this.button6.Click += new System.EventHandler(this.button6_Click);
             // 
@@ -2428,7 +2428,7 @@ public class GMGJ : Form
             this.button5.Name = "button5";
             this.button5.Size = new System.Drawing.Size(89, 30);
             this.button5.TabIndex = 133;
-            this.button5.Text = "增加历练";
+            this.button5.Text = "Thêm历练";
             this.button5.UseVisualStyleBackColor = false;
             this.button5.Click += new System.EventHandler(this.button5_Click);
             // 
@@ -2441,7 +2441,7 @@ public class GMGJ : Form
             this.button3.Name = "button3";
             this.button3.Size = new System.Drawing.Size(89, 30);
             this.button3.TabIndex = 131;
-            this.button3.Text = "增加金币";
+            this.button3.Text = "Thêm金币";
             this.button3.UseVisualStyleBackColor = false;
             this.button3.Click += new System.EventHandler(this.button3_Click);
             // 
@@ -2475,7 +2475,7 @@ public class GMGJ : Form
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(89, 30);
             this.button2.TabIndex = 126;
-            this.button2.Text = "增加元宝";
+            this.button2.Text = "Thêm元宝";
             this.button2.UseVisualStyleBackColor = false;
             this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
@@ -2489,7 +2489,7 @@ public class GMGJ : Form
             this.button38.Name = "button38";
             this.button38.Size = new System.Drawing.Size(113, 36);
             this.button38.TabIndex = 161;
-            this.button38.Text = "增加VIP会员";
+            this.button38.Text = "ThêmVIP会员";
             this.button38.UseVisualStyleBackColor = false;
             this.button38.Click += new System.EventHandler(this.button38_Click);
             // 
@@ -2522,7 +2522,7 @@ public class GMGJ : Form
             this.button19.Name = "button19";
             this.button19.Size = new System.Drawing.Size(111, 26);
             this.button19.TabIndex = 145;
-            this.button19.Text = "修改职业";
+            this.button19.Text = "Sửa职业";
             this.button19.UseVisualStyleBackColor = false;
             this.button19.Click += new System.EventHandler(this.button19_Click);
             // 
@@ -2556,7 +2556,7 @@ public class GMGJ : Form
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(441, 16);
             this.label14.TabIndex = 141;
-            this.label14.Text = "提示：玩家必须是在线状态.先填写玩家名字再进行更改。";
+            this.label14.Text = "Thông báo：玩家必须是在线状态.先填写玩家名字再进行更改。";
             // 
             // button10
             // 
@@ -2568,7 +2568,7 @@ public class GMGJ : Form
             this.button10.Name = "button10";
             this.button10.Size = new System.Drawing.Size(113, 35);
             this.button10.TabIndex = 139;
-            this.button10.Text = "修改等级";
+            this.button10.Text = "Sửa等级";
             this.button10.UseVisualStyleBackColor = false;
             this.button10.Click += new System.EventHandler(this.button10_Click);
             // 
@@ -2582,7 +2582,7 @@ public class GMGJ : Form
             this.button9.Name = "button9";
             this.button9.Size = new System.Drawing.Size(111, 37);
             this.button9.TabIndex = 138;
-            this.button9.Text = "修改转职";
+            this.button9.Text = "Sửa转职";
             this.button9.UseVisualStyleBackColor = false;
             this.button9.Click += new System.EventHandler(this.button9_Click);
             // 
@@ -2596,7 +2596,7 @@ public class GMGJ : Form
             this.button8.Name = "button8";
             this.button8.Size = new System.Drawing.Size(111, 31);
             this.button8.TabIndex = 137;
-            this.button8.Text = "修改正邪";
+            this.button8.Text = "Sửa正邪";
             this.button8.UseVisualStyleBackColor = false;
             this.button8.Click += new System.EventHandler(this.button8_Click);
             // 
@@ -2670,7 +2670,7 @@ public class GMGJ : Form
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(185, 36);
             this.label7.TabIndex = 125;
-            this.label7.Text = "提示：强化最高99、属性最高10、\r\n\r\n      其他四个属性最高2个9";
+            this.label7.Text = "Thông báo：强化最高99、属性最高10、\r\n\r\n      其他四个属性最高2个9";
             // 
             // label5
             // 
@@ -3131,7 +3131,7 @@ public class GMGJ : Form
             this.toolStripStatusLabel1.LinkColor = System.Drawing.Color.Red;
             this.toolStripStatusLabel1.Name = "toolStripStatusLabel1";
             this.toolStripStatusLabel1.Size = new System.Drawing.Size(140, 17);
-            this.toolStripStatusLabel1.Text = "属性信息修改成功提示：";
+            this.toolStripStatusLabel1.Text = "属性信息Sửa成功Thông báo：";
             // 
             // tishi
             // 
@@ -3185,7 +3185,7 @@ public class GMGJ : Form
 		}
 		else
 		{
-			tishi.Text = "你输入的账号错误!";
+			tishi.Text = "你输入的账号Lỗi!";
 		}
 	}
 
@@ -3208,7 +3208,7 @@ public class GMGJ : Form
 		}
 		else
 		{
-			tishi.Text = "你输入的账号错误!";
+			tishi.Text = "你输入的账号Lỗi!";
 		}
 	}
 
@@ -3284,7 +3284,7 @@ public class GMGJ : Form
 		{
 			listBox2.Items.Add(dBToDataTable.Rows[i]["FLD_NAME"].ToString());
 		}
-		tishi.Text = "查询完毕";
+		tishi.Text = "Tra cứu完毕";
 	}
 
 	/// <summary>
@@ -3343,7 +3343,7 @@ public class GMGJ : Form
 		string arg2 = textBox_4.Text;
 		string sqlCommand = string.Format("UPDATE TBL_ACCOUNT SET FLD_ZT = '{1}' WHERE FLD_ID = '{0}'", arg, arg2);
 		DBA.GetDBToDataTable(sqlCommand, "rxjhaccount");
-		tishi.Text = "修改成功!";
+		tishi.Text = "Sửa成功!";
 	}
 
 	/// <summary>

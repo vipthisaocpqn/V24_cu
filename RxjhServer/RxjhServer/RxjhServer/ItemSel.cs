@@ -48,7 +48,7 @@ public class ItemSel : Form
 	{
 		if (textBox15.Text == "")
 		{
-			MessageBox.Show("请先输入要查询的内容!", "提示");
+			MessageBox.Show("请先输入要Tra cứu的内容!", "Thông báo");
 			return;
 		}
 		if (comboBox1.SelectedIndex != -1)
@@ -64,7 +64,7 @@ public class ItemSel : Form
 				{
 					if (!int.TryParse(textBox15.Text, NumberStyles.Integer, NumberFormatInfo.CurrentInfo, out result))
 					{
-						MessageBox.Show("请输入正确的物品ID!", "提示");
+						MessageBox.Show("Vui lòng nhập đúng ID vật phẩm!", "Thông báo");
 						return;
 					}
 					if (int.Parse(textBox15.Text) <= 0)
@@ -83,7 +83,7 @@ public class ItemSel : Form
 				{
 					if (!int.TryParse(textBox15.Text, NumberStyles.Integer, NumberFormatInfo.CurrentInfo, out result))
 					{
-						MessageBox.Show("请输入正确的物品种类!", "提示");
+						MessageBox.Show("Vui lòng nhập đúng loại vật phẩm!", "Thông báo");
 						return;
 					}
 					if (int.Parse(textBox15.Text) < 0)
@@ -99,7 +99,7 @@ public class ItemSel : Form
 				{
 					if (!int.TryParse(textBox15.Text, NumberStyles.Integer, NumberFormatInfo.CurrentInfo, out result))
 					{
-						MessageBox.Show("请输入正确的物品种类!", "提示");
+						MessageBox.Show("Vui lòng nhập đúng loại vật phẩm!", "Thông báo");
 						return;
 					}
 					if (int.Parse(textBox15.Text) < 0)
@@ -115,7 +115,7 @@ public class ItemSel : Form
 				{
 					if (!int.TryParse(textBox15.Text, NumberStyles.Integer, NumberFormatInfo.CurrentInfo, out result))
 					{
-						MessageBox.Show("请输入正确的物品种类!", "提示");
+						MessageBox.Show("Vui lòng nhập đúng loại vật phẩm!", "Thông báo");
 						return;
 					}
 					if (int.Parse(textBox15.Text) < 0)
@@ -131,7 +131,7 @@ public class ItemSel : Form
 				{
 					if (!int.TryParse(textBox15.Text, NumberStyles.Integer, NumberFormatInfo.CurrentInfo, out result))
 					{
-						MessageBox.Show("请输入正确的物品种类!", "提示");
+						MessageBox.Show("Vui lòng nhập đúng loại vật phẩm!", "Thông báo");
 						return;
 					}
 					if (int.Parse(textBox15.Text) < 0)
@@ -159,18 +159,18 @@ public class ItemSel : Form
 				}
 				else
 				{
-					MessageBox.Show("无此物品,请检查PID是否正确！", "提示");
+					MessageBox.Show("无此物品,Vui lòng kiểm tra PID！", "Thông báo");
 				}
 				dBToDataTable.Dispose();
 				return;
 			}
 			catch (Exception ex)
 			{
-				MessageBox.Show(ex.ToString(), "错误");
+				MessageBox.Show(ex.ToString(), "Lỗi");
 				return;
 			}
 		}
-		MessageBox.Show("请选择查询的类型", "提示");
+		MessageBox.Show("请选择Tra cứu的类型", "Thông báo");
 	}
 
 	private void listBox1_SelectedIndexChanged(object sender, EventArgs e)

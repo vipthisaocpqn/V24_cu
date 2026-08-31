@@ -174,7 +174,7 @@ public class NpcList : Form
 				{
 					comboBox1.Text = string.Empty;
 					comboBox1.Items.Clear();
-					int num2 = (int)MessageBox.Show("此地图没有怪物");
+					int num2 = (int)MessageBox.Show("此地图Không có quái vật");
 				}
 				else
 				{
@@ -211,7 +211,7 @@ public class NpcList : Form
 				{
 					comboBox1.Text = string.Empty;
 					comboBox1.Items.Clear();
-					int num5 = (int)MessageBox.Show("此地图没有怪物");
+					int num5 = (int)MessageBox.Show("此地图Không có quái vật");
 				}
 				else
 				{
@@ -220,12 +220,12 @@ public class NpcList : Form
 			}
 			else
 			{
-				int num6 = (int)MessageBox.Show("无此地图");
+				int num6 = (int)MessageBox.Show("Không có bản đồ này");
 			}
 		}
 		catch (Exception ex)
 		{
-			int num7 = (int)MessageBox.Show("错误:" + ex.Message);
+			int num7 = (int)MessageBox.Show("Lỗi:" + ex.Message);
 		}
 	}
 
@@ -355,12 +355,12 @@ public class NpcList : Form
 			{
 				if (DBA.ExeSqlCommand(string.Format("UPDATE TBL_XWWL_MONSTER SET FLD_LEVEL={1},FLD_HP={2},FLD_AT={3},FLD_DF={4},FLD_EXP={5},FLD_AUTO={6},FLD_BOSS={7} WHERE FLD_PID={0}", PID, LEVEL, HP, AT, DF, EXP, AUTO, BOSS), "PublicDb") != -1)
 				{
-					int num = (int)MessageBox.Show("更新成功");
+					int num = (int)MessageBox.Show("Cập nhật thành công");
 				}
 			}
 			else
 			{
-				int num2 = (int)MessageBox.Show("更新失败,请检查怪物是否存在");
+				int num2 = (int)MessageBox.Show("Cập nhật thất bại,请检查怪物是否存在");
 			}
 		}
 		catch (Exception ex)

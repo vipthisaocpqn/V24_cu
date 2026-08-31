@@ -487,7 +487,7 @@ public class SendItem : Form
 				Player.Player_ExpErience += int.Parse(textBox3.Text);
 				Player.UpdateExperienceAndTraining();
 				Player.UpdateMoneyAndWeight();
-				MessageBox.Show("发送成功，人物当前历练:" + Player.Player_ExpErience + " 增加历练: " + int.Parse(textBox3.Text));
+				MessageBox.Show("发送成功，人物当前历练:" + Player.Player_ExpErience + " Thêm历练: " + int.Parse(textBox3.Text));
 			}
 			else
 			{
@@ -511,7 +511,7 @@ public class SendItem : Form
 				Player.CalculateCharacterBaseData3();
 				Player.UpdateExperienceAndTraining();
 				Player.UpdateMoneyAndWeight();
-				MessageBox.Show("发送成功，人物当前经验:" + Player.KinhNghiemNhanVat + " 增加经验: " + int.Parse(textBox4.Text));
+				MessageBox.Show("发送成功，人物当前经验:" + Player.KinhNghiemNhanVat + " Thêm经验: " + int.Parse(textBox4.Text));
 			}
 			else
 			{
@@ -537,7 +537,7 @@ public class SendItem : Form
 				Player.CalculateCharacterBaseData3();
 				Player.UpdateExperienceAndTraining();
 				Player.UpdateMoneyAndWeight();
-				MessageBox.Show("发送成功，当前等级:" + Player.Player_Level + " 增加等级: " + int.Parse(textBox5.Text));
+				MessageBox.Show("发送成功，当前等级:" + Player.Player_Level + " Thêm等级: " + int.Parse(textBox5.Text));
 			}
 			else
 			{
@@ -559,7 +559,7 @@ public class SendItem : Form
 			{
 				Player.Player_Money += int.Parse(textBox11.Text);
 				Player.UpdateMoneyAndWeight();
-				MessageBox.Show("发送成功，当前金币:" + Player.Player_Money + " 增加金币: " + int.Parse(textBox11.Text));
+				MessageBox.Show("发送成功，当前金币:" + Player.Player_Money + " Thêm金币: " + int.Parse(textBox11.Text));
 			}
 			else
 			{
@@ -580,7 +580,7 @@ public class SendItem : Form
 			if (Player != null)
 			{
 				Player.AuditGoldData(int.Parse(textBox12.Text), 1, "GM工具");
-				MessageBox.Show("发送成功，当前元宝:" + Player.FLD_RXPIONT + " 增加元宝: " + int.Parse(textBox12.Text));
+				MessageBox.Show("发送成功，当前元宝:" + Player.FLD_RXPIONT + " Thêm元宝: " + int.Parse(textBox12.Text));
 			}
 			else
 			{
@@ -965,7 +965,7 @@ public class SendItem : Form
 			}
 			else if (Player.个人商店 != null && Player.个人商店.个人商店是否开启)
 			{
-				DialogResult dialogResult = MessageBox.Show("确定关闭商店吗?", "关店", MessageBoxButtons.OKCancel, MessageBoxIcon.Question);
+				DialogResult dialogResult = MessageBox.Show("确定Đóng商店吗?", "关店", MessageBoxButtons.OKCancel, MessageBoxIcon.Question);
 				if (dialogResult == DialogResult.OK)
 				{
 					Player.CloseStore();
@@ -1472,7 +1472,7 @@ public class SendItem : Form
             this.checkBox1.Name = "checkBox1";
             this.checkBox1.Size = new System.Drawing.Size(74, 17);
             this.checkBox1.TabIndex = 69;
-            this.checkBox1.Text = "模拟公告";
+            this.checkBox1.Text = "模拟Thông báo";
             this.checkBox1.UseVisualStyleBackColor = true;
             // 
             // comboBox1
@@ -2797,7 +2797,7 @@ public class SendItem : Form
 				Player.NhanVatTyLeChiMang = int.Parse(textBox36.Text);
 				Player.SendSystemMessage("当前个人增幅:" + Player.NhanVatTyLeChiMang + "点永久暴率");
 				Player.SaveCharacterDataStoredProcedure();
-				MessageBox.Show("修改成功");
+				MessageBox.Show("Sửa成功");
 			}
 			else
 			{

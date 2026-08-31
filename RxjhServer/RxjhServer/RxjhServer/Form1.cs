@@ -1105,7 +1105,7 @@ public class Form1 : Form
             // menuItem68
             // 
             this.menuItem68.Index = 25;
-            this.menuItem68.Text = "Nạp lại TBL_英雄职业武器";
+            this.menuItem68.Text = "Nạp lại TBL_英雄职业Vũ khí";
             this.menuItem68.Click += new System.EventHandler(this.menuItem68_Click);
             // 
             // menuItem80
@@ -3039,7 +3039,7 @@ public class Form1 : Form
                 WriteLine(1, "武林血战开始！");
                 menuItem63.Text = "武林血战  Đang bật";
             }
-            else if (MessageBox.Show("个人血战正在进行中确定要结束么？", "警告", MessageBoxButtons.YesNo) == DialogResult.Yes)
+            else if (MessageBox.Show("个人血战正在进行中确定要结束么？", "Cảnh báo", MessageBoxButtons.YesNo) == DialogResult.Yes)
             {
                 if (World.个人血战 != null)
                 {
@@ -3057,7 +3057,7 @@ public class Form1 : Form
 
     private void menuItem51_Click_2(object sender, EventArgs e)
     {
-        if (MessageBox.Show("确定要删除" + World.MaPhanKhu + "区" + World.ThoiGianLuuTruLichSu + "天前记录数据吗..", "警告", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.OK)
+        if (MessageBox.Show("确定要Xóa" + World.MaPhanKhu + "区" + World.ThoiGianLuuTruLichSu + "天前记录数据吗..", "Cảnh báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.OK)
         {
             Thread thread = new Thread(Form2.FlushAll8);
             thread.Name = "Timer  Thread";
@@ -3067,7 +3067,7 @@ public class Form1 : Form
 
     private void menuItem59_Click_1(object sender, EventArgs e)
     {
-        if (MessageBox.Show("确定要删除" + World.MaPhanKhu + "人物吗..", "警告", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.OK)
+        if (MessageBox.Show("确定要Xóa" + World.MaPhanKhu + "人物吗..", "Cảnh báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.OK)
         {
             Thread thread = new Thread(Form2.FlushAll7);
             thread.Name = "Timer  Thread";
@@ -3077,7 +3077,7 @@ public class Form1 : Form
 
     private void menuItem64_Click_1(object sender, EventArgs e)
     {
-        if (MessageBox.Show("确定要删除" + World.MaPhanKhu + "账号吗..", "警告", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.OK)
+        if (MessageBox.Show("确定要Xóa" + World.MaPhanKhu + "账号吗..", "Cảnh báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.OK)
         {
             Thread thread = new Thread(Form2.FlushAll9);
             thread.Name = "Timer  Thread";
@@ -3224,7 +3224,7 @@ public class Form1 : Form
 
     private void menuItem75_Click(object sender, EventArgs e)
     {
-        if (MessageBox.Show("确定要删除" + World.MaPhanKhu + "区记录数据吗..", "警告", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.OK)
+        if (MessageBox.Show("确定要Xóa" + World.MaPhanKhu + "区记录数据吗..", "Cảnh báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.OK)
         {
             Thread thread = new Thread(Form2.FlushAll6);
             thread.Name = "Timer  Thread";
@@ -3424,7 +3424,7 @@ public class Form1 : Form
 
     private void menuItem58_Click_1(object sender, EventArgs e)
     {
-        if (MessageBox.Show("确定要删除" + World.MaPhanKhu + "分区30天未登陆账号吗..", "警告", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.OK)
+        if (MessageBox.Show("确定要Xóa" + World.MaPhanKhu + "分区30天未登陆账号吗..", "Cảnh báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.OK)
         {
             string sqlCommand = string.Format("DELETE FROM TBL_ACCOUNT where FLD_FQ='" + World.MaPhanKhu + "'and 是否假人=0 and DateDiff(dd,FLD_LASTLOGINTIME,getdate())>30");
             DBA.ExeSqlCommand(sqlCommand, "rxjhaccount");
@@ -3434,7 +3434,7 @@ public class Form1 : Form
 
     private void menuItem96_Click(object sender, EventArgs e)
     {
-        if (MessageBox.Show("确定要删除" + World.MaPhanKhu + "分区60天未登陆账号吗..", "警告", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.OK)
+        if (MessageBox.Show("确定要Xóa" + World.MaPhanKhu + "分区60天未登陆账号吗..", "Cảnh báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.OK)
         {
             string sqlCommand = string.Format("DELETE FROM TBL_ACCOUNT where FLD_FQ='" + World.MaPhanKhu + "'and 是否假人=0 and DateDiff(dd,FLD_LASTLOGINTIME,getdate())>60");
             DBA.ExeSqlCommand(sqlCommand, "rxjhaccount");
@@ -3444,7 +3444,7 @@ public class Form1 : Form
 
     private void menuItem97_Click(object sender, EventArgs e)
     {
-        if (MessageBox.Show("确定要删除" + World.MaPhanKhu + "分区90天未登陆账号吗..", "警告", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.OK)
+        if (MessageBox.Show("确定要Xóa" + World.MaPhanKhu + "分区90天未登陆账号吗..", "Cảnh báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.OK)
         {
             string sqlCommand = string.Format("DELETE FROM TBL_ACCOUNT where FLD_FQ='" + World.MaPhanKhu + "'and 是否假人=0 and DateDiff(dd,FLD_LASTLOGINTIME,getdate())>90");
             DBA.ExeSqlCommand(sqlCommand, "rxjhaccount");
@@ -3454,7 +3454,7 @@ public class Form1 : Form
 
     private void menuItem98_Click(object sender, EventArgs e)
     {
-        if (MessageBox.Show("确定要删除无账号人物数据吗..", "警告", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.OK)
+        if (MessageBox.Show("确定要Xóa无账号人物数据吗..", "Cảnh báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.OK)
         {
             Thread thread = new Thread(Form2.FlushAll1);
             thread.Name = "Timer  Thread";
@@ -3465,7 +3465,7 @@ public class Form1 : Form
 
     private void menuItem99_Click(object sender, EventArgs e)
     {
-        if (MessageBox.Show("确定要删除无账号综合仓库数据吗..", "警告", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.OK)
+        if (MessageBox.Show("确定要Xóa无账号综合仓库数据吗..", "Cảnh báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.OK)
         {
             Thread thread = new Thread(Form2.FlushAll3);
             thread.Name = "Timer  Thread";
@@ -3476,7 +3476,7 @@ public class Form1 : Form
 
     private void menuItem100_Click(object sender, EventArgs e)
     {
-        if (MessageBox.Show("确定要删除无账号个人仓库数据吗..", "警告", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.OK)
+        if (MessageBox.Show("确定要Xóa无账号个人仓库数据吗..", "Cảnh báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.OK)
         {
             Thread thread = new Thread(Form2.FlushAll2);
             thread.Name = "Timer  Thread";
@@ -3487,7 +3487,7 @@ public class Form1 : Form
 
     private void menuItem101_Click(object sender, EventArgs e)
     {
-        if (MessageBox.Show("确定要删除无账号帮派数据吗..", "警告", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.OK)
+        if (MessageBox.Show("确定要Xóa无账号帮派数据吗..", "Cảnh báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.OK)
         {
             Thread thread = new Thread(Form2.FlushAll4);
             thread.Name = "Timer  Thread";
@@ -3538,7 +3538,7 @@ public class Form1 : Form
 
     private void menuItem102_Click(object sender, EventArgs e)
     {
-        if (MessageBox.Show("确定要删除" + World.MaPhanKhu + "全部数据吗..", "警告", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.OK)
+        if (MessageBox.Show("确定要Xóa" + World.MaPhanKhu + "Tất cả数据吗..", "Cảnh báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.OK)
         {
             Thread thread = new Thread(Form2.FlushAll0);
             thread.Name = "Timer  Thread";
@@ -3549,7 +3549,7 @@ public class Form1 : Form
 
     private void menuItem103_Click(object sender, EventArgs e)
     {
-        if (MessageBox.Show("确定要加载充值排名吗..", "警告", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.OK)
+        if (MessageBox.Show("确定要加载充值排名吗..", "Cảnh báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.OK)
         {
             Thread thread = new Thread(Form2.加载充值排名);
             thread.Name = "Timer  Thread";
@@ -3758,7 +3758,7 @@ public class Form1 : Form
 
     private void menuItem121_Click(object sender, EventArgs e)
     {
-        if (MessageBox.Show("确定要初始化删除全部数据吗..无法恢复请在三考虑..", "警告", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.OK)
+        if (MessageBox.Show("确定要初始化XóaTất cả数据吗..无法恢复请在三考虑..", "Cảnh báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.OK)
         {
             Thread thread = new Thread(Form2.FlushAl23);
             thread.Name = "Timer  Thread";

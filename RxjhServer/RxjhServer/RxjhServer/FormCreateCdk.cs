@@ -196,7 +196,7 @@ public class FormCreateCdk : Form
 		}
 		catch (Exception ex)
 		{
-			MessageBox.Show("生成CdK错误", ex.Message);
+			MessageBox.Show("生成CdKLỗi", ex.Message);
 		}
 	}
 
@@ -238,7 +238,7 @@ public class FormCreateCdk : Form
 		}
 		catch (Exception ex)
 		{
-			MessageBox.Show("查看未使用CdKey错误", ex.Message);
+			MessageBox.Show("查看未使用CdKeyLỗi", ex.Message);
 		}
 	}
 
@@ -341,7 +341,7 @@ public class FormCreateCdk : Form
 		}
 		catch (Exception ex)
 		{
-			MessageBox.Show("查询cdkey使用记录错误", ex.Message);
+			MessageBox.Show("Tra cứucdkey使用记录Lỗi", ex.Message);
 		}
 	}
 

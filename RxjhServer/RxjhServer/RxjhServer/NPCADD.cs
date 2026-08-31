@@ -121,7 +121,7 @@ public class NPCADD : Form
 					{
 						if (World.SpawnPersistentNpc(num, int.Parse(textBoxX.Text), int.Parse(textBoxY.Text), mapp) != -1)
 						{
-							MessageBox.Show("添加成功");
+							MessageBox.Show("Thêm成功");
 						}
 					}
 					else

@@ -74,7 +74,7 @@ public class Form5 : Form
 		DBA.ExeSqlCommand(sqlCommand22, "GameServer");
 		DBA.ExeSqlCommand(sqlCommand23, "GameServer");
 		Form1.WriteLine(3, "合区完成，可以开启游戏了！");
-		MessageBox.Show("合区完成,可以进行开区了！", "友情提示");
+		MessageBox.Show("合区完成,可以进行开区了！", "友情Thông báo");
 	}
 
 	protected override void Dispose(bool disposing)

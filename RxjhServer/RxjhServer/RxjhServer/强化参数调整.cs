@@ -118,7 +118,7 @@ public class 强化参数调整 : Form
 		}
 		catch
 		{
-			MessageBox.Show("输入错误,请检查!");
+			MessageBox.Show("输入Lỗi,请检查!");
 		}
 	}
 
@@ -143,13 +143,13 @@ public class 强化参数调整 : Form
 			int num = DBA.ExeSqlCommand(sqlCommand, "PublicDb");
 			if (num == -1)
 			{
-				MessageBox.Show("写入表错误1,请检查|");
+				MessageBox.Show("写入表Lỗi1,请检查|");
 				return -1;
 			}
 		}
 		catch
 		{
-			MessageBox.Show("写入表错误2,请检查|");
+			MessageBox.Show("写入表Lỗi2,请检查|");
 		}
 		return -1;
 	}
@@ -203,7 +203,7 @@ public class 强化参数调整 : Form
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(111, 29);
             this.button1.TabIndex = 54;
-            this.button1.Text = "修改立即生效";
+            this.button1.Text = "Sửa立即生效";
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
@@ -265,7 +265,7 @@ public class 强化参数调整 : Form
             // 
             // columnHeader4
             // 
-            this.columnHeader4.Text = "披风强化";
+            this.columnHeader4.Text = "Áo choàng强化";
             this.columnHeader4.Width = 90;
             // 
             // textBox1
@@ -414,7 +414,7 @@ public class 强化参数调整 : Form
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(53, 12);
             this.label9.TabIndex = 71;
-            this.label9.Text = "披风强化";
+            this.label9.Text = "Áo choàng强化";
             // 
             // 强化参数调整
             // 

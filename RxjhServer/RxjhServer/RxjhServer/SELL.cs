@@ -137,7 +137,7 @@ public class SELL : Form
 		InitializeComponent();
 		listView2.ContextMenuStrip = contextMenuStrip1;
 		contextMenuStrip1.Closed += contextMenuStrip1_Closed;
-		toolStripStatusLabel2.Text = "修改后请重新读取数据库即可。";
+		toolStripStatusLabel2.Text = "Sửa后请重新读取数据库即可。";
 		button1.Enabled = false;
 	}
 
@@ -162,7 +162,7 @@ public class SELL : Form
 		{
 			if (listView2.Items.Count == 0)
 			{
-				toolStripStatusLabel1.Text = "请选择数据后在修改。";
+				toolStripStatusLabel1.Text = "请选择数据后在Sửa。";
 			}
 			string text = textBox1.Text;
 			int num = int.Parse(textBox2.Text);
@@ -195,7 +195,7 @@ public class SELL : Form
 			listView2.Items[selectedIndices[0]].SubItems[11].Text = textBox11.Text;
 			listView2.Items[selectedIndices[0]].SubItems[12].Text = textBoxPAGE.Text;
 			listView2.Items[selectedIndices[0]].SubItems[13].Text = textBox14.Text;
-			MessageBox.Show("修改完成");
+			MessageBox.Show("Sửa完成");
 		}
 		catch (Exception)
 		{
@@ -375,7 +375,7 @@ public class SELL : Form
 		DBA.ExeSqlCommand(sqlCommand, "PublicDb");
 		SetShop();
 		加载指定NPC商店物品(((KeyValuePair<int, string>)comboBox1.SelectedItem).Key);
-		MessageBox.Show("增加完成");
+		MessageBox.Show("Thêm完成");
 	}
 
 	private void button3_Click(object sender, EventArgs e)
@@ -388,7 +388,7 @@ public class SELL : Form
 			DBA.ExeSqlCommand(sqlCommand, "PublicDb");
 			SetShop();
 			加载指定NPC商店物品(((KeyValuePair<int, string>)comboBox1.SelectedItem).Key);
-			MessageBox.Show("删除完成");
+			MessageBox.Show("Xóa完成");
 		}
 	}
 
@@ -889,7 +889,7 @@ public class SELL : Form
             // 
             this.删除ToolStripMenuItem.Name = "删除ToolStripMenuItem";
             this.删除ToolStripMenuItem.Size = new System.Drawing.Size(100, 22);
-            this.删除ToolStripMenuItem.Text = "删除";
+            this.删除ToolStripMenuItem.Text = "Xóa";
             this.删除ToolStripMenuItem.Click += new System.EventHandler(this.删除ToolStripMenuItem_Click);
             // 
             // comboBox11

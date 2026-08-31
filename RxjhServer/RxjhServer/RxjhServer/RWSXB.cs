@@ -1707,12 +1707,12 @@ public class xWSXB : Form
 				players.UpdateSkillsAndStatus();
 				players.UpdatePlayerData(players);
 				players.UpdateHealthManaSp();
-				MessageBox.Show("修改人物数据成功");
+				MessageBox.Show("Sửa人物数据成功");
 			}
 		}
 		catch (Exception ex)
 		{
-			MessageBox.Show("修改人物数据修改出错：" + ex.StackTrace);
+			MessageBox.Show("Sửa人物数据Sửa出错：" + ex.StackTrace);
 		}
 	}
 
@@ -1811,11 +1811,11 @@ public class xWSXB : Form
 			players.UpdateSkillsAndStatus();
 			players.UpdatePlayerData(players);
 			players.UpdateHealthManaSp();
-			MessageBox.Show("增加人物数据成功");
+			MessageBox.Show("Thêm人物数据成功");
 		}
 		catch (Exception ex)
 		{
-			MessageBox.Show("增加人物数据修改出错：" + ex.StackTrace);
+			MessageBox.Show("Thêm人物数据Sửa出错：" + ex.StackTrace);
 		}
 	}
 
@@ -1918,7 +1918,7 @@ public class xWSXB : Form
 		}
 		catch (Exception ex)
 		{
-			MessageBox.Show("减少人物数据修改出错：" + ex.StackTrace);
+			MessageBox.Show("减少人物数据Sửa出错：" + ex.StackTrace);
 		}
 	}
 
@@ -1939,12 +1939,12 @@ public class xWSXB : Form
 				int 人物全服ID = int.Parse(textBox2.Text);
 				int 异常ID = int.Parse(textBox1.Text);
 				World.异常状态效果(players, 人物全服ID, 异常ID, 1, 1, 10000);
-				MessageBox.Show("增加异常数据成功");
+				MessageBox.Show("Thêm异常数据成功");
 			}
 		}
 		catch (Exception ex)
 		{
-			MessageBox.Show("增加异常数据修改出错：" + ex.StackTrace);
+			MessageBox.Show("Thêm异常数据Sửa出错：" + ex.StackTrace);
 		}
 	}
 
@@ -2285,7 +2285,7 @@ public class xWSXB : Form
             this.button20.Name = "button20";
             this.button20.Size = new System.Drawing.Size(104, 23);
             this.button20.TabIndex = 88;
-            this.button20.Text = "解冻装备(全部)";
+            this.button20.Text = "解冻装备(Tất cả)";
             this.button20.UseVisualStyleBackColor = true;
             this.button20.Click += new System.EventHandler(this.button20_Click);
             // 
@@ -2305,7 +2305,7 @@ public class xWSXB : Form
             this.button18.Name = "button18";
             this.button18.Size = new System.Drawing.Size(104, 23);
             this.button18.TabIndex = 86;
-            this.button18.Text = "清理英雄武器";
+            this.button18.Text = "清理英雄Vũ khí";
             this.button18.UseVisualStyleBackColor = true;
             this.button18.Click += new System.EventHandler(this.button18_Click);
             // 
@@ -2841,7 +2841,7 @@ public class xWSXB : Form
             this.buttonPlayerAdd.Name = "buttonPlayerAdd";
             this.buttonPlayerAdd.Size = new System.Drawing.Size(63, 23);
             this.buttonPlayerAdd.TabIndex = 81;
-            this.buttonPlayerAdd.Text = "增加";
+            this.buttonPlayerAdd.Text = "Thêm";
             this.buttonPlayerAdd.UseVisualStyleBackColor = true;
             this.buttonPlayerAdd.Click += new System.EventHandler(this.buttonPlayerAdd_Click);
             // 
@@ -3828,7 +3828,7 @@ public class xWSXB : Form
             this.button12.Name = "button12";
             this.button12.Size = new System.Drawing.Size(75, 23);
             this.button12.TabIndex = 12;
-            this.button12.Text = "披风行囊";
+            this.button12.Text = "Áo choàng行囊";
             this.button12.UseVisualStyleBackColor = true;
             this.button12.Click += new System.EventHandler(this.button12_Click);
             // 
@@ -4106,7 +4106,7 @@ public class xWSXB : Form
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(75, 23);
             this.button1.TabIndex = 12;
-            this.button1.Text = "发送横幅公告";
+            this.button1.Text = "发送横幅Thông báo";
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
@@ -4381,7 +4381,7 @@ public class xWSXB : Form
 		}
 		catch (Exception ex)
 		{
-			MessageBox.Show("踢出全服ID数据修改出错：" + ex.StackTrace);
+			MessageBox.Show("踢出全服ID数据Sửa出错：" + ex.StackTrace);
 		}
 	}
 
@@ -4432,7 +4432,7 @@ public class xWSXB : Form
 		}
 		else
 		{
-			MessageBox.Show("玩家没有召唤灵兽无法查询灵兽行囊");
+			MessageBox.Show("玩家没有召唤灵兽无法Tra cứu灵兽行囊");
 		}
 	}
 
@@ -4571,7 +4571,7 @@ public class xWSXB : Form
 		}
 		else
 		{
-			MessageBox.Show("玩家没有携带披风行囊");
+			MessageBox.Show("玩家没有携带Áo choàng行囊");
 		}
 	}
 
@@ -4665,7 +4665,7 @@ public class xWSXB : Form
 
 	private void 删除物品(object sender, EventArgs e)
 	{
-		if (MessageBox.Show("确定删除玩家物品吗..", "警告", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) != DialogResult.OK)
+		if (MessageBox.Show("确定Xóa玩家物品吗..", "Cảnh báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) != DialogResult.OK)
 		{
 			return;
 		}
@@ -4718,13 +4718,13 @@ public class xWSXB : Form
 				break;
 			}
 			players.LuuDuLieuNhanVat();
-			MessageBox.Show("删除玩家物品完成");
+			MessageBox.Show("Xóa玩家物品完成");
 		}
 	}
 
 	private void 绑定人物物品(object sender, EventArgs e)
 	{
-		if (MessageBox.Show("确定绑定玩家物品吗..", "警告", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) != DialogResult.OK)
+		if (MessageBox.Show("确定绑定玩家物品吗..", "Cảnh báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) != DialogResult.OK)
 		{
 			return;
 		}
@@ -4785,7 +4785,7 @@ public class xWSXB : Form
 
 	private void 解绑人物物品(object sender, EventArgs e)
 	{
-		if (MessageBox.Show("确定解绑玩家物品吗..", "警告", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) != DialogResult.OK)
+		if (MessageBox.Show("确定解绑玩家物品吗..", "Cảnh báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) != DialogResult.OK)
 		{
 			return;
 		}
@@ -4923,7 +4923,7 @@ public class xWSXB : Form
 			if (players != null)
 			{
 				players.清理英雄职业武器();
-				MessageBox.Show("清理英雄职业武器完成");
+				MessageBox.Show("清理英雄职业Vũ khí完成");
 			}
 		}
 		catch (Exception ex)

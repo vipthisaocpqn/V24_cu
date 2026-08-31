@@ -185,7 +185,7 @@ public class OpenEdit : Form
 		string sqlCommand = ((!flag) ? string.Format("UPDATE TBL_XWWL_OPEN SET FLD_pid={1},FLD_NAME='{2}', FLD_pidx={3},FLD_namex='{4}',FLD_number={5},FLD_pp={6},是否开启公告={7},FLD_MAGIC1={8},FLD_MAGIC2={9},FLD_MAGIC3={10},FLD_MAGIC4={11},FLD_MAGIC5={12},FLD_SUNX={13},FLD_SUND={14},装备等级={15},是否随机属性={16} WHERE FLD_index={0}", s_id, text, text2, text3, text4, text5, text6, text7, textBoxM1.Text, textBoxM2.Text, textBoxM3.Text, textBoxM4.Text, textBoxM5.Text, textBox1.Text, textBox2.Text, textBox3.Text, text7) : ("INSERT INTO tbl_xwwl_open  (FLD_pid,FLD_NAME, FLD_pidx,FLD_namex,FLD_number,FLD_pp,是否开启公告,FLD_MAGIC1,FLD_MAGIC2,FLD_MAGIC3,FLD_MAGIC4,FLD_MAGIC5,FLD_SUNX,FLD_SUND,装备等级,是否随机属性)VALUES(" + text + ",'" + text2 + "'," + text3 + ",'" + text4 + "'," + text5 + "," + text6 + "," + text7 + "," + textBoxM1.Text + "," + textBoxM2.Text + "," + textBoxM3.Text + "," + textBoxM4.Text + "," + textBoxM5.Text + "," + textBox1.Text + "," + textBox2.Text + "," + textBox3.Text + "," + text8 + ")"));
 		if (DBA.ExeSqlCommand(sqlCommand, "PublicDb") == -1)
 		{
-			MessageBox.Show("添加或修改失败");
+			MessageBox.Show("Thêm或Sửa失败");
 			return;
 		}
 		int index = listView2.SelectedItems[0].Index;
@@ -208,7 +208,7 @@ public class OpenEdit : Form
 		listView2.Items[index].SubItems[14].Text = textBox2.Text;
 		listView2.Items[index].SubItems[15].Text = textBox3.Text;
 		listView2.Items[index].SubItems[16].Text = text8;
-		MessageBox.Show("修改完成");
+		MessageBox.Show("Sửa完成");
 	}
 
 	private void listView2_MouseClick(object sender, MouseEventArgs e)
@@ -255,7 +255,7 @@ public class OpenEdit : Form
 			string text = listView2.Items[selectedIndices[0]].Text;
 			string sqlCommand = "delete from tbl_xwwl_open where FLD_index =" + text;
 			DBA.ExeSqlCommand(sqlCommand, "PublicDb");
-			MessageBox.Show("删除成功。");
+			MessageBox.Show("Xóa成功。");
 			Thread.Sleep(1000);
 			刷新();
 		}
@@ -326,7 +326,7 @@ public class OpenEdit : Form
 		string text8 = (checkBox2.Checked ? "1" : "0");
 		string sqlCommand = "INSERT INTO TBL_XWWL_OPEN  (FLD_pid,FLD_NAME, FLD_pidx,FLD_namex,FLD_number,FLD_pp,是否开启公告,FLD_MAGIC1,FLD_MAGIC2,FLD_MAGIC3,FLD_MAGIC4,FLD_MAGIC5,FLD_SUNX,FLD_SUND,装备等级,是否随机属性)VALUES(" + text + ",'" + text2 + "'," + text3 + ",'" + text4 + "'," + text5 + "," + text6 + "," + text7 + "," + textBoxM1.Text + "," + textBoxM2.Text + "," + textBoxM3.Text + "," + textBoxM4.Text + "," + textBoxM5.Text + "," + textBox1.Text + "," + textBox2.Text + "," + textBox3.Text + "," + text8 + ")";
 		DBA.ExeSqlCommand(sqlCommand, "PublicDb");
-		MessageBox.Show("增加完成");
+		MessageBox.Show("Thêm完成");
 		Thread.Sleep(1000);
 		刷新();
 	}
@@ -452,12 +452,12 @@ public class OpenEdit : Form
             // 
             // columnHeader12
             // 
-            this.columnHeader12.Text = "盒子PID";
+            this.columnHeader12.Text = "HộpPID";
             this.columnHeader12.Width = 84;
             // 
             // columnHeader13
             // 
-            this.columnHeader13.Text = "盒子名称";
+            this.columnHeader13.Text = "Hộp名称";
             this.columnHeader13.Width = 120;
             // 
             // columnHeader14
@@ -502,16 +502,16 @@ public class OpenEdit : Form
             // 
             // columnHeader1
             // 
-            this.columnHeader1.Text = "公告";
+            this.columnHeader1.Text = "Thông báo";
             this.columnHeader1.Width = 43;
             // 
             // columnHeader8
             // 
-            this.columnHeader8.Text = "随机一";
+            this.columnHeader8.Text = "Ngẫu nhiên 1";
             // 
             // columnHeader9
             // 
-            this.columnHeader9.Text = "随机二";
+            this.columnHeader9.Text = "Ngẫu nhiên 2";
             // 
             // columnHeader10
             // 
@@ -527,7 +527,7 @@ public class OpenEdit : Form
             this.button43.Name = "button43";
             this.button43.Size = new System.Drawing.Size(75, 23);
             this.button43.TabIndex = 3;
-            this.button43.Text = "查看全部";
+            this.button43.Text = "查看Tất cả";
             this.button43.UseVisualStyleBackColor = true;
             this.button43.Click += new System.EventHandler(this.button43_Click);
             // 
@@ -587,7 +587,7 @@ public class OpenEdit : Form
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(53, 12);
             this.label14.TabIndex = 70;
-            this.label14.Text = "装备等级";
+            this.label14.Text = "Cấp trang bị";
             // 
             // checkBox2
             // 
@@ -596,7 +596,7 @@ public class OpenEdit : Form
             this.checkBox2.Name = "checkBox2";
             this.checkBox2.Size = new System.Drawing.Size(96, 16);
             this.checkBox2.TabIndex = 69;
-            this.checkBox2.Text = "开启随机属性";
+            this.checkBox2.Text = "Bật thuộc tính ngẫu nhiên";
             this.checkBox2.UseVisualStyleBackColor = true;
             // 
             // textBox2
@@ -613,7 +613,7 @@ public class OpenEdit : Form
             this.label13.Name = "label13";
             this.label13.Size = new System.Drawing.Size(41, 12);
             this.label13.TabIndex = 67;
-            this.label13.Text = "随机二";
+            this.label13.Text = "Ngẫu nhiên 2";
             // 
             // textBox1
             // 
@@ -629,7 +629,7 @@ public class OpenEdit : Form
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(41, 12);
             this.label12.TabIndex = 65;
-            this.label12.Text = "随机一";
+            this.label12.Text = "Ngẫu nhiên 1";
             // 
             // textBoxM5
             // 
@@ -738,7 +738,7 @@ public class OpenEdit : Form
             this.checkBox1.Name = "checkBox1";
             this.checkBox1.Size = new System.Drawing.Size(72, 16);
             this.checkBox1.TabIndex = 52;
-            this.checkBox1.Text = "开启公告";
+            this.checkBox1.Text = "开启Thông báo";
             this.checkBox1.UseVisualStyleBackColor = true;
             // 
             // button3
@@ -747,7 +747,7 @@ public class OpenEdit : Form
             this.button3.Name = "button3";
             this.button3.Size = new System.Drawing.Size(70, 24);
             this.button3.TabIndex = 15;
-            this.button3.Text = "删除";
+            this.button3.Text = "Xóa";
             this.button3.UseVisualStyleBackColor = true;
             this.button3.Click += new System.EventHandler(this.button3_Click);
             // 
@@ -757,7 +757,7 @@ public class OpenEdit : Form
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(70, 24);
             this.button2.TabIndex = 14;
-            this.button2.Text = "增加";
+            this.button2.Text = "Thêm";
             this.button2.UseVisualStyleBackColor = true;
             this.button2.Click += new System.EventHandler(this.button2_Click);
             // 
@@ -767,7 +767,7 @@ public class OpenEdit : Form
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(70, 24);
             this.button1.TabIndex = 13;
-            this.button1.Text = "保存修改";
+            this.button1.Text = "保存Sửa";
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
@@ -849,7 +849,7 @@ public class OpenEdit : Form
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(53, 12);
             this.label3.TabIndex = 3;
-            this.label3.Text = "盒子名称";
+            this.label3.Text = "Hộp名称";
             // 
             // textBoxPID
             // 
@@ -865,7 +865,7 @@ public class OpenEdit : Form
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(47, 12);
             this.label1.TabIndex = 0;
-            this.label1.Text = "盒子PID";
+            this.label1.Text = "HộpPID";
             // 
             // contextMenuStrip1
             // 
@@ -878,7 +878,7 @@ public class OpenEdit : Form
             // 
             this.删除ToolStripMenuItem.Name = "删除ToolStripMenuItem";
             this.删除ToolStripMenuItem.Size = new System.Drawing.Size(100, 22);
-            this.删除ToolStripMenuItem.Text = "删除";
+            this.删除ToolStripMenuItem.Text = "Xóa";
             this.删除ToolStripMenuItem.Click += new System.EventHandler(this.删除ToolStripMenuItem_Click);
             // 
             // comboBox11
@@ -937,7 +937,7 @@ public class OpenEdit : Form
             this.button4.Name = "button4";
             this.button4.Size = new System.Drawing.Size(75, 23);
             this.button4.TabIndex = 41;
-            this.button4.Text = "搜索盒子ID";
+            this.button4.Text = "搜索HộpID";
             this.button4.UseVisualStyleBackColor = true;
             this.button4.Click += new System.EventHandler(this.button4_Click);
             // 
@@ -954,7 +954,7 @@ public class OpenEdit : Form
             this.button5.Name = "button5";
             this.button5.Size = new System.Drawing.Size(75, 23);
             this.button5.TabIndex = 43;
-            this.button5.Text = "搜索盒子名";
+            this.button5.Text = "搜索Hộp名";
             this.button5.UseVisualStyleBackColor = true;
             this.button5.Click += new System.EventHandler(this.button5_Click);
             // 
@@ -964,7 +964,7 @@ public class OpenEdit : Form
             this.button6.Name = "button6";
             this.button6.Size = new System.Drawing.Size(75, 23);
             this.button6.TabIndex = 44;
-            this.button6.Text = "搜索物品ID";
+            this.button6.Text = "Tìm vật phẩmID";
             this.button6.UseVisualStyleBackColor = true;
             this.button6.Click += new System.EventHandler(this.button6_Click);
             // 
@@ -974,7 +974,7 @@ public class OpenEdit : Form
             this.button7.Name = "button7";
             this.button7.Size = new System.Drawing.Size(75, 23);
             this.button7.TabIndex = 45;
-            this.button7.Text = "搜索物品名";
+            this.button7.Text = "Tìm vật phẩm名";
             this.button7.UseVisualStyleBackColor = true;
             this.button7.Click += new System.EventHandler(this.button7_Click);
             // 
@@ -1007,7 +1007,7 @@ public class OpenEdit : Form
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MinimizeBox = false;
             this.Name = "OpenEdit";
-            this.Text = "盒子数据修改";
+            this.Text = "Hộp数据Sửa";
             this.Load += new System.EventHandler(this.Form3_Load);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
@@ -1040,10 +1040,10 @@ public class OpenEdit : Form
 			string sqlCommand = "delete  from tbl_xwwl_open where fld_index='" + s_id + "'";
 			if (DBA.ExeSqlCommand(sqlCommand, "PublicDb") == -1)
 			{
-				MessageBox.Show("删除错误!");
+				MessageBox.Show("XóaLỗi!");
 				return;
 			}
-			MessageBox.Show("删除成功!");
+			MessageBox.Show("Xóa成功!");
 			Thread.Sleep(1000);
 			刷新();
 		}

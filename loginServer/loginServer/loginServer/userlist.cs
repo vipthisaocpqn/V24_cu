@@ -1096,7 +1096,7 @@ namespace loginServer
 			}
 			catch (Exception ex)
 			{
-				MessageBox.Show("查询错误 " + ex.Message);
+				MessageBox.Show("Tra cứuLỗi " + ex.Message);
 			}
 		}
 

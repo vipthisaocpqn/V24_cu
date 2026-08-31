@@ -179,7 +179,7 @@ public class 石头属性调整 : Form
 		}
 		catch
 		{
-			MessageBox.Show("输入错误,请检查!");
+			MessageBox.Show("输入Lỗi,请检查!");
 		}
 	}
 
@@ -200,13 +200,13 @@ public class 石头属性调整 : Form
 			int num = DBA.ExeSqlCommand(sqlCommand, "PublicDb");
 			if (num == -1)
 			{
-				MessageBox.Show("写入表错误1,请检查|" + type + "|" + value + "|" + 增减);
+				MessageBox.Show("写入表Lỗi1,请检查|" + type + "|" + value + "|" + 增减);
 				return -1;
 			}
 		}
 		catch
 		{
-			MessageBox.Show("写入表错误2,请检查|" + type + "|" + value + "|" + 增减);
+			MessageBox.Show("写入表Lỗi2,请检查|" + type + "|" + value + "|" + 增减);
 		}
 		return -1;
 	}
@@ -217,7 +217,7 @@ public class 石头属性调整 : Form
 		DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "PublicDb");
 		if (dBToDataTable.Rows.Count > 0)
 		{
-			MessageBox.Show("数量不能重复增加失败");
+			MessageBox.Show("数量不能重复Thêm失败");
 		}
 		else
 		{
@@ -225,10 +225,10 @@ public class 石头属性调整 : Form
 			int num = DBA.ExeSqlCommand(sqlCommand2, "PublicDb");
 			if (num == -1)
 			{
-				MessageBox.Show(string.Concat(new object[1] { "写入表错误1,请检查" }));
+				MessageBox.Show(string.Concat(new object[1] { "写入表Lỗi1,请检查" }));
 				return;
 			}
-			MessageBox.Show(string.Concat(new object[1] { "增加成功" }));
+			MessageBox.Show(string.Concat(new object[1] { "Thêm成功" }));
 			new World().LoadStoneAttributeConfiguration();
 			刷新();
 		}
@@ -271,7 +271,7 @@ public class 石头属性调整 : Form
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(111, 29);
             this.button1.TabIndex = 54;
-            this.button1.Text = "修改立即生效";
+            this.button1.Text = "Sửa立即生效";
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 

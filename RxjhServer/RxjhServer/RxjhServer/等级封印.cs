@@ -951,153 +951,153 @@ public class 等级封印 : Form
 	{
 		ini.SetString("经验倍数", textBox2.Text);
 		World.HeSoNhanKinhNghiem = double.Parse(textBox2.Text);
-		MessageBox.Show("修改完成");
+		MessageBox.Show("Sửa完成");
 	}
 
 	private void button3_Click(object sender, EventArgs e)
 	{
 		ini.SetString("历练倍数", textBox3.Text);
 		World.HeSoNhanKyNang = int.Parse(textBox3.Text);
-		MessageBox.Show("修改完成");
+		MessageBox.Show("Sửa完成");
 	}
 
 	private void button4_Click(object sender, EventArgs e)
 	{
 		ini.SetString("钱倍数", textBox4.Text);
 		World.HeSoNhanTien = double.Parse(textBox4.Text);
-		MessageBox.Show("修改完成");
+		MessageBox.Show("Sửa完成");
 	}
 
 	private void button5_Click(object sender, EventArgs e)
 	{
 		ini.SetString("暴率", textBox5.Text);
 		World.TyLeRoiDo = int.Parse(textBox5.Text);
-		MessageBox.Show("修改完成");
+		MessageBox.Show("Sửa完成");
 	}
 
 	private void button6_Click(object sender, EventArgs e)
 	{
 		ini.SetString("自定义经验等级", textBox6.Text);
 		World.CapKinhNghiemTuyChinh = int.Parse(textBox6.Text);
-		MessageBox.Show("修改完成");
+		MessageBox.Show("Sửa完成");
 	}
 
 	private void button7_Click(object sender, EventArgs e)
 	{
 		ini.SetString("自定义等级经验倍数", textBox7.Text);
 		World.HeSoKinhNghiemTheoCapTuyChinh = double.Parse(textBox7.Text);
-		MessageBox.Show("修改完成");
+		MessageBox.Show("Sửa完成");
 	}
 
 	private void button8_Click(object sender, EventArgs e)
 	{
 		ini.SetString("三十五级以下经验倍数", textBox8.Text);
 		World.HeSoKinhNghiemChoCapDuoi35 = double.Parse(textBox8.Text);
-		MessageBox.Show("修改完成");
+		MessageBox.Show("Sửa完成");
 	}
 
 	private void button9_Click(object sender, EventArgs e)
 	{
 		ini.SetString("六十级以下经验倍数", textBox9.Text);
 		World.HeSoKinhNghiemChoCapDuoi60 = double.Parse(textBox9.Text);
-		MessageBox.Show("修改完成");
+		MessageBox.Show("Sửa完成");
 	}
 
 	private void button10_Click(object sender, EventArgs e)
 	{
 		ini.SetString("八十级以下经验倍数", textBox10.Text);
 		World.HeSoKinhNghiemChoCapDuoi80 = double.Parse(textBox10.Text);
-		MessageBox.Show("修改完成");
+		MessageBox.Show("Sửa完成");
 	}
 
 	private void button11_Click(object sender, EventArgs e)
 	{
 		ini.SetString("一百级以下经验倍数", textBox11.Text);
 		World.HeSoKinhNghiemChoCapDuoi100 = double.Parse(textBox11.Text);
-		MessageBox.Show("修改完成");
+		MessageBox.Show("Sửa完成");
 	}
 
 	private void button12_Click(object sender, EventArgs e)
 	{
 		ini.SetString("一百一以下经验倍数", textBox12.Text);
 		World.HeSoKinhNghiemChoCapDuoi101 = double.Parse(textBox12.Text);
-		MessageBox.Show("修改完成");
+		MessageBox.Show("Sửa完成");
 	}
 
 	private void button13_Click(object sender, EventArgs e)
 	{
 		ini.SetString("一百二以下经验倍数", textBox13.Text);
 		World.HeSoKinhNghiemChoCapDuoi102 = double.Parse(textBox13.Text);
-		MessageBox.Show("修改完成");
+		MessageBox.Show("Sửa完成");
 	}
 
 	private void button14_Click(object sender, EventArgs e)
 	{
 		ini.SetString("一百三以下经验倍数", textBox14.Text);
 		World.HeSoKinhNghiemChoCapDuoi103 = double.Parse(textBox14.Text);
-		MessageBox.Show("修改完成");
+		MessageBox.Show("Sửa完成");
 	}
 
 	private void button15_Click(object sender, EventArgs e)
 	{
 		ini.SetString("一百四以下经验倍数", textBox15.Text);
 		World.HeSoKinhNghiemChoCapDuoi104 = double.Parse(textBox15.Text);
-		MessageBox.Show("修改完成");
+		MessageBox.Show("Sửa完成");
 	}
 
 	private void button16_Click(object sender, EventArgs e)
 	{
 		ini.SetString("一百五以下经验倍数", textBox16.Text);
 		World.HeSoKinhNghiemChoCapDuoi105 = double.Parse(textBox16.Text);
-		MessageBox.Show("修改完成");
+		MessageBox.Show("Sửa完成");
 	}
 
 	private void button17_Click(object sender, EventArgs e)
 	{
 		ini.SetString("一百六以下经验倍数", textBox17.Text);
 		World.HeSoKinhNghiemChoCapDuoi106 = double.Parse(textBox17.Text);
-		MessageBox.Show("修改完成");
+		MessageBox.Show("Sửa完成");
 	}
 
 	private void button21_Click(object sender, EventArgs e)
 	{
 		ini.SetString("人物越级怪物掉落差", textBox21.Text);
 		World.ChenhLechPhanThuongKhiNhanVatVuotCapQuai = int.Parse(textBox21.Text);
-		MessageBox.Show("修改完成");
+		MessageBox.Show("Sửa完成");
 	}
 
 	private void button18_Click(object sender, EventArgs e)
 	{
 		ini.SetString("组队等级限制", textBox18.Text);
 		World.GioiHanCapKhiToDoi = int.Parse(textBox18.Text);
-		MessageBox.Show("修改完成");
+		MessageBox.Show("Sửa完成");
 	}
 
 	private void button19_Click(object sender, EventArgs e)
 	{
 		ini.SetString("人物越级怪物经验差", textBox19.Text);
 		World.ChenhLechKinhNghiemKhiNhanVatVuotCapQuai = int.Parse(textBox19.Text);
-		MessageBox.Show("修改完成");
+		MessageBox.Show("Sửa完成");
 	}
 
 	private void button20_Click(object sender, EventArgs e)
 	{
 		ini.SetString("怪物越级人物经验差", textBox20.Text);
 		World.ChenhLechKinhNghiemKhiQuaiVuotCapNhanVat = int.Parse(textBox20.Text);
-		MessageBox.Show("修改完成");
+		MessageBox.Show("Sửa完成");
 	}
 
 	private void button22_Click(object sender, EventArgs e)
 	{
 		ini.SetString("怪物越级人物掉落差", textBox22.Text);
 		World.ChenhLechPhanThuongKhiQuaiVuotCapNhanVat = int.Parse(textBox22.Text);
-		MessageBox.Show("修改完成");
+		MessageBox.Show("Sửa完成");
 	}
 
 	private void button23_Click(object sender, EventArgs e)
 	{
 		ini.SetString("击杀BOSS等级差", textBox23.Text);
 		World.ChenhLechCapKhiTieuDietBoss = int.Parse(textBox23.Text);
-		MessageBox.Show("修改完成");
+		MessageBox.Show("Sửa完成");
 	}
 }

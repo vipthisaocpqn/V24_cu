@@ -290,7 +290,7 @@ public class Form4 : Form
 		}
 		catch
 		{
-			tishi.Text = "出现未知错误";
+			tishi.Text = "出现Lỗi không xác định";
 		}
 	}
 

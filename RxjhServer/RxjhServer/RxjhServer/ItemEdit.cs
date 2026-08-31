@@ -1091,22 +1091,22 @@ public class ItemEdit : Form
 	{
 		if (listBox1.Items.Count == 0)
 		{
-			MessageBox.Show("请先查询数据库!", "提示");
+			MessageBox.Show("请先Tra cứu数据库!", "Thông báo");
 			return;
 		}
 		if (textBox1.Text == "")
 		{
-			MessageBox.Show("请先选择要修改的物品!", "提示");
+			MessageBox.Show("请先选择要Sửa的物品!", "Thông báo");
 			return;
 		}
 		if (textBox14.Text.Length > 120)
 		{
-			MessageBox.Show("装备说明不能超过120个文字!");
+			MessageBox.Show("Mô tả trang bị không quá 120 ký tự!");
 			return;
 		}
 		if (textBox3.Text.Length > 15)
 		{
-			MessageBox.Show("装备名称不能超过15个文字!");
+			MessageBox.Show("Tên trang bị không quá 15 ký tự!");
 			return;
 		}
 		if (textBox16.Text.Length > 15)
@@ -1123,11 +1123,11 @@ public class ItemEdit : Form
 		{
 			string sqlCommand = string.Format("UPDATE TBL_XWWL_ITEM  SET FLD_Name='{1}',FLD_RESIDE1={2}, FLD_RESIDE2={3},FLD_SEX={4},FLD_DF={5},FLD_AT1={6},FLD_AT2={7},FLD_LEVEL={8},FLD_JOB_LEVEL={9},FLD_ZX={10},FLD_WEIGHT={11},FLD_MONEY={12},FLD_WXJD={13},FLD_WX={14},FLD_ZBSJ='{15}',FLD_YCDF={16},FLD_YCAT={17},FLD_YCHP={18},FLD_YCJY={19},FLD_ZBHS='{20}',FLD_YCQG={21},FLD_DFBFB={22},FLD_ATBFB={23} WHERE FLD_PID={0}", int.Parse(textBox1.Text), textBox3.Text, int.Parse(textBox5.Text), int.Parse(textBox6.Text), int.Parse(textBox7.Text), int.Parse(textBox8.Text), int.Parse(textBox9.Text), int.Parse(textBox10.Text), int.Parse(textBox11.Text), int.Parse(textBox12.Text), int.Parse(textBox13.Text), int.Parse(textBox22.Text), int.Parse(textBox23.Text), int.Parse(textBox25.Text), int.Parse(textBox26.Text), textBox16.Text, int.Parse(textBox17.Text), int.Parse(textBox18.Text), int.Parse(textBox19.Text), int.Parse(textBox20.Text), textBox27.Text, int.Parse(textBox28.Text), int.Parse(textBox29.Text), int.Parse(textBox30.Text));
 			DBA.ExeSqlCommand(sqlCommand, "PublicDb");
-			MessageBox.Show("修改成功!");
+			MessageBox.Show("Sửa成功!");
 		}
 		catch (Exception)
 		{
-			MessageBox.Show("修改出错!");
+			MessageBox.Show("Sửa出错!");
 		}
 	}
 
@@ -1149,7 +1149,7 @@ public class ItemEdit : Form
 	{
 		if (textBox15.Text == "")
 		{
-			MessageBox.Show("请先输入要查询的内容!", "提示");
+			MessageBox.Show("请先输入要Tra cứu的内容!", "Thông báo");
 			return;
 		}
 		if (comboBox1.SelectedIndex != -1)
@@ -1165,7 +1165,7 @@ public class ItemEdit : Form
 				{
 					if (!int.TryParse(textBox15.Text, NumberStyles.Integer, NumberFormatInfo.CurrentInfo, out result))
 					{
-						MessageBox.Show("请输入正确的物品ID!", "提示");
+						MessageBox.Show("Vui lòng nhập đúng ID vật phẩm!", "Thông báo");
 						return;
 					}
 					if (int.Parse(textBox15.Text) <= 0)
@@ -1184,7 +1184,7 @@ public class ItemEdit : Form
 				{
 					if (!int.TryParse(textBox15.Text, NumberStyles.Integer, NumberFormatInfo.CurrentInfo, out result))
 					{
-						MessageBox.Show("请输入正确的物品种类!", "提示");
+						MessageBox.Show("Vui lòng nhập đúng loại vật phẩm!", "Thông báo");
 						return;
 					}
 					if (int.Parse(textBox15.Text) < 0)
@@ -1200,7 +1200,7 @@ public class ItemEdit : Form
 				{
 					if (!int.TryParse(textBox15.Text, NumberStyles.Integer, NumberFormatInfo.CurrentInfo, out result))
 					{
-						MessageBox.Show("请输入正确的物品种类!", "提示");
+						MessageBox.Show("Vui lòng nhập đúng loại vật phẩm!", "Thông báo");
 						return;
 					}
 					if (int.Parse(textBox15.Text) < 0)
@@ -1216,7 +1216,7 @@ public class ItemEdit : Form
 				{
 					if (!int.TryParse(textBox15.Text, NumberStyles.Integer, NumberFormatInfo.CurrentInfo, out result))
 					{
-						MessageBox.Show("请输入正确的物品种类!", "提示");
+						MessageBox.Show("Vui lòng nhập đúng loại vật phẩm!", "Thông báo");
 						return;
 					}
 					if (int.Parse(textBox15.Text) < 0)
@@ -1232,7 +1232,7 @@ public class ItemEdit : Form
 				{
 					if (!int.TryParse(textBox15.Text, NumberStyles.Integer, NumberFormatInfo.CurrentInfo, out result))
 					{
-						MessageBox.Show("请输入正确的物品种类!", "提示");
+						MessageBox.Show("Vui lòng nhập đúng loại vật phẩm!", "Thông báo");
 						return;
 					}
 					if (int.Parse(textBox15.Text) < 0)
@@ -1260,18 +1260,18 @@ public class ItemEdit : Form
 				}
 				else
 				{
-					MessageBox.Show("无此物品,请检查PID是否正确！", "提示");
+					MessageBox.Show("无此物品,Vui lòng kiểm tra PID！", "Thông báo");
 				}
 				dBToDataTable.Dispose();
 				return;
 			}
 			catch (Exception ex)
 			{
-				MessageBox.Show(ex.ToString(), "错误");
+				MessageBox.Show(ex.ToString(), "Lỗi");
 				return;
 			}
 		}
-		MessageBox.Show("请选择查询的类型", "提示");
+		MessageBox.Show("请选择Tra cứu的类型", "Thông báo");
 	}
 
 	/// <summary>

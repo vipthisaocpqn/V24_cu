@@ -201,7 +201,7 @@ public class 全服叠加数 : Form
 
 	private void 删除物品(object sender, EventArgs e)
 	{
-		if (MessageBox.Show("确定删除玩家物品吗..", "警告", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) != DialogResult.OK)
+		if (MessageBox.Show("确定Xóa玩家物品吗..", "Cảnh báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) != DialogResult.OK)
 		{
 			return;
 		}
@@ -226,13 +226,13 @@ public class 全服叠加数 : Form
 				break;
 			}
 			players.LuuDuLieuNhanVat();
-			MessageBox.Show("删除玩家物品完成");
+			MessageBox.Show("Xóa玩家物品完成");
 		}
 	}
 
 	private void 绑定人物物品(object sender, EventArgs e)
 	{
-		if (MessageBox.Show("确定绑定玩家物品吗..", "警告", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) != DialogResult.OK)
+		if (MessageBox.Show("确定绑定玩家物品吗..", "Cảnh báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) != DialogResult.OK)
 		{
 			return;
 		}
@@ -293,7 +293,7 @@ public class 全服叠加数 : Form
 
 	private void 解绑人物物品(object sender, EventArgs e)
 	{
-		if (MessageBox.Show("确定解绑玩家物品吗..", "警告", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) != DialogResult.OK)
+		if (MessageBox.Show("确定解绑玩家物品吗..", "Cảnh báo", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) != DialogResult.OK)
 		{
 			return;
 		}
@@ -414,7 +414,7 @@ public class 全服叠加数 : Form
             this.groupBox4.Size = new System.Drawing.Size(631, 464);
             this.groupBox4.TabIndex = 0;
             this.groupBox4.TabStop = false;
-            this.groupBox4.Text = "右键/删除/绑定/解绑";
+            this.groupBox4.Text = "右键/Xóa/绑定/解绑";
             // 
             // button1
             // 
@@ -531,7 +531,7 @@ public class 全服叠加数 : Form
             // 
             this.删除数据.Name = "删除数据";
             this.删除数据.Size = new System.Drawing.Size(124, 22);
-            this.删除数据.Text = "删除物品";
+            this.删除数据.Text = "Xóa物品";
             this.删除数据.Click += new System.EventHandler(this.删除物品);
             // 
             // 绑定物品

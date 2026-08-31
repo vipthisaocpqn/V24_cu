@@ -242,7 +242,7 @@ public class NetSet : Form
             this.groupBox1.Size = new System.Drawing.Size(103, 175);
             this.groupBox1.TabIndex = 20;
             this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "发包策略";
+            this.groupBox1.Text = "Chiến lược gửi gói";
             // 
             // radioButton3
             // 
@@ -252,7 +252,7 @@ public class NetSet : Form
             this.radioButton3.Size = new System.Drawing.Size(71, 16);
             this.radioButton3.TabIndex = 2;
             this.radioButton3.TabStop = true;
-            this.radioButton3.Text = "直接策略";
+            this.radioButton3.Text = "Chiến lược trực tiếp";
             this.radioButton3.UseVisualStyleBackColor = true;
             this.radioButton3.MouseClick += new System.Windows.Forms.MouseEventHandler(this.radioButton3_MouseClick);
             // 
@@ -264,7 +264,7 @@ public class NetSet : Form
             this.radioButton2.Size = new System.Drawing.Size(71, 16);
             this.radioButton2.TabIndex = 1;
             this.radioButton2.TabStop = true;
-            this.radioButton2.Text = "安全策略";
+            this.radioButton2.Text = "Chiến lược an toàn";
             this.radioButton2.UseVisualStyleBackColor = true;
             this.radioButton2.MouseClick += new System.Windows.Forms.MouseEventHandler(this.radioButton2_MouseClick);
             // 
@@ -276,7 +276,7 @@ public class NetSet : Form
             this.radioButton1.Size = new System.Drawing.Size(71, 16);
             this.radioButton1.TabIndex = 0;
             this.radioButton1.TabStop = true;
-            this.radioButton1.Text = "打包策略";
+            this.radioButton1.Text = "Chiến lược đóng gói";
             this.radioButton1.UseVisualStyleBackColor = true;
             this.radioButton1.MouseClick += new System.Windows.Forms.MouseEventHandler(this.radioButton1_MouseClick);
             // 
@@ -286,7 +286,7 @@ public class NetSet : Form
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(75, 23);
             this.button1.TabIndex = 38;
-            this.button1.Text = "应用";
+            this.button1.Text = "Áp dụng";
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
@@ -333,7 +333,7 @@ public class NetSet : Form
             this.groupBox2.Size = new System.Drawing.Size(585, 175);
             this.groupBox2.TabIndex = 41;
             this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "其他设置";
+            this.groupBox2.Text = "Thiết lập khác";
             // 
             // NetSet
             // 
@@ -345,7 +345,7 @@ public class NetSet : Form
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "NetSet";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "网络设置";
+            this.Text = "Thiết lập mạng";
             this.Load += new System.EventHandler(this.NetSet_Load);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
@@ -411,7 +411,7 @@ public class NetSet : Form
 			Server.FreeSocketObjHold = uint.Parse(textBox9.Text);
 			Server.FreeBufferObjPool = uint.Parse(textBox8.Text);
 			Server.FreeBufferObjHold = uint.Parse(textBox7.Text);
-			int num = (int)MessageBox.Show("设置成功。");
+			int num = (int)MessageBox.Show("Thiết lập thành công.");
 		}
 		catch
 		{

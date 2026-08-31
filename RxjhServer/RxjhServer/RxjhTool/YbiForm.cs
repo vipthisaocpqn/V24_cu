@@ -996,7 +996,7 @@ public class YbiForm : Form
 		{
 			if (listBox1.Items.Count == 0)
 			{
-				MessageBox.Show("请先打开Ybi.cfg文件!", "提示");
+				MessageBox.Show("请先打开Ybi.cfg文件!", "Thông báo");
 				return;
 			}
 			using (FileStream fileStream = new FileStream("YBi.cfg.bak", FileMode.Open, FileAccess.Read, FileShare.Read))
@@ -1044,7 +1044,7 @@ public class YbiForm : Form
 		}
 		catch (Exception ex)
 		{
-			MessageBox.Show(ex.ToString(), "错误");
+			MessageBox.Show(ex.ToString(), "Lỗi");
 		}
 	}
 
@@ -1064,11 +1064,11 @@ public class YbiForm : Form
 					fileStream.Write(BitConverter.GetBytes(YbiDecrypt(BitConverter.ToUInt32(array, 0), 1)), 0, 4);
 				}
 			}
-			MessageBox.Show("完成,新的文件为'YBiNew.cfg'", "提示");
+			MessageBox.Show("完成,新的文件为'YBiNew.cfg'", "Thông báo");
 		}
 		catch (Exception ex)
 		{
-			MessageBox.Show(ex.ToString(), "错误");
+			MessageBox.Show(ex.ToString(), "Lỗi");
 		}
 	}
 
@@ -1164,22 +1164,22 @@ public class YbiForm : Form
 	{
 		if (listBox1.Items.Count == 0)
 		{
-			MessageBox.Show("请先打开Ybi.cfg文件!", "提示");
+			MessageBox.Show("请先打开Ybi.cfg文件!", "Thông báo");
 			return;
 		}
 		if (textBox1.Text.Length == 0)
 		{
-			MessageBox.Show("请先选择要修改的物品!", "提示");
+			MessageBox.Show("请先选择要Sửa的物品!", "Thông báo");
 			return;
 		}
 		if (textBox14.Text.Length > 120)
 		{
-			MessageBox.Show("装备说明不能超过120个文字!");
+			MessageBox.Show("Mô tả trang bị không quá 120 ký tự!");
 			return;
 		}
 		if (textBox3.Text.Length > 15)
 		{
-			MessageBox.Show("装备名称不能超过15个文字!");
+			MessageBox.Show("Tên trang bị không quá 15 ký tự!");
 			return;
 		}
 		YbiClass ybiClass = getitem(int.Parse(textBox1.Text));
@@ -1204,11 +1204,11 @@ public class YbiForm : Form
 			ybiClass.FLD_EL = int.Parse(textBox24.Text);
 			ybiClass.FLD_WXJD = int.Parse(textBox25.Text);
 			ybiClass.FLD_WX = int.Parse(textBox26.Text);
-			MessageBox.Show("修改成功!");
+			MessageBox.Show("Sửa成功!");
 		}
 		else
 		{
-			MessageBox.Show("查找物品出错!");
+			MessageBox.Show("Tìm kiếm物品出错!");
 		}
 	}
 
@@ -1218,7 +1218,7 @@ public class YbiForm : Form
 		{
 			if (listBox1.Items.Count == 0)
 			{
-				MessageBox.Show("请先打开Ybi.cfg文件!", "提示");
+				MessageBox.Show("请先打开Ybi.cfg文件!", "Thông báo");
 				return;
 			}
 			int fLD_MAGIC = 0;
@@ -1383,11 +1383,11 @@ public class YbiForm : Form
 					dBToDataTable.Dispose();
 				}
 			}
-			MessageBox.Show("完成,共增加新物品" + num, "提示");
+			MessageBox.Show("完成,共Thêm新物品" + num, "Thông báo");
 		}
 		catch (Exception ex)
 		{
-			MessageBox.Show(ex.ToString(), "错误");
+			MessageBox.Show(ex.ToString(), "Lỗi");
 		}
 	}
 
@@ -1395,12 +1395,12 @@ public class YbiForm : Form
 	{
 		if (listBox1.Items.Count == 0)
 		{
-			MessageBox.Show("请先打开Ybi.cfg文件!", "提示");
+			MessageBox.Show("请先打开Ybi.cfg文件!", "Thông báo");
 			return;
 		}
 		if (textBox15.Text.Length == 0)
 		{
-			MessageBox.Show("请先输入要查询的内容!", "提示");
+			MessageBox.Show("请先输入要Tra cứu的内容!", "Thông báo");
 			return;
 		}
 		if (radioButton1.Checked)
@@ -1441,13 +1441,13 @@ public class YbiForm : Form
 				}
 				else
 				{
-					MessageBox.Show("无此物品,请检查PID是否正确！", "提示");
+					MessageBox.Show("无此物品,Vui lòng kiểm tra PID！", "Thông báo");
 				}
 				return;
 			}
 			catch (Exception ex)
 			{
-				MessageBox.Show(ex.ToString(), "错误");
+				MessageBox.Show(ex.ToString(), "Lỗi");
 				return;
 			}
 		}
@@ -1481,17 +1481,17 @@ public class YbiForm : Form
 				}
 				else
 				{
-					MessageBox.Show("无此物品,请检查物品名是否正确！", "提示");
+					MessageBox.Show("无此物品,Vui lòng kiểm tra tên vật phẩm！", "Thông báo");
 				}
 				return;
 			}
 			catch (Exception ex2)
 			{
-				MessageBox.Show(ex2.ToString(), "错误");
+				MessageBox.Show(ex2.ToString(), "Lỗi");
 				return;
 			}
 		}
-		MessageBox.Show("请选择查询的类型", "提示");
+		MessageBox.Show("请选择Tra cứu的类型", "Thông báo");
 	}
 
 	private void comboBox1_SelectedValueChanged(object sender, EventArgs e)

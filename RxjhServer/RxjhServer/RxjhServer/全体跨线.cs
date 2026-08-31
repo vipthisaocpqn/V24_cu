@@ -53,7 +53,7 @@ public class 全体跨线 : Form
 		}
 		catch
 		{
-			MessageBox.Show("换线过程中有错误请重新运行换线");
+			MessageBox.Show("换线过程中有Lỗi请重新运行换线");
 		}
 	}
 
