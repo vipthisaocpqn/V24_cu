@@ -7433,3 +7433,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize full-packet framing locals across normal and fallback send paths.
 - Audit special offsets, marker values, lengths, native send, overloads and packet order.
+
+## Batch 2026-08-31: GS offline-session disposal diagnostics
+
+- Normalize offline-session disposal diagnostic locals.
+- Audit cleanup order, world registration, logout flow and diagnostic step values.

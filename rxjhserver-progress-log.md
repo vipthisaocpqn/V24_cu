@@ -3397,6 +3397,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 2026-08-31: normalized GS `NetState` receive-frame parser locals to English names; marker bytes, offsets, lengths, encryption, logging and dispatch preserved; paired GS/LS Debug|x86 builds passed with existing warnings.
 2026-08-31: normalized GS `NetState` multi/single packet send locals to `payloadLength`, `payloadPacket` and `framedPacket`; markers, offsets, lengths, encryption mode and send order preserved; paired builds passed.
 2026-08-31: normalized GS `NetState.Send`/`SendFullPakct` full-framing locals and parameters; special offsets, marker values, fallback lengths, native send and packet order preserved; paired builds passed.
+2026-08-31: renamed GS offline-session disposal diagnostics to `connectionNumber`, `disposeStep` and `connectionText`; cleanup order, logout flow, world registration and diagnostic values preserved; paired builds passed.
 
 ### 2026-08-31 - GS RecheckUserLogins normalization
 

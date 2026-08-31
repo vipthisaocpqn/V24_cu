@@ -623,11 +623,11 @@ public class NetState : IDisposable
 	{
 		try
 		{
-			int num = CInfo.ConnId.ToInt32();
+			int connectionNumber = CInfo.ConnId.ToInt32();
 			int worldId = CInfo.WorldId;
-			int num2 = 1;
-			string text = ToString();
-			num2 = 2;
+			int disposeStep = 1;
+			string connectionText = ToString();
+			disposeStep = 2;
 			IsOfflineTraining = false;
 			IsBot = false;
 			IsCloudTraining = false;
@@ -637,49 +637,49 @@ public class NetState : IDisposable
 				m_Buffer.Dispose();
 				m_Buffer = null;
 			}
-			num2 = 3;
+			disposeStep = 3;
 			if (automaticDisconnectTimer != null)
 			{
-				num2 = 4;
+				disposeStep = 4;
 				automaticDisconnectTimer.Enabled = false;
-				num2 = 5;
+				disposeStep = 5;
 				automaticDisconnectTimer.Close();
-				num2 = 6;
+				disposeStep = 6;
 				automaticDisconnectTimer.Dispose();
-				num2 = 7;
+				disposeStep = 7;
 				automaticDisconnectTimer = null;
-				num2 = 8;
+				disposeStep = 8;
 			}
 			NotifyLoginServerLogout();
-			num2 = 9;
+			disposeStep = 9;
 			if (Player != null)
 			{
-				num2 = 10;
+				disposeStep = 10;
 				Player.Logout(World.IDMayChu + "线退出2");
-				num2 = 11;
+				disposeStep = 11;
 				Player.Dispose();
-				num2 = 12;
+				disposeStep = 12;
 			}
-			num2 = 13;
+			disposeStep = 13;
 			if (World.allConnectedChars.TryGetValue(CInfo.WorldId, out var value))
 			{
-				num2 = 14;
+				disposeStep = 14;
 				World.allConnectedChars.TryRemove(CInfo.WorldId, out value);
-				num2 = 15;
+				disposeStep = 15;
 			}
 			Player = null;
-			num2 = 16;
-			num2 = 17;
+			disposeStep = 16;
+			disposeStep = 17;
 			if (World.list.TryGetValue(CInfo.WorldId, out var value2))
 			{
-				num2 = 18;
+				disposeStep = 18;
 				World.list[CInfo.WorldId] = null;
 			}
-			num2 = 19;
+			disposeStep = 19;
 			RemoveWorldRegistration();
-			num2 = 20;
+			disposeStep = 20;
 			value2 = null;
-			Form1.WriteLine(3, "退出挂机连接ID[" + num + "]人物全服ID[" + worldId + "] IP地址[" + text + "] ExceStep:" + num2);
+			Form1.WriteLine(3, "退出挂机连接ID[" + connectionNumber + "]人物全服ID[" + worldId + "] IP地址[" + connectionText + "] ExceStep:" + disposeStep);
 		}
 		catch (Exception ex)
 		{

@@ -769,3 +769,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Normalized GS `NetState.Send` and `SendFullPakct` framing locals and parameters to English business names.
 - Preserved special offsets, marker values, fallback lengths, native send and packet order.
+
+# Batch 2026-08-31: GS offline-session disposal diagnostics
+
+- Renamed offline disposal diagnostics to `connectionNumber`, `disposeStep` and `connectionText`.
+- Preserved disposal ordering, world cleanup, logout command flow and diagnostic values.
