@@ -3389,6 +3389,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 
 - Chuẩn hóa tên tham số/biến trung gian trong luồng quest drop, death và reward.
 - Giữ nguyên public methods, wrapper Chinese, overload, packet path và tính toán nghiệp vụ.
+
+## Batch 2026-08-31: GS NPC attribute backing state
+
+- Chuẩn hóa 20 private backing fields trong `NpcClass`.
+- Giữ nguyên public `Max_xxjh_HP`, `FLD_SFYJ`, tọa độ và property DB-facing sau compiler audit.
+- GS và LoginServer `Debug|x86` build thành công.
 - Audit và build GS/LoginServer thành công.
 
 ## Batch 2026-08-31: GS drop model and LoginServer BBD listener state

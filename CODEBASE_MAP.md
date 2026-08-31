@@ -1202,6 +1202,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Normalized internal parameter/local names in the `NpcClass` death-drop and reward flow.
 - Preserved public methods, Chinese wrappers, overloads, packet paths and gameplay calculations.
 
+# Batch 2026-08-31: GS NPC attribute backing state
+
+- Renamed 20 private NPC attribute backing fields in `NpcClass`.
+- Preserved public `Max_xxjh_HP`, `FLD_SFYJ`, coordinate and DB-facing property names after caller audit.
+
 # Batch 2026-08-31: GS drop API parameter normalization
 
 - Normalized abbreviated internal parameters in `DropClass` methods to English semantic names.

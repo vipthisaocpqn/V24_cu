@@ -35,59 +35,59 @@ public class NpcClass : IDisposable
 
 	private 灵兽类 beastCompanionValue;
 
-	private float _FLD_FACE1;
+	private float faceDirectionValue1;
 
-	private float _FLD_FACE2;
+	private float faceDirectionValue2;
 
 	private int isNpcValue;
 
 	private string nameValue;
 
-	private int _FLD_INDEX;
+	private int npcIndexValue;
 
-	private int _FLD_PID;
+	private int npcTemplateIdValue;
 
-	private double _FLD_AT;
+	private double attackValue;
 
-	private double _FLD_JSAT;
+	private double secondaryAttackValue;
 
-	private float _xxjh_X;
+	private float positionXValue;
 
-	private float _xxjh_Y;
+	private float positionYValue;
 
-	private float _xxjh_Z;
+	private float positionZValue;
 
-	private float _xxjh_cs_X;
+	private float spawnXValue;
 
-	private float _xxjh_cs_Y;
+	private float spawnYValue;
 
-	private float _xxjh_cs_Z;
+	private float spawnZValue;
 
-	private int _xxjh_Map;
+	private int mapIdValue;
 
-	private int _xxjh_Exp;
+	private int experienceValue;
 
-	private int _Max_xxjh_HP;
+	private int maximumHealthValue;
 
-	private int _xxjh_HP;
+	private int healthValue;
 
 	private int yanwangBlastDamageValue;
 
 	private int levelValue;
 
-	private double _FLD_DF;
+	private double defenseValue;
 
-	private double _FLD_JSDF;
+	private double secondaryDefenseValue;
 
-	private int _FLD_AUTO;
+	private int autoAttackValue;
 
-	private int _FLD_BOSS;
+	private int bossFlagValue;
 
-	private int _SFYJ;
+	private int rebirthTierValue;
 
-	private int _FLD_NEWTIME;
+	private int revivalIntervalValue;
 
-	private bool _NPC死亡;
+	private bool npcDeathValue;
 
 	private bool oneTimeMonsterValue;
 
@@ -178,11 +178,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _FLD_FACE1;
+			return faceDirectionValue1;
 		}
 		set
 		{
-			_FLD_FACE1 = value;
+			faceDirectionValue1 = value;
 		}
 	}
 
@@ -190,11 +190,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _FLD_FACE2;
+			return faceDirectionValue2;
 		}
 		set
 		{
-			_FLD_FACE2 = value;
+			faceDirectionValue2 = value;
 		}
 	}
 
@@ -226,11 +226,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _FLD_INDEX;
+			return npcIndexValue;
 		}
 		set
 		{
-			_FLD_INDEX = value;
+			npcIndexValue = value;
 		}
 	}
 
@@ -238,11 +238,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _FLD_PID;
+			return npcTemplateIdValue;
 		}
 		set
 		{
-			_FLD_PID = value;
+			npcTemplateIdValue = value;
 		}
 	}
 
@@ -250,11 +250,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _FLD_AT;
+			return attackValue;
 		}
 		set
 		{
-			_FLD_AT = value;
+			attackValue = value;
 		}
 	}
 
@@ -262,11 +262,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _xxjh_X;
+			return positionXValue;
 		}
 		set
 		{
-			_xxjh_X = value;
+			positionXValue = value;
 		}
 	}
 
@@ -274,11 +274,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _xxjh_Y;
+			return positionYValue;
 		}
 		set
 		{
-			_xxjh_Y = value;
+			positionYValue = value;
 		}
 	}
 
@@ -286,11 +286,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _xxjh_Z;
+			return positionZValue;
 		}
 		set
 		{
-			_xxjh_Z = value;
+			positionZValue = value;
 		}
 	}
 
@@ -298,11 +298,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _xxjh_cs_X;
+			return spawnXValue;
 		}
 		set
 		{
-			_xxjh_cs_X = value;
+			spawnXValue = value;
 		}
 	}
 
@@ -310,11 +310,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _xxjh_cs_Y;
+			return spawnYValue;
 		}
 		set
 		{
-			_xxjh_cs_Y = value;
+			spawnYValue = value;
 		}
 	}
 
@@ -322,11 +322,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _xxjh_cs_Z;
+			return spawnZValue;
 		}
 		set
 		{
-			_xxjh_cs_Z = value;
+			spawnZValue = value;
 		}
 	}
 
@@ -334,11 +334,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _xxjh_Map;
+			return mapIdValue;
 		}
 		set
 		{
-			_xxjh_Map = value;
+			mapIdValue = value;
 		}
 	}
 
@@ -346,11 +346,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _xxjh_Exp;
+			return experienceValue;
 		}
 		set
 		{
-			_xxjh_Exp = value;
+			experienceValue = value;
 		}
 	}
 
@@ -358,11 +358,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _Max_xxjh_HP;
+			return maximumHealthValue;
 		}
 		set
 		{
-			_Max_xxjh_HP = value;
+			maximumHealthValue = value;
 		}
 	}
 
@@ -370,11 +370,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _xxjh_HP;
+			return healthValue;
 		}
 		set
 		{
-			_xxjh_HP = value;
+			healthValue = value;
 		}
 	}
 
@@ -406,11 +406,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _FLD_DF;
+			return defenseValue;
 		}
 		set
 		{
-			_FLD_DF = value;
+			defenseValue = value;
 		}
 	}
 
@@ -418,11 +418,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _FLD_JSAT;
+			return secondaryAttackValue;
 		}
 		set
 		{
-			_FLD_JSAT = value;
+			secondaryAttackValue = value;
 		}
 	}
 
@@ -430,11 +430,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _FLD_JSDF;
+			return secondaryDefenseValue;
 		}
 		set
 		{
-			_FLD_JSDF = value;
+			secondaryDefenseValue = value;
 		}
 	}
 
@@ -442,11 +442,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _FLD_AUTO;
+			return autoAttackValue;
 		}
 		set
 		{
-			_FLD_AUTO = value;
+			autoAttackValue = value;
 		}
 	}
 
@@ -454,11 +454,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _FLD_BOSS;
+			return bossFlagValue;
 		}
 		set
 		{
-			_FLD_BOSS = value;
+			bossFlagValue = value;
 		}
 	}
 
@@ -466,11 +466,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _SFYJ;
+			return rebirthTierValue;
 		}
 		set
 		{
-			_SFYJ = value;
+			rebirthTierValue = value;
 		}
 	}
 
@@ -478,11 +478,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _FLD_NEWTIME;
+			return revivalIntervalValue;
 		}
 		set
 		{
-			_FLD_NEWTIME = value;
+			revivalIntervalValue = value;
 		}
 	}
 
@@ -490,11 +490,11 @@ public class NpcClass : IDisposable
 	{
 		get
 		{
-			return _NPC死亡;
+			return npcDeathValue;
 		}
 		set
 		{
-			_NPC死亡 = value;
+			npcDeathValue = value;
 		}
 	}
 
@@ -1840,7 +1840,7 @@ public class NpcClass : IDisposable
 			int num = 0;
 			foreach (NpcClass value in player.NpcList.Values)
 			{
-				if (!value.NPC死亡 && value.IsNpc == 0 && 查找范围Npc(25, value) && value._FLD_INDEX != _FLD_INDEX)
+				if (!value.NPC死亡 && value.IsNpc == 0 && 查找范围Npc(25, value) && value.npcIndexValue != npcIndexValue)
 				{
 					list.Add(value);
 					if (num >= targetCount)
