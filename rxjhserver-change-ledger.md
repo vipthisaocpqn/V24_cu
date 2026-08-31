@@ -3590,6 +3590,7 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 - 2026-08-31: reward/ranking/crafting batch corrected typo identifiers with one-way compatibility aliases and migrated callers; DB, packet and LS contracts unchanged. Paired builds passed.
 - 2026-08-31: renamed two typoed crafting/alchemy ingredient types to English canonical names, retained compatibility aliases and migrated callers; JSON/DB/packet contracts unchanged. Paired builds passed.
 - 2026-08-31: canonicalized five typoed reward/recipe types and migrated GS declarations/loaders; legacy aliases preserved and DB/JSON/packet contracts unchanged. Paired builds passed.
+- 2026-08-31: removed remaining internal reward/recipe typo references and retained only compatibility aliases; protected DB/JSON/packet/LS contracts unchanged. Paired builds passed.
 - 2026-08-31: migrated mapped GS routing/mail callers to English canonical properties; preserved wrappers, command strings, packet layout and DB fields. Paired builds passed.
 - 2026-08-31: added 21 English canonical properties for GS server routing, personal mail and ground-item models; existing data fields and protected LS/GS contracts unchanged. Paired builds passed.
 - 2026-08-31: `HcItimesClass` composition-item batch canonicalized 18 properties with one-way compatibility wrappers; backing fields, bytes, SQL/schema, protocol and Lua unchanged. Paired builds passed.

@@ -168,9 +168,9 @@ public class CumulativeRechargeRewardTier
 
 	public static string GetTitleName(int minimumxecharge)
 	{
-		foreach (CumulativexechargexewardTier value in World.累计充值称号.Values)
+		foreach (CumulativeRechargeRewardTier value in World.累计充值称号.Values)
 		{
-			if (value.Minimumxecharge == minimumxecharge)
+			if (value.MinimumRecharge == minimumxecharge)
 			{
 				return value.CustomPrefix;
 			}

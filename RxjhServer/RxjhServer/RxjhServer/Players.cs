@@ -1593,7 +1593,7 @@ MoveCharacter(415f, 1528f, 15f, 101);
 	{
 		try
 		{
-			foreach (BotLevelxewardTier value in World.假人等级奖励.Values)
+			foreach (BotLevelRewardTier value in World.假人等级奖励.Values)
 			{
 				if (base.Player_Level != value.Level)
 				{
@@ -1719,7 +1719,7 @@ MoveCharacter(415f, 1528f, 15f, 101);
 	{
 		try
 		{
-			foreach (ArenaPointxewardTier value in World.比武泡点奖励.Values)
+			foreach (ArenaPointRewardTier value in World.比武泡点奖励.Values)
 			{
 				if (i != value.Ranking)
 				{
@@ -1781,7 +1781,7 @@ MoveCharacter(415f, 1528f, 15f, 101);
 	{
 		try
 		{
-			foreach (BattlexoyalexewardTier value in World.大乱斗奖励.Values)
+			foreach (BattleRoyaleRewardTier value in World.大乱斗奖励.Values)
 			{
 				if (i != value.Ranking)
 				{
@@ -10510,7 +10510,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					Random random = new Random(DateTime.Now.Millisecond);
 					int num2 = random.Next(1, 10000);
 					base.HoiPhucTheLuc -= value.xequiredVitalEnergy;
-					if (num2 < value.Successxate + (base.FLD_CapDoCheTao - value.CraftLevel) * 500)
+					if (num2 < value.SuccessRate + (base.FLD_CapDoCheTao - value.CraftLevel) * 500)
 					{
 						flag = true;
 						switch (base.FLD_LoaiCheTao)
@@ -29686,7 +29686,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	private int 得到充值礼包(int 档次)
 	{
 		int result = 0;
-		foreach (CumulativexechargexewardTier value in World.累计充值称号.Values)
+		foreach (CumulativeRechargeRewardTier value in World.累计充值称号.Values)
 		{
 			if (value.Tier == 档次)
 			{
@@ -29699,7 +29699,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	private int 累计充值最小(int 档次)
 	{
 		int result = 0;
-		foreach (CumulativexechargexewardTier value in World.累计充值称号.Values)
+		foreach (CumulativeRechargeRewardTier value in World.累计充值称号.Values)
 		{
 			if (value.Tier == 档次)
 			{
@@ -29712,7 +29712,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	private int 累计充值最大(int 档次)
 	{
 		int result = 0;
-		foreach (CumulativexechargexewardTier value in World.累计充值称号.Values)
+		foreach (CumulativeRechargeRewardTier value in World.累计充值称号.Values)
 		{
 			if (value.Tier == 档次)
 			{
@@ -30280,7 +30280,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				if (num != 0)
 				{
 					base.NapTichLuy += num;
-					SendSystemMessage("你已经成功兑换" + CumulativexechargexewardTier.GetTitleName(num) + "称号！", 10, "系统提示");
+					SendSystemMessage("你已经成功兑换" + CumulativeRechargeRewardTier.GetTitleName(num) + "称号！", 10, "系统提示");
 				}
 				string sqlCommand2 = "update 兑换记录 set 玩家名字='" + base.UserName + "',IP地址='" + base.lastloginip + "' ,是否使用=1 ,时间='" + DateTime.Now.ToString() + "' where FLD_CDK=@cdk";
 				DBA.ExeSqlCommand(sqlCommand2, new SqlParameter[1]
@@ -40090,7 +40090,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	{
 		try
 		{
-			foreach (CumulativexechargexewardTier value in World.累计充值称号.Values)
+			foreach (CumulativeRechargeRewardTier value in World.累计充值称号.Values)
 			{
 				if (base.NapTichLuy < value.MinimumRecharge || base.NapTichLuy >= value.MaximumRecharge)
 				{

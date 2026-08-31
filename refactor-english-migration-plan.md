@@ -6913,6 +6913,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Preserved DB columns, packet offsets/lengths/payloads and all Chinese compatibility properties.
 - Verification: paired GS/LS `Debug|x86` builds passed with caller, overload and protected-surface audits.
 
+## Follow-up 2026-08-31: reward/recipe residue caller migration
+
+- Removed remaining internal GS references to the typoed reward/recipe names while preserving aliases for legacy callers.
+- Preserved DB/JSON keys, formulas, packet behavior and LS contracts; paired builds passed.
+
 ## Batch 2026-08-31: GS reward/recipe type canonicalization
 
 - Promoted five typoed reward/recipe model types to correct English canonical names and migrated declarations and loaders.

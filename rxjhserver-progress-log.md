@@ -3418,6 +3418,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - 2026-08-31: canonicalized reward/ranking/crafting identifiers and migrated traced GS callers; DB columns, formulas and packet layout preserved. GS/LS Debug|x86 passed.
 - 2026-08-31: canonicalized crafting/alchemy required-item types and migrated traced recipe, gameplay and JSON callers; legacy type aliases retained. GS/LS Debug|x86 passed.
 - 2026-08-31: canonicalized five typoed GS reward/recipe types across declarations, dictionaries and loaders; legacy aliases retained. GS/LS Debug|x86 passed.
+- 2026-08-31: migrated remaining traced reward/recipe callers to English canonical types/properties; legacy aliases are compatibility-only. GS/LS Debug|x86 passed.
 - 2026-08-31: migrated traced GS server-switch and personal-mail callers to English canonical properties; command strings, packet offsets and DB fields preserved. GS/LS Debug|x86 passed.
 - 2026-08-31: routing/mail/ground-item batch added 21 English canonical model properties; legacy properties and packet/DB contracts preserved. GS/LS Debug|x86 passed.
 - 2026-08-31: `HcItimesClass` composition-item batch canonicalized 18 properties to English and retained marked Chinese compatibility wrappers; byte serialization and protected contracts unchanged. GS/LS `Debug|x86` passed.

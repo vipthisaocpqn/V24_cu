@@ -219,6 +219,12 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - LoginServer has no matching item-state contract, so no artificial LS API was introduced; cross-project audit confirmed the change is GS-local and does not alter the LS-GS boundary.
 - Verification: compiler, wrapper direction, collision and protected-surface audits passed; paired GS/LS `Debug|x86` builds passed.
 
+# Follow-up 2026-08-31: reward/recipe residue caller migration
+
+- Migrated remaining GS reward/recipe callers from legacy typo types/properties to `BattleRoyaleRewardTier`, `ArenaPointRewardTier`, `BotLevelRewardTier`, `CumulativeRechargeRewardTier` and `SuccessRate`/`MinimumRecharge`.
+- Legacy aliases remain only for compatibility; SQL columns, reward behavior, packet data and LoginServer boundaries are unchanged.
+- Verification: residue, caller/type, wrapper direction, collision and paired-build audits passed.
+
 # Batch 2026-08-31: GS reward/recipe type canonicalization
 
 - Canonicalized five typoed GS reward/recipe types in declarations, dictionaries, initializers and loaders: battle royale, arena, bot-level, cumulative recharge and alchemy recipe models.

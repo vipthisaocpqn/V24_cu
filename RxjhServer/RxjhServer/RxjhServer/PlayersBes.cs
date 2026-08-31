@@ -15518,7 +15518,7 @@ public class PlayersBes : 气功属性
 					if (CoHayKhongNguoiGia == 1)
 					{
 						num = 2;
-						foreach (BotLevelxewardTier value in World.假人等级奖励.Values)
+						foreach (BotLevelRewardTier value in World.假人等级奖励.Values)
 						{
 							if (Player_Level == value.Level)
 							{
