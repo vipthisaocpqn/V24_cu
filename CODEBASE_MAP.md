@@ -1140,3 +1140,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed 11 private reward backing fields to descriptive English names.
 - Preserved public properties, legacy typo compatibility wrappers and database field semantics.
+
+# Batch 2026-08-31: GS level reward backing fields
+
+- Renamed 14 private backing fields across bot-level and level reward models.
+- Preserved public properties, legacy class wrappers and reward/database semantics.

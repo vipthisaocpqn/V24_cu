@@ -3776,3 +3776,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: renamed LoginServer SevConnClass session backing fields; preserved properties, wrappers and hand-off values; paired build pending.
 2026-08-31: renamed GS arena/battle-royale reward backing fields; preserved properties, legacy wrappers and reward mapping; paired build pending.
 2026-08-31: renamed GS cumulative-recharge reward backing fields; preserved thresholds, properties, wrappers and database mapping; paired build pending.
+2026-08-31: renamed GS bot-level/level reward backing fields; preserved properties, legacy type wrapper and reward mapping; paired build pending.

@@ -3,29 +3,29 @@ namespace xxjhServer;
 // Maps level reward rows while preserving the original SQL table and column names.
 public class LevelxewardTier
 {
-	private int _level;
+	private int levelValue;
 
-	private int _tier;
+	private int tierValue;
 
-	private int _martialHonor;
+	private int martialHonorValue;
 
-	private int _ingot;
+	private int ingotValue;
 
-	private string _money;
+	private string moneyValue;
 
-	private int _equipmentSetId;
+	private int equipmentSetIdValue;
 
-	private string _singleItem;
+	private string singleItemValue;
 
 	public int Level
 	{
 		get
 		{
-			return _level;
+			return levelValue;
 		}
 		set
 		{
-			_level = value;
+			levelValue = value;
 		}
 	}
 
@@ -33,11 +33,11 @@ public class LevelxewardTier
 	{
 		get
 		{
-			return _martialHonor;
+			return martialHonorValue;
 		}
 		set
 		{
-			_martialHonor = value;
+			martialHonorValue = value;
 		}
 	}
 
@@ -45,11 +45,11 @@ public class LevelxewardTier
 	{
 		get
 		{
-			return _ingot;
+			return ingotValue;
 		}
 		set
 		{
-			_ingot = value;
+			ingotValue = value;
 		}
 	}
 
@@ -57,11 +57,11 @@ public class LevelxewardTier
 	{
 		get
 		{
-			return _money;
+			return moneyValue;
 		}
 		set
 		{
-			_money = value;
+			moneyValue = value;
 		}
 	}
 
@@ -69,11 +69,11 @@ public class LevelxewardTier
 	{
 		get
 		{
-			return _equipmentSetId;
+			return equipmentSetIdValue;
 		}
 		set
 		{
-			_equipmentSetId = value;
+			equipmentSetIdValue = value;
 		}
 	}
 
@@ -81,11 +81,11 @@ public class LevelxewardTier
 	{
 		get
 		{
-			return _singleItem;
+			return singleItemValue;
 		}
 		set
 		{
-			_singleItem = value;
+			singleItemValue = value;
 		}
 	}
 
@@ -93,11 +93,11 @@ public class LevelxewardTier
 	{
 		get
 		{
-			return _tier;
+			return tierValue;
 		}
 		set
 		{
-			_tier = value;
+			tierValue = value;
 		}
 	}
 }

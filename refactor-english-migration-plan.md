@@ -7585,6 +7585,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Scope: private backing fields in `CumulativeRechargeRewardTier`.
 - Protected: reward thresholds, public property names, legacy wrappers and SQL/database mapping.
 
+## Batch 2026-08-31: GS level reward backing fields
+
+- Scope: private backing fields in `BotLevelRewardTier` and `LevelxewardTier`.
+- Protected: public property names, legacy type wrapper and reward data mapping.
+
 ## Batch 2026-08-31: LoginServer inter-server session backing state
 
 - Scope: private backing fields in `SevConnClass`.

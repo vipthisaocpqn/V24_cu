@@ -3386,6 +3386,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - GS và LoginServer `Debug|x86` build thành công.
 2026-08-31: renamed GS arena/battle-royale reward backing fields; public properties, legacy wrappers and reward mapping unchanged; paired build pending.
 2026-08-31: renamed GS cumulative-recharge reward backing fields; thresholds, properties, wrappers and database mapping unchanged; paired build pending.
+2026-08-31: renamed GS bot-level/level reward backing fields; properties, legacy type wrapper and reward mapping unchanged; paired build pending.
 2026-08-31: renamed LoginServer SevConnClass session backing fields; public properties, wrappers and hand-off values unchanged; paired build pending.
 2026-08-31: renamed LoginServer AT attack worker locals across physical/magic handlers; delegate/protocol offsets and payload length unchanged; paired build pending.
 2026-08-31: renamed LoginServer AT frame parser locals; markers, lengths, offsets and payload bytes unchanged; paired build pending.
