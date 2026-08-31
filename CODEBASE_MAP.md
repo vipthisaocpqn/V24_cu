@@ -910,3 +910,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed private listener lifecycle field `m_Disposed` to `isDisposed`.
 - Audited constructor, Stop and Dispose references; preserved native listener lifecycle and socket behavior.
 - No public API, protocol payload, opcode, SQL or Lua surface changed.
+
+# Batch 2026-08-31: LoginServer message model backing fields
+
+- Renamed private backing fields in `LionRoarEntry` and `TxtClass` to English names.
+- Preserved public property names, Chinese compatibility type/property wrappers, serialization shape and message routing data.

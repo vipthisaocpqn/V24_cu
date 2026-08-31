@@ -7574,3 +7574,9 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Chuẩn hóa private lifecycle field `m_Disposed` thành `isDisposed`.
 - Audit constructor/Stop/Dispose, recursion, collision và protected surfaces; không đổi hành vi listener.
 - GS và LoginServer `Debug|x86` build thành công.
+
+## Batch 2026-08-31: LoginServer message model backing fields
+
+- Chuẩn hóa các private backing fields của `LionRoarEntry` và `TxtClass` sang English.
+- Giữ nguyên property public, Chinese compatibility wrapper, dữ liệu message và serialization shape.
+- Audit collision/reference và build GS + LoginServer `Debug|x86` đều thành công.

@@ -3,20 +3,20 @@ namespace loginServer
 	// Nghiệp vụ: lưu một thông báo shout được LoginServer định tuyến tới các GS.
 	public class LionRoarEntry
 	{
-		private int m_FLD_INDEX;
+		private int fieldIndex;
 
-		private string m_UserName;
+		private string userName;
 
-		private int m_TxtId;
+		private int textId;
 
-		private string m_txt;
+		private string messageText;
 
-		private string m_UserClientIP;
+		private string userClientIp;
 
 		// Mã line dùng để định tuyến thông báo tới đúng server game.
 		private int lineId;
 
-		private int m_Map;
+		private int mapId;
 
 		public int m_样式;
 
@@ -24,11 +24,11 @@ namespace loginServer
 		{
 			get
 			{
-				return m_FLD_INDEX;
+				return fieldIndex;
 			}
 			set
 			{
-				m_FLD_INDEX = value;
+				fieldIndex = value;
 			}
 		}
 
@@ -36,11 +36,11 @@ namespace loginServer
 		{
 			get
 			{
-				return m_UserName;
+				return userName;
 			}
 			set
 			{
-				m_UserName = value;
+				userName = value;
 			}
 		}
 
@@ -48,11 +48,11 @@ namespace loginServer
 		{
 			get
 			{
-				return m_TxtId;
+				return textId;
 			}
 			set
 			{
-				m_TxtId = value;
+				textId = value;
 			}
 		}
 
@@ -60,11 +60,11 @@ namespace loginServer
 		{
 			get
 			{
-				return m_txt;
+				return messageText;
 			}
 			set
 			{
-				m_txt = value;
+				messageText = value;
 			}
 		}
 
@@ -72,11 +72,11 @@ namespace loginServer
 		{
 			get
 			{
-				return m_UserClientIP;
+				return userClientIp;
 			}
 			set
 			{
-				m_UserClientIP = value;
+				userClientIp = value;
 			}
 		}
 
@@ -110,11 +110,11 @@ namespace loginServer
 		{
 			get
 			{
-				return m_Map;
+				return mapId;
 			}
 			set
 			{
-				m_Map = value;
+				mapId = value;
 			}
 		}
 	}

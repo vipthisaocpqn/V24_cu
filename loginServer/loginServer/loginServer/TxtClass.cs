@@ -2,19 +2,19 @@ namespace loginServer
 {
 	public class TxtClass
 	{
-		private int m_type;
+		private int messageType;
 
-		private string m_txt;
+		private string messageText;
 
 		public int type
 		{
 			get
 			{
-				return m_type;
+				return messageType;
 			}
 			set
 			{
-				m_type = value;
+				messageType = value;
 			}
 		}
 
@@ -25,11 +25,11 @@ namespace loginServer
 		{
 			get
 			{
-				return m_txt;
+				return messageText;
 			}
 			set
 			{
-				m_txt = value;
+				messageText = value;
 			}
 		}
 
@@ -38,8 +38,8 @@ namespace loginServer
 
 		public TxtClass(int type, string txtt)
 		{
-			m_type = type;
-			m_txt = txtt;
+			messageType = type;
+			messageText = txtt;
 		}
 	}
 }
