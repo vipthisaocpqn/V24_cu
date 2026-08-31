@@ -418,3 +418,9 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Completed the final mapped `ApplicantCharacters` read in the gate-war processor.
 - Chinese compatibility accessors, SQL/log text, packet surfaces and lock semantics remain unchanged; paired builds passed.
+
+# Batch 2026-08-31: LoginServer hand-off local state
+
+- Renamed local player variables in `SockClient.cs` hand-off/server-list/recheck branches to English business names such as `originalServerPlayer`, `serverListPlayer`, `recheckedPlayer` and `accountPlayer`.
+- This is local-only: packet indexes, command strings, English properties, session behavior and GS receiver mapping are unchanged.
+- Verification: changed-scope residue, scope/collision review, protected protocol review, `git diff --check`, and paired GS/LoginServer `Debug|x86` builds passed.

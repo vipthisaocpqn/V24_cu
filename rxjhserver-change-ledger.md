@@ -3632,3 +3632,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: completed remaining guild-war applicant collection caller migration to `ApplicantCharacters`; wrapper, SQL/log and packet contracts unchanged, paired builds passed.
 2026-08-31: completed remaining guild-war result identity migration to English canonical members; SQL text, wrappers and packet contracts unchanged, paired builds passed.
 2026-08-31: completed final guild-war applicant collection caller cleanup to `ApplicantCharacters`; Chinese wrapper, lock semantics, SQL/log and packet contracts unchanged, paired builds passed.
+2026-08-31: migrated 20+ LoginServer `SockClient.cs` local hand-off/server-list/recheck references to English business names; no protocol, packet, SQL, wrapper or GS mapping changes, paired builds passed.

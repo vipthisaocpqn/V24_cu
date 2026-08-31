@@ -367,13 +367,13 @@ namespace loginServer
 				case "更新原服务器":
 				{
 					num = 13;
-					playerS playerS11 = World.QueryPlayer(array[1]);
-					if (playerS11 != null)
+					playerS originalServerPlayer = World.QueryPlayer(array[1]);
+					if (originalServerPlayer != null)
 					{
-						playerS11.OriginalServerIndex = int.Parse(array[2]);
-						playerS11.OriginalServerIp = array[3];
-						playerS11.OriginalServerPort = array[4];
-						playerS11.OriginalServerId = int.Parse(array[5]);
+						originalServerPlayer.OriginalServerIndex = int.Parse(array[2]);
+						originalServerPlayer.OriginalServerIp = array[3];
+						originalServerPlayer.OriginalServerPort = array[4];
+						originalServerPlayer.OriginalServerId = int.Parse(array[5]);
 					}
 					break;
 				}
@@ -406,10 +406,10 @@ namespace loginServer
 					{
 						break;
 					}
-					playerS playerS9 = World.QueryPlayer(array[1]);
-					if (playerS9 != null)
+					playerS serverListPlayer = World.QueryPlayer(array[1]);
+					if (serverListPlayer != null)
 					{
-						string text4 = "获取服务器列表|" + playerS9.UserId + "|";
+						string text4 = "获取服务器列表|" + serverListPlayer.UserId + "|";
 						for (int k = 0; k < serverClass.ServerList.Count; k++)
 						{
 							text4 = text4 + serverClass.ServerList[k].ServerId + "," + serverClass.ServerList[k].SERVER_IP + "," + serverClass.ServerList[k].SERVER_PORT + "," + serverClass.ServerList[k].ServerZId + "|";
@@ -432,26 +432,26 @@ namespace loginServer
 						try
 						{
 							string[] array7 = array6[j].Split('-');
-							playerS playerS7 = new playerS();
-							playerS7.UserId = array7[0];
+							playerS recheckedPlayer = new playerS();
+							recheckedPlayer.UserId = array7[0];
 							if (array7.Length >= 2)
 							{
-							playerS7.PlayerIp = playerS7.PlayerIp;
+							recheckedPlayer.PlayerIp = recheckedPlayer.PlayerIp;
 							}
-							playerS7.ServerId = ServerId;
-							playerS7.ConnectionState = 0;
-							playerS7.BoundAccount = array7[2];
-							playerS7.OfflineTraining = array7[3];
-							playerS7.UserName = array7[4];
-							playerS7.OriginalServerIndex = int.Parse(array7[5]);
-							playerS7.OriginalServerIp = array7[6];
-							playerS7.OriginalServerPort = array7[7];
-							playerS7.OriginalServerId = int.Parse(array7[8]);
-							playerS7.SilverSquareServerIp = array7[9];
-							playerS7.SilverSquareServerPort = array7[10];
-							playerS7.WorldId = array7[11];
-							playerS7.PlayerIp = array7[1];
-							if (World.Players.TryGetValue(playerS7.UserId, out var value2))
+							recheckedPlayer.ServerId = ServerId;
+							recheckedPlayer.ConnectionState = 0;
+							recheckedPlayer.BoundAccount = array7[2];
+							recheckedPlayer.OfflineTraining = array7[3];
+							recheckedPlayer.UserName = array7[4];
+							recheckedPlayer.OriginalServerIndex = int.Parse(array7[5]);
+							recheckedPlayer.OriginalServerIp = array7[6];
+							recheckedPlayer.OriginalServerPort = array7[7];
+							recheckedPlayer.OriginalServerId = int.Parse(array7[8]);
+							recheckedPlayer.SilverSquareServerIp = array7[9];
+							recheckedPlayer.SilverSquareServerPort = array7[10];
+							recheckedPlayer.WorldId = array7[11];
+							recheckedPlayer.PlayerIp = array7[1];
+							if (World.Players.TryGetValue(recheckedPlayer.UserId, out var value2))
 							{
 								value2.PlayerIp = array7[1];
 								value2.BoundAccount = array7[2];
@@ -467,24 +467,24 @@ namespace loginServer
 				value2.GoldTalisman = array7[12];
 				value2.Profession = array7[13];
 							}
-							playerS playerS8 = World.QueryAccountPlayer(array7[0]);
-							if (playerS8 != null)
+							playerS accountPlayer = World.QueryAccountPlayer(array7[0]);
+							if (accountPlayer != null)
 							{
-								playerS8.PlayerIp = array7[1];
-								playerS8.BoundAccount = array7[2];
-								playerS8.OfflineTraining = array7[3];
-								playerS8.UserName = array7[4];
-								playerS8.OriginalServerIndex = int.Parse(array7[5]);
-								playerS8.OriginalServerIp = array7[6];
-								playerS8.OriginalServerPort = array7[7];
-								playerS8.OriginalServerId = int.Parse(array7[8]);
-								playerS8.SilverSquareServerIp = array7[9];
-								playerS8.SilverSquareServerPort = array7[10];
-								playerS8.WorldId = array7[11];
-								playerS8.GoldTalisman = array7[12];
-								playerS8.Profession = array7[13];
+								accountPlayer.PlayerIp = array7[1];
+								accountPlayer.BoundAccount = array7[2];
+								accountPlayer.OfflineTraining = array7[3];
+								accountPlayer.UserName = array7[4];
+								accountPlayer.OriginalServerIndex = int.Parse(array7[5]);
+								accountPlayer.OriginalServerIp = array7[6];
+								accountPlayer.OriginalServerPort = array7[7];
+								accountPlayer.OriginalServerId = int.Parse(array7[8]);
+								accountPlayer.SilverSquareServerIp = array7[9];
+								accountPlayer.SilverSquareServerPort = array7[10];
+								accountPlayer.WorldId = array7[11];
+								accountPlayer.GoldTalisman = array7[12];
+								accountPlayer.Profession = array7[13];
 							}
-							dictionary.Add(array7[0], playerS7);
+							dictionary.Add(array7[0], recheckedPlayer);
 						}
 						catch
 						{

@@ -7083,3 +7083,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Completed the final mapped applicant collection read in `帮派战_门战.cs`.
 - Treat this as cleanup for the preceding large guild-war batch; continue with the next synchronized GS/LS protocol mapping batch.
+
+## Batch 2026-08-31: LoginServer hand-off local state
+
+- Normalize 20+ local references in `SockClient.cs` hand-off, server-list and login-recheck processing to English business names.
+- Preserve protocol command text, positional indexes, packet payloads, session properties and GS mapping; continue with the next large local-state cluster after checkpoint.
