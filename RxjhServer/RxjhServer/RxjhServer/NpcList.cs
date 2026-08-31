@@ -136,7 +136,8 @@ public class NpcList : Form
 		}
 	}
 
-	private NpcClass 得到NPC(string name)
+	// Nghiệp vụ: tìm dữ liệu NPC theo tên trong danh sách NPC của GS.
+	private NpcClass FindNpcByName(string name)
 	{
 		foreach (NpcClass value in List.Values)
 		{
@@ -232,7 +233,7 @@ public class NpcList : Form
 	{
 		try
 		{
-			NpcClass npcClass = 得到NPC(comboBox1.SelectedItem.ToString());
+			NpcClass npcClass = FindNpcByName(comboBox1.SelectedItem.ToString());
 			string empty = string.Empty;
 			if (npcClass != null)
 			{

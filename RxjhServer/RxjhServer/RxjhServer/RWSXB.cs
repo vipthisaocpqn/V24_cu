@@ -848,7 +848,8 @@ public class xWSXB : Form
 	/// FJSXTYPE (附魂...), trả về mã int ghép 2 phần — dùng làm tham số thuộc tính khi gửi item.
 	/// Liên quan: comboBoxFJQH/FJSX, textBoxFJ0/FJ1, 属性选择 (bảng mã chính).
 	/// </summary>
-	private int 附加属性选择(string QHTYPE, int QHNUM, string FJSXTYPE, int FJSXNUM)
+	// Nghiệp vụ: tạo mã thuộc tính phụ từ loại cường hóa và hiệu ứng phụ được chọn.
+	private int BuildAdditionalAttributeCode(string QHTYPE, int QHNUM, string FJSXTYPE, int FJSXNUM)
 	{
 		int num = 0;
 		try
@@ -912,13 +913,17 @@ public class xWSXB : Form
 		return num;
 	}
 
+	// wrapper tương thích: giữ tên Chinese cho caller nội bộ tạo mã thuộc tính phụ.
+	private int 附加属性选择(string QHTYPE, int QHNUM, string FJSXTYPE, int FJSXNUM) => BuildAdditionalAttributeCode(QHTYPE, QHNUM, FJSXTYPE, FJSXNUM);
+
 	/// <summary>
 	/// 【属性选择】(chọn thuộc tính) — Bảng mã hóa tên thuộc tính + giá trị thành mã int của item.
 	/// Chức năng: theo txt (tên thuộc tính: tấn công/phòng thủ/HP/MP/chính xác/né tránh/力/气/体/魂...) tính mã =
 	/// cơ sở từng loại + giá trị sx — kết quả là các mã FLD_MAGIC0-4 khi GM gửi item.
 	/// Liên quan: comboBoxSX1-4/textBoxSX1-4 (nguồn đầu vào), buttonSendItem_Click (dùng mã), 附加属性选择 (nhóm phụ).
 	/// </summary>
-	private int 属性选择(string txt, int sx)
+	// Nghiệp vụ: tạo mã thuộc tính chính từ tên thuộc tính và giá trị nhập.
+	private int BuildPrimaryAttributeCode(string txt, int sx)
 	{
 		try
 		{
@@ -1091,7 +1096,11 @@ public class xWSXB : Form
 		}
 	}
 
-	private int 石头属性选择(string txt, int sx)
+	// Nghiệp vụ: tạo mã thuộc tính đá từ loại hiển thị và giá trị nhập.
+	// wrapper tương thích: giữ tên Chinese cho caller nội bộ tạo mã thuộc tính chính.
+	private int 属性选择(string txt, int sx) => BuildPrimaryAttributeCode(txt, sx);
+
+	private int BuildStoneAttributeCode(string txt, int sx)
 	{
 		try
 		{
@@ -1148,6 +1157,9 @@ public class xWSXB : Form
 			return 0;
 		}
 	}
+
+	// wrapper tương thích: giữ tên Chinese cho caller nội bộ tạo mã thuộc tính đá.
+	private int 石头属性选择(string txt, int sx) => BuildStoneAttributeCode(txt, sx);
 
 	/// <summary>
 	/// 【comboBoxST_SelectedIndexChanged】— Chọn loại thuộc tính đặc biệt (ST) → tính mã tương ứng.

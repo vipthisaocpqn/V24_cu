@@ -2195,7 +2195,8 @@ public class LoaiVatPham : IDisposable
 		}
 	}
 
-	private int 得到基本属性控制(int attributeType, int quantity)
+	// Nghiệp vụ: lấy mức điều chỉnh thuộc tính cơ bản theo loại đá và số lượng.
+	private int GetBaseAttributeAdjustment(int attributeType, int quantity)
 	{
 		int 类型 = attributeType; int 数量 = quantity;
 		foreach (石头属性调整类 value in World.石头属性调整.Values)
@@ -2227,7 +2228,7 @@ public class LoaiVatPham : IDisposable
 				break;
 			}
 			int num = ((World.是否支持扩展物品属性位数 == 0) ? ((!(text == "8")) ? int.Parse(ysqh.Substring(ysqh.Length - 3, 3)) : int.Parse(ysqh.Substring(ysqh.Length - 2, 2))) : ((!(text == "8")) ? (int.Parse(ysqh) - int.Parse(text) * 10000000) : int.Parse(ysqh.Substring(ysqh.Length - 2, 2))));
-			num += 得到基本属性控制(int.Parse(text), num);
+		num += GetBaseAttributeAdjustment(int.Parse(text), num);
 			switch (int.Parse(text))
 			{
 			case 1:

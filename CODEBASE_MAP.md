@@ -1388,6 +1388,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 # Batch 2026-08-31: GS dungeon and recharge helper bridge
 
+# Batch 2026-08-31: GS item utility helper bridge
+
+- Added English canonical implementations for five internal item/NPC code helpers in `RWSXB`, `LoaiVatPham` and `NpcList`.
+- Preserved Chinese compatibility wrappers where callers remain legacy; item codes, display literals and packet behavior unchanged.
+
 - Added English canonical implementations for six private dungeon/recharge lookup helpers in `Players`.
 - Preserved Chinese caller wrappers, game data types, reward thresholds and map identifiers.
 

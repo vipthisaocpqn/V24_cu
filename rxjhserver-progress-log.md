@@ -3443,6 +3443,8 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 
 2026-08-31: normalized six private GS dungeon and cumulative-recharge lookup helpers to English implementations with one-way Chinese compatibility wrappers; paired Debug|x86 builds passed.
 
+2026-08-31: normalized five GS item/NPC utility helpers to English canonical implementations; retained required Chinese wrappers, preserved item codes and packet literals; paired Debug|x86 builds passed.
+
 2026-08-31: added fifteen English canonical HP/MP/experience backing fields with private Chinese compatibility accessors; GS and LoginServer Debug|x86 builds passed.
 
 ## Batch 2026-08-31: LoginServer socket/session state

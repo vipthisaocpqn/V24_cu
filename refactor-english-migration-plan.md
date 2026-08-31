@@ -8067,6 +8067,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 ## Batch 2026-08-31: GS dungeon and recharge helper bridge
 
+## Batch 2026-08-31: GS item utility helper bridge
+
+- Normalize five private item attribute and NPC lookup helpers to English canonical names.
+- Audit caller direction and retain one-way Chinese compatibility wrappers without altering generated codes or payload data.
+
 - Normalize six private map/monster and cumulative-recharge lookup helpers to English implementations.
 - Keep one-way Chinese compatibility wrappers and preserve all reward/map behavior.
 
