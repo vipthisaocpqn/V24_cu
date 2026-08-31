@@ -1048,6 +1048,7 @@ public class PlayersBes : 气功属性
 
 	private double _FLD_装备_追加_升天一遁出逆境;
 
+
 	private double _FLD_装备_追加_升天一破甲刺魂;
 
 	private double _FLD_装备_追加_升天一绝影射魂;
