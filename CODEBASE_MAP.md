@@ -219,6 +219,12 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - LoginServer has no matching item-state contract, so no artificial LS API was introduced; cross-project audit confirmed the change is GS-local and does not alter the LS-GS boundary.
 - Verification: compiler, wrapper direction, collision and protected-surface audits passed; paired GS/LS `Debug|x86` builds passed.
 
+# Batch 2026-08-31: crafting/alchemy required-item type canonicalization
+
+- Renamed the GS recipe model types `CraftingxequiredItem` and `AlchemyxequiredItem` to `CraftingRequiredItem` and `AlchemyRequiredItem` and migrated traced recipe/gameplay/JSON callers.
+- Retained the old types as compatibility aliases; JSON shape, SQL/schema, recipe values and all packet behavior were preserved.
+- Verification: caller/type, collision, recursion, protected-surface and paired GS/LS build audits passed.
+
 # Batch 2026-08-31: GS reward/ranking identifier canonicalization
 
 - Canonicalized reward/ranking identifiers across `BattleRoyaleRewardTier`, `ArenaPointRewardTier`, `CumulativeRechargeRewardTier` and `CraftingItemRecipe`, then migrated traced GS loaders and consumers.

@@ -1,9 +1,14 @@
 namespace xxjhServer;
 
-// xepresents one required item entry inside a crafting recipe while preserving the original JSON and SQL payload semantics.
-public class CraftingxequiredItem
+// Nghiệp vụ: mô tả một vật phẩm nguyên liệu bắt buộc trong công thức chế tạo.
+public class CraftingRequiredItem
 {
 	public int ItemId;
 
 	public int Quantity;
+}
+
+// wrapper tương thích cho tên kiểu legacy bị sai chính tả.
+public class CraftingxequiredItem : CraftingRequiredItem
+{
 }

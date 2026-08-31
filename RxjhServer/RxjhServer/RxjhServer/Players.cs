@@ -10399,7 +10399,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 					if (base.HoiPhucTheLuc >= value.xequiredVitalEnergy)
 					{
-						foreach (CraftingxequiredItem item in value.RequiredItems)
+						foreach (CraftingRequiredItem item in value.RequiredItems)
 						{
 							LoaiVatPham 物品类2 = GetInventoryItem(item.ItemId);
 							if (物品类2 == null || BitConverter.ToInt32(物品类2.物品数量, 0) < item.Quantity)
@@ -10498,7 +10498,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						Form1.WriteLine(1, "制作物品列表 错误" + value.ItemName);
 						return;
 					}
-					foreach (CraftingxequiredItem item in value.RequiredItems)
+					foreach (CraftingRequiredItem item in value.RequiredItems)
 					{
 						LoaiVatPham 物品类2 = GetInventoryItem(item.ItemId);
 						if (物品类2 == null || BitConverter.ToInt32(物品类2.物品数量, 0) < item.Quantity)
@@ -10582,7 +10582,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							}
 							break;
 						}
-						foreach (CraftingxequiredItem item2 in value.RequiredItems)
+						foreach (CraftingRequiredItem item2 in value.RequiredItems)
 						{
 							LoaiVatPham 物品类3 = GetInventoryItem(item2.ItemId);
 							if (物品类3 != null)
@@ -10593,7 +10593,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 					else
 					{
-						foreach (CraftingxequiredItem item3 in value.RequiredItems)
+						foreach (CraftingRequiredItem item3 in value.RequiredItems)
 						{
 							LoaiVatPham 物品类4 = GetInventoryItem(item3.ItemId);
 							if (物品类4 != null)
@@ -10859,7 +10859,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		{
 			return;
 		}
-		foreach (AlchemyxequiredItem item in value.RequiredItems)
+		foreach (AlchemyRequiredItem item in value.RequiredItems)
 		{
 			for (int i = 0; i < TuiOTrangBi.Length; i++)
 			{

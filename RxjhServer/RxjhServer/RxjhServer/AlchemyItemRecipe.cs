@@ -11,5 +11,6 @@ public class AlchemyItemxecipe
 
 	public int ItemQuantity;
 
-	public List<AlchemyxequiredItem> RequiredItems;
+	// Nghiệp vụ: lưu danh sách nguyên liệu cần cho công thức luyện kim.
+	public List<AlchemyRequiredItem> RequiredItems;
 }

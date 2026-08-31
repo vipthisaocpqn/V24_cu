@@ -7603,7 +7603,7 @@ public class World
                 alchemyItemxecipe.ItemName = dBToDataTable.Rows[i]["物品名"].ToString();
                 alchemyItemxecipe.ItemQuantity = (int)dBToDataTable.Rows[i]["物品数量"];
                 string value = dBToDataTable.Rows[i]["需要物品"].ToString();
-                alchemyItemxecipe.RequiredItems = JsonConvert.DeserializeObject<List<AlchemyxequiredItem>>(value);
+                alchemyItemxecipe.RequiredItems = JsonConvert.DeserializeObject<List<AlchemyRequiredItem>>(value);
                 if (!制药物品列表.ContainsKey(alchemyItemxecipe.ItemId))
                 {
                     制药物品列表.TryAdd(alchemyItemxecipe.ItemId, alchemyItemxecipe);
@@ -8284,7 +8284,7 @@ public class World
                 for (int j = 0; j < array.Length; j++)
                 {
                     string[] array2 = array[j].Split(',');
-                    craftingItemxecipe.RequiredItems.Add(new CraftingxequiredItem
+                    craftingItemxecipe.RequiredItems.Add(new CraftingRequiredItem
                     {
                         ItemId = int.Parse(array2[0]),
                         Quantity = int.Parse(array2[1])

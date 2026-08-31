@@ -6,7 +6,8 @@ namespace xxjhServer;
 // Maps crafting recipe rows while preserving the original SQL table and column names.
 public class CraftingItemRecipe
 {
-	public List<CraftingxequiredItem> RequiredItems = new List<CraftingxequiredItem>();
+	// Nghiệp vụ: lưu danh sách nguyên liệu cần cho công thức chế tạo.
+	public List<CraftingRequiredItem> RequiredItems = new List<CraftingRequiredItem>();
 
 	public int ItemId;
 
