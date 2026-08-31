@@ -3390,6 +3390,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 2026-08-31: renamed LoginServer recheck collection/index/existing-player locals to English role names; field indexes, session assignments and GS mapping unchanged, paired GS/LS Debug|x86 builds passed.
 2026-08-31: renamed LoginServer character-query local arrays and accumulator to English role names; `查人物` command and response payload unchanged, paired GS/LS Debug|x86 builds passed.
 2026-08-31: renamed LoginServer offline-training/server-port locals to English role names; commands, config values and line behavior unchanged, paired GS/LS Debug|x86 builds passed.
+2026-08-31: renamed LoginServer `World.RecheckUserLogins` registry locals to English role names; SQL, duplicate-session handling and server IDs unchanged, paired GS/LS Debug|x86 builds passed.
 
 # 2026-08-31 - GS counter-skill callers
 

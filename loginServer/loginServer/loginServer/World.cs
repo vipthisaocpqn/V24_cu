@@ -1232,11 +1232,11 @@ namespace loginServer
 				{
 					return;
 				}
-				foreach (SockClient value2 in ServerLst.Values)
+				foreach (SockClient recheckedPlayer in ServerLst.Values)
 				{
-					if (RxjhClass.IsEquals(value2.ServerId, serverId))
+					if (RxjhClass.IsEquals(recheckedPlayer.ServerId, serverId))
 					{
-						value2.SendText("限制用户|" + worldId + "|" + type + "|" + value);
+						recheckedPlayer.SendText("限制用户|" + worldId + "|" + type + "|" + value);
 						break;
 					}
 				}
@@ -1253,52 +1253,52 @@ namespace loginServer
 			try
 			{
 				new Dictionary<string, playerS>();
-				Dictionary<string, playerS> dictionary = new Dictionary<string, playerS>();
+				Dictionary<string, playerS> stalePlayers = new Dictionary<string, playerS>();
 				new Dictionary<string, playerS>();
-				List<playerS> list = new List<playerS>();
-				foreach (playerS value2 in players.Values)
+				List<playerS> duplicatePlayers = new List<playerS>();
+				foreach (playerS recheckedPlayer in players.Values)
 				{
-					string sqlCommand = "UPDATE   TBL_ACCOUNT   SET   FLD_ONLINE=1   where   FLD_ID='" + value2.UserId + "'";
+					string sqlCommand = "UPDATE   TBL_ACCOUNT   SET   FLD_ONLINE=1   where   FLD_ID='" + recheckedPlayer.UserId + "'";
 					DBA.ExeSqlCommand(sqlCommand);
-					playerS value;
-					if (!World.Players.ContainsKey(value2.UserId))
+					playerS existingPlayer;
+					if (!World.Players.ContainsKey(recheckedPlayer.UserId))
 					{
 						lock (World.Players)
 						{
-							World.Players.Add(value2.UserId, value2);
+							World.Players.Add(recheckedPlayer.UserId, recheckedPlayer);
 						}
 					}
-			else if (World.Players.TryGetValue(value2.UserId, out value) && !(value.UserIp == "127.0.0.1") && !(value2.UserIp == "127.0.0.1") && !(value.UserIp == Hasher.GetIP()) && !(value2.UserIp == Hasher.GetIP()) && !(value.UserId == "") && !(value2.UserId == "") && value.ServerId != value2.ServerId)
+			else if (World.Players.TryGetValue(recheckedPlayer.UserId, out existingPlayer) && !(existingPlayer.UserIp == "127.0.0.1") && !(recheckedPlayer.UserIp == "127.0.0.1") && !(existingPlayer.UserIp == Hasher.GetIP()) && !(recheckedPlayer.UserIp == Hasher.GetIP()) && !(existingPlayer.UserId == "") && !(recheckedPlayer.UserId == "") && existingPlayer.ServerId != recheckedPlayer.ServerId)
 					{
-						if (value.UserId != "")
+						if (existingPlayer.UserId != "")
 						{
-							list.Add(value);
+							duplicatePlayers.Add(existingPlayer);
 						}
-						if (value2.UserId != "")
+						if (recheckedPlayer.UserId != "")
 						{
-							list.Add(value2);
+							duplicatePlayers.Add(recheckedPlayer);
 						}
-						Form1.WriteLine(6, "同进在线  ID：[" + value.UserId + "]  IP:[" + value.UserIp + "]  ServerID:[" + value.ServerId + "]  和  [" + value2.UserId + "]  IP:[" + value2.UserIp + "]  ServerID:[" + value2.ServerId + "]");
+						Form1.WriteLine(6, "同进在线  ID：[" + existingPlayer.UserId + "]  IP:[" + existingPlayer.UserIp + "]  ServerID:[" + existingPlayer.ServerId + "]  和  [" + recheckedPlayer.UserId + "]  IP:[" + recheckedPlayer.UserIp + "]  ServerID:[" + recheckedPlayer.ServerId + "]");
 					}
 				}
 				lock (World.Players)
 				{
-					foreach (playerS value3 in World.Players.Values)
+					foreach (playerS registeredPlayer in World.Players.Values)
 					{
-					if (value3.ServerId == serverId && !players.ContainsKey(value3.UserId) && value3.ConnectionState == 0)
+					if (registeredPlayer.ServerId == serverId && !players.ContainsKey(registeredPlayer.UserId) && registeredPlayer.ConnectionState == 0)
 						{
-							dictionary.Add(value3.UserId, value3);
+							stalePlayers.Add(registeredPlayer.UserId, registeredPlayer);
 						}
 					}
 				}
-				foreach (playerS value4 in dictionary.Values)
+				foreach (playerS stalePlayer in stalePlayers.Values)
 				{
 					lock (World.Players)
 					{
-						World.Players.Remove(value4.UserId);
+						World.Players.Remove(stalePlayer.UserId);
 					}
 				}
-				foreach (playerS item in list)
+				foreach (playerS item in duplicatePlayers)
 				{
 						KickPlayerOnServer(item.ServerId, item.WorldId);
 				}

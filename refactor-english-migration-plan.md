@@ -7128,3 +7128,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize local state in offline-training and server-port update branches.
 - Preserve command text, configured values and line routing behavior.
+
+## Batch 2026-08-31: LoginServer recheck registry locals
+
+- Normalize local collections and player references in `World.RecheckUserLogins`.
+- Preserve SQL, duplicate-session handling and server identity semantics.

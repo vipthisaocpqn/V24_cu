@@ -464,3 +464,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed local offline-state and port-update variables to `onlinePlayer`, `accountTrainingState`, `targetZoneId`, `targetServerPort`, `serverGroup` and `serverLine`.
 - Preserved the `离线挂机`/`更新服务器端口` commands, config values and server-line behavior; paired builds passed.
+
+# Batch 2026-08-31: LoginServer recheck registry locals
+
+- Renamed local registry variables in `World.RecheckUserLogins` to `stalePlayers`, `duplicatePlayers`, `recheckedPlayer`, `existingPlayer`, `registeredPlayer` and `stalePlayer`.
+- SQL text, session reconciliation behavior and server IDs remain unchanged; paired builds passed.
