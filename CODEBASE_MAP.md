@@ -519,3 +519,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed local player/session and server registry variables in `World.cs` lookup, kick, online-count and disconnect flows to English business names.
 - Preserved all public APIs, wrapper direction, session behavior, server IDs and disconnect semantics; paired builds passed.
+
+# Batch 2026-08-31: LoginServer queued-login locals
+
+- Renamed `ProcessSerQueue` local whitelist and duplicate-account references to `whitelistEntry` and `existingAccountPlayer`.
+- Preserved multi-login exception rules, kick behavior, SQL/account state and the `用户登陆` wire command; paired builds passed.

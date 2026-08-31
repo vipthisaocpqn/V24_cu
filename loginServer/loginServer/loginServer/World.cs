@@ -579,7 +579,7 @@ namespace loginServer
 				if (multiLoginCount > AllowedMultiLoginCount)
 								{
 									bool withinExceptionLimit = false;
-					if (RunMoreClass.TryGetValue(loginRequest.BoundAccount, out var value) && DateTime.Now < value.ExpirationTime && multiLoginCount <= value.AllowedConcurrentSessions)
+					if (RunMoreClass.TryGetValue(loginRequest.BoundAccount, out var whitelistEntry) && DateTime.Now < whitelistEntry.ExpirationTime && multiLoginCount <= whitelistEntry.AllowedConcurrentSessions)
 									{
 										withinExceptionLimit = true;
 									}
@@ -600,17 +600,17 @@ namespace loginServer
 										case 2:
 											lock (Players)
 											{
-												foreach (playerS item in (IEnumerable<playerS>)Players.Values)
-												{
-											if (RxjhClass.IsEquals(item.BoundAccount, loginRequest.BoundAccount) && int.Parse(item.OfflineTraining) == 0)
+								foreach (playerS existingAccountPlayer in (IEnumerable<playerS>)Players.Values)
+								{
+											if (RxjhClass.IsEquals(existingAccountPlayer.BoundAccount, loginRequest.BoundAccount) && int.Parse(existingAccountPlayer.OfflineTraining) == 0)
 													{
 														RxjhClass.SetUserIdONLINE(queuedPlayer.UserId);
 											KickPlayerOnServer(loginRequest.ServerIdentifier, loginRequest.WorldIdentifier);
 														lock (Players)
 														{
-															Players.Remove(item.UserId);
+												Players.Remove(existingAccountPlayer.UserId);
 														}
-												item.SessionActivityTimer.Dispose();
+											existingAccountPlayer.SessionActivityTimer.Dispose();
 														break;
 													}
 												}

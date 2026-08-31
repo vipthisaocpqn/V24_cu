@@ -3401,6 +3401,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 2026-08-31: renamed LoginServer `HandleVersionVerification` locals to English role names; fixed response hex payload and send behavior unchanged, paired GS/LS Debug|x86 builds passed.
 2026-08-31: renamed LoginServer `SetMsg` packet locals to English role names; header, offsets, lengths and callers unchanged, paired GS/LS Debug|x86 builds passed.
 2026-08-31: renamed LoginServer registry lookup/kick/online-count/disconnect locals to English business names; public APIs and session/server identity behavior unchanged, paired GS/LS Debug|x86 builds passed.
+2026-08-31: renamed LoginServer queued-login whitelist/duplicate-account locals; multi-login rules, kick behavior, SQL/account state and `用户登陆` command unchanged, paired GS/LS Debug|x86 builds passed.
 
 # 2026-08-31 - GS counter-skill callers
 

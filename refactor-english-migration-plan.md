@@ -7183,3 +7183,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize local state in player lookup, kick, online-count and server disconnect flows.
 - Preserve public compatibility APIs and session/server identity behavior.
+
+## Batch 2026-08-31: LoginServer queued-login locals
+
+- Normalize whitelist and duplicate-account locals in `ProcessSerQueue`.
+- Preserve multi-login rules, kick behavior, SQL/account state and wire command.
