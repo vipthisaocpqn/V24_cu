@@ -10100,13 +10100,13 @@ public class PlayersBes : 气功属性
 				for (int num36 = 0; num36 < dataTable4.Rows.Count; num36 = num3)
 				{
 					LoaiThuCaNhan 个人传书类2 = new LoaiThuCaNhan();
-					个人传书类2.传书ID = (int)dataTable4.Rows[num36]["ID"];
-					个人传书类2.是否NPC = (int)dataTable4.Rows[num36]["发送NPC"];
-					个人传书类2.传书发送人 = dataTable4.Rows[num36]["发送人物名"].ToString();
-					个人传书类2.传书内容 = dataTable4.Rows[num36]["传书内容"].ToString();
-					个人传书类2.传书时间 = DateTime.Parse(dataTable4.Rows[num36]["传书时间"].ToString());
-					个人传书类2.是否已读 = (int)dataTable4.Rows[num36]["阅读标识"];
-					DanhSachGuiThu.TryAdd(个人传书类2.传书ID, 个人传书类2);
+					个人传书类2.LetterId = (int)dataTable4.Rows[num36]["ID"];
+					个人传书类2.IsNpc = (int)dataTable4.Rows[num36]["发送NPC"];
+					个人传书类2.LetterSender = dataTable4.Rows[num36]["发送人物名"].ToString();
+					个人传书类2.LetterContent = dataTable4.Rows[num36]["传书内容"].ToString();
+					个人传书类2.LetterTime = DateTime.Parse(dataTable4.Rows[num36]["传书时间"].ToString());
+					个人传书类2.IsRead = (int)dataTable4.Rows[num36]["阅读标识"];
+					DanhSachGuiThu.TryAdd(个人传书类2.LetterId, 个人传书类2);
 					num3 = num36 + 1;
 				}
 				dataTable4.Dispose();
@@ -23607,7 +23607,7 @@ public class PlayersBes : 气功属性
 	{
 		foreach (LoaiThuCaNhan value in DanhSachGuiThu.Values)
 		{
-			if (value.是否已读 == 0)
+			if (value.IsRead == 0)
 			{
 				byte[] array = Converter.hexStringToByte("AA5507000000B20001000255AA");
 				Buffer.BlockCopy(BitConverter.GetBytes(messageType), 0, array, 10, 1);
@@ -23640,16 +23640,16 @@ public class PlayersBes : 气功属性
 			foreach (LoaiThuCaNhan value in DanhSachGuiThu.Values)
 			{
 				byte[] array4 = new byte[36];
-				Buffer.BlockCopy(BitConverter.GetBytes(value.传书ID), 0, array4, 0, 4);
-				Buffer.BlockCopy(BitConverter.GetBytes(value.是否NPC), 0, array4, 4, 1);
-				byte[] bytes = Encoding.Default.GetBytes(value.传书发送人);
+				Buffer.BlockCopy(BitConverter.GetBytes(value.LetterId), 0, array4, 0, 4);
+				Buffer.BlockCopy(BitConverter.GetBytes(value.IsNpc), 0, array4, 4, 1);
+				byte[] bytes = Encoding.Default.GetBytes(value.LetterSender);
 				Buffer.BlockCopy(bytes, 0, array4, 5, bytes.Length);
-				Buffer.BlockCopy(BitConverter.GetBytes(value.传书时间.Year - 2000), 0, array4, 25, 1);
-				Buffer.BlockCopy(BitConverter.GetBytes(value.传书时间.Month), 0, array4, 26, 1);
-				Buffer.BlockCopy(BitConverter.GetBytes(value.传书时间.Day), 0, array4, 27, 1);
-				Buffer.BlockCopy(BitConverter.GetBytes(value.传书时间.Hour), 0, array4, 28, 1);
-				Buffer.BlockCopy(BitConverter.GetBytes(value.传书时间.Minute), 0, array4, 29, 1);
-				Buffer.BlockCopy(BitConverter.GetBytes(value.是否已读), 0, array4, 30, 2);
+				Buffer.BlockCopy(BitConverter.GetBytes(value.LetterTime.Year - 2000), 0, array4, 25, 1);
+				Buffer.BlockCopy(BitConverter.GetBytes(value.LetterTime.Month), 0, array4, 26, 1);
+				Buffer.BlockCopy(BitConverter.GetBytes(value.LetterTime.Day), 0, array4, 27, 1);
+				Buffer.BlockCopy(BitConverter.GetBytes(value.LetterTime.Hour), 0, array4, 28, 1);
+				Buffer.BlockCopy(BitConverter.GetBytes(value.LetterTime.Minute), 0, array4, 29, 1);
+				Buffer.BlockCopy(BitConverter.GetBytes(value.IsRead), 0, array4, 30, 2);
 				Buffer.BlockCopy(array4, 0, array3, num * 36 + 13, array4.Length);
 				num++;
 			}
@@ -24422,9 +24422,9 @@ public class PlayersBes : 气功属性
 		{
 			string[] array = serverEntry.Split(',');
 			ServerList serverList = new ServerList();
-			serverList.服务器IP = array[1];
-			serverList.服务器端口 = int.Parse(array[2]);
-			serverList.服务器ID = int.Parse(array[3]);
+				serverList.ServerIp = array[1];
+				serverList.ServerPort = int.Parse(array[2]);
+				serverList.ServerId = int.Parse(array[3]);
 			int key = int.Parse(array[0]);
 			if (!World.SerList.TryGetValue(key, out var _))
 			{

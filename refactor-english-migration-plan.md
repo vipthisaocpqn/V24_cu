@@ -6907,6 +6907,12 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - LoginServer was checked and has no corresponding composition-item contract; no artificial LS change was made.
 - Verification: full delegation/collision/protected-surface audit passed and both `Debug|x86` projects built successfully.
 
+## Batch 2026-08-31: GS routing and personal-mail caller migration
+
+- Migrated the mapped GS server-switch and personal-mail callers onto the English canonical model properties.
+- Kept all legacy wrappers and preserved command literals, packet offsets/order, DB columns, types and LS routing behavior.
+- Verification: paired GS/LS `Debug|x86` builds passed with caller, overload and protected-surface audits.
+
 ## Follow-up 2026-08-31: personal-mail wrapper documentation
 
 - Documented all six Chinese personal-mail properties as one-way `wrapper tương thích` accessors over English canonical properties.

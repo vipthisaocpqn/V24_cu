@@ -5890,8 +5890,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				SendQuestPrompt(任务ID, 21, 1);
 				SendSystemMessage(服务器序号 + "线,线路切换中，请稍等。。。", 10, "线路管理员");
 				SendQuestPrompt(任务ID, 41, 0);
-				World.conn.SendText("更新原服务器|" + base.Userid + "|" + num4 + "|" + value2.服务器IP + "|" + value2.服务器端口 + "|" + value2.服务器ID);
-				SwitchToServer(value2.服务器ID, value2.服务器IP, value2.服务器端口);
+				World.conn.SendText("更新原服务器|" + base.Userid + "|" + num4 + "|" + value2.ServerIp + "|" + value2.ServerPort + "|" + value2.ServerId);
+				SwitchToServer(value2.ServerId, value2.ServerIp, value2.ServerPort);
 			}
 			else
 			{
@@ -12955,7 +12955,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	{
 		foreach (LoaiThuCaNhan value in player.DanhSachGuiThu.Values)
 		{
-			if (value.是否已读 >= 10)
+			if (value.IsRead >= 10)
 			{
 				return true;
 			}
@@ -32557,8 +32557,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			else if (World.SerList.TryGetValue(num14, out value6))
 			{
 				SendSystemMessage(array[1] + "线,线路切换中，请稍等。。。", 10, "线路管理员");
-				World.conn.SendText("更新原服务器|" + base.Userid + "|" + num14 + "|" + value6.服务器IP + "|" + value6.服务器端口 + "|" + value6.服务器ID);
-				SwitchToServer(value6.服务器ID, value6.服务器IP, value6.服务器端口);
+				World.conn.SendText("更新原服务器|" + base.Userid + "|" + num14 + "|" + value6.ServerIp + "|" + value6.ServerPort + "|" + value6.ServerId);
+				SwitchToServer(value6.ServerId, value6.ServerIp, value6.ServerPort);
 			}
 			else
 			{
