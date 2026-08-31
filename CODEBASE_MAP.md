@@ -1050,3 +1050,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed GS receive/send callback parameters from `ar` to `asyncResult`.
 - Preserved callback dispatch and socket completion behavior.
+
+# Batch 2026-08-31: LoginServer player worker-thread state
+
+- Renamed private physical attack thread/starter fields in `playerS.cs` to descriptive English names.
+- Preserved public property names, thread assignment lifecycle and session behavior.
