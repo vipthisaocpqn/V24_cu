@@ -244,9 +244,8 @@ public class Wedding : IDisposable
 	}
 
 	// Nghiệp vụ: xóa trạng thái đi bộ tạm thời khi xử lý các mốc thời gian lễ cưới.
-	private void ClearWalkingState(Players player) => 清空行走状态(player);
-
-	private void 清空行走状态(Players play)
+	// Xử lý trạng thái di chuyển của người chơi trong sự kiện đám cưới.
+	private void ClearWalkingState(Players play)
 	{
 		try
 		{
@@ -288,6 +287,9 @@ public class Wedding : IDisposable
 		{
 		}
 	}
+
+	// wrapper tương thích: giữ API tiếng Trung và chuyển một chiều sang implementation English.
+	private void 清空行走状态(Players play) => ClearWalkingState(play);
 
 	// Kết thúc giai đoạn chuẩn bị và chuyển lễ cưới sang bước bắt đầu.
 	// Nghiệp vụ: xử lý hết thời gian chuẩn bị và chuyển tiến trình lễ cưới.

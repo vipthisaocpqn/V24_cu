@@ -3389,6 +3389,8 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 
 2026-08-31: renamed eight private identifiers across the Fumo Cave and Ice Palace instance workflows; preserved party membership and monster/map behavior; GS build passed and LoginServer verification follows.
 
+2026-08-31: migrated the wedding movement helper to English implementation with a one-way Chinese compatibility wrapper; GS and LoginServer Debug|x86 builds passed.
+
 ## Batch 2026-08-31: LoginServer socket/session state
 
 - Chuẩn hóa identifier nội bộ của `NetState`, `WGSockClient`, `SockClient`.

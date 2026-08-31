@@ -1262,6 +1262,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed eight private state identifiers across Fumo Cave and Ice Palace instances.
 - Preserved party membership, monster dictionaries, map IDs and gameplay behavior.
 
+# Batch 2026-08-31: GS wedding movement helper
+
+- English implementation `ClearWalkingState` now owns wedding movement cleanup.
+- Chinese `清空行走状态` remains a one-way compatibility wrapper.
+
 # Batch 2026-08-31: GS drop API parameter normalization
 
 - Normalized abbreviated internal parameters in `DropClass` methods to English semantic names.

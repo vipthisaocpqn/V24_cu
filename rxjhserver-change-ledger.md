@@ -3802,4 +3802,6 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: renamed eight private GS World lifecycle/timer helpers; added Vietnamese business comments; preserved timer intervals and callback wiring; paired build passed.
 
 2026-08-31: renamed eight private dungeon instance state identifiers in both GS workflows; preserved party, monster, map and protocol behavior.
+
+2026-08-31: migrated Wedding movement cleanup to `ClearWalkingState`; retained `清空行走状态` as a one-way compatibility wrapper; paired builds passed.
 2026-08-31: normalized GS DropClass internal method parameters; preserved overloads, wrappers, FLD mapping and drop behavior; paired build passed.

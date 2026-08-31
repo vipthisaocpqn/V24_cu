@@ -7932,3 +7932,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Rename the private party and instance-monster state in both dungeon implementations.
 - Preserve party APIs, monster/map data and protocol surfaces; paired build required.
+
+## Batch 2026-08-31: GS wedding movement helper
+
+- Keep the English implementation as the execution path and retain the Chinese compatibility wrapper.
+- Audit wrapper direction and paired builds before continuing.
