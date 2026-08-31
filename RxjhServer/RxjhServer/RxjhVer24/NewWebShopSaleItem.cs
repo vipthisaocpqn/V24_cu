@@ -70,7 +70,7 @@ internal class NewWebShopSaleItem : INewWebShopSaleItem
 
 	int INewWebShopSaleItem.FLD_ITEM_MAGIC4 { get; set; }
 
-	int INewWebShopSaleItem.FLD_INTExMEDIATE_SOUL_ATTxIBUTE { get; set; }
+	int INewWebShopSaleItem.FLD_INTERMEDIATE_SOUL_ATTRIBUTE { get; set; }
 
 	int INewWebShopSaleItem.FLD_SOUL_AWAKENING_STAGE { get; set; }
 
@@ -102,7 +102,7 @@ internal class NewWebShopSaleItem : INewWebShopSaleItem
 		ItemMagic2 = saleItem.FLD_ITEM_MAGIC2;
 		ItemMagic3 = saleItem.FLD_ITEM_MAGIC3;
 		ItemMagic4 = saleItem.FLD_ITEM_MAGIC4;
-		IntermediateSoulAttribute = saleItem.FLD_INTExMEDIATE_SOUL_ATTxIBUTE;
+		IntermediateSoulAttribute = saleItem.FLD_INTERMEDIATE_SOUL_ATTRIBUTE;
 		SoulAwakeningStage = saleItem.FLD_SOUL_AWAKENING_STAGE;
 		EvolutionLevel = saleItem.FLD_EVOLUTION_LEVEL;
 		FourGodsPower = saleItem.FLD_FOUx_GODS_POWEx;
@@ -121,7 +121,7 @@ internal class NewWebShopSaleItem : INewWebShopSaleItem
 		((INewWebShopSaleItem)this).FLD_ITEM_MAGIC2 = saleItem.FLD_ITEM_MAGIC2;
 		((INewWebShopSaleItem)this).FLD_ITEM_MAGIC3 = saleItem.FLD_ITEM_MAGIC3;
 		((INewWebShopSaleItem)this).FLD_ITEM_MAGIC4 = saleItem.FLD_ITEM_MAGIC4;
-		((INewWebShopSaleItem)this).FLD_INTExMEDIATE_SOUL_ATTxIBUTE = saleItem.FLD_INTExMEDIATE_SOUL_ATTxIBUTE;
+		((INewWebShopSaleItem)this).FLD_INTERMEDIATE_SOUL_ATTRIBUTE = saleItem.FLD_INTERMEDIATE_SOUL_ATTRIBUTE;
 		((INewWebShopSaleItem)this).FLD_SOUL_AWAKENING_STAGE = saleItem.FLD_SOUL_AWAKENING_STAGE;
 		((INewWebShopSaleItem)this).FLD_EVOLUTION_LEVEL = saleItem.FLD_EVOLUTION_LEVEL;
 		((INewWebShopSaleItem)this).FLD_FOUx_GODS_POWEx = saleItem.FLD_FOUx_GODS_POWEx;

@@ -24,25 +24,25 @@ internal class xxjhWebShopMenu : ICustomMenu
 			SqlCommand sqlCommand = new SqlCommand(cmdText, sqlConnection);
 			SqlCommand sqlCommand2 = new SqlCommand(cmdText2, sqlConnection);
 			sqlConnection.Open();
-			SqlDataReader sqlDataxeader = sqlCommand.ExecuteReader();
-			while (sqlDataxeader.Read())
+			SqlDataReader sqlDataReader = sqlCommand.ExecuteReader();
+			while (sqlDataReader.Read())
 			{
-				string text = sqlDataxeader["MainMenuName"].ToString();
-				int num = (int)sqlDataxeader["MainMenuID"];
+				string text = sqlDataReader["MainMenuName"].ToString();
+				int num = (int)sqlDataReader["MainMenuID"];
 				rxjhWebShopMenu.MainMenu.Add(text, num);
 				rxjhWebShopMenu.MainMenuCopy.Add(num, text);
 			}
-			sqlDataxeader.Close();
-			SqlDataReader sqlDataxeader2 = sqlCommand2.ExecuteReader();
-			while (sqlDataxeader2.Read())
+			sqlDataReader.Close();
+			SqlDataReader sqlDataReader2 = sqlCommand2.ExecuteReader();
+			while (sqlDataReader2.Read())
 			{
-				int key = (int)sqlDataxeader2["SubMenuID"];
-				string text2 = sqlDataxeader2["SubMenuName"].ToString();
-				int key2 = (int)sqlDataxeader2["MainMenuID"];
+				int key = (int)sqlDataReader2["SubMenuID"];
+				string text2 = sqlDataReader2["SubMenuName"].ToString();
+				int key2 = (int)sqlDataReader2["MainMenuID"];
 				text2 = rxjhWebShopMenu.MainMenuCopy[key2] + "_" + text2;
 				rxjhWebShopMenu.SubMenu.Add(key, text2);
 			}
-			sqlDataxeader2.Close();
+			sqlDataReader2.Close();
 		}
 		return rxjhWebShopMenu;
 	}

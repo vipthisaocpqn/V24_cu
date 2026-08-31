@@ -49189,7 +49189,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					if (World.CongTacCongKinhNghiemCuaNhomDaiPhu != 0)
 					{
 						value.DaiPhuHoiMau_Them_PhanTramKinhNghiem = World.TangKinhNghiemKhiChuaBenhNhomCuaDaiPhu;
-						value.DaiPhuHoiMau_Them_TyLeChiMang = World.NhomDaiPhuTangTyLexoiDo;
+						value.DaiPhuHoiMau_Them_TyLeChiMang = World.NhomDaiPhuTangTyLeRoiDo;
 					}
 					Buffer.BlockCopy(BitConverter.GetBytes(value.ID_ToanServerCuaNhanVat), 0, array, 84 + num * 4, 4);
 					Buffer.BlockCopy(BitConverter.GetBytes(num2), 0, array, 124 + num * 2, 2);
@@ -84075,12 +84075,12 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						商品.FLD_ITEM_MAGIC = int.Parse("200" + xNG.Next(0, 6) + "000");
 						break;
 					}
-					AddItemWithAttributes(商品.FLD_ITEM_ID, num, 1, 商品.FLD_ITEM_MAGIC, 商品.FLD_ITEM_MAGIC1, 商品.FLD_ITEM_MAGIC2, 商品.FLD_ITEM_MAGIC3, 商品.FLD_ITEM_MAGIC4, 商品.FLD_SOUL_AWAKENING_STAGE, 商品.FLD_INTExMEDIATE_SOUL_ATTxIBUTE, 商品.FLD_EVOLUTION_LEVEL, 商品.FLD_FOUx_GODS_POWEx, 商品.FLD_IS_BOUND, 商品.FLD_AVAILABLE_DAYS);
+					AddItemWithAttributes(商品.FLD_ITEM_ID, num, 1, 商品.FLD_ITEM_MAGIC, 商品.FLD_ITEM_MAGIC1, 商品.FLD_ITEM_MAGIC2, 商品.FLD_ITEM_MAGIC3, 商品.FLD_ITEM_MAGIC4, 商品.FLD_SOUL_AWAKENING_STAGE, 商品.FLD_INTERMEDIATE_SOUL_ATTRIBUTE, 商品.FLD_EVOLUTION_LEVEL, 商品.FLD_FOUx_GODS_POWEx, 商品.FLD_IS_BOUND, 商品.FLD_AVAILABLE_DAYS);
 				}
 			}
 			else
 			{
-				AddItemWithAttributes(商品.FLD_ITEM_ID, num, 1, 商品.FLD_ITEM_MAGIC, 商品.FLD_ITEM_MAGIC1, 商品.FLD_ITEM_MAGIC2, 商品.FLD_ITEM_MAGIC3, 商品.FLD_ITEM_MAGIC4, 商品.FLD_SOUL_AWAKENING_STAGE, 商品.FLD_INTExMEDIATE_SOUL_ATTxIBUTE, 商品.FLD_EVOLUTION_LEVEL, 商品.FLD_FOUx_GODS_POWEx, 商品.FLD_IS_BOUND, 商品.FLD_AVAILABLE_DAYS);
+				AddItemWithAttributes(商品.FLD_ITEM_ID, num, 1, 商品.FLD_ITEM_MAGIC, 商品.FLD_ITEM_MAGIC1, 商品.FLD_ITEM_MAGIC2, 商品.FLD_ITEM_MAGIC3, 商品.FLD_ITEM_MAGIC4, 商品.FLD_SOUL_AWAKENING_STAGE, 商品.FLD_INTERMEDIATE_SOUL_ATTRIBUTE, 商品.FLD_EVOLUTION_LEVEL, 商品.FLD_FOUx_GODS_POWEx, 商品.FLD_IS_BOUND, 商品.FLD_AVAILABLE_DAYS);
 			}
 			return;
 		}
@@ -84143,7 +84143,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				商品.FLD_ITEM_MAGIC = int.Parse("200" + xNG.Next(0, 6) + "000");
 				break;
 			}
-			AddItemWithAttributes(商品.FLD_ITEM_ID, num3, 1, 商品.FLD_ITEM_MAGIC, 商品.FLD_ITEM_MAGIC1, 商品.FLD_ITEM_MAGIC2, 商品.FLD_ITEM_MAGIC3, 商品.FLD_ITEM_MAGIC4, 商品.FLD_SOUL_AWAKENING_STAGE, 商品.FLD_INTExMEDIATE_SOUL_ATTxIBUTE, 商品.FLD_EVOLUTION_LEVEL, 商品.FLD_FOUx_GODS_POWEx, 商品.FLD_IS_BOUND, 商品.FLD_AVAILABLE_DAYS);
+			AddItemWithAttributes(商品.FLD_ITEM_ID, num3, 1, 商品.FLD_ITEM_MAGIC, 商品.FLD_ITEM_MAGIC1, 商品.FLD_ITEM_MAGIC2, 商品.FLD_ITEM_MAGIC3, 商品.FLD_ITEM_MAGIC4, 商品.FLD_SOUL_AWAKENING_STAGE, 商品.FLD_INTERMEDIATE_SOUL_ATTRIBUTE, 商品.FLD_EVOLUTION_LEVEL, 商品.FLD_FOUx_GODS_POWEx, 商品.FLD_IS_BOUND, 商品.FLD_AVAILABLE_DAYS);
 		}
 	}
 

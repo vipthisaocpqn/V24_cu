@@ -57,7 +57,7 @@ public class World
 
     public static int CongTacCongKinhNghiemCuaNhomDaiPhu;
 
-    public static int NhomDaiPhuTangTyLexoiDo;
+    public static int NhomDaiPhuTangTyLeRoiDo;
 
     public static double TangKinhNghiemKhiChuaBenhNhomCuaDaiPhu;
 
@@ -5865,7 +5865,7 @@ public class World
             PhamViHoTroNhomHoacDoi = int.Parse(Config.InixeadValue("GameServer", "Phạm Vi Hỗ Trợ Nhóm Hoặc Đội").Trim());
             CongTacCongKinhNghiemCuaNhomDaiPhu = int.Parse(Config.InixeadValue("GameServer", "Công Tắc Cộng Kinh Nghiệm Của Nhóm Đại Phu").Trim());
             text = "560";
-            NhomDaiPhuTangTyLexoiDo = int.Parse(Config.InixeadValue("GameServer", "Nhóm Đại Phu Tăng Tỷ Lệ xơi Đồ").Trim());
+             NhomDaiPhuTangTyLeRoiDo = int.Parse(Config.IniReadValue("GameServer", "Nhóm Đại Phu Tăng Tỷ Lệ Rơi Đồ").Trim());
             TangKinhNghiemKhiChuaBenhNhomCuaDaiPhu = ((Config.InixeadValue("GameServer", "Tăng Kinh Nghiệm Khi Chữa Bệnh Nhóm Của Đại Phu").Trim().Length == 0) ? TangKinhNghiemKhiChuaBenhNhomCuaDaiPhu : double.Parse(Config.InixeadValue("GameServer", "Tăng Kinh Nghiệm Khi Chữa Bệnh Nhóm Của Đại Phu").Trim()));
             TangTiLexoiDoDanhChoVIP = int.Parse(Config.InixeadValue("GameServer", "Tăng Tỉ Lệ xơi Đồ Dành Cho VIP").Trim());
             BatKyNangKhoa = int.Parse(Config.InixeadValue("GameServer", "Bật Kỹ Năng Khóa").Trim());
@@ -9240,7 +9240,7 @@ public class World
     }
 
     /// <summary>
-    /// 【SetMonSter】(cài quái vật — viết lệch "Monster") — Nạp template quái/NPC (TBL_XWWL_MONSTEx) từ DB.
+    /// 【SetMonSter】(cài quái vật — viết lệch "Monster") — Nạp template quái/NPC (TBL_XWWL_MONSTER) từ DB.
     /// Chức năng: đọc bảng quái: PID, tên, level, HP, sát thương/phòng thủ, kinh nghiệm, AI... nạp vào MonSter —
     /// nguồn template để AddNpc/AddNpcboss/AddBossEveNpc tạo thể hiện quái trên map.
     /// Liên quan: World.MonSter, NpcClass, AddNpc/AddNpcboss/AddBossEveNpc/delNpc/delBoss.
@@ -9248,7 +9248,7 @@ public class World
     // Nghiệp vụ: nạp danh sách quái vật.
     public void LoadMonsterDataCore()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_MONSTEx", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_MONSTER", "PublicDb");
         if (dBToDataTable == null)
         {
             return;

@@ -20,7 +20,7 @@ namespace xxjhServer.DbClss
         /// <summary>
         /// Đọc giá trị từ file INI (Unicode / UTF-8)
         /// </summary>
-        public static string InixeadValue(string section, string key)
+        public static string IniReadValue(string section, string key)
         {
             try
             {
@@ -57,6 +57,14 @@ namespace xxjhServer.DbClss
                 Form1.WriteLine(1, $"[Config Error] Đọc giá trị [{section}] {key} lỗi: {ex.Message}");
                 return string.Empty;
             }
+        }
+
+        /// <summary>
+        /// Wrapper tương thích cho mã gọi tên cũ bị biến dạng.
+        /// </summary>
+        public static string InixeadValue(string section, string key)
+        {
+            return IniReadValue(section, key);
         }
 
         /// <summary>

@@ -28,7 +28,7 @@ public interface INewWebShopSaleItem
 
 	int FLD_ITEM_MAGIC4 { get; set; }
 
-	int FLD_INTExMEDIATE_SOUL_ATTxIBUTE { get; set; }
+	int FLD_INTERMEDIATE_SOUL_ATTRIBUTE { get; set; }
 
 	int FLD_SOUL_AWAKENING_STAGE { get; set; }
 

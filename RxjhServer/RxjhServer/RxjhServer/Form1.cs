@@ -979,7 +979,7 @@ public class Form1 : Form
             // menuItem22
             // 
             this.menuItem22.Index = 4;
-            this.menuItem22.Text = "Reload TBL_XWWL_MONSTEx";
+            this.menuItem22.Text = "Reload TBL_XWWL_MONSTER";
             this.menuItem22.Click += new System.EventHandler(this.menuItem22_Click);
             // 
             // menuItem23
