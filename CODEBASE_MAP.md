@@ -490,6 +490,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed `BuildLinePacket` locals to English role names for line name bytes, ID bytes, status bytes and packet buffer.
 - Preserved packet offsets, lengths, status values and the Chinese compatibility wrapper; paired builds passed.
 
+# Batch 2026-08-31: LoginServer region-packet locals
+
+- Renamed `BuildRegionPacket` locals to English role names for line count, line packets, region header, region packet, payload offset and encoded identifiers.
+- Preserved packet field order, offsets, length calculations, server indexes and legacy wrapper behavior; paired builds passed.
+
 # Batch 2026-08-31: LoginServer registry lookup/disconnect locals
 
 - Renamed local player/session and server registry variables in `World.cs` lookup, kick, online-count and disconnect flows to English business names.

@@ -648,40 +648,40 @@ namespace loginServer
 		public byte[] BuildRegionPacket(int regionId)
 		{
 			ServerClass serverClass = World.ServerList[regionId];
-			int num = serverClass.ServerCount;
-			if (num > 20)
+			int lineCount = serverClass.ServerCount;
+			if (lineCount > 20)
 			{
-				num = 20;
+				lineCount = 20;
 			}
-			byte[] bytes = Encoding.Default.GetBytes(serverClass.SERVER_NAME);
-			int num2 = 0;
-			List<byte[]> list = new List<byte[]>();
-			for (int i = 0; i < num; i++)
+			byte[] regionNameBytes = Encoding.Default.GetBytes(serverClass.SERVER_NAME);
+			int linePayloadLength = 0;
+			List<byte[]> linePackets = new List<byte[]>();
+			for (int lineIndex = 0; lineIndex < lineCount; lineIndex++)
 			{
-				byte[] array = BuildLinePacket(World.RegionLineStatus[i], serverClass.ServerList[i].ServerId, serverClass.ServerList[i].ServerZId, serverClass.ServerList[i].SERVER_NAME);
-				num2 += array.Length;
-				list.Add(array);
+				byte[] linePacket = BuildLinePacket(World.RegionLineStatus[lineIndex], serverClass.ServerList[lineIndex].ServerId, serverClass.ServerList[lineIndex].ServerZId, serverClass.ServerList[lineIndex].SERVER_NAME);
+				linePayloadLength += linePacket.Length;
+				linePackets.Add(linePacket);
 			}
-			byte[] array2 = new byte[14 + bytes.Length];
-			byte[] array3 = new byte[num2 + array2.Length];
-			int num3 = 0;
-			for (int j = 0; j < num; j++)
+			byte[] regionHeader = new byte[14 + regionNameBytes.Length];
+			byte[] regionPacket = new byte[linePayloadLength + regionHeader.Length];
+			int payloadOffset = 0;
+			for (int lineIndex = 0; lineIndex < lineCount; lineIndex++)
 			{
-				byte[] array4 = list[j];
-				Buffer.BlockCopy(array4, 0, array3, array2.Length + num3, array4.Length);
-				num3 += array4.Length;
+				byte[] linePacket = linePackets[lineIndex];
+				Buffer.BlockCopy(linePacket, 0, regionPacket, regionHeader.Length + payloadOffset, linePacket.Length);
+				payloadOffset += linePacket.Length;
 			}
-			byte[] bytes2 = BitConverter.GetBytes(regionId + 1);
-			byte[] bytes3 = BitConverter.GetBytes(num);
-			byte[] bytes4 = BitConverter.GetBytes(bytes.Length);
-			array2[0] = bytes2[0];
-			array2[array2.Length - 8] = 1;
-			array2[2] = bytes4[0];
-			array2[array2.Length - 4] = bytes3[0];
-			array2[array2.Length - 6] = 1;
-			Buffer.BlockCopy(bytes, 0, array2, 4, bytes.Length);
-			Buffer.BlockCopy(array2, 0, array3, 0, array2.Length);
-			return array3;
+			byte[] regionIdBytes = BitConverter.GetBytes(regionId + 1);
+			byte[] lineCountBytes = BitConverter.GetBytes(lineCount);
+			byte[] regionNameLengthBytes = BitConverter.GetBytes(regionNameBytes.Length);
+			regionHeader[0] = regionIdBytes[0];
+			regionHeader[regionHeader.Length - 8] = 1;
+			regionHeader[2] = regionNameLengthBytes[0];
+			regionHeader[regionHeader.Length - 4] = lineCountBytes[0];
+			regionHeader[regionHeader.Length - 6] = 1;
+			Buffer.BlockCopy(regionNameBytes, 0, regionHeader, 4, regionNameBytes.Length);
+			Buffer.BlockCopy(regionHeader, 0, regionPacket, 0, regionHeader.Length);
+			return regionPacket;
 		}
 
 		// wrapper tương thích cho API dựng packet line legacy.
