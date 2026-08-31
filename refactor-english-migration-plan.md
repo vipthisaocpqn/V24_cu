@@ -6913,6 +6913,12 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Preserved DB columns, packet offsets/lengths/payloads and all Chinese compatibility properties.
 - Verification: paired GS/LS `Debug|x86` builds passed with caller, overload and protected-surface audits.
 
+## Batch 2026-08-31: GS reward/recipe type canonicalization
+
+- Promoted five typoed reward/recipe model types to correct English canonical names and migrated declarations and loaders.
+- Kept legacy aliases for compatibility and preserved DB/JSON names, values, packet behavior and protected runtime surfaces.
+- Verification: paired builds and full type/caller/protected-surface audit passed.
+
 ## Batch 2026-08-31: crafting/alchemy required-item type canonicalization
 
 - Canonicalized the two typoed recipe ingredient types to `CraftingRequiredItem` and `AlchemyRequiredItem` and migrated traced callers.

@@ -1,7 +1,8 @@
 namespace xxjhServer;
 
 // Maps arena point reward rows while preserving the original SQL table and column names.
-public class ArenaPointxewardTier
+// Nghiệp vụ: mô hình phần thưởng điểm đấu trường.
+public class ArenaPointRewardTier
 {
 	private int _ranking;
 
@@ -119,3 +120,6 @@ public class ArenaPointxewardTier
 		}
 	}
 }
+
+// wrapper tương thích cho tên kiểu legacy bị lỗi mã hóa.
+public class ArenaPointxewardTier : ArenaPointRewardTier { }

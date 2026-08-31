@@ -1,7 +1,8 @@
 namespace xxjhServer;
 
 // Maps battle royale reward rows while preserving the original SQL table and column names.
-public class BattlexoyalexewardTier
+// Nghiệp vụ: mô hình phần thưởng theo hạng battle royale.
+public class BattleRoyaleRewardTier
 {
 	private int _ranking;
 
@@ -119,3 +120,6 @@ public class BattlexoyalexewardTier
 		}
 	}
 }
+
+// wrapper tương thích cho tên kiểu legacy bị lỗi mã hóa.
+public class BattlexoyalexewardTier : BattleRoyaleRewardTier { }

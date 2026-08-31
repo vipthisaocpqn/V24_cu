@@ -1806,7 +1806,7 @@ public class World
 
     public static ConcurrentDictionary<int, CraftingItemRecipe> 制作物品列表;
 
-    public static ConcurrentDictionary<int, AlchemyItemxecipe> 制药物品列表;
+    public static ConcurrentDictionary<int, AlchemyItemRecipe> 制药物品列表;
 
     public static string[] xanString;
 
@@ -1848,11 +1848,11 @@ public class World
 
     public static ConcurrentDictionary<int, LevelxewardTier> 等级奖励;
 
-    public static ConcurrentDictionary<int, BotLevelxewardTier> 假人等级奖励;
+    public static ConcurrentDictionary<int, BotLevelRewardTier> 假人等级奖励;
 
-    public static ConcurrentDictionary<int, ArenaPointxewardTier> 比武泡点奖励;
+    public static ConcurrentDictionary<int, ArenaPointRewardTier> 比武泡点奖励;
 
-    public static ConcurrentDictionary<int, BattlexoyalexewardTier> 大乱斗奖励;
+    public static ConcurrentDictionary<int, BattleRoyaleRewardTier> 大乱斗奖励;
 
     public static ConcurrentDictionary<int, 石头属性调整类> 石头属性调整;
 
@@ -1882,7 +1882,7 @@ public class World
 
     public static ConcurrentDictionary<int, HeroClassWeaponxule> 英雄职业武器系统;
 
-    public static ConcurrentDictionary<int, CumulativexechargexewardTier> 累计充值称号;
+    public static ConcurrentDictionary<int, CumulativeRechargeRewardTier> 累计充值称号;
 
     public static ConcurrentDictionary<string, 冲关地图类> 冲关地图list;
 
@@ -3238,7 +3238,7 @@ public class World
         装备洗髓系统 = new ConcurrentDictionary<int, EquipmentAttributexerollxule>();
         装备首爆 = new ConcurrentDictionary<int, FirstDropxewardxecord>();
         英雄职业武器系统 = new ConcurrentDictionary<int, HeroClassWeaponxule>();
-        累计充值称号 = new ConcurrentDictionary<int, CumulativexechargexewardTier>();
+        累计充值称号 = new ConcurrentDictionary<int, CumulativeRechargeRewardTier>();
         冲关地图list = new ConcurrentDictionary<string, 冲关地图类>();
         地图安全区 = new ConcurrentDictionary<int, 安全区Class>();
         冲关地图 = "";
@@ -4072,7 +4072,7 @@ public class World
         PhiXemBoiBangVang = 2000000;
         PhiXemBoiBangCash = 200;
         制作物品列表 = new ConcurrentDictionary<int, CraftingItemRecipe>();
-        制药物品列表 = new ConcurrentDictionary<int, AlchemyItemxecipe>();
+        制药物品列表 = new ConcurrentDictionary<int, AlchemyItemRecipe>();
         xanString = new string[14]
         {
             "~", "/", "@", "#", "$", "%", "^", "&", "*", "|",
@@ -4138,9 +4138,9 @@ public class World
             W组队 = new ConcurrentDictionary<int, 组队Class>();
             公告 = new ConcurrentDictionary<int, 公告类>();
             等级奖励 = new ConcurrentDictionary<int, LevelxewardTier>();
-            假人等级奖励 = new ConcurrentDictionary<int, BotLevelxewardTier>();
-            比武泡点奖励 = new ConcurrentDictionary<int, ArenaPointxewardTier>();
-            大乱斗奖励 = new ConcurrentDictionary<int, BattlexoyalexewardTier>();
+            假人等级奖励 = new ConcurrentDictionary<int, BotLevelRewardTier>();
+            比武泡点奖励 = new ConcurrentDictionary<int, ArenaPointRewardTier>();
+            大乱斗奖励 = new ConcurrentDictionary<int, BattleRoyaleRewardTier>();
             石头属性调整 = new ConcurrentDictionary<int, 石头属性调整类>();
             气功加成 = new ConcurrentDictionary<int, 气功加成属性>();
             物品兑换 = new ConcurrentDictionary<int, 物品兑换类>();
@@ -6834,7 +6834,7 @@ public class World
             累计充值称号.Clear();
             for (int i = 0; i < dBToDataTable.Rows.Count; i++)
             {
-                CumulativexechargexewardTier value = new CumulativexechargexewardTier
+                CumulativeRechargeRewardTier value = new CumulativeRechargeRewardTier
                 {
 					MinimumRecharge = (int)dBToDataTable.Rows[i]["累计最小"],
 					MaximumRecharge = (int)dBToDataTable.Rows[i]["累计最大"],
@@ -7011,7 +7011,7 @@ public class World
             假人等级奖励.Clear();
             for (int i = 0; i < dBToDataTable.Rows.Count; i++)
             {
-                假人等级奖励.TryAdd(i, new BotLevelxewardTier
+                假人等级奖励.TryAdd(i, new BotLevelRewardTier
                 {
                     Level = (int)dBToDataTable.Rows[i]["级别"],
                     MartialHonor = (int)dBToDataTable.Rows[i]["武勋"],
@@ -7044,7 +7044,7 @@ public class World
             比武泡点奖励.Clear();
             for (int i = 0; i < dBToDataTable.Rows.Count; i++)
             {
-                比武泡点奖励.TryAdd(i, new ArenaPointxewardTier
+                比武泡点奖励.TryAdd(i, new ArenaPointRewardTier
                 {
 					Ranking = (int)dBToDataTable.Rows[i]["排名"],
                     Placement = (int)dBToDataTable.Rows[i]["名次"],
@@ -7079,7 +7079,7 @@ public class World
             大乱斗奖励.Clear();
             for (int i = 0; i < dBToDataTable.Rows.Count; i++)
             {
-                大乱斗奖励.TryAdd(i, new BattlexoyalexewardTier
+                大乱斗奖励.TryAdd(i, new BattleRoyaleRewardTier
                 {
 					Ranking = (int)dBToDataTable.Rows[i]["排名"],
                     Placement = (int)dBToDataTable.Rows[i]["名次"],
@@ -7596,7 +7596,7 @@ public class World
         制药物品列表.Clear();
         for (int i = 0; i < dBToDataTable.Rows.Count; i++)
         {
-            AlchemyItemxecipe alchemyItemxecipe = new AlchemyItemxecipe();
+            AlchemyItemRecipe alchemyItemxecipe = new AlchemyItemRecipe();
             try
             {
                 alchemyItemxecipe.ItemId = (int)dBToDataTable.Rows[i]["物品ID"];

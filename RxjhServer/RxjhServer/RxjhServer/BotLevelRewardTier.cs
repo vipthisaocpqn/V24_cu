@@ -1,7 +1,8 @@
 namespace xxjhServer;
 
 // Maps bot level reward rows while preserving the original SQL table and column names.
-public class BotLevelxewardTier
+// Nghiệp vụ: mô hình phần thưởng cấp độ bot.
+public class BotLevelRewardTier
 {
 	private int _level;
 
@@ -101,3 +102,6 @@ public class BotLevelxewardTier
 		}
 	}
 }
+
+// wrapper tương thích cho tên kiểu legacy bị lỗi mã hóa.
+public class BotLevelxewardTier : BotLevelRewardTier { }

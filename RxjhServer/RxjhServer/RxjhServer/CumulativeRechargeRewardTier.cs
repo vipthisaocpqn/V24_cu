@@ -1,7 +1,8 @@
 namespace xxjhServer;
 
 // Maps rows from `累计充值称号` while preserving the database schema names.
-public class CumulativexechargexewardTier
+// Nghiệp vụ: mô hình gói thưởng theo ngưỡng nạp tích lũy.
+public class CumulativeRechargeRewardTier
 {
 	private int _maximumxecharge;
 
@@ -177,3 +178,6 @@ public class CumulativexechargexewardTier
 		return string.Empty;
 	}
 }
+
+// wrapper tương thích cho tên kiểu legacy bị lỗi mã hóa.
+public class CumulativexechargexewardTier : CumulativeRechargeRewardTier { }
