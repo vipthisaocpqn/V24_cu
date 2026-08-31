@@ -196,21 +196,21 @@ namespace loginServer
 
 		private HandleResult OnAccept(IntPtr connId, IntPtr pClient)
 		{
-			int num = 0;
+			int acceptStep = 0;
 			try
 			{
-				string ip = string.Empty;
-				ushort port = 0;
-				if (!Server.GetRemoteAddress(connId, ref ip, ref port))
+				string remoteIp = string.Empty;
+				ushort remotePort = 0;
+				if (!Server.GetRemoteAddress(connId, ref remoteIp, ref remotePort))
 				{
 					AddMsg($" > [{connId},OnAccept] -> GetRemoteAddress(connId, ref ip, ref port) Error");
 					return HandleResult.Error;
 				}
-				num = 11;
+				acceptStep = 11;
 				if (World.IpBanEnabled == 1)
 				{
-					IPAddress iPAddress = new IPAddress((uint)IPAddress.HostToNetworkOrder((int)IpToInt(ip)));
-					if (World.BipList.Contains(iPAddress))
+					IPAddress remoteAddress = new IPAddress((uint)IPAddress.HostToNetworkOrder((int)IpToInt(remoteIp)));
+					if (World.BipList.Contains(remoteAddress))
 					{
 					if (World.DisconnectEnabled)
 						{
@@ -221,39 +221,39 @@ namespace loginServer
 							Stop();
 						}
 					}
-					DateTime value = DateTime.Now;
-					int num2 = 0;
-					foreach (NetState value2 in World.ConnectLst.Values)
+					DateTime firstConnectionTime = DateTime.Now;
+					int sameIpCount = 0;
+					foreach (NetState existingState in World.ConnectLst.Values)
 					{
-						if (value2.ToString() == iPAddress.ToString())
+						if (existingState.ToString() == remoteAddress.ToString())
 						{
-							value = value2.Ljtime;
-							num2++;
+							firstConnectionTime = existingState.Ljtime;
+							sameIpCount++;
 						}
 					}
-					if (num2 > World.GameLoginMaxConnections)
+					if (sameIpCount > World.GameLoginMaxConnections)
 					{
-						if ((int)DateTime.Now.Subtract(value).TotalMilliseconds < World.GameLoginMaxConnectionTime)
+						if ((int)DateTime.Now.Subtract(firstConnectionTime).TotalMilliseconds < World.GameLoginMaxConnectionTime)
 						{
-							Form1.WriteLine(1, "到达IP最大连接数" + iPAddress.ToString());
-							if (World.FilterListEnabled && !World.BipList.Contains(iPAddress))
+							Form1.WriteLine(1, "到达IP最大连接数" + remoteAddress.ToString());
+							if (World.FilterListEnabled && !World.BipList.Contains(remoteAddress))
 							{
-								World.BipList.Add(iPAddress);
+								World.BipList.Add(remoteAddress);
 							}
 							Disconnect(connId);
 							try
 							{
-								Queue queue = Queue.Synchronized(new Queue());
-								foreach (NetState value3 in World.ConnectLst.Values)
+								Queue disconnectQueue = Queue.Synchronized(new Queue());
+								foreach (NetState matchingState in World.ConnectLst.Values)
 								{
-									if (value3.ToString() == iPAddress.ToString())
+									if (matchingState.ToString() == remoteAddress.ToString())
 									{
-										queue.Enqueue(value3);
+										disconnectQueue.Enqueue(matchingState);
 									}
 								}
-								while (queue.Count > 0)
+								while (disconnectQueue.Count > 0)
 								{
-									((NetState)queue.Dequeue()).Dispose();
+									((NetState)disconnectQueue.Dequeue()).Dispose();
 								}
 							}
 							catch
@@ -263,34 +263,34 @@ namespace loginServer
 					}
 					else
 					{
-						num = 1;
-						ClientInfo clientInfo = InitClientData(connId, ip, port);
-						num = 2;
+						acceptStep = 1;
+						ClientInfo clientInfo = InitClientData(connId, remoteIp, remotePort);
+						acceptStep = 2;
 						if (!extra.Set(connId, clientInfo))
 						{
 							AddMsg($" > [{connId},OnAccept] -> SetConnectionExtra(connId, ci) Error");
 							return HandleResult.Error;
 						}
-						num = 3;
+						acceptStep = 3;
 						new NetState(clientInfo).StartNetworkProcessing();
 					}
 				}
 				else
 				{
-					num = 12;
-					ClientInfo clientInfo2 = InitClientData(connId, ip, port);
+					acceptStep = 12;
+					ClientInfo clientInfo2 = InitClientData(connId, remoteIp, remotePort);
 					if (!extra.Set(connId, clientInfo2))
 					{
 						AddMsg($" > [{connId},OnAccept] -> SetConnectionExtra(connId, ci) Error");
 						return HandleResult.Error;
 					}
-					num = 13;
+					acceptStep = 13;
 						new NetState(clientInfo2).StartNetworkProcessing();
 				}
 			}
 			catch (Exception)
 			{
-				AddMsg($" > [{connId}{num},OnAccept] -> OnAccept Error");
+				AddMsg($" > [{connId}{acceptStep},OnAccept] -> OnAccept Error");
 				return HandleResult.Error;
 			}
 			return HandleResult.Ok;

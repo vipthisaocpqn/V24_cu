@@ -3719,4 +3719,5 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: renamed LoginServer AT decrypt/timer callback parameters to `encryptedPacket`, `timerSource` and `elapsedEventArgs`; XOR, key indexing, timer registration and transport unchanged; paired builds passed.
 2026-08-31: renamed LoginServer `AtServerConnect.Send` length parameter to `payloadLength`; native send length, packet bytes, callback and AT transport unchanged; paired builds passed.
 2026-08-31: renamed LoginServer AT `Setup`/`Sestup` port parameters to `serverPort`; endpoint construction, retry forwarding, handshake payloads and transport unchanged; paired builds passed.
+2026-08-31: normalized LoginServer `Listener.OnAccept` connection locals; IP-ban limits, native registration, disconnect ordering and client protocol behavior unchanged; paired builds passed.
 2026-08-31: renamed LoginServer private AT fields `atPort`/`automaticConnectionTimer` to `authenticationPort`/`connectionRetryTimer`; all references audited and paired builds passed.

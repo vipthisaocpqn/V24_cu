@@ -855,6 +855,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed `Setup` and compatibility `Sestup` port parameters to `serverPort`.
 - Preserved endpoint construction, retry forwarding, handshake payloads and AT transport.
 
+# Batch 2026-08-31: LoginServer listener accept locals
+
+- Normalized `OnAccept` connection state locals to `acceptStep`, `remoteIp`, `remotePort`, `remoteAddress`, `firstConnectionTime`, `sameIpCount`, `existingState`, `matchingState` and `disconnectQueue`.
+- Preserved IP-ban limits, native extra registration, disconnect ordering and client protocol behavior.
+
 # Batch 2026-08-31: LoginServer AT retry state
 
 - Renamed private AT fields `atPort` and `automaticConnectionTimer` to `authenticationPort` and `connectionRetryTimer`.
