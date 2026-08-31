@@ -7133,3 +7133,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize local collections and player references in `World.RecheckUserLogins`.
 - Preserve SQL, duplicate-session handling and server identity semantics.
+
+## Batch 2026-08-31: LoginServer config registry locals
+
+- Normalize local node/server/line configuration variables in `World.cs`.
+- Keep INI keys, indexes, IDs and server registry behavior unchanged.

@@ -361,37 +361,37 @@ namespace loginServer
 				SqlConnect = "server=" + Config.IniReadValue("LoginServer", "Server").Trim() + ";uid=" + Config.IniReadValue("LoginServer", "UserName").Trim() + ";pwd=" + Config.IniReadValue("LoginServer", "PassWord").Trim() + ";database=" + Config.IniReadValue("LoginServer", "DataName").Trim()
 			});
 			NodeServer.Clear();
-			int num = int.Parse(Config.IniReadValue("NodeServer", "ServerCount").Trim());
-			for (int j = 0; j < num; j++)
+			int nodeCount = int.Parse(Config.IniReadValue("NodeServer", "ServerCount").Trim());
+			for (int nodeIndex = 0; nodeIndex < nodeCount; nodeIndex++)
 			{
-				NodeServer.Add(j, Config.IniReadValue("NodeServer", "ServerAddr" + (j + 1)).Trim());
+				NodeServer.Add(nodeIndex, Config.IniReadValue("NodeServer", "ServerAddr" + (nodeIndex + 1)).Trim());
 			}
 			ServerCount = int.Parse(Config.IniReadValue("LoginServer", "serverCount"));
 			ServerList.Clear();
-			for (int k = 0; k < ServerCount; k++)
+			for (int serverIndex = 0; serverIndex < ServerCount; serverIndex++)
 			{
 				ServerClass serverClass = new ServerClass();
-				serverClass.SERVER_NAME = Config.IniReadValue("server" + k, "servername");
-				serverClass.ServerCount = int.Parse(Config.IniReadValue("server" + k, "serverCount"));
-				for (int l = 0; l < serverClass.ServerCount; l++)
+				serverClass.SERVER_NAME = Config.IniReadValue("server" + serverIndex, "servername");
+				serverClass.ServerCount = int.Parse(Config.IniReadValue("server" + serverIndex, "serverCount"));
+				for (int lineIndex = 0; lineIndex < serverClass.ServerCount; lineIndex++)
 				{
-					ServerXlClass serverXlClass = new ServerXlClass();
-					string[] array2 = Config.IniReadValue("server" + k, "server" + l).Split(',');
-					serverXlClass.SERVER_NAME = array2[0];
-					serverXlClass.ServerId = l;
-					serverXlClass.ServerZId = int.Parse(array2[4]);
-					serverXlClass.SERVER_IP = array2[2];
-					serverXlClass.SERVER_PORT = array2[3];
-					serverClass.ServerList.Add(serverXlClass);
+					ServerXlClass serverLine = new ServerXlClass();
+					string[] lineFields = Config.IniReadValue("server" + serverIndex, "server" + lineIndex).Split(',');
+					serverLine.SERVER_NAME = lineFields[0];
+					serverLine.ServerId = lineIndex;
+					serverLine.ServerZId = int.Parse(lineFields[4]);
+					serverLine.SERVER_IP = lineFields[2];
+					serverLine.SERVER_PORT = lineFields[3];
+					serverClass.ServerList.Add(serverLine);
 				}
-				ServerXlClass serverXlClass2 = new ServerXlClass();
-				string[] array3 = Config.IniReadValue("server" + k, "serverX").Split(',');
-				serverXlClass2.SERVER_NAME = array3[0];
-				serverXlClass2.ServerId = 20;
-				serverXlClass2.ServerZId = int.Parse(array3[4]);
-				serverXlClass2.SERVER_IP = array3[2];
-				serverXlClass2.SERVER_PORT = array3[3];
-				serverClass.ServerList.Add(serverXlClass2);
+				ServerXlClass fallbackLine = new ServerXlClass();
+				string[] fallbackFields = Config.IniReadValue("server" + serverIndex, "serverX").Split(',');
+				fallbackLine.SERVER_NAME = fallbackFields[0];
+				fallbackLine.ServerId = 20;
+				fallbackLine.ServerZId = int.Parse(fallbackFields[4]);
+				fallbackLine.SERVER_IP = fallbackFields[2];
+				fallbackLine.SERVER_PORT = fallbackFields[3];
+				serverClass.ServerList.Add(fallbackLine);
 				ServerList.Add(serverClass);
 			}
 			SetConfig3();

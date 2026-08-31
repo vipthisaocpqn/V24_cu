@@ -469,3 +469,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed local registry variables in `World.RecheckUserLogins` to `stalePlayers`, `duplicatePlayers`, `recheckedPlayer`, `existingPlayer`, `registeredPlayer` and `stalePlayer`.
 - SQL text, session reconciliation behavior and server IDs remain unchanged; paired builds passed.
+
+# Batch 2026-08-31: LoginServer config registry locals
+
+- Renamed local node/server/line configuration variables in `World.cs` to `nodeCount`, `nodeIndex`, `serverIndex`, `lineIndex`, `serverLine`, `lineFields`, `fallbackLine` and `fallbackFields`.
+- Preserved all INI section/key strings, indexes, server IDs and registry behavior; paired builds passed.
