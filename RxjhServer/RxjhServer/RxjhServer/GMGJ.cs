@@ -676,10 +676,10 @@ public class GMGJ : Form
 			num3 = method_0(comboBox16.Text, int.Parse(textBox66.Text));
 			num4 = method_0(comboBox17.Text, int.Parse(textBox67.Text));
 			num5 = method_0(comboBox18.Text, int.Parse(textBox68.Text));
-			int 初级附魂 = int.Parse(textBoxChuHun.Text);
-			int 中级附魂 = int.Parse(textBoxZH.Text);
-			int 进化 = int.Parse(textBoxJH.Text);
-			int 绑定 = ((!(comboBox19.Text == "不绑")) ? 1 : 0);
+			int primarySoulAttachment = int.Parse(textBoxChuHun.Text);
+			int intermediateSoulAttachment = int.Parse(textBoxZH.Text);
+			int evolutionLevel = int.Parse(textBoxJH.Text);
+			int bindState = ((!(comboBox19.Text == "不绑")) ? 1 : 0);
 			Players players = World.FindPlayerByName(textBox1.Text);
 			if (players != null)
 			{
@@ -689,7 +689,7 @@ public class GMGJ : Form
 					tishi.Text = "该玩家没有空位了,请通知玩家清理背包后再尝试";
 					return;
 				}
-				players.AddItemWithAttributes(int.Parse(comboBox12.Text), num7, int.Parse(textBox17.Text), num, num2, num3, num4, num5, 初级附魂, 中级附魂, 进化, 绑定, 0);
+				players.AddItemWithAttributes(int.Parse(comboBox12.Text), num7, int.Parse(textBox17.Text), num, num2, num3, num4, num5, primarySoulAttachment, intermediateSoulAttachment, evolutionLevel, bindState, 0);
 				players.SendSystemMessage("获得 " + ItmeClass.GetItemName(int.Parse(comboBox12.Text)), 10, "GM提示");
 				tishi.Text = "玩家后台已经将物品成功刷入玩家[" + players.UserName + "]背包中";
 			}
@@ -710,11 +710,11 @@ public class GMGJ : Form
 	/// </summary>
 	private void button2_Click(object sender, EventArgs e)
 	{
-		int 元宝 = int.Parse(textBox2.Text);
+		int goldAmount = int.Parse(textBox2.Text);
 			Players players = World.FindPlayerByName(textBox1.Text);
 		if (players != null)
 		{
-			players.AuditGoldData(元宝, 1, "在线GM工具");
+			players.AuditGoldData(goldAmount, 1, "在线GM工具");
 			tishi.Text = "玩家后台刷取增加元宝成功";
 		}
 		else
@@ -775,11 +775,11 @@ public class GMGJ : Form
 	/// </summary>
 	private void button6_Click(object sender, EventArgs e)
 	{
-		int 武勋 = int.Parse(textBox2.Text);
+		int martialMeritAmount = int.Parse(textBox2.Text);
 			Players players = World.FindPlayerByName(textBox1.Text);
 		if (players != null)
 		{
-			players.AdjustMartialMerit(武勋, 1, "GM工具2");
+			players.AdjustMartialMerit(martialMeritAmount, 1, "GM工具2");
 			players.CalculateCharacterBaseData3();
 			players.UpdateHealthManaSp();
 			players.UpdateSkillsAndStatus();
@@ -1247,11 +1247,11 @@ public class GMGJ : Form
 	/// </summary>
 	private void button24_Click(object sender, EventArgs e)
 	{
-		int 武勋 = int.Parse(textBox2.Text);
+		int martialMeritAmount = int.Parse(textBox2.Text);
 			Players players = World.FindPlayerByName(textBox1.Text);
 		if (players != null)
 		{
-			players.AdjustMartialMerit(武勋, 0, "GM工具2");
+			players.AdjustMartialMerit(martialMeritAmount, 0, "GM工具2");
 			tishi.Text = "玩家后台刷取减少武勋成功";
 		}
 		else
@@ -1271,11 +1271,11 @@ public class GMGJ : Form
 	/// </summary>
 	private void button25_Click(object sender, EventArgs e)
 	{
-		int 元宝 = int.Parse(textBox2.Text);
+		int goldAmount = int.Parse(textBox2.Text);
 			Players players = World.FindPlayerByName(textBox1.Text);
 		if (players != null)
 		{
-			players.AuditGoldData(元宝, 0, "在线GM工具2");
+			players.AuditGoldData(goldAmount, 0, "在线GM工具2");
 			tishi.Text = "玩家后台刷取减少元宝成功";
 		}
 		else

@@ -309,6 +309,12 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Preserved public methods, Chinese compatibility wrappers, packet offsets/lengths, SQL/schema, command strings and protected fields.
 - Verification: scope/caller/recursion/collision audit passed; paired GS/LS `Debug|x86` builds passed.
 
+# Batch 2026-08-31: GS GM local identifiers
+
+- Renamed the Chinese local variables used by GM item creation, gold adjustment and martial-merit adjustment handlers to English.
+- Preserved UI values, business calls, SQL/protocol strings and public/protected surfaces.
+- Verification: caller/scope audit passed; paired GS/LS `Debug|x86` builds passed.
+
 # Batch 2026-08-31: GS item-use local identifiers
 
 - Renamed the local Chinese identifiers in the `SuDungVatPham` inventory-use flow to English.
