@@ -1105,3 +1105,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed frame buffer, offset, length and payload locals in `ProcessDataReceived`.
 - Preserved frame markers, length reads, offsets, dispatch order and payload bytes.
+
+# Batch 2026-08-31: LoginServer AT attack dispatch parameters
+
+- Renamed `ThreadParameter` locals by physical/magic attack branch and variant.
+- Preserved attack selector values, worker properties, delegate targets and packet payload construction.

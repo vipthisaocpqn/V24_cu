@@ -294,10 +294,10 @@ namespace loginServer
 							{
 								if ((playerS2.PhysicalPlayerAttackThread.ThreadState.ToString() == "Stopped" || playerS2.PhysicalPlayerAttackThread.ThreadState.ToString() == "Unstarted") && !playerS2.PhysicalPlayerAttackThread.ThreadState.ToString().Contains("StopRequested"))
 								{
-									ThreadParameter parameter13 = new ThreadParameter(data);
+									ThreadParameter physicalPlayerThreadParameter = new ThreadParameter(data);
 									playerS2.StartPhysicalPlayerAttack = ProcessPhysicalPlayerAttack;
 									playerS2.PhysicalPlayerAttackThread = new Thread(playerS2.StartPhysicalPlayerAttack);
-									playerS2.PhysicalPlayerAttackThread.Start(parameter13);
+									playerS2.PhysicalPlayerAttackThread.Start(physicalPlayerThreadParameter);
 								}
 								else
 								{
@@ -306,11 +306,11 @@ namespace loginServer
 							}
 							else
 							{
-								ThreadParameter parameter14 = new ThreadParameter(data);
+								ThreadParameter physicalPlayerFallbackParameter = new ThreadParameter(data);
 									playerS2.StartPhysicalPlayerAttack = ProcessPhysicalPlayerAttack;
 								playerS2.PhysicalPlayerAttackThread = new Thread(playerS2.StartPhysicalPlayerAttack);
 								playerS2.PhysicalPlayerAttackThread.IsBackground = true;
-								playerS2.PhysicalPlayerAttackThread.Start(parameter14);
+								playerS2.PhysicalPlayerAttackThread.Start(physicalPlayerFallbackParameter);
 							}
 							break;
 						case 1:
@@ -318,25 +318,25 @@ namespace loginServer
 							{
 								if ((playerS2.PhysicalMonsterAttackThread.ThreadState.ToString() == "Stopped" || playerS2.PhysicalMonsterAttackThread.ThreadState.ToString() == "Unstarted") && !playerS2.PhysicalMonsterAttackThread.ThreadState.ToString().Contains("StopRequested"))
 								{
-									ThreadParameter parameter15 = new ThreadParameter(data);
+									ThreadParameter physicalMonsterThreadParameter = new ThreadParameter(data);
 									playerS2.StartPhysicalMonsterAttack = ProcessPhysicalMonsterAttack;
 									playerS2.PhysicalMonsterAttackThread = new Thread(playerS2.StartPhysicalMonsterAttack);
-									playerS2.PhysicalMonsterAttackThread.Start(parameter15);
+									playerS2.PhysicalMonsterAttackThread.Start(physicalMonsterThreadParameter);
 								}
 								else if (playerS2.PhysicalMonsterAttackThread1 == null)
 								{
-									ThreadParameter parameter16 = new ThreadParameter(data);
+									ThreadParameter physicalMonsterVariant1InitialParameter = new ThreadParameter(data);
 									playerS2.StartPhysicalMonsterAttack1 = ProcessPhysicalMonsterAttackVariant1;
 									playerS2.PhysicalMonsterAttackThread1 = new Thread(playerS2.StartPhysicalMonsterAttack1);
 									playerS2.PhysicalMonsterAttackThread1.IsBackground = true;
-									playerS2.PhysicalMonsterAttackThread1.Start(parameter16);
+									playerS2.PhysicalMonsterAttackThread1.Start(physicalMonsterVariant1InitialParameter);
 								}
 								else if ((playerS2.PhysicalMonsterAttackThread1.ThreadState.ToString() == "Stopped" || playerS2.PhysicalMonsterAttackThread1.ThreadState.ToString() == "Unstarted") && !playerS2.PhysicalMonsterAttackThread1.ThreadState.ToString().Contains("StopRequested"))
 								{
-									ThreadParameter parameter17 = new ThreadParameter(data);
+									ThreadParameter physicalMonsterVariant1ThreadParameter = new ThreadParameter(data);
 									playerS2.StartPhysicalMonsterAttack1 = ProcessPhysicalMonsterAttackVariant1;
 									playerS2.PhysicalMonsterAttackThread1 = new Thread(playerS2.StartPhysicalMonsterAttack1);
-									playerS2.PhysicalMonsterAttackThread1.Start(parameter17);
+									playerS2.PhysicalMonsterAttackThread1.Start(physicalMonsterVariant1ThreadParameter);
 								}
 								else
 								{
@@ -345,11 +345,11 @@ namespace loginServer
 							}
 							else
 							{
-								ThreadParameter parameter18 = new ThreadParameter(data);
+								ThreadParameter physicalMonsterFallbackParameter = new ThreadParameter(data);
 									playerS2.StartPhysicalMonsterAttack = ProcessPhysicalMonsterAttack;
 								playerS2.PhysicalMonsterAttackThread = new Thread(playerS2.StartPhysicalMonsterAttack);
 								playerS2.PhysicalMonsterAttackThread.IsBackground = true;
-								playerS2.PhysicalMonsterAttackThread.Start(parameter18);
+								playerS2.PhysicalMonsterAttackThread.Start(physicalMonsterFallbackParameter);
 							}
 							break;
 						case 2:
@@ -357,10 +357,10 @@ namespace loginServer
 							{
 								if ((playerS2.MagicPlayerAttackThread.ThreadState.ToString() == "Stopped" || playerS2.MagicPlayerAttackThread.ThreadState.ToString() == "Unstarted") && !playerS2.MagicPlayerAttackThread.ThreadState.ToString().Contains("StopRequested"))
 								{
-									ThreadParameter parameter11 = new ThreadParameter(data, playerS2);
+								ThreadParameter magicPlayerThreadParameter = new ThreadParameter(data, playerS2);
 									playerS2.StartMagicPlayerAttack = ProcessMagicPlayerAttack;
 									playerS2.MagicPlayerAttackThread = new Thread(playerS2.StartMagicPlayerAttack);
-									playerS2.MagicPlayerAttackThread.Start(parameter11);
+								playerS2.MagicPlayerAttackThread.Start(magicPlayerThreadParameter);
 								}
 								else
 								{
@@ -369,11 +369,11 @@ namespace loginServer
 							}
 							else
 							{
-								ThreadParameter parameter12 = new ThreadParameter(data, playerS2);
+							ThreadParameter magicPlayerFallbackParameter = new ThreadParameter(data, playerS2);
 									playerS2.StartMagicPlayerAttack = ProcessMagicPlayerAttack;
 								playerS2.MagicPlayerAttackThread = new Thread(playerS2.StartMagicPlayerAttack);
 								playerS2.MagicPlayerAttackThread.IsBackground = true;
-								playerS2.MagicPlayerAttackThread.Start(parameter12);
+							playerS2.MagicPlayerAttackThread.Start(magicPlayerFallbackParameter);
 							}
 							break;
 						case 3:
@@ -388,63 +388,63 @@ namespace loginServer
 								}
 								else if (playerS2.MagicMonsterAttackThread1 == null)
 								{
-									ThreadParameter parameter2 = new ThreadParameter(data);
+								ThreadParameter magicMonsterVariant1InitialParameter = new ThreadParameter(data);
 									playerS2.StartMagicMonsterAttack1 = ProcessMagicMonsterAttackVariant1;
 									playerS2.MagicMonsterAttackThread1 = new Thread(playerS2.StartMagicMonsterAttack1);
 									playerS2.MagicMonsterAttackThread1.IsBackground = true;
-									playerS2.MagicMonsterAttackThread1.Start(parameter2);
+								playerS2.MagicMonsterAttackThread1.Start(magicMonsterVariant1InitialParameter);
 								}
 								else if ((playerS2.MagicMonsterAttackThread1.ThreadState.ToString() == "Stopped" || playerS2.MagicMonsterAttackThread1.ThreadState.ToString() == "Unstarted") && !playerS2.MagicMonsterAttackThread1.ThreadState.ToString().Contains("StopRequested"))
 								{
-									ThreadParameter parameter3 = new ThreadParameter(data);
+								ThreadParameter magicMonsterVariant1ThreadParameter = new ThreadParameter(data);
 									playerS2.StartMagicMonsterAttack1 = ProcessMagicMonsterAttackVariant1;
 									playerS2.MagicMonsterAttackThread1 = new Thread(playerS2.StartMagicMonsterAttack1);
-									playerS2.MagicMonsterAttackThread1.Start(parameter3);
+								playerS2.MagicMonsterAttackThread1.Start(magicMonsterVariant1ThreadParameter);
 								}
 								else if (playerS2.MagicMonsterAttackThread2 == null)
 								{
-									ThreadParameter parameter4 = new ThreadParameter(data);
+								ThreadParameter magicMonsterVariant2InitialParameter = new ThreadParameter(data);
 									playerS2.StartMagicMonsterAttack2 = ProcessMagicMonsterAttackVariant2;
 									playerS2.MagicMonsterAttackThread2 = new Thread(playerS2.StartMagicMonsterAttack2);
 									playerS2.MagicMonsterAttackThread2.IsBackground = true;
-									playerS2.MagicMonsterAttackThread2.Start(parameter4);
+								playerS2.MagicMonsterAttackThread2.Start(magicMonsterVariant2InitialParameter);
 								}
 								else if ((playerS2.MagicMonsterAttackThread2.ThreadState.ToString() == "Stopped" || playerS2.MagicMonsterAttackThread2.ThreadState.ToString() == "Unstarted") && !playerS2.MagicMonsterAttackThread2.ThreadState.ToString().Contains("StopRequested"))
 								{
-									ThreadParameter parameter5 = new ThreadParameter(data);
+								ThreadParameter magicMonsterVariant2ThreadParameter = new ThreadParameter(data);
 									playerS2.StartMagicMonsterAttack2 = ProcessMagicMonsterAttackVariant2;
 									playerS2.MagicMonsterAttackThread2 = new Thread(playerS2.StartMagicMonsterAttack2);
-									playerS2.MagicMonsterAttackThread2.Start(parameter5);
+								playerS2.MagicMonsterAttackThread2.Start(magicMonsterVariant2ThreadParameter);
 								}
 								else if (playerS2.MagicMonsterAttackThread3 == null)
 								{
-									ThreadParameter parameter6 = new ThreadParameter(data);
+								ThreadParameter magicMonsterVariant3InitialParameter = new ThreadParameter(data);
 									playerS2.StartMagicMonsterAttack3 = ProcessMagicMonsterAttackVariant3;
 									playerS2.MagicMonsterAttackThread3 = new Thread(playerS2.StartMagicMonsterAttack3);
 									playerS2.MagicMonsterAttackThread3.IsBackground = true;
-									playerS2.MagicMonsterAttackThread3.Start(parameter6);
+								playerS2.MagicMonsterAttackThread3.Start(magicMonsterVariant3InitialParameter);
 								}
 								else if ((playerS2.MagicMonsterAttackThread3.ThreadState.ToString() == "Stopped" || playerS2.MagicMonsterAttackThread3.ThreadState.ToString() == "Unstarted") && !playerS2.MagicMonsterAttackThread3.ThreadState.ToString().Contains("StopRequested"))
 								{
-									ThreadParameter parameter7 = new ThreadParameter(data);
+								ThreadParameter magicMonsterVariant3ThreadParameter = new ThreadParameter(data);
 									playerS2.StartMagicMonsterAttack3 = ProcessMagicMonsterAttackVariant3;
 									playerS2.MagicMonsterAttackThread3 = new Thread(playerS2.StartMagicMonsterAttack3);
-									playerS2.MagicMonsterAttackThread3.Start(parameter7);
+								playerS2.MagicMonsterAttackThread3.Start(magicMonsterVariant3ThreadParameter);
 								}
 								else if (playerS2.MagicMonsterAttackThread4 == null)
 								{
-									ThreadParameter parameter8 = new ThreadParameter(data);
+								ThreadParameter magicMonsterVariant4InitialParameter = new ThreadParameter(data);
 									playerS2.StartMagicMonsterAttack4 = ProcessMagicMonsterAttackVariant4;
 									playerS2.MagicMonsterAttackThread4 = new Thread(playerS2.StartMagicMonsterAttack4);
 									playerS2.MagicMonsterAttackThread4.IsBackground = true;
-									playerS2.MagicMonsterAttackThread4.Start(parameter8);
+								playerS2.MagicMonsterAttackThread4.Start(magicMonsterVariant4InitialParameter);
 								}
 								else if ((playerS2.MagicMonsterAttackThread4.ThreadState.ToString() == "Stopped" || playerS2.MagicMonsterAttackThread4.ThreadState.ToString() == "Unstarted") && !playerS2.MagicMonsterAttackThread4.ThreadState.ToString().Contains("StopRequested"))
 								{
-									ThreadParameter parameter9 = new ThreadParameter(data);
+								ThreadParameter magicMonsterVariant4ThreadParameter = new ThreadParameter(data);
 									playerS2.StartMagicMonsterAttack4 = ProcessMagicMonsterAttackVariant4;
 									playerS2.MagicMonsterAttackThread4 = new Thread(playerS2.StartMagicMonsterAttack4);
-									playerS2.MagicMonsterAttackThread4.Start(parameter9);
+								playerS2.MagicMonsterAttackThread4.Start(magicMonsterVariant4ThreadParameter);
 								}
 								else
 								{
@@ -453,11 +453,11 @@ namespace loginServer
 							}
 							else
 							{
-								ThreadParameter parameter10 = new ThreadParameter(data);
+							ThreadParameter magicMonsterFallbackParameter = new ThreadParameter(data);
 									playerS2.StartMagicMonsterAttack = ProcessMagicMonsterAttack;
 								playerS2.MagicMonsterAttackThread = new Thread(playerS2.StartMagicMonsterAttack);
 								playerS2.MagicMonsterAttackThread.IsBackground = true;
-								playerS2.MagicMonsterAttackThread.Start(parameter10);
+							playerS2.MagicMonsterAttackThread.Start(magicMonsterFallbackParameter);
 							}
 							break;
 						case 4:

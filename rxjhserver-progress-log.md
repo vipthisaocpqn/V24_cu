@@ -3386,6 +3386,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - GS và LoginServer `Debug|x86` build thành công.
 2026-08-31: renamed LoginServer AT attack worker locals across physical/magic handlers; delegate/protocol offsets and payload length unchanged; paired build pending.
 2026-08-31: renamed LoginServer AT frame parser locals; markers, lengths, offsets and payload bytes unchanged; paired build pending.
+2026-08-31: renamed LoginServer AT dispatch ThreadParameter locals across physical/magic variants; worker mapping and payload unchanged; paired build pending.
 2026-08-31: renamed private LoginServer `playerS` magic-monster worker fields for variants 1-2; public/session/protocol surface unchanged; paired build pending.
 2026-08-31: renamed private LoginServer `playerS` magic variants 3-4 and physical variant 1 worker fields; public/session/protocol surface unchanged; paired build pending.
 2026-08-31: renamed private LoginServer base magic worker fields; public/session/protocol surface unchanged; paired build pending.
