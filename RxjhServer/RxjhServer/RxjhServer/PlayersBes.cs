@@ -983,29 +983,29 @@ public class PlayersBes : 气功属性
 
 	private double _FLD_装备_追加_死亡损失经验减少;
 
-	private double _FLD_装备_追加_气功_0;
+	private double _FLD_Equipment_AdditionalChi_0;
 
-	private double _FLD_装备_追加_气功_1;
+	private double _FLD_Equipment_AdditionalChi_1;
 
-	private double _FLD_装备_追加_气功_2;
+	private double _FLD_Equipment_AdditionalChi_2;
 
-	private double _FLD_装备_追加_气功_3;
+	private double _FLD_Equipment_AdditionalChi_3;
 
-	private double _FLD_装备_追加_气功_4;
+	private double _FLD_Equipment_AdditionalChi_4;
 
-	private double _FLD_装备_追加_气功_5;
+	private double _FLD_Equipment_AdditionalChi_5;
 
-	private double _FLD_装备_追加_气功_6;
+	private double _FLD_Equipment_AdditionalChi_6;
 
-	private double _FLD_装备_追加_气功_7;
+	private double _FLD_Equipment_AdditionalChi_7;
 
-	private double _FLD_装备_追加_气功_8;
+	private double _FLD_Equipment_AdditionalChi_8;
 
-	private double _FLD_装备_追加_气功_9;
+	private double _FLD_Equipment_AdditionalChi_9;
 
-	private double _FLD_装备_追加_气功_10;
+	private double _FLD_Equipment_AdditionalChi_10;
 
-	private double _FLD_装备_追加_气功_11;
+	private double _FLD_Equipment_AdditionalChi_11;
 
 	private int _FLD_装备_追加_HP;
 
@@ -5136,11 +5136,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_装备_追加_气功_0;
+			return _FLD_Equipment_AdditionalChi_0;
 		}
 		set
 		{
-			_FLD_装备_追加_气功_0 = value;
+			_FLD_Equipment_AdditionalChi_0 = value;
 		}
 	}
 
@@ -5148,11 +5148,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_装备_追加_气功_1;
+			return _FLD_Equipment_AdditionalChi_1;
 		}
 		set
 		{
-			_FLD_装备_追加_气功_1 = value;
+			_FLD_Equipment_AdditionalChi_1 = value;
 		}
 	}
 
@@ -5160,11 +5160,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_装备_追加_气功_2;
+			return _FLD_Equipment_AdditionalChi_2;
 		}
 		set
 		{
-			_FLD_装备_追加_气功_2 = value;
+			_FLD_Equipment_AdditionalChi_2 = value;
 		}
 	}
 
@@ -5172,11 +5172,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_装备_追加_气功_3;
+			return _FLD_Equipment_AdditionalChi_3;
 		}
 		set
 		{
-			_FLD_装备_追加_气功_3 = value;
+			_FLD_Equipment_AdditionalChi_3 = value;
 		}
 	}
 
@@ -5184,11 +5184,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_装备_追加_气功_4;
+			return _FLD_Equipment_AdditionalChi_4;
 		}
 		set
 		{
-			_FLD_装备_追加_气功_4 = value;
+			_FLD_Equipment_AdditionalChi_4 = value;
 		}
 	}
 
@@ -5196,11 +5196,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_装备_追加_气功_5;
+			return _FLD_Equipment_AdditionalChi_5;
 		}
 		set
 		{
-			_FLD_装备_追加_气功_5 = value;
+			_FLD_Equipment_AdditionalChi_5 = value;
 		}
 	}
 
@@ -5208,11 +5208,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_装备_追加_气功_6;
+			return _FLD_Equipment_AdditionalChi_6;
 		}
 		set
 		{
-			_FLD_装备_追加_气功_6 = value;
+			_FLD_Equipment_AdditionalChi_6 = value;
 		}
 	}
 
@@ -5220,11 +5220,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_装备_追加_气功_7;
+			return _FLD_Equipment_AdditionalChi_7;
 		}
 		set
 		{
-			_FLD_装备_追加_气功_7 = value;
+			_FLD_Equipment_AdditionalChi_7 = value;
 		}
 	}
 
@@ -5232,11 +5232,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_装备_追加_气功_8;
+			return _FLD_Equipment_AdditionalChi_8;
 		}
 		set
 		{
-			_FLD_装备_追加_气功_8 = value;
+			_FLD_Equipment_AdditionalChi_8 = value;
 		}
 	}
 
@@ -5244,11 +5244,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_装备_追加_气功_9;
+			return _FLD_Equipment_AdditionalChi_9;
 		}
 		set
 		{
-			_FLD_装备_追加_气功_9 = value;
+			_FLD_Equipment_AdditionalChi_9 = value;
 		}
 	}
 
@@ -5256,11 +5256,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_装备_追加_气功_11;
+			return _FLD_Equipment_AdditionalChi_11;
 		}
 		set
 		{
-			_FLD_装备_追加_气功_11 = value;
+			_FLD_Equipment_AdditionalChi_11 = value;
 		}
 	}
 
@@ -5268,11 +5268,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_装备_追加_气功_10;
+			return _FLD_Equipment_AdditionalChi_10;
 		}
 		set
 		{
-			_FLD_装备_追加_气功_10 = value;
+			_FLD_Equipment_AdditionalChi_10 = value;
 		}
 	}
 

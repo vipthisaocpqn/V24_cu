@@ -1342,6 +1342,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed eleven private equipment combat/stat backing fields to English.
 - Preserved public property names, numeric types, accessors and calculation behavior.
 
+# Batch 2026-08-31: GS equipment Chi backing state
+
+- Renamed twelve indexed equipment Chi backing fields and accessor references to English.
+- Preserved public properties, numeric types and skill-stat behavior.
+
 # Batch 2026-08-31: GS drop API parameter normalization
 
 - Normalized abbreviated internal parameters in `DropClass` methods to English semantic names.
