@@ -714,3 +714,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed private `WGSockClient` receive/disposal state to `receiveBuffer` and `isDisposed`.
 - Preserved socket callbacks, public APIs, framing markers, lengths and gateway behavior.
+
+# Batch 2026-08-31: LoginServer gateway packet locals
+
+- Normalized receive/send locals in `WGSockClient` to `receivedLength`, `responsePacket`, `messageBytes`, `framedPacket` and `payloadCopy`.
+- Preserved gateway framing markers, packet lengths, socket callbacks and overload behavior.

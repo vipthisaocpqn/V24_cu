@@ -70,16 +70,16 @@ namespace loginServer
 				{
 					return;
 				}
-				int num = clientSocket.EndReceive(ar);
-				if (num <= 0)
+				int receivedLength = clientSocket.EndReceive(ar);
+				if (receivedLength <= 0)
 				{
 					Dispose();
 					return;
 				}
-				byte[] array = ProcessDataReceived(receiveBuffer, num);
-				if (array != null)
+				byte[] responsePacket = ProcessDataReceived(receiveBuffer, receivedLength);
+				if (responsePacket != null)
 				{
-					clientSocket.BeginSend(array, 0, array.Length, SocketFlags.None, OnSended, this);
+					clientSocket.BeginSend(responsePacket, 0, responsePacket.Length, SocketFlags.None, OnSended, this);
 				}
 				else
 				{
@@ -133,7 +133,7 @@ namespace loginServer
 	// Nghiệp vụ: giải mã và chuẩn hóa dữ liệu nhận từ GameServer.
 	public virtual byte[] ProcessDataReceived(byte[] packetData, int packetLength)
 	{
-		byte[] data = packetData; int length = packetLength;
+		byte[] receivedData = packetData; int receivedLength = packetLength;
 			return null;
 		}
 
@@ -142,7 +142,7 @@ namespace loginServer
 	// Nghiệp vụ: xử lý biến thể thứ hai của dữ liệu nhận liên server.
 	public virtual byte[] DataReceived2(byte[] packetData, int packetLength)
 	{
-		byte[] data = packetData; int length = packetLength;
+		byte[] receivedData = packetData; int receivedLength = packetLength;
 			return null;
 		}
 
@@ -151,8 +151,8 @@ namespace loginServer
 	// Nghiệp vụ: gửi lệnh text điều khiển tới GameServer.
 	public virtual void SendText(string str)
 		{
-			byte[] bytes = Encoding.Default.GetBytes(str);
-			SendFramedBytes(bytes, bytes.Length);
+			byte[] messageBytes = Encoding.Default.GetBytes(str);
+			SendFramedBytes(messageBytes, messageBytes.Length);
 		}
 
 		// Gửi frame nhị phân tới gateway LoginServer theo header độ dài hiện hữu.
@@ -161,12 +161,12 @@ namespace loginServer
 		{
 			try
 			{
-				byte[] array = new byte[len + 6];
-				array[0] = 170;
-				array[1] = 102;
-				Buffer.BlockCopy(BitConverter.GetBytes(len), 0, array, 2, 4);
-				Buffer.BlockCopy(toSendBuff, 0, array, 6, len);
-				clientSocket.BeginSend(array, 0, len + 6, SocketFlags.None, OnSended2, this);
+				byte[] framedPacket = new byte[len + 6];
+				framedPacket[0] = 170;
+				framedPacket[1] = 102;
+				Buffer.BlockCopy(BitConverter.GetBytes(len), 0, framedPacket, 2, 4);
+				Buffer.BlockCopy(toSendBuff, 0, framedPacket, 6, len);
+				clientSocket.BeginSend(framedPacket, 0, len + 6, SocketFlags.None, OnSended2, this);
 			}
 			catch (SocketException ex)
 			{
@@ -190,9 +190,9 @@ namespace loginServer
 			{
 				if (!isDisposed)
 				{
-					byte[] array = new byte[len];
-					Buffer.BlockCopy(toSendBuff, 0, array, 0, len);
-					clientSocket.BeginSend(array, 0, len, SocketFlags.None, OnSended2, this);
+					byte[] payloadCopy = new byte[len];
+					Buffer.BlockCopy(toSendBuff, 0, payloadCopy, 0, len);
+					clientSocket.BeginSend(payloadCopy, 0, len, SocketFlags.None, OnSended2, this);
 				}
 			}
 			catch (Exception)
@@ -208,9 +208,9 @@ namespace loginServer
 			{
 				if (!isDisposed)
 				{
-					byte[] array = new byte[len];
-					Buffer.BlockCopy(toSendBuff, 0, array, 0, len);
-					clientSocket.BeginSend(array, 0, len, SocketFlags.None, OnSended2, this);
+					byte[] payloadCopy = new byte[len];
+					Buffer.BlockCopy(toSendBuff, 0, payloadCopy, 0, len);
+					clientSocket.BeginSend(payloadCopy, 0, len, SocketFlags.None, OnSended2, this);
 				}
 			}
 			catch (Exception)
@@ -226,11 +226,11 @@ namespace loginServer
 			{
 				if (!isDisposed)
 				{
-					byte[] array = new byte[len];
-					Buffer.BlockCopy(toSendBuff, offset, array, 0, len);
+					byte[] payloadCopy = new byte[len];
+					Buffer.BlockCopy(toSendBuff, offset, payloadCopy, 0, len);
 					if (!isDisposed)
 					{
-						clientSocket.BeginSend(array, 0, len, SocketFlags.None, OnSended2, this);
+						clientSocket.BeginSend(payloadCopy, 0, len, SocketFlags.None, OnSended2, this);
 					}
 				}
 			}

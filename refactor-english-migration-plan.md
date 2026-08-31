@@ -7378,3 +7378,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize private gateway receive buffer and disposal-state names.
 - Audit callbacks, public APIs, framing markers, lengths, wrappers and lifecycle behavior.
+
+## Batch 2026-08-31: LoginServer gateway packet locals
+
+- Normalize gateway receive/send local names across overloads.
+- Audit framing markers, packet lengths, callbacks, overloads, wrappers and payload behavior.
