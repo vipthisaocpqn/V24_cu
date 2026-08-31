@@ -476,54 +476,54 @@ public class NetState : IDisposable
 				byteQueue.Enqueue(mBuffer.m_Buffer, 0, mBuffer.Length);
 				mBuffer.Clear();
 			}
-			int length = byteQueue.Length;
-			while (length > 0 && xunning)
+			int bufferedLength = byteQueue.Length;
+			while (bufferedLength > 0 && xunning)
 			{
 				if (World.jlMsg == 1)
 				{
 					Form1.WriteLine(0, "HandleReceive");
 				}
-				if (length <= 4)
+				if (bufferedLength <= 4)
 				{
 					break;
 				}
-				int num = BitConverter.ToInt16(byteQueue.GetPacketID(), 0);
-				if (num <= 0)
+				int packetLength = BitConverter.ToInt16(byteQueue.GetPacketID(), 0);
+				if (packetLength <= 0)
 				{
 					byteQueue.Clear();
 					break;
 				}
-				int num2 = num + 6;
-				if (length >= num2)
+				int framedLength = packetLength + 6;
+				if (bufferedLength >= framedLength)
 				{
-					byte[] buff = new byte[num2];
-					byteQueue.Dequeue(buff, 0, num2);
-					length = byteQueue.Length;
-					if (170 == buff[0] && 85 == buff[1])
+					byte[] packetBuffer = new byte[framedLength];
+					byteQueue.Dequeue(packetBuffer, 0, framedLength);
+					bufferedLength = byteQueue.Length;
+					if (170 == packetBuffer[0] && 85 == packetBuffer[1])
 					{
-						if (buff[num2 - 2] != 85 || buff[num2 - 1] != 170)
+						if (packetBuffer[framedLength - 2] != 85 || packetBuffer[framedLength - 1] != 170)
 						{
 							byteQueue.Clear();
 							break;
 						}
 						if (World.登录器模式 == 1)
 						{
-							m_ep.Dec(buff);
+							m_ep.Dec(packetBuffer);
 						}
 						else if (World.登录器模式 == 2)
 						{
-							DecryptPacketPayload(ref buff);
+							DecryptPacketPayload(ref packetBuffer);
 						}
 						if (World.Log == 1)
 						{
-							string text = Converter.ToString(buff);
-							int num3 = BitConverter.ToInt16(buff, 7);
-							byte[] array = new byte[4];
-							Buffer.BlockCopy(buff, 5, array, 0, 2);
-							int num4 = BitConverter.ToInt32(array, 0);
-							Form1.WriteLine(7, num4 + "|" + num3 + "|" + text);
+							string packetText = Converter.ToString(packetBuffer);
+							int operationId = BitConverter.ToInt16(packetBuffer, 7);
+							byte[] operationBytes = new byte[4];
+							Buffer.BlockCopy(packetBuffer, 5, operationBytes, 0, 2);
+							int packetId = BitConverter.ToInt32(operationBytes, 0);
+							Form1.WriteLine(7, packetId + "|" + operationId + "|" + packetText);
 						}
-						Player.ManagePacket(buff, buff.Length);
+						Player.ManagePacket(packetBuffer, packetBuffer.Length);
 						continue;
 					}
 					byteQueue.Clear();

@@ -7418,3 +7418,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize the private world-registration lookup helper parameters.
 - Audit dictionary keying, callers, public compatibility members and cross-server surfaces.
+
+## Batch 2026-08-31: GS NetState packet parser locals
+
+- Normalize receive-frame parser locals to English business names.
+- Audit marker bytes, offsets, lengths, encryption, logging, dispatch and LoginServer compatibility.

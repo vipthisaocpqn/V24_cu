@@ -754,3 +754,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed private lookup parameters from `key`/`value` to `worldId`/`registeredState`.
 - Preserved world dictionary keying and all GS/LoginServer protocol-facing members.
+
+# Batch 2026-08-31: GS NetState packet parser locals
+
+- Renamed frame parser locals to `bufferedLength`, `packetLength`, `framedLength`, `packetBuffer`, `packetText`, `operationId`, `operationBytes` and `packetId`.
+- Preserved marker bytes, offsets, encryption, logging fields and packet dispatch.
