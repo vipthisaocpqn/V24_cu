@@ -6913,6 +6913,12 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Preserved DB columns, packet offsets/lengths/payloads and all Chinese compatibility properties.
 - Verification: paired GS/LS `Debug|x86` builds passed with caller, overload and protected-surface audits.
 
+## Batch 2026-08-31: guild/event model business comments
+
+- Documented 14 English canonical guild/event model members and their 14 Chinese compatibility accessors.
+- Preserved all model types, event state and legacy property names; no packet, SQL, Lua or reflection surface changed.
+- Verification: comment/wrapper audit and paired builds passed.
+
 ## Follow-up 2026-08-31: ground-item packet caller migration
 
 - Routed the ground-item add packet's byte and coordinate reads through English canonical properties.

@@ -3414,6 +3414,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - 2026-08-31: documented all six `LoaiThuCaNhan` Chinese properties as one-way `wrapper tương thích`; mail data contract preserved and paired builds passed.
 - 2026-08-31: migrated 24 traced GS personal-mail callers to English canonical properties; DB fields and packet offsets/payloads preserved. GS/LS Debug|x86 passed.
 - 2026-08-31: routed ground-item add packet reads through English canonical bytes/coordinates; opcode 29184, offsets and ordering preserved. GS/LS Debug|x86 passed.
+- 2026-08-31: documented 14 English guild/event model members and 14 Chinese `wrapper tương thích` accessors; model behavior unchanged. GS/LS Debug|x86 passed.
 - 2026-08-31: migrated traced GS server-switch and personal-mail callers to English canonical properties; command strings, packet offsets and DB fields preserved. GS/LS Debug|x86 passed.
 - 2026-08-31: routing/mail/ground-item batch added 21 English canonical model properties; legacy properties and packet/DB contracts preserved. GS/LS Debug|x86 passed.
 - 2026-08-31: `HcItimesClass` composition-item batch canonicalized 18 properties to English and retained marked Chinese compatibility wrappers; byte serialization and protected contracts unchanged. GS/LS `Debug|x86` passed.

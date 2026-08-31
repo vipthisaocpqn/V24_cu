@@ -219,6 +219,12 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - LoginServer has no matching item-state contract, so no artificial LS API was introduced; cross-project audit confirmed the change is GS-local and does not alter the LS-GS boundary.
 - Verification: compiler, wrapper direction, collision and protected-surface audits passed; paired GS/LS `Debug|x86` builds passed.
 
+# Batch 2026-08-31: guild/event model business comments
+
+- Added Vietnamese business comments above 14 English guild-war, guild-battle-record and guild-alliance model members.
+- Added explicit `wrapper tương thích` comments above all 14 Chinese legacy accessors; delegation and model types are unchanged.
+- Verification: comment adjacency, wrapper direction, collision and paired GS/LS build audits passed.
+
 # Follow-up 2026-08-31: ground-item packet caller migration
 
 - Routed the ground-item add packet caller to `GroundItemBytes`, `DropX` and `DropY` English canonical properties.
