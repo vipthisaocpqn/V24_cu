@@ -3391,6 +3391,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Đối chiếu đủ 15 vị trí field, delimiter, command `复查用户登陆`, GC và wrapper; payload không đổi.
 - GS và LoginServer `Debug|x86` build pass.
 
+### 2026-08-31 - LoginServer private session-field normalization
+
+- Đổi private `SevConn`/`ServerInfo` thành `connectionSession`/`serverInfo`.
+- Giữ nguyên public compatibility properties, native identity, queueing và disposal.
+- GS và LoginServer `Debug|x86` build pass.
+
 ### 2026-08-31 - GS reconnect state normalization
 
 - Đổi timer retry thành `connectionRetryTimer`, endpoint thành `loginServerEndpoint`.

@@ -9,9 +9,9 @@ namespace loginServer
 {
 	public class SockClient : IDisposable
 	{
-		private SevConnClass SevConn;
+		private SevConnClass connectionSession;
 
-		private ServerInfo ServerInfo;
+		private ServerInfo serverInfo;
 
 		// Nghiệp vụ: đánh dấu socket LoginServer-GS đã được giải phóng.
 		private bool _isDisposed;
@@ -29,11 +29,11 @@ namespace loginServer
 		{
 			get
 			{
-				return ServerInfo;
+				return serverInfo;
 			}
 			set
 			{
-				ServerInfo = value;
+				serverInfo = value;
 			}
 		}
 
@@ -70,7 +70,7 @@ namespace loginServer
 		public bool Running => _isRunning;
 
 		// Nghiệp vụ: thông tin cấu hình server game đang kết nối.
-		public ServerInfo ConnectedServerInfo { get => ServerInfo; set => ServerInfo = value; }
+		public ServerInfo ConnectedServerInfo { get => serverInfo; set => serverInfo = value; }
 		// Nghiệp vụ: giới hạn số người chơi tối đa của server game.
 		public int MaxOnlinePlayers { get => _maxOnlinePlayers; set => _maxOnlinePlayers = value; }
 		// Nghiệp vụ: số người chơi hiện đang online trên server game.
@@ -78,7 +78,7 @@ namespace loginServer
 		// Nghiệp vụ: trạng thái vòng đời kết nối LoginServer-GS.
 		public bool IsConnectionRunning => Running;
 		// Nghiệp vụ: phiên liên server gắn với server game này.
-		public SevConnClass ConnectionSession { get => SevConn; set => SevConn = value; }
+		public SevConnClass ConnectionSession { get => connectionSession; set => connectionSession = value; }
 		// Nghiệp vụ: trạng thái kết nối đã được giải phóng hay chưa.
 		public bool IsDisposed => _isDisposed;
 
@@ -88,12 +88,12 @@ namespace loginServer
 			_isDisposed = false;
 			_isRunning = false;
 			SI.ConnectionClient = this;
-			ServerInfo = SI;
+			serverInfo = SI;
 			using (new Lock(World.ServerLst, "ServerlistLock"))
 			{
-				if (!InList(ServerInfo.NativeConnectionId))
+				if (!InList(serverInfo.NativeConnectionId))
 				{
-					World.ServerLst.Add(ServerInfo.NativeConnectionId, this);
+					World.ServerLst.Add(serverInfo.NativeConnectionId, this);
 				}
 				else
 				{
@@ -134,9 +134,9 @@ namespace loginServer
 				_isDisposed = true;
 				try
 				{
-					ServerInfo.ListenerServer.Disconnect(ServerInfo.NativeConnectionId);
-					ServerInfo.ConnectionClient = null;
-					ServerInfo = null;
+					serverInfo.ListenerServer.Disconnect(serverInfo.NativeConnectionId);
+					serverInfo.ConnectionClient = null;
+					serverInfo = null;
 				}
 				catch
 				{
@@ -678,23 +678,23 @@ namespace loginServer
 					num = 22;
 					if (array.Length == 8)
 					{
-						SevConn = new SevConnClass();
-						SevConn.Server = this;
-						SevConn.UserId = array[1];
-						SevConn.ServerIdentifier = array[3];
-						SevConn.WorldIdentifier = array[4];
-						SevConn.BoundAccount = array[5];
-						SevConn.OfflineTraining = array[6];
+						connectionSession = new SevConnClass();
+						connectionSession.Server = this;
+						connectionSession.UserId = array[1];
+						connectionSession.ServerIdentifier = array[3];
+						connectionSession.WorldIdentifier = array[4];
+						connectionSession.BoundAccount = array[5];
+						connectionSession.OfflineTraining = array[6];
 						if (World.Players.TryGetValue(array[1], out var activeSession))
 						{
 							activeSession.BoundAccount = array[5];
 							activeSession.OfflineTraining = array[6];
 							activeSession.UserName = array[7];
-							SevConn.UserIp = activeSession.UserIp;
+							connectionSession.UserIp = activeSession.UserIp;
 						}
 						else
 						{
-							SevConn.UserIp = array[2];
+							connectionSession.UserIp = array[2];
 						}
 						playerS loginAccount = World.QueryAccountPlayer(array[1]);
 						if (loginAccount != null)
@@ -706,7 +706,7 @@ namespace loginServer
 							loginAccount.ServerId = array[3];
 							loginAccount.WorldId = array[4];
 						}
-						World.Connect.Enqueue(SevConn);
+						World.Connect.Enqueue(connectionSession);
 					}
 					Form1.WriteLine(3, "帐号验证收到：" + text);
 					break;
@@ -915,7 +915,7 @@ namespace loginServer
 				Buffer.BlockCopy(packetData, 0, framedPacket, 6, packetLength);
 				fixed (byte* ptr = framedPacket)
 				{
-					ServerInfo.ListenerServer.Send(ServerInfo.NativeConnectionId, (IntPtr)ptr, framedPacket.Length);
+					serverInfo.ListenerServer.Send(serverInfo.NativeConnectionId, (IntPtr)ptr, framedPacket.Length);
 				}
 			}
 			catch (Exception ex)

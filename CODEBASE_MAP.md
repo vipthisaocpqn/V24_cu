@@ -649,3 +649,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed private retry timer to `connectionRetryTimer` and setup endpoint local to `loginServerEndpoint`.
 - Preserved retry interval, endpoint config values, callbacks, socket lifecycle and shutdown semantics; paired builds passed.
+
+# Batch 2026-08-31: LoginServer private session fields
+
+- Renamed private `SevConn` and `ServerInfo` fields to `connectionSession` and `serverInfo`.
+- Preserved public compatibility properties, native connection identity, session queueing and disposal behavior; paired builds passed.

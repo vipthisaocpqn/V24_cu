@@ -7313,3 +7313,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize retry timer and LoginServer endpoint terminology.
 - Audit retry interval, config values, callbacks and socket shutdown behavior.
+
+## Batch 2026-08-31: LoginServer private session fields
+
+- Normalize private session and server-info storage names.
+- Audit public property bridges, native identity, queueing and disposal behavior.
