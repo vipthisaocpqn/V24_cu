@@ -2,19 +2,19 @@ namespace xxjhServer;
 
 public class StagexewardItem
 {
-	private int _itemId;
+	private int itemIdValue;
 
-	private int _itemQuantity;
+	private int itemQuantityValue;
 
 	public int ItemId
 	{
 		get
 		{
-			return _itemId;
+			return itemIdValue;
 		}
 		set
 		{
-			_itemId = value;
+			itemIdValue = value;
 		}
 	}
 
@@ -22,11 +22,11 @@ public class StagexewardItem
 	{
 		get
 		{
-			return _itemQuantity;
+			return itemQuantityValue;
 		}
 		set
 		{
-			_itemQuantity = value;
+			itemQuantityValue = value;
 		}
 	}
 }

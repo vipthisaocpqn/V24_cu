@@ -1145,3 +1145,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed 14 private backing fields across bot-level and level reward models.
 - Preserved public properties, legacy class wrappers and reward/database semantics.
+
+# Batch 2026-08-31: GS first-drop and stage reward state
+
+- Renamed nine private backing fields across first-drop and stage reward models.
+- Preserved public property names, reward mapping and database-facing class compatibility.

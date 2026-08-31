@@ -7590,6 +7590,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Scope: private backing fields in `BotLevelRewardTier` and `LevelxewardTier`.
 - Protected: public property names, legacy type wrapper and reward data mapping.
 
+## Batch 2026-08-31: GS first-drop and stage reward state
+
+- Scope: private backing fields in `FirstDropRewardRecord` and `StageRewardItem`.
+- Protected: public property names, reward slots, item mapping and legacy type compatibility.
+
 ## Batch 2026-08-31: LoginServer inter-server session backing state
 
 - Scope: private backing fields in `SevConnClass`.

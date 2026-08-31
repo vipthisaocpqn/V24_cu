@@ -3,29 +3,29 @@ namespace xxjhServer;
 // Maps rows from the `装备首爆` table while keeping SQL column names unchanged.
 public class FirstDropxewardxecord
 {
-	private int _itemId;
+	private int itemIdValue;
 
-	private int _itemAttribute;
+	private int itemAttributeValue;
 
-	private int _reward1;
+	private int reward1Value;
 
-	private int _reward2;
+	private int reward2Value;
 
-	private int _reward3;
+	private int reward3Value;
 
-	private int _reward4;
+	private int reward4Value;
 
-	private int _reward5;
+	private int reward5Value;
 
 	public int ItemId
 	{
 		get
 		{
-			return _itemId;
+			return itemIdValue;
 		}
 		set
 		{
-			_itemId = value;
+			itemIdValue = value;
 		}
 	}
 
@@ -33,11 +33,11 @@ public class FirstDropxewardxecord
 	{
 		get
 		{
-			return _itemAttribute;
+			return itemAttributeValue;
 		}
 		set
 		{
-			_itemAttribute = value;
+			itemAttributeValue = value;
 		}
 	}
 
@@ -45,11 +45,11 @@ public class FirstDropxewardxecord
 	{
 		get
 		{
-			return _reward1;
+			return reward1Value;
 		}
 		set
 		{
-			_reward1 = value;
+			reward1Value = value;
 		}
 	}
 
@@ -57,11 +57,11 @@ public class FirstDropxewardxecord
 	{
 		get
 		{
-			return _reward2;
+			return reward2Value;
 		}
 		set
 		{
-			_reward2 = value;
+			reward2Value = value;
 		}
 	}
 
@@ -69,11 +69,11 @@ public class FirstDropxewardxecord
 	{
 		get
 		{
-			return _reward3;
+			return reward3Value;
 		}
 		set
 		{
-			_reward3 = value;
+			reward3Value = value;
 		}
 	}
 
@@ -81,11 +81,11 @@ public class FirstDropxewardxecord
 	{
 		get
 		{
-			return _reward4;
+			return reward4Value;
 		}
 		set
 		{
-			_reward4 = value;
+			reward4Value = value;
 		}
 	}
 
@@ -93,11 +93,11 @@ public class FirstDropxewardxecord
 	{
 		get
 		{
-			return _reward5;
+			return reward5Value;
 		}
 		set
 		{
-			_reward5 = value;
+			reward5Value = value;
 		}
 	}
 }
