@@ -20,12 +20,12 @@ public class Connect
 
 	private Socket listenSocket;
 
-	private byte[] dataxeceive;
+	private byte[] receiveBuffer;
 
 	// Nghiệp vụ: khởi tạo kết nối GS tới LoginServer.
 	public Connect()
 	{
-		dataxeceive = new byte[102400];
+		receiveBuffer = new byte[102400];
 		autoConnectTimer = new System.Timers.Timer(5000.0);
 		autoConnectTimer.Elapsed += HandleAutomaticConnectionTimerElapsed;
 		autoConnectTimer.AutoReset = true;
@@ -192,7 +192,7 @@ public class Connect
 			{
 				SendText("服务器连接登陆|" + World.IDMayChu + "|" + World.SoNguoiOnlineToiDa + "|" + CxC32.GetExecCRC32());
 				Form1.WriteLine(2, "Kết nối thành công với cổng máy chủ tài khoản : [" + World.PortMayChuXacThucTaiKhoan + "] IP：" + World.IPMayChuXacThucTaiKhoan);
-				listenSocket.BeginReceive(dataxeceive, 0, dataxeceive.Length, SocketFlags.None, ReceiveCallback, this);
+				listenSocket.BeginReceive(receiveBuffer, 0, receiveBuffer.Length, SocketFlags.None, ReceiveCallback, this);
 				Thread.Sleep(500);
 				SendText("更新服务器端口|" + World.IDMayChu + "|" + World.游戏服务器端口2);
 				RecheckUserLogins();
@@ -220,8 +220,8 @@ public class Connect
 			int receivedLength = listenSocket.EndReceive(ar);
 			if (receivedLength > 0 && listenSocket.Connected)
 			{
-				ProcessReceivedFrame(dataxeceive, receivedLength);
-				listenSocket.BeginReceive(dataxeceive, 0, dataxeceive.Length, SocketFlags.None, ReceiveCallback, this);
+				ProcessReceivedFrame(receiveBuffer, receivedLength);
+				listenSocket.BeginReceive(receiveBuffer, 0, receiveBuffer.Length, SocketFlags.None, ReceiveCallback, this);
 			}
 		}
 		catch (Exception ex)

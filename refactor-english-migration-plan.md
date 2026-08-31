@@ -7298,3 +7298,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize invalid-frame diagnostic naming.
 - Audit raw-byte logging and ensure parser/protocol behavior remains unchanged.
+
+## Batch 2026-08-31: GS receive buffer component
+
+- Rename the private receive-buffer component to English.
+- Audit buffer size, callback references, parser input and connection state.

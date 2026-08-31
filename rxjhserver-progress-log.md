@@ -3391,6 +3391,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Đối chiếu đủ 15 vị trí field, delimiter, command `复查用户登陆`, GC và wrapper; payload không đổi.
 - GS và LoginServer `Debug|x86` build pass.
 
+### 2026-08-31 - GS receive buffer normalization
+
+- Đổi field private `dataxeceive` thành `receiveBuffer`.
+- Giữ nguyên size 102400, async socket, parser input và connection state.
+- GS và LoginServer `Debug|x86` build pass.
+
 ### 2026-08-31 - LoginServer hand-off registry lock normalization
 
 - Đổi lock reference generated thành `playerRegistryLock` trong fallback hand-off.

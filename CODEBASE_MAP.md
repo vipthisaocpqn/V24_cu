@@ -634,3 +634,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed the invalid-frame diagnostic text local to `invalidFrameText`.
 - Preserved error-path logging, raw bytes, parser behavior and protocol surfaces; paired builds passed.
+
+# Batch 2026-08-31: GS receive buffer component
+
+- Renamed private socket receive buffer `dataxeceive` to `receiveBuffer`.
+- Preserved buffer size, async socket calls, parser input and connection-state behavior; paired builds passed.
