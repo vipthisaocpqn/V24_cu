@@ -3387,6 +3387,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 2026-08-31: renamed GS private receive alias `mBuffer` to `receiveQueue`; public buffer compatibility, lock scope, queue operations and packet processing preserved; paired builds passed.
 2026-08-31: normalized LoginServer `AtServerConnect` decryption/callback locals; key indexing, packet contents, callback flow, socket operations and offsets preserved; paired builds passed.
 2026-08-31: renamed LoginServer AT setup endpoint local `remoteEP` to `gameServerEndpoint`; address/port, callback and AT protocol behavior preserved; paired builds passed.
+2026-08-31: renamed private LoginServer AT socket `listenSocket` to `connectionSocket`; socket options, callbacks, endpoint, reconnect and transport behavior preserved; paired builds passed.
 2026-08-31: renamed GS `NetState` encryption-loop and `SendPacket` framing locals; XOR order, key indexing, markers, offsets, lengths and send behavior preserved; paired builds passed.
 2026-08-31: renamed private GS `SendFullPakct` to `SendFullPacketFramedCore`, added Vietnamese business comment, and audited all three callers; wrappers, native send and framing preserved; paired builds passed.
 2026-08-31: aligned GS packet API parameters across multi/single send paths; method names, wrappers, markers, offsets, lengths and protocol payloads preserved; paired builds passed.

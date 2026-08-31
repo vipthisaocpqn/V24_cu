@@ -12,7 +12,7 @@ namespace loginServer
 	{
 		private int atPort;
 
-		private Socket listenSocket;
+		private Socket connectionSocket;
 
 		private System.Timers.Timer automaticConnectionTimer;
 
@@ -87,7 +87,7 @@ namespace loginServer
 		{
 			try
 			{
-				listenSocket.EndSend(asyncResult);
+				connectionSocket.EndSend(asyncResult);
 			}
 			catch (Exception ex)
 			{
@@ -104,7 +104,7 @@ namespace loginServer
 		{
 			try
 			{
-				listenSocket.BeginSend(packetData, 0, packetLength, SocketFlags.None, OnSendCompleted, this);
+				connectionSocket.BeginSend(packetData, 0, packetLength, SocketFlags.None, OnSendCompleted, this);
 			}
 			catch (SocketException ex)
 			{
@@ -125,11 +125,11 @@ namespace loginServer
 			try
 			{
 				IPEndPoint gameServerEndpoint = new IPEndPoint(IPAddress.Parse(World.GameServerIp), port);
-				listenSocket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
-				listenSocket.UseOnlyOverlappedIO = true;
-				listenSocket.LingerState.Enabled = false;
-				listenSocket.ExclusiveAddressUse = false;
-				listenSocket.BeginConnect(gameServerEndpoint, ConnectCallback, listenSocket);
+				connectionSocket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
+				connectionSocket.UseOnlyOverlappedIO = true;
+				connectionSocket.LingerState.Enabled = false;
+				connectionSocket.ExclusiveAddressUse = false;
+				connectionSocket.BeginConnect(gameServerEndpoint, ConnectCallback, connectionSocket);
 			}
 			catch (Exception ex)
 			{
@@ -145,7 +145,7 @@ namespace loginServer
 		// Nghiệp vụ: tự động thử kết nối lại khi kênh AT bị gián đoạn.
 		private void HandleAutomaticServerConnection(object sender, ElapsedEventArgs e)
 		{
-			if (listenSocket != null && !listenSocket.Connected)
+			if (connectionSocket != null && !connectionSocket.Connected)
 			{
 				Setup(atPort);
 			}

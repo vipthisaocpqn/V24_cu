@@ -834,3 +834,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed the AT setup endpoint local `remoteEP` to `gameServerEndpoint`.
 - Preserved endpoint address/port, socket connect callback and AT protocol behavior.
+
+# Batch 2026-08-31: LoginServer AT socket state
+
+- Renamed private `AtServerConnect.listenSocket` to `connectionSocket` across send/setup/reconnect paths.
+- Preserved socket options, callback state, endpoint and AT transport behavior.

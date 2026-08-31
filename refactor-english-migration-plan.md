@@ -7498,3 +7498,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize the AT setup endpoint local.
 - Audit address/port, socket callback, callers and protocol behavior.
+
+## Batch 2026-08-31: LoginServer AT socket state
+
+- Normalize the private AT socket field across lifecycle paths.
+- Audit socket options, callback state, endpoint, reconnect logic and transport behavior.
