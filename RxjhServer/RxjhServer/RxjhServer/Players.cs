@@ -60783,7 +60783,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					return;
 				}
 				int num3 = xNG.Next(open.FLD_SUNX, open.FLD_SUND);
-				if (open.是否随机属性 == 1)
+				if (open.RandomAttributesEnabled == 1)
 				{
 					switch (value.FLD_xESIDE2)
 					{
@@ -60892,7 +60892,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					return;
 				}
 				AddItemWithAttributes(open.FLD_PIDX, num, open.FLD_NUMBEx, open.FLD_MAGIC1, open.FLD_MAGIC2, open.FLD_MAGIC3, open.FLD_MAGIC4, open.FLD_MAGIC5, open.FLD_觉醒, open.FLD_中级附魂, open.FLD_进化, open.FLD_BD, open.FLD_DAYS);
-				if (open.是否开启公告 == 1)
+				if (open.DropAnnouncementEnabled == 1)
 				{
 					if (World.是否开启公告掉落提示 == 1)
 					{
@@ -65574,7 +65574,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 								}
 							}
 							AddItemWithAttributes(openClass2.FLD_PIDX, GetInventoryEmptySlotPosition(), openClass2.FLD_NUMBEx, openClass2.FLD_MAGIC1, openClass2.FLD_MAGIC2, openClass2.FLD_MAGIC3, openClass2.FLD_MAGIC4, openClass2.FLD_MAGIC5, openClass2.FLD_觉醒, openClass2.FLD_中级附魂, openClass2.FLD_进化, openClass2.FLD_BD, openClass2.FLD_DAYS);
-							if (openClass2.是否开启公告 == 1)
+						if (openClass2.DropAnnouncementEnabled == 1)
 							{
 								if (World.是否开启公告掉落提示 == 1)
 								{
@@ -66704,7 +66704,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 								}
 							}
 							AddItemWithAttributes(openClass.FLD_PIDX, GetInventoryEmptySlotPosition(), openClass.FLD_NUMBEx, openClass.FLD_MAGIC1, openClass.FLD_MAGIC2, openClass.FLD_MAGIC3, openClass.FLD_MAGIC4, openClass.FLD_MAGIC5, openClass.FLD_觉醒, openClass.FLD_中级附魂, openClass.FLD_进化, openClass.FLD_BD, openClass.FLD_DAYS);
-							if (openClass.是否开启公告 == 1)
+						if (openClass.DropAnnouncementEnabled == 1)
 							{
 								if (World.是否开启公告掉落提示 == 1)
 								{

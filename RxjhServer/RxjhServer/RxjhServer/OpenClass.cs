@@ -396,7 +396,7 @@ public class OpenClass
 			int num = xNG.Next(1, 500);
 			foreach (OpenClass item in World.Open)
 			{
-				if (item.FLD_PID == Pid && item.FLD_PP >= num && playerLevel >= item.装备等级)
+			if (item.FLD_PID == Pid && item.FLD_PP >= num && playerLevel >= item.EquipmentLevel)
 				{
 					arrayList.Add(item);
 				}
