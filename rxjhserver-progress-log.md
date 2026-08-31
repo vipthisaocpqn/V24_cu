@@ -3385,6 +3385,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Audit hướng gọi: English public -> English core; Chinese wrapper -> English public; không recursion.
 - GS và LoginServer `Debug|x86` build thành công.
 
+### 2026-08-31 - GS RecheckUserLogins normalization
+
+- Chuẩn hóa 18 local/state reference trong `RecheckUserLogins`.
+- Đối chiếu đủ 15 vị trí field, delimiter, command `复查用户登陆`, GC và wrapper; payload không đổi.
+- GS và LoginServer `Debug|x86` build pass.
+
 ### 2026-08-31 - LoginServer configuration and duplicate-session normalization
 
 - Chuẩn hóa biến vùng/line, seed, IPv4, node buffer và duplicate-session.

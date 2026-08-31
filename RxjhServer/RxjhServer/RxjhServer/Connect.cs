@@ -87,85 +87,85 @@ public class Connect
 	{
 		try
 		{
-			StringBuilder stringBuilder = new StringBuilder();
-			foreach (NetState value11 in World.list.Values)
+			StringBuilder loginStatePayload = new StringBuilder();
+			foreach (NetState sessionState in World.list.Values)
 			{
-				if (value11.IsServerSwitching)
+				if (sessionState.IsServerSwitching)
 				{
 					continue;
 				}
-				string value = "NULL";
-				int value2 = 0;
-				if (value11.IsOfflineTraining)
+				string characterName = "NULL";
+				int sessionMode = 0;
+				if (sessionState.IsOfflineTraining)
 				{
-					value2 = 1;
+					sessionMode = 1;
 				}
-				else if (value11.IsBot)
+				else if (sessionState.IsBot)
 				{
-					value2 = 2;
+					sessionMode = 2;
 				}
-				else if (value11.IsCloudTraining)
+				else if (sessionState.IsCloudTraining)
 				{
-					value2 = 3;
+					sessionMode = 3;
 				}
-				int value3 = 0;
-				string value4 = string.Empty;
-				string value5 = string.Empty;
-				int value6 = 0;
-				string value7 = string.Empty;
-				string value8 = string.Empty;
-				int value9 = 0;
-				int value10 = 0;
-				Players players = World.FindPlayerByWorldId(value11.WorldId);
-				if (players != null)
+				int originalServerIndex = 0;
+				string originalServerIp = string.Empty;
+				string originalServerPort = string.Empty;
+				int originalServerId = 0;
+				string silverSquareIp = string.Empty;
+				string silverSquarePort = string.Empty;
+				int vipState = 0;
+				int playerJob = 0;
+				Players sessionPlayer = World.FindPlayerByWorldId(sessionState.WorldId);
+				if (sessionPlayer != null)
 				{
-					value = players.UserName;
-					value3 = players.SoThuTu_MayChuGoc;
-					value4 = players.IP_MayChuGoc;
-					value5 = players.Port_MayChuGoc.ToString();
-					value6 = players.ID_MayChuGoc;
-					value7 = players.IP_MayChuQuangTruongBac;
-					value8 = players.Port_MayChuQuangTruongBac.ToString();
-					if (players.FLD_VIP == 1)
+					characterName = sessionPlayer.UserName;
+					originalServerIndex = sessionPlayer.SoThuTu_MayChuGoc;
+					originalServerIp = sessionPlayer.IP_MayChuGoc;
+					originalServerPort = sessionPlayer.Port_MayChuGoc.ToString();
+					originalServerId = sessionPlayer.ID_MayChuGoc;
+					silverSquareIp = sessionPlayer.IP_MayChuQuangTruongBac;
+					silverSquarePort = sessionPlayer.Port_MayChuQuangTruongBac.ToString();
+					if (sessionPlayer.FLD_VIP == 1)
 					{
-						value9 = 1;
+						vipState = 1;
 					}
-					value10 = players.Player_Job;
+					playerJob = sessionPlayer.Player_Job;
 				}
-				stringBuilder.Append(value11.Player.Userid);
-				stringBuilder.Append("-");
-				stringBuilder.Append(value11.ToString());
-				stringBuilder.Append("-");
-				stringBuilder.Append(value11.BoundAccount);
-				stringBuilder.Append("-");
-				stringBuilder.Append(value2);
-				stringBuilder.Append("-");
-				stringBuilder.Append(value);
-				stringBuilder.Append("-");
-				stringBuilder.Append(value3);
-				stringBuilder.Append("-");
-				stringBuilder.Append(value4);
-				stringBuilder.Append("-");
-				stringBuilder.Append(value5);
-				stringBuilder.Append("-");
-				stringBuilder.Append(value6);
-				stringBuilder.Append("-");
-				stringBuilder.Append(value7);
-				stringBuilder.Append("-");
-				stringBuilder.Append(value8);
-				stringBuilder.Append("-");
-				stringBuilder.Append(value11.WorldId);
-				stringBuilder.Append("-");
-				stringBuilder.Append(value9);
-				stringBuilder.Append("-");
-				stringBuilder.Append(value10);
-				stringBuilder.Append(",");
+				loginStatePayload.Append(sessionState.Player.Userid);
+				loginStatePayload.Append("-");
+				loginStatePayload.Append(sessionState.ToString());
+				loginStatePayload.Append("-");
+				loginStatePayload.Append(sessionState.BoundAccount);
+				loginStatePayload.Append("-");
+				loginStatePayload.Append(sessionMode);
+				loginStatePayload.Append("-");
+				loginStatePayload.Append(characterName);
+				loginStatePayload.Append("-");
+				loginStatePayload.Append(originalServerIndex);
+				loginStatePayload.Append("-");
+				loginStatePayload.Append(originalServerIp);
+				loginStatePayload.Append("-");
+				loginStatePayload.Append(originalServerPort);
+				loginStatePayload.Append("-");
+				loginStatePayload.Append(originalServerId);
+				loginStatePayload.Append("-");
+				loginStatePayload.Append(silverSquareIp);
+				loginStatePayload.Append("-");
+				loginStatePayload.Append(silverSquarePort);
+				loginStatePayload.Append("-");
+				loginStatePayload.Append(sessionState.WorldId);
+				loginStatePayload.Append("-");
+				loginStatePayload.Append(vipState);
+				loginStatePayload.Append("-");
+				loginStatePayload.Append(playerJob);
+				loginStatePayload.Append(",");
 			}
-			if (stringBuilder.Length > 0)
+			if (loginStatePayload.Length > 0)
 			{
-				stringBuilder.Remove(stringBuilder.Length - 1, 1);
+				loginStatePayload.Remove(loginStatePayload.Length - 1, 1);
 			}
-			World.conn.SendText("复查用户登陆|" + stringBuilder);
+			World.conn.SendText("复查用户登陆|" + loginStatePayload);
 			if (World.AutGC != 0)
 			{
 				GC.Collect();

@@ -574,3 +574,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed local session/world references in `NotifyPlayerServerSwitch`, `CompletePlayerServerSwitch`, `ProcessDisposedQueue`, and `RegisterLoggedInPlayer`.
 - Preserved English canonical APIs, Chinese compatibility wrappers, return codes, queue limit, account/session tables and hand-off behavior; paired builds passed.
+
+# Batch 2026-08-31: GS RecheckUserLogins state locals
+
+- Renamed session mode, player identity, original-server, silver-square, VIP/job and payload-builder locals.
+- Preserved all 15 `复查用户登陆` field positions, delimiters, command string, GC behavior and Chinese wrapper; paired builds passed.

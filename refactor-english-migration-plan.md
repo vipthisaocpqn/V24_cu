@@ -7238,3 +7238,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize local session, world-id, disposal-queue and registration names.
 - Audit wrapper direction and preserve hand-off return codes, queue limit, tables and protocol behavior.
+
+## Batch 2026-08-31: GS RecheckUserLogins state locals
+
+- Normalize recheck session-state locals and builder naming.
+- Audit every payload append position, delimiter, command, caller and wrapper direction.
