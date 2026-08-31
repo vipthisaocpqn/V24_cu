@@ -413,3 +413,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Migrated remaining mapped result identity reads to `GuildLeaderName`, `AppliedGuildName` and `AppliedGuildId`.
 - SQL command text, table/column identifiers, logs, wrappers and packet surfaces remain unchanged; paired builds passed.
+
+# Batch 2026-08-31: guild-war applicant caller cleanup
+
+- Completed the final mapped `ApplicantCharacters` read in the gate-war processor.
+- Chinese compatibility accessors, SQL/log text, packet surfaces and lock semantics remain unchanged; paired builds passed.

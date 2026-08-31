@@ -7078,3 +7078,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Complete mapped result identity access migration in `帮派战_门战.cs`.
 - Preserve SQL text and all compatibility/protocol contracts while verifying the inherited `GuildWarEntry` type.
+
+## Batch 2026-08-31: guild-war applicant caller cleanup
+
+- Completed the final mapped applicant collection read in `帮派战_门战.cs`.
+- Treat this as cleanup for the preceding large guild-war batch; continue with the next synchronized GS/LS protocol mapping batch.

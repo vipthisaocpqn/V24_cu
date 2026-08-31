@@ -563,7 +563,7 @@ public class 帮派战_门战
 			{
 				foreach (帮战Class value in World.帮战list.Values)
 				{
-					foreach (Players value2 in value.申请人物列表.Values)
+					foreach (Players value2 in value.ApplicantCharacters.Values)
 					{
 						value2.SendSystemCountdown(0, 0);
 						value2.MoveCharacter(value2.NhanVatToaDo_X, value2.NhanVatToaDo_Y, value2.NhanVatToaDo_Z, 1201);
