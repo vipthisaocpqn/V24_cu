@@ -178,7 +178,7 @@ public class SELL : Form
 			int num11 = int.Parse(textBoxPAGE.Text);
 			int num12 = int.Parse(textBox14.Text);
 			string text2 = "";
-			text2 = string.Format("UPDATE TBL_XWWL_SELL  SET FLD_NPCNAME='{1}',FLD_NID={2}, FLD_INDEX={3},FLD_PID={4},FLD_MAGIC0={5},FLD_MAGIC1={6},FLD_MAGIC2={7},FLD_MAGIC3={8},FLD_MAGIC4={9},FLD_武皇币={10},FLD_MONEY={11},FLD_冰魄水玉={12},FLD_累计充值={13} WHExE ID={0}", s_id, text, num, num2, num3, num5, num6, num7, num8, num9, num10, num4, num11, num12);
+			text2 = string.Format("UPDATE TBL_XWWL_SELL  SET FLD_NPCNAME='{1}',FLD_NID={2}, FLD_INDEX={3},FLD_PID={4},FLD_MAGIC0={5},FLD_MAGIC1={6},FLD_MAGIC2={7},FLD_MAGIC3={8},FLD_MAGIC4={9},FLD_武皇币={10},FLD_MONEY={11},FLD_冰魄水玉={12},FLD_累计充值={13} WHERE ID={0}", s_id, text, num, num2, num3, num5, num6, num7, num8, num9, num10, num4, num11, num12);
 			DBA.ExeSqlCommand(text2, "PublicDb");
 			SetShop();
 			ListView.SelectedIndexCollection selectedIndices = listView2.SelectedIndices;
@@ -330,7 +330,7 @@ public class SELL : Form
 	{
 		try
 		{
-			string sqlCommand = "SELECT * FxOM TBL_XWWL_SELL OxDEx BY FLD_INDEX";
+			string sqlCommand = "SELECT * FROM TBL_XWWL_SELL ORDER BY FLD_INDEX";
 			DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "PublicDb");
 			if (dBToDataTable == null)
 			{

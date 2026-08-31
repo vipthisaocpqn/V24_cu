@@ -306,7 +306,7 @@ public class BBGEdit : Form
 	// Nạp dữ liệu cửa hàng Bách Bảo Các cho server.
 	public void LoadTreasureShop()
 	{
-		string sqlCommand = "SELECT * FxOM ITEMSELL";
+		string sqlCommand = "SELECT * FROM ITEMSELL";
 		DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "BBG");
 		if (dBToDataTable == null)
 		{
@@ -373,7 +373,7 @@ public class BBGEdit : Form
 		}
 		try
 		{
-			string sqlCommand = string.Format("UPDATE ITEMSELL  SET FLD_NAME='{1}',FLD_PxICE={2}, FLD_TYPE={3},FLD_xETUxN={4},FLD_NUMBEx={5},FLD_MAGIC0={6},FLD_MAGIC1={7},FLD_MAGIC2={8},FLD_MAGIC3={9},FLD_MAGIC4={10},FLD_DESC='{11}',FLD_初级附魂={12},FLD_中级附魂={13},FLD_进化={14},FLD_绑定={15},FLD_DAYS={16},FLD_披风={17},FLD_JF={18},FLD_TIME='{19}' WHExE FLD_PID={0}", int.Parse(textBox1.Text), textBox3.Text, int.Parse(textBox4.Text), int.Parse(textBox5.Text), int.Parse(textBox6.Text), int.Parse(textBox7.Text), int.Parse(textBox8.Text), int.Parse(textBox9.Text), int.Parse(textBox10.Text), int.Parse(textBox11.Text), int.Parse(textBox12.Text), textBox14.Text, int.Parse(textBox2.Text), int.Parse(textBox13.Text), int.Parse(textBox16.Text), int.Parse(textBox17.Text), int.Parse(textBox18.Text), int.Parse(textBox19.Text), int.Parse(textBox20.Text), DateTime.Now.AddHours(int.Parse(textBox21.Text)));
+			string sqlCommand = string.Format("UPDATE ITEMSELL  SET FLD_NAME='{1}',FLD_PxICE={2}, FLD_TYPE={3},FLD_xETUxN={4},FLD_NUMBEx={5},FLD_MAGIC0={6},FLD_MAGIC1={7},FLD_MAGIC2={8},FLD_MAGIC3={9},FLD_MAGIC4={10},FLD_DESC='{11}',FLD_初级附魂={12},FLD_中级附魂={13},FLD_进化={14},FLD_绑定={15},FLD_DAYS={16},FLD_披风={17},FLD_JF={18},FLD_TIME='{19}' WHERE FLD_PID={0}", int.Parse(textBox1.Text), textBox3.Text, int.Parse(textBox4.Text), int.Parse(textBox5.Text), int.Parse(textBox6.Text), int.Parse(textBox7.Text), int.Parse(textBox8.Text), int.Parse(textBox9.Text), int.Parse(textBox10.Text), int.Parse(textBox11.Text), int.Parse(textBox12.Text), textBox14.Text, int.Parse(textBox2.Text), int.Parse(textBox13.Text), int.Parse(textBox16.Text), int.Parse(textBox17.Text), int.Parse(textBox18.Text), int.Parse(textBox19.Text), int.Parse(textBox20.Text), DateTime.Now.AddHours(int.Parse(textBox21.Text)));
 			DBA.ExeSqlCommand(sqlCommand, "BBG");
 			MessageBox.Show("修改成功!");
 			加载百宝阁();

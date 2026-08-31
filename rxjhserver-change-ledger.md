@@ -2508,6 +2508,13 @@ Purpose: line-level audit trail for every meaningful planning, environment, and 
 - Safety: project/resource configuration only; no SQL, protocol, packet, Lua, reflection or gameplay logic changed.
 - Verification: GS `Debug|x86` rebuild passed; x86 executable stayed running during a six-second smoke test.
 
+### REF-233
+
+- Scope: GS runtime SQL syntax restoration.
+- Change: restored 367 malformed SQL keywords across 28 files (`FxOM` -> `FROM`, `WHExE` -> `WHERE`, `OxDEx` -> `ORDER`).
+- Safety: preserved SQL identifiers, schema, parameters and query semantics; no protocol or API changes.
+- Verification: canonical `Debug|AnyCPU` rebuild passed and `bin\Debug\net461\RxjhServer.exe` stayed alive during startup smoke test.
+
 - Date: 2026-08-29
 - Scope: GS expedition-team and dungeon lifecycle classes
 - Change type: English API migration

@@ -47,7 +47,7 @@ internal class xxjhWebShopItem : INewWebShopSaleItem
 
 	internal static List<INewWebShopSaleItem> GetSaleItems(string connectionString)
 	{
-		string cmdText = "SELECT * FxOM xXJH_WEB_SHOP_ITEM";
+		string cmdText = "SELECT * FROM xXJH_WEB_SHOP_ITEM";
 		List<INewWebShopSaleItem> list = new List<INewWebShopSaleItem>();
 		using SqlConnection sqlConnection = new SqlConnection(connectionString);
 		SqlCommand sqlCommand = new SqlCommand(cmdText, sqlConnection);

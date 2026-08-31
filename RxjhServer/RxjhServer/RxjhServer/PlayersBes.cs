@@ -7515,7 +7515,7 @@ public class PlayersBes : 气功属性
 	// Nghiệp vụ: khóa tài khoản trong cơ sở dữ liệu và ngắt kết nối người chơi vi phạm.
 	public void BanAccount(int duration, string account, string reason)
 	{
-		DBA.ExeSqlCommand(string.Format("UPDATE TBL_ACCOUNT SET FLD_ZT={1},FLD_NAME='{2}',FLD_LOCK={3} WHExE  FLD_ID='{0}'", account, duration, reason, 10), "rxjhaccount");
+		DBA.ExeSqlCommand(string.Format("UPDATE TBL_ACCOUNT SET FLD_ZT={1},FLD_NAME='{2}',FLD_LOCK={3} WHERE  FLD_ID='{0}'", account, duration, reason, 10), "rxjhaccount");
 		Client.Dispose();
 	}
 
@@ -7528,7 +7528,7 @@ public class PlayersBes : 气功属性
 	// Nghiệp vụ: khóa tài khoản theo lệnh quản trị và ngắt kết nối nhân vật vi phạm.
 	public void BanAccountByCommand(Players player, string command)
 	{
-		DBA.ExeSqlCommand("UPDATE TBL_ACCOUNT SET FLD_ZT=720 WHExE FLD_ID='" + player.Userid + "',FLD_NAME='" + command + "'", "rxjhaccount");
+		DBA.ExeSqlCommand("UPDATE TBL_ACCOUNT SET FLD_ZT=720 WHERE FLD_ID='" + player.Userid + "',FLD_NAME='" + command + "'", "rxjhaccount");
 		if (player.Client != null)
 		{
 			player.Client.Dispose();
@@ -7654,7 +7654,7 @@ public class PlayersBes : 气功属性
 		{
 			return;
 		}
-		string sqlCommand = $"SELECT  count(*)  FxOM  Itme_Log  WHExE  ItmeId={BitConverter.ToInt32(item.物品全局ID, 0)}";
+		string sqlCommand = $"SELECT  count(*)  FROM  Itme_Log  WHERE  ItmeId={BitConverter.ToInt32(item.物品全局ID, 0)}";
 		int num2;
 		try
 		{
@@ -7707,7 +7707,7 @@ public class PlayersBes : 气功属性
 	{
 		try
 		{
-			DataTable dBToDataTable = DBA.GetDBToDataTable($"SELECT * FxOM TBL_XWWL_Cw WHExE ItmeId ={id}");
+			DataTable dBToDataTable = DBA.GetDBToDataTable($"SELECT * FROM TBL_XWWL_Cw WHERE ItmeId ={id}");
 			if (dBToDataTable.Rows.Count > 0)
 			{
 				人物灵兽 = new 灵兽类(id, Client, dBToDataTable, play);
@@ -9269,7 +9269,7 @@ public class PlayersBes : 气功属性
 			num = 18;
 			if (_GioiTinhCuaNhanVat != 0 && (int)dBToDataTable.Rows[0]["FLD_性别"] == 0)
 			{
-				DBA.ExeSqlCommand($"UPDATE [TBL_XWWL_Char]  SET  FLD_性别={_GioiTinhCuaNhanVat}  WHExE  FLD_NAME='{UserName}'", "GameServer");
+				DBA.ExeSqlCommand($"UPDATE [TBL_XWWL_Char]  SET  FLD_性别={_GioiTinhCuaNhanVat}  WHERE  FLD_NAME='{UserName}'", "GameServer");
 			}
 			num = 19;
 			if ((int)dBToDataTable.Rows[0]["FLD_HP"] == 0)
@@ -9341,12 +9341,12 @@ public class PlayersBes : 气功属性
 			}
 			if ((int)dBToDataTable.Rows[0]["角色是否在线"] == 0)
 			{
-				DBA.ExeSqlCommand("UPDATE [TBL_XWWL_Char]  SET  角色是否在线=1  WHExE  FLD_ID='" + Userid + "'", "GameServer");
+				DBA.ExeSqlCommand("UPDATE [TBL_XWWL_Char]  SET  角色是否在线=1  WHERE  FLD_ID='" + Userid + "'", "GameServer");
 				NhanVatCoHayKhongOnline = 1;
 				DataTable dataTable = xxjhClass.GetOnlineGuildMembers(UserName);
 				if (dataTable != null)
 				{
-					DBA.ExeSqlCommand("UPDATE [TBL_XWWL_GuildMember]  SET  是否在线=1  WHExE  FLD_NAME='" + UserName + "'", "GameServer");
+					DBA.ExeSqlCommand("UPDATE [TBL_XWWL_GuildMember]  SET  是否在线=1  WHERE  FLD_NAME='" + UserName + "'", "GameServer");
 				}
 			}
 			else
@@ -9367,12 +9367,12 @@ public class PlayersBes : 气功属性
 			if (ID_KhuVucNhanVat != World.MaPhanKhu)
 			{
 				_ID_KhuVucNhanVat = World.MaPhanKhu;
-				DBA.ExeSqlCommand("UPDATE [TBL_XWWL_Char] SET  FLD_FQID='" + World.MaPhanKhu + "'  WHExE  FLD_ID='" + Userid + "'", "GameServer");
+				DBA.ExeSqlCommand("UPDATE [TBL_XWWL_Char] SET  FLD_FQID='" + World.MaPhanKhu + "'  WHERE  FLD_ID='" + Userid + "'", "GameServer");
 			}
 			if (KiemTraTen != UserName)
 			{
 				_KiemTraTen = UserName;
-				DBA.ExeSqlCommand("UPDATE    [TBL_XWWL_Char]  SET  FLD_名字检测='" + UserName + "'  WHExE  FLD_ID='" + Userid + "'", "GameServer");
+				DBA.ExeSqlCommand("UPDATE    [TBL_XWWL_Char]  SET  FLD_名字检测='" + UserName + "'  WHERE  FLD_ID='" + Userid + "'", "GameServer");
 			}
 			if (Player_ExpErience < 0)
 			{
@@ -10534,7 +10534,7 @@ public class PlayersBes : 气功属性
 				Id_BangHoi = (int)userNameBp.Rows[0]["Id"];
 				TenBangHoi = userNameBp.Rows[0]["G_Name"].ToString();
 				CapDo_NhanVat_TrongBangHoi = (int)userNameBp.Rows[0]["leve"];
-				DataTable dBToDataTable2 = DBA.GetDBToDataTable($"SELECT  leve  FxOM  TBL_XWWL_Guild  WHExE  ID  ={Id_BangHoi}");
+				DataTable dBToDataTable2 = DBA.GetDBToDataTable($"SELECT  leve  FROM  TBL_XWWL_Guild  WHERE  ID  ={Id_BangHoi}");
 				if (dBToDataTable2 != null)
 				{
 					LevelBangHoi = (int)dBToDataTable2.Rows[0]["leve"];
@@ -10628,7 +10628,7 @@ public class PlayersBes : 气功属性
 			Id_BangHoi = (int)userNameBp.Rows[0]["Id"];
 			TenBangHoi = userNameBp.Rows[0]["G_Name"].ToString();
 			CapDo_NhanVat_TrongBangHoi = (int)userNameBp.Rows[0]["leve"];
-			DataTable dBToDataTable = DBA.GetDBToDataTable($"SELECT  leve  FxOM  TBL_XWWL_Guild  WHExE  ID  ={Id_BangHoi}");
+			DataTable dBToDataTable = DBA.GetDBToDataTable($"SELECT  leve  FROM  TBL_XWWL_Guild  WHERE  ID  ={Id_BangHoi}");
 			if (dBToDataTable != null)
 			{
 				LevelBangHoi = (int)dBToDataTable.Rows[0]["leve"];
@@ -10666,7 +10666,7 @@ public class PlayersBes : 气功属性
 	{
 		try
 		{
-			DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_Guild  WHExE  G_Master  ='" + guildMaster + "'");
+			DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_Guild  WHERE  G_Master  ='" + guildMaster + "'");
 			if (dBToDataTable == null)
 			{
 				return;
@@ -10688,7 +10688,7 @@ public class PlayersBes : 气功属性
 			{
 				try
 				{
-					DBA.ExeSqlCommand(string.Format("UPDATE  TBL_XWWL_Guild  SET  leve={1}  WHExE  ID={0}", num2, num4));
+					DBA.ExeSqlCommand(string.Format("UPDATE  TBL_XWWL_Guild  SET  leve={1}  WHERE  ID={0}", num2, num4));
 				}
 				catch (Exception ex)
 				{
@@ -19902,7 +19902,7 @@ public class PlayersBes : 气功属性
 	public void SaveMembershipData()
 	{
 		StringBuilder stringBuilder = new StringBuilder();
-		stringBuilder.AppendFormat("UPDATE TBL_ACCOUNT SET FLD_VIP={1},FLD_VIPTIM='{2}'WHExE FLD_ID='{0}'", Userid, 1, FLD_VIPTIM);
+		stringBuilder.AppendFormat("UPDATE TBL_ACCOUNT SET FLD_VIP={1},FLD_VIPTIM='{2}'WHERE FLD_ID='{0}'", Userid, 1, FLD_VIPTIM);
 		if (DBA.ExeSqlCommand(stringBuilder.ToString(), "rxjhaccount") == -1)
 		{
 			Form1.WriteLine(1, "保存ID会员数据出错[" + Userid + "]-[" + UserName + "]");
@@ -19912,7 +19912,7 @@ public class PlayersBes : 气功属性
 	public void 保存在线账号数据()
 	{
 		StringBuilder stringBuilder = new StringBuilder();
-		stringBuilder.AppendFormat("UPDATE TBL_ACCOUNT SET 账号是否在线={1} WHExE FLD_ID='{0}'", Userid, TaiKhoanCoPhaiDangOnline);
+		stringBuilder.AppendFormat("UPDATE TBL_ACCOUNT SET 账号是否在线={1} WHERE FLD_ID='{0}'", Userid, TaiKhoanCoPhaiDangOnline);
 		if (DBA.ExeSqlCommand(stringBuilder.ToString(), "rxjhaccount") == 0)
 		{
 			Form1.WriteLine(1, "保存ID在线数据出错[" + Userid + "]-[" + UserName + "]");
@@ -19929,7 +19929,7 @@ public class PlayersBes : 气功属性
 	public void 保存随机检测()
 	{
 		StringBuilder stringBuilder = new StringBuilder();
-		stringBuilder.AppendFormat("UPDATE [TBL_ACCOUNT] SET 随机时间在线 = {1} WHExE FLD_ID = '{0}'", Userid, DangOnlineTrongThoiGianNgauNhien);
+		stringBuilder.AppendFormat("UPDATE [TBL_ACCOUNT] SET 随机时间在线 = {1} WHERE FLD_ID = '{0}'", Userid, DangOnlineTrongThoiGianNgauNhien);
 		if (DBA.ExeSqlCommand(stringBuilder.ToString(), "rxjhaccount") == 0)
 		{
 			Form1.WriteLine(1, "保存登陆检测2出错[" + Userid + "]-[" + UserName + "]");
@@ -19939,7 +19939,7 @@ public class PlayersBes : 气功属性
 	// Nghiệp vụ: cập nhật thời điểm hoạt động cuối của nhân vật.
 	public void UpdatePlayerLastOnlineTime()
 	{
-		if (DBA.ExeSqlCommand($"UPDATE    [TBL_XWWL_Char]  SET  最后_在线时间='{DateTime.Now}'  WHExE  FLD_NAME='{UserName}'", "GameServer") == -1)
+		if (DBA.ExeSqlCommand($"UPDATE    [TBL_XWWL_Char]  SET  最后_在线时间='{DateTime.Now}'  WHERE  FLD_NAME='{UserName}'", "GameServer") == -1)
 		{
 			Form1.WriteLine(1, "更新玩家最后在线时间出错[" + Userid + "]-[" + UserName + "]");
 		}
@@ -19948,11 +19948,11 @@ public class PlayersBes : 气功属性
 	// Nghiệp vụ: cập nhật cờ online của nhân vật trong dữ liệu server.
 	public void UpdatePlayerOnlineStatus()
 	{
-		if (DBA.ExeSqlCommand("UPDATE [TBL_XWWL_Char]  SET  角色是否在线=0  WHExE  FLD_ID='" + Userid + "'", "GameServer") == 0)
+		if (DBA.ExeSqlCommand("UPDATE [TBL_XWWL_Char]  SET  角色是否在线=0  WHERE  FLD_ID='" + Userid + "'", "GameServer") == 0)
 		{
 			Form1.WriteLine(1, "更新角色是否在线出错[" + Userid + "]-[" + UserName + "]");
 		}
-		if (DBA.ExeSqlCommand("UPDATE [TBL_XWWL_GuildMember]  SET  是否在线=0  WHExE  FLD_NAME='" + UserName + "'", "GameServer") == 0)
+		if (DBA.ExeSqlCommand("UPDATE [TBL_XWWL_GuildMember]  SET  是否在线=0  WHERE  FLD_NAME='" + UserName + "'", "GameServer") == 0)
 		{
 			Form1.WriteLine(1, "更新帮派角色是否在线出错[" + Userid + "]-[" + UserName + "]");
 		}
@@ -19997,7 +19997,7 @@ public class PlayersBes : 气功属性
 			if (UserName.Length != 0 && Id_BangHoi != 0)
 			{
 				StringBuilder stringBuilder = new StringBuilder();
-				stringBuilder.AppendFormat("UPDATE TBL_XWWL_GuildMember SET FLD_LEVEL=@zw WHExE FLD_NAME=@Username");
+				stringBuilder.AppendFormat("UPDATE TBL_XWWL_GuildMember SET FLD_LEVEL=@zw WHERE FLD_NAME=@Username");
 				SqlParameter[] prams = new SqlParameter[2]
 				{
 					SqlDBA.MakeInParam("@zw", SqlDbType.Int, 0, Player_Level),
@@ -24136,7 +24136,7 @@ public class PlayersBes : 气功属性
 		long long_5 = petId;
 		try
 		{
-			DataTable dBToDataTable = DBA.GetDBToDataTable($"SELECT  *  FxOM  TBL_XWWL_Cw  WHExE  ItmeId  ={long_5}");
+			DataTable dBToDataTable = DBA.GetDBToDataTable($"SELECT  *  FROM  TBL_XWWL_Cw  WHERE  ItmeId  ={long_5}");
 			if (dBToDataTable == null)
 			{
 				return;
@@ -24196,7 +24196,7 @@ public class PlayersBes : 气功属性
 	public void SendPetDataByPlayerName(string playerName)
 	{
 		string name = playerName;
-		string sqlCommand = "SELECT * FxOM TBL_XWWL_Cw WHExE ZrName ='" + name + "'";
+		string sqlCommand = "SELECT * FROM TBL_XWWL_Cw WHERE ZrName ='" + name + "'";
 		DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand);
 		if (dBToDataTable == null || dBToDataTable.Rows.Count <= 0)
 		{
@@ -24246,19 +24246,19 @@ public class PlayersBes : 气功属性
 		int int_109 = quantity;
 		try
 		{
-			DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FxOM 岳父玫瑰排行 WHExE FLD_NAME='" + players_0.UserName + "'");
+			DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FROM 岳父玫瑰排行 WHERE FLD_NAME='" + players_0.UserName + "'");
 			if (dBToDataTable != null && dBToDataTable.Rows.Count > 0)
 			{
-				DBA.ExeSqlCommand(string.Format("UPDATE 岳父玫瑰排行 SET FLD_OUTNUM=FLD_OUTNUM+{1} WHExE FLD_NAME='{0}'", players_0.UserName, int_109));
+				DBA.ExeSqlCommand(string.Format("UPDATE 岳父玫瑰排行 SET FLD_OUTNUM=FLD_OUTNUM+{1} WHERE FLD_NAME='{0}'", players_0.UserName, int_109));
 			}
 			else
 			{
 				DBA.ExeSqlCommand($"INSExT INTO 岳父玫瑰排行 (FLD_NAME,FLD_SEX,FLD_ZX,FLD_INNUM,FLD_OUTNUM,FLD_FQ) VALUES  ('{players_0.UserName}',{players_0.Player_Sex},{players_0.Player_Zx},{0},{int_109},'{World.MaPhanKhu}')");
 			}
-			DataTable dBToDataTable2 = DBA.GetDBToDataTable("SELECT * FxOM 岳父玫瑰排行 WHExE FLD_NAME= '" + players_1.UserName + "'");
+			DataTable dBToDataTable2 = DBA.GetDBToDataTable("SELECT * FROM 岳父玫瑰排行 WHERE FLD_NAME= '" + players_1.UserName + "'");
 			if (dBToDataTable2 != null && dBToDataTable2.Rows.Count > 0)
 			{
-				DBA.ExeSqlCommand(string.Format("UPDATE 岳父玫瑰排行 SET FLD_INNUM=FLD_INNUM+{1} WHExE FLD_NAME='{0}'", players_1.UserName, int_109));
+				DBA.ExeSqlCommand(string.Format("UPDATE 岳父玫瑰排行 SET FLD_INNUM=FLD_INNUM+{1} WHERE FLD_NAME='{0}'", players_1.UserName, int_109));
 			}
 			else
 			{
@@ -24299,7 +24299,7 @@ public class PlayersBes : 气功属性
 					num2 = 2;
 					break;
 				}
-				DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT  top  5  *  FxOM  岳父玫瑰排行  where  FLD_SEX  =  {0}  and  FLD_ZX={1} and FLD_FQ= '" + World.MaPhanKhu + "' Order  By  FLD_INNUM  Desc", num2, num));
+				DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT  top  5  *  FROM  岳父玫瑰排行  where  FLD_SEX  =  {0}  and  FLD_ZX={1} and FLD_FQ= '" + World.MaPhanKhu + "' Order  By  FLD_INNUM  Desc", num2, num));
 				if (dBToDataTable != null && dBToDataTable.Rows.Count > 0)
 				{
 					for (int j = 0; j < dBToDataTable.Rows.Count; j++)
@@ -24335,7 +24335,7 @@ public class PlayersBes : 气功属性
 			int num3 = 0;
 			int num4 = 0;
 			int num5 = 0;
-			DataTable dBToDataTable2 = DBA.GetDBToDataTable("SELECT FLD_NAME,FLD_INNUM,FLD_OUTNUM  FxOM  岳父玫瑰排行  Order  By  FLD_INNUM  Desc");
+			DataTable dBToDataTable2 = DBA.GetDBToDataTable("SELECT FLD_NAME,FLD_INNUM,FLD_OUTNUM  FROM  岳父玫瑰排行  Order  By  FLD_INNUM  Desc");
 			if (dBToDataTable2 != null && dBToDataTable2.Rows.Count > 0)
 			{
 				for (int m = 0; m < dBToDataTable2.Rows.Count; m++)
@@ -24370,7 +24370,7 @@ public class PlayersBes : 气功属性
 		using 发包类 发包类 = new 发包类();
 		try
 		{
-			DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  FLD_FACE,FLD_WEAxITEM,FLD_JOB_LEVEL FxOM  TBL_XWWL_Char where  FLD_NAME='" + 人物名 + "'", "GameServer");
+			DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  FLD_FACE,FLD_WEAxITEM,FLD_JOB_LEVEL FROM  TBL_XWWL_Char where  FLD_NAME='" + 人物名 + "'", "GameServer");
 			if (dBToDataTable != null && dBToDataTable.Rows.Count != 0)
 			{
 				人物模板类 人物模板类2 = new 人物模板类((byte[])dBToDataTable.Rows[0]["FLD_FACE"]);

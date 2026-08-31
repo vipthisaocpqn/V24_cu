@@ -221,7 +221,7 @@ public class frmRobot : Form
 	}
 
 	/// <summary>
-	/// 【InitData】— Nạp danh sách tài khoản giả CHƯA online (TBL_ACCOUNT WHExE 是否假人=1 AND 账号是否在线=0) vào lbCanUseUid.
+	/// 【InitData】— Nạp danh sách tài khoản giả CHƯA online (TBL_ACCOUNT WHERE 是否假人=1 AND 账号是否在线=0) vào lbCanUseUid.
 	/// Liên quan: 在线假人 (danh sách đã online), btnLogin_Click.
 	/// </summary>
 	private void InitData()

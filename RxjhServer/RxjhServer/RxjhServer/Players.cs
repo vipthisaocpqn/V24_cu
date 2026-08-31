@@ -1099,9 +1099,9 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 				if (base.NhanVatToaDo_BanDo == 41001 && World.仙魔大战进程 != 0)
 				{
 					World.conn.SendText("仙魔大战掉线|" + base.UserName + "|" + base.PheTrongDaiChienChinhTa);
-					DBA.ExeSqlCommand("UPDATE  仙魔记录 SET FLD_在线=0 WHExE FLD_名字='" + base.UserName + "'", "GameLog");
-					DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FxOM 仙魔记录 WHExE  FLD_种族 = '仙族' AND FLD_在线=1", "GameLog");
-					DataTable dBToDataTable2 = DBA.GetDBToDataTable("SELECT * FxOM 仙魔记录 WHExE  FLD_种族 = '魔族' AND FLD_在线=1", "GameLog");
+					DBA.ExeSqlCommand("UPDATE  仙魔记录 SET FLD_在线=0 WHERE FLD_名字='" + base.UserName + "'", "GameLog");
+					DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FROM 仙魔记录 WHERE  FLD_种族 = '仙族' AND FLD_在线=1", "GameLog");
+					DataTable dBToDataTable2 = DBA.GetDBToDataTable("SELECT * FROM 仙魔记录 WHERE  FLD_种族 = '魔族' AND FLD_在线=1", "GameLog");
 					World.仙魔大战正人数 = dBToDataTable.Rows.Count;
 					World.仙魔大战邪人数 = dBToDataTable2.Rows.Count;
 					World.conn.SendText("仙魔大战人数|" + World.仙魔大战正人数 + "|" + World.仙魔大战邪人数);
@@ -3316,7 +3316,7 @@ MoveCharacter(415f, 1528f, 15f, 101);
 				int num4 = num3 - num;
 				players.AdjustMartialMerit(num, 1, "门派分配");
 				players.UpdateSkillsAndStatus();
-				DBA.ExeSqlCommand(string.Format("UPDATE TBL_XWWL_Guild SET 门派武勋={1} WHExE ID={0}", num2, num4));
+				DBA.ExeSqlCommand(string.Format("UPDATE TBL_XWWL_Guild SET 门派武勋={1} WHERE ID={0}", num2, num4));
 				QueryGuild();
 				SendSystemMessage("门派武勋分配成功。");
 				players.SendSystemMessage("得到帮主[" + base.UserName + "]分配门派武勋" + num + "。");
@@ -8596,7 +8596,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			base.LevelBangHoi++;
 			UpdateMoneyAndWeight();
-			string sqlCommand = $"UPDATE TBL_XWWL_Guild  SET Leve=Leve+1 WHExE ID='{base.Id_BangHoi}'";
+			string sqlCommand = $"UPDATE TBL_XWWL_Guild  SET Leve=Leve+1 WHERE ID='{base.Id_BangHoi}'";
 			SendSystemMessage("门派等级升级成功...当前门派等级" + base.LevelBangHoi, 10, "系统提示");
 			DBA.ExeSqlCommand(sqlCommand);
 			QueryGuild();
@@ -11638,7 +11638,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			byte[] array = new byte[14];
 			Buffer.BlockCopy(packetData, 14, array, 0, 14);
 			string text = Encoding.Default.GetString(array).Replace("\0", string.Empty);
-			DataTable dBToDataTable = DBA.GetDBToDataTable($"SELECT  *  FxOM  TBL_XWWL_Cw  WHExE  ItmeId  ={petNamingItemId}");
+			DataTable dBToDataTable = DBA.GetDBToDataTable($"SELECT  *  FROM  TBL_XWWL_Cw  WHERE  ItmeId  ={petNamingItemId}");
 			if (text.Length > 12)
 			{
 				SendPetNamingPrompt(3);
@@ -11646,7 +11646,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			else if (dBToDataTable.Rows.Count > 0)
 			{
-				DBA.ExeSqlCommand(string.Format("UPDATE  TBL_XWWL_Cw  SET  ZrName='{1}',Name='{2}',FLD_ZCD={3}  WHExE  ItmeId={0}", petNamingItemId, base.UserName, text, 100));
+				DBA.ExeSqlCommand(string.Format("UPDATE  TBL_XWWL_Cw  SET  ZrName='{1}',Name='{2}',FLD_ZCD={3}  WHERE  ItmeId={0}", petNamingItemId, base.UserName, text, 100));
 				if (人物灵兽 != null)
 				{
 					人物灵兽.Name = text;
@@ -13387,7 +13387,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				string text3 = base.TenBangHoi;
 				if (base.CapDo_NhanVat_TrongBangHoi == 6)
 				{
-					DBA.ExeSqlCommand("DELETE  FxOM  TBL_XWWL_Guild  WHExE  G_Master  =  '" + base.UserName + "'");
+					DBA.ExeSqlCommand("DELETE  FROM  TBL_XWWL_Guild  WHERE  G_Master  =  '" + base.UserName + "'");
 					foreach (Players value in World.allConnectedChars.Values)
 					{
 						if (value.TenBangHoi == text3)
@@ -13401,7 +13401,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							value.RefreshNearbyPlayers();
 						}
 					}
-					DBA.ExeSqlCommand("DELETE  FxOM  TBL_XWWL_GuildMember  WHExE  G_Name  =  '" + text3 + "'");
+					DBA.ExeSqlCommand("DELETE  FROM  TBL_XWWL_GuildMember  WHERE  G_Name  =  '" + text3 + "'");
 				}
 				else
 				{
@@ -13595,7 +13595,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 		if (base.CapDo_NhanVat_TrongBangHoi == 6)
 		{
-			DBA.ExeSqlCommand(string.Format("UPDATE  TBL_XWWL_Guild  SET  G_Notice  =@sTemp  WHExE  G_Name  =@Userid", base.TenBangHoi, text), new SqlParameter[2]
+			DBA.ExeSqlCommand(string.Format("UPDATE  TBL_XWWL_Guild  SET  G_Notice  =@sTemp  WHERE  G_Name  =@Userid", base.TenBangHoi, text), new SqlParameter[2]
 			{
 				SqlDBA.MakeInParam("@Userid", SqlDbType.VarChar, 30, base.TenBangHoi),
 				SqlDBA.MakeInParam("@sTemp", SqlDbType.VarChar, 30, text)
@@ -30060,7 +30060,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				return "领取失败，尚未达到相应的累积充值金额。";
 			}
-			string sqlCommand = $"SELECT * FxOM 累充系统 where FLD_累充金额='{cumulativeRechargeAmount}'";
+			string sqlCommand = $"SELECT * FROM 累充系统 where FLD_累充金额='{cumulativeRechargeAmount}'";
 			DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "BBG");
 			if (dBToDataTable.Rows.Count > GetInventoryEmptySlotCount())
 			{
@@ -30091,7 +30091,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
 	public bool 已领取过礼包(int rewardTier)
 	{
-		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FxOM 礼包领取记录 WHExE 领取人账号='" + base.Userid + "' AND 领取档位=" + rewardTier, "BBG");
+		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FROM 礼包领取记录 WHERE 领取人账号='" + base.Userid + "' AND 领取档位=" + rewardTier, "BBG");
 		if (dBToDataTable != null && dBToDataTable.Rows.Count > 0)
 		{
 			return true;
@@ -30485,7 +30485,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			string text = (string)dBToDataTable.Rows[i]["FLD_NAME"];
 			if (text != base.UserName)
 			{
-				DBA.ExeSqlCommand($"UPDATE TBL_XWWL_Char SET FLD_X = {-6800}, FLD_Y = {53}, FLD_Z = 15, FLD_MENOW = {301} WHExE FLD_NAME = '{text}'");
+				DBA.ExeSqlCommand($"UPDATE TBL_XWWL_Char SET FLD_X = {-6800}, FLD_Y = {53}, FLD_Z = 15, FLD_MENOW = {301} WHERE FLD_NAME = '{text}'");
 			}
 		}
 		SendSystemMessage("已经卡号自救成功,可以登录卡号的人物", 9, "系统提示");
@@ -30673,7 +30673,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				SendSystemMessage("CDK格式错误，请输入正确的数字CDK", 20, "系统提示");
 				return true;
 			}
-			string sqlCommand = "SELECT id, 是否领取 FxOM CDK WHExE cdk = " + result;
+			string sqlCommand = "SELECT id, 是否领取 FROM CDK WHERE cdk = " + result;
 			DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "GameServer");
 			if (dBToDataTable.Rows.Count == 0)
 			{
@@ -30694,7 +30694,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			try
 			{
-				string sqlCommand2 = "UPDATE CDK SET 是否领取 = 1 WHExE id = " + dataxow["id"]?.ToString() + " AND 是否领取 = 0";
+				string sqlCommand2 = "UPDATE CDK SET 是否领取 = 1 WHERE id = " + dataxow["id"]?.ToString() + " AND 是否领取 = 0";
 				if (DBA.ExeSqlCommand(sqlCommand2, "GameServer") == 0)
 				{
 					SendSystemMessage($"CDK[{result}]已被其他用户领取！", 20, "系统提示");
@@ -30705,7 +30705,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			catch (Exception)
 			{
-				string sqlCommand3 = "UPDATE CDK SET 是否领取 = 0 WHExE id = " + dataxow["id"];
+				string sqlCommand3 = "UPDATE CDK SET 是否领取 = 0 WHERE id = " + dataxow["id"];
 				DBA.ExeSqlCommand(sqlCommand3, "GameServer");
 				SendSystemMessage("CDK兑换过程中发生错误，请稍后再试", 30, "系统提示");
 			}
@@ -35988,7 +35988,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				SendGuildLeaderDeletionDeniedPrompt();
 				return;
 			}
-			DataTable dBToDataTable2 = DBA.GetDBToDataTable("select * from TBL_XWWL_GuildMember WHExE FLD_NAME ='" + value + "'");
+			DataTable dBToDataTable2 = DBA.GetDBToDataTable("select * from TBL_XWWL_GuildMember WHERE FLD_NAME ='" + value + "'");
 			if (dBToDataTable2.Rows.Count > 0 && dBToDataTable2.Rows[0]["leve"].ToString() == "6")
 			{
 				SendGuildLeaderDeletionDeniedPrompt();
@@ -36108,11 +36108,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	{
 		try
 		{
-			if (DBA.ExeSqlCommand("DELETE TBL_XWWL_Char WHExE FLD_NAME='" + userName + "'") == -1 || DBA.ExeSqlCommand("DELETE TBL_XWWL_Cw WHExE ZrName='" + userName + "'") == -1 || DBA.ExeSqlCommand("DELETE TBL_XWWL_GuildMember WHExE FLD_NAME='" + userName + "'") == -1 || DBA.ExeSqlCommand("DELETE  TBL_XWWL_Warehouse  WHExE  FLD_NAME='" + userName + "'") == -1 || DBA.ExeSqlCommand("DELETE 岳父玫瑰排行 WHExE FLD_NAME='" + userName + "'") == -1 || DBA.ExeSqlCommand("DELETE TBL_XWWL_GuildMember WHExE FLD_NAME='" + userName + "'") == -1)
+			if (DBA.ExeSqlCommand("DELETE TBL_XWWL_Char WHERE FLD_NAME='" + userName + "'") == -1 || DBA.ExeSqlCommand("DELETE TBL_XWWL_Cw WHERE ZrName='" + userName + "'") == -1 || DBA.ExeSqlCommand("DELETE TBL_XWWL_GuildMember WHERE FLD_NAME='" + userName + "'") == -1 || DBA.ExeSqlCommand("DELETE  TBL_XWWL_Warehouse  WHERE  FLD_NAME='" + userName + "'") == -1 || DBA.ExeSqlCommand("DELETE 岳父玫瑰排行 WHERE FLD_NAME='" + userName + "'") == -1 || DBA.ExeSqlCommand("DELETE TBL_XWWL_GuildMember WHERE FLD_NAME='" + userName + "'") == -1)
 			{
 				return false;
 			}
-			if (DBA.ExeSqlCommand("DELETE 荣誉系统排行 WHExE FLD_人物名='" + userName + "'") == -1 || DBA.ExeSqlCommand("DELETE 荣誉门派排行 WHExE FLD_NAME='" + userName + "'") == -1 || DBA.ExeSqlCommand("DELETE 荣誉讨伐排行 WHExE FLD_NAME='" + userName + "'") == -1 || DBA.ExeSqlCommand("DELETE 荣誉武林排行 WHExE FLD_NAME='" + userName + "'") == -1 || DBA.ExeSqlCommand("DELETE 荣誉势力排行 WHExE FLD_NAME='" + userName + "'") == -1)
+			if (DBA.ExeSqlCommand("DELETE 荣誉系统排行 WHERE FLD_人物名='" + userName + "'") == -1 || DBA.ExeSqlCommand("DELETE 荣誉门派排行 WHERE FLD_NAME='" + userName + "'") == -1 || DBA.ExeSqlCommand("DELETE 荣誉讨伐排行 WHERE FLD_NAME='" + userName + "'") == -1 || DBA.ExeSqlCommand("DELETE 荣誉武林排行 WHERE FLD_NAME='" + userName + "'") == -1 || DBA.ExeSqlCommand("DELETE 荣誉势力排行 WHERE FLD_NAME='" + userName + "'") == -1)
 			{
 				return false;
 			}
@@ -36330,29 +36330,29 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			else if (DuLieuDeTu[0].TID == -1 && DuLieuDeTu[1].TID == -1 && DuLieuDeTu[2].TID == -1)
 			{
-				DBA.ExeSqlCommand("UPDATE  TBL_XWWL_Char  SET  FLD_NAME  =  @sTemp  WHExE  FLD_ID  =  @Userid  AND  FLD_NAME  =  @Username", new SqlParameter[3]
+				DBA.ExeSqlCommand("UPDATE  TBL_XWWL_Char  SET  FLD_NAME  =  @sTemp  WHERE  FLD_ID  =  @Userid  AND  FLD_NAME  =  @Username", new SqlParameter[3]
 				{
 					SqlDBA.MakeInParam("@Userid", SqlDbType.VarChar, 30, base.Userid),
 					SqlDBA.MakeInParam("@Username", SqlDbType.VarChar, 30, base.UserName),
 					SqlDBA.MakeInParam("@sTemp", SqlDbType.VarChar, 30, text)
 				});
-				DBA.ExeSqlCommand("UPDATE  TBL_XWWL_Warehouse  SET  FLD_NAME  =  @sTemp  WHExE  FLD_ID  =  @Userid  AND  FLD_NAME  =  @Username", new SqlParameter[3]
+				DBA.ExeSqlCommand("UPDATE  TBL_XWWL_Warehouse  SET  FLD_NAME  =  @sTemp  WHERE  FLD_ID  =  @Userid  AND  FLD_NAME  =  @Username", new SqlParameter[3]
 				{
 					SqlDBA.MakeInParam("@Userid", SqlDbType.VarChar, 30, base.Userid),
 					SqlDBA.MakeInParam("@Username", SqlDbType.VarChar, 30, base.UserName),
 					SqlDBA.MakeInParam("@sTemp", SqlDbType.VarChar, 30, text)
 				});
-				DBA.ExeSqlCommand("UPDATE  TBL_XWWL_Cw  SET  ZrNAME  =  @sTemp  WHExE ZrNAME  =  @Username", new SqlParameter[2]
+				DBA.ExeSqlCommand("UPDATE  TBL_XWWL_Cw  SET  ZrNAME  =  @sTemp  WHERE ZrNAME  =  @Username", new SqlParameter[2]
 				{
 					SqlDBA.MakeInParam("@Username", SqlDbType.VarChar, 30, base.UserName),
 					SqlDBA.MakeInParam("@sTemp", SqlDbType.VarChar, 30, text)
 				});
-				DBA.ExeSqlCommand("UPDATE  荣誉势力排行  SET  FLD_NAME  =  @sTemp  WHExE FLD_NAME  =  @Username", new SqlParameter[2]
+				DBA.ExeSqlCommand("UPDATE  荣誉势力排行  SET  FLD_NAME  =  @sTemp  WHERE FLD_NAME  =  @Username", new SqlParameter[2]
 				{
 					SqlDBA.MakeInParam("@Username", SqlDbType.VarChar, 30, base.UserName),
 					SqlDBA.MakeInParam("@sTemp", SqlDbType.VarChar, 30, text)
 				});
-				DBA.ExeSqlCommand("UPDATE  荣誉武林排行  SET  FLD_NAME  =  @sTemp  WHExE FLD_NAME  =  @Username", new SqlParameter[2]
+				DBA.ExeSqlCommand("UPDATE  荣誉武林排行  SET  FLD_NAME  =  @sTemp  WHERE FLD_NAME  =  @Username", new SqlParameter[2]
 				{
 					SqlDBA.MakeInParam("@Username", SqlDbType.VarChar, 30, base.UserName),
 					SqlDBA.MakeInParam("@sTemp", SqlDbType.VarChar, 30, text)
@@ -38742,7 +38742,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
 	public void 加载门派成员()
 	{
-		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FxOM TBL_XWWL_GuildMember", "GameServer");
+		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FROM TBL_XWWL_GuildMember", "GameServer");
 		if (dBToDataTable == null)
 		{
 			return;
@@ -39178,7 +39178,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			return;
 		}
-		DataTable dBToDataTable = DBA.GetDBToDataTable($"SELECT top 5 * FxOM 岳父玫瑰排行  where  FLD_SEX  =  {base.Player_Sex}  and  FLD_ZX={base.Player_Zx} and  FLD_FQ= '" + World.MaPhanKhu + "' Order  By  FLD_INNUM  Desc");
+		DataTable dBToDataTable = DBA.GetDBToDataTable($"SELECT top 5 * FROM 岳父玫瑰排行  where  FLD_SEX  =  {base.Player_Sex}  and  FLD_ZX={base.Player_Zx} and  FLD_FQ= '" + World.MaPhanKhu + "' Order  By  FLD_INNUM  Desc");
 		if (dBToDataTable == null)
 		{
 			return;
@@ -40144,12 +40144,12 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					{
 						World.申请仙魔大战人物列表.TryAdd(base.UserName, this);
 					}
-					DBA.ExeSqlCommand("UPDATE  仙魔记录 SET FLD_在线=1 WHExE FLD_名字='" + base.UserName + "'", "GameLog");
-					DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FxOM 仙魔记录 WHExE  FLD_种族 = '仙族' AND FLD_在线=1", "GameLog");
-					DataTable dBToDataTable2 = DBA.GetDBToDataTable("SELECT * FxOM 仙魔记录 WHExE  FLD_种族 = '魔族' AND FLD_在线=1", "GameLog");
+					DBA.ExeSqlCommand("UPDATE  仙魔记录 SET FLD_在线=1 WHERE FLD_名字='" + base.UserName + "'", "GameLog");
+					DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FROM 仙魔记录 WHERE  FLD_种族 = '仙族' AND FLD_在线=1", "GameLog");
+					DataTable dBToDataTable2 = DBA.GetDBToDataTable("SELECT * FROM 仙魔记录 WHERE  FLD_种族 = '魔族' AND FLD_在线=1", "GameLog");
 					World.仙魔大战正人数 = dBToDataTable.Rows.Count;
 					World.仙魔大战邪人数 = dBToDataTable2.Rows.Count;
-					DataTable dBToDataTable3 = DBA.GetDBToDataTable("SELECT * FxOM 仙魔记录 WHExE  FLD_名字='" + base.UserName + "'", "GameLog");
+					DataTable dBToDataTable3 = DBA.GetDBToDataTable("SELECT * FROM 仙魔记录 WHERE  FLD_名字='" + base.UserName + "'", "GameLog");
 					base.PheTrongDaiChienChinhTa = dBToDataTable3.Rows[0]["FLD_种族"].ToString();
 					string value = string.Empty;
 					if (!World.仙魔大战掉线玩家.TryGetValue(base.UserName, out value))
@@ -52440,7 +52440,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					Playe.GiaoDich.交易人.ValidateInventoryItem("交易物品", ref 物品2);
 					if (IsPet(BitConverter.ToInt32(物品2.物品ID, 0)))
 					{
-						DBA.ExeSqlCommand(string.Format("UPDATE TBL_XWWL_Cw SET ZrName='{1}',FLD_ZCD={2} WHExE ItmeId={0}", BitConverter.ToInt64(物品2.物品全局ID, 0), Playe.GiaoDich.交易人.UserName, 0));
+						DBA.ExeSqlCommand(string.Format("UPDATE TBL_XWWL_Cw SET ZrName='{1}',FLD_ZCD={2} WHERE ItmeId={0}", BitConverter.ToInt64(物品2.物品全局ID, 0), Playe.GiaoDich.交易人.UserName, 0));
 					}
 					int num2 = 0;
 					if (Playe.lastloginip != Playe.GiaoDich.交易人.lastloginip && World.CongTacKhoaVatPham == 1)
@@ -63152,7 +63152,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				if (base.LevelBangHoi < 6)
 				{
 					SuDungVatPham(num2, num3, 1);
-					DBA.ExeSqlCommand($"UPDATE TBL_XWWL_Guild SET 门派武勋=门派武勋+5000,名声=名声+3,胜=胜+1 WHExE ID='{base.Id_BangHoi}'");
+					DBA.ExeSqlCommand($"UPDATE TBL_XWWL_Guild SET 门派武勋=门派武勋+5000,名声=名声+3,胜=胜+1 WHERE ID='{base.Id_BangHoi}'");
 					UpdateGuildLevel(base.UserName);
 					SendSystemMessage("帮派胜利点数+1,帮派武勋+5000,帮派声望+3", 50, "");
 				}
@@ -72570,16 +72570,16 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					if (base.Player_Zx == 1)
 					{
-						DBA.ExeSqlCommand("DELETE  FxOM  仙魔记录 where FLD_名字='" + base.UserName + "'", "GameLog");
+						DBA.ExeSqlCommand("DELETE  FROM  仙魔记录 where FLD_名字='" + base.UserName + "'", "GameLog");
 						DBA.ExeSqlCommand(string.Format("INSExT INTO 仙魔记录 VALUES('{0}','仙族','1','2')", base.UserName, World.MaPhanKhu), "GameLog");
 					}
 					else
 					{
-						DBA.ExeSqlCommand("DELETE  FxOM  仙魔记录 where FLD_名字='" + base.UserName + "'", "GameLog");
+						DBA.ExeSqlCommand("DELETE  FROM  仙魔记录 where FLD_名字='" + base.UserName + "'", "GameLog");
 						DBA.ExeSqlCommand(string.Format("INSExT INTO 仙魔记录 VALUES('{0}','魔族','1','2')", base.UserName, World.MaPhanKhu), "GameLog");
 					}
-					DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FxOM 仙魔记录 WHExE  FLD_种族 = '仙族' AND FLD_在线=1", "GameLog");
-					DataTable dBToDataTable2 = DBA.GetDBToDataTable("SELECT * FxOM 仙魔记录 WHExE  FLD_种族 = '魔族' AND FLD_在线=1", "GameLog");
+					DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FROM 仙魔记录 WHERE  FLD_种族 = '仙族' AND FLD_在线=1", "GameLog");
+					DataTable dBToDataTable2 = DBA.GetDBToDataTable("SELECT * FROM 仙魔记录 WHERE  FLD_种族 = '魔族' AND FLD_在线=1", "GameLog");
 					World.仙魔大战正人数 = dBToDataTable.Rows.Count;
 					World.仙魔大战邪人数 = dBToDataTable2.Rows.Count;
 					Form1.WriteLine(1, "仙族人数:[" + World.仙魔大战正人数 + "] 魔族人数:[" + World.仙魔大战邪人数 + "] 总人数:[" + (World.仙魔大战正人数 + World.仙魔大战邪人数) + "]");
@@ -72591,7 +72591,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					Buffer.BlockCopy(BitConverter.GetBytes(2), 0, packetData, 14, 2);
 					if (World.仙魔大战正人数 == World.仙魔大战邪人数)
 					{
-						DBA.ExeSqlCommand("UPDATE  仙魔记录 SET FLD_种族='仙族' WHExE FLD_名字='" + base.UserName + "'", "GameLog");
+						DBA.ExeSqlCommand("UPDATE  仙魔记录 SET FLD_种族='仙族' WHERE FLD_名字='" + base.UserName + "'", "GameLog");
 						base.PheTrongDaiChienChinhTa = "仙族";
 						if (World.CoMoThiTruongTienBacDungChungKhong == 1)
 						{
@@ -72606,7 +72606,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 					if (World.仙魔大战正人数 > World.仙魔大战邪人数)
 					{
-						DBA.ExeSqlCommand("UPDATE  仙魔记录 SET FLD_种族='魔族' WHExE FLD_名字='" + base.UserName + "'", "GameLog");
+						DBA.ExeSqlCommand("UPDATE  仙魔记录 SET FLD_种族='魔族' WHERE FLD_名字='" + base.UserName + "'", "GameLog");
 						base.PheTrongDaiChienChinhTa = "魔族";
 						if (World.CoMoThiTruongTienBacDungChungKhong == 1)
 						{
@@ -72621,7 +72621,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 					if (World.仙魔大战正人数 < World.仙魔大战邪人数)
 					{
-						DBA.ExeSqlCommand("UPDATE  仙魔记录 SET FLD_种族='仙族' WHExE FLD_名字='" + base.UserName + "'", "GameLog");
+						DBA.ExeSqlCommand("UPDATE  仙魔记录 SET FLD_种族='仙族' WHERE FLD_名字='" + base.UserName + "'", "GameLog");
 						base.PheTrongDaiChienChinhTa = "仙族";
 						if (World.CoMoThiTruongTienBacDungChungKhong == 1)
 						{
@@ -72659,16 +72659,16 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					if (base.Player_Zx == 1)
 					{
-						DBA.ExeSqlCommand("DELETE  FxOM  仙魔记录 where FLD_名字='" + base.UserName + "'", "GameLog");
+						DBA.ExeSqlCommand("DELETE  FROM  仙魔记录 where FLD_名字='" + base.UserName + "'", "GameLog");
 						DBA.ExeSqlCommand("INSExT INTO 仙魔记录 VALUES('" + base.UserName + "','仙族','1')", "GameLog");
 					}
 					else
 					{
-						DBA.ExeSqlCommand("DELETE  FxOM  仙魔记录 where FLD_名字='" + base.UserName + "'", "GameLog");
+						DBA.ExeSqlCommand("DELETE  FROM  仙魔记录 where FLD_名字='" + base.UserName + "'", "GameLog");
 						DBA.ExeSqlCommand("INSExT INTO 仙魔记录 VALUES('" + base.UserName + "','魔族','1')", "GameLog");
 					}
-					DataTable dBToDataTable3 = DBA.GetDBToDataTable("SELECT * FxOM 仙魔记录 WHExE  FLD_种族 = '仙族' AND FLD_在线=1", "GameLog");
-					DataTable dBToDataTable4 = DBA.GetDBToDataTable("SELECT * FxOM 仙魔记录 WHExE  FLD_种族 = '魔族' AND FLD_在线=1", "GameLog");
+					DataTable dBToDataTable3 = DBA.GetDBToDataTable("SELECT * FROM 仙魔记录 WHERE  FLD_种族 = '仙族' AND FLD_在线=1", "GameLog");
+					DataTable dBToDataTable4 = DBA.GetDBToDataTable("SELECT * FROM 仙魔记录 WHERE  FLD_种族 = '魔族' AND FLD_在线=1", "GameLog");
 					World.仙魔大战正人数 = dBToDataTable3.Rows.Count;
 					World.仙魔大战邪人数 = dBToDataTable4.Rows.Count;
 					Form1.WriteLine(2, "仙族人数:[" + World.仙魔大战正人数 + "] 魔族人数:[" + World.仙魔大战邪人数 + "] 总人数:[" + (World.仙魔大战正人数 + World.仙魔大战邪人数) + "]");
@@ -72680,7 +72680,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					Buffer.BlockCopy(BitConverter.GetBytes(2), 0, packetData, 14, 2);
 					if (World.仙魔大战正人数 == World.仙魔大战邪人数)
 					{
-						DBA.ExeSqlCommand("UPDATE  仙魔记录 SET FLD_种族='仙族' WHExE FLD_名字='" + base.UserName + "'", "GameLog");
+						DBA.ExeSqlCommand("UPDATE  仙魔记录 SET FLD_种族='仙族' WHERE FLD_名字='" + base.UserName + "'", "GameLog");
 						base.PheTrongDaiChienChinhTa = "仙族";
 						if (World.CoMoThiTruongTienBacDungChungKhong == 1)
 						{
@@ -72695,7 +72695,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 					if (World.仙魔大战正人数 > World.仙魔大战邪人数)
 					{
-						DBA.ExeSqlCommand("UPDATE  仙魔记录 SET FLD_种族='魔族' WHExE FLD_名字='" + base.UserName + "'", "GameLog");
+						DBA.ExeSqlCommand("UPDATE  仙魔记录 SET FLD_种族='魔族' WHERE FLD_名字='" + base.UserName + "'", "GameLog");
 						base.PheTrongDaiChienChinhTa = "魔族";
 						if (World.CoMoThiTruongTienBacDungChungKhong == 1)
 						{
@@ -72710,7 +72710,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 					if (World.仙魔大战正人数 < World.仙魔大战邪人数)
 					{
-						DBA.ExeSqlCommand("UPDATE  仙魔记录 SET FLD_种族='仙族' WHExE FLD_名字='" + base.UserName + "'", "GameLog");
+						DBA.ExeSqlCommand("UPDATE  仙魔记录 SET FLD_种族='仙族' WHERE FLD_名字='" + base.UserName + "'", "GameLog");
 						base.PheTrongDaiChienChinhTa = "仙族";
 						if (World.CoMoThiTruongTienBacDungChungKhong == 1)
 						{
@@ -77858,7 +77858,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	// Nghiệp vụ: nạp dữ liệu chiến tranh môn phái cho nhân vật.
 	public void LoadGuildBattleDataForPlayerCore()
 	{
-		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  门战胜利门派 where 分区信息= '" + World.MaPhanKhu + "'", "GameServer");
+		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  门战胜利门派 where 分区信息= '" + World.MaPhanKhu + "'", "GameServer");
 		if (dBToDataTable == null)
 		{
 			return;

@@ -8099,3 +8099,9 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Corrected SDK resource naming for `Form1.resx` in the GS project so the WinForms startup path resolves `xxjhServer.Form1.resources`.
 - Removed the unsupported net461 preserialized-resource configuration; no gameplay or protocol code changed.
 - Rebuilt x86 Debug and confirmed the GS process stayed alive during a six-second startup smoke test.
+
+## Runtime fix 2026-08-31: corrupted SQL keyword restoration
+
+- Restored malformed SQL keywords across the GS source (`FxOM`, `WHExE`, `OxDEx`) to `FROM`, `WHERE`, `ORDER` respectively.
+- This is a syntax restoration required for runtime startup; SQL/schema identifiers and query semantics were not redesigned.
+- Rebuilt the canonical `Debug|AnyCPU` output and confirmed the GS process remained alive for eight seconds.

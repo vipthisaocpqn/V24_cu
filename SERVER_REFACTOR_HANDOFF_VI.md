@@ -77,6 +77,12 @@ Kết quả đúng hiện tại là `0 Error(s)` và khoảng `134 Warning(s)`. 
 - Fixed project resource packaging by aligning `RootNamespace` and assigning the `Form1.resx` logical name; removed the unsupported `System.Resources.Extensions` net461 preserialized-resource configuration.
 - Verified rebuild and a six-second process smoke test: `RxjhServer.exe` remained running with exit code not observed; no packet, SQL, Lua, API or gameplay code changed.
 
+## Runtime fix 2026-08-31: corrupted SQL keywords
+
+- Diagnosed GS startup data-load failures caused by corrupted SQL keywords: `FxOM` was restored to `FROM`, `WHExE` to `WHERE`, and `OxDEx` to `ORDER` across 28 GS source files.
+- Table names, column names, predicates, parameters and schema were preserved; this was restoration of syntax, not a schema change.
+- GS `Debug|AnyCPU` output at `bin\Debug\net461` rebuilt successfully and stayed alive during startup smoke testing.
+
 - Bulk replacement có thể sửa cả wrapper body, tên API dài chứa tên ngắn, static class call và log string.
 - `Players.cs` rất lớn; line number thay đổi thường xuyên. Luôn dùng `rg -n` lại trước khi sửa.
 - `NpcClass` không luôn kế thừa `PlayersBes`; không gọi bridge base một cách tổng quát nếu compiler chưa xác nhận.

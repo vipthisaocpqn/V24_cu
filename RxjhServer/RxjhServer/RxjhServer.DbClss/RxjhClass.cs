@@ -43,8 +43,8 @@ public class xxjhClass
 	// Cập nhật đồng bộ trạng thái online của tài khoản và nhân vật trong hai cơ sở dữ liệu.
 	public static void SetAccountOnlineStatus(string userId, int onlineState)
 	{
-		DBA.ExeSqlCommand($"UPDATE  TBL_ACCOUNT  SET  账号是否在线={onlineState}  WHExE  FLD_ID='{userId}'", "rxjhaccount");
-		DBA.ExeSqlCommand($"UPDATE  TBL_XWWL_Char  SET  角色是否在线={onlineState}  WHExE  FLD_ID='{userId}'", "GameServer");
+		DBA.ExeSqlCommand($"UPDATE  TBL_ACCOUNT  SET  账号是否在线={onlineState}  WHERE  FLD_ID='{userId}'", "rxjhaccount");
+		DBA.ExeSqlCommand($"UPDATE  TBL_XWWL_Char  SET  角色是否在线={onlineState}  WHERE  FLD_ID='{userId}'", "GameServer");
 	}
 
 	// wrapper tương thích cho caller legacy cập nhật trạng thái online tài khoản.
@@ -55,7 +55,7 @@ public class xxjhClass
 
 	public static int GetUserName1(string name)
 	{
-		string sqlCommand = "SELECT FLD_NAME FxOM TBL_XWWL_Char WHExE FLD_NAME=@name";
+		string sqlCommand = "SELECT FLD_NAME FROM TBL_XWWL_Char WHERE FLD_NAME=@name";
 		SqlParameter[] prams = new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, name) };
 		DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, prams);
 		if (dBToDataTable == null)
@@ -74,7 +74,7 @@ public class xxjhClass
 	// Lấy tên nhân vật đầu tiên thuộc tài khoản để hoàn tất luồng đăng nhập.
 	public static string GetFirstCharacterNameForAccount(string userId)
 	{
-		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_Char  WHExE  FLD_ID  =  @name", new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 500, userId) });
+		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_Char  WHERE  FLD_ID  =  @name", new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 500, userId) });
 		if (dBToDataTable == null)
 		{
 			return "";
@@ -93,7 +93,7 @@ public class xxjhClass
 	// Xóa trạng thái thư đã đọc khi người chơi đăng nhập lại.
 	public static void ClearReadMailOnLogin(string receiverName, int isRead)
 	{
-		DBA.ExeSqlCommand("DELETE  传书记录  WHExE  接收人物名=@sname and 阅读标识=@rd", new SqlParameter[2]
+		DBA.ExeSqlCommand("DELETE  传书记录  WHERE  接收人物名=@sname and 阅读标识=@rd", new SqlParameter[2]
 		{
 			SqlDBA.MakeInParam("@rd", SqlDbType.Int, 0, isRead),
 			SqlDBA.MakeInParam("@sname", SqlDbType.VarChar, 30, receiverName)
@@ -107,7 +107,7 @@ public class xxjhClass
 	// Cập nhật kiểu và màu huy hiệu môn phái trong dữ liệu bang hội.
 	public static void UpdateGuildEmblem(int guildId, int guildEmblemStyle, int guildEmblemColor)
 	{
-		DBA.ExeSqlCommand(string.Format("UPDATE  TBL_XWWL_Guild  SET  门服字={1},门服颜色={2}  WHExE  ID='{0}'", guildId, guildEmblemStyle, guildEmblemColor));
+		DBA.ExeSqlCommand(string.Format("UPDATE  TBL_XWWL_Guild  SET  门服字={1},门服颜色={2}  WHERE  ID='{0}'", guildId, guildEmblemStyle, guildEmblemColor));
 	}
 
 	// Nghiệp vụ: đọc thông tin bang đang chiếm giữ Thiên Ma Thần Cung.
@@ -118,7 +118,7 @@ public class xxjhClass
 	// Đọc thông tin bang hội đang chiếm giữ Thiên Ma Thần Cung.
 	public static DataTable GetSiegeTempleOccupation()
 	{
-		string sqlCommand = "SELECT * FxOM 天魔神宫信息  where 分区= '" + World.MaPhanKhu + "' ";
+		string sqlCommand = "SELECT * FROM 天魔神宫信息  where 分区= '" + World.MaPhanKhu + "' ";
 		DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand);
 		if (dBToDataTable == null)
 		{
@@ -141,7 +141,7 @@ public class xxjhClass
 		DataTable dataTable = GetSiegeTempleOccupation();
 		if (dataTable != null)
 		{
-			return DBA.ExeSqlCommand($"UPDATE 天魔神宫信息 SET 占领者='{occupyingGuild}',占领日期='{occupationDate}',城门强化等级={gateStrengthLevel},更新时间='{DateTime.Now.AddHours(World.ThoiGianChiemGiuThangLoiTrongCongThanhChien)}' WHExE 分区='{regionId}'");
+			return DBA.ExeSqlCommand($"UPDATE 天魔神宫信息 SET 占领者='{occupyingGuild}',占领日期='{occupationDate}',城门强化等级={gateStrengthLevel},更新时间='{DateTime.Now.AddHours(World.ThoiGianChiemGiuThangLoiTrongCongThanhChien)}' WHERE 分区='{regionId}'");
 		}
 		return DBA.ExeSqlCommand($"INSExT INTO 天魔神宫信息 (占领日期,占领者,城门强化等级,更新时间,分区) VALUES ({occupationDate},'{occupyingGuild}',{gateStrengthLevel},'{DateTime.Now.AddHours(World.ThoiGianChiemGiuThangLoiTrongCongThanhChien)}','{regionId}')");
 	}
@@ -164,7 +164,7 @@ public class xxjhClass
 
 	public static int GetUserIP(string ip)
 	{
-		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FxOM 封IP表 WHExE FLD_BANEDIP='" + ip + "'", "rxjhaccount");
+		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FROM 封IP表 WHERE FLD_BANEDIP='" + ip + "'", "rxjhaccount");
 		if (dBToDataTable != null && dBToDataTable.Rows.Count != 0)
 		{
 			return -1;
@@ -239,7 +239,7 @@ public class xxjhClass
 	{
 		string 分区 = regionId;
 		int ID = recordId, SX = attribute;
-		DataTable dBToDataTable = DBA.GetDBToDataTable("select * from 首爆记录 WHExE 分区=@fq and FLD_PID=@id and FLD_MAGIC0=@sx", new SqlParameter[3]
+		DataTable dBToDataTable = DBA.GetDBToDataTable("select * from 首爆记录 WHERE 分区=@fq and FLD_PID=@id and FLD_MAGIC0=@sx", new SqlParameter[3]
 		{
 			SqlDBA.MakeInParam("@fq", SqlDbType.VarChar, 30, 分区),
 			SqlDBA.MakeInParam("@id", SqlDbType.Int, 0, ID),
@@ -349,7 +349,7 @@ public class xxjhClass
 			Form1.WriteLine(0, "PlayersBes_保存密码数据()");
 		}
 		StringBuilder stringBuilder = new StringBuilder();
-		stringBuilder.AppendFormat("UPDATE [TBL_ACCOUNT] SET FLD_SAFEWOxD = '{1}' WHExE FLD_ID = '{0}'", id, nip);
+		stringBuilder.AppendFormat("UPDATE [TBL_ACCOUNT] SET FLD_SAFEWOxD = '{1}' WHERE FLD_ID = '{0}'", id, nip);
 		if (DBA.ExeSqlCommand(stringBuilder.ToString(), "rxjhaccount") == -1)
 		{
 			Form1.WriteLine(1, "保存密码数据 数据出错[" + id + "]");
@@ -717,7 +717,7 @@ public class xxjhClass
 	// Cập nhật người chơi và số điểm nạp trong vị trí xếp hạng hiện có.
 	public static void UpdateRechargeRanking(int id, string accountId, string characterName, int amount, string regionId)
 	{
-		DBA.ExeSqlCommand(string.Format("UPDATE [充值排名] SET 账号 = '{1}',名称 = '{2}',额度 = {3} ,分区信息 = '{4}' WHExE 全局id = {0}", id, accountId, characterName, amount, regionId));
+		DBA.ExeSqlCommand(string.Format("UPDATE [充值排名] SET 账号 = '{1}',名称 = '{2}',额度 = {3} ,分区信息 = '{4}' WHERE 全局id = {0}", id, accountId, characterName, amount, regionId));
 	}
 
 	// wrapper tương thích cho API Chinese ghi xếp hạng nạp mới.
@@ -832,18 +832,18 @@ public class xxjhClass
 	// Cập nhật hoặc hủy khoản đặt cược bang chiến theo thay đổi trận đấu.
 	public static void UpdateGuildWarBet(string userId, string userName, int guildId, int resultState)
 	{
-		DBA.ExeSqlCommand($"DELETE  FxOM  帮战记录  WHExE  UserId  =  '{userId}'  and  UserName='{userName}'  and  UserName='{guildId}'", "GameLog");
+		DBA.ExeSqlCommand($"DELETE  FROM  帮战记录  WHERE  UserId  =  '{userId}'  and  UserName='{userName}'  and  UserName='{guildId}'", "GameLog");
 		switch (resultState)
 		{
 		case -1:
-			DBA.ExeSqlCommand($"UPDATE  TBL_XWWL_Guild  SET  败=败+1  WHExE  ID='{guildId}'");
+			DBA.ExeSqlCommand($"UPDATE  TBL_XWWL_Guild  SET  败=败+1  WHERE  ID='{guildId}'");
 			RecordTreasureShopTransaction(userId, userName, 0.0, "帮战失败输掉", 1, 50, World.MaPhanKhu);
 			break;
 		case 0:
-			DBA.ExeSqlCommand($"UPDATE  TBL_XWWL_Guild  SET  平=平+1  WHExE  ID='{guildId}'");
+			DBA.ExeSqlCommand($"UPDATE  TBL_XWWL_Guild  SET  平=平+1  WHERE  ID='{guildId}'");
 			break;
 		case 1:
-			DBA.ExeSqlCommand($"UPDATE  TBL_XWWL_Guild  SET  胜=胜+1  WHExE  ID='{guildId}'");
+			DBA.ExeSqlCommand($"UPDATE  TBL_XWWL_Guild  SET  胜=胜+1  WHERE  ID='{guildId}'");
 			RecordTreasureShopTransaction(userId, userName, 0.0, "帮战胜利得到", 1, 50, World.MaPhanKhu);
 			break;
 		}
@@ -855,7 +855,7 @@ public class xxjhClass
 	// Lưu huy hiệu bang hội mới được đăng ký vào dữ liệu bang.
 	public static void ApplyGuildEmblem(int guildId, byte[] emblemData)
 	{
-		DBA.ExeSqlCommand(string.Format("UPDATE  TBL_XWWL_Guild  SET  门徽={1}  WHExE  ID='{0}'", guildId, Converter.ToString1(emblemData)));
+		DBA.ExeSqlCommand(string.Format("UPDATE  TBL_XWWL_Guild  SET  门徽={1}  WHERE  ID='{0}'", guildId, Converter.ToString1(emblemData)));
 	}
 
 	// wrapper tương thích cho API Chinese đăng ký huy hiệu bang hội.
@@ -866,7 +866,7 @@ public class xxjhClass
 	{
 		try
 		{
-			DataTable dBToDataTable = DBA.GetDBToDataTable($"SELECT  *  FxOM  TBL_XWWL_Guild  WHExE  ID  =  {id}");
+			DataTable dBToDataTable = DBA.GetDBToDataTable($"SELECT  *  FROM  TBL_XWWL_Guild  WHERE  ID  =  {id}");
 			if (dBToDataTable == null)
 			{
 				return null;
@@ -903,7 +903,7 @@ public class xxjhClass
 	// Gán cấp bậc thành viên trong bang hội cho người chơi.
 	public static void AssignGuildRole(int roleLevel, string playerName)
 	{
-		DBA.ExeSqlCommand("UPDATE  TBL_XWWL_GuildMember  SET  Leve=@zw  WHExE  FLD_NAME=@Username", new SqlParameter[2]
+		DBA.ExeSqlCommand("UPDATE  TBL_XWWL_GuildMember  SET  Leve=@zw  WHERE  FLD_NAME=@Username", new SqlParameter[2]
 		{
 			SqlDBA.MakeInParam("@zw", SqlDbType.Int, 0, roleLevel),
 			SqlDBA.MakeInParam("@Username", SqlDbType.VarChar, 30, playerName)
@@ -916,13 +916,13 @@ public class xxjhClass
 	// Nghiệp vụ: chuyển quyền bang chủ và cập nhật thành viên lãnh đạo mới.
 	public static void AssignGuildMasterRole(string newMasterName, string oldMasterName, string guildName)
 	{
-		string sqlCommand = "UPDATE  TBL_XWWL_GuildMember  SET  Leve=@zw  WHExE  FLD_NAME=@Username";
+		string sqlCommand = "UPDATE  TBL_XWWL_GuildMember  SET  Leve=@zw  WHERE  FLD_NAME=@Username";
 		SqlParameter[] prams = new SqlParameter[2]
 		{
 			SqlDBA.MakeInParam("@zw", SqlDbType.Int, 0, 5),
 			SqlDBA.MakeInParam("@Username", SqlDbType.VarChar, 30, oldMasterName)
 		};
-		string sqlCommand2 = "UPDATE  TBL_XWWL_Guild  SET  G_Master=@Uname  WHExE  G_Name=@Gname";
+		string sqlCommand2 = "UPDATE  TBL_XWWL_Guild  SET  G_Master=@Uname  WHERE  G_Name=@Gname";
 		SqlParameter[] prams2 = new SqlParameter[2]
 		{
 			SqlDBA.MakeInParam("@Uname", SqlDbType.VarChar, 30, newMasterName),
@@ -1002,7 +1002,7 @@ public class xxjhClass
 
 	public static int GetUserName(string name)
 	{
-		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  FLD_NAME  FxOM  TBL_XWWL_Char  WHExE  FLD_NAME=@name", new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, name) });
+		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  FLD_NAME  FROM  TBL_XWWL_Char  WHERE  FLD_NAME=@name", new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, name) });
 		if (dBToDataTable == null)
 		{
 			return -1;
@@ -1019,7 +1019,7 @@ public class xxjhClass
 	// Nghiệp vụ: truy vấn danh sách thành viên của guild theo tên guild.
 	public static DataTable GetGuildMembers(string name)
 	{
-		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_GuildMember  WHExE  G_Name  =@name", new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, name) });
+		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_GuildMember  WHERE  G_Name  =@name", new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, name) });
 		if (dBToDataTable == null)
 		{
 			return null;
@@ -1033,7 +1033,7 @@ public class xxjhClass
 	// Nghiệp vụ: truy vấn dữ liệu thành viên online của guild theo tên guild.
 	public static DataTable GetOnlineGuildMembers(string name)
 	{
-		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FxOM TBL_XWWL_GuildMember WHExE FLD_NAME =@name", new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, name) });
+		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FROM TBL_XWWL_GuildMember WHERE FLD_NAME =@name", new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, name) });
 		if (dBToDataTable == null)
 		{
 			return null;
@@ -1047,7 +1047,7 @@ public class xxjhClass
 	// Nghiệp vụ: truy vấn bản ghi thông tin guild theo tên guild.
 	public static DataTable GetGuildData(string name)
 	{
-		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_Guild WHExE  G_Name  =  @name", new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, name) });
+		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_Guild WHERE  G_Name  =  @name", new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, name) });
 		if (dBToDataTable == null)
 		{
 			return null;
@@ -1211,10 +1211,10 @@ public class xxjhClass
 	// Nghiệp vụ: tải tiến độ nhiệm vụ ngày của nhân vật hoặc tài khoản.
 	public static DataTable GetPlayerDailyTask(string userId, string userName, int taskId, bool isAccountDaily)
 	{
-		string sqlCommand = $"SELECT * FxOM [每日任务] where FLD_Userid='{userId}' and FLD_UserName='{userName}' and FLD_TaskID={taskId}";
+		string sqlCommand = $"SELECT * FROM [每日任务] where FLD_Userid='{userId}' and FLD_UserName='{userName}' and FLD_TaskID={taskId}";
 		if (isAccountDaily)
 		{
-			sqlCommand = $"SELECT * FxOM [每日任务] where FLD_Userid='{userId}' and FLD_TaskID={taskId}";
+			sqlCommand = $"SELECT * FROM [每日任务] where FLD_Userid='{userId}' and FLD_TaskID={taskId}";
 		}
 		DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand);
 		if (dBToDataTable == null)
@@ -1244,7 +1244,7 @@ public class xxjhClass
 	// Nghiệp vụ: cập nhật thời gian và tên nhân vật của bản ghi nhiệm vụ ngày.
 	public static int UpdatePlayerDailyTaskCompletion(int id, string userName)
 	{
-		return DBA.ExeSqlCommand($"UPDATE [每日任务] SET FLD_UserName = '{userName}', FLD_LastTime = '{DateTime.Now}' WHExE ID = {id}");
+		return DBA.ExeSqlCommand($"UPDATE [每日任务] SET FLD_UserName = '{userName}', FLD_LastTime = '{DateTime.Now}' WHERE ID = {id}");
 	}
 
 	// wrapper tương thích cho API Chinese cập nhật hoàn thành nhiệm vụ ngày.
@@ -1253,7 +1253,7 @@ public class xxjhClass
 	// Nghiệp vụ: tải các giai đoạn của nhiệm vụ tùy chỉnh theo mã nhiệm vụ.
 	public static DataTable GetCustomTaskStages(int taskId)
 	{
-		string sqlCommand = $"SELECT * FxOM [TBL_XWWL_MISSION_STAGE] where 任务ID='{taskId}' order by 任务阶段ID";
+		string sqlCommand = $"SELECT * FROM [TBL_XWWL_MISSION_STAGE] where 任务ID='{taskId}' order by 任务阶段ID";
 		DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "PublicDb");
 		if (dBToDataTable == null)
 		{
@@ -1335,7 +1335,7 @@ public class xxjhClass
 		byte[] array7 = LoaiVatPham.CreatNewItem(1008002684, GetDBItmeId(), 1);
 		Buffer.BlockCopy(array7, 0, array6, 0, array7.Length);
 		int num = 0;
-		DataTable dBToDataTable = DBA.GetDBToDataTable("Select FLD_INDEX FxOM TBL_XWWL_Char Where FLD_ID=@FLD_ID", new SqlParameter[1] { SqlDBA.MakeInParam("@FLD_ID", SqlDbType.VarChar, 30, id) });
+		DataTable dBToDataTable = DBA.GetDBToDataTable("Select FLD_INDEX FROM TBL_XWWL_Char Where FLD_ID=@FLD_ID", new SqlParameter[1] { SqlDBA.MakeInParam("@FLD_ID", SqlDbType.VarChar, 30, id) });
 		if (dBToDataTable.Rows.Count >= 4)
 		{
 			dBToDataTable.Dispose();
@@ -1422,7 +1422,7 @@ public class xxjhClass
 
 	public static int GetCwUserName(string name, string zrname, int type, long id, string regionId)
 	{
-		DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT  Name  FxOM  TBL_XWWL_Cw  WHExE  Name=@name", name), new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, name) });
+		DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT  Name  FROM  TBL_XWWL_Cw  WHERE  Name=@name", name), new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, name) });
 		if (dBToDataTable == null)
 		{
 			return -1;
@@ -1591,7 +1591,7 @@ public class xxjhClass
 			}
 			dataTable.Dispose();
 		}
-		DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT FLD_人物名 FxOM 荣誉系统排行 WHExE FLD_人物名=@name  and  FLD_类型=@lx", characterDisplayName, honorTypeId), new SqlParameter[2]
+		DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT FLD_人物名 FROM 荣誉系统排行 WHERE FLD_人物名=@name  and  FLD_类型=@lx", characterDisplayName, honorTypeId), new SqlParameter[2]
 		{
 			SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, characterDisplayName),
 			SqlDBA.MakeInParam("@lx", SqlDbType.Int, 0, honorTypeId)
@@ -1617,7 +1617,7 @@ public class xxjhClass
 			}) != -1) ? 1 : (-1);
 		}
 		dBToDataTable.Dispose();
-		return (DBA.ExeSqlCommand($"UPDATE 荣誉系统排行 SET FLD_分数=FLD_分数+{honorScore},FLD_帮派='{guildDisplayName}',FLD_等级={characterLevel},FLD_帮派门主='{guildMasterDisplayName}' WHExE FLD_人物名='{characterDisplayName}' and FLD_类型={honorTypeId} ", "GameServer") != -1) ? 1 : (-1);
+		return (DBA.ExeSqlCommand($"UPDATE 荣誉系统排行 SET FLD_分数=FLD_分数+{honorScore},FLD_帮派='{guildDisplayName}',FLD_等级={characterLevel},FLD_帮派门主='{guildMasterDisplayName}' WHERE FLD_人物名='{characterDisplayName}' and FLD_类型={honorTypeId} ", "GameServer") != -1) ? 1 : (-1);
 	}
 
 	// wrapper tương thích cho API Chinese cập nhật danh dự cá nhân.
@@ -1628,7 +1628,7 @@ public class xxjhClass
 	{
 		string guildDisplayName = guildName, guildMasterDisplayName = guildMasterName, regionCode = regionId;
 		int characterLevel = level, jobId = job, factionId = faction, honorScore = score;
-		DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT  *  FxOM  荣誉系统排行  WHExE  FLD_类型  =  3  and  FLD_帮派=@mpname", guildDisplayName), new SqlParameter[1] { SqlDBA.MakeInParam("@mpname", SqlDbType.VarChar, 30, guildDisplayName) });
+		DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT  *  FROM  荣誉系统排行  WHERE  FLD_类型  =  3  and  FLD_帮派=@mpname", guildDisplayName), new SqlParameter[1] { SqlDBA.MakeInParam("@mpname", SqlDbType.VarChar, 30, guildDisplayName) });
 		if (dBToDataTable == null)
 		{
 			return -1;
@@ -1652,7 +1652,7 @@ public class xxjhClass
 			}) != -1) ? 1 : (-1);
 		}
 		dBToDataTable.Dispose();
-		return (DBA.ExeSqlCommand("UPDATE  荣誉系统排行  SET  FLD_分数  =FLD_分数+1  WHExE  FLD_帮派='" + guildDisplayName + "'  and  FLD_类型=      3", "GameServer") != -1) ? 1 : (-1);
+		return (DBA.ExeSqlCommand("UPDATE  荣誉系统排行  SET  FLD_分数  =FLD_分数+1  WHERE  FLD_帮派='" + guildDisplayName + "'  and  FLD_类型=      3", "GameServer") != -1) ? 1 : (-1);
 	}
 
 	// wrapper tương thích cho API Chinese cập nhật danh dự guild.
@@ -1661,7 +1661,7 @@ public class xxjhClass
 	// Nghiệp vụ: tải danh sách thư trong hộp thư nhân vật.
 	public static DataTable GetMailList(string name)
 	{
-		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  传书记录  WHExE  接收人物名  =@name", new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, name) }, "GameLog");
+		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  传书记录  WHERE  接收人物名  =@name", new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, name) }, "GameLog");
 		if (dBToDataTable == null)
 		{
 			return null;
@@ -1677,7 +1677,7 @@ public class xxjhClass
 	// Nghiệp vụ: đánh dấu một thư đã được đọc trong hệ thống thư.
 	public static void MarkMailAsRead(int id, int isRead)
 	{
-		DBA.ExeSqlCommand("UPDATE  传书记录  SET  阅读标识=@rd  WHExE  ID=@id", new SqlParameter[2]
+		DBA.ExeSqlCommand("UPDATE  传书记录  SET  阅读标识=@rd  WHERE  ID=@id", new SqlParameter[2]
 		{
 			SqlDBA.MakeInParam("@rd", SqlDbType.Int, 0, isRead),
 			SqlDBA.MakeInParam("@id", SqlDbType.Int, 30, id)
@@ -1687,13 +1687,13 @@ public class xxjhClass
 	// Nghiệp vụ: cập nhật trạng thái hôn nhân của nhân vật.
 	public static void UpdateMaritalStatus(string playerName, int maritalStatus)
 	{
-		DBA.ExeSqlCommand(string.Format("UPDATE  TBL_XWWL_Char  SET  FLD_MAxITAL_STATUS={1}  WHExE  FLD_NAME='{0}'", playerName, maritalStatus));
+		DBA.ExeSqlCommand(string.Format("UPDATE  TBL_XWWL_Char  SET  FLD_MAxITAL_STATUS={1}  WHERE  FLD_NAME='{0}'", playerName, maritalStatus));
 	}
 
 	// Nghiệp vụ: hủy liên kết quan hệ đôi lứa của nhân vật.
 	public static void RemoveCoupleRelation(string playerName)
 	{
-		DBA.ExeSqlCommand(string.Format("UPDATE  TBL_XWWL_Char  SET  FLD_QlNAME='{1}',FLD_QlDu={2},FLD_LOVE_WOxD='{3}',FLD_MAxITAL_STATUS={4},FLD_MAxxIED={5}  WHExE  FLD_NAME='{0}'", playerName, string.Empty, 0, string.Empty, 0, 0));
+		DBA.ExeSqlCommand(string.Format("UPDATE  TBL_XWWL_Char  SET  FLD_QlNAME='{1}',FLD_QlDu={2},FLD_LOVE_WOxD='{3}',FLD_MAxITAL_STATUS={4},FLD_MAxxIED={5}  WHERE  FLD_NAME='{0}'", playerName, string.Empty, 0, string.Empty, 0, 0));
 	}
 
 	// Nghiệp vụ: tạo thư mới gửi từ một nhân vật đến nhân vật khác.
@@ -1713,7 +1713,7 @@ public class xxjhClass
 	// Nghiệp vụ: truy vấn dữ liệu tên nhân vật theo mã định danh.
 	public static DataTable GetCharacterNames(string playerName)
 	{
-		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FxOM  TBL_XWWL_Char  WHExE  FLD_NAME  =  @name", new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, playerName) });
+		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FROM  TBL_XWWL_Char  WHERE  FLD_NAME  =  @name", new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, playerName) });
 		if (dBToDataTable == null)
 		{
 			return null;
@@ -1724,7 +1724,7 @@ public class xxjhClass
 	// Tra cứu tên nhân vật theo khóa thời gian của vật phẩm trong dữ liệu tài khoản.
 	public static string GetCharacterNameByItemTimeKey(int itemTimeKey)
 	{
-		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FxOM  TBL_XWWL_Char  WHExE  道具时间 =  @djsj", new SqlParameter[1] { SqlDBA.MakeInParam("@djsj", SqlDbType.Int, 0, itemTimeKey) });
+		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FROM  TBL_XWWL_Char  WHERE  道具时间 =  @djsj", new SqlParameter[1] { SqlDBA.MakeInParam("@djsj", SqlDbType.Int, 0, itemTimeKey) });
 		if (dBToDataTable != null)
 		{
 			return (string)dBToDataTable.Rows[0]["FLD_NAME"];
@@ -1742,7 +1742,7 @@ public class xxjhClass
 	public static DateTime GetItemLastTradeTime(long itemGlobalId)
 	{
 		DateTime result = new DateTime(1970, 1, 1, 8, 0, 0);
-		DataTable dBToDataTable = DBA.GetDBToDataTable($"SELECT top 1 * FxOM 物品记录 where 全局ID = {itemGlobalId} order by 时间 desc", "GameLog");
+		DataTable dBToDataTable = DBA.GetDBToDataTable($"SELECT top 1 * FROM 物品记录 where 全局ID = {itemGlobalId} order by 时间 desc", "GameLog");
 		if (dBToDataTable != null && dBToDataTable.Rows.Count > 0)
 		{
 			result = DateTime.Parse(dBToDataTable.Rows[0]["时间"].ToString());
@@ -1830,7 +1830,7 @@ public class xxjhClass
 	// Nghiệp vụ: tải dữ liệu xếp hạng danh dự môn phái của guild.
 	public static DataTable GetFactionHonorData(string guildName, string regionId)
 	{
-		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  荣誉门派排行  WHExE  FLD_BP  =  @name  and  FLD_FQ=@fq", new SqlParameter[2]
+		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  荣誉门派排行  WHERE  FLD_BP  =  @name  and  FLD_FQ=@fq", new SqlParameter[2]
 		{
 			SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, guildName),
 			SqlDBA.MakeInParam("@fq", SqlDbType.VarChar, 30, regionId)
@@ -1845,7 +1845,7 @@ public class xxjhClass
 	// Nghiệp vụ: tải dữ liệu xếp hạng danh dự võ lâm của nhân vật.
 	public static DataTable GetMartialHonorData(string characterName, string regionId)
 	{
-		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  荣誉武林排行  WHExE  FLD_NAME = @name  and  FLD_FQ=@fq", new SqlParameter[2]
+		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  荣誉武林排行  WHERE  FLD_NAME = @name  and  FLD_FQ=@fq", new SqlParameter[2]
 		{
 			SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, characterName),
 			SqlDBA.MakeInParam("@fq", SqlDbType.VarChar, 30, regionId)
@@ -1860,7 +1860,7 @@ public class xxjhClass
 	// Nghiệp vụ: tải dữ liệu xếp hạng danh dự truy nã của nhân vật.
 	public static DataTable GetSubjugationHonorData(string characterName, string regionId)
 	{
-		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  荣誉讨伐排行  WHExE  FLD_NAME = @name  and  FLD_FQ=@fq", new SqlParameter[2]
+		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  荣誉讨伐排行  WHERE  FLD_NAME = @name  and  FLD_FQ=@fq", new SqlParameter[2]
 		{
 			SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, characterName),
 			SqlDBA.MakeInParam("@fq", SqlDbType.VarChar, 30, regionId)
@@ -1875,7 +1875,7 @@ public class xxjhClass
 	// Nghiệp vụ: tải dữ liệu xếp hạng danh dự thế lực của nhân vật.
 	public static DataTable GetFactionPowerHonorData(string characterName, string regionId)
 	{
-		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  荣誉势力排行  WHExE  FLD_NAME = @name  and  FLD_FQ=@fq", new SqlParameter[2]
+		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  荣誉势力排行  WHERE  FLD_NAME = @name  and  FLD_FQ=@fq", new SqlParameter[2]
 		{
 			SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, characterName),
 			SqlDBA.MakeInParam("@fq", SqlDbType.VarChar, 30, regionId)
@@ -1890,7 +1890,7 @@ public class xxjhClass
 	// Nghiệp vụ: truy vấn dữ liệu sư phụ của nhân vật.
 	public static DataTable GetMasterData(string name)
 	{
-		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_师徒数据  WHExE  FLD_TNAME  =@name", new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, name) });
+		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_师徒数据  WHERE  FLD_TNAME  =@name", new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, name) });
 		if (dBToDataTable == null)
 		{
 			return null;
@@ -1901,7 +1901,7 @@ public class xxjhClass
 	// Nghiệp vụ: truy vấn danh sách đệ tử của nhân vật.
 	public static DataTable GetApprenticeData(string name)
 	{
-		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_师徒数据  WHExE  FLD_SNAME  =@name", new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, name) });
+		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_师徒数据  WHERE  FLD_SNAME  =@name", new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, name) });
 		if (dBToDataTable == null)
 		{
 			return null;
@@ -1912,7 +1912,7 @@ public class xxjhClass
 	// Nghiệp vụ: tạo quan hệ sư đồ mới sau khi kiểm tra nhân vật chưa có quan hệ.
 	public static int CreateMasterApprenticeRelation(string apprenticeName, string masterName, int transferLevel, int relationIndex, string regionId)
 	{
-		DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT  FLD_TNAME  FxOM  TBL_师徒数据  WHExE  FLD_TNAME=@name", apprenticeName), new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, apprenticeName) });
+		DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT  FLD_TNAME  FROM  TBL_师徒数据  WHERE  FLD_TNAME=@name", apprenticeName), new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, apprenticeName) });
 		if (dBToDataTable == null)
 		{
 			return -1;
@@ -1936,7 +1936,7 @@ public class xxjhClass
 	// Nghiệp vụ: xóa quan hệ sư đồ giữa nhân vật và sư phụ.
 	public static int RemoveMasterApprenticeRelation(string apprenticeName, string masterName)
 	{
-		return (DBA.ExeSqlCommand("delete  [TBL_师徒数据]  WHExE  FLD_TNAME  ='" + apprenticeName + "'  and  FLD_SNAME='" + masterName + "'", "GameServer") != -1) ? 1 : (-1);
+		return (DBA.ExeSqlCommand("delete  [TBL_师徒数据]  WHERE  FLD_TNAME  ='" + apprenticeName + "'  and  FLD_SNAME='" + masterName + "'", "GameServer") != -1) ? 1 : (-1);
 	}
 
 	// Nghiệp vụ: lấy tên bang chủ liên minh của một môn phái.
@@ -1972,7 +1972,7 @@ public class xxjhClass
 		{
 			return null;
 		}
-		string sqlCommand = "SELECT * FxOM TBL_XWWL_Guild WHExE 联盟盟主 = @name";
+		string sqlCommand = "SELECT * FROM TBL_XWWL_Guild WHERE 联盟盟主 = @name";
 		SqlParameter[] prams = new SqlParameter[1] { SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, guildName) };
 		DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, prams);
 		if (dBToDataTable == null)
@@ -1992,14 +1992,14 @@ public class xxjhClass
 	// Nghiệp vụ: cập nhật trạng thái tuyên chiến công thành của liên minh.
 	public static int UpdateGuildAllianceSiegeDeclaration(string allianceLeaderGuildName, int siegeDeclarationState)
 	{
-		string sqlCommand = $"UPDATE TBL_XWWL_Guild SET 宣告攻城={siegeDeclarationState} WHExE 联盟盟主='{allianceLeaderGuildName}'";
+		string sqlCommand = $"UPDATE TBL_XWWL_Guild SET 宣告攻城={siegeDeclarationState} WHERE 联盟盟主='{allianceLeaderGuildName}'";
 		return DBA.ExeSqlCommand(sqlCommand);
 	}
 
 	// Nghiệp vụ: cập nhật bang chủ liên minh và trạng thái công thành của môn phái đăng ký.
 	public static int UpdateGuildAllianceLeader(string applicantGuildName, string allianceLeaderGuildName, int siegeDeclarationState)
 	{
-		string sqlCommand = $"UPDATE TBL_XWWL_Guild SET 联盟盟主='{allianceLeaderGuildName}',宣告攻城={siegeDeclarationState} WHExE G_Name='{applicantGuildName}'";
+		string sqlCommand = $"UPDATE TBL_XWWL_Guild SET 联盟盟主='{allianceLeaderGuildName}',宣告攻城={siegeDeclarationState} WHERE G_Name='{applicantGuildName}'";
 		return DBA.ExeSqlCommand(sqlCommand);
 	}
 
@@ -2035,7 +2035,7 @@ public class xxjhClass
 	public static int ConsignDiamonds(string userId, int diamondAmount)
 	{
 		StringBuilder stringBuilder = new StringBuilder();
-		stringBuilder.AppendFormat("UPDATE [TBL_ACCOUNT] SET FLD_xXPIONTX = FLD_xXPIONTX + {1} WHExE FLD_ID = '{0}'", userId, diamondAmount);
+		stringBuilder.AppendFormat("UPDATE [TBL_ACCOUNT] SET FLD_xXPIONTX = FLD_xXPIONTX + {1} WHERE FLD_ID = '{0}'", userId, diamondAmount);
 		return DBA.ExeSqlCommand(stringBuilder.ToString(), "rxjhaccount");
 	}
 
@@ -2051,7 +2051,7 @@ public class xxjhClass
 	public static int CancelConsignment(long consignmentId)
 	{
 		StringBuilder stringBuilder = new StringBuilder();
-		stringBuilder.AppendFormat("DELETE PLAYITEM WHExE ID = {0}", consignmentId);
+		stringBuilder.AppendFormat("DELETE PLAYITEM WHERE ID = {0}", consignmentId);
 		return DBA.ExeSqlCommand(stringBuilder.ToString(), "BBG");
 	}
 
@@ -2059,14 +2059,14 @@ public class xxjhClass
 	public static int UpdateConsignmentType(int consignmentId, int consignmentType)
 	{
 		StringBuilder stringBuilder = new StringBuilder();
-		stringBuilder.AppendFormat("UPDATE PLAYITEM SET FLD_TYPE = {1} WHExE ID = {0}", consignmentId, consignmentType);
+		stringBuilder.AppendFormat("UPDATE PLAYITEM SET FLD_TYPE = {1} WHERE ID = {0}", consignmentId, consignmentType);
 		return DBA.ExeSqlCommand(stringBuilder.ToString(), "BBG");
 	}
 
 	// Nghiệp vụ: gia hạn thời điểm giao dịch của vật phẩm ký gửi.
 	public static int UpdateConsignmentTime(int consignmentId)
 	{
-		return DBA.ExeSqlCommand("UPDATE PLAYITEM SET FLD_TIME = @time WHExE ID = @id", new SqlParameter[2]
+		return DBA.ExeSqlCommand("UPDATE PLAYITEM SET FLD_TIME = @time WHERE ID = @id", new SqlParameter[2]
 		{
 			SqlDBA.MakeInParam("@id", SqlDbType.BigInt, 30, consignmentId),
 			SqlDBA.MakeInParam("@time", SqlDbType.DateTime, 30, DateTime.Now)

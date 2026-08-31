@@ -77,9 +77,9 @@ public class Form2 : Form
 				}
 				num++;
 				Form1.WriteLine(100, "删除人物[" + dBToDataTable.Rows[i]["FLD_ID"].ToString() + "] [" + dBToDataTable.Rows[i]["FLD_NAME"]?.ToString() + "]");
-				DBA.ExeSqlCommand(string.Format("DELETE FxOM TBL_XWWL_Char WHExE FLD_NAME  ='{0}'", dBToDataTable.Rows[i]["FLD_NAME"].ToString()));
-				DBA.ExeSqlCommand(string.Format("DELETE FxOM TBL_XWWL_warehouse WHExE FLD_NAME  ='{0}'", dBToDataTable.Rows[i]["FLD_NAME"].ToString()));
-				DataTable dBToDataTable2 = DBA.GetDBToDataTable(string.Format("select * from TBL_XWWL_GuildMember WHExE FLD_NAME ='{0}'", dBToDataTable.Rows[i]["FLD_NAME"].ToString()));
+				DBA.ExeSqlCommand(string.Format("DELETE FROM TBL_XWWL_Char WHERE FLD_NAME  ='{0}'", dBToDataTable.Rows[i]["FLD_NAME"].ToString()));
+				DBA.ExeSqlCommand(string.Format("DELETE FROM TBL_XWWL_warehouse WHERE FLD_NAME  ='{0}'", dBToDataTable.Rows[i]["FLD_NAME"].ToString()));
+				DataTable dBToDataTable2 = DBA.GetDBToDataTable(string.Format("select * from TBL_XWWL_GuildMember WHERE FLD_NAME ='{0}'", dBToDataTable.Rows[i]["FLD_NAME"].ToString()));
 				if (dBToDataTable2 != null)
 				{
 					if (dBToDataTable2.Rows.Count > 0)
@@ -87,12 +87,12 @@ public class Form2 : Form
 						if (dBToDataTable2.Rows[0]["leve"].ToString() == "6")
 						{
 							Form1.WriteLine(100, "删除帮派" + dBToDataTable2.Rows[0]["G_Name"]);
-							DBA.ExeSqlCommand(string.Format("DELETE FxOM TBL_XWWL_Guild WHExE G_Name  ='{0}'", dBToDataTable2.Rows[0]["G_Name"].ToString()));
-							DBA.ExeSqlCommand(string.Format("DELETE FxOM TBL_XWWL_GuildMember WHExE G_Name  ='{0}'", dBToDataTable2.Rows[0]["G_Name"].ToString()));
+							DBA.ExeSqlCommand(string.Format("DELETE FROM TBL_XWWL_Guild WHERE G_Name  ='{0}'", dBToDataTable2.Rows[0]["G_Name"].ToString()));
+							DBA.ExeSqlCommand(string.Format("DELETE FROM TBL_XWWL_GuildMember WHERE G_Name  ='{0}'", dBToDataTable2.Rows[0]["G_Name"].ToString()));
 						}
 						else
 						{
-							DBA.ExeSqlCommand(string.Format("DELETE FxOM TBL_XWWL_GuildMember WHExE FLD_NAME  ='{0}'", dBToDataTable.Rows[i]["FLD_NAME"].ToString()));
+							DBA.ExeSqlCommand(string.Format("DELETE FROM TBL_XWWL_GuildMember WHERE FLD_NAME  ='{0}'", dBToDataTable.Rows[i]["FLD_NAME"].ToString()));
 						}
 					}
 					dBToDataTable2.Dispose();
@@ -120,13 +120,13 @@ public class Form2 : Form
 				{
 					num++;
 					Form1.WriteLine(55, "删除人物仓库[" + dBToDataTable.Rows[i]["FLD_ID"].ToString() + "] [" + dBToDataTable.Rows[i]["FLD_NAME"]?.ToString() + "]");
-					DBA.ExeSqlCommand(string.Format("DELETE FxOM TBL_XWWL_warehouse WHExE FLD_ID='{0}'and FLD_NAME  ='{1}'", dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString()));
+					DBA.ExeSqlCommand(string.Format("DELETE FROM TBL_XWWL_warehouse WHERE FLD_ID='{0}'and FLD_NAME  ='{1}'", dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString()));
 				}
 				else if (dBToDataTable2.Rows[0]["FLD_ID"].ToString() != dBToDataTable.Rows[i]["FLD_ID"].ToString())
 				{
 					num++;
 					Form1.WriteLine(55, "删除人物仓库[" + dBToDataTable.Rows[i]["FLD_ID"].ToString() + "] [" + dBToDataTable.Rows[i]["FLD_NAME"]?.ToString() + "]");
-					DBA.ExeSqlCommand(string.Format("DELETE FxOM TBL_XWWL_warehouse WHExE FLD_ID='{0}'and FLD_NAME  ='{1}'", dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString()));
+					DBA.ExeSqlCommand(string.Format("DELETE FROM TBL_XWWL_warehouse WHERE FLD_ID='{0}'and FLD_NAME  ='{1}'", dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString()));
 				}
 				dBToDataTable2.Dispose();
 			}
@@ -150,7 +150,7 @@ public class Form2 : Form
 				{
 					num++;
 					Form1.WriteLine(55, "删除宗合仓库[" + dBToDataTable.Rows[i]["FLD_ID"].ToString() + "]");
-					DBA.ExeSqlCommand(string.Format("DELETE FxOM TBL_XWWL_PublicWarehouse WHExE FLD_ID  ='{0}'", dBToDataTable.Rows[i]["FLD_ID"].ToString()));
+					DBA.ExeSqlCommand(string.Format("DELETE FROM TBL_XWWL_PublicWarehouse WHERE FLD_ID  ='{0}'", dBToDataTable.Rows[i]["FLD_ID"].ToString()));
 				}
 			}
 			dBToDataTable.Dispose();
@@ -174,8 +174,8 @@ public class Form2 : Form
 				{
 					num++;
 					Form1.WriteLine(55, "删除帮派[" + dBToDataTable.Rows[i]["G_Name"].ToString() + "] [" + dBToDataTable.Rows[i]["G_Master"]?.ToString() + "]");
-					DBA.ExeSqlCommand(string.Format("DELETE FxOM TBL_XWWL_Guild WHExE G_Name  ='{0}'", dBToDataTable.Rows[i]["G_Name"].ToString()));
-					DBA.ExeSqlCommand(string.Format("DELETE FxOM TBL_XWWL_GuildMember WHExE G_Name  ='{0}'", dBToDataTable.Rows[i]["G_Name"].ToString()));
+					DBA.ExeSqlCommand(string.Format("DELETE FROM TBL_XWWL_Guild WHERE G_Name  ='{0}'", dBToDataTable.Rows[i]["G_Name"].ToString()));
+					DBA.ExeSqlCommand(string.Format("DELETE FROM TBL_XWWL_GuildMember WHERE G_Name  ='{0}'", dBToDataTable.Rows[i]["G_Name"].ToString()));
 				}
 				dBToDataTable2.Dispose();
 			}
@@ -203,13 +203,13 @@ public class Form2 : Form
 					if (dBToDataTable.Rows[0]["leve"].ToString() == "6")
 					{
 						Form1.WriteLine(55, "删除帮派" + dBToDataTable.Rows[i]["G_Name"]);
-						DBA.ExeSqlCommand(string.Format("DELETE FxOM TBL_XWWL_Guild WHExE G_Name  ='{0}'", dBToDataTable.Rows[0]["G_Name"].ToString()));
-						DBA.ExeSqlCommand(string.Format("DELETE FxOM TBL_XWWL_GuildMember WHExE G_Name  ='{0}'", dBToDataTable.Rows[0]["G_Name"].ToString()));
+						DBA.ExeSqlCommand(string.Format("DELETE FROM TBL_XWWL_Guild WHERE G_Name  ='{0}'", dBToDataTable.Rows[0]["G_Name"].ToString()));
+						DBA.ExeSqlCommand(string.Format("DELETE FROM TBL_XWWL_GuildMember WHERE G_Name  ='{0}'", dBToDataTable.Rows[0]["G_Name"].ToString()));
 					}
 					else
 					{
 						Form1.WriteLine(55, "删除帮派" + dBToDataTable.Rows[i]["G_Name"]?.ToString() + "    " + dBToDataTable.Rows[i]["FLD_NAME"].ToString());
-						DBA.ExeSqlCommand(string.Format("DELETE FxOM TBL_XWWL_GuildMember WHExE FLD_NAME  ='{0}'", dBToDataTable.Rows[i]["FLD_NAME"].ToString()));
+						DBA.ExeSqlCommand(string.Format("DELETE FROM TBL_XWWL_GuildMember WHERE FLD_NAME  ='{0}'", dBToDataTable.Rows[i]["FLD_NAME"].ToString()));
 					}
 				}
 				dBToDataTable2.Dispose();
@@ -221,27 +221,27 @@ public class Form2 : Form
 
 	public static void FlushAll6()
 	{
-		string sqlCommand = string.Format("DELETE FxOM 血战记录 where 分区='" + World.MaPhanKhu + "'");
-		string sqlCommand2 = string.Format("DELETE FxOM 传书记录 where 分区='" + World.MaPhanKhu + "'");
-		string sqlCommand3 = string.Format("DELETE FxOM 仙魔记录 where 分区='" + World.MaPhanKhu + "'");
-		string sqlCommand4 = string.Format("DELETE FxOM 百宝记录 where 分区='" + World.MaPhanKhu + "'");
-		string sqlCommand5 = string.Format("DELETE FxOM 帮战记录 where 分区='" + World.MaPhanKhu + "'");
-		string sqlCommand6 = string.Format("DELETE FxOM 登陆记录 where 分区='" + World.MaPhanKhu + "'");
-		string sqlCommand7 = string.Format("DELETE FxOM 掉落记录 where 分区='" + World.MaPhanKhu + "'");
-		string sqlCommand8 = string.Format("DELETE FxOM 合成记录 where 分区='" + World.MaPhanKhu + "'");
-		string sqlCommand9 = string.Format("DELETE FxOM 进化记录 where 分区='" + World.MaPhanKhu + "'");
-		string sqlCommand10 = string.Format("DELETE FxOM 卡号记录 where 分区='" + World.MaPhanKhu + "'");
-		string sqlCommand11 = string.Format("DELETE FxOM 开盒记录 where 分区='" + World.MaPhanKhu + "'");
-		string sqlCommand12 = string.Format("DELETE FxOM 商店记录 where 分区='" + World.MaPhanKhu + "'");
-		string sqlCommand13 = string.Format("DELETE FxOM 门战记录 where 分区='" + World.MaPhanKhu + "'");
-		string sqlCommand14 = string.Format("DELETE FxOM 物品记录 where 分区='" + World.MaPhanKhu + "'");
-		string sqlCommand15 = string.Format("DELETE FxOM 药品记录 where 分区='" + World.MaPhanKhu + "'");
-		string sqlCommand16 = string.Format("DELETE FxOM 元宝记录 where 分区='" + World.MaPhanKhu + "'");
-		string sqlCommand17 = string.Format("DELETE FxOM 首爆记录 where 分区='" + World.MaPhanKhu + "'");
-		string sqlCommand18 = string.Format("DELETE FxOM 仓库记录 where 分区='" + World.MaPhanKhu + "'");
-		string sqlCommand19 = string.Format("DELETE FxOM 复制记录 where 分区='" + World.MaPhanKhu + "'");
-		string sqlCommand20 = string.Format("DELETE FxOM 锁定记录 where 分区='" + World.MaPhanKhu + "'");
-		string sqlCommand21 = string.Format("DELETE FxOM 武勋记录 where 分区='" + World.MaPhanKhu + "'");
+		string sqlCommand = string.Format("DELETE FROM 血战记录 where 分区='" + World.MaPhanKhu + "'");
+		string sqlCommand2 = string.Format("DELETE FROM 传书记录 where 分区='" + World.MaPhanKhu + "'");
+		string sqlCommand3 = string.Format("DELETE FROM 仙魔记录 where 分区='" + World.MaPhanKhu + "'");
+		string sqlCommand4 = string.Format("DELETE FROM 百宝记录 where 分区='" + World.MaPhanKhu + "'");
+		string sqlCommand5 = string.Format("DELETE FROM 帮战记录 where 分区='" + World.MaPhanKhu + "'");
+		string sqlCommand6 = string.Format("DELETE FROM 登陆记录 where 分区='" + World.MaPhanKhu + "'");
+		string sqlCommand7 = string.Format("DELETE FROM 掉落记录 where 分区='" + World.MaPhanKhu + "'");
+		string sqlCommand8 = string.Format("DELETE FROM 合成记录 where 分区='" + World.MaPhanKhu + "'");
+		string sqlCommand9 = string.Format("DELETE FROM 进化记录 where 分区='" + World.MaPhanKhu + "'");
+		string sqlCommand10 = string.Format("DELETE FROM 卡号记录 where 分区='" + World.MaPhanKhu + "'");
+		string sqlCommand11 = string.Format("DELETE FROM 开盒记录 where 分区='" + World.MaPhanKhu + "'");
+		string sqlCommand12 = string.Format("DELETE FROM 商店记录 where 分区='" + World.MaPhanKhu + "'");
+		string sqlCommand13 = string.Format("DELETE FROM 门战记录 where 分区='" + World.MaPhanKhu + "'");
+		string sqlCommand14 = string.Format("DELETE FROM 物品记录 where 分区='" + World.MaPhanKhu + "'");
+		string sqlCommand15 = string.Format("DELETE FROM 药品记录 where 分区='" + World.MaPhanKhu + "'");
+		string sqlCommand16 = string.Format("DELETE FROM 元宝记录 where 分区='" + World.MaPhanKhu + "'");
+		string sqlCommand17 = string.Format("DELETE FROM 首爆记录 where 分区='" + World.MaPhanKhu + "'");
+		string sqlCommand18 = string.Format("DELETE FROM 仓库记录 where 分区='" + World.MaPhanKhu + "'");
+		string sqlCommand19 = string.Format("DELETE FROM 复制记录 where 分区='" + World.MaPhanKhu + "'");
+		string sqlCommand20 = string.Format("DELETE FROM 锁定记录 where 分区='" + World.MaPhanKhu + "'");
+		string sqlCommand21 = string.Format("DELETE FROM 武勋记录 where 分区='" + World.MaPhanKhu + "'");
 		DBA.ExeSqlCommand(sqlCommand, "GameLog");
 		DBA.ExeSqlCommand(sqlCommand2, "GameLog");
 		DBA.ExeSqlCommand(sqlCommand3, "GameLog");
@@ -269,28 +269,28 @@ public class Form2 : Form
 
 	public static void FlushAll7()
 	{
-		string sqlCommand = string.Format("DELETE FxOM  TBL_XWWL_Char where FLD_FQID='" + World.MaPhanKhu + "'");
-		string sqlCommand2 = string.Format("DELETE FxOM  TBL_XWWL_Cw where 分区='" + World.MaPhanKhu + "'");
-		string sqlCommand3 = string.Format("DELETE FxOM  TBL_XWWL_CWarehouse where 分区='" + World.MaPhanKhu + "'");
-		string sqlCommand4 = string.Format("DELETE FxOM  每日任务 where 分区='" + World.MaPhanKhu + "'");
-		string sqlCommand5 = string.Format("DELETE FxOM  TBL_XWWL_Guild where 分区='" + World.MaPhanKhu + "'");
-		string sqlCommand6 = string.Format("DELETE FxOM  TBL_XWWL_GuildMember where 分区='" + World.MaPhanKhu + "'");
-		string sqlCommand7 = string.Format("DELETE FxOM  TBL_XWWL_LWarehouse where 分区='" + World.MaPhanKhu + "'");
-		string sqlCommand8 = string.Format("DELETE FxOM TBL_XWWL_PublicWarehouse where 分区='" + World.MaPhanKhu + "'");
-		string sqlCommand9 = string.Format("DELETE FxOM  TBL_XWWL_Warehouse where 分区='" + World.MaPhanKhu + "'");
-		string sqlCommand10 = string.Format("DELETE FxOM   岳父玫瑰排行 where FLD_FQ='" + World.MaPhanKhu + "'");
-		string sqlCommand11 = string.Format("DELETE FxOM   荣誉系统排行 where FLD_FQ='" + World.MaPhanKhu + "'");
-		string sqlCommand12 = string.Format("DELETE FxOM   荣誉比武排行 where 分区信息='" + World.MaPhanKhu + "'");
-		string sqlCommand13 = string.Format("DELETE FxOM   TBL_师徒数据 where 分区='" + World.MaPhanKhu + "'");
-		string sqlCommand14 = string.Format("DELETE FxOM   荣誉乱斗排行 where 分区信息='" + World.MaPhanKhu + "'");
-		string sqlCommand15 = string.Format("DELETE FxOM   荣誉门派排行 where FLD_FQ='" + World.MaPhanKhu + "'");
-		string sqlCommand16 = string.Format("DELETE FxOM   荣誉势力排行 where FLD_FQ='" + World.MaPhanKhu + "'");
-		string sqlCommand17 = string.Format("DELETE FxOM   荣誉讨伐排行 where FLD_FQ='" + World.MaPhanKhu + "'");
-		string sqlCommand18 = string.Format("DELETE FxOM   荣誉武林排行 where FLD_FQ='" + World.MaPhanKhu + "'");
-		string sqlCommand19 = string.Format("DELETE FxOM   荣誉仙魔排行 where 分区信息='" + World.MaPhanKhu + "'");
-		string sqlCommand20 = string.Format("DELETE FxOM   充值排名 where 分区信息='" + World.MaPhanKhu + "'");
-		string sqlCommand21 = string.Format("DELETE FxOM   天魔神宫信息 where 分区='" + World.MaPhanKhu + "'");
-		string sqlCommand22 = string.Format("DELETE FxOM 兑换记录 where 分区='" + World.MaPhanKhu + "'");
+		string sqlCommand = string.Format("DELETE FROM  TBL_XWWL_Char where FLD_FQID='" + World.MaPhanKhu + "'");
+		string sqlCommand2 = string.Format("DELETE FROM  TBL_XWWL_Cw where 分区='" + World.MaPhanKhu + "'");
+		string sqlCommand3 = string.Format("DELETE FROM  TBL_XWWL_CWarehouse where 分区='" + World.MaPhanKhu + "'");
+		string sqlCommand4 = string.Format("DELETE FROM  每日任务 where 分区='" + World.MaPhanKhu + "'");
+		string sqlCommand5 = string.Format("DELETE FROM  TBL_XWWL_Guild where 分区='" + World.MaPhanKhu + "'");
+		string sqlCommand6 = string.Format("DELETE FROM  TBL_XWWL_GuildMember where 分区='" + World.MaPhanKhu + "'");
+		string sqlCommand7 = string.Format("DELETE FROM  TBL_XWWL_LWarehouse where 分区='" + World.MaPhanKhu + "'");
+		string sqlCommand8 = string.Format("DELETE FROM TBL_XWWL_PublicWarehouse where 分区='" + World.MaPhanKhu + "'");
+		string sqlCommand9 = string.Format("DELETE FROM  TBL_XWWL_Warehouse where 分区='" + World.MaPhanKhu + "'");
+		string sqlCommand10 = string.Format("DELETE FROM   岳父玫瑰排行 where FLD_FQ='" + World.MaPhanKhu + "'");
+		string sqlCommand11 = string.Format("DELETE FROM   荣誉系统排行 where FLD_FQ='" + World.MaPhanKhu + "'");
+		string sqlCommand12 = string.Format("DELETE FROM   荣誉比武排行 where 分区信息='" + World.MaPhanKhu + "'");
+		string sqlCommand13 = string.Format("DELETE FROM   TBL_师徒数据 where 分区='" + World.MaPhanKhu + "'");
+		string sqlCommand14 = string.Format("DELETE FROM   荣誉乱斗排行 where 分区信息='" + World.MaPhanKhu + "'");
+		string sqlCommand15 = string.Format("DELETE FROM   荣誉门派排行 where FLD_FQ='" + World.MaPhanKhu + "'");
+		string sqlCommand16 = string.Format("DELETE FROM   荣誉势力排行 where FLD_FQ='" + World.MaPhanKhu + "'");
+		string sqlCommand17 = string.Format("DELETE FROM   荣誉讨伐排行 where FLD_FQ='" + World.MaPhanKhu + "'");
+		string sqlCommand18 = string.Format("DELETE FROM   荣誉武林排行 where FLD_FQ='" + World.MaPhanKhu + "'");
+		string sqlCommand19 = string.Format("DELETE FROM   荣誉仙魔排行 where 分区信息='" + World.MaPhanKhu + "'");
+		string sqlCommand20 = string.Format("DELETE FROM   充值排名 where 分区信息='" + World.MaPhanKhu + "'");
+		string sqlCommand21 = string.Format("DELETE FROM   天魔神宫信息 where 分区='" + World.MaPhanKhu + "'");
+		string sqlCommand22 = string.Format("DELETE FROM 兑换记录 where 分区='" + World.MaPhanKhu + "'");
 		DBA.ExeSqlCommand(sqlCommand, "GameServer");
 		DBA.ExeSqlCommand(sqlCommand2, "GameServer");
 		DBA.ExeSqlCommand(sqlCommand3, "GameServer");
@@ -319,22 +319,22 @@ public class Form2 : Form
 
 	public static void FlushAll8()
 	{
-		string sqlCommand = string.Format("DELETE FxOM 百宝记录  WHExE 分区='" + World.MaPhanKhu + "' and  DateDiff(dd,时间,getdate())>" + World.ThoiGianLuuTruLichSu);
-		string sqlCommand2 = string.Format("DELETE FxOM 掉落记录  WHExE 分区='" + World.MaPhanKhu + "' and  DateDiff(dd,FLD_TIME,getdate())>" + World.ThoiGianLuuTruLichSu);
-		string sqlCommand3 = string.Format("DELETE FxOM 登陆记录  WHExE 分区='" + World.MaPhanKhu + "' and  DateDiff(dd,时间,getdate())>" + World.ThoiGianLuuTruLichSu);
-		string sqlCommand4 = string.Format("DELETE FxOM 合成记录  WHExE 分区='" + World.MaPhanKhu + "' and  DateDiff(dd,FLD_TIME, getdate()) > " + World.ThoiGianLuuTruLichSu);
-		string sqlCommand5 = string.Format("DELETE FxOM 商店记录  WHExE 分区='" + World.MaPhanKhu + "' and  DateDiff(dd,FLD_TIME,getdate())>" + World.ThoiGianLuuTruLichSu);
-		string sqlCommand6 = string.Format("DELETE FxOM 物品记录  WHExE 分区='" + World.MaPhanKhu + "' and  DateDiff(dd,时间,getdate())>" + World.ThoiGianLuuTruLichSu);
-		string sqlCommand7 = string.Format("DELETE FxOM 药品记录  WHExE 分区='" + World.MaPhanKhu + "' and  DateDiff(dd,FLD_TIME,getdate())>" + World.ThoiGianLuuTruLichSu);
-		string sqlCommand8 = string.Format("DELETE FxOM 元宝记录  WHExE 分区='" + World.MaPhanKhu + "' and  DateDiff(dd,时间,getdate())>" + World.ThoiGianLuuTruLichSu);
-		string sqlCommand9 = string.Format("DELETE FxOM 开盒记录  WHExE 分区='" + World.MaPhanKhu + "' and  DateDiff(dd,FLD_TIME,getdate())>" + World.ThoiGianLuuTruLichSu);
-		string sqlCommand10 = string.Format("DELETE FxOM 进化记录 WHExE 分区='" + World.MaPhanKhu + "' and  DateDiff(dd,FLD_TIME,getdate())>" + World.ThoiGianLuuTruLichSu);
-		string sqlCommand11 = string.Format("DELETE FxOM 卡号记录 WHExE 分区='" + World.MaPhanKhu + "' and  DateDiff(dd,FLD_TIME,getdate())>" + World.ThoiGianLuuTruLichSu);
-		string sqlCommand12 = string.Format("DELETE FxOM 仓库记录 WHExE 分区='" + World.MaPhanKhu + "' and  DateDiff(dd,FLD_TIME,getdate())>" + World.ThoiGianLuuTruLichSu);
-		string sqlCommand13 = string.Format("DELETE FxOM 传书记录  WHExE 分区='" + World.MaPhanKhu + "' and  DateDiff(dd,传书时间,getdate())>" + World.ThoiGianLuuTruThu);
-		string sqlCommand14 = string.Format("DELETE FxOM 复制记录 WHExE 分区='" + World.MaPhanKhu + "' and  DateDiff(dd,FLD_TIME,getdate())>" + World.ThoiGianLuuTruLichSu);
-		string sqlCommand15 = string.Format("DELETE FxOM 锁定记录 WHExE 分区='" + World.MaPhanKhu + "' and  DateDiff(dd,时间,getdate())>" + World.ThoiGianLuuTruLichSu);
-		string sqlCommand16 = string.Format("DELETE FxOM 武勋记录  WHExE 分区='" + World.MaPhanKhu + "' and  DateDiff(dd,时间,getdate())>" + World.ThoiGianLuuTruLichSu);
+		string sqlCommand = string.Format("DELETE FROM 百宝记录  WHERE 分区='" + World.MaPhanKhu + "' and  DateDiff(dd,时间,getdate())>" + World.ThoiGianLuuTruLichSu);
+		string sqlCommand2 = string.Format("DELETE FROM 掉落记录  WHERE 分区='" + World.MaPhanKhu + "' and  DateDiff(dd,FLD_TIME,getdate())>" + World.ThoiGianLuuTruLichSu);
+		string sqlCommand3 = string.Format("DELETE FROM 登陆记录  WHERE 分区='" + World.MaPhanKhu + "' and  DateDiff(dd,时间,getdate())>" + World.ThoiGianLuuTruLichSu);
+		string sqlCommand4 = string.Format("DELETE FROM 合成记录  WHERE 分区='" + World.MaPhanKhu + "' and  DateDiff(dd,FLD_TIME, getdate()) > " + World.ThoiGianLuuTruLichSu);
+		string sqlCommand5 = string.Format("DELETE FROM 商店记录  WHERE 分区='" + World.MaPhanKhu + "' and  DateDiff(dd,FLD_TIME,getdate())>" + World.ThoiGianLuuTruLichSu);
+		string sqlCommand6 = string.Format("DELETE FROM 物品记录  WHERE 分区='" + World.MaPhanKhu + "' and  DateDiff(dd,时间,getdate())>" + World.ThoiGianLuuTruLichSu);
+		string sqlCommand7 = string.Format("DELETE FROM 药品记录  WHERE 分区='" + World.MaPhanKhu + "' and  DateDiff(dd,FLD_TIME,getdate())>" + World.ThoiGianLuuTruLichSu);
+		string sqlCommand8 = string.Format("DELETE FROM 元宝记录  WHERE 分区='" + World.MaPhanKhu + "' and  DateDiff(dd,时间,getdate())>" + World.ThoiGianLuuTruLichSu);
+		string sqlCommand9 = string.Format("DELETE FROM 开盒记录  WHERE 分区='" + World.MaPhanKhu + "' and  DateDiff(dd,FLD_TIME,getdate())>" + World.ThoiGianLuuTruLichSu);
+		string sqlCommand10 = string.Format("DELETE FROM 进化记录 WHERE 分区='" + World.MaPhanKhu + "' and  DateDiff(dd,FLD_TIME,getdate())>" + World.ThoiGianLuuTruLichSu);
+		string sqlCommand11 = string.Format("DELETE FROM 卡号记录 WHERE 分区='" + World.MaPhanKhu + "' and  DateDiff(dd,FLD_TIME,getdate())>" + World.ThoiGianLuuTruLichSu);
+		string sqlCommand12 = string.Format("DELETE FROM 仓库记录 WHERE 分区='" + World.MaPhanKhu + "' and  DateDiff(dd,FLD_TIME,getdate())>" + World.ThoiGianLuuTruLichSu);
+		string sqlCommand13 = string.Format("DELETE FROM 传书记录  WHERE 分区='" + World.MaPhanKhu + "' and  DateDiff(dd,传书时间,getdate())>" + World.ThoiGianLuuTruThu);
+		string sqlCommand14 = string.Format("DELETE FROM 复制记录 WHERE 分区='" + World.MaPhanKhu + "' and  DateDiff(dd,FLD_TIME,getdate())>" + World.ThoiGianLuuTruLichSu);
+		string sqlCommand15 = string.Format("DELETE FROM 锁定记录 WHERE 分区='" + World.MaPhanKhu + "' and  DateDiff(dd,时间,getdate())>" + World.ThoiGianLuuTruLichSu);
+		string sqlCommand16 = string.Format("DELETE FROM 武勋记录  WHERE 分区='" + World.MaPhanKhu + "' and  DateDiff(dd,时间,getdate())>" + World.ThoiGianLuuTruLichSu);
 		DBA.ExeSqlCommand(sqlCommand, "GameLog");
 		DBA.ExeSqlCommand(sqlCommand2, "GameLog");
 		DBA.ExeSqlCommand(sqlCommand3, "GameLog");
@@ -357,7 +357,7 @@ public class Form2 : Form
 
 	public static void FlushAll9()
 	{
-		string sqlCommand = string.Format("DELETE FxOM TBL_ACCOUNT where FLD_FQ='" + World.MaPhanKhu + "'");
+		string sqlCommand = string.Format("DELETE FROM TBL_ACCOUNT where FLD_FQ='" + World.MaPhanKhu + "'");
 		DBA.ExeSqlCommand(sqlCommand, "rxjhaccount");
 		Thread.Sleep(10);
 		Form1.WriteLine(55, "所有分区账号库清楚完成");
@@ -478,7 +478,7 @@ public class Form2 : Form
 	// Nạp bảng xếp hạng nạp tiền để hiển thị quản trị.
 	public static void LoadRechargeRankings()
 	{
-		DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT TOP 10  * FxOM TBL_XWWL_Char where FLD_FQID='" + World.MaPhanKhu + "' and FLD_CZPH !=0  Order By FLD_CZPH Desc"), "GameServer");
+		DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT TOP 10  * FROM TBL_XWWL_Char where FLD_FQID='" + World.MaPhanKhu + "' and FLD_CZPH !=0  Order By FLD_CZPH Desc"), "GameServer");
 		if (dBToDataTable == null || dBToDataTable.Rows.Count <= 0)
 		{
 			return;
@@ -487,7 +487,7 @@ public class Form2 : Form
 		{
 			if (i == 0)
 			{
-				DataTable dBToDataTable2 = DBA.GetDBToDataTable(string.Format("SELECT * FxOM 充值排名 where 全局id=31 and 分区信息= '" + World.MaPhanKhu + "' "), "GameServer");
+				DataTable dBToDataTable2 = DBA.GetDBToDataTable(string.Format("SELECT * FROM 充值排名 where 全局id=31 and 分区信息= '" + World.MaPhanKhu + "' "), "GameServer");
 				if (dBToDataTable2.Rows.Count <= 0)
 				{
 					xxjhClass.WriteRechargeRanking(31, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), "★充值第一名★", 101, 350, 1347, (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
@@ -499,7 +499,7 @@ public class Form2 : Form
 			}
 			if (i == 1)
 			{
-				DataTable dBToDataTable3 = DBA.GetDBToDataTable(string.Format("SELECT * FxOM 充值排名 where 全局id=32 and 分区信息= '" + World.MaPhanKhu + "' "), "GameServer");
+				DataTable dBToDataTable3 = DBA.GetDBToDataTable(string.Format("SELECT * FROM 充值排名 where 全局id=32 and 分区信息= '" + World.MaPhanKhu + "' "), "GameServer");
 				if (dBToDataTable3.Rows.Count <= 0)
 				{
 						xxjhClass.WriteRechargeRanking(32, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), "★充值第二名★", 101, 330, 1347, (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
@@ -511,7 +511,7 @@ public class Form2 : Form
 			}
 			if (i == 2)
 			{
-				DataTable dBToDataTable4 = DBA.GetDBToDataTable(string.Format("SELECT * FxOM 充值排名 where 全局id=33 and 分区信息= '" + World.MaPhanKhu + "' "), "GameServer");
+				DataTable dBToDataTable4 = DBA.GetDBToDataTable(string.Format("SELECT * FROM 充值排名 where 全局id=33 and 分区信息= '" + World.MaPhanKhu + "' "), "GameServer");
 				if (dBToDataTable4.Rows.Count <= 0)
 				{
 						xxjhClass.WriteRechargeRanking(33, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), "★充值第三名★", 101, 310, 1347, (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
@@ -523,7 +523,7 @@ public class Form2 : Form
 			}
 			if (i == 3)
 			{
-				DataTable dBToDataTable5 = DBA.GetDBToDataTable(string.Format("SELECT * FxOM 充值排名 where 全局id=34 and 分区信息= '" + World.MaPhanKhu + "' "), "GameServer");
+				DataTable dBToDataTable5 = DBA.GetDBToDataTable(string.Format("SELECT * FROM 充值排名 where 全局id=34 and 分区信息= '" + World.MaPhanKhu + "' "), "GameServer");
 				if (dBToDataTable5.Rows.Count <= 0)
 				{
 						xxjhClass.WriteRechargeRanking(34, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), "★充值第四名★", 101, 290, 1347, (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
@@ -535,7 +535,7 @@ public class Form2 : Form
 			}
 			if (i == 4)
 			{
-				DataTable dBToDataTable6 = DBA.GetDBToDataTable(string.Format("SELECT * FxOM 充值排名 where 全局id=35 and 分区信息= '" + World.MaPhanKhu + "' "), "GameServer");
+				DataTable dBToDataTable6 = DBA.GetDBToDataTable(string.Format("SELECT * FROM 充值排名 where 全局id=35 and 分区信息= '" + World.MaPhanKhu + "' "), "GameServer");
 				if (dBToDataTable6.Rows.Count <= 0)
 				{
 						xxjhClass.WriteRechargeRanking(35, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), "★充值第五名★", 101, 270, 1347, (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
@@ -547,7 +547,7 @@ public class Form2 : Form
 			}
 			if (i == 5)
 			{
-				DataTable dBToDataTable7 = DBA.GetDBToDataTable(string.Format("SELECT * FxOM 充值排名 where 全局id=36 and 分区信息= '" + World.MaPhanKhu + "' "), "GameServer");
+				DataTable dBToDataTable7 = DBA.GetDBToDataTable(string.Format("SELECT * FROM 充值排名 where 全局id=36 and 分区信息= '" + World.MaPhanKhu + "' "), "GameServer");
 				if (dBToDataTable7.Rows.Count <= 0)
 				{
 						xxjhClass.WriteRechargeRanking(36, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), "★充值第六名★", 101, 250, 1347, (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
@@ -559,7 +559,7 @@ public class Form2 : Form
 			}
 			if (i == 6)
 			{
-				DataTable dBToDataTable8 = DBA.GetDBToDataTable(string.Format("SELECT * FxOM 充值排名 where 全局id=37 and 分区信息= '" + World.MaPhanKhu + "' "), "GameServer");
+				DataTable dBToDataTable8 = DBA.GetDBToDataTable(string.Format("SELECT * FROM 充值排名 where 全局id=37 and 分区信息= '" + World.MaPhanKhu + "' "), "GameServer");
 				if (dBToDataTable8.Rows.Count <= 0)
 				{
 						xxjhClass.WriteRechargeRanking(37, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), "★充值第七名★", 101, 230, 1347, (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
@@ -571,7 +571,7 @@ public class Form2 : Form
 			}
 			if (i == 7)
 			{
-				DataTable dBToDataTable9 = DBA.GetDBToDataTable(string.Format("SELECT * FxOM 充值排名 where 全局id=38 and 分区信息= '" + World.MaPhanKhu + "' "), "GameServer");
+				DataTable dBToDataTable9 = DBA.GetDBToDataTable(string.Format("SELECT * FROM 充值排名 where 全局id=38 and 分区信息= '" + World.MaPhanKhu + "' "), "GameServer");
 				if (dBToDataTable9.Rows.Count <= 0)
 				{
 						xxjhClass.WriteRechargeRanking(38, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), "★充值第八名★", 101, 210, 1347, (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
@@ -583,7 +583,7 @@ public class Form2 : Form
 			}
 			if (i == 8)
 			{
-				DataTable dBToDataTable10 = DBA.GetDBToDataTable(string.Format("SELECT * FxOM 充值排名 where 全局id=39 and 分区信息= '" + World.MaPhanKhu + "' "), "GameServer");
+				DataTable dBToDataTable10 = DBA.GetDBToDataTable(string.Format("SELECT * FROM 充值排名 where 全局id=39 and 分区信息= '" + World.MaPhanKhu + "' "), "GameServer");
 				if (dBToDataTable10.Rows.Count <= 0)
 				{
 						xxjhClass.WriteRechargeRanking(39, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), "★充值第九名★", 101, 190, 1347, (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);
@@ -595,7 +595,7 @@ public class Form2 : Form
 			}
 			if (i == 9)
 			{
-				DataTable dBToDataTable11 = DBA.GetDBToDataTable(string.Format("SELECT * FxOM 充值排名 where 全局id=40 and 分区信息= '" + World.MaPhanKhu + "' "), "GameServer");
+				DataTable dBToDataTable11 = DBA.GetDBToDataTable(string.Format("SELECT * FROM 充值排名 where 全局id=40 and 分区信息= '" + World.MaPhanKhu + "' "), "GameServer");
 				if (dBToDataTable11.Rows.Count <= 0)
 				{
 						xxjhClass.WriteRechargeRanking(40, dBToDataTable.Rows[i]["FLD_ID"].ToString(), dBToDataTable.Rows[i]["FLD_NAME"].ToString(), "★充值第十名★", 101, 170, 1347, (int)dBToDataTable.Rows[i]["FLD_CZPH"], World.MaPhanKhu);

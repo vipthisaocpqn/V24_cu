@@ -353,7 +353,7 @@ public class 帮派战_门战
 						帮战Class value;
 						if (value6.AppliedGuildId == num2)
 						{
-							DBA.ExeSqlCommand($"UPDATE TBL_XWWL_Guild SET 门派武勋=门派武勋+5000,名声=名声+3,胜=胜+1 WHExE ID='{value6.AppliedGuildId}'");
+							DBA.ExeSqlCommand($"UPDATE TBL_XWWL_Guild SET 门派武勋=门派武勋+5000,名声=名声+3,胜=胜+1 WHERE ID='{value6.AppliedGuildId}'");
 							Players players = World.检查玩家name(value6.GuildLeaderName);
 							if (players != null)
 							{
@@ -367,7 +367,7 @@ public class 帮派战_门战
 										xxjhClass.Set帮派荣誉数据(value6.AppliedGuildName, value6.GuildLeaderName, value6.Level, player_Job, player_Zx, value6.CurrentScore, World.MaPhanKhu);
 										World.胜利帮派ID = value6.AppliedGuildId;
 										text = value6.AppliedGuildName;
-										DBA.ExeSqlCommand("DELETE FxOM 门战胜利门派 where 分区信息= '" + World.MaPhanKhu + "'");
+										DBA.ExeSqlCommand("DELETE FROM 门战胜利门派 where 分区信息= '" + World.MaPhanKhu + "'");
 										Form1.WriteLine(55, "活动删除门战胜利门派");
 										DBA.ExeSqlCommand($"INSExT  INTO  门战胜利门派  (门主名字,门派名字,帮派ID,分区信息)values('{value6.GuildLeaderName}','{value6.AppliedGuildName}',{value6.AppliedGuildId},'{World.MaPhanKhu}')");
 										UpdateGuildWarVictoryInfo();
@@ -417,7 +417,7 @@ public class 帮派战_门战
 							continue;
 						}
 						text2 = value6.AppliedGuildName;
-						DBA.ExeSqlCommand($"UPDATE TBL_XWWL_Guild SET 门派武勋=门派武勋+500,败=败+1 WHExE ID='{value6.AppliedGuildId}'");
+						DBA.ExeSqlCommand($"UPDATE TBL_XWWL_Guild SET 门派武勋=门派武勋+500,败=败+1 WHERE ID='{value6.AppliedGuildId}'");
 						foreach (Players value10 in value6.ApplicantCharacters.Values)
 						{
 							if (value10.NhanVatToaDo_BanDo == 7301)
@@ -480,8 +480,8 @@ public class 帮派战_门战
 	public void UpdateGuildWarVictoryInfo()
 	{
 		DateTime now = DateTime.Now;
-		DBA.ExeSqlCommand($"UPDATE 门战胜利门派 SET 胜利时间='{now}' WHExE 分区信息 = '{World.MaPhanKhu}'");
-		DBA.ExeSqlCommand($"UPDATE 门战胜利门派 SET 胜利奖励时间='{DateTime.Now.AddDays(7.0)}' WHExE 分区信息 = '{World.MaPhanKhu}'");
+		DBA.ExeSqlCommand($"UPDATE 门战胜利门派 SET 胜利时间='{now}' WHERE 分区信息 = '{World.MaPhanKhu}'");
+		DBA.ExeSqlCommand($"UPDATE 门战胜利门派 SET 胜利奖励时间='{DateTime.Now.AddDays(7.0)}' WHERE 分区信息 = '{World.MaPhanKhu}'");
 	}
 
 	// Nghiệp vụ: trao phần thưởng bang chiến cửa cho nhân vật.

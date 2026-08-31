@@ -2036,7 +2036,7 @@ public class Form1 : Form
             }
             if (World.LichSuTruyenThu == 1)
             {
-                DBA.ExeSqlCommand("DELETE FxOM 传书记录 WHExE DateDiff(dd,传书时间,getdate())>" + World.ThoiGianLuuTruThu, "GameLog");
+                DBA.ExeSqlCommand("DELETE FROM 传书记录 WHERE DateDiff(dd,传书时间,getdate())>" + World.ThoiGianLuuTruThu, "GameLog");
             }
             World.SoNguoiOnlineToiDa = int.Parse(Config.InixeadValue("GameServer", "最大在线").Trim());
             World.conn.SendText("更新服务器配置|" + World.IDMayChu + "|" + World.SoNguoiOnlineToiDa);
@@ -2974,7 +2974,7 @@ public class Form1 : Form
     {
         if (World.仙魔大战 == null)
         {
-            DBA.ExeSqlCommand("DELETE FxOM 荣誉仙魔排行 where 分区信息='" + World.MaPhanKhu + "'", "GameServer");
+            DBA.ExeSqlCommand("DELETE FROM 荣誉仙魔排行 where 分区信息='" + World.MaPhanKhu + "'", "GameServer");
             WriteLine(55, "活动删除荣誉仙魔排行");
             World.仙魔大战 = new 仙魔大战Class();
             WriteLine(2, "仙魔大战开始啦再次点击关闭仙魔大战");
@@ -3426,7 +3426,7 @@ public class Form1 : Form
     {
         if (MessageBox.Show("确定要删除" + World.MaPhanKhu + "分区30天未登陆账号吗..", "警告", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.OK)
         {
-            string sqlCommand = string.Format("DELETE FxOM TBL_ACCOUNT where FLD_FQ='" + World.MaPhanKhu + "'and 是否假人=0 and DateDiff(dd,FLD_LASTLOGINTIME,getdate())>30");
+            string sqlCommand = string.Format("DELETE FROM TBL_ACCOUNT where FLD_FQ='" + World.MaPhanKhu + "'and 是否假人=0 and DateDiff(dd,FLD_LASTLOGINTIME,getdate())>30");
             DBA.ExeSqlCommand(sqlCommand, "rxjhaccount");
             WriteLine(55, "30天未登陆分区账号库清楚完成");
         }
@@ -3436,7 +3436,7 @@ public class Form1 : Form
     {
         if (MessageBox.Show("确定要删除" + World.MaPhanKhu + "分区60天未登陆账号吗..", "警告", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.OK)
         {
-            string sqlCommand = string.Format("DELETE FxOM TBL_ACCOUNT where FLD_FQ='" + World.MaPhanKhu + "'and 是否假人=0 and DateDiff(dd,FLD_LASTLOGINTIME,getdate())>60");
+            string sqlCommand = string.Format("DELETE FROM TBL_ACCOUNT where FLD_FQ='" + World.MaPhanKhu + "'and 是否假人=0 and DateDiff(dd,FLD_LASTLOGINTIME,getdate())>60");
             DBA.ExeSqlCommand(sqlCommand, "rxjhaccount");
             WriteLine(55, "60天未登陆分区账号库清楚完成");
         }
@@ -3446,7 +3446,7 @@ public class Form1 : Form
     {
         if (MessageBox.Show("确定要删除" + World.MaPhanKhu + "分区90天未登陆账号吗..", "警告", MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation) == DialogResult.OK)
         {
-            string sqlCommand = string.Format("DELETE FxOM TBL_ACCOUNT where FLD_FQ='" + World.MaPhanKhu + "'and 是否假人=0 and DateDiff(dd,FLD_LASTLOGINTIME,getdate())>90");
+            string sqlCommand = string.Format("DELETE FROM TBL_ACCOUNT where FLD_FQ='" + World.MaPhanKhu + "'and 是否假人=0 and DateDiff(dd,FLD_LASTLOGINTIME,getdate())>90");
             DBA.ExeSqlCommand(sqlCommand, "rxjhaccount");
             WriteLine(55, "90天未登陆分区账号库清楚完成");
         }
@@ -3505,7 +3505,7 @@ public class Form1 : Form
     {
         if (World.比武泡点 == null)
         {
-            DBA.ExeSqlCommand("DELETE FxOM 荣誉比武排行 where 分区信息='" + World.MaPhanKhu + "'", "GameServer");
+            DBA.ExeSqlCommand("DELETE FROM 荣誉比武排行 where 分区信息='" + World.MaPhanKhu + "'", "GameServer");
             World.比武泡点 = new 比武泡点系统();
             WriteLine(2, "比武泡点 开始");
             menuItem34.Text = "结束比武泡点 ";
@@ -3673,7 +3673,7 @@ public class Form1 : Form
     {
         if (World.大乱斗 == null)
         {
-            DBA.ExeSqlCommand("DELETE FxOM 荣誉乱斗排行 where 分区信息='" + World.MaPhanKhu + "'", "GameServer");
+            DBA.ExeSqlCommand("DELETE FROM 荣誉乱斗排行 where 分区信息='" + World.MaPhanKhu + "'", "GameServer");
             World.大乱斗 = new 大乱斗系统();
             WriteLine(2, "大乱斗 开始");
             menuItem108.Text = "大乱斗 开始";

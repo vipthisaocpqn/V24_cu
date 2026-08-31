@@ -516,7 +516,7 @@ public class 仙魔大战Class : IDisposable
 				World.仙魔大战 = null;
 				string text = "仙魔大战活动已经结束";
 				World.conn.SendText("全线公告|" + 1 + "|" + text + "|仙魔大战");
-				DBA.ExeSqlCommand("DELETE  FxOM  仙魔记录", "GameLog");
+				DBA.ExeSqlCommand("DELETE  FROM  仙魔记录", "GameLog");
 				Form1.WriteLine(55, "活动删除仙魔大战");
 			}
 		}

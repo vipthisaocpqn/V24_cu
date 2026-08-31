@@ -2617,7 +2617,7 @@ public class World
         try
         {
             武林血战排行数据.Clear();
-            DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  top  10  *  FxOM  荣誉系统排行  where  FLD_类型  =  4 and FLD_FQ='" + MaPhanKhu + "' Order  By  FLD_分数  Desc");
+            DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  top  10  *  FROM  荣誉系统排行  where  FLD_类型  =  4 and FLD_FQ='" + MaPhanKhu + "' Order  By  FLD_分数  Desc");
             if (dBToDataTable != null && dBToDataTable.Rows.Count != 0)
             {
                 for (int i = 0; i < dBToDataTable.Rows.Count; i++)
@@ -2636,7 +2636,7 @@ public class World
             }
             dBToDataTable.Dispose();
             杀人排行数据.Clear();
-            DataTable dBToDataTable2 = DBA.GetDBToDataTable("SELECT  top  10  *  FxOM  荣誉系统排行  where  FLD_类型  =  6  and FLD_FQ='" + MaPhanKhu + "' Order  By  FLD_分数  Desc");
+            DataTable dBToDataTable2 = DBA.GetDBToDataTable("SELECT  top  10  *  FROM  荣誉系统排行  where  FLD_类型  =  6  and FLD_FQ='" + MaPhanKhu + "' Order  By  FLD_分数  Desc");
             if (dBToDataTable2 != null && dBToDataTable2.Rows.Count != 0)
             {
                 for (int j = 0; j < dBToDataTable2.Rows.Count; j++)
@@ -4386,8 +4386,8 @@ public class World
         {
             if (Convert.ToInt32(DateTime.Today.DayOfWeek) == 1 && DateTime.Now.Hour == 0 && DateTime.Now.Minute == 1 && DateTime.Now.Second == 30)
             {
-                DBA.ExeSqlCommand("UPDATE TBL_XWWL_Char SET FLD_讨伐次数=5 WHExE FLD_讨伐次数<5", "GameServer");
-                DBA.ExeSqlCommand("DELETE FxOM 荣誉讨伐排行");
+                DBA.ExeSqlCommand("UPDATE TBL_XWWL_Char SET FLD_讨伐次数=5 WHERE FLD_讨伐次数<5", "GameServer");
+                DBA.ExeSqlCommand("DELETE FROM 荣誉讨伐排行");
                 Form1.WriteLine(55, "活动删除讨伐排行榜");
                 foreach (Players value4 in allConnectedChars.Values)
                 {
@@ -4416,7 +4416,7 @@ public class World
             }
             if (DateTime.Now.Hour == 0 && DateTime.Now.Minute == 0 && DateTime.Now.Second == 30)
             {
-                DBA.ExeSqlCommand("UPDATE  TBL_XWWL_DxOP  SET  当前数量=0 WHExE 最大数量>0", "PublicDb");
+                DBA.ExeSqlCommand("UPDATE  TBL_XWWL_DxOP  SET  当前数量=0 WHERE 最大数量>0", "PublicDb");
                 SetDrop();
                 BroadcastSystemNotice("每日凌晨准时自动重置掉落限制....", 6, "系统提示");
                 Form1.WriteLine(66, "自动重置掉落成功");
@@ -4736,7 +4736,7 @@ public class World
             {
                 if (int.Parse(array[i]) == GetDayOfWeekValue() && DateTime.Now.Hour == GioMoCamDiemTrongDauVo && DateTime.Now.Minute == PhutMoCamDiemTrongDauVo && DateTime.Now.Second >= GiayMoCamDiemTrongDauVo && 比武泡点 == null)
                 {
-                    DBA.ExeSqlCommand("DELETE FxOM 荣誉比武排行 where 分区信息='" + MaPhanKhu + "'", "GameServer");
+                    DBA.ExeSqlCommand("DELETE FROM 荣誉比武排行 where 分区信息='" + MaPhanKhu + "'", "GameServer");
                     比武泡点 = new 比武泡点系统();
                     Form1.WriteLine(66, "自动开启比武泡点");
                 }
@@ -4759,7 +4759,7 @@ public class World
             {
                 if (int.Parse(array[i]) == GetDayOfWeekValue() && DateTime.Now.Hour == GioBatDauCuaDaiLoanDau && DateTime.Now.Minute == PhutBatDauCuaDaiLoanDau && DateTime.Now.Second >= GiayBatDauCuaDaiLoanDau && 大乱斗 == null)
                 {
-                    DBA.ExeSqlCommand("DELETE FxOM 荣誉乱斗排行 where 分区信息='" + MaPhanKhu + "'", "GameServer");
+                    DBA.ExeSqlCommand("DELETE FROM 荣誉乱斗排行 where 分区信息='" + MaPhanKhu + "'", "GameServer");
                     大乱斗 = new 大乱斗系统();
                     Form1.WriteLine(66, "自动开启大乱斗");
                 }
@@ -4808,7 +4808,7 @@ public class World
             {
                 if (int.Parse(array[i]) == GetDayOfWeekValue() && DateTime.Now.Hour == GioMoTranChienTienMa && DateTime.Now.Minute == PhutMoTranChienTienMa && DateTime.Now.Second == GiayMoTranChienTienMa && 仙魔大战 == null && CoMoThiTruongTienBacDungChungKhong == 0)
                 {
-                    DBA.ExeSqlCommand("DELETE FxOM 荣誉仙魔排行 where 分区信息='" + MaPhanKhu + "'", "GameServer");
+                    DBA.ExeSqlCommand("DELETE FROM 荣誉仙魔排行 where 分区信息='" + MaPhanKhu + "'", "GameServer");
                     Form1.WriteLine(55, "活动删除荣誉仙魔排行");
                     仙魔大战 = new 仙魔大战Class();
                     Form1.WriteLine(66, "单线仙魔大战开启成功");
@@ -6450,7 +6450,7 @@ public class World
 
     /// <summary>
     /// 【SetWxLever】(cài bảng武勋 lever) — Nạp bảng quy đổi điểm武勋 thành giai đoạn vũ công từ DB.
-    /// Chức năng: SELECT * FxOM TBL_武勋加成 (PublicDb); rỗng thì báo lỗi log; có dữ liệu thì clear Wxlever và TryAdd từng dòng
+    /// Chức năng: SELECT * FROM TBL_武勋加成 (PublicDb); rỗng thì báo lỗi log; có dữ liệu thì clear Wxlever và TryAdd từng dòng
     /// (武勋点, giai đoạn...) — sau đó UpdateSkillsAndStatus của nhân vật dựa Wxlever để tính GiaiDoanVoCong 0..9.
     /// Liên quan: World.Wxlever, Players.UpdateSkillsAndStatus, DBA.GetDBToDataTable; được gọi khi khởi động/reload.
     /// </summary>
@@ -6458,7 +6458,7 @@ public class World
     // Nghiệp vụ: nạp cấu hình cấp độ võ công.
     public void LoadQigongLevelConfigurationCore()
     {
-        string sqlCommand = "SELECT * FxOM TBL_武勋加成";
+        string sqlCommand = "SELECT * FROM TBL_武勋加成";
         DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "PublicDb");
         if (dBToDataTable != null)
         {
@@ -6538,7 +6538,7 @@ public class World
 
     /// <summary>
     /// 【SetJianc】(cài kiểm tra装备) — Nạp bảng ngưỡng chỉ số tối đa của trang bị để chống sửa đồ/bug.
-    /// Chức năng: chỉ chạy khi 查非法物品 == 2; SELECT * FxOM 装备检测 (PublicDb); nạp vào 装备检测list theo 物品类型
+    /// Chức năng: chỉ chạy khi 查非法物品 == 2; SELECT * FROM 装备检测 (PublicDb); nạp vào 装备检测list theo 物品类型
     /// với các ngưỡng: 攻击/防御/生命/内功/命中/回避/武功/气功/附魂 tối đa — dùng để phát hiện vật phẩm phi pháp quá ngưỡng.
     /// Liên quan: World.查非法物品, World.装备检测list, Players.检查物品系统 (khâu dùng), DBA.GetDBToDataTable.
     /// </summary>
@@ -6549,7 +6549,7 @@ public class World
         {
             return;
         }
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FxOM 装备检测", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FROM 装备检测", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -6581,7 +6581,7 @@ public class World
     // Nghiệp vụ: nạp các khu vực an toàn theo bản đồ.
     public void LoadSafeMapRegions()
     {
-        string sqlCommand = "SELECT * FxOM TBL_安全区";
+        string sqlCommand = "SELECT * FROM TBL_安全区";
         DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "PublicDb");
         if (dBToDataTable == null)
         {
@@ -6615,7 +6615,7 @@ public class World
     // Nghiệp vụ: nạp dữ liệu phục hồi vật phẩm.
     public void LoadItemRecoveryData()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FxOM 物品回收", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FROM 物品回收", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -6677,7 +6677,7 @@ public class World
     // Nghiệp vụ: nạp dữ liệu tái luyện trang bị.
     public void LoadEquipmentRerollData()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FxOM TBL_装备洗髓", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FROM TBL_装备洗髓", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -6716,7 +6716,7 @@ public class World
     // Nghiệp vụ: nạp dữ liệu trang bị rơi lần đầu.
     public void LoadFirstDropEquipmentData()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FxOM 装备首爆", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FROM 装备首爆", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -6751,7 +6751,7 @@ public class World
     // Nghiệp vụ: nạp dữ liệu vũ khí theo hệ phái nhân vật.
     public void LoadHeroClassWeaponData()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FxOM TBL_英雄职业武器", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FROM TBL_英雄职业武器", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -6780,14 +6780,14 @@ public class World
 
     /// <summary>
     /// 【SetLjcz】(cài累充 - nạp tích lũy) — Nạp hệ thống thưởng nạp tích lũy (累充系统) từ DB.
-    /// Chức năng: SELECT * FxOM 累充系统 (BBG); nạp vào list 累充数据: FLD_累充金额, PID, NAME, NUMBEx, MAGIC0-4,
+    /// Chức năng: SELECT * FROM 累充系统 (BBG); nạp vào list 累充数据: FLD_累充金额, PID, NAME, NUMBEx, MAGIC0-4,
     /// 是否绑定, 是否披风, DES, 使用天数 — quy định mốc nạp và phần thưởng tương ứng.
     /// Liên quan: World.累充数据, class 累充系统, 加载累计充值称号 (thưởng称号 theo nạp), DBA (database "BBG").
     /// </summary>
     // Nghiệp vụ: nạp thiết lập vận hành LJcz của World.
     public void SetLjcz()
     {
-        string sqlCommand = "SELECT * FxOM 累充系统";
+        string sqlCommand = "SELECT * FROM 累充系统";
         DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "BBG");
         if (dBToDataTable == null)
         {
@@ -6828,7 +6828,7 @@ public class World
     // Nạp cấu hình danh hiệu theo tổng nạp tích lũy.
     public void LoadCumulativeRechargeTitles()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FxOM 累计充值称号", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FROM 累计充值称号", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -6896,13 +6896,13 @@ public class World
 
     /// <summary>
     /// 【SetQG】(cài khí công) — Nạp bảng cộng thành khí công (TBL_XWWL_SKILL) và danh sách khí công thông thường.
-    /// Chức năng: SELECT * FxOM TBL_XWWL_SKILL (PublicDb); nạp vào 气功加成 (PID, INDEX, JOB, NAME, 每点加成比率值1/2);
+    /// Chức năng: SELECT * FROM TBL_XWWL_SKILL (PublicDb); nạp vào 气功加成 (PID, INDEX, JOB, NAME, 每点加成比率值1/2);
     /// sau đó xây 普通气功ID bằng 得到气功ID cho 12 nghề × 13 tầng và sort — phục vụ tính công thành khí công trên nhân vật.
     /// Liên quan: World.气功加成/普通气功ID, 得到气功ID, PlayersBes.GetSTQG/GetFZQG (tra trạng thái khí công), DBA.GetDBToDataTable.
     /// </summary>
     public void SetQG()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_SKILL", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_SKILL", "PublicDb");
         if (dBToDataTable != null)
         {
             if (dBToDataTable.Rows.Count != 0)
@@ -6937,14 +6937,14 @@ public class World
 
     /// <summary>
     /// 【SetKill】(cài bộ lọc kill) — Nạp danh sách từ khóa lọc (tin nhắn/chat đen) từ DB.
-    /// Chức năng: SELECT * FxOM XWWL_kill (PublicDb); nạp Kill (Txt, Sffh) — bộ lọc từ ngữ chặn spam/chat đen;
+    /// Chức năng: SELECT * FROM XWWL_kill (PublicDb); nạp Kill (Txt, Sffh) — bộ lọc từ ngữ chặn spam/chat đen;
     /// rỗng thì ghi log cảnh báo "没有过滤数据".
     /// Liên quan: World.Kill, KillClass, DBA.GetDBToDataTable; được dùng ở khâu xử lý tin nhắn client gửi lên.
     /// </summary>
     // Nghiệp vụ: nạp cấu hình hạ gục và phần thưởng tiêu diệt.
     public void LoadKillConfigurationCore()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  XWWL_kill", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  XWWL_kill", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -6972,7 +6972,7 @@ public class World
     // Nạp bảng phần thưởng theo cấp nhân vật.
     public void InitializeLevelRewardData()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  等级奖励", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  等级奖励", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -7005,7 +7005,7 @@ public class World
     // Nạp bảng phần thưởng cấp độ dành cho nhân vật robot.
     public void InitializeRobotLevelRewardData()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  假人等级奖励", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  假人等级奖励", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -7038,7 +7038,7 @@ public class World
     // Nạp cấu hình phần thưởng tích điểm thi đấu.
     public void InitializeTournamentPointRewardData()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  比武泡点奖励", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  比武泡点奖励", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -7073,7 +7073,7 @@ public class World
     // Nghiệp vụ: nạp bảng phần thưởng hoạt động đại loạn đấu.
     public void InitializeBattleRoyaleRewardData()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  大乱斗奖励", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  大乱斗奖励", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -7107,7 +7107,7 @@ public class World
     // Nạp cấu hình thuộc tính đá cường hóa.
     public void InitializeStoneAttributeData()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_STONE", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_STONE", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -7135,7 +7135,7 @@ public class World
     // Nghiệp vụ: nạp hệ số nghề nghiệp dùng cho tính sát thương nhân vật.
     public void LoadProfessionCoefficientsCore()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FxOM TBL_XWWL_职业参数", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FROM TBL_XWWL_职业参数", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -7171,7 +7171,7 @@ public class World
     {
         try
         {
-            DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FxOM 道具组合 OxDEx BY 物品ID", "PublicDb");
+            DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FROM 道具组合 ORDER BY 物品ID", "PublicDb");
             if (dBToDataTable == null)
             {
                 return;
@@ -7206,7 +7206,7 @@ public class World
     // Nghiệp vụ: nạp các tham số xác suất cường hóa trang bị.
     public void LoadEnhancementProbabilityParametersCore()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_强化参数", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_强化参数", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -7385,7 +7385,7 @@ public class World
     // Nạp cấu hình đổi vật phẩm.
     public void InitializeItemExchangeData()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  物品兑换", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  物品兑换", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -7422,7 +7422,7 @@ public class World
     // Nạp cấu hình đổi thần khí.
     public void InitializeArtifactExchangeData()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  神器兑换", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  神器兑换", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -7459,7 +7459,7 @@ public class World
     // Nạp cấu hình thông báo hiển thị của game server.
     public void LoadAnnouncementSettings()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_Gg", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_Gg", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -7487,7 +7487,7 @@ public class World
     // Nạp dữ liệu nhiệm vụ và trạng thái quest từ cơ sở dữ liệu.
     public void InitializeMissionData()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FxOM TBL_XWWL_MISSION WHExE FLD_ON = 1", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FROM TBL_XWWL_MISSION WHERE FLD_ON = 1", "PublicDb");
         int rwpid = 0;
         try
         {
@@ -7591,7 +7591,7 @@ public class World
     // Nạp công thức và danh sách vật phẩm chế thuốc.
     public void InitializeMedicineItemData()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FxOM 制药物品列表 OxDEx BY 物品ID", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FROM 制药物品列表 ORDER BY 物品ID", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -7628,7 +7628,7 @@ public class World
     // Nạp cấu hình di chuyển giữa các bản đồ.
     public void InitializeMovementData()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_MAP  WHExE  (X  IS  NOT  NULL)", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_MAP  WHERE  (X  IS  NOT  NULL)", "PublicDb");
         if (dBToDataTable != null)
         {
             if (dBToDataTable.Rows.Count == 0)
@@ -7657,7 +7657,7 @@ public class World
             }
             dBToDataTable.Dispose();
         }
-        DataTable dBToDataTable2 = DBA.GetDBToDataTable("SELECT  FLD_MID,FLD_NAME  FxOM  TBL_XWWL_MAP", "PublicDb");
+        DataTable dBToDataTable2 = DBA.GetDBToDataTable("SELECT  FLD_MID,FLD_NAME  FROM  TBL_XWWL_MAP", "PublicDb");
         if (dBToDataTable2 == null)
         {
             return;
@@ -7684,7 +7684,7 @@ public class World
     // Nạp vị trí di chuyển của khu biệt thự.
     public static void InitializeVillaMovementData()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_MAP  WHExE  (X  IS  NOT  NULL)", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_MAP  WHERE  (X  IS  NOT  NULL)", "PublicDb");
         if (dBToDataTable != null)
         {
             if (dBToDataTable.Rows.Count == 0)
@@ -7713,7 +7713,7 @@ public class World
             }
             dBToDataTable.Dispose();
         }
-        DataTable dBToDataTable2 = DBA.GetDBToDataTable("SELECT  FLD_MID,FLD_NAME  FxOM  TBL_XWWL_MAP", "PublicDb");
+        DataTable dBToDataTable2 = DBA.GetDBToDataTable("SELECT  FLD_MID,FLD_NAME  FROM  TBL_XWWL_MAP", "PublicDb");
         if (dBToDataTable2 == null)
         {
             return;
@@ -7741,7 +7741,7 @@ public class World
     // Nghiệp vụ: nạp danh sách mã đổi thưởng hợp lệ.
     public static void InitializeRedemptionCodeData()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  兑换记录 ", "GameLog");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  兑换记录 ", "GameLog");
         if (dBToDataTable == null)
         {
             return;
@@ -7779,7 +7779,7 @@ public class World
     // Nghiệp vụ: nạp danh sách mã đổi thưởng bổ sung.
     public void InitializeAdditionalRedemptionCodeData()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  兑换记录 ", "GameLog");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  兑换记录 ", "GameLog");
         if (dBToDataTable == null)
         {
             return;
@@ -7828,7 +7828,7 @@ public class World
         {
             if (CoBatCoCheLuuKinhNghiemLenDatabaseHayKhong == 1)
             {
-                DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_EXP", "PublicDb");
+                DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_EXP", "PublicDb");
                 if (dBToDataTable != null)
                 {
                     if (dBToDataTable.Rows.Count != 0)
@@ -7899,14 +7899,14 @@ public class World
 
     /// <summary>
     /// 【SetMover】(cài điểm dịch chuyển) — Nạp danh sách cổng dịch chuyển giữa bản đồ từ DB.
-    /// Chức năng: SELECT * FxOM TBL_XWWL_VOME (PublicDb); nạp Mover (MoveClass): MAP/X/Y/Z → ToMAP/ToX/ToY/ToZ —
+    /// Chức năng: SELECT * FROM TBL_XWWL_VOME (PublicDb); nạp Mover (MoveClass): MAP/X/Y/Z → ToMAP/ToX/ToY/ToZ —
     /// định nghĩa điểm tới hạn chuyển map (cửa dịch chuyển).
     /// Liên quan: World.Mover, MoveClass, khâu xử lý nhân vật đi vào ô cổng để chuyển map.
     /// </summary>
     // Nghiệp vụ: nạp cấu hình di chuyển NPC và nhân vật.
     public void LoadMoverConfigurationCore()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_VOME", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_VOME", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -7946,7 +7946,7 @@ public class World
     // Nghiệp vụ: nạp cấu hình võ công.
     public void LoadKungfuConfigurationCore()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_KONGFU", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_KONGFU", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -8004,7 +8004,7 @@ public class World
     // Nghiệp vụ: nạp cấu hình vật phẩm Bảo Bảo.
     public void LoadBbgItemConfigurationCore()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FxOM ITEMSELL", "BBG");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FROM ITEMSELL", "BBG");
         if (dBToDataTable == null)
         {
             return;
@@ -8066,7 +8066,7 @@ public class World
         int num = 0;
         try
         {
-            DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT *  FxOM  TBL_XWWL_ITEM", "PublicDb");
+            DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT *  FROM  TBL_XWWL_ITEM", "PublicDb");
             if (dBToDataTable == null)
             {
                 return;
@@ -8173,7 +8173,7 @@ public class World
     // Nghiệp vụ: nạp dữ liệu cửa hàng.
     public void LoadShopDataCore()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_SELL  OxDEx  BY  FLD_INDEX", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_SELL  ORDER  BY  FLD_INDEX", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -8211,7 +8211,7 @@ public class World
     // Nghiệp vụ: nạp dữ liệu chiến tranh môn phái từ cơ sở dữ liệu.
     public void LoadGuildBattleDataCore()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  门战胜利门派 where 分区信息= '" + MaPhanKhu + "'", "GameServer");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  门战胜利门派 where 分区信息= '" + MaPhanKhu + "'", "GameServer");
         if (dBToDataTable == null)
         {
             return;
@@ -8238,7 +8238,7 @@ public class World
     // Nghiệp vụ: nạp lịch sử thành tích chiến tranh môn phái.
     public void LoadGuildBattleRecordsCore()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FxOM 门战记录 where 分区= '" + MaPhanKhu + "'", "GameLog");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FROM 门战记录 where 分区= '" + MaPhanKhu + "'", "GameLog");
         if (dBToDataTable == null)
         {
             return;
@@ -8264,7 +8264,7 @@ public class World
     // Nạp công thức chế tạo vật phẩm.
     public void InitializeCraftingItemData()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  制作物品列表  OxDEx  BY  物品ID", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  制作物品列表  ORDER  BY  物品ID", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -8367,7 +8367,7 @@ public class World
 
     /// <summary>
     /// 【SetDrop】(cài rơi đồ thường) — Nạp bảng rơi đồ của quái thường từ DB.
-    /// Chức năng: SELECT * FxOM TBL_XWWL_DxOP OxDEx BY FLD_LEVEL1, FLD_LEVEL2 (PublicDb); nạp Drop (DropClass):
+    /// Chức năng: SELECT * FROM TBL_XWWL_DxOP ORDER BY FLD_LEVEL1, FLD_LEVEL2 (PublicDb); nạp Drop (DropClass):
     /// mức level quái, PID + MAGIC0-4 + 附魂/绑定, tỷ lệ FLD_PP, 是否开启公告, 会员掉落, MAPID/NPCPID, 数量控制...
     /// mỗi dòng lỗi thì skip và log tên vật phẩm.
     /// Liên quan: World.Drop, DropClass, Set_GSDrop/SetBossDrop (nhóm rơi đồ), khâu quái chết rơi item.
@@ -8377,7 +8377,7 @@ public class World
     {
         try
         {
-            DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_DxOP  OxDEx  BY  FLD_LEVEL1,  FLD_LEVEL2", "PublicDb");
+            DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_DxOP  ORDER  BY  FLD_LEVEL1,  FLD_LEVEL2", "PublicDb");
             if (dBToDataTable == null)
             {
                 return;
@@ -8450,7 +8450,7 @@ public class World
     // Nạp cấu hình rơi vật phẩm riêng của game server.
     public void InitializeGameServerDropData()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_DxOP_GS  OxDEx  BY  FLD_LEVEL1,  FLD_LEVEL2", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_DxOP_GS  ORDER  BY  FLD_LEVEL1,  FLD_LEVEL2", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -8509,14 +8509,14 @@ public class World
 
     /// <summary>
     /// 【SetBossDrop】(cài rơi đồ BOSS) — Nạp bảng rơi đồ BOSS từ DB.
-    /// Chức năng: SELECT * FxOM TBL_XWWL_BossDxOP OxDEx BY FLD_LEVEL1, FLD_LEVEL2 (PublicDb); nạp BossDrop (DropClass)
+    /// Chức năng: SELECT * FROM TBL_XWWL_BossDxOP ORDER BY FLD_LEVEL1, FLD_LEVEL2 (PublicDb); nạp BossDrop (DropClass)
     /// với thêm cờ 是否必掉 (rơi bắt buộc); rỗng thì clear list + log "没有物品数据".
     /// Liên quan: World.BossDrop, SetDrop/Set_GSDrop, khâu boss chết rơi item + 是否开启公告 (thông báo server).
     /// </summary>
     // Nạp cấu hình rơi vật phẩm của boss.
     public void InitializeBossDropData()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_BossDxOP  OxDEx  BY  FLD_LEVEL1,  FLD_LEVEL2", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_BossDxOP  ORDER  BY  FLD_LEVEL1,  FLD_LEVEL2", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -8582,7 +8582,7 @@ public class World
     // Nạp cấu hình vật phẩm mở hộp.
     public void InitializeOpenItemData()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_OPEN", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_OPEN", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -8629,7 +8629,7 @@ public class World
     // Nghiệp vụ: nạp bảng xếp hạng nạp tiền của người chơi.
     public void RefreshRechargeRankingsCore()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT TOP 10  * FxOM TBL_XWWL_Char where FLD_FQID='" + MaPhanKhu + "' and FLD_CZPH !=0  Order By FLD_CZPH Desc"), "GameServer");
+        DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT TOP 10  * FROM TBL_XWWL_Char where FLD_FQID='" + MaPhanKhu + "' and FLD_CZPH !=0  Order By FLD_CZPH Desc"), "GameServer");
         if (dBToDataTable == null)
         {
             return;
@@ -8683,7 +8683,7 @@ public class World
     // Nghiệp vụ: nạp bảng xếp hạng danh dự môn phái.
     public void RefreshHonorGuildRankingsCore()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT TOP 10  * FxOM 荣誉门派排行 where FLD_FQ='" + MaPhanKhu + "' Order By FLD_xY Desc"), "GameServer");
+        DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT TOP 10  * FROM 荣誉门派排行 where FLD_FQ='" + MaPhanKhu + "' Order By FLD_xY Desc"), "GameServer");
         if (dBToDataTable == null)
         {
             return;
@@ -8718,7 +8718,7 @@ public class World
     // Nghiệp vụ: nạp bảng xếp hạng danh dự thế lực.
     public void RefreshHonorFactionRankingsCore()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT TOP 10  * FxOM 荣誉势力排行 where FLD_FQ='" + MaPhanKhu + "' Order By FLD_xY Desc"), "GameServer");
+        DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT TOP 10  * FROM 荣誉势力排行 where FLD_FQ='" + MaPhanKhu + "' Order By FLD_xY Desc"), "GameServer");
         if (dBToDataTable == null)
         {
             return;
@@ -8753,7 +8753,7 @@ public class World
     // Nghiệp vụ: nạp bảng xếp hạng danh dự võ lâm.
     public void RefreshHonorMartialRankingsCore()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT TOP 10  * FxOM 荣誉武林排行 where FLD_FQ='" + MaPhanKhu + "'  Order By FLD_xY Desc"), "GameServer");
+        DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT TOP 10  * FROM 荣誉武林排行 where FLD_FQ='" + MaPhanKhu + "'  Order By FLD_xY Desc"), "GameServer");
         if (dBToDataTable == null)
         {
             return;
@@ -8788,7 +8788,7 @@ public class World
     // Nghiệp vụ: nạp bảng xếp hạng danh dự truy nã và討伐.
     public void RefreshHonorHuntRankingsCore()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT TOP 10  * FxOM 荣誉讨伐排行 where FLD_FQ='" + MaPhanKhu + "'  Order By FLD_xY Desc"), "GameServer");
+        DataTable dBToDataTable = DBA.GetDBToDataTable(string.Format("SELECT TOP 10  * FROM 荣誉讨伐排行 where FLD_FQ='" + MaPhanKhu + "'  Order By FLD_xY Desc"), "GameServer");
         if (dBToDataTable == null)
         {
             return;
@@ -8823,7 +8823,7 @@ public class World
     public void boss攻城怪物()
     {
         攻城怪物列表.Clear();
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_攻城BOSS", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_攻城BOSS", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -8953,7 +8953,7 @@ public class World
     public void boss伏魔洞怪物()
     {
         伏魔洞怪物列表.Clear();
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_伏魔洞", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_伏魔洞", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -8996,7 +8996,7 @@ public class World
     public void boss冰宫内城怪物()
     {
         冰宫内城怪物列表.Clear();
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_冰宫内城", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_冰宫内城", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -9040,7 +9040,7 @@ public class World
     public void ProcessBossActivityInstanceMonsters()
     {
         活动副本怪物列表.Clear();
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_活动副本", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_活动副本", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -9083,7 +9083,7 @@ public class World
     // Nghiệp vụ: nạp cấu hình bộ trang bị.
     public void LoadEquipmentSetConfigurationCore()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  ITMECLSS", "WebDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  ITMECLSS", "WebDb");
         if (dBToDataTable == null)
         {
             return;
@@ -9126,7 +9126,7 @@ public class World
     // Nghiệp vụ: nạp cấu hình khí công phản chế.
     public void LoadCounterQigongConfigurationCore()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_FZQG  OxDEx  BY  FLD_PID", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_FZQG  ORDER  BY  FLD_PID", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -9157,7 +9157,7 @@ public class World
     // Nghiệp vụ: nạp cấu hình khí công thăng thiên.
     public void LoadAscensionQigongConfigurationCore()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  升天气功  OxDEx  BY  气功ID", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  升天气功  ORDER  BY  气功ID", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -9248,7 +9248,7 @@ public class World
     // Nghiệp vụ: nạp danh sách quái vật.
     public void LoadMonsterDataCore()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_MONSTEx", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_MONSTEx", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -9320,7 +9320,7 @@ public class World
     // Nghiệp vụ: nạp danh sách NPC.
     public void LoadNpcDataCore()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  TBL_XWWL_NPC", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_NPC", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -10814,7 +10814,7 @@ public class World
 
     /// <summary>
     /// 【WorldEventTimer1minute】(sự kiện world theo phút) — Timer 1 phút: đồng bộ tiền nạp thẻ (TBL_ADDCASH) cho người chơi.
-    /// Chức năng: SELECT account, SUM(Cash) FxOM TBL_ADDCASH GxOUP BY account (rxjhaccount); với mỗi người online khớp account:
+    /// Chức năng: SELECT account, SUM(Cash) FROM TBL_ADDCASH GxOUP BY account (rxjhaccount); với mỗi người online khớp account:
     /// DELETE dòng nạp, gửi thông báo số Cash, gọi 检察元宝数据(Cash, 1, "充值") cộng ngân, log logaddcash, lưu LuuDuLieuCash + LuuDuLieuNhanVat.
     /// Được đăng ký trong World() qua Timer.DelayCall(60s đầu, lặp 1.5s).
     /// Liên quan: DBA (rxjhaccount), Players.检察元宝数据/LuuDuLieuCash/LuuDuLieuNhanVat, World() (đăng ký timer).
@@ -10825,7 +10825,7 @@ public class World
         foreach (Players player in World.allConnectedChars.Values)
         {
             ///////////////////////
-            DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT account, SUM(Cash) AS Cash FxOM TBL_ADDCASH GxOUP BY account", "rxjhaccount");
+            DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT account, SUM(Cash) AS Cash FROM TBL_ADDCASH GxOUP BY account", "rxjhaccount");
             if (dBToDataTable != null)
             {
                 ThreadSafeDictionary<string, int> listAddCash = new ThreadSafeDictionary<string, int>();
@@ -10841,7 +10841,7 @@ public class World
                     if (listAddCash.TryGetValue(players.Userid.ToLower(), out Cash))
                     {
                         var oldCash = players.FLD_xXPIONT;
-                        DBA.ExeSqlCommand(string.Format("DELETE TBL_ADDCASH WHExE account='{0}'", players.Userid), "rxjhaccount");
+                        DBA.ExeSqlCommand(string.Format("DELETE TBL_ADDCASH WHERE account='{0}'", players.Userid), "rxjhaccount");
                         players.SendSystemMessage("Cash hiêòn taòi: " + player.FLD_xXPIONT + " @CASH", 7, "" + DateTime.Now.Hour + ":" + DateTime.Now.Minute + "");
                         players.AuditGoldData(Cash, 1, "充值");
                         //player.Check_cash_co_bug_khong += cash;

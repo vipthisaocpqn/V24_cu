@@ -10,7 +10,7 @@ public class 天魔神宫
 {
 	public static void 读取天魔神宫占领数据()
 	{
-		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FxOM 天魔神宫信息  where 分区= '" + World.MaPhanKhu + "'");
+		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT * FROM 天魔神宫信息  where 分区= '" + World.MaPhanKhu + "'");
 		if (dBToDataTable == null)
 		{
 			return;

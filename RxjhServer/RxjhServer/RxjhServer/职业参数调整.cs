@@ -165,7 +165,7 @@ public class 职业参数调整 : Form
 	{
 		JOB++;
 		listView2.Items.Clear();
-		string sqlCommand = string.Format("SELECT * FxOM TBL_XWWL_职业参数 where FLD_职业=" + JOB);
+		string sqlCommand = string.Format("SELECT * FROM TBL_XWWL_职业参数 where FLD_职业=" + JOB);
 		DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "PublicDb");
 		for (int i = 0; i < dBToDataTable.Rows.Count; i++)
 		{
@@ -299,7 +299,7 @@ public class 职业参数调整 : Form
 
 	private int 写数据(int 职业, int 几转, string 物理对怪, string 物理对人, string 技能对怪, string 技能对人)
 	{
-		string sqlCommand = string.Format("UPDATE TBL_XWWL_职业参数 SET 物理对怪伤害='{2}', 物理对人伤害='{3}', 技能对怪伤害='{4}',技能对人伤害='{5}' WHExE FLD_职业={0} AND  FLD_几转={1}", 职业, 几转, 物理对怪, 物理对人, 技能对怪, 技能对人);
+		string sqlCommand = string.Format("UPDATE TBL_XWWL_职业参数 SET 物理对怪伤害='{2}', 物理对人伤害='{3}', 技能对怪伤害='{4}',技能对人伤害='{5}' WHERE FLD_职业={0} AND  FLD_几转={1}", 职业, 几转, 物理对怪, 物理对人, 技能对怪, 技能对人);
 		try
 		{
 			int num = DBA.ExeSqlCommand(sqlCommand, "PublicDb");

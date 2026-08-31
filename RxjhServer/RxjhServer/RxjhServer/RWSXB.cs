@@ -554,7 +554,7 @@ public class xWSXB : Form
 
 	/// <summary>
 	/// 【comboBoxITEMTYPE_SelectedIndexChanged】— Chọn loại vật phẩm → nạp danh sách item theo loại.
-	/// Chức năng: xóa listBoxALLITEM rồi SELECT TBL_XWWL_ITEM WHExE FLD_xESIDE2 = loại đã chọn (PublicDb),
+	/// Chức năng: xóa listBoxALLITEM rồi SELECT TBL_XWWL_ITEM WHERE FLD_xESIDE2 = loại đã chọn (PublicDb),
 	/// thêm cặp (PID, tên) vào danh sách.
 	/// Liên quan: listBoxALLITEM_SelectedIndexChanged (chọn item cụ thể), DBA.GetDBToDataTable.
 	/// </summary>

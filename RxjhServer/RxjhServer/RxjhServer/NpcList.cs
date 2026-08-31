@@ -353,7 +353,7 @@ public class NpcList : Form
 			}
 			if (flag)
 			{
-				if (DBA.ExeSqlCommand(string.Format("UPDATE TBL_XWWL_MONSTEx SET FLD_LEVEL={1},FLD_HP={2},FLD_AT={3},FLD_DF={4},FLD_EXP={5},FLD_AUTO={6},FLD_BOSS={7} WHExE FLD_PID={0}", PID, LEVEL, HP, AT, DF, EXP, AUTO, BOSS), "PublicDb") != -1)
+				if (DBA.ExeSqlCommand(string.Format("UPDATE TBL_XWWL_MONSTEx SET FLD_LEVEL={1},FLD_HP={2},FLD_AT={3},FLD_DF={4},FLD_EXP={5},FLD_AUTO={6},FLD_BOSS={7} WHERE FLD_PID={0}", PID, LEVEL, HP, AT, DF, EXP, AUTO, BOSS), "PublicDb") != -1)
 				{
 					int num = (int)MessageBox.Show("更新成功");
 				}

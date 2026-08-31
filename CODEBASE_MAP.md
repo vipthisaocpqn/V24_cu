@@ -1437,3 +1437,9 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - `Form1.InitializeComponent()` required `xxjhServer.Form1.resources`; the project previously emitted a mismatched logical resource name and GS exited before listener startup.
 - Project-only fix aligned the root namespace and `Form1.resx` logical name, while removing the unsupported net461 preserialized resource package configuration.
 - Verified x86 Debug rebuild and process smoke test; packet dispatch and protocol constants were unchanged.
+
+# Runtime audit 2026-08-31: GS SQL keyword restoration
+
+- Restored 367 corrupted SQL keyword tokens across 28 GS source files: `FxOM` -> `FROM`, `WHExE` -> `WHERE`, `OxDEx` -> `ORDER`.
+- Preserved all SQL identifiers, table/column names, predicates, parameters and database behavior; no schema or C# API rename was introduced.
+- The correction removed the `Form1_Load` data-layer syntax failure observed while loading drop, open-box, item-set and shop data.

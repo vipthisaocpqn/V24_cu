@@ -16,8 +16,8 @@ internal class xxjhWebShopMenu : ICustomMenu
 
 	internal static ICustomMenu GetCustomMenus(string connectionString)
 	{
-		string cmdText = "SELECT MainMenuName, MainMenuID FxOM xXJH_WEB_SHOP_MAIN_MENU";
-		string cmdText2 = "SELECT SubMenuID, SubMenuName, MainMenuID FxOM xXJH_WEB_SHOP_SUB_MENU";
+		string cmdText = "SELECT MainMenuName, MainMenuID FROM xXJH_WEB_SHOP_MAIN_MENU";
+		string cmdText2 = "SELECT SubMenuID, SubMenuName, MainMenuID FROM xXJH_WEB_SHOP_SUB_MENU";
 		xxjhWebShopMenu rxjhWebShopMenu = new xxjhWebShopMenu();
 		using (SqlConnection sqlConnection = new SqlConnection(connectionString))
 		{

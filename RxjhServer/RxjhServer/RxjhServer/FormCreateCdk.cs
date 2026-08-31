@@ -104,7 +104,7 @@ public class FormCreateCdk : Form
 		try
 		{
 			listView1.Items.Clear();
-			string text = "SELECT * FxOM 兑换记录 WHExE 是否使用=0 AND 说明='动态称号' AND 分区='" + World.MaPhanKhu + "'";
+			string text = "SELECT * FROM 兑换记录 WHERE 是否使用=0 AND 说明='动态称号' AND 分区='" + World.MaPhanKhu + "'";
 			text += "  order by 是否使用,时间 desc";
 			DataTable dBToDataTable = DBA.GetDBToDataTable(text, "GameLog");
 			if (dBToDataTable != null && dBToDataTable.Rows.Count > 0)
@@ -213,7 +213,7 @@ public class FormCreateCdk : Form
 	{
 		try
 		{
-			string sqlCommand = "SELECT [ID],[FLD_CDK] FxOM 兑换记录 WHExE 是否使用=0 AND 说明='动态称号'";
+			string sqlCommand = "SELECT [ID],[FLD_CDK] FROM 兑换记录 WHERE 是否使用=0 AND 说明='动态称号'";
 			DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "GameLog");
 			Dictionary<int, List<string>> dictionary = new Dictionary<int, List<string>>();
 			if (dBToDataTable != null && dBToDataTable.Rows.Count > 0)
@@ -289,7 +289,7 @@ public class FormCreateCdk : Form
 		try
 		{
 			listView2.Items.Clear();
-			string text = "SELECT * FxOM 兑换记录 WHExE 1=1";
+			string text = "SELECT * FROM 兑换记录 WHERE 1=1";
 			if (cbbUsed.SelectedIndex != 0)
 			{
 				text += $"AND 是否使用={cbbUsed.SelectedIndex - 1}";

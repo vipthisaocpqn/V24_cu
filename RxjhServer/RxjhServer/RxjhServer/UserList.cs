@@ -959,7 +959,7 @@ public class UserList : Form
 
 	private void 封号(string id, int hour)
 	{
-		DBA.ExeSqlCommand(string.Format("UPDATE TBL_ACCOUNT SET FLD_ZT={1} WHExE FLD_ID='{0}'", id, hour), "rxjhaccount");
+		DBA.ExeSqlCommand(string.Format("UPDATE TBL_ACCOUNT SET FLD_ZT={1} WHERE FLD_ID='{0}'", id, hour), "rxjhaccount");
 		World.FindPlayerByUserId(id)?.Client.Dispose();
 	}
 }

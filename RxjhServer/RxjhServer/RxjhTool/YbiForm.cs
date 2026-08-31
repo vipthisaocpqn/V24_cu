@@ -1373,7 +1373,7 @@ public class YbiForm : Form
 				int num3 = 0;
 				int num4 = 0;
 				int num5 = 0;
-				DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  * FxOM TBL_XWWL_ITEM  WHExE  FLD_PID = " + value.FLD_PID, "PublicDb");
+				DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  * FROM TBL_XWWL_ITEM  WHERE  FLD_PID = " + value.FLD_PID, "PublicDb");
 				if (dBToDataTable != null)
 				{
 					if (dBToDataTable.Rows.Count == 0)

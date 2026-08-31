@@ -80,7 +80,7 @@ public class 强化参数调整 : Form
 	public void 刷新()
 	{
 		listView2.Items.Clear();
-		string sqlCommand = "SELECT * FxOM TBL_XWWL_强化参数";
+		string sqlCommand = "SELECT * FROM TBL_XWWL_强化参数";
 		DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "PublicDb");
 		for (int i = 0; i < dBToDataTable.Rows.Count; i++)
 		{
@@ -137,7 +137,7 @@ public class 强化参数调整 : Form
 
 	private int 写数据(int 强化, string 首饰, string 火属性, string 水晶符, string 刀剑笑, string 至尊符, string 灵宠强化, string 披风强化)
 	{
-		string sqlCommand = string.Format("UPDATE TBL_XWWL_强化参数 SET  FLD_首饰加工='{1}', FLD_属性阶段='{2}', FLD_水晶属性阶段='{3}', FLD_NPC强化='{4}',FLD_至尊符强化='{5}',FLD_灵宠强化='{6}',FLD_披风强化='{7}' WHExE FLD_强化数={0} ", 强化, 首饰, 火属性, 水晶符, 刀剑笑, 至尊符, 灵宠强化, 披风强化);
+		string sqlCommand = string.Format("UPDATE TBL_XWWL_强化参数 SET  FLD_首饰加工='{1}', FLD_属性阶段='{2}', FLD_水晶属性阶段='{3}', FLD_NPC强化='{4}',FLD_至尊符强化='{5}',FLD_灵宠强化='{6}',FLD_披风强化='{7}' WHERE FLD_强化数={0} ", 强化, 首饰, 火属性, 水晶符, 刀剑笑, 至尊符, 灵宠强化, 披风强化);
 		try
 		{
 			int num = DBA.ExeSqlCommand(sqlCommand, "PublicDb");

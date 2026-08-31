@@ -4328,8 +4328,8 @@ namespace ToolGM
             Players players = World.FindPlayerByName(HKplayer.UserName);
             if (players.Client != null || players.CheDoOfflineAutoDanhQuai == 1)
             {
-                DBA.ExeSqlCommand(string.Format("UPDATE TBL_ACCOUNT SET FLD_ZT=9999999 WHExE FLD_ID='{0}'", players.Userid), "rxjhaccount");
-                DBA.ExeSqlCommand(string.Format("UPDATE TBL_KyGuiVatPham SET FLD_STATUS=1 WHExE FLD_ID='{0}'", players.Userid), "GameServer");
+                DBA.ExeSqlCommand(string.Format("UPDATE TBL_ACCOUNT SET FLD_ZT=9999999 WHERE FLD_ID='{0}'", players.Userid), "rxjhaccount");
+                DBA.ExeSqlCommand(string.Format("UPDATE TBL_KyGuiVatPham SET FLD_STATUS=1 WHERE FLD_ID='{0}'", players.Userid), "GameServer");
                 players.Client.Dispose();
                 if (players.CheDoOfflineAutoDanhQuai == 1)
                 {

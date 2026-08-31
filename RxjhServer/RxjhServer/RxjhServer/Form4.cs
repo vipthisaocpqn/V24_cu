@@ -233,13 +233,13 @@ public class Form4 : Form
 				tishi.Text = "当前玩家在线无法更改,请离线后在更改";
 				return;
 			}
-			string sqlCommand = "SELECT * FxOM TBL_XWWL_GuildMember WHExE FLD_NAME ='" + textBox1.Text + "'";
+			string sqlCommand = "SELECT * FROM TBL_XWWL_GuildMember WHERE FLD_NAME ='" + textBox1.Text + "'";
 			DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand);
-			string sqlCommand2 = "SELECT * FxOM TBL_XWWL_Guild WHExE G_Master ='" + textBox1.Text + "'";
+			string sqlCommand2 = "SELECT * FROM TBL_XWWL_Guild WHERE G_Master ='" + textBox1.Text + "'";
 			DataTable dBToDataTable2 = DBA.GetDBToDataTable(sqlCommand2);
 			if (dBToDataTable.Rows.Count <= 0 && dBToDataTable2.Rows.Count <= 0)
 			{
-				string sqlCommand3 = "UPDATE TBL_XWWL_Char SET FLD_NAME = @sTemp WHExE FLD_ID = @Userid AND FLD_NAME = @Username";
+				string sqlCommand3 = "UPDATE TBL_XWWL_Char SET FLD_NAME = @sTemp WHERE FLD_ID = @Userid AND FLD_NAME = @Username";
 				SqlParameter[] prams = new SqlParameter[3]
 				{
 					SqlDBA.MakeInParam("@Userid", SqlDbType.VarChar, 30, textBox3.Text),
@@ -247,7 +247,7 @@ public class Form4 : Form
 					SqlDBA.MakeInParam("@sTemp", SqlDbType.VarChar, 30, textBox2.Text)
 				};
 				DBA.ExeSqlCommand(sqlCommand3, prams);
-				sqlCommand3 = "UPDATE TBL_XWWL_Warehouse SET FLD_NAME = @sTemp WHExE FLD_ID = @Userid AND FLD_NAME = @Username";
+				sqlCommand3 = "UPDATE TBL_XWWL_Warehouse SET FLD_NAME = @sTemp WHERE FLD_ID = @Userid AND FLD_NAME = @Username";
 				SqlParameter[] prams2 = new SqlParameter[3]
 				{
 					SqlDBA.MakeInParam("@Userid", SqlDbType.VarChar, 30, textBox3.Text),

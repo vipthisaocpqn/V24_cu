@@ -150,7 +150,7 @@ public class 石头属性调整 : Form
 	public void 刷新()
 	{
 		listView2.Items.Clear();
-		string sqlCommand = "SELECT * FxOM TBL_XWWL_STONE";
+		string sqlCommand = "SELECT * FROM TBL_XWWL_STONE";
 		DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "PublicDb");
 		for (int i = 0; i < dBToDataTable.Rows.Count; i++)
 		{
@@ -194,7 +194,7 @@ public class 石头属性调整 : Form
 
 	private int 写数据(int type, int value, int 增减)
 	{
-		string sqlCommand = $"UPDATE TBL_XWWL_STONE SET FLD_增减={增减} WHExE FLD_TYPE={type} and FLD_VALUE={value}";
+		string sqlCommand = $"UPDATE TBL_XWWL_STONE SET FLD_增减={增减} WHERE FLD_TYPE={type} and FLD_VALUE={value}";
 		try
 		{
 			int num = DBA.ExeSqlCommand(sqlCommand, "PublicDb");
@@ -213,7 +213,7 @@ public class 石头属性调整 : Form
 
 	private void button2_Click(object sender, EventArgs e)
 	{
-		string sqlCommand = $"SELECT FLD_VALUE FxOM TBL_XWWL_STONE where FLD_VALUE={int.Parse(textBox2.Text)}";
+		string sqlCommand = $"SELECT FLD_VALUE FROM TBL_XWWL_STONE where FLD_VALUE={int.Parse(textBox2.Text)}";
 		DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "PublicDb");
 		if (dBToDataTable.Rows.Count > 0)
 		{

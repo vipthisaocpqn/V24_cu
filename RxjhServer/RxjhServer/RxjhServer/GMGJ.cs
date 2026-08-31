@@ -3167,7 +3167,7 @@ public class GMGJ : Form
 
 	/// <summary>
 	/// 【button4_Click】— Tra ngân (FLD_xXPIONT) của tài khoản theo textBox3 từ TBL_ACCOUNT (rxjhaccount).
-	/// Chức năng: SELECT FLD_xXPIONT WHExE FLD_ID = account; hiển thị số ngân hoặc báo "账号错误".
+	/// Chức năng: SELECT FLD_xXPIONT WHERE FLD_ID = account; hiển thị số ngân hoặc báo "账号错误".
 	/// Liên quan: button35_Click (tra积分), button_1_Click (đổi trạng thái tài khoản).
 	/// </summary>
 	private void button4_Click(object sender, EventArgs e)
@@ -3177,7 +3177,7 @@ public class GMGJ : Form
 			tishi.Text = "请输入玩家账号";
 			return;
 		}
-		string sqlCommand = "select FLD_xXPIONT FxOM [TBL_ACCOUNT] where FLD_ID = '" + textBox3.Text + "'";
+		string sqlCommand = "select FLD_xXPIONT FROM [TBL_ACCOUNT] where FLD_ID = '" + textBox3.Text + "'";
 		DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "rxjhaccount");
 		if (dBToDataTable.Rows.Count >= 1)
 		{
@@ -3200,7 +3200,7 @@ public class GMGJ : Form
 			tishi.Text = "请输入玩家账号";
 			return;
 		}
-		string sqlCommand = "select FLD_JF FxOM [TBL_ACCOUNT] where FLD_ID = '" + textBox3.Text + "'";
+		string sqlCommand = "select FLD_JF FROM [TBL_ACCOUNT] where FLD_ID = '" + textBox3.Text + "'";
 		DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "rxjhaccount");
 		if (dBToDataTable.Rows.Count >= 1)
 		{
@@ -3231,16 +3231,16 @@ public class GMGJ : Form
 			tishi.Text = "当前玩家在线,请离线后在更改";
 			return;
 		}
-		string sqlCommand = "SELECT * FxOM TBL_XWWL_GuildMember WHExE name ='" + textBox1.Text + "'";
+		string sqlCommand = "SELECT * FROM TBL_XWWL_GuildMember WHERE name ='" + textBox1.Text + "'";
 		DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand);
-		string sqlCommand2 = "SELECT * FxOM TBL_XWWL_Guild WHExE G_Master ='" + textBox1.Text + "'";
+		string sqlCommand2 = "SELECT * FROM TBL_XWWL_Guild WHERE G_Master ='" + textBox1.Text + "'";
 		DataTable dBToDataTable2 = DBA.GetDBToDataTable(sqlCommand2);
 		if (dBToDataTable.Rows.Count > 0 || dBToDataTable2.Rows.Count > 0)
 		{
 			tishi.Text = "请通知玩家退出门派后在更名";
 			return;
 		}
-		string sqlCommand3 = "UPDATE TBL_XWWL_Char SET FLD_NAME = @sTemp WHExE FLD_ID = @Userid AND FLD_NAME = @Username";
+		string sqlCommand3 = "UPDATE TBL_XWWL_Char SET FLD_NAME = @sTemp WHERE FLD_ID = @Userid AND FLD_NAME = @Username";
 		SqlParameter[] prams = new SqlParameter[3]
 		{
 			SqlDBA.MakeInParam("@Userid", SqlDbType.VarChar, 30, textBox3.Text),
@@ -3248,7 +3248,7 @@ public class GMGJ : Form
 			SqlDBA.MakeInParam("@sTemp", SqlDbType.VarChar, 30, textBox7.Text)
 		};
 		DBA.ExeSqlCommand(sqlCommand3, prams);
-		sqlCommand3 = "UPDATE TBL_XWWL_Warehouse SET FLD_NAME = @sTemp WHExE FLD_ID = @Userid AND FLD_NAME = @Username";
+		sqlCommand3 = "UPDATE TBL_XWWL_Warehouse SET FLD_NAME = @sTemp WHERE FLD_ID = @Userid AND FLD_NAME = @Username";
 		SqlParameter[] prams2 = new SqlParameter[3]
 		{
 			SqlDBA.MakeInParam("@Userid", SqlDbType.VarChar, 30, textBox3.Text),
@@ -3267,7 +3267,7 @@ public class GMGJ : Form
 	}
 
 	/// <summary>
-	/// 【button7_Click】— Liệt kê các nhân vật của tài khoản (TBL_XWWL_Char WHExE fld_id = textBox3) vào listBox2.
+	/// 【button7_Click】— Liệt kê các nhân vật của tài khoản (TBL_XWWL_Char WHERE fld_id = textBox3) vào listBox2.
 	/// Liên quan: button11_Click, listBox2_Click.
 	/// </summary>
 	private void button7_Click(object sender, EventArgs e)
@@ -3298,7 +3298,7 @@ public class GMGJ : Form
 
 	/// <summary>
 	/// 【button_3_Click】— Đặt quyền GM (FLD_J9) cho nhân vật OFFLINE theo textBox_9.
-	/// Chức năng: từ chối nếu online; UPDATE TBL_XWWL_Char SET FLD_J9 = giá trị WHExE FLD_NAME = tên (GameServer).
+	/// Chức năng: từ chối nếu online; UPDATE TBL_XWWL_Char SET FLD_J9 = giá trị WHERE FLD_NAME = tên (GameServer).
 	/// Liên quan: button_1_Click (đổi trạng thái tài khoản), DBA (GameServer).
 	/// </summary>
 	private void button_3_Click(object sender, EventArgs e)
@@ -3316,14 +3316,14 @@ public class GMGJ : Form
 		}
 		string arg = textBox1.Text;
 		string arg2 = textBox_9.Text;
-		string sqlCommand = string.Format("UPDATE TBL_XWWL_Char SET FLD_J9 = '{1}' WHExE FLD_NAME = '{0}'", arg, arg2);
+		string sqlCommand = string.Format("UPDATE TBL_XWWL_Char SET FLD_J9 = '{1}' WHERE FLD_NAME = '{0}'", arg, arg2);
 		DBA.GetDBToDataTable(sqlCommand, "GameServer");
 		tishi.Text = "设置GM权限成功";
 	}
 
 	/// <summary>
 	/// 【button_1_Click】— Đổi trạng thái tài khoản (FLD_ZT) theo textBox_4 (khóa/mở tài khoản OFFLINE).
-	/// Chức năng: từ chối nếu nhân vật online; UPDATE TBL_ACCOUNT SET FLD_ZT = giá trị WHExE FLD_ID = tài khoản (rxjhaccount).
+	/// Chức năng: từ chối nếu nhân vật online; UPDATE TBL_ACCOUNT SET FLD_ZT = giá trị WHERE FLD_ID = tài khoản (rxjhaccount).
 	/// Liên quan: button_3_Click, 封号 (khóa trong game).
 	/// </summary>
 	private void button_1_Click(object sender, EventArgs e)
@@ -3341,7 +3341,7 @@ public class GMGJ : Form
 		}
 		string arg = textBox3.Text;
 		string arg2 = textBox_4.Text;
-		string sqlCommand = string.Format("UPDATE TBL_ACCOUNT SET FLD_ZT = '{1}' WHExE FLD_ID = '{0}'", arg, arg2);
+		string sqlCommand = string.Format("UPDATE TBL_ACCOUNT SET FLD_ZT = '{1}' WHERE FLD_ID = '{0}'", arg, arg2);
 		DBA.GetDBToDataTable(sqlCommand, "rxjhaccount");
 		tishi.Text = "修改成功!";
 	}
@@ -3482,7 +3482,7 @@ public class GMGJ : Form
 		mb.Items.Clear();
 		comboBox12.Items.Clear();
 		textBox16.Clear();
-		string sqlCommand = ((!(text3 == "")) ? ("select * from TBL_XWWL_ITEM  WHExE FLD_NAME LIKE'%" + text3 + "%' or FLD_PID LIKE'%" + text3 + "%'") : ((text2 == "全部") ? "select * from TBL_XWWL_ITEM " : ((!(text2 == "宝珠装备")) ? ("select * from TBL_XWWL_ITEM where FLD_xESIDE2='" + text + "'") : "select * from TBL_XWWL_ITEM where FLD_xESIDE2 >= 32 and  FLD_xESIDE2  <= 36")));
+		string sqlCommand = ((!(text3 == "")) ? ("select * from TBL_XWWL_ITEM  WHERE FLD_NAME LIKE'%" + text3 + "%' or FLD_PID LIKE'%" + text3 + "%'") : ((text2 == "全部") ? "select * from TBL_XWWL_ITEM " : ((!(text2 == "宝珠装备")) ? ("select * from TBL_XWWL_ITEM where FLD_xESIDE2='" + text + "'") : "select * from TBL_XWWL_ITEM where FLD_xESIDE2 >= 32 and  FLD_xESIDE2  <= 36")));
 		DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "PublicDb");
 		for (int i = 0; i < dBToDataTable.Rows.Count; i++)
 		{

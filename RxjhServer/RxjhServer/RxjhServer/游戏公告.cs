@@ -85,7 +85,7 @@ public class 游戏公告 : Form
 			MessageBox.Show("请选择要删除的公告");
 			return;
 		}
-		string sqlCommand = "DELETE TBL_XWWL_GG WHExE TXT='" + textBox_1.Text + "'";
+		string sqlCommand = "DELETE TBL_XWWL_GG WHERE TXT='" + textBox_1.Text + "'";
 		DBA.ExeSqlCommand(sqlCommand, "PublicDb");
 		method_0();
 		Form1.WriteLine(55, "删除数据库公告");
