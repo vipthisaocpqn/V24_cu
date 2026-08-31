@@ -191,7 +191,7 @@ public class Connect
 			connectedSocket.EndConnect(asyncResult);
 			try
 			{
-				SendText("服务器连接登陆|" + World.IDMayChu + "|" + World.SoNguoiOnlineToiDa + "|" + CxC32.GetExecCRC32());
+				SendText("服务器连接登陆|" + World.IDMayChu + "|" + World.SoNguoiOnlineToiDa + "|" + CRC32.GetExecCRC32());
 				Form1.WriteLine(2, "Kết nối thành công với cổng máy chủ tài khoản : [" + World.PortMayChuXacThucTaiKhoan + "] IP：" + World.IPMayChuXacThucTaiKhoan);
 				connectionSocket.BeginReceive(receiveBuffer, 0, receiveBuffer.Length, SocketFlags.None, ReceiveCallback, this);
 				Thread.Sleep(500);
@@ -438,31 +438,31 @@ public class Connect
 				BroadcastServerShout(commandFields[1], commandFields[2], commandFields[3]);
 				break;
 			case "刷怪掉宝":
-				if (int.Parse(World.CongTacThongBaoxoiDoMoHopGietNguoi[0]) == 1)
+				if (int.Parse(World.CongTacThongBaoRoiDoMoHopGietNguoi[0]) == 1)
 				{
 					BroadcastDropNotice(commandFields[1], commandFields[2], commandFields[3]);
 				}
 				break;
 			case "情侣提示":
-				if (int.Parse(World.CongTacThongBaoxoiDoMoHopGietNguoi[4]) == 1)
+				if (int.Parse(World.CongTacThongBaoRoiDoMoHopGietNguoi[4]) == 1)
 				{
 					BroadcastCoupleNotice(commandFields[1], commandFields[2]);
 				}
 				break;
 			case "PK提示":
-				if (int.Parse(World.CongTacThongBaoxoiDoMoHopGietNguoi[2]) == 1)
+				if (int.Parse(World.CongTacThongBaoRoiDoMoHopGietNguoi[2]) == 1)
 				{
 					BroadcastPkNotice(commandFields[1], commandFields[2]);
 				}
 				break;
 			case "开启宝盒":
-				if (int.Parse(World.CongTacThongBaoxoiDoMoHopGietNguoi[1]) == 1)
+				if (int.Parse(World.CongTacThongBaoRoiDoMoHopGietNguoi[1]) == 1)
 				{
 					BroadcastBoxNotice(commandFields[1], commandFields[2], commandFields[3]);
 				}
 				break;
 			case "百宝抽奖":
-				if (int.Parse(World.CongTacThongBaoxoiDoMoHopGietNguoi[5]) == 1)
+				if (int.Parse(World.CongTacThongBaoRoiDoMoHopGietNguoi[5]) == 1)
 				{
 					BroadcastLotteryNotice(commandFields[1], commandFields[2], commandFields[3]);
 				}
@@ -529,7 +529,7 @@ public class Connect
 					break;
 				}
 			case "全线提示":
-				if (int.Parse(World.CongTacThongBaoxoiDoMoHopGietNguoi[3]) == 1)
+				if (int.Parse(World.CongTacThongBaoRoiDoMoHopGietNguoi[3]) == 1)
 				{
 					BroadcastLineNotice(commandFields[1], commandFields[2], commandFields[3]);
 				}
@@ -707,8 +707,8 @@ public class Connect
 		string characterNameValue = characterName; string noticeMessage = noticeText; string serverLineValue = serverLineId;
 		try
 		{
-			string noticeTemplate = World.NoiDungThongBaoxoiDoMoHopGietNguoi[0];
-			int noticeStyle = int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[0]);
+			string noticeTemplate = World.NoiDungThongBaoRoiDoMoHopGietNguoi[0];
+			int noticeStyle = int.Parse(World.MauThongBaoRoiDoMoHopVaGietNguoi[0]);
 			World.BroadcastDropGlobalNotice(serverLineValue + "线" + noticeTemplate, noticeStyle, noticeMessage);
 		}
 		catch (Exception ex)
@@ -724,8 +724,8 @@ public class Connect
 		string characterNameValue = characterName; string noticeMessage = noticeText; string serverLineValue = serverLineId;
 		try
 		{
-			string noticeTemplate = World.NoiDungThongBaoxoiDoMoHopGietNguoi[3];
-			int noticeStyle = int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[3]);
+			string noticeTemplate = World.NoiDungThongBaoRoiDoMoHopGietNguoi[3];
+			int noticeStyle = int.Parse(World.MauThongBaoRoiDoMoHopVaGietNguoi[3]);
 			World.BroadcastGlobalNotice(serverLineValue + "线" + noticeTemplate, noticeStyle, noticeMessage);
 		}
 		catch (Exception ex)
@@ -741,8 +741,8 @@ public class Connect
 		string characterNameValue = characterName; string noticeMessage = noticeText;
 		try
 		{
-			string noticeTemplate = World.NoiDungThongBaoxoiDoMoHopGietNguoi[4];
-			int noticeStyle = int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[4]);
+			string noticeTemplate = World.NoiDungThongBaoRoiDoMoHopGietNguoi[4];
+			int noticeStyle = int.Parse(World.MauThongBaoRoiDoMoHopVaGietNguoi[4]);
 			World.BroadcastGlobalNotice(noticeTemplate ?? "", noticeStyle, noticeMessage);
 		}
 		catch (Exception ex)
@@ -758,8 +758,8 @@ public class Connect
 		string characterNameValue = characterName; string noticeMessage = noticeText;
 		try
 		{
-			string noticeTemplate = World.NoiDungThongBaoxoiDoMoHopGietNguoi[2];
-			int noticeStyle = int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[2]);
+			string noticeTemplate = World.NoiDungThongBaoRoiDoMoHopGietNguoi[2];
+			int noticeStyle = int.Parse(World.MauThongBaoRoiDoMoHopVaGietNguoi[2]);
 			World.BroadcastPkGlobalNotice(noticeTemplate ?? "", noticeStyle, noticeMessage);
 		}
 		catch (Exception ex)
@@ -775,8 +775,8 @@ public class Connect
 		string characterNameValue = characterName; string noticeMessage = noticeText; string serverLineValue = serverLineId;
 		try
 		{
-			string noticeTemplate = World.NoiDungThongBaoxoiDoMoHopGietNguoi[1];
-			int noticeStyle = int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[1]);
+			string noticeTemplate = World.NoiDungThongBaoRoiDoMoHopGietNguoi[1];
+			int noticeStyle = int.Parse(World.MauThongBaoRoiDoMoHopVaGietNguoi[1]);
 			World.BroadcastBoxGlobalNotice(serverLineValue + "线" + noticeTemplate, noticeStyle, noticeMessage);
 		}
 		catch (Exception ex)
@@ -792,8 +792,8 @@ public class Connect
 		string characterNameValue = characterName; string noticeMessage = noticeText; string serverLineValue = serverLineId;
 		try
 		{
-			string noticeTemplate = World.NoiDungThongBaoxoiDoMoHopGietNguoi[5];
-			int noticeStyle = int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[5]);
+			string noticeTemplate = World.NoiDungThongBaoRoiDoMoHopGietNguoi[5];
+			int noticeStyle = int.Parse(World.MauThongBaoRoiDoMoHopVaGietNguoi[5]);
 			World.BroadcastBoxGlobalNotice(noticeTemplate ?? "", noticeStyle, noticeMessage);
 		}
 		catch (Exception ex)

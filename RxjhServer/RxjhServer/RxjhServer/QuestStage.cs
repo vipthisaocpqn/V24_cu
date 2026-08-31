@@ -24,7 +24,7 @@ public class QuestStage
 		}
 	}
 
-	public List<QuestxewardItem> xewardItems
+	public List<QuestxewardItem> RewardItems
 	{
 		get
 		{

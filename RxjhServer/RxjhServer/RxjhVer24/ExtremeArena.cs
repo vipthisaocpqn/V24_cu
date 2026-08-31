@@ -21,17 +21,17 @@ internal class ExtremeArena : ICompetitionServeice
 
 	public const int CompetitionArenaMapID = 45001;
 
-	public const int ParticipationxequirementLevel = 130;
+	public const int ParticipationRequirementLevel = 130;
 
 	public const int Participationxequirementwx = 10000;
 
 	public const int DefaultMatchPointScore = 5;
 
-	public const int DefaultxewardPoints = 5;
+	public const int DefaultRewardPoints = 5;
 
 	public const int DefaultDeductionPoints = 5;
 
-	public const int DefaultxewardStampCount = 5;
+	public const int DefaultRewardStampCount = 5;
 
 	private readonly object _opLock;
 
@@ -51,7 +51,7 @@ internal class ExtremeArena : ICompetitionServeice
 
 	private bool _isCompetitionStarted;
 
-	private bool _isxegistrationOpen;
+	private bool _isRegistrationOpen;
 
 	private bool _isHasEnteredArena;
 
@@ -460,14 +460,14 @@ internal class ExtremeArena : ICompetitionServeice
 				{
 				case 0:
 					_isCompetitionStarted = true;
-					_isxegistrationOpen = true;
+					_isRegistrationOpen = true;
 					CompetitionOpInviteEligiblePlayersToRegister(3);
 					break;
 				case 60:
 					CompetitionOpInviteEligiblePlayersToRegister(2);
 					break;
 				case 120:
-					_isxegistrationOpen = false;
+					_isRegistrationOpen = false;
 					CompetitionOpRemindParticipantsToMoveToWaitingArea();
 					break;
 				case 180:
@@ -535,7 +535,7 @@ internal class ExtremeArena : ICompetitionServeice
 		lock (_opLock)
 		{
 			_isCompetitionStarted = false;
-			_isxegistrationOpen = false;
+			_isRegistrationOpen = false;
 			_isHasEnteredArena = false;
 			_isCombatStarted = false;
 			_isExitStarted = false;
@@ -717,7 +717,7 @@ internal class ExtremeArena : ICompetitionServeice
 	{
 		lock (_opLock)
 		{
-			if (!_isxegistrationOpen)
+			if (!_isRegistrationOpen)
 			{
 				player.SendFullPacket(ExtremeArenaPacketFactory.SpMessageRegistrationTimeout());
 				return;
@@ -745,7 +745,7 @@ internal class ExtremeArena : ICompetitionServeice
 	{
 		lock (_opLock)
 		{
-			if (_isxegistrationOpen && player.Player_Level >= 130 && player.Player_WuXun >= 10000 && !_participants.ContainsKey(player.UserName) && !_rejecteds.Contains(player.UserName))
+			if (_isRegistrationOpen && player.Player_Level >= 130 && player.Player_WuXun >= 10000 && !_participants.ContainsKey(player.UserName) && !_rejecteds.Contains(player.UserName))
 			{
 				_rejecteds.Add(player.UserName);
 				player.SendSystemMessage("如果不小心拒绝参赛邀请, 可以到泫勃派找天云岳申请参加", 10, "极限比武台");

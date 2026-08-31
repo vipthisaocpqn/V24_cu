@@ -621,7 +621,7 @@ public class BigInteger
 		return bi1 == bi2 || bi1 < bi2;
 	}
 
-	private static void multiByteDivide(BigInteger bi1, BigInteger bi2, BigInteger outQuotient, BigInteger outxemainder)
+	private static void multiByteDivide(BigInteger bi1, BigInteger bi2, BigInteger outQuotient, BigInteger outRemainder)
 	{
 		uint[] array = new uint[70];
 		int num = bi1.dataLength + 1;
@@ -706,47 +706,47 @@ public class BigInteger
 		{
 			outQuotient.dataLength = 1;
 		}
-		outxemainder.dataLength = shiftRight(array2, num4);
-		for (l = 0; l < outxemainder.dataLength; l++)
+		outRemainder.dataLength = shiftRight(array2, num4);
+		for (l = 0; l < outRemainder.dataLength; l++)
 		{
-			outxemainder.data[l] = array2[l];
+			outRemainder.data[l] = array2[l];
 		}
 		for (; l < 70; l++)
 		{
-			outxemainder.data[l] = 0u;
+			outRemainder.data[l] = 0u;
 		}
 	}
 
-	private static void singleByteDivide(BigInteger bi1, BigInteger bi2, BigInteger outQuotient, BigInteger outxemainder)
+	private static void singleByteDivide(BigInteger bi1, BigInteger bi2, BigInteger outQuotient, BigInteger outRemainder)
 	{
 		uint[] array = new uint[70];
 		int num = 0;
 		for (int i = 0; i < 70; i++)
 		{
-			outxemainder.data[i] = bi1.data[i];
+			outRemainder.data[i] = bi1.data[i];
 		}
-		outxemainder.dataLength = bi1.dataLength;
-		while (outxemainder.dataLength > 1 && outxemainder.data[outxemainder.dataLength - 1] == 0)
+		outRemainder.dataLength = bi1.dataLength;
+		while (outRemainder.dataLength > 1 && outRemainder.data[outRemainder.dataLength - 1] == 0)
 		{
-			outxemainder.dataLength--;
+			outRemainder.dataLength--;
 		}
 		ulong num2 = bi2.data[0];
-		int num3 = outxemainder.dataLength - 1;
-		ulong num4 = outxemainder.data[num3];
+		int num3 = outRemainder.dataLength - 1;
+		ulong num4 = outRemainder.data[num3];
 		if (num4 >= num2)
 		{
 			ulong num5 = num4 / num2;
 			array[num++] = (uint)num5;
-			outxemainder.data[num3] = (uint)(num4 % num2);
+			outRemainder.data[num3] = (uint)(num4 % num2);
 		}
 		num3--;
 		while (num3 >= 0)
 		{
-			num4 = ((ulong)outxemainder.data[num3 + 1] << 32) + outxemainder.data[num3];
+			num4 = ((ulong)outRemainder.data[num3 + 1] << 32) + outRemainder.data[num3];
 			ulong num6 = num4 / num2;
 			array[num++] = (uint)num6;
-			outxemainder.data[num3 + 1] = 0u;
-			outxemainder.data[num3--] = (uint)(num4 % num2);
+			outRemainder.data[num3 + 1] = 0u;
+			outRemainder.data[num3--] = (uint)(num4 % num2);
 		}
 		outQuotient.dataLength = num;
 		int j = 0;
@@ -769,16 +769,16 @@ public class BigInteger
 		{
 			outQuotient.dataLength = 1;
 		}
-		while (outxemainder.dataLength > 1 && outxemainder.data[outxemainder.dataLength - 1] == 0)
+		while (outRemainder.dataLength > 1 && outRemainder.data[outRemainder.dataLength - 1] == 0)
 		{
-			outxemainder.dataLength--;
+			outRemainder.dataLength--;
 		}
 	}
 
 	public static BigInteger operator /(BigInteger bi1, BigInteger bi2)
 	{
 		BigInteger bigInteger = new BigInteger();
-		BigInteger outxemainder = new BigInteger();
+		BigInteger outRemainder = new BigInteger();
 		int num = 69;
 		bool flag = false;
 		bool flag2 = false;
@@ -798,11 +798,11 @@ public class BigInteger
 		}
 		if (bi2.dataLength == 1)
 		{
-			singleByteDivide(bi1, bi2, bigInteger, outxemainder);
+			singleByteDivide(bi1, bi2, bigInteger, outRemainder);
 		}
 		else
 		{
-			multiByteDivide(bi1, bi2, bigInteger, outxemainder);
+			multiByteDivide(bi1, bi2, bigInteger, outRemainder);
 		}
 		if (flag2 != flag)
 		{

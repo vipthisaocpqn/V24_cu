@@ -1,6 +1,6 @@
 namespace xxjhServer;
 
-public class StagexequiredItem
+public class StageRequiredItem
 {
 	private int _monsterId;
 
@@ -46,7 +46,7 @@ public class StagexequiredItem
 		}
 	}
 
-	public int xequiredQuantity
+	public int RequiredQuantity
 	{
 		get
 		{

@@ -22,7 +22,7 @@ public class ScriptClass
 
 	private string _更新HP_MP_SP;
 
-	private string _xemoveQuestItem;
+	private string _RemoveQuestItem;
 
 	private string _HasExactQuestItemQuantity;
 
@@ -120,7 +120,7 @@ public class ScriptClass
 
 	private string _GetWorldItme_Zx;
 
-	private string _GetWorldItme_xeside1;
+	private string _GetWorldItme_Reside1;
 
 	private string _GetWorldItme_Job_Level;
 
@@ -238,7 +238,7 @@ public class ScriptClass
 		SendEighthPromotionSkillBook(1, 1);
 		SendNinthPromotionSkillBook(1, 1);
 		UpdateHealthManaSp(1);
-		xemoveQuestItem(1, 1, 1);
+		RemoveQuestItem(1, 1, 1);
 		HasExactQuestItemQuantity(1, 1, 1);
 		CalculateCharacterBaseData(1);
 		学习技能提示(1);
@@ -283,7 +283,7 @@ public class ScriptClass
 		SetPlayer_Wx(1, 0);
 		GetWorldItme_Level(0);
 		GetWorldItme_Zx(0);
-		GetWorldItme_xeside1(0);
+		GetWorldItme_Reside1(0);
 		GetWorldItme_Job_Level(0);
 		SetPlayer_ExpErience(1, 0);
 		GetPlayer_ExpErience(1);
@@ -325,7 +325,7 @@ public class ScriptClass
 			pLuaVM.RegisterFunction("AddItmeProp", this, GetType().GetMethod(_增加物品带属性));
 			pLuaVM.RegisterFunction("DelItme", this, GetType().GetMethod(_删除物品));
 			pLuaVM.RegisterFunction("AddQuestItme", this, GetType().GetMethod(_SetQuestItem));
-			pLuaVM.RegisterFunction("DelQuestItme", this, GetType().GetMethod(_xemoveQuestItem));
+			pLuaVM.RegisterFunction("DelQuestItme", this, GetType().GetMethod(_RemoveQuestItem));
 			pLuaVM.RegisterFunction("GetWorldItme", this, GetType().GetMethod(_GetWorldItme));
 			pLuaVM.RegisterFunction("GetPlayer", this, GetType().GetMethod(_GetPlayerThis));
 			pLuaVM.RegisterFunction("GetQuestLevel", this, GetType().GetMethod(_GetQuestStage));
@@ -362,7 +362,7 @@ public class ScriptClass
 			num = 4;
 			pLuaVM.RegisterFunction("GetWorldItme_Level", this, GetType().GetMethod(_GetWorldItme_Level));
 			pLuaVM.RegisterFunction("GetWorldItme_Zx", this, GetType().GetMethod(_GetWorldItme_Zx));
-			pLuaVM.RegisterFunction("GetWorldItme_xeside1", this, GetType().GetMethod(_GetWorldItme_xeside1));
+			pLuaVM.RegisterFunction("GetWorldItme_Reside1", this, GetType().GetMethod(_GetWorldItme_Reside1));
 			pLuaVM.RegisterFunction("GetWorldItme_Job_Level", this, GetType().GetMethod(_GetWorldItme_Job_Level));
 			pLuaVM.RegisterFunction("SetPlayer_ExpErience", this, GetType().GetMethod(_SetPlayer_ExpErience));
 			pLuaVM.RegisterFunction("GetPlayer_ExpErience", this, GetType().GetMethod(_GetPlayer_ExpErience));
@@ -426,13 +426,13 @@ public class ScriptClass
 	}
 
 	/// <summary>
-	/// 【GetWorldItme_xeside1】(Lua: GetWorldItme_xeside1) — Đọc FLD_RESIDE1 (loại đeo/trang bị) của item theo ID.
-	/// Pattern: 物品ID == 0 → ghi tên vào _GetWorldItme_xeside1, trả 0.
+	/// 【GetWorldItme_Reside1】(Lua: GetWorldItme_Reside1) — Đọc FLD_RESIDE1 (loại đeo/trang bị) của item theo ID.
+	/// Pattern: 物品ID == 0 → ghi tên vào _GetWorldItme_Reside1, trả 0.
 	/// Liên quan: World.Itme, 注册脚本API.
 	/// </summary>
 	// Nghiệp vụ: tra cứu phe/phái của vật phẩm thế giới.
 	// Nghiệp vụ: đọc thuộc tính phụ thứ nhất của vật phẩm world.
-	public int GetWorldItme_xeside1(int itemId)
+	public int GetWorldItme_Reside1(int itemId)
 	{
 		return GetWorldItme_xeside1Core(itemId);
 	}
@@ -444,7 +444,7 @@ public class ScriptClass
 	{
 		if (itemId == 0)
 		{
-			_GetWorldItme_xeside1 = nameof(GetWorldItme_xeside1);
+			_GetWorldItme_Reside1 = nameof(GetWorldItme_Reside1);
 			return 0;
 		}
 		ItmeClass value;
@@ -811,32 +811,32 @@ public class ScriptClass
 	}
 
 	/// <summary>
-	/// 【xemoveQuestItem】(Lua: DelQuestItme) — Trừ số lượng item nhiệm vụ của người chơi (gọi Players.xemoveQuestItem).
-	/// Pattern: UserWorldId == 1 → ghi tên vào _xemoveQuestItem.
-	/// Liên quan: Players.xemoveQuestItem, 删除任务物品 (wrapper tương thích).
+	/// 【RemoveQuestItem】(Lua: DelQuestItme) — Trừ số lượng item nhiệm vụ của người chơi (gọi Players.RemoveQuestItem).
+	/// Pattern: UserWorldId == 1 → ghi tên vào _RemoveQuestItem.
+	/// Liên quan: Players.RemoveQuestItem, 删除任务物品 (wrapper tương thích).
 	/// </summary>
 	// Nghiệp vụ: xóa vật phẩm nhiệm vụ qua API script.
 	// Nghiệp vụ: loại bỏ vật phẩm nhiệm vụ khỏi nhân vật.
-	public void xemoveQuestItem(int UserWorldId, int itemId, int itemQuantity)
+	public void RemoveQuestItem(int UserWorldId, int itemId, int itemQuantity)
 	{
 		Players value;
 		if (UserWorldId == 1)
 		{
-			_xemoveQuestItem = new StackTrace().GetFrame(0).GetMethod().Name;
+			_RemoveQuestItem = new StackTrace().GetFrame(0).GetMethod().Name;
 		}
 		else if (World.allConnectedChars.TryGetValue(UserWorldId, out value))
 		{
-			value.xemoveQuestItem(itemId, itemQuantity);
+			value.RemoveQuestItem(itemId, itemQuantity);
 		}
 	}
 
 	/// <summary>
-	/// 【删除任务物品】(xóa item nhiệm vụ) — wrapper tương thích của xemoveQuestItem (cùng chữ ký).
-	/// Liên quan: xemoveQuestItem (implementation + Lua DelQuestItme).
+	/// 【删除任务物品】(xóa item nhiệm vụ) — wrapper tương thích của RemoveQuestItem (cùng chữ ký).
+	/// Liên quan: RemoveQuestItem (implementation + Lua DelQuestItme).
 	/// </summary>
 	public void 删除任务物品(int userWorldId, int itemId, int quantity)
 	{
-		xemoveQuestItem(userWorldId, itemId, quantity);
+		RemoveQuestItem(userWorldId, itemId, quantity);
 	}
 
 	/// <summary>
@@ -1139,7 +1139,7 @@ public class ScriptClass
 	/// <summary>
 	/// 【删除物品】(Lua: DelItme) — Xóa 数 lượng item tại 位置 khỏi túi người chơi.
 	/// Pattern: UserWorldId == 1 → ghi tên vào _删除物品.
-	/// Liên quan: Players.xemoveItem/TuiOTrangBi.
+	/// Liên quan: Players.RemoveItem/TuiOTrangBi.
 	/// </summary>
 	public void 删除物品(int userWorldId, int inventoryPosition, int quantity)
 	{

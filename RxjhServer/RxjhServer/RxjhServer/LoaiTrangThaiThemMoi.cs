@@ -299,7 +299,7 @@ public class LoaiTrangThaiThemMoi : IDisposable
 				case 13:
 					if (数量类型 == 2)
 					{
-						player.FLD_NhanVat_Them_PhanTramXacSuatxoiVatPham -= 0.01 * (double)数量;
+						player.FLD_NhanVat_Them_PhanTramXacSuatRoiVatPham -= 0.01 * (double)数量;
 					}
 					break;
 				case 14:

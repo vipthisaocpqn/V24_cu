@@ -117,12 +117,12 @@ public class 武林血战 : IDisposable
 				if (World.IDMayChu == 28)
 				{
 					string text = num + "秒后将在银币广场,开启武林血战.请要参加的玩家前往银币广场找NPC雪中轩进入活动";
-						World.conn.SendText("全线提示|" + int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[3]) + "|" + text + "|" + World.IDMayChu);
+						World.conn.SendText("全线提示|" + int.Parse(World.MauThongBaoRoiDoMoHopVaGietNguoi[3]) + "|" + text + "|" + World.IDMayChu);
 				}
 				else
 				{
 					string text2 = num + "秒后将在" + World.IDMayChu + "线银币广场,开启武林血战.请要参加的玩家前往" + World.IDMayChu + "线银币广场找NPC雪中轩参加";
-						World.conn.SendText("全线提示|" + int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[3]) + "|" + text2 + "|" + World.IDMayChu);
+						World.conn.SendText("全线提示|" + int.Parse(World.MauThongBaoRoiDoMoHopVaGietNguoi[3]) + "|" + text2 + "|" + World.IDMayChu);
 				}
 			}
 			foreach (Players value in World.allConnectedChars.Values)

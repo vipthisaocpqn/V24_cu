@@ -971,9 +971,9 @@ namespace ToolGM
                 }
                 else if (soluong == 1)
                 {
-                    player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, cuonghoa, magic1, magic2, magic3, magic4, 0, 0, 0, vintLock, hsd, TuLinh);
+                    player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_RONG_VI_TRI(), 1, cuonghoa, magic1, magic2, magic3, magic4, 0, 0, 0, vintLock, hsd, TuLinh);
                 }
-                xxjhClass.BachBaoCacxecord(player.Userid, player.UserName, (double)IdItem, "AA" + cuonghoa + "xE" + magic1 + "GC" + magic2 + "LI" + magic2, soluong, DateTime.Now.Minute);
+                xxjhClass.BachBaoCacRecord(player.Userid, player.UserName, (double)IdItem, "AA" + cuonghoa + "xE" + magic1 + "GC" + magic2 + "LI" + magic2, soluong, DateTime.Now.Minute);
             }
             else if (cbType.SelectedIndex == 3)//do trong shop
             {
@@ -989,14 +989,14 @@ namespace ToolGM
                     {
                         for (int i = 0; i < soluong; i++)
                         {
-                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, Items.FLD_MAGIC0, testmagic1, testmagic2, testmagic3, testmagic4, 0, 0, 0, vintLock, hsd, TuLinh);
+                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_RONG_VI_TRI(), 1, Items.FLD_MAGIC0, testmagic1, testmagic2, testmagic3, testmagic4, 0, 0, 0, vintLock, hsd, TuLinh);
                         }
                     }
                     else
                     {
-                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), soluong, Items.FLD_MAGIC0, testmagic1, testmagic2, testmagic3, testmagic4, 0, 0, 0, vintLock, hsd, TuLinh);//IncreaseItemWithAttributes
+                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_RONG_VI_TRI(), soluong, Items.FLD_MAGIC0, testmagic1, testmagic2, testmagic3, testmagic4, 0, 0, 0, vintLock, hsd, TuLinh);//IncreaseItemWithAttributes
                     }
-                    xxjhClass.BachBaoCacxecord(player.Userid, player.UserName, (double)IdItem, "AA" + cuonghoa + "xE" + magic1 + "GC" + magic2 + "LI" + magic2, soluong, DateTime.Now.Minute);
+                    xxjhClass.BachBaoCacRecord(player.Userid, player.UserName, (double)IdItem, "AA" + cuonghoa + "xE" + magic1 + "GC" + magic2 + "LI" + magic2, soluong, DateTime.Now.Minute);
                 }
             }
             else if (cbType.SelectedIndex == 4)
@@ -1015,14 +1015,14 @@ namespace ToolGM
                     {
                         for (int i = 0; i < soluong; i++)
                         {
-                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, Items.FLD_MAGIC0, testmagic1, 0, 0, 0, 0, 0, 0, vintLock, hsd);
+                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_RONG_VI_TRI(), 1, Items.FLD_MAGIC0, testmagic1, 0, 0, 0, 0, 0, 0, vintLock, hsd);
                         }
                     }
                     else
                     {
-                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), soluong, Items.FLD_MAGIC0, testmagic1, 0, 0, 0, 0, 0, 0, vintLock, hsd, TuLinh);
+                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_RONG_VI_TRI(), soluong, Items.FLD_MAGIC0, testmagic1, 0, 0, 0, 0, 0, 0, vintLock, hsd, TuLinh);
                     }
-                    xxjhClass.BachBaoCacxecord(player.Userid, player.UserName, (double)IdItem, "AA" + cuonghoa + "xE" + magic1 + "GC" + magic2 + "LI" + magic2, soluong, DateTime.Now.Minute);
+                    xxjhClass.BachBaoCacRecord(player.Userid, player.UserName, (double)IdItem, "AA" + cuonghoa + "xE" + magic1 + "GC" + magic2 + "LI" + magic2, soluong, DateTime.Now.Minute);
                 }
             }
             else if (cbType.SelectedIndex == 5)
@@ -1044,14 +1044,14 @@ namespace ToolGM
                     {
                         for (int i = 0; i < soluong; i++)
                         {
-                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, testmagic1, 0, 0, 0, 0, 0, 0, 0, vintLock, hsd, TuLinh);
+                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_RONG_VI_TRI(), 1, testmagic1, 0, 0, 0, 0, 0, 0, 0, vintLock, hsd, TuLinh);
                         }
                     }
                     else
                     {
-                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), soluong, testmagic1, 0, 0, 0, 0, 0, 0, 0, vintLock, hsd, TuLinh);
+                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_RONG_VI_TRI(), soluong, testmagic1, 0, 0, 0, 0, 0, 0, 0, vintLock, hsd, TuLinh);
                     }
-                    xxjhClass.BachBaoCacxecord(player.Userid, player.UserName, (double)IdItem, "AA" + cuonghoa + "xE" + magic1 + "GC" + magic2 + "LI" + magic2, soluong, DateTime.Now.Minute);
+                    xxjhClass.BachBaoCacRecord(player.Userid, player.UserName, (double)IdItem, "AA" + cuonghoa + "xE" + magic1 + "GC" + magic2 + "LI" + magic2, soluong, DateTime.Now.Minute);
                 }
             }
             else if (cbType.SelectedIndex == 6)
@@ -1068,18 +1068,18 @@ namespace ToolGM
                 }
                 for (int i = 0; i < soluong; i++)
                 {
-                    player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, magic0NHT, 0, 0, 0, 0, 0, 0, 0, vintLock, hsd, TuLinh);
+                    player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_RONG_VI_TRI(), 1, magic0NHT, 0, 0, 0, 0, 0, 0, 0, vintLock, hsd, TuLinh);
                 }
-                xxjhClass.BachBaoCacxecord(player.Userid, player.UserName, (double)IdItem, "AA" + cuonghoa + "xE" + magic1 + "GC" + magic2 + "LI" + magic2, soluong, DateTime.Now.Minute);
+                xxjhClass.BachBaoCacRecord(player.Userid, player.UserName, (double)IdItem, "AA" + cuonghoa + "xE" + magic1 + "GC" + magic2 + "LI" + magic2, soluong, DateTime.Now.Minute);
             }
             else if (cbType.SelectedIndex == 7)
             {//Ky ngoc thach
              //var souldTrung = int.Parse(cbTTSoulTrung.SelectedValue.ToString()/*txtTTSoulTrung.Text*/);
                 for (int i = 0; i < soluong; i++)
                 {
-                    player.AddItemWithAttributes(int.Parse(cboSoulTrung.SelectedValue.ToString()), player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, souldTrung, 0, 0, 0, 0, 0, 0, 0, vintLock, hsd, TuLinh);
+                    player.AddItemWithAttributes(int.Parse(cboSoulTrung.SelectedValue.ToString()), player.DUOC_KIEN_HANG_RONG_VI_TRI(), 1, souldTrung, 0, 0, 0, 0, 0, 0, 0, vintLock, hsd, TuLinh);
                 }
-                xxjhClass.BachBaoCacxecord(player.Userid, player.UserName, (double)IdItem, "AA" + cuonghoa + "xE" + magic1 + "GC" + magic2 + "LI" + magic2, soluong, DateTime.Now.Minute);
+                xxjhClass.BachBaoCacRecord(player.Userid, player.UserName, (double)IdItem, "AA" + cuonghoa + "xE" + magic1 + "GC" + magic2 + "LI" + magic2, soluong, DateTime.Now.Minute);
             }
             else if (cbType.SelectedIndex == 8)
             {//Trang suc cuong hoa
@@ -1096,14 +1096,14 @@ namespace ToolGM
                     {
                         for (int i = 0; i < soluong; i++)
                         {
-                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, int.Parse(strTSUpgrade), testmagic1, testmagic2, testmagic3, testmagic4, 0, 0, 0, vintLock, hsd, TuLinh);
+                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_RONG_VI_TRI(), 1, int.Parse(strTSUpgrade), testmagic1, testmagic2, testmagic3, testmagic4, 0, 0, 0, vintLock, hsd, TuLinh);
                         }
                     }
                     else
                     {
-                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), soluong, int.Parse(strTSUpgrade), testmagic1, testmagic2, testmagic3, testmagic4, 0, 0, 0, vintLock, hsd, TuLinh);
+                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_RONG_VI_TRI(), soluong, int.Parse(strTSUpgrade), testmagic1, testmagic2, testmagic3, testmagic4, 0, 0, 0, vintLock, hsd, TuLinh);
                     }
-                    xxjhClass.BachBaoCacxecord(player.Userid, player.UserName, (double)IdItem, "AA" + cuonghoa + "xE" + magic1 + "GC" + magic2 + "LI" + magic2, soluong, DateTime.Now.Minute);
+                    xxjhClass.BachBaoCacRecord(player.Userid, player.UserName, (double)IdItem, "AA" + cuonghoa + "xE" + magic1 + "GC" + magic2 + "LI" + magic2, soluong, DateTime.Now.Minute);
                 }
 
             }
@@ -1117,14 +1117,14 @@ namespace ToolGM
                     {
                         for (int i = 0; i < soluong; i++)
                         {
-                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, cuonghoa, magic1, 0, 0, 0, 0, 0, 0, 0, 0, TuLinh);
+                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_RONG_VI_TRI(), 1, cuonghoa, magic1, 0, 0, 0, 0, 0, 0, 0, 0, TuLinh);
                         }
                     }
                     else
                     {
-                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), soluong, cuonghoa, magic1, 0, 0, 0, 0, 0, 0, 0, 0);
+                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_RONG_VI_TRI(), soluong, cuonghoa, magic1, 0, 0, 0, 0, 0, 0, 0, 0);
                     }
-                    xxjhClass.BachBaoCacxecord(player.Userid, player.UserName, (double)IdItem, "AA" + cuonghoa + "xE" + magic1 + "GC" + magic2 + "LI" + magic2, soluong, DateTime.Now.Minute);
+                    xxjhClass.BachBaoCacRecord(player.Userid, player.UserName, (double)IdItem, "AA" + cuonghoa + "xE" + magic1 + "GC" + magic2 + "LI" + magic2, soluong, DateTime.Now.Minute);
                 }
             }
             else if (cbType.SelectedIndex == 10)// cuong hoa ao choang
@@ -1138,14 +1138,14 @@ namespace ToolGM
                 {
                     for (int i = 0; i < soluong; i++)
                     {
-                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, cuonghoa, magic1, magic2, magic3, magic4, TinhNgo, 0, 0, vintLock, hsd);
+                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_RONG_VI_TRI(), 1, cuonghoa, magic1, magic2, magic3, magic4, TinhNgo, 0, 0, vintLock, hsd);
                     }
                 }
                 else if (soluong == 1)
                 {
-                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, cuonghoa, magic1, magic2, magic3, magic4, TinhNgo, souldTrung, PhamChat, vintLock, hsd, TuLinh);
+                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_RONG_VI_TRI(), 1, cuonghoa, magic1, magic2, magic3, magic4, TinhNgo, souldTrung, PhamChat, vintLock, hsd, TuLinh);
                 }
-                xxjhClass.BachBaoCacxecord(player.Userid, player.UserName, (double)IdItem, "AA" + cuonghoa + "xE" + magic1 + "GC" + magic2 + "LI" + magic2, soluong, DateTime.Now.Minute);
+                xxjhClass.BachBaoCacRecord(player.Userid, player.UserName, (double)IdItem, "AA" + cuonghoa + "xE" + magic1 + "GC" + magic2 + "LI" + magic2, soluong, DateTime.Now.Minute);
             }
             else
             {
@@ -1159,14 +1159,14 @@ namespace ToolGM
                 {
                     for (int i = 0; i < soluong; i++)
                     {
-                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, cuonghoa, magic1, magic2, magic3, magic4, TinhNgo, 0, 0, vintLock, hsd, TuLinh);
+                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_RONG_VI_TRI(), 1, cuonghoa, magic1, magic2, magic3, magic4, TinhNgo, 0, 0, vintLock, hsd, TuLinh);
                     }
                 }
                 else if (soluong == 1)
                 {
-                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_xONG_VI_TxI(), 1, cuonghoa, magic1, magic2, magic3, magic4, TinhNgo, souldTrung, PhamChat, vintLock, hsd, TuLinh);
+                            player.AddItemWithAttributes(IdItem, player.DUOC_KIEN_HANG_RONG_VI_TRI(), 1, cuonghoa, magic1, magic2, magic3, magic4, TinhNgo, souldTrung, PhamChat, vintLock, hsd, TuLinh);
                 }
-                xxjhClass.BachBaoCacxecord(player.Userid, player.UserName, (double)IdItem, "AA" + cuonghoa + "xE" + magic1 + "GC" + magic2 + "LI" + magic2, soluong, DateTime.Now.Minute);
+                xxjhClass.BachBaoCacRecord(player.Userid, player.UserName, (double)IdItem, "AA" + cuonghoa + "xE" + magic1 + "GC" + magic2 + "LI" + magic2, soluong, DateTime.Now.Minute);
                 //string textlog = DateTime.Now.ToString("dd/MM/yyyy hh:mm:ss") + "Tool Create Item: ";
                 //textlog = textlog + ' ' + string.Format(@"Send User {0}, Itemid {1}, So luong {2}, cuong hoa {3}, option 1 {4},
                 //option 2 {5}, option3 {6}, option4 {7}, TinhNgo {8}, souldTrung {9}, Lock {10}, hsd {11}",
@@ -1529,7 +1529,7 @@ namespace ToolGM
                             {
                                 HamTaoTuiDoChinh();
                                 HamTaoTuiDoPhu();
-                                HamTaoKhoxieng();//
+                                HamTaoKhoRieng();//
                                 HamTaoKhoChung();//
                                 HamTaoKhoHeaven();
 
@@ -1585,7 +1585,7 @@ namespace ToolGM
                             checknum = 7;
                             GetTuiDoPhuItem();
                             checknum = 8;
-                            GetKhoxiengItem();
+                            GetKhoRiengItem();
                             checknum = 9;
                             GetKhoChungItem();
                             checknum = 10;
@@ -1598,7 +1598,7 @@ namespace ToolGM
                             checknum = 12;
                             GetTuiDoPhuItem();
                             checknum = 13;
-                            GetKhoxiengItem();
+                            GetKhoRiengItem();
                             checknum = 14;
                             GetKhoChungItem();
                             checknum = 15;
@@ -1631,7 +1631,7 @@ namespace ToolGM
         /// <summary>
         /// 【Reload_Gui】— Làm mới toàn bộ giao diện theo trạng thái người chơi hiện tại.
         /// Chức năng: nếu Mo_khoa_Reload: LoadUserInfo; theo Mo_Trang_bi_SO == 6 (túi thân/nhiệm vụ) gọi bộ
-        /// GetTuiDoChinhItem/GetTuiDoItemNhiemVu, GetTuiDoPhuItem, GetKhoxiengItem, GetKhoChungItem, GetKhoHeavenItem.
+        /// GetTuiDoChinhItem/GetTuiDoItemNhiemVu, GetTuiDoPhuItem, GetKhoRiengItem, GetKhoChungItem, GetKhoHeavenItem.
         /// Liên quan: LoadUserInfo, các Get*Item, Reload_Tick_item.
         /// </summary>
         private void Reload_Gui()
@@ -1643,7 +1643,7 @@ namespace ToolGM
                 {
                     GetTuiDoChinhItem();
                     GetTuiDoPhuItem();
-                    GetKhoxiengItem();
+                    GetKhoRiengItem();
                     GetKhoChungItem();
                     GetKhoHeavenItem();
                 }
@@ -1651,7 +1651,7 @@ namespace ToolGM
                 {
                     GetTuiDoItemNhiemVu();
                     GetTuiDoPhuItem();
-                    GetKhoxiengItem();
+                    GetKhoRiengItem();
                     GetKhoChungItem();
                     GetKhoHeavenItem();
                 }
@@ -1667,7 +1667,7 @@ namespace ToolGM
 
 
         PictureBox ViTriKhoDo;
-        List<PictureBox> Khoxieng;
+        List<PictureBox> KhoRieng;
         List<PictureBox> KhoChung;
 
         PictureBox ViTriKhoHeaven;
@@ -1779,9 +1779,9 @@ namespace ToolGM
                     ViTri.Visible = false;
                 }
             }
-            if (Khoxieng != null && Khoxieng.Count > 0)
+            if (KhoRieng != null && KhoRieng.Count > 0)
             {
-                foreach (PictureBox ViTri in Khoxieng)
+                foreach (PictureBox ViTri in KhoRieng)
                 {
                     ViTri.Visible = false;
                 }
@@ -1813,7 +1813,7 @@ namespace ToolGM
         /// <summary>
         /// 【HideInventor(index)】— Ẩn/hiện khung invent theo tab đang xem (index).
         /// Chức năng: chuyển đổi hiển thị các nhóm PictureBox theo index khung (túi chính/phụ/kho...).
-        /// Liên quan: HideInventor_NTC, các PictureBox list (TuiDoChinh, Khoxieng...).
+        /// Liên quan: HideInventor_NTC, các PictureBox list (TuiDoChinh, KhoRieng...).
         /// </summary>
         private void HideInventor(int index)
         {
@@ -1905,16 +1905,16 @@ namespace ToolGM
         }
 
         /// <summary>
-        /// 【HamTaoKhoxieng】— Dựng lưới PictureBox cho kho riêng (kho lưu riêng).
-        /// Chức năng: tạo các PictureBox ô đồ của Khoxieng gắn sự kiện HienThiInfo_kho.
-        /// Liên quan: GetKhoxiengItem, HienThiInfo_kho.
+        /// 【HamTaoKhoRieng】— Dựng lưới PictureBox cho kho riêng (kho lưu riêng).
+        /// Chức năng: tạo các PictureBox ô đồ của KhoRieng gắn sự kiện HienThiInfo_kho.
+        /// Liên quan: GetKhoRiengItem, HienThiInfo_kho.
         /// </summary>
-        private void HamTaoKhoxieng()
+        private void HamTaoKhoRieng()
         {
-            Khoxieng = new List<PictureBox>();
+            KhoRieng = new List<PictureBox>();
             for (int i = 0; i < 60; i++)
             {
-                var name = string.Format("KhoxiengViTri{0}", i);
+                var name = string.Format("KhoRiengViTri{0}", i);
                 ViTriKhoDo = new PictureBox
                 {
                     Tag = i,
@@ -1929,27 +1929,27 @@ namespace ToolGM
                 Point point = new Point(X, Y);
                 ViTriKhoDo.Location = point;
                 this.Controls.Add(ViTriKhoDo);
-                Khoxieng.Add(ViTriKhoDo);
+                KhoRieng.Add(ViTriKhoDo);
                 ViTriKhoDo.BringToFront();
                 ViTriKhoDo.Click += HienThiInfo_kho;
                 ViTriKhoDo.Name = name;
             }
-            GetKhoxiengItem();
+            GetKhoRiengItem();
         }
         /// <summary>
-        /// 【GetKhoxiengItem】— Nạp hình ảnh/tooltip item trong kho riêng lên lưới.
-        /// Chức năng: duyệt HKplayer.KhoLuuxieng gán ảnh/tooltip từng ô PictureBox của kho riêng.
-        /// Liên quan: HamTaoKhoxieng, GetItem* (đọc thuộc tính từng ô).
+        /// 【GetKhoRiengItem】— Nạp hình ảnh/tooltip item trong kho riêng lên lưới.
+        /// Chức năng: duyệt HKplayer.KhoLuuRieng gán ảnh/tooltip từng ô PictureBox của kho riêng.
+        /// Liên quan: HamTaoKhoRieng, GetItem* (đọc thuộc tính từng ô).
         /// </summary>
-        private void GetKhoxiengItem()
+        private void GetKhoRiengItem()
         {
             try
             {
                 for (int i = 0; i < 60; i++)
                 {
-                    int ItemID = BitConverter.ToInt32(HKplayer.KhoLuuxieng[i].物品ID, 0);//库 - > kho rieng
-                    var name = string.Format("KhoxiengViTri{0}", i);
-                    foreach (PictureBox ViTri in Khoxieng)
+                    int ItemID = BitConverter.ToInt32(HKplayer.KhoLuuRieng[i].物品ID, 0);//库 - > kho rieng
+                    var name = string.Format("KhoRiengViTri{0}", i);
+                    foreach (PictureBox ViTri in KhoRieng)
                     {
                         if (ViTri.Name == name)
                         {
@@ -1969,7 +1969,7 @@ namespace ToolGM
             }
             catch
             {
-                Form1.WriteLine(1, "GetKhoxiengItem Erro");
+                Form1.WriteLine(1, "GetKhoRiengItem Erro");
             }
         }
         /// <summary>
@@ -2383,7 +2383,7 @@ namespace ToolGM
         /// <summary>
         /// 【HienThiInfo_kho】— Click ô kho riêng/chung (type 4/5) → mở ItemInfo.
         /// Chức năng: theo index/loại kho, đọc GetItemID(type 4 hoặc 5) và mở ItemInfo chi tiết.
-        /// Liên quan: ItemInfo, GetItemID, HamTaoKhoxieng/KhoChung.
+        /// Liên quan: ItemInfo, GetItemID, HamTaoKhoRieng/KhoChung.
         /// </summary>
         private void HienThiInfo_kho(object sender, EventArgs e)
         {
@@ -2456,7 +2456,7 @@ namespace ToolGM
         /// <summary>
         /// 【GetItemHeaven】— Đọc giá trị "Heaven" (属性1.属性数量 của item Heaven 1000001170-75) theo index/type.
         /// Chức năng: type 0 trang bị mặc, 1-2 hỗ trợ, 4 kho riêng, 5 kho chung... chỉ tính khi ID thuộc dải Heaven; ngược lại 0.
-        /// Liên quan: PlayersBes.TrangBiDaMacTrongO/TrangBiOHoTro/KhoLuuxieng/KhoLuuChung, GetKhoHeavenItem.
+        /// Liên quan: PlayersBes.TrangBiDaMacTrongO/TrangBiOHoTro/KhoLuuRieng/KhoLuuChung, GetKhoHeavenItem.
         /// </summary>
         private long GetItemHeaven(int index, int type)
         {
@@ -2481,9 +2481,9 @@ namespace ToolGM
             }
             else if (type == 4)
             {
-                if (HKplayer.KhoLuuxieng[index].Get物品ID >= 1000001170 && HKplayer.KhoLuuxieng[index].Get物品ID <= 1000001175)
+                if (HKplayer.KhoLuuRieng[index].Get物品ID >= 1000001170 && HKplayer.KhoLuuRieng[index].Get物品ID <= 1000001175)
                 {
-                    return HKplayer.KhoLuuxieng[index].属性1.属性数量;
+                    return HKplayer.KhoLuuRieng[index].属性1.属性数量;
                 }
                 else
                 {
@@ -2558,7 +2558,7 @@ namespace ToolGM
             }
             else if (type == 4)
             {
-                return HKplayer.KhoLuuxieng[index].Get物品全局ID;
+                return HKplayer.KhoLuuRieng[index].Get物品全局ID;
             }
             else if (type == 5)
             {
@@ -2607,7 +2607,7 @@ namespace ToolGM
             }
             else if (type == 4)
             {
-                return HKplayer.KhoLuuxieng[index].Get物品数量;
+                return HKplayer.KhoLuuRieng[index].Get物品数量;
             }
             else if (type == 5)
             {
@@ -2656,7 +2656,7 @@ namespace ToolGM
             }
             else if (type == 4)
             {
-                return HKplayer.KhoLuuxieng[index].GetGender();
+                return HKplayer.KhoLuuRieng[index].GetGender();
             }
             else if (type == 5)
             {
@@ -2706,7 +2706,7 @@ namespace ToolGM
             }
             else if (type == 4)
             {
-                return HKplayer.KhoLuuxieng[index].GetItemName();
+                return HKplayer.KhoLuuRieng[index].GetItemName();
             }
             else if (type == 5)
             {
@@ -2755,7 +2755,7 @@ namespace ToolGM
             }
             else if (type == 4)
             {
-                return HKplayer.KhoLuuxieng[index].FLD_FJ_进化;
+                return HKplayer.KhoLuuRieng[index].FLD_FJ_进化;
             }
             else if (type == 5)
             {
@@ -2804,7 +2804,7 @@ namespace ToolGM
             }
             else if (type == 4)
             {
-                return HKplayer.KhoLuuxieng[index].FLD_强化数量;
+                return HKplayer.KhoLuuRieng[index].FLD_强化数量;
             }
             else if (type == 5)
             {
@@ -2912,7 +2912,7 @@ namespace ToolGM
             }
             else if (type == 4)
             {
-                return Convert.ToInt32(HKplayer.KhoLuuxieng[index].Get物品ID);
+                return Convert.ToInt32(HKplayer.KhoLuuRieng[index].Get物品ID);
             }
             else if (type == 5)
             {
@@ -2944,7 +2944,7 @@ namespace ToolGM
         //{
         //    if (type == 4)
         //    {
-        //        return Convert.ToInt32(HKplayer.KhoLuuxieng[index].Get物品ID);
+        //        return Convert.ToInt32(HKplayer.KhoLuuRieng[index].Get物品ID);
         //    }
         //    else
         //    {
@@ -3076,16 +3076,16 @@ namespace ToolGM
                 switch (SoDong)
                 {
                     case 1:
-                        OptionType = HKplayer.KhoLuuxieng[index].属性1.属性类型;
+                        OptionType = HKplayer.KhoLuuRieng[index].属性1.属性类型;
                         break;
                     case 2:
-                        OptionType = HKplayer.KhoLuuxieng[index].属性2.属性类型;
+                        OptionType = HKplayer.KhoLuuRieng[index].属性2.属性类型;
                         break;
                     case 3:
-                        OptionType = HKplayer.KhoLuuxieng[index].属性3.属性类型;
+                        OptionType = HKplayer.KhoLuuRieng[index].属性3.属性类型;
                         break;
                     case 4:
-                        OptionType = HKplayer.KhoLuuxieng[index].属性4.属性类型;
+                        OptionType = HKplayer.KhoLuuRieng[index].属性4.属性类型;
                         break;
                 }
             }
@@ -3262,16 +3262,16 @@ namespace ToolGM
                 switch (SoDong)
                 {
                     case 1:
-                        OptionLevel = HKplayer.KhoLuuxieng[index].属性1.属性数量;
+                        OptionLevel = HKplayer.KhoLuuRieng[index].属性1.属性数量;
                         break;
                     case 2:
-                        OptionLevel = HKplayer.KhoLuuxieng[index].属性2.属性数量;
+                        OptionLevel = HKplayer.KhoLuuRieng[index].属性2.属性数量;
                         break;
                     case 3:
-                        OptionLevel = HKplayer.KhoLuuxieng[index].属性3.属性数量;
+                        OptionLevel = HKplayer.KhoLuuRieng[index].属性3.属性数量;
                         break;
                     case 4:
-                        OptionLevel = HKplayer.KhoLuuxieng[index].属性4.属性数量;
+                        OptionLevel = HKplayer.KhoLuuRieng[index].属性4.属性数量;
                         break;
                 }
             }
@@ -3402,7 +3402,7 @@ namespace ToolGM
             }
             else if (type == 4)
             {
-                return HKplayer.KhoLuuxieng[index].物品属性阶段类型;
+                return HKplayer.KhoLuuRieng[index].物品属性阶段类型;
             }
             else if (type == 5)
             {
@@ -3445,7 +3445,7 @@ namespace ToolGM
             }
             else if (type == 4)
             {
-                return HKplayer.KhoLuuxieng[index].物品属性阶段数;
+                return HKplayer.KhoLuuRieng[index].物品属性阶段数;
             }
             else if (type == 5)
             {
@@ -3488,7 +3488,7 @@ namespace ToolGM
             }
             else if (type == 4)
             {
-                return HKplayer.KhoLuuxieng[index].FLD_FJ_觉醒;
+                return HKplayer.KhoLuuRieng[index].FLD_FJ_觉醒;
             }
             else if (type == 5)
             {
@@ -3533,7 +3533,7 @@ namespace ToolGM
             }
             else if (type == 4)
             {
-                return HKplayer.KhoLuuxieng[index].FLD_FJ_中级附魂;
+                return HKplayer.KhoLuuRieng[index].FLD_FJ_中级附魂;
             }
             else if (type == 5)
             {
@@ -3578,7 +3578,7 @@ namespace ToolGM
             }
             else if (type == 4)
             {
-                return HKplayer.KhoLuuxieng[index].FLD_FJ_四神之力;
+                return HKplayer.KhoLuuRieng[index].FLD_FJ_四神之力;
             }
             else if (type == 5)
             {
@@ -3627,7 +3627,7 @@ namespace ToolGM
             }
             else if (type == 4)
             {
-                isKhoa = HKplayer.KhoLuuxieng[index].物品绑定;
+                isKhoa = HKplayer.KhoLuuRieng[index].物品绑定;
             }
             else if (type == 5)
             {
@@ -3813,7 +3813,7 @@ namespace ToolGM
             txtMoney.Text = HKplayer.Player_Money.ToString("n0");//D3//N3
             txtVoHuan.Text = HKplayer.Player_WuXun.ToString("n0");//D3//N3
             //txtCash.Text = HKplayer.FLD_RXPIONT.ToString();
-            //txtMoney_kho_rieng.Text = HKplayer.KhoLuuxiengMoney.ToString("n0");// kho rieng N3
+            //txtMoney_kho_rieng.Text = HKplayer.KhoLuuRiengMoney.ToString("n0");// kho rieng N3
             //txtMoney_kho_chung.Text = HKplayer.ComprehensiveWarehouseMoney.ToString("n0"); // kho chung
             LoadInventor();
             LoadInventor_NTC();
@@ -4344,7 +4344,7 @@ namespace ToolGM
         private void Reload_Tick_kho()
         {
             LoadUserInfo();
-            GetKhoxiengItem();
+            GetKhoRiengItem();
             GetKhoChungItem();
             GetKhoHeavenItem();
         }
@@ -4586,7 +4586,7 @@ namespace ToolGM
             Reload_Tick();
         }
 
-        private void xdbAllChinh_CheckedChanged(object sender, EventArgs e)
+        private void RdbAllChinh_CheckedChanged(object sender, EventArgs e)
         {
 
         }

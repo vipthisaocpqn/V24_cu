@@ -15,7 +15,7 @@ internal class LocalTextProcessing
 		return text;
 	}
 
-	public static string xemoveUnderscores(string input)
+	public static string RemoveUnderscores(string input)
 	{
 		int num = input.IndexOf('_');
 		if (num != -1)

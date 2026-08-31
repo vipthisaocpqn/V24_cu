@@ -65,7 +65,7 @@ public class 全服经验 : IDisposable
 			foreach (Players value2 in World.allConnectedChars.Values)
 			{
 				value2.SendSystemMessage("现在是" + World.HeSoKinhNghiemKhiThuongGapDoi + "倍经验时间！尽情的升级吧。", 10, "系统提示");
-				value2.SendSystemMessage("现在是" + World.HeSoTiLexotVatPhamKhiThuongGapDoi + "倍爆率时间！尽情的刷宝吧。", 10, "系统提示");
+				value2.SendSystemMessage("现在是" + World.HeSoTiLeRotVatPhamKhiThuongGapDoi + "倍爆率时间！尽情的刷宝吧。", 10, "系统提示");
 				value2.SendSystemMessage("现在是" + World.HeSoVoHuanKhiThuongGapDoi + "倍武勋时间！尽情的战斗吧。", 10, "系统提示");
 			}
 			if (int_0 <= 0)

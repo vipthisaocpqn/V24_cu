@@ -877,7 +877,7 @@ public class Players : PlayersBes, IDisposable, INewWebShopUser, ICompetitionPla
 			if (物品类2 != null)
 			{
 				SendSystemMessage("【" + 物品类2.GetItemName() + "】删除成功！", 10, "删除背包物品");
-				xemoveItem(num, 物品类2.Get物品数量);
+				RemoveItem(num, 物品类2.Get物品数量);
 			}
 		}
 		else
@@ -1524,7 +1524,7 @@ MoveCharacter(415f, 1528f, 15f, 101);
 	{
 		try
 		{
-			foreach (LevelxewardTier value in World.等级奖励.Values)
+			foreach (LevelRewardTier value in World.等级奖励.Values)
 			{
 				if (base.Player_Level != value.Level)
 				{
@@ -5093,7 +5093,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					if (World.任务list.TryGetValue(num, out var value2))
 					{
 						flag = true;
-						if (base.Player_Level >= value2.xequiredLevel)
+						if (base.Player_Level >= value2.RequiredLevel)
 						{
 							if (!CheckQuestSpecialRequirements(this, value2, consume: false))
 							{
@@ -5156,7 +5156,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 					if (flag2)
 					{
-						if (rWJD.xewardItems.Count > 0 && GetInventoryEmptySlotCount() < rWJD.xewardItems.Count)
+						if (rWJD.RewardItems.Count > 0 && GetInventoryEmptySlotCount() < rWJD.RewardItems.Count)
 						{
 							SendSystemMessage("背包没有空位了， 赶快清理下吧。", 9, "任务奖励");
 							SendQuestPrompt(num, 12, num3);
@@ -5166,18 +5166,18 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						{
 							for (int j = 0; j < rWJD.RequiredItems.Count; j++)
 							{
-								QuestxequiredItem questxequiredItem = rWJD.RequiredItems[j];
-								if (questxequiredItem != null)
+								QuestxequiredItem questRequiredItem = rWJD.RequiredItems[j];
+								if (questRequiredItem != null)
 								{
-									LoaiVatPhamNhiemVu 任务物品类2 = FindQuestInventoryItem(questxequiredItem.ItemId);
-									SetQuestItem(任务物品类2.物品ID, 任务物品类2.物品数量 - questxequiredItem.ItemQuantity);
+									LoaiVatPhamNhiemVu 任务物品类2 = FindQuestInventoryItem(questRequiredItem.ItemId);
+									SetQuestItem(任务物品类2.物品ID, 任务物品类2.物品数量 - questRequiredItem.ItemQuantity);
 								}
 							}
 						}
-						if (rWJD.xewardItems.Count > 0)
+						if (rWJD.RewardItems.Count > 0)
 						{
 							bool flag3 = false;
-							if (GetInventoryEmptySlotCount() < rWJD.xewardItems.Count)
+							if (GetInventoryEmptySlotCount() < rWJD.RewardItems.Count)
 							{
 								SendSystemMessage("背包没有空位了， 赶快清理下吧。", 9, "任务奖励");
 								break;
@@ -5187,10 +5187,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 								SendQuestPrompt(num, 12, num3);
 								break;
 							}
-							for (int k = 0; k < rWJD.xewardItems.Count; k++)
+							for (int k = 0; k < rWJD.RewardItems.Count; k++)
 							{
 								int num4 = GetInventoryEmptySlotPosition();
-								GrantQuestRewardItem(this, rWJD.xewardItems[k]);
+								GrantQuestRewardItem(this, rWJD.RewardItems[k]);
 								if (!flag3)
 								{
 									flag3 = true;
@@ -5233,16 +5233,16 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					if (World.任务list.TryGetValue(num, out var value4))
 					{
-						if (value4.Alignmentxequirement != 0)
+						if (value4.AlignmentRequirement != 0)
 						{
-							if (num == value4.QuestId && base.Player_Zx == value4.Alignmentxequirement && base.Player_Level >= value4.xequiredLevel)
+							if (num == value4.QuestId && base.Player_Zx == value4.AlignmentRequirement && base.Player_Level >= value4.RequiredLevel)
 							{
 								SendQuestPrompt(num, 21, num3 + 1);
 								SetQuestData(num, num3 + 1);
 								break;
 							}
 						}
-						else if (num == value4.QuestId && base.Player_Level >= value4.xequiredLevel)
+						else if (num == value4.QuestId && base.Player_Level >= value4.RequiredLevel)
 						{
 							SendQuestPrompt(num, 21, num3 + 1);
 							SetQuestData(num, num3 + 1);
@@ -5328,34 +5328,34 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	public static bool ValidateTaskSpecialRequirement(Players player, QuestDefinition quest, bool removeCost)
 	{
 		QuestDefinition 任务 = quest; bool 扣除 = removeCost;
-		if (任务.xequiredStatusItemId != 0)
+		if (任务.RequiredStatusItemId != 0)
 		{
-			if (player.DanhSachTrangThaiThem != null && player.DanhSachTrangThaiThem.ContainsKey(任务.xequiredStatusItemId))
+			if (player.DanhSachTrangThaiThem != null && player.DanhSachTrangThaiThem.ContainsKey(任务.RequiredStatusItemId))
 			{
 				return true;
 			}
-			if (player.ThuocCongCong != null && player.ThuocCongCong.ContainsKey(任务.xequiredStatusItemId))
+			if (player.ThuocCongCong != null && player.ThuocCongCong.ContainsKey(任务.RequiredStatusItemId))
 			{
 				return true;
 			}
-			if (player.ThuocTheoThoiGian != null && player.ThuocTheoThoiGian.ContainsKey(任务.xequiredStatusItemId))
+			if (player.ThuocTheoThoiGian != null && player.ThuocTheoThoiGian.ContainsKey(任务.RequiredStatusItemId))
 			{
 				return true;
 			}
-			player.SendSystemMessage("只有拥有[" + ItmeClass.GetItemName(任务.xequiredStatusItemId) + "]状态的玩家才可以进行该任务", 10, "任务提示");
+			player.SendSystemMessage("只有拥有[" + ItmeClass.GetItemName(任务.RequiredStatusItemId) + "]状态的玩家才可以进行该任务", 10, "任务提示");
 			return false;
 		}
-		if (任务.xequiredItemId != 0 && 任务.xequiredItemQuantity != 0)
+		if (任务.RequiredItemId != 0 && 任务.RequiredItemQuantity != 0)
 		{
-			int num = player.获取背包物品位置(任务.xequiredItemId);
-			if (num == -1 || player.TuiOTrangBi[num].Get物品数量 < 任务.xequiredItemQuantity)
+			int num = player.获取背包物品位置(任务.RequiredItemId);
+			if (num == -1 || player.TuiOTrangBi[num].Get物品数量 < 任务.RequiredItemQuantity)
 			{
-				player.SendSystemMessage("只有拥有" + 任务.xequiredItemQuantity + "个[" + ItmeClass.GetItemName(任务.xequiredItemId) + "]的玩家才可以进行该任务", 10, "任务提示");
+				player.SendSystemMessage("只有拥有" + 任务.RequiredItemQuantity + "个[" + ItmeClass.GetItemName(任务.RequiredItemId) + "]的玩家才可以进行该任务", 10, "任务提示");
 				return false;
 			}
 			if (扣除)
 			{
-				player.xemoveItem(num, 任务.xequiredItemQuantity);
+				player.RemoveItem(num, 任务.RequiredItemQuantity);
 			}
 		}
 		return true;
@@ -5714,7 +5714,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			player.SetQuestItem(value2.ItemId, value2.ItemQuantity);
 			return;
 		}
-		if (value2.xewardType != 0)
+		if (value2.RewardType != 0)
 		{
 			return;
 		}
@@ -5990,8 +5990,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			SendQuestPrompt(num, 21, 1);
 			if (物品类2 != null && 物品类3 != null)
 			{
-				xemoveItem(物品类2.物品位置, 1);
-				xemoveItem(物品类3.物品位置, 1);
+				RemoveItem(物品类2.物品位置, 1);
+				RemoveItem(物品类3.物品位置, 1);
 				AddItemWithAttributes(1000000654, GetInventoryEmptySlot(this), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 				SendQuestPrompt(num, 41, 0);
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, 1000000654, "地下密路结界符咒", 1, World.MaPhanKhu);
@@ -6053,7 +6053,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			if (物品类2 != null)
 			{
 				SetCutePetQuestState(num, 1);
-				xemoveItem(物品类2.物品位置, 1);
+				RemoveItem(物品类2.物品位置, 1);
 				AddItemWithAttributes(1000001437, GetInventoryEmptySlot(this), 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 				SendSystemMessage("灵宠 春花(1阶段)(活动)已经领取", 9, "系统提示");
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, 1000001437, "春花(1阶段)(活动)", 1, World.MaPhanKhu);
@@ -6108,7 +6108,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					if (BitConverter.ToInt32(TuiOTrangBi[物品类2.物品位置].物品数量, 0) > 4)
 					{
 						SetCutePetQuestState(num, 1);
-						xemoveItem(物品类2.物品位置, 4);
+						RemoveItem(物品类2.物品位置, 4);
 						SendSpringFlower(num);
 						SendSystemMessage("灵宠 春花(1阶段)(活动)已经升级成功", 9, "系统提示");
 					}
@@ -6172,7 +6172,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					if (BitConverter.ToInt32(TuiOTrangBi[物品类2.物品位置].物品数量, 0) > 10)
 					{
 						SetCutePetQuestState(num, 1);
-						xemoveItem(物品类2.物品位置, 10);
+						RemoveItem(物品类2.物品位置, 10);
 						SendSpringFlower(num);
 						SendSystemMessage("灵宠 春花(2阶段)(活动)已经升级成功", 9, "系统提示");
 					}
@@ -6566,7 +6566,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				break;
 			}
 			SendQuestPrompt(rwid, 21, 1);
-			xemoveItem(num2, num * 10);
+			RemoveItem(num2, num * 10);
 			AddItemWithAttributes(1000000426, num3, num, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 			SendQuestPrompt(rwid, 41, 0);
 			break;
@@ -6630,7 +6630,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				break;
 			}
 			SendQuestPrompt(rwid, 21, 1);
-			xemoveItem(num2, num * 10);
+			RemoveItem(num2, num * 10);
 			AddItemWithAttributes(1000000299, num3, num, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 			SendQuestPrompt(rwid, 41, 0);
 			break;
@@ -7435,7 +7435,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	}
 
 	// Nghiệp vụ: loại vật phẩm nhiệm vụ theo số lượng đã tiêu thụ.
-	public void xemoveQuestItem(int itemId, int itemQuantity)
+	public void RemoveQuestItem(int itemId, int itemQuantity)
 	{
 		if (itemQuantity <= 0 || !World.Itme.TryGetValue(itemId, out var value))
 		{
@@ -7504,7 +7504,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	// wrapper tương thích cho API trừ item nhiệm vụ legacy.
 	public void del任务物品(int itemId, int itemQuantity)
 	{
-		xemoveQuestItem(itemId, itemQuantity);
+		RemoveQuestItem(itemId, itemQuantity);
 	}
 
 	// wrapper tương thích cho API cập nhật dữ liệu nhiệm vụ legacy.
@@ -7561,7 +7561,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			foreach (KeyValuePair<int, int> item2 in value.RequiredItems)
 			{
 				int 位置 = 检查包裹物品数量(item2.Key, item2.Value * num2);
-				xemoveItem(位置, item2.Value * num2);
+				RemoveItem(位置, item2.Value * num2);
 			}
 			AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(num), num3, BitConverter.GetBytes(num2), new byte[60]);
 			道具组合提示(1, num, num2);
@@ -7595,7 +7595,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				if (BitConverter.ToInt32(TuiOTrangBi[m].物品ID, 0) == 1000000772)
 				{
-					xemoveItem(m, 2 * num2);
+					RemoveItem(m, 2 * num2);
 				}
 			}
 			AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(num), num10, BitConverter.GetBytes(num2), new byte[60]);
@@ -7621,7 +7621,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				道具组合提示(4, num, num2);
 				break;
 			}
-			xemoveItem(物品类2.物品位置, 3 * num2);
+			RemoveItem(物品类2.物品位置, 3 * num2);
 			AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(num), num8, BitConverter.GetBytes(num2), new byte[60]);
 			道具组合提示(1, num, num2);
 			break;
@@ -7655,13 +7655,13 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					{
 						if (num6 > 0)
 						{
-							xemoveItem(j, 1);
+							RemoveItem(j, 1);
 							num6--;
 						}
 					}
 					else if (BitConverter.ToInt32(TuiOTrangBi[j].物品ID, 0) == 1000000771)
 					{
-						xemoveItem(j, 10 * num2);
+						RemoveItem(j, 10 * num2);
 					}
 				}
 				for (int k = 0; k < num2; k++)
@@ -8034,7 +8034,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						}
 					}
 					AddItem(物品类2.物品全局ID, 物品类2.物品ID, num5, BitConverter.GetBytes(num4), 物品类2.物品属性);
-					players.xemoveItem(物品类2.物品位置, num4);
+					players.RemoveItem(物品类2.物品位置, num4);
 					if (value.数量 - num4 > 0)
 					{
 						value.数量 -= num4;
@@ -8831,12 +8831,12 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						LoaiVatPham 物品类5 = GetInventoryItem(World.MaVatPhamCanDeToTinh);
 						if (物品类5 != null)
 						{
-							xemoveItem(物品类5.物品位置, 1);
+							RemoveItem(物品类5.物品位置, 1);
 						}
 						LoaiVatPham 物品类6 = players8.GetInventoryItem(World.MaVatPhamCanDeToTinh);
 						if (物品类6 != null)
 						{
-							players8.xemoveItem(物品类6.物品位置, 1);
+							players8.RemoveItem(物品类6.物品位置, 1);
 						}
 					}
 					SendCouplePrompt(6, text2, text);
@@ -8919,8 +8919,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							players.DemNguocHuyQuanHe = 0;
 							players.VoCongMoi[2, 16] = null;
 							players.VoCongMoi[2, 17] = null;
-							xemoveItem(位置, 1);
-							players.xemoveItem(位置2, 1);
+							RemoveItem(位置, 1);
+							players.RemoveItem(位置2, 1);
 							SendSystemMessage("离婚完成，请下线后再上", 9, "离婚");
 							players.SendSystemMessage("离婚完成，请下线后再上", 9, "离婚");
 						}
@@ -9038,7 +9038,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						if (BitConverter.ToInt32(players7.TuiOTrangBi[l].物品ID, 0) == num10)
 						{
 							flag3 = true;
-							players7.xemoveItem(l, 1);
+							players7.RemoveItem(l, 1);
 							break;
 						}
 					}
@@ -9338,7 +9338,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						LoaiVatPham 物品类4 = GetInventoryItem(1000000333);
 						if (物品类4 != null)
 						{
-							xemoveItem(物品类4.物品位置, 1);
+							RemoveItem(物品类4.物品位置, 1);
 						}
 						WeddingEntryTicket = 1000000333;
 						WeddingMapId = 地图3;
@@ -9391,7 +9391,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						LoaiVatPham 物品类2 = GetInventoryItem(1000000334);
 						if (物品类2 != null)
 						{
-							xemoveItem(物品类2.物品位置, 1);
+							RemoveItem(物品类2.物品位置, 1);
 						}
 						WeddingEntryTicket = 1000000334;
 						WeddingMapId = 地图;
@@ -9444,7 +9444,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						LoaiVatPham 物品类3 = GetInventoryItem(1000000335);
 						if (物品类3 != null)
 						{
-							xemoveItem(物品类3.物品位置, 1);
+							RemoveItem(物品类3.物品位置, 1);
 						}
 						WeddingEntryTicket = 1000000335;
 						WeddingMapId = 地图2;
@@ -10016,7 +10016,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					base.Player_Qigong_point += num3;
 				}
-				xemoveItem(num, 1);
+				RemoveItem(num, 1);
 				base.Player_Qigong_point += num3;
 				byte[] array3 = Converter.hexStringToByte("AA5517002D01021011000100000009DC143C00000000000000000055AA");
 				Buffer.BlockCopy(BitConverter.GetBytes(1), 0, array3, 10, 4);
@@ -10272,28 +10272,28 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					case 2:
 					{
 						int value7 = xNG.Next(7, 9);
-						xemoveItem(BitConverter.ToInt32(array2, 0), 1);
+						RemoveItem(BitConverter.ToInt32(array2, 0), 1);
 						AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000721), num, BitConverter.GetBytes(value7), new byte[60]);
 						break;
 					}
 					case 3:
 					{
 						int value6 = xNG.Next(19, 21);
-						xemoveItem(BitConverter.ToInt32(array2, 0), 1);
+						RemoveItem(BitConverter.ToInt32(array2, 0), 1);
 						AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000722), num, BitConverter.GetBytes(value6), new byte[60]);
 						break;
 					}
 					case 4:
 					{
 						int value5 = xNG.Next(7, 11);
-						xemoveItem(BitConverter.ToInt32(array2, 0), 1);
+						RemoveItem(BitConverter.ToInt32(array2, 0), 1);
 						AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000723), num, BitConverter.GetBytes(value5), new byte[60]);
 						break;
 					}
 					case 5:
 					{
 						int value4 = xNG.Next(7, 11);
-						xemoveItem(BitConverter.ToInt32(array2, 0), 1);
+						RemoveItem(BitConverter.ToInt32(array2, 0), 1);
 						AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000724), num, BitConverter.GetBytes(value4), new byte[60]);
 						break;
 					}
@@ -10308,22 +10308,22 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					if (value2.FLD_LEVEL >= 100)
 					{
-						xemoveItem(BitConverter.ToInt32(array2, 0), 1);
+						RemoveItem(BitConverter.ToInt32(array2, 0), 1);
 						AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000736), num, BitConverter.GetBytes(value), new byte[60]);
 					}
 					else if (value2.FLD_LEVEL >= 80 && value2.FLD_LEVEL < 99)
 					{
-						xemoveItem(BitConverter.ToInt32(array2, 0), 1);
+						RemoveItem(BitConverter.ToInt32(array2, 0), 1);
 						AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000735), num, BitConverter.GetBytes(value), new byte[60]);
 					}
 					else if (value2.FLD_LEVEL >= 60 && value2.FLD_LEVEL < 79)
 					{
-						xemoveItem(BitConverter.ToInt32(array2, 0), 1);
+						RemoveItem(BitConverter.ToInt32(array2, 0), 1);
 						AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000734), num, BitConverter.GetBytes(value), new byte[60]);
 					}
 					else if (value2.FLD_LEVEL >= 40 && value2.FLD_LEVEL < 59)
 					{
-						xemoveItem(BitConverter.ToInt32(array2, 0), 1);
+						RemoveItem(BitConverter.ToInt32(array2, 0), 1);
 						AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000733), num, BitConverter.GetBytes(value), new byte[60]);
 					}
 				}
@@ -10333,23 +10333,23 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				switch (BitConverter.ToInt32(array, 0))
 				{
 				case 800000002:
-					xemoveItem(BitConverter.ToInt32(array2, 0), 1);
+					RemoveItem(BitConverter.ToInt32(array2, 0), 1);
 					AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000746), num, BitConverter.GetBytes(1), new byte[60]);
 					break;
 				case 800000001:
-					xemoveItem(BitConverter.ToInt32(array2, 0), 1);
+					RemoveItem(BitConverter.ToInt32(array2, 0), 1);
 					AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000745), num, BitConverter.GetBytes(1), new byte[60]);
 					break;
 				case 800000028:
-					xemoveItem(BitConverter.ToInt32(array2, 0), 1);
+					RemoveItem(BitConverter.ToInt32(array2, 0), 1);
 					AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000749), num, BitConverter.GetBytes(1), new byte[60]);
 					break;
 				case 800000024:
-					xemoveItem(BitConverter.ToInt32(array2, 0), 1);
+					RemoveItem(BitConverter.ToInt32(array2, 0), 1);
 					AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000748), num, BitConverter.GetBytes(1), new byte[60]);
 					break;
 				case 800000023:
-					xemoveItem(BitConverter.ToInt32(array2, 0), 1);
+					RemoveItem(BitConverter.ToInt32(array2, 0), 1);
 					AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000747), num, BitConverter.GetBytes(1), new byte[60]);
 					break;
 				}
@@ -10397,7 +10397,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						Form1.WriteLine(1, "制作物品列表错误" + value.ItemName);
 						return;
 					}
-					if (base.HoiPhucTheLuc >= value.xequiredVitalEnergy)
+					if (base.HoiPhucTheLuc >= value.RequiredVitalEnergy)
 					{
 						foreach (CraftingRequiredItem item in value.RequiredItems)
 						{
@@ -10509,7 +10509,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 					Random random = new Random(DateTime.Now.Millisecond);
 					int num2 = random.Next(1, 10000);
-					base.HoiPhucTheLuc -= value.xequiredVitalEnergy;
+					base.HoiPhucTheLuc -= value.RequiredVitalEnergy;
 					if (num2 < value.SuccessRate + (base.FLD_CapDoCheTao - value.CraftLevel) * 500)
 					{
 						flag = true;
@@ -10865,7 +10865,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				if (BitConverter.ToInt32(TuiOTrangBi[i].物品ID, 0) == item.ItemId && BitConverter.ToInt32(TuiOTrangBi[i].物品数量, 0) >= item.Quantity)
 				{
-					xemoveItem(i, item.Quantity * num2);
+					RemoveItem(i, item.Quantity * num2);
 					break;
 				}
 			}
@@ -11222,7 +11222,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				base.Client.SendMultiPacket(array6, array6.Length);
 			}
 			BroadcastMultiplePacketsToNearbyPlayers(array6, array6.Length);
-			xemoveItem(BitConverter.ToInt32(array3, 0), 1);
+			RemoveItem(BitConverter.ToInt32(array3, 0), 1);
 		}
 		catch (Exception ex)
 		{
@@ -11417,7 +11417,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					人物灵兽.Bs = BitConverter.ToInt16(array2, 0);
 				}
-				xemoveItem(BitConverter.ToInt32(array, 0), 1);
+				RemoveItem(BitConverter.ToInt32(array, 0), 1);
 			}
 		}
 		catch (Exception ex)
@@ -13083,12 +13083,12 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	// Nghiệp vụ: xử lý lõi cập nhật đồng phục môn phái.
 	public void HandleGuildUniformChangeCore(byte[] packetData, int packetLength)
 	{
-		PacketReader packetxeader = new PacketReader(packetData, packetLength, fixedSize: false);
-		packetxeader.Seek(10, SeekOrigin.Begin);
-		int 帮派id = packetxeader.ReadInt32();
-		packetxeader.ReadInt16();
-		base.Chu_NhanDien_TrangPhucBang = packetxeader.ReadInt16();
-		base.MauTrangPhucBangHoi = packetxeader.ReadInt16();
+		PacketReader packetReader = new PacketReader(packetData, packetLength, fixedSize: false);
+		packetReader.Seek(10, SeekOrigin.Begin);
+		int 帮派id = packetReader.ReadInt32();
+		packetReader.ReadInt16();
+		base.Chu_NhanDien_TrangPhucBang = packetReader.ReadInt16();
+		base.MauTrangPhucBangHoi = packetReader.ReadInt16();
 		byte[] array = Converter.hexStringToByte("AA551E0045049100100002000000020000003D000000000000000000000000003C9455AA");
 		Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
 		byte[] array2 = Converter.hexStringToByte("AA551E00450442151000B8530000010001001C800000002D3101000000000000000055AA");
@@ -13139,9 +13139,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	// Nghiệp vụ: truy vấn và gửi huy hiệu bang hội theo ID yêu cầu.
 	public void HandleGuildBadgeQueryCore(byte[] packetData, int packetLength)
 	{
-		PacketReader packetxeader = new PacketReader(packetData, packetLength, fixedSize: false);
-		packetxeader.Seek(10, SeekOrigin.Begin);
-		int id = packetxeader.ReadInt32();
+		PacketReader packetReader = new PacketReader(packetData, packetLength, fixedSize: false);
+		packetReader.Seek(10, SeekOrigin.Begin);
+		int id = packetReader.ReadInt32();
 		byte[] array = xxjhClass.GetGuildEmblem(id);
 		if (array != null)
 		{
@@ -13757,7 +13757,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array4, 10, 2);
 				BroadcastDataToNearbyPlayers(array4, array4.Length);
 				New人物模版.发色 = BitConverter.ToInt16(array2, 0);
-				xemoveItem(BitConverter.ToInt32(array, 0), 1);
+				RemoveItem(BitConverter.ToInt32(array, 0), 1);
 			}
 		}
 		catch (Exception ex)
@@ -13809,7 +13809,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array4, 10, 2);
 				BroadcastDataToNearbyPlayers(array4, array4.Length);
 				New人物模版.发型 = array2[0];
-				xemoveItem(BitConverter.ToInt32(array, 0), 1);
+				RemoveItem(BitConverter.ToInt32(array, 0), 1);
 				InitializeEquippedItems();
 				UpdateSkillsAndStatus();
 				BroadcastPlayerData();
@@ -14210,7 +14210,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 					if (num2 < 0)
 					{
-						xemoveItem(num, 1);
+						RemoveItem(num, 1);
 					}
 				}
 			}
@@ -14375,7 +14375,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					公有药品类2.时间 = (uint)timeSpan.TotalSeconds;
 					ThuocCongCong.TryAdd(公有药品类2.药品ID, 公有药品类2);
 					SetPublicItems(公有药品类2);
-					xemoveItem(num, 1);
+					RemoveItem(num, 1);
 					xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, 公有药品类2.药品ID, "无极金尊符(10天)", 1, World.MaPhanKhu);
 				}
 				break;
@@ -14389,7 +14389,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					公有药品类7.时间 = (uint)timeSpan6.TotalSeconds;
 					ThuocCongCong.TryAdd(公有药品类7.药品ID, 公有药品类7);
 					SetPublicItems(公有药品类7);
-					xemoveItem(num, 1);
+					RemoveItem(num, 1);
 					xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, 公有药品类7.药品ID, "无极金尊符(30天)", 1, World.MaPhanKhu);
 				}
 				break;
@@ -14403,7 +14403,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					公有药品类3.时间 = (uint)timeSpan2.TotalSeconds;
 					ThuocCongCong.TryAdd(公有药品类3.药品ID, 公有药品类3);
 					SetPublicItems(公有药品类3);
-					xemoveItem(num, 1);
+					RemoveItem(num, 1);
 					AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(800000005), num, BitConverter.GetBytes(1), new byte[60]);
 					xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, 公有药品类3.药品ID, "天启银尊符(30天)", 1, World.MaPhanKhu);
 				}
@@ -14418,7 +14418,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					公有药品类6.时间 = (uint)timeSpan5.TotalSeconds;
 					ThuocCongCong.TryAdd(公有药品类6.药品ID, 公有药品类6);
 					SetPublicItems(公有药品类6);
-					xemoveItem(num, 1);
+					RemoveItem(num, 1);
 					AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(800000005), num, BitConverter.GetBytes(1), new byte[60]);
 					xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, 公有药品类6.药品ID, "玄武赤炼符(30天)", 1, World.MaPhanKhu);
 				}
@@ -14433,7 +14433,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					公有药品类4.时间 = (uint)timeSpan3.TotalSeconds;
 					ThuocCongCong.TryAdd(公有药品类4.药品ID, 公有药品类4);
 					SetPublicItems(公有药品类4);
-					xemoveItem(num, 1);
+					RemoveItem(num, 1);
 					xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, 公有药品类4.药品ID, "至尊符(10天)", 1, World.MaPhanKhu);
 				}
 				break;
@@ -14447,14 +14447,14 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					公有药品类5.时间 = (uint)timeSpan4.TotalSeconds;
 					ThuocCongCong.TryAdd(公有药品类5.药品ID, 公有药品类5);
 					SetPublicItems(公有药品类5);
-					xemoveItem(num, 1);
+					RemoveItem(num, 1);
 					xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, 公有药品类5.药品ID, "至尊符(30天)", 1, World.MaPhanKhu);
 				}
 				break;
 			case 1008001582:
 			case 1008001583:
 			case 1008001584:
-				xemoveItem(num, 1);
+				RemoveItem(num, 1);
 				if (base.FLD_VIP != 0)
 				{
 					switch (itmeid)
@@ -14776,7 +14776,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				DanhSachTrangThaiThemMoi.TryAdd(itemId, value8);
 				if (amountType == 2)
 				{
-					base.FLD_NhanVat_Them_PhanTramXacSuatxoiVatPham += 0.01 * (double)amount;
+					base.FLD_NhanVat_Them_PhanTramXacSuatRoiVatPham += 0.01 * (double)amount;
 				}
 				break;
 			}
@@ -15577,7 +15577,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					base.NhanVatThemToiDa_HP += 300;
 					base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.1;
 					base.FLD_NhanVat_Them_GoldTheoPhanTram += 0.4;
-					base.FLD_NhanVat_Them_PhanTramXacSuatxoiVatPham += 0.2;
+					base.FLD_NhanVat_Them_PhanTramXacSuatRoiVatPham += 0.2;
 					break;
 				}
 				case 1008000239:
@@ -15722,7 +15722,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					DanhSachTrangThaiThem.TryAdd(追加状态类77.FLD_PID, 追加状态类77);
 					base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 1.0;
 					base.FLD_NhanVat_Them_GoldTheoPhanTram += 1.0;
-					base.FLD_NhanVat_Them_PhanTramXacSuatxoiVatPham += 1.0;
+					base.FLD_NhanVat_Them_PhanTramXacSuatRoiVatPham += 1.0;
 					base.FLD_NhanVat_Them_KyNangTheoPhanTram += 1.0;
 					break;
 				}
@@ -16861,14 +16861,14 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 								{
 									SendCraftingPrompt(num, -1, 0, TuiOTrangBi[num2]);
 								}
-								xemoveItem(hcItimesClass108.位置, 1);
+								RemoveItem(hcItimesClass108.位置, 1);
 								if (hcItimesClass109 != null)
 								{
-									xemoveItem(hcItimesClass109.位置, 1);
+									RemoveItem(hcItimesClass109.位置, 1);
 								}
 								if (BitConverter.ToInt32(TuiOTrangBi[hcItimesClass107.位置].物品ID, 0) != 0 && BitConverter.ToInt64(TuiOTrangBi[hcItimesClass107.位置].物品全局ID, 0) == BitConverter.ToInt64(hcItimesClass107.物品全局ID, 0))
 								{
-									xemoveItem(hcItimesClass107.位置, 1);
+									RemoveItem(hcItimesClass107.位置, 1);
 									AddItem(hcItimesClass107.物品全局ID, BitConverter.GetBytes(num80), hcItimesClass107.位置, hcItimesClass107.物品数量, hcItimesClass107.物品属性);
 								}
 								TuiOTrangBi[hcItimesClass107.位置].锁定 = false;
@@ -16900,21 +16900,21 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							goto end_IL_1239;
 							IL_260c:
 							HcItimesClass hcItimesClass111;
-							xemoveItem(hcItimesClass111.位置, 1);
+							RemoveItem(hcItimesClass111.位置, 1);
 							HcItimesClass hcItimesClass112;
 							if (hcItimesClass112 != null)
 							{
-								xemoveItem(hcItimesClass112.位置, 1);
+								RemoveItem(hcItimesClass112.位置, 1);
 							}
 							HcItimesClass hcItimesClass113;
 							if (hcItimesClass113 != null)
 							{
-								xemoveItem(hcItimesClass113.位置, 1);
+								RemoveItem(hcItimesClass113.位置, 1);
 							}
 							HcItimesClass hcItimesClass114;
 							if (hcItimesClass114 != null)
 							{
-								xemoveItem(hcItimesClass114.位置, 1);
+								RemoveItem(hcItimesClass114.位置, 1);
 							}
 							合成物品表.Clear();
 							UnlockCraftingSystem();
@@ -17171,7 +17171,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 								goto IL_1f13;
 							}
 							bool flag9 = false;
-							foreach (HeroClassWeaponxule value120 in World.英雄职业武器系统.Values)
+							foreach (HeroClassWeaponRule value120 in World.英雄职业武器系统.Values)
 							{
 								if (BitConverter.ToInt32(TuiOTrangBi[hcItimesClass115.位置].物品ID, 0) == value120.EquipmentId)
 								{
@@ -17182,7 +17182,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							if (flag9)
 							{
 								SendCraftingPrompt(num, 0, _craftFee, TuiOTrangBi[hcItimesClass115.位置]);
-								xemoveItem(hcItimesClass115.位置, 1);
+								RemoveItem(hcItimesClass115.位置, 1);
 								AddItem(hcItimesClass115.物品全局ID, hcItimesClass115.物品id, hcItimesClass115.位置, hcItimesClass115.物品数量, new byte[60]);
 								SendSystemMessage("英雄职业武器强化失败,武器保留.强化合成属性清空");
 								goto IL_260c;
@@ -17361,13 +17361,13 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000743), num81, BitConverter.GetBytes(value69), new byte[60]);
 							goto IL_25a7;
 							IL_1ed8:
-							xemoveItem(hcItimesClass115.位置, 1);
+							RemoveItem(hcItimesClass115.位置, 1);
 							AddItem(hcItimesClass115.物品全局ID, hcItimesClass115.物品id, hcItimesClass115.位置, hcItimesClass115.物品数量, hcItimesClass115.物品属性);
 							goto IL_1f13;
 							IL_25a7:
 							SendCraftingPrompt(num, 0, _craftFee, TuiOTrangBi[hcItimesClass115.位置]);
 							xxjhClass.RecordItemSynthesis(base.Userid, base.UserName, value68.ItmeNAME, num, "强化", "失败", TuiOTrangBi[hcItimesClass115.位置], World.MaPhanKhu);
-							xemoveItem(hcItimesClass115.位置, 1);
+							RemoveItem(hcItimesClass115.位置, 1);
 							goto IL_260c;
 							IL_22e6:
 							AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000742), num81, BitConverter.GetBytes(value69), new byte[60]);
@@ -17593,7 +17593,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							goto end_IL_2f8a;
 							IL_3eac:
 							HcItimesClass hcItimesClass147;
-							xemoveItem(hcItimesClass147.位置, 1);
+							RemoveItem(hcItimesClass147.位置, 1);
 							AddItem(hcItimesClass147.物品全局ID, hcItimesClass147.物品id, hcItimesClass147.位置, hcItimesClass147.物品数量, hcItimesClass147.物品属性);
 							goto IL_3ee7;
 							IL_30b6:
@@ -17868,10 +17868,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 									xxjhClass.RecordItemSynthesis(base.Userid, base.UserName, value104.ItmeNAME, num, "合成", "失败", TuiOTrangBi[hcItimesClass147.位置], World.MaPhanKhu);
 									SendCraftingPrompt(num, 0, _craftFee, TuiOTrangBi[hcItimesClass147.位置]);
 								}
-								xemoveItem(hcItimesClass148.位置, 1);
+								RemoveItem(hcItimesClass148.位置, 1);
 								if (hcItimesClass149 != null)
 								{
-									xemoveItem(hcItimesClass149.位置, 1);
+									RemoveItem(hcItimesClass149.位置, 1);
 								}
 								if (BitConverter.ToInt32(TuiOTrangBi[hcItimesClass147.位置].物品ID, 0) != 0)
 								{
@@ -18608,10 +18608,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 								value100 = int.Parse(text2 + num99);
 								break;
 							}
-							xemoveItem(hcItimesClass140.位置, 1);
-							xemoveItem(hcItimesClass141.位置, 1);
-							xemoveItem(hcItimesClass142.位置, 1);
-							xemoveItem(hcItimesClass143.位置, 1);
+							RemoveItem(hcItimesClass140.位置, 1);
+							RemoveItem(hcItimesClass141.位置, 1);
+							RemoveItem(hcItimesClass142.位置, 1);
+							RemoveItem(hcItimesClass143.位置, 1);
 							AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value101), hcItimesClass140.位置, BitConverter.GetBytes(1), BitConverter.GetBytes(value100));
 							合成物品表.Clear();
 							UnlockCraftingSystem();
@@ -18787,21 +18787,21 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							goto IL_8fd5;
 							IL_8fd5:
 							HcItimesClass hcItimesClass101;
-							xemoveItem(hcItimesClass101.位置, 1);
+							RemoveItem(hcItimesClass101.位置, 1);
 							HcItimesClass hcItimesClass102;
 							if (hcItimesClass102 != null)
 							{
-								xemoveItem(hcItimesClass102.位置, 1);
+								RemoveItem(hcItimesClass102.位置, 1);
 							}
 							HcItimesClass hcItimesClass103;
 							if (hcItimesClass103 != null)
 							{
-								xemoveItem(hcItimesClass103.位置, 1);
+								RemoveItem(hcItimesClass103.位置, 1);
 							}
 							HcItimesClass hcItimesClass104;
 							if (hcItimesClass104 != null)
 							{
-								xemoveItem(hcItimesClass104.位置, 1);
+								RemoveItem(hcItimesClass104.位置, 1);
 							}
 							base.Player_Money -= _craftFee;
 							UpdateMoneyAndWeight();
@@ -18812,7 +18812,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							_craftFee = 0;
 							goto end_IL_60d4;
 							IL_847e:
-							xemoveItem(hcItimesClass100.位置, 1);
+							RemoveItem(hcItimesClass100.位置, 1);
 							AddItem(hcItimesClass100.物品全局ID, hcItimesClass100.物品id, hcItimesClass100.位置, hcItimesClass100.物品数量, hcItimesClass100.物品属性);
 							goto IL_84d1;
 							IL_6185:
@@ -19467,7 +19467,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 										hcItimesClass100.强化数量 = World.ToiDaCuongHoaGiap;
 									}
 									hcItimesClass100.ConfigureStageAttributes();
-									xemoveItem(BitConverter.ToInt32(array17, 0), 1);
+									RemoveItem(BitConverter.ToInt32(array17, 0), 1);
 									if (hcItimesClass100.强化数量 >= int.Parse(World.SoLuongCuongHoaLonHonSeGuiThongBaoNhanh[1]))
 									{
 										SendEnhancementNews(base.UserName, hcItimesClass100.强化数量, hcItimesClass100.物品id, base.Player_Zx, 1);
@@ -19503,7 +19503,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 									{
 										break;
 									}
-									xemoveItem(hcItimesClass100.位置, 1);
+									RemoveItem(hcItimesClass100.位置, 1);
 									AddItem(hcItimesClass100.物品全局ID, hcItimesClass100.物品id, hcItimesClass100.位置, hcItimesClass100.物品数量, hcItimesClass100.物品属性);
 									break;
 								case 1008000024:
@@ -19521,7 +19521,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 									{
 										break;
 									}
-									xemoveItem(hcItimesClass100.位置, 1);
+									RemoveItem(hcItimesClass100.位置, 1);
 									AddItem(hcItimesClass100.物品全局ID, hcItimesClass100.物品id, hcItimesClass100.位置, hcItimesClass100.物品数量, hcItimesClass100.物品属性);
 									break;
 								case 1008000025:
@@ -19539,7 +19539,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 									{
 										break;
 									}
-									xemoveItem(hcItimesClass100.位置, 1);
+									RemoveItem(hcItimesClass100.位置, 1);
 									AddItem(hcItimesClass100.物品全局ID, hcItimesClass100.物品id, hcItimesClass100.位置, hcItimesClass100.物品数量, new byte[60]);
 									break;
 								case 1008000112:
@@ -19561,7 +19561,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 									{
 										break;
 									}
-									xemoveItem(hcItimesClass100.位置, 1);
+									RemoveItem(hcItimesClass100.位置, 1);
 									AddItem(hcItimesClass100.物品全局ID, hcItimesClass100.物品id, hcItimesClass100.位置, hcItimesClass100.物品数量, hcItimesClass100.物品属性);
 									break;
 								case 1008000113:
@@ -19579,7 +19579,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 									{
 										break;
 									}
-									xemoveItem(hcItimesClass100.位置, 1);
+									RemoveItem(hcItimesClass100.位置, 1);
 									AddItem(hcItimesClass100.物品全局ID, hcItimesClass100.物品id, hcItimesClass100.位置, hcItimesClass100.物品数量, hcItimesClass100.物品属性);
 									break;
 								case 1008000115:
@@ -19601,7 +19601,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 									{
 										break;
 									}
-									xemoveItem(hcItimesClass100.位置, 1);
+									RemoveItem(hcItimesClass100.位置, 1);
 									AddItem(hcItimesClass100.物品全局ID, hcItimesClass100.物品id, hcItimesClass100.位置, hcItimesClass100.物品数量, hcItimesClass100.物品属性);
 									break;
 								case 1008000116:
@@ -19619,7 +19619,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 									{
 										break;
 									}
-									xemoveItem(hcItimesClass100.位置, 1);
+									RemoveItem(hcItimesClass100.位置, 1);
 									AddItem(hcItimesClass100.物品全局ID, hcItimesClass100.物品id, hcItimesClass100.位置, hcItimesClass100.物品数量, hcItimesClass100.物品属性);
 									break;
 								case 1008001057:
@@ -19645,7 +19645,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 									{
 										break;
 									}
-									xemoveItem(hcItimesClass100.位置, 1);
+									RemoveItem(hcItimesClass100.位置, 1);
 									AddItem(hcItimesClass100.物品全局ID, hcItimesClass100.物品id, hcItimesClass100.位置, hcItimesClass100.物品数量, hcItimesClass100.物品属性);
 									break;
 								case 1008001058:
@@ -19671,12 +19671,12 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 									{
 										break;
 									}
-									xemoveItem(hcItimesClass100.位置, 1);
+									RemoveItem(hcItimesClass100.位置, 1);
 									AddItem(hcItimesClass100.物品全局ID, hcItimesClass100.物品id, hcItimesClass100.位置, hcItimesClass100.物品数量, hcItimesClass100.物品属性);
 									break;
 								}
 								SendCraftingPrompt(num, 0, _craftFee, TuiOTrangBi[hcItimesClass100.位置]);
-								xemoveItem(BitConverter.ToInt32(array17, 0), 1);
+								RemoveItem(BitConverter.ToInt32(array17, 0), 1);
 								goto IL_8fd5;
 							}
 							end_IL_60d4:;
@@ -20143,7 +20143,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							hcItimesClass124.属性1.属性数量 = 0;
 							hcItimesClass124.ConfigureAttributes();
 						}
-						xemoveItem(BitConverter.ToInt32(array31, 0), 1);
+						RemoveItem(BitConverter.ToInt32(array31, 0), 1);
 						if (BitConverter.ToInt32(TuiOTrangBi[hcItimesClass124.位置].物品ID, 0) != 0)
 						{
 							if (BitConverter.ToInt64(TuiOTrangBi[hcItimesClass124.位置].物品全局ID, 0) == BitConverter.ToInt64(hcItimesClass124.物品全局ID, 0))
@@ -20224,7 +20224,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							合成物品表.Clear();
 							goto end_IL_ac96;
 							IL_b5e3:
-							xemoveItem(hcItimesClass97.位置, 1);
+							RemoveItem(hcItimesClass97.位置, 1);
 							AddItem(hcItimesClass97.物品全局ID, hcItimesClass97.物品id, hcItimesClass97.位置, hcItimesClass97.物品数量, hcItimesClass97.物品属性);
 							goto IL_b636;
 							IL_acd2:
@@ -20353,10 +20353,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							}
 							goto IL_b540;
 							IL_b540:
-							xemoveItem(hcItimesClass98.位置, 1);
+							RemoveItem(hcItimesClass98.位置, 1);
 							if (hcItimesClass99 != null)
 							{
-								xemoveItem(hcItimesClass99.位置, 1);
+								RemoveItem(hcItimesClass99.位置, 1);
 							}
 							if (BitConverter.ToInt32(TuiOTrangBi[hcItimesClass97.位置].物品ID, 0) != 0)
 							{
@@ -20533,7 +20533,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						hcItimesClass128.阶段类型 = 0;
 						hcItimesClass128.阶段数量 = 0;
 						hcItimesClass128.ConfigureStageAttributes();
-						xemoveItem(BitConverter.ToInt32(array18, 0), 1);
+						RemoveItem(BitConverter.ToInt32(array18, 0), 1);
 						if (BitConverter.ToInt32(TuiOTrangBi[hcItimesClass128.位置].物品ID, 0) != 0)
 						{
 							if (BitConverter.ToInt64(TuiOTrangBi[hcItimesClass128.位置].物品全局ID, 0) == BitConverter.ToInt64(hcItimesClass128.物品全局ID, 0))
@@ -20680,18 +20680,18 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							Buffer.BlockCopy(TuiOTrangBi[num2].物品属性, 0, array2, 39, World.物品属性大小);
 							Buffer.BlockCopy(BitConverter.GetBytes(0), 0, array2, 95, 4);
 							Buffer.BlockCopy(BitConverter.GetBytes(0), 0, array2, 103, 4);
-							xemoveItem(hcItimesClass120.位置, 1);
+							RemoveItem(hcItimesClass120.位置, 1);
 							if (hcItimesClass120.FLD_FJ_进化 == 1 || hcItimesClass120.FLD_FJ_进化 == 2)
 							{
-								xemoveItem(hcItimesClass121.位置, 1);
+								RemoveItem(hcItimesClass121.位置, 1);
 							}
 							if (hcItimesClass122 != null)
 							{
-								xemoveItem(hcItimesClass122.位置, 1);
+								RemoveItem(hcItimesClass122.位置, 1);
 							}
 							if (BitConverter.ToInt32(TuiOTrangBi[hcItimesClass119.位置].物品ID, 0) != 0 && BitConverter.ToInt64(TuiOTrangBi[hcItimesClass119.位置].物品全局ID, 0) == BitConverter.ToInt64(hcItimesClass119.物品全局ID, 0))
 							{
-								xemoveItem(hcItimesClass119.位置, 1);
+								RemoveItem(hcItimesClass119.位置, 1);
 								AddItem(hcItimesClass119.物品全局ID, hcItimesClass119.物品id, hcItimesClass119.位置, hcItimesClass119.物品数量, hcItimesClass119.物品属性);
 							}
 							TuiOTrangBi[hcItimesClass119.位置].锁定 = false;
@@ -20854,7 +20854,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							goto end_IL_cf52;
 							IL_d9fa:
 							HcItimesClass hcItimesClass153;
-							xemoveItem(hcItimesClass153.位置, 1);
+							RemoveItem(hcItimesClass153.位置, 1);
 							AddItem(hcItimesClass153.物品全局ID, hcItimesClass153.物品id, hcItimesClass153.位置, hcItimesClass153.物品数量, hcItimesClass153.物品属性);
 							goto IL_da4d;
 							IL_d0db:
@@ -21053,10 +21053,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							{
 								SendCraftingPrompt(num, 0, 0, TuiOTrangBi[hcItimesClass153.位置]);
 							}
-							xemoveItem(hcItimesClass154.位置, 1);
+							RemoveItem(hcItimesClass154.位置, 1);
 							if (hcItimesClass155 != null)
 							{
-								xemoveItem(hcItimesClass155.位置, 1);
+								RemoveItem(hcItimesClass155.位置, 1);
 							}
 							if (BitConverter.ToInt32(TuiOTrangBi[hcItimesClass153.位置].物品ID, 0) != 0)
 							{
@@ -21354,10 +21354,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						{
 							SendCraftingPrompt(num, 0, 0, TuiOTrangBi[num2]);
 						}
-						xemoveItem(hcItimesClass135.位置, 1);
+						RemoveItem(hcItimesClass135.位置, 1);
 						if (hcItimesClass136 != null)
 						{
-							xemoveItem(hcItimesClass136.位置, 1);
+							RemoveItem(hcItimesClass136.位置, 1);
 						}
 						合成物品表.Clear();
 						UnlockCraftingSystem();
@@ -21529,8 +21529,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						Buffer.BlockCopy(BitConverter.GetBytes(TuiOTrangBi[num69].MagicAttribute3), 0, array16, 12, 4);
 						Buffer.BlockCopy(BitConverter.GetBytes(TuiOTrangBi[num69].MagicAttribute4), 0, array16, 16, 4);
 						AddItem(TuiOTrangBi[num70].物品全局ID, BitConverter.GetBytes(TuiOTrangBi[num70].Get物品ID), num71, BitConverter.GetBytes(1), array16);
-						xemoveItem(num69, 1);
-						xemoveItem(num70, 1);
+						RemoveItem(num69, 1);
+						RemoveItem(num70, 1);
 						SendCraftingPrompt(num, 1, 0, TuiOTrangBi[num70]);
 						break;
 					}
@@ -21724,11 +21724,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 										xxjhClass.RecordItemSynthesis(base.Userid, base.UserName, value57.ItmeNAME, num, "披风成品属性符", "失败", TuiOTrangBi[hcItimesClass88.位置], World.MaPhanKhu);
 										SendCraftingPrompt(num, 0, 0, TuiOTrangBi[hcItimesClass88.位置]);
 									}
-									xemoveItem(hcItimesClass95.位置, 1);
-									xemoveItem(BitConverter.ToInt32(array13, 0), 1);
+									RemoveItem(hcItimesClass95.位置, 1);
+									RemoveItem(BitConverter.ToInt32(array13, 0), 1);
 									if (hcItimesClass96 != null)
 									{
-										xemoveItem(hcItimesClass96.位置, 1);
+										RemoveItem(hcItimesClass96.位置, 1);
 									}
 									if (BitConverter.ToInt32(TuiOTrangBi[hcItimesClass88.位置].物品ID, 0) != 0)
 									{
@@ -21938,11 +21938,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 										xxjhClass.RecordItemSynthesis(base.Userid, base.UserName, value56.ItmeNAME, num, "至尊属性提升符", "失败", TuiOTrangBi[hcItimesClass92.位置], World.MaPhanKhu);
 										SendCraftingPrompt(num, 0, 0, TuiOTrangBi[hcItimesClass92.位置]);
 									}
-									xemoveItem(hcItimesClass93.位置, 1);
-									xemoveItem(BitConverter.ToInt32(array13, 0), 1);
+									RemoveItem(hcItimesClass93.位置, 1);
+									RemoveItem(BitConverter.ToInt32(array13, 0), 1);
 									if (hcItimesClass94 != null)
 									{
-										xemoveItem(hcItimesClass94.位置, 1);
+										RemoveItem(hcItimesClass94.位置, 1);
 									}
 									if (BitConverter.ToInt32(TuiOTrangBi[hcItimesClass92.位置].物品ID, 0) != 0)
 									{
@@ -22152,11 +22152,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 										xxjhClass.RecordItemSynthesis(base.Userid, base.UserName, value55.ItmeNAME, num, "属性提升符", "失败", TuiOTrangBi[hcItimesClass89.位置], World.MaPhanKhu);
 										SendCraftingPrompt(num, 0, 0, TuiOTrangBi[hcItimesClass89.位置]);
 									}
-									xemoveItem(hcItimesClass90.位置, 1);
-									xemoveItem(BitConverter.ToInt32(array13, 0), 1);
+									RemoveItem(hcItimesClass90.位置, 1);
+									RemoveItem(BitConverter.ToInt32(array13, 0), 1);
 									if (hcItimesClass91 != null)
 									{
-										xemoveItem(hcItimesClass91.位置, 1);
+										RemoveItem(hcItimesClass91.位置, 1);
 									}
 									if (BitConverter.ToInt32(TuiOTrangBi[hcItimesClass89.位置].物品ID, 0) != 0)
 									{
@@ -22343,11 +22343,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 												xxjhClass.RecordItemSynthesis(base.Userid, base.UserName, value54.ItmeNAME, num, "火龙之石", "失败", TuiOTrangBi[hcItimesClass85.位置], World.MaPhanKhu);
 												SendCraftingPrompt(num, 0, 0, TuiOTrangBi[hcItimesClass85.位置]);
 											}
-											xemoveItem(hcItimesClass86.位置, 1);
-											xemoveItem(BitConverter.ToInt32(array13, 0), 1);
+											RemoveItem(hcItimesClass86.位置, 1);
+											RemoveItem(BitConverter.ToInt32(array13, 0), 1);
 											if (hcItimesClass87 != null)
 											{
-												xemoveItem(hcItimesClass87.位置, 1);
+												RemoveItem(hcItimesClass87.位置, 1);
 											}
 											if (BitConverter.ToInt32(TuiOTrangBi[hcItimesClass85.位置].物品ID, 0) != 0)
 											{
@@ -22395,7 +22395,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 								打开仓库中 = false;
 								break;
 								IL_101b1:
-								xemoveItem(hcItimesClass88.位置, 1);
+								RemoveItem(hcItimesClass88.位置, 1);
 								AddItem(hcItimesClass88.物品全局ID, hcItimesClass88.物品id, hcItimesClass88.位置, hcItimesClass88.物品数量, hcItimesClass88.物品属性);
 								goto IL_10204;
 								IL_12543:
@@ -22407,15 +22407,15 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 								打开仓库中 = false;
 								break;
 								IL_124f0:
-								xemoveItem(hcItimesClass85.位置, 1);
+								RemoveItem(hcItimesClass85.位置, 1);
 								AddItem(hcItimesClass85.物品全局ID, hcItimesClass85.物品id, hcItimesClass85.位置, hcItimesClass85.物品数量, hcItimesClass85.物品属性);
 								goto IL_12543;
 								IL_10dea:
-								xemoveItem(hcItimesClass92.位置, 1);
+								RemoveItem(hcItimesClass92.位置, 1);
 								AddItem(hcItimesClass92.物品全局ID, hcItimesClass92.物品id, hcItimesClass92.位置, hcItimesClass92.物品数量, hcItimesClass92.物品属性);
 								goto IL_10e3d;
 								IL_11a23:
-								xemoveItem(hcItimesClass89.位置, 1);
+								RemoveItem(hcItimesClass89.位置, 1);
 								AddItem(hcItimesClass89.物品全局ID, hcItimesClass89.物品id, hcItimesClass89.位置, hcItimesClass89.物品数量, hcItimesClass89.物品属性);
 								goto IL_11a76;
 							}
@@ -22505,7 +22505,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 											return;
 										}
 										bool flag3 = false;
-										foreach (HeroClassWeaponxule value121 in World.英雄职业武器系统.Values)
+										foreach (HeroClassWeaponRule value121 in World.英雄职业武器系统.Values)
 										{
 											if (BitConverter.ToInt32(TuiOTrangBi[num2].物品ID, 0) == value121.EquipmentId)
 											{
@@ -22846,10 +22846,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 								xxjhClass.RecordItemSynthesis(base.Userid, base.UserName, value6.ItmeNAME, num, "附魂", "失败", TuiOTrangBi[hcItimesClass6.位置], World.MaPhanKhu);
 								SendCraftingPrompt(num, 0, 0, TuiOTrangBi[hcItimesClass6.位置]);
 							}
-							xemoveItem(hcItimesClass7.位置, 1);
+							RemoveItem(hcItimesClass7.位置, 1);
 							if (hcItimesClass8 != null)
 							{
-								xemoveItem(hcItimesClass8.位置, 1);
+								RemoveItem(hcItimesClass8.位置, 1);
 							}
 							if (BitConverter.ToInt32(TuiOTrangBi[hcItimesClass6.位置].物品ID, 0) != 0)
 							{
@@ -22864,7 +22864,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							}
 							goto IL_13cbb;
 							IL_13c68:
-							xemoveItem(hcItimesClass6.位置, 1);
+							RemoveItem(hcItimesClass6.位置, 1);
 							AddItem(hcItimesClass6.物品全局ID, hcItimesClass6.物品id, hcItimesClass6.位置, hcItimesClass6.物品数量, hcItimesClass6.物品属性);
 							goto IL_13cbb;
 							IL_13cbb:
@@ -23136,15 +23136,15 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 									hcItimesClass167.ConfigureStageAttributes();
 									SendCraftingPrompt(num, 0, 0, TuiOTrangBi[hcItimesClass167.位置]);
 								}
-								xemoveItem(BitConverter.ToInt32(array36, 0), 1);
-								xemoveItem(hcItimesClass168.位置, 1);
+								RemoveItem(BitConverter.ToInt32(array36, 0), 1);
+								RemoveItem(hcItimesClass168.位置, 1);
 								if (hcItimesClass169 != null)
 								{
-									xemoveItem(hcItimesClass169.位置, 1);
+									RemoveItem(hcItimesClass169.位置, 1);
 								}
 								if (BitConverter.ToInt32(TuiOTrangBi[hcItimesClass167.位置].物品ID, 0) != 0 && BitConverter.ToInt64(TuiOTrangBi[hcItimesClass167.位置].物品全局ID, 0) == BitConverter.ToInt64(hcItimesClass167.物品全局ID, 0))
 								{
-									xemoveItem(hcItimesClass167.位置, 1);
+									RemoveItem(hcItimesClass167.位置, 1);
 									AddItem(hcItimesClass167.物品全局ID, hcItimesClass167.物品id, hcItimesClass167.位置, hcItimesClass167.物品数量, hcItimesClass167.物品属性);
 								}
 								TuiOTrangBi[hcItimesClass167.位置].锁定 = false;
@@ -23345,19 +23345,19 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 								if (num106 >= num107)
 								{
 									hcItimesClass161.FLD_FJ_中级附魂 = hcItimesClass162.阶段数量;
-									xemoveItem(hcItimesClass161.位置, 1);
+									RemoveItem(hcItimesClass161.位置, 1);
 									AddItem(hcItimesClass161.物品全局ID, hcItimesClass161.物品id, hcItimesClass161.位置, hcItimesClass161.物品数量, hcItimesClass161.物品属性);
 									if (hcItimesClass162 != null)
 									{
-										xemoveItem(hcItimesClass162.位置, 1);
+										RemoveItem(hcItimesClass162.位置, 1);
 									}
 									if (hcItimesClass163 != null)
 									{
-										xemoveItem(hcItimesClass163.位置, 1);
+										RemoveItem(hcItimesClass163.位置, 1);
 									}
 									if (hcItimesClass160 != null)
 									{
-										xemoveItem(hcItimesClass160.位置, 1);
+										RemoveItem(hcItimesClass160.位置, 1);
 									}
 									TuiOTrangBi[hcItimesClass161.位置].锁定 = false;
 									合成物品表.Clear();
@@ -23370,15 +23370,15 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 								{
 									if (hcItimesClass162 != null)
 									{
-										xemoveItem(hcItimesClass162.位置, 1);
+										RemoveItem(hcItimesClass162.位置, 1);
 									}
 									if (hcItimesClass163 != null)
 									{
-										xemoveItem(hcItimesClass163.位置, 1);
+										RemoveItem(hcItimesClass163.位置, 1);
 									}
 									if (hcItimesClass160 != null)
 									{
-										xemoveItem(hcItimesClass160.位置, 1);
+										RemoveItem(hcItimesClass160.位置, 1);
 									}
 									TuiOTrangBi[hcItimesClass161.位置].锁定 = false;
 									合成物品表.Clear();
@@ -23679,11 +23679,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 								{
 									goto IL_16983;
 								}
-								xemoveItem(hcItimesClass83.位置, 1);
+								RemoveItem(hcItimesClass83.位置, 1);
 							}
 							else
 							{
-								xemoveItem(hcItimesClass83.位置, 1);
+								RemoveItem(hcItimesClass83.位置, 1);
 							}
 							goto IL_16b39;
 						}
@@ -23984,15 +23984,15 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						if (num51 >= num52)
 						{
 								hcItimesClass78.FLD_FJ_中级附魂 = 0;
-							xemoveItem(hcItimesClass78.位置, 1);
+							RemoveItem(hcItimesClass78.位置, 1);
 							AddItem(hcItimesClass78.物品全局ID, hcItimesClass78.物品id, hcItimesClass78.位置, hcItimesClass78.物品数量, hcItimesClass78.物品属性);
 							if (hcItimesClass79 != null)
 							{
-								xemoveItem(hcItimesClass79.位置, 1);
+								RemoveItem(hcItimesClass79.位置, 1);
 							}
 							if (hcItimesClass77 != null)
 							{
-								xemoveItem(hcItimesClass77.位置, 1);
+								RemoveItem(hcItimesClass77.位置, 1);
 							}
 							TuiOTrangBi[hcItimesClass78.位置].锁定 = false;
 							合成物品表.Clear();
@@ -24005,11 +24005,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						{
 							if (hcItimesClass79 != null)
 							{
-								xemoveItem(hcItimesClass79.位置, 1);
+								RemoveItem(hcItimesClass79.位置, 1);
 							}
 							if (hcItimesClass77 != null)
 							{
-								xemoveItem(hcItimesClass77.位置, 1);
+								RemoveItem(hcItimesClass77.位置, 1);
 							}
 							TuiOTrangBi[hcItimesClass78.位置].锁定 = false;
 							合成物品表.Clear();
@@ -24128,7 +24128,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							}
 							goto end_IL_18348;
 							IL_18a8e:
-							xemoveItem(hcItimesClass72.位置, 1);
+							RemoveItem(hcItimesClass72.位置, 1);
 							AddItem(hcItimesClass72.物品全局ID, hcItimesClass72.物品id, hcItimesClass72.位置, hcItimesClass72.物品数量, hcItimesClass72.物品属性);
 							goto IL_18ae1;
 							IL_191dc:
@@ -24354,14 +24354,14 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 										goto IL_18d81;
 									}
 									num47 = 12;
-									xemoveItem(hcItimesClass72.位置, 1);
+									RemoveItem(hcItimesClass72.位置, 1);
 									SendCraftingPrompt(num, 0, 0, TuiOTrangBi[num2]);
 								}
 								else if (BitConverter.ToInt32(hcItimesClass73.物品id, 0) == 1008000072)
 								{
 									hcItimesClass72.强化数量 = 0;
 									hcItimesClass72.ConfigureStageAttributes();
-									xemoveItem(hcItimesClass72.位置, 1);
+									RemoveItem(hcItimesClass72.位置, 1);
 									AddItem(hcItimesClass72.物品全局ID, hcItimesClass72.物品id, hcItimesClass72.位置, hcItimesClass72.物品数量, hcItimesClass72.物品属性);
 									TuiOTrangBi[hcItimesClass72.位置].锁定 = false;
 									SendCraftingPrompt(num, 0, 0, TuiOTrangBi[num2]);
@@ -24369,14 +24369,14 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 								else
 								{
 									num47 = 13;
-									xemoveItem(hcItimesClass72.位置, 1);
+									RemoveItem(hcItimesClass72.位置, 1);
 									SendCraftingPrompt(num, 0, 0, TuiOTrangBi[num2]);
 								}
 							}
 							else
 							{
 								num47 = 14;
-								xemoveItem(hcItimesClass72.位置, 1);
+								RemoveItem(hcItimesClass72.位置, 1);
 								SendCraftingPrompt(num, 0, 0, TuiOTrangBi[num2]);
 							}
 							goto IL_18f0e;
@@ -24428,19 +24428,19 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 								num47 = 16;
 								if (value50.FLD_LEVEL >= 130)
 								{
-									xemoveItem(value48.位置, 4);
+									RemoveItem(value48.位置, 4);
 								}
 								else if (value50.FLD_LEVEL >= 100)
 								{
-									xemoveItem(value48.位置, 3);
+									RemoveItem(value48.位置, 3);
 								}
 								else if (value50.FLD_LEVEL >= 80)
 								{
-									xemoveItem(value48.位置, 2);
+									RemoveItem(value48.位置, 2);
 								}
 								else
 								{
-									xemoveItem(value48.位置, 1);
+									RemoveItem(value48.位置, 1);
 								}
 								num47 = 17;
 							}
@@ -24451,24 +24451,24 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 								{
 									if (value50.FLD_LEVEL >= 130)
 									{
-										xemoveItem(value49.位置, 4);
+										RemoveItem(value49.位置, 4);
 									}
 									else if (value50.FLD_LEVEL >= 100)
 									{
-										xemoveItem(value49.位置, 2);
+										RemoveItem(value49.位置, 2);
 									}
 									else if (value50.FLD_LEVEL >= 80)
 									{
-										xemoveItem(value49.位置, 1);
+										RemoveItem(value49.位置, 1);
 									}
 									else
 									{
-										xemoveItem(value49.位置, 1);
+										RemoveItem(value49.位置, 1);
 									}
 								}
 								else
 								{
-									xemoveItem(value49.位置, 1);
+									RemoveItem(value49.位置, 1);
 								}
 								num47 = 19;
 							}
@@ -24476,7 +24476,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							if (hcItimesClass73 != null)
 							{
 								num47 = 21;
-								xemoveItem(hcItimesClass73.位置, 1);
+								RemoveItem(hcItimesClass73.位置, 1);
 							}
 							num47 = 22;
 							合成物品表.Clear();
@@ -24508,7 +24508,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							SendCraftingPrompt(num, 1, 0, TuiOTrangBi[num2]);
 							goto IL_18f0e;
 							IL_18d2e:
-							xemoveItem(hcItimesClass72.位置, 1);
+							RemoveItem(hcItimesClass72.位置, 1);
 							AddItem(hcItimesClass72.物品全局ID, hcItimesClass72.物品id, hcItimesClass72.位置, hcItimesClass72.物品数量, hcItimesClass72.物品属性);
 							goto IL_18d81;
 							end_IL_18348:;
@@ -25251,7 +25251,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 												num44 = 1;
 											}
 										}
-										xemoveItem(hcItimesClass51.位置, 1);
+										RemoveItem(hcItimesClass51.位置, 1);
 										AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(value41), num45, BitConverter.GetBytes(value40), new byte[60]);
 										int num46 = GetInventoryEmptySlot(this);
 										if (num46 != -1)
@@ -25482,7 +25482,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							goto end_IL_1c300;
 							IL_1ce85:
 							HcItimesClass hcItimesClass44;
-							xemoveItem(hcItimesClass44.位置, 1);
+							RemoveItem(hcItimesClass44.位置, 1);
 							AddItem(hcItimesClass44.物品全局ID, hcItimesClass44.物品id, hcItimesClass44.位置, hcItimesClass44.物品数量, hcItimesClass44.物品属性);
 							goto IL_1ced8;
 							IL_1d0b2:
@@ -25705,10 +25705,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							goto end_IL_1c300;
 							IL_1d130:
 							UpdateMoneyAndWeight();
-							xemoveItem(hcItimesClass45.位置, 1);
+							RemoveItem(hcItimesClass45.位置, 1);
 							if (hcItimesClass46 != null)
 							{
-								xemoveItem(hcItimesClass46.位置, 1);
+								RemoveItem(hcItimesClass46.位置, 1);
 							}
 							合成物品表.Clear();
 							UnlockCraftingSystem();
@@ -25722,7 +25722,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							SendCraftingPrompt(num, 1, _craftFee, TuiOTrangBi[hcItimesClass44.位置]);
 							goto IL_1d130;
 							IL_1d05f:
-							xemoveItem(hcItimesClass44.位置, 1);
+							RemoveItem(hcItimesClass44.位置, 1);
 							AddItem(hcItimesClass44.物品全局ID, hcItimesClass44.物品id, hcItimesClass44.位置, hcItimesClass44.物品数量, hcItimesClass44.物品属性);
 							goto IL_1d0b2;
 							IL_1d0cb:
@@ -25799,7 +25799,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							}
 							AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(num39), num36, BitConverter.GetBytes(num38), new byte[60]);
 							SendCraftingPrompt(num, 1, num38, TuiOTrangBi[hcItimesClass43.位置]);
-							xemoveItem(hcItimesClass43.位置, 1);
+							RemoveItem(hcItimesClass43.位置, 1);
 							合成物品表.Clear();
 							UnlockCraftingSystem();
 							end_IL_1d1fc:;
@@ -25918,7 +25918,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							}
 							goto end_IL_1d5af;
 							IL_1db19:
-							xemoveItem(hcItimesClass40.位置, 1);
+							RemoveItem(hcItimesClass40.位置, 1);
 							if (HopThanhAoChoang)
 							{
 								AddItem(hcItimesClass40.物品全局ID, hcItimesClass40.物品id, hcItimesClass40.位置, hcItimesClass40.物品数量, hcItimesClass40.物品属性);
@@ -25931,8 +25931,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							IL_1dbc4:
 							TuiOTrangBi[hcItimesClass40.位置].锁定 = false;
 							HopThanhAoChoang = false;
-							xemoveItem(hcItimesClass41.位置, 1);
-							xemoveItem(hcItimesClass42.位置, 1);
+							RemoveItem(hcItimesClass41.位置, 1);
+							RemoveItem(hcItimesClass42.位置, 1);
 							合成物品表.Clear();
 							UnlockCraftingSystem();
 							GoldIngotSynthesisEnabled = 0;
@@ -26180,7 +26180,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							合成物品表.Clear();
 							goto end_IL_1e3a7;
 							IL_1ec1b:
-							xemoveItem(hcItimesClass35.位置, 1);
+							RemoveItem(hcItimesClass35.位置, 1);
 							byte[] 物品ID;
 							byte[] array9;
 							AddItem(hcItimesClass35.物品全局ID, 物品ID, hcItimesClass35.位置, hcItimesClass35.物品数量, array9);
@@ -26193,7 +26193,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							goto end_IL_1e3a7;
 							IL_1e7f4:
 							double num34 = xNG.Next(1, 100);
-							double num35 = 120.0 - World.TyLeThanhCongxutTinh;
+							double num35 = 120.0 - World.TyLeThanhCongRutTinh;
 							if (hcItimesClass37 != null)
 							{
 								num34 += (double)GetLuckyTalismanBonus(BitConverter.ToInt32(hcItimesClass37.物品id, 0));
@@ -26242,10 +26242,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 								xxjhClass.RecordItemSynthesis(base.Userid, base.UserName, value24.ItmeNAME, num, "装备升真", "失败", TuiOTrangBi[hcItimesClass35.位置], World.MaPhanKhu);
 								SendCraftingPrompt(num, 0, _craftFee, TuiOTrangBi[hcItimesClass35.位置]);
 							}
-							xemoveItem(hcItimesClass36.位置, 1);
+							RemoveItem(hcItimesClass36.位置, 1);
 							if (hcItimesClass37 != null)
 							{
-								xemoveItem(hcItimesClass37.位置, 1);
+								RemoveItem(hcItimesClass37.位置, 1);
 							}
 							if (BitConverter.ToInt32(TuiOTrangBi[hcItimesClass35.位置].物品ID, 0) != 0)
 							{
@@ -26533,8 +26533,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 								hcItimesClass32.阶段类型 = hcItimesClass31.阶段类型;
 								hcItimesClass32.阶段数量 = hcItimesClass31.阶段数量;
 								hcItimesClass32.ConfigureStageAttributes();
-								xemoveItem(hcItimesClass31.位置, 1);
-								xemoveItem(hcItimesClass32.位置, 1);
+								RemoveItem(hcItimesClass31.位置, 1);
+								RemoveItem(hcItimesClass32.位置, 1);
 								if (ChuyenCuongHoa)
 								{
 									AddItem(hcItimesClass32.物品全局ID, hcItimesClass32.物品id, hcItimesClass32.位置, hcItimesClass32.物品数量, hcItimesClass32.物品属性);
@@ -26551,7 +26551,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 								SendCraftingPrompt(num, 5, 0, TuiOTrangBi[hcItimesClass31.位置]);
 								SendSystemMessage("强化转移失败", 10, "系统提示");
 							}
-							xemoveItem(num28, 1);
+							RemoveItem(num28, 1);
 							合成物品表.Clear();
 							UnlockCraftingSystem();
 							打开仓库中 = false;
@@ -26867,7 +26867,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 										SendSystemMessage("需要" + World.SoLuongBangPhachThuyNgocTieuHaoKhiCuongHoaLinhThu + "个冰魄水玉才能够强化灵宠");
 										return;
 									}
-									xemoveItem(物品类2.物品位置, World.SoLuongBangPhachThuyNgocTieuHaoKhiCuongHoaLinhThu);
+									RemoveItem(物品类2.物品位置, World.SoLuongBangPhachThuyNgocTieuHaoKhiCuongHoaLinhThu);
 									SendSystemMessage("强化灵宠扣除:" + World.SoLuongVuHoangBaoTieuHaoKhiCuongHoaLinhThu + "冰魄水玉");
 								}
 								SaveCharacterDataStoredProcedure();
@@ -26926,11 +26926,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							}
 							goto IL_21290;
 							IL_2123d:
-							xemoveItem(hcItimesClass24.位置, 1);
+							RemoveItem(hcItimesClass24.位置, 1);
 							AddItem(hcItimesClass24.物品全局ID, hcItimesClass24.物品id, hcItimesClass24.位置, hcItimesClass24.物品数量, hcItimesClass24.物品属性);
 							goto IL_21290;
 							IL_210bb:
-							xemoveItem(hcItimesClass24.位置, 1);
+							RemoveItem(hcItimesClass24.位置, 1);
 							AddItem(hcItimesClass24.物品全局ID, hcItimesClass24.物品id, hcItimesClass24.位置, hcItimesClass24.物品数量, hcItimesClass24.物品属性);
 							goto IL_2110e;
 							IL_2110e:
@@ -26941,10 +26941,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							SendPetCraftingPrompt(275, -1, 0, TuiOTrangBi[num3], 0);
 							goto IL_212a8;
 							IL_212a8:
-							xemoveItem(hcItimesClass25.位置, 1);
+							RemoveItem(hcItimesClass25.位置, 1);
 							if (hcItimesClass26 != null)
 							{
-								xemoveItem(hcItimesClass26.位置, 1);
+								RemoveItem(hcItimesClass26.位置, 1);
 							}
 							合成物品表.Clear();
 							UnlockCraftingSystem();
@@ -27222,14 +27222,14 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							{
 								SendCraftingPrompt(num, -1, 0, TuiOTrangBi[num2]);
 							}
-							xemoveItem(hcItimesClass16.位置, 1);
+							RemoveItem(hcItimesClass16.位置, 1);
 							if (hcItimesClass17 != null)
 							{
-								xemoveItem(hcItimesClass17.位置, 1);
+								RemoveItem(hcItimesClass17.位置, 1);
 							}
 							if (hcItimesClass18 != null)
 							{
-								xemoveItem(hcItimesClass18.位置, 1);
+								RemoveItem(hcItimesClass18.位置, 1);
 							}
 							if (BitConverter.ToInt32(TuiOTrangBi[hcItimesClass15.位置].物品ID, 0) != 0)
 							{
@@ -27250,7 +27250,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							GoldIngotSynthesisEnabled = 0;
 							return;
 							IL_2218a:
-							xemoveItem(hcItimesClass15.位置, 1);
+							RemoveItem(hcItimesClass15.位置, 1);
 							AddItem(hcItimesClass15.物品全局ID, hcItimesClass15.物品id, hcItimesClass15.位置, hcItimesClass15.物品数量, hcItimesClass15.物品属性);
 							goto IL_221dd;
 						}
@@ -27324,8 +27324,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 									}
 									return;
 								}
-								xemoveItem(num3, 1);
-								xemoveItem(hcItimesClass13.位置, 1);
+								RemoveItem(num3, 1);
+								RemoveItem(hcItimesClass13.位置, 1);
 								增加新宠物带时间(1000001150, hcItimesClass13.位置, 1, 3);
 								DateTime dateTime = DateTime.Now.AddDays(3.0);
 								DateTime now = DateTime.Now;
@@ -27386,13 +27386,13 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							goto end_IL_228ad;
 							IL_22ebc:
 							HcItimesClass hcItimesClass11;
-							xemoveItem(hcItimesClass11.位置, 1);
+							RemoveItem(hcItimesClass11.位置, 1);
 							AddItem(hcItimesClass11.物品全局ID, hcItimesClass11.物品id, hcItimesClass11.位置, hcItimesClass11.物品数量, hcItimesClass11.物品属性);
 							goto IL_22f0f;
 							IL_22f0f:
 							TuiOTrangBi[hcItimesClass11.位置].锁定 = false;
 							byte[] array5;
-							xemoveItem(BitConverter.ToInt32(array5, 0), 1);
+							RemoveItem(BitConverter.ToInt32(array5, 0), 1);
 							合成物品表.Clear();
 							UnlockCraftingSystem();
 							GoldIngotSynthesisEnabled = 0;
@@ -27499,7 +27499,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							}
 							if (hcItimesClass12 != null)
 							{
-								xemoveItem(hcItimesClass12.位置, 1);
+								RemoveItem(hcItimesClass12.位置, 1);
 							}
 							if (BitConverter.ToInt32(TuiOTrangBi[hcItimesClass11.位置].物品ID, 0) != 0)
 							{
@@ -27691,8 +27691,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							int fLD_MAGIC8 = TuiOTrangBi[hcItimesClass4.位置].FLD_MAGIC2;
 							int fLD_MAGIC9 = TuiOTrangBi[hcItimesClass4.位置].FLD_MAGIC3;
 							int fLD_MAGIC10 = TuiOTrangBi[hcItimesClass4.位置].FLD_MAGIC4;
-							xemoveItem(num3, 1);
-							xemoveItem(位置2, 1);
+							RemoveItem(num3, 1);
+							RemoveItem(位置2, 1);
 							int 绑定2 = 0;
 							if (TuiOTrangBi[hcItimesClass4.位置].物品绑定)
 							{
@@ -27887,8 +27887,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 								int fLD_MAGIC3 = TuiOTrangBi[hcItimesClass2.位置].FLD_MAGIC2;
 								int fLD_MAGIC4 = TuiOTrangBi[hcItimesClass2.位置].FLD_MAGIC3;
 								int fLD_MAGIC5 = TuiOTrangBi[hcItimesClass2.位置].FLD_MAGIC4;
-								xemoveItem(num3, 1);
-								xemoveItem(位置, 1);
+								RemoveItem(num3, 1);
+								RemoveItem(位置, 1);
 								int 绑定 = 0;
 								if (TuiOTrangBi[hcItimesClass2.位置].物品绑定)
 								{
@@ -27960,7 +27960,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							}
 						}
 						IL_17494:
-						xemoveItem(hcItimesClass9.位置, 1);
+						RemoveItem(hcItimesClass9.位置, 1);
 						if (World.Itme.TryGetValue(num20, out value7))
 						{
 							byte[] array4 = new byte[World.物品属性大小];
@@ -27975,7 +27975,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						IL_175b2:
 						if (hcItimesClass80 != null)
 						{
-							xemoveItem(hcItimesClass80.位置, 1);
+							RemoveItem(hcItimesClass80.位置, 1);
 						}
 						SendCraftingPrompt(num, 21, _craftFee, TuiOTrangBi[hcItimesClass9.位置]);
 						goto IL_17601;
@@ -27997,7 +27997,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						SendCraftingPrompt(num, 0, 0, TuiOTrangBi[num69]);
 						break;
 						IL_a9b2:
-						xemoveItem(hcItimesClass124.位置, 1);
+						RemoveItem(hcItimesClass124.位置, 1);
 						AddItem(hcItimesClass124.物品全局ID, hcItimesClass124.物品id, hcItimesClass124.位置, hcItimesClass124.物品数量, hcItimesClass124.物品属性);
 						goto IL_aa05;
 						IL_aa05:
@@ -28017,11 +28017,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						SendCraftingPrompt(num, 1, 0, TuiOTrangBi[hcItimesClass128.位置]);
 						break;
 						IL_bd79:
-						xemoveItem(hcItimesClass128.位置, 1);
+						RemoveItem(hcItimesClass128.位置, 1);
 						AddItem(hcItimesClass128.物品全局ID, hcItimesClass128.物品id, hcItimesClass128.位置, hcItimesClass128.物品数量, hcItimesClass128.物品属性);
 						goto IL_bdcc;
 						IL_16739:
-						xemoveItem(hcItimesClass83.位置, 1);
+						RemoveItem(hcItimesClass83.位置, 1);
 						if (World.Itme.TryGetValue(num57, out value95))
 						{
 							byte[] array20 = new byte[World.物品属性大小];
@@ -28040,7 +28040,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						IL_16857:
 						if (hcItimesClass84 != null)
 						{
-							xemoveItem(hcItimesClass84.位置, 1);
+							RemoveItem(hcItimesClass84.位置, 1);
 						}
 						xxjhClass.RecordItemSynthesis(base.Userid, base.UserName, value53.ItmeNAME, num, "首饰升级", "成功", TuiOTrangBi[hcItimesClass83.位置], World.MaPhanKhu);
 						SendCraftingPrompt(num, 11, _craftFee, TuiOTrangBi[hcItimesClass83.位置]);
@@ -28059,7 +28059,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						}
 						goto IL_16b39;
 						IL_169eb:
-						xemoveItem(hcItimesClass83.位置, 1);
+						RemoveItem(hcItimesClass83.位置, 1);
 						if (World.Itme.TryGetValue(num58, out value106))
 						{
 							byte[] array32 = new byte[World.物品属性大小];
@@ -28074,7 +28074,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						IL_16b39:
 						if (hcItimesClass84 != null)
 						{
-							xemoveItem(hcItimesClass84.位置, 1);
+							RemoveItem(hcItimesClass84.位置, 1);
 						}
 						SendCraftingPrompt(num, 10, _craftFee, TuiOTrangBi[hcItimesClass83.位置]);
 						goto IL_16b88;
@@ -28103,7 +28103,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						}
 						goto IL_17359;
 						IL_1723b:
-						xemoveItem(hcItimesClass9.位置, 1);
+						RemoveItem(hcItimesClass9.位置, 1);
 						if (World.Itme.TryGetValue(num88, out value115))
 						{
 							byte[] array35 = new byte[World.物品属性大小];
@@ -28118,7 +28118,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						IL_17359:
 						if (hcItimesClass80 != null)
 						{
-							xemoveItem(hcItimesClass80.位置, 1);
+							RemoveItem(hcItimesClass80.位置, 1);
 						}
 						SendCraftingPrompt(num, 21, _craftFee, TuiOTrangBi[hcItimesClass9.位置]);
 						goto IL_17601;
@@ -29691,7 +29691,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		{
 			if (rewardTier.Tier == tier)
 			{
-				result = rewardTier.xewardPackageId;
+				result = rewardTier.RewardPackageId;
 			}
 		}
 		return result;
@@ -30165,7 +30165,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					{
 						if (BitConverter.ToInt32(TuiOTrangBi[l].物品ID, 0) == int.Parse(array3[0]))
 						{
-							xemoveItem(l, int.Parse(array3[1]));
+							RemoveItem(l, int.Parse(array3[1]));
 							break;
 						}
 					}
@@ -30243,7 +30243,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					continue;
 				}
-				foreach (HeroClassWeaponxule value2 in World.英雄职业武器系统.Values)
+				foreach (HeroClassWeaponRule value2 in World.英雄职业武器系统.Values)
 				{
 					if (BitConverter.ToInt32(TuiOTrangBi[i].物品ID, 0) == value2.EquipmentId)
 					{
@@ -30390,7 +30390,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	{
 		try
 		{
-			foreach (HeroClassWeaponxule value in World.英雄职业武器系统.Values)
+			foreach (HeroClassWeaponRule value in World.英雄职业武器系统.Values)
 			{
 				if (base.Player_Job != value.Job || base.Player_Job_leve != value.JobStage)
 				{
@@ -30456,7 +30456,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					break;
 				}
 				bool flag = false;
-				foreach (HeroClassWeaponxule value2 in World.英雄职业武器系统.Values)
+				foreach (HeroClassWeaponRule value2 in World.英雄职业武器系统.Values)
 				{
 					if (BitConverter.ToInt32(TuiOTrangBi[i].物品ID, 0) == value2.EquipmentId)
 					{
@@ -30521,7 +30521,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			if (flag)
 			{
-				xemoveItem(位置, 1);
+				RemoveItem(位置, 1);
 			}
 			double num = 0.0;
 			double num2 = 0.0;
@@ -30558,7 +30558,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					continue;
 				}
 				bool flag = false;
-				foreach (HeroClassWeaponxule value2 in World.英雄职业武器系统.Values)
+				foreach (HeroClassWeaponRule value2 in World.英雄职业武器系统.Values)
 				{
 					if (BitConverter.ToInt32(TuiOTrangBi[i].物品ID, 0) == value2.EquipmentId)
 					{
@@ -30606,7 +30606,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					break;
 				}
 				bool flag = false;
-				foreach (HeroClassWeaponxule value2 in World.英雄职业武器系统.Values)
+				foreach (HeroClassWeaponRule value2 in World.英雄职业武器系统.Values)
 				{
 					if (BitConverter.ToInt32(TuiOTrangBi[i].物品ID, 0) == value2.EquipmentId)
 					{
@@ -30686,15 +30686,15 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				SendSystemMessage("CDK不存在", 20, "系统提示");
 				return true;
 			}
-			DataRow dataxow = dBToDataTable.Rows[0];
-			if ((int)dataxow["是否领取"] != 0)
+			DataRow dataRow = dBToDataTable.Rows[0];
+			if ((int)dataRow["是否领取"] != 0)
 			{
 				SendSystemMessage($"CDK[{result}]已被领取！", 20, "系统提示");
 				return true;
 			}
 			try
 			{
-				string sqlCommand2 = "UPDATE CDK SET 是否领取 = 1 WHERE id = " + dataxow["id"]?.ToString() + " AND 是否领取 = 0";
+				string sqlCommand2 = "UPDATE CDK SET 是否领取 = 1 WHERE id = " + dataRow["id"]?.ToString() + " AND 是否领取 = 0";
 				if (DBA.ExeSqlCommand(sqlCommand2, "GameServer") == 0)
 				{
 					SendSystemMessage($"CDK[{result}]已被其他用户领取！", 20, "系统提示");
@@ -30705,7 +30705,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			catch (Exception)
 			{
-				string sqlCommand3 = "UPDATE CDK SET 是否领取 = 0 WHERE id = " + dataxow["id"];
+				string sqlCommand3 = "UPDATE CDK SET 是否领取 = 0 WHERE id = " + dataRow["id"];
 				DBA.ExeSqlCommand(sqlCommand3, "GameServer");
 				SendSystemMessage("CDK兑换过程中发生错误，请稍后再试", 30, "系统提示");
 			}
@@ -31609,7 +31609,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				if (int.Parse(array4[0]) == num6 && TuiOTrangBi[0].Get物品数量 >= int.Parse(array4[1]))
 				{
 					flag5 = true;
-					xemoveItem(0, 1);
+					RemoveItem(0, 1);
 					if (value11.元宝 != 0 && base.FLD_RXPIONT != World.帐号总元宝上限)
 					{
 						AuditGoldData(value11.元宝, 1, "命令回收");
@@ -31774,7 +31774,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			if (flag6)
 			{
-				xemoveItem(位置, 1);
+				RemoveItem(位置, 1);
 			}
 			SendSystemMessage("离婚完成，请下线后再上", 9, "[系统提示]");
 			CharacterRelog(null, 0);
@@ -32150,7 +32150,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
         }
         if (array.Length >= 3 && array[0] == World.发红包命令)
 		{
-			if (World.红包系统.xemainCount > 0)
+			if (World.红包系统.RemainCount > 0)
 			{
 				SendSystemMessage("系统有其他人已经发红包,请输入[" + World.抢红包命令 + "]吧!", 10, "系统提示");
 				return true;
@@ -32195,8 +32195,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				string 内容 = string.Format(World.发红包公告, base.UserName, int.Parse(array[1]), int.Parse(array[2]));
 				World.BroadcastSystemNotice(内容, 6, "公告");
-				World.红包系统.xemainCount = int.Parse(array[2]);
-				World.红包系统.xemainMonry = int.Parse(array[1]);
+				World.红包系统.RemainCount = int.Parse(array[2]);
+				World.红包系统.RemainMonry = int.Parse(array[1]);
 				AuditGoldData(int.Parse(array[1]), 0, "红包");
 				return true;
 			}
@@ -32207,7 +32207,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		{
 			if (World.参加红包列表.Contains(this))
 			{
-				if (World.红包系统.xemainCount > 0)
+				if (World.红包系统.RemainCount > 0)
 				{
 					World.参加红包列表.Remove(this);
 					if (SoLanGianhBaoLiXi == 0)
@@ -32430,7 +32430,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			玫瑰称号积分 += num12;
 			UpdateRoseRanking(this, this, num12);
-			xemoveItem(0, 1);
+			RemoveItem(0, 1);
 			获得玫瑰称号属性();
 			SendSystemMessage("玫瑰数量增加" + num12 + "朵!", 10, "[系统提示]");
 			return true;
@@ -32657,7 +32657,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					num15 += 100.0 * base.GMTool_XacSuat_CuongHoa_HopThanh;
 					SendSystemMessage("后台模式中100%成功率");
 				}
-				xemoveItem(1, 1);
+				RemoveItem(1, 1);
 				double num16 = 120.0 - World.TyLeThanhCongLinhHonDau;
 				if (GM模式 == 19)
 				{
@@ -32676,7 +32676,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						num17 = World.SoLuongPhuHonToiDa;
 					}
 					Buffer.BlockCopy(BitConverter.GetBytes(num17), 0, 物品属性, 46, 4);
-					xemoveItem(0, 1);
+					RemoveItem(0, 1);
 					增加物品带绑定(物品全局ID, 物品ID, 0, 物品数量, 物品属性, 绑定: false);
 					SendSystemMessage("附魂成功。");
 				}
@@ -32718,7 +32718,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		return true;
 	}
 
-	public void 制造xemoveItem(int itemPosition, int quantity)
+	public void 制造RemoveItem(int itemPosition, int quantity)
 	{
 		byte[] array = Converter.hexStringToByte("AA5522000000220014000111000041EEF805010000000000000000000000000000000000000055AA");
 		Buffer.BlockCopy(BitConverter.GetBytes(itemPosition), 0, array, 11, 4);
@@ -33702,7 +33702,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				if (players.元宝金币商店开关 == 1)
 				{
-					if (players.Player_Money + value.价格 * num5 > base.FLD_MoxongNganLuong)
+					if (players.Player_Money + value.价格 * num5 > base.FLD_MoRongNganLuong)
 					{
 						SendSystemMessage("对方持有金币数过多,无法购买", 9, "系统提示");
 						LeaveStore(num2);
@@ -33860,7 +33860,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						xxjhClass.RecordItemLock(userid, userName, userid2, userName2, 全局ID, 物品ID, 物品名, 物品数量, 物品属性, num8, "个人店铺锁定", World.MaPhanKhu);
 					}
 					个人店铺AddItem(物品类2.物品全局ID, 物品类2.物品ID, num6, BitConverter.GetBytes(num5), 物品类2.物品属性, num8);
-					players.xemoveItem(物品类2.物品位置, num5);
+					players.RemoveItem(物品类2.物品位置, num5);
 					InitializeEquipmentBag();
 					players.InitializeEquipmentBag();
 					if (value.数量 - num5 > 0)
@@ -34041,9 +34041,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		byte[] data = packetData; int length = packetLength;
 		try
 		{
-			PacketReader packetxeader = new PacketReader(data, length, fixedSize: false);
-			packetxeader.Seek(10, SeekOrigin.Begin);
-			string text = packetxeader.ReadFixedString(30).Trim();
+			PacketReader packetReader = new PacketReader(data, length, fixedSize: false);
+			packetReader.Seek(10, SeekOrigin.Begin);
+			string text = packetReader.ReadFixedString(30).Trim();
 			if (text.Length > 16)
 			{
 				if (base.Client != null)
@@ -34101,8 +34101,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			else
 			{
-				packetxeader.Seek(78, SeekOrigin.Begin);
-				base.Client.BoundAccount = packetxeader.ReadFixedString(28).Replace("\0", string.Empty).Trim();
+				packetReader.Seek(78, SeekOrigin.Begin);
+				base.Client.BoundAccount = packetReader.ReadFixedString(28).Replace("\0", string.Empty).Trim();
 				base.Userid = text;
 					World.conn.SendText("用户登陆|" + text + "|" + base.Client.ToString() + "|" + World.IDMayChu + "|" + base.ID_ToanServerCuaNhanVat + "|" + base.Client.BoundAccount + "|0|NULL");
 			}
@@ -36359,7 +36359,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				});
 				World.BroadcastSystemNotice("玩家[" + base.UserName + "]使用换名符将名字更换为[" + text + "],这货肯定是为了躲避仇家追杀!", 6, "公告");
 				base.UserName = text;
-				xemoveItem(BitConverter.ToInt32(array2, 0), 1);
+				RemoveItem(BitConverter.ToInt32(array2, 0), 1);
 				InitializeEquippedItems();
 							LeaveCurrentMap(base.NhanVatToaDo_BanDo);
 				RefreshNearbyPlayers();
@@ -36669,7 +36669,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			else
 			{
-				xemoveItem(物品类2.物品位置, 1);
+				RemoveItem(物品类2.物品位置, 1);
 				flag = true;
 			}
 		}
@@ -38595,19 +38595,19 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	{
 		
 		ModifyPacket(packetData, packetLength);
-		PacketReader packetxeader = new PacketReader(packetData, packetLength, fixedSize: false);
-		packetxeader.Seek(10, SeekOrigin.Begin);
-		Config.PartyEnabled = packetxeader.ReadInt8();
-		Config.TradingEnabled = packetxeader.ReadInt8();
-		Config.VoiceMessageEnabled = packetxeader.ReadInt8();
-		packetxeader.ReadInt8();
+		PacketReader packetReader = new PacketReader(packetData, packetLength, fixedSize: false);
+		packetReader.Seek(10, SeekOrigin.Begin);
+		Config.PartyEnabled = packetReader.ReadInt8();
+		Config.TradingEnabled = packetReader.ReadInt8();
+		Config.VoiceMessageEnabled = packetReader.ReadInt8();
+		packetReader.ReadInt8();
 		int originalClothingEnabled = Config.OriginalClothingEnabled;
-		Config.OriginalClothingEnabled = packetxeader.ReadInt8();
-		Config.EquipmentLookupEnabled = packetxeader.ReadInt8();
+		Config.OriginalClothingEnabled = packetReader.ReadInt8();
+		Config.EquipmentLookupEnabled = packetReader.ReadInt8();
 		int hairStyleEnabled = Config.HairStyleEnabled;
-		Config.HairStyleEnabled = packetxeader.ReadInt8();
+		Config.HairStyleEnabled = packetReader.ReadInt8();
 		int martialHonorEnabled = Config.MartialHonorEnabled;
-		Config.MartialHonorEnabled = packetxeader.ReadInt8();
+		Config.MartialHonorEnabled = packetReader.ReadInt8();
 		double num = World.Wxlever[8].武勋点;
 		double num2 = World.Wxlever[9].武勋点;
 		if (base.GiaiDoanVoCong < 8 && base.Player_Zx != 0)
@@ -38643,12 +38643,12 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			World.BroadcastGrandMartialTitleAward(base.UserName, base.Player_Zx);
 		}
-		Config.SearchEnabled = packetxeader.ReadInt8();
-		Config.ConfessionEnabled = packetxeader.ReadInt8();
+		Config.SearchEnabled = packetReader.ReadInt8();
+		Config.ConfessionEnabled = packetReader.ReadInt8();
 		int vegetableWeaponEnabled = Config.VegetableWeaponEnabled;
-		Config.VegetableWeaponEnabled = packetxeader.ReadInt8();
-		packetxeader.ReadInt8();
-		Config.PetExperienceRate = packetxeader.ReadInt8();
+		Config.VegetableWeaponEnabled = packetReader.ReadInt8();
+		packetReader.ReadInt8();
+		Config.PetExperienceRate = packetReader.ReadInt8();
 		UpdatePlayerData(this);
 		UpdateEquipmentEffectsForPlayer(this, this);
 		if (originalClothingEnabled != Config.OriginalClothingEnabled || vegetableWeaponEnabled != Config.VegetableWeaponEnabled || hairStyleEnabled != Config.HairStyleEnabled || martialHonorEnabled != Config.MartialHonorEnabled)
@@ -38668,19 +38668,19 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	{
 		
 		ModifyPacket(packetData, packetLength);
-		PacketReader packetxeader = new PacketReader(packetData, packetLength, fixedSize: false);
-		packetxeader.Seek(10, SeekOrigin.Begin);
-		Config.PartyEnabled = packetxeader.ReadInt8();
-		Config.TradingEnabled = packetxeader.ReadInt8();
-		Config.VoiceMessageEnabled = packetxeader.ReadInt8();
-		packetxeader.ReadInt8();
+		PacketReader packetReader = new PacketReader(packetData, packetLength, fixedSize: false);
+		packetReader.Seek(10, SeekOrigin.Begin);
+		Config.PartyEnabled = packetReader.ReadInt8();
+		Config.TradingEnabled = packetReader.ReadInt8();
+		Config.VoiceMessageEnabled = packetReader.ReadInt8();
+		packetReader.ReadInt8();
 		int originalClothingEnabled = Config.OriginalClothingEnabled;
-		Config.OriginalClothingEnabled = packetxeader.ReadInt8();
-		Config.EquipmentLookupEnabled = packetxeader.ReadInt8();
+		Config.OriginalClothingEnabled = packetReader.ReadInt8();
+		Config.EquipmentLookupEnabled = packetReader.ReadInt8();
 		int hairStyleEnabled = Config.HairStyleEnabled;
-		Config.HairStyleEnabled = packetxeader.ReadInt8();
+		Config.HairStyleEnabled = packetReader.ReadInt8();
 		int martialHonorEnabled = Config.MartialHonorEnabled;
-		Config.MartialHonorEnabled = packetxeader.ReadInt8();
+		Config.MartialHonorEnabled = packetReader.ReadInt8();
 		double num = World.Wxlever[8].武勋点;
 		double num2 = World.Wxlever[9].武勋点;
 		if (base.GiaiDoanVoCong < 8 && base.Player_Zx != 0)
@@ -38716,12 +38716,12 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			World.BroadcastGrandMartialTitleAward(base.UserName, base.Player_Zx);
 		}
-		Config.SearchEnabled = packetxeader.ReadInt8();
-		Config.ConfessionEnabled = packetxeader.ReadInt8();
+		Config.SearchEnabled = packetReader.ReadInt8();
+		Config.ConfessionEnabled = packetReader.ReadInt8();
 		int vegetableWeaponEnabled = Config.VegetableWeaponEnabled;
-		Config.VegetableWeaponEnabled = packetxeader.ReadInt8();
-		packetxeader.ReadInt8();
-		Config.PetExperienceRate = packetxeader.ReadInt8();
+		Config.VegetableWeaponEnabled = packetReader.ReadInt8();
+		packetReader.ReadInt8();
+		Config.PetExperienceRate = packetReader.ReadInt8();
 		UpdatePlayerData(this);
 		UpdateEquipmentEffectsForPlayer(this, this);
 		if (originalClothingEnabled != Config.OriginalClothingEnabled || vegetableWeaponEnabled != Config.VegetableWeaponEnabled || hairStyleEnabled != Config.HairStyleEnabled || martialHonorEnabled != Config.MartialHonorEnabled)
@@ -39627,7 +39627,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			dataTable.Dispose();
 		}
-		int fLD_SPxEADEx_LEVEL = base.FLD_SPREADER_LEVEL;
+		int fLD_SPREADER_LEVEL = base.FLD_SPREADER_LEVEL;
 		switch (base.FLD_SPREADER_LEVEL)
 		{
 		case 0:
@@ -39691,7 +39691,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		{
 			SendSystemMessage("您的推广ID为：" + base.FLD_ID_QuangBa + " 推广人数：" + num + "人", 6, "提示");
 		}
-		if (fLD_SPxEADEx_LEVEL != base.FLD_SPREADER_LEVEL)
+		if (fLD_SPREADER_LEVEL != base.FLD_SPREADER_LEVEL)
 		{
 			LuuDuLieuCash();
 		}
@@ -40806,7 +40806,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					{
 						if (BitConverter.ToInt32(TuiOTrangBi[i].物品ID, 0) == 1000001504 && BitConverter.ToInt32(TuiOTrangBi[i].物品数量, 0) >= 100)
 						{
-							xemoveItem(i, 100);
+							RemoveItem(i, 100);
 							MoveAfterDeath(base.NhanVatToaDo_X, base.NhanVatToaDo_Y, base.NhanVatToaDo_Z, base.NhanVatToaDo_BanDo);
 							base.HP_NhanVat = base.NhanVatToiDa_HP;
 							UpdateHealthManaSp();
@@ -41279,7 +41279,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				UpdateSkillsAndStatus();
 			}
 		}
-		if (World.xoiVatPhamKhiMoMuaLiXi != 1)
+		if (World.RoiVatPhamKhiMoMuaLiXi != 1)
 		{
 			return;
 		}
@@ -41307,10 +41307,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		{
 			Random random = new Random(World.GetRandomSeed());
 			int num = random.Next(1, 8000);
-			int num2 = World.TyLexoiDo;
-			if (yxqname != null && yxqname.FLD_NhanVat_Them_PhanTramXacSuatxoiVatPham != 0.0)
+			int num2 = World.TyLeRoiDo;
+			if (yxqname != null && yxqname.FLD_NhanVat_Them_PhanTramXacSuatRoiVatPham != 0.0)
 			{
-				num2 += (int)((double)num2 * yxqname.FLD_NhanVat_Them_PhanTramXacSuatxoiVatPham);
+				num2 += (int)((double)num2 * yxqname.FLD_NhanVat_Them_PhanTramXacSuatRoiVatPham);
 			}
 			if (num <= num2)
 			{
@@ -41337,7 +41337,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					yxqname.AddItemWithAttributes(drop.FLD_PID, num, 1, drop.FLD_MAGIC0, drop.FLD_MAGIC1, drop.FLD_MAGIC2, drop.FLD_MAGIC3, drop.FLD_MAGIC4, drop.FLD_初级附魂, drop.FLD_中级附魂, drop.FLD_进化, drop.FLD_绑定, 0);
 					string text = "恭喜[" + yxqname.UserName + "]在[" + 坐标Class.getmapname(yxqname.NhanVatToaDo_BanDo) + "]天降红包活动中砸中了[" + drop.FLD_NAME + "]";
-					World.conn.SendText("刷怪掉宝|" + int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[0]) + "|" + text + "|" + World.IDMayChu);
+					World.conn.SendText("刷怪掉宝|" + int.Parse(World.MauThongBaoRoiDoMoHopVaGietNguoi[0]) + "|" + text + "|" + World.IDMayChu);
 				}
 			}
 		}
@@ -41866,9 +41866,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		{
 			base.FLD_NhanVat_Them_PhanTramVoCong = 0.0;
 		}
-		if (!(base.FLD_NhanVat_Them_PhanTramXacSuatxoiVatPham >= 0.0))
+		if (!(base.FLD_NhanVat_Them_PhanTramXacSuatRoiVatPham >= 0.0))
 		{
-			base.FLD_NhanVat_Them_PhanTramXacSuatxoiVatPham = 0.0;
+			base.FLD_NhanVat_Them_PhanTramXacSuatRoiVatPham = 0.0;
 		}
 	}
 
@@ -43901,7 +43901,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					{
 						num42 = 136;
 						num39 *= 3.0;
-						base.CungThu_TanCongDienxong_KichHoat_NgungThan = true;
+						base.CungThu_TanCongDienRong_KichHoat_NgungThan = true;
 					}
 					else if ((double)num48 <= base.弓_流星三矢)
 					{
@@ -44956,7 +44956,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					int num18 = xNG.Next(1, 120);
 					if ((double)num17 <= base.弓_心神凝聚)
 					{
-						base.CungThu_TanCongDienxong_KichHoat_NgungThan = true;
+						base.CungThu_TanCongDienRong_KichHoat_NgungThan = true;
 						num10 *= 1.65;
 					}
 					if ((double)num18 <= base.弓_致命绝杀)
@@ -46088,7 +46088,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						}
 						if ((double)num54 <= base.弓_心神凝聚)
 						{
-							base.CungThu_TanCongDienxong_KichHoat_NgungThan = true;
+							base.CungThu_TanCongDienRong_KichHoat_NgungThan = true;
 							num48 *= 3.0;
 						}
 						if ((double)num55 <= base.弓_致命绝杀)
@@ -50058,7 +50058,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				Buffer.BlockCopy(BitConverter.GetBytes(TuiOTrangBi[num3].MagicAttribute1), 0, array2, 0, 4);
 				Buffer.BlockCopy(BitConverter.GetBytes(TuiOTrangBi[num3].MagicAttribute1), 0, array2, 4, 4);
 				byte[] bytes3 = BitConverter.GetBytes(xxjhClass.GetDBItmeId());
-				xemoveItem(num3, 1);
+				RemoveItem(num3, 1);
 				AddItem(bytes3, bytes, num3, bytes2, array2);
 				ViTriNgocTamTrung = -1;
 				return;
@@ -50110,7 +50110,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			吸魂数量包(num5);
 			if (TuiOTrangBi[0].MagicAttribute2 >= TuiOTrangBi[0].MagicAttribute1)
 			{
-				xemoveItem(0, 1);
+				RemoveItem(0, 1);
 				AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000771), 位置, BitConverter.GetBytes(1), new byte[60]);
 			}
 			break;
@@ -50120,7 +50120,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			吸魂数量包(num5);
 			if (TuiOTrangBi[0].MagicAttribute2 >= TuiOTrangBi[0].MagicAttribute1)
 			{
-				xemoveItem(0, 1);
+				RemoveItem(0, 1);
 				AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000772), 位置, BitConverter.GetBytes(1), new byte[60]);
 			}
 			break;
@@ -50130,7 +50130,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			吸魂数量包(num5);
 			if (TuiOTrangBi[0].MagicAttribute2 >= TuiOTrangBi[0].MagicAttribute1)
 			{
-				xemoveItem(0, 1);
+				RemoveItem(0, 1);
 				AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000773), 位置, BitConverter.GetBytes(1), new byte[60]);
 			}
 			break;
@@ -50140,7 +50140,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			吸魂数量包(num5);
 			if (TuiOTrangBi[0].MagicAttribute2 >= TuiOTrangBi[0].MagicAttribute1)
 			{
-				xemoveItem(0, 1);
+				RemoveItem(0, 1);
 				AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000774), 位置, BitConverter.GetBytes(1), new byte[60]);
 			}
 			break;
@@ -50871,7 +50871,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 								base.NhanVatChinhTa += 100;
 							}
 							string text = base.UserName + "在" + World.IDMayChu + "线" + 坐标Class.getname(base.NhanVatToaDo_BanDo) + "[" + (int)base.NhanVatToaDo_X + "," + (int)base.NhanVatToaDo_Y + "]击杀：" + value.UserName + "不服来战！";
-							World.conn.SendText("PkNotificationEnabled|" + int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[2]) + "|" + text);
+							World.conn.SendText("PkNotificationEnabled|" + int.Parse(World.MauThongBaoRoiDoMoHopVaGietNguoi[2]) + "|" + text);
 							if (World.是否开启武勋系统 == 1)
 							{
 								武勋系统(this, value);
@@ -52314,9 +52314,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					return;
 				}
-				if (Playe.GiaoDich.TradePartner.Player_Money + Playe.GiaoDich.TradeMoney > base.FLD_MoxongNganLuong)
+				if (Playe.GiaoDich.TradePartner.Player_Money + Playe.GiaoDich.TradeMoney > base.FLD_MoRongNganLuong)
 				{
-					Playe.GiaoDich.TradeMoney = base.FLD_MoxongNganLuong - Playe.GiaoDich.TradePartner.Player_Money;
+					Playe.GiaoDich.TradeMoney = base.FLD_MoRongNganLuong - Playe.GiaoDich.TradePartner.Player_Money;
 				}
 				Playe.GiaoDich.TradePartner.Player_Money += Playe.GiaoDich.TradeMoney;
 				Playe.GiaoDich.TradePartner.UpdateMoneyAndWeight();
@@ -52454,7 +52454,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						xxjhClass.RecordItemLock(userid, userName, userid2, userName2, 全局ID, 物品ID, text, 物品数量, 物品属性, num2, "交易物品锁定", World.MaPhanKhu);
 					}
 					Playe.GiaoDich.交易人.AddTradeCompletionItem(物品2.物品全局ID, 物品2.物品ID, num, BitConverter.GetBytes(value2.物品数量), 物品2.物品属性, num2);
-					Playe.xemoveItem(物品2.物品位置, value2.物品数量);
+					Playe.RemoveItem(物品2.物品位置, value2.物品数量);
 					if (num2 > 0)
 					{
 						Playe.GiaoDich.交易人.InitializeEquipmentBag();
@@ -52567,13 +52567,13 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			else if (BitConverter.ToInt32(array2, 0) == 2000000000)
 			{
 				long num = BitConverter.ToInt64(array3, 0);
-				if (num <= 0 || num > base.FLD_MoxongNganLuong || num > base.Player_Money || num + GiaoDich.交易钱 > base.Player_Money)
+				if (num <= 0 || num > base.FLD_MoRongNganLuong || num > base.Player_Money || num + GiaoDich.交易钱 > base.Player_Money)
 				{
 					return;
 				}
-				if (GiaoDich.交易人.Player_Money + num > base.FLD_MoxongNganLuong)
+				if (GiaoDich.交易人.Player_Money + num > base.FLD_MoRongNganLuong)
 				{
-					SendSystemMessage("对方随身携带总额已超过[" + base.FLD_MoxongNganLuong / 100000000 + "亿]两。");
+					SendSystemMessage("对方随身携带总额已超过[" + base.FLD_MoRongNganLuong / 100000000 + "亿]两。");
 					return;
 				}
 				GiaoDich.交易钱 += num;
@@ -53377,7 +53377,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							World.AddNpcboss(item.FLD_PID, item.FLD_X, item.FLD_Y, item.FLD_MID);
 						}
 					}
-					xemoveItem(物品类3.物品位置, 1);
+					RemoveItem(物品类3.物品位置, 1);
 			World.BroadcastSystemNotice(base.UserName + "使用玄冰地宫钥匙,进入玄冰地宫", 6, "公告");
 				}
 				打开仓库中 = false;
@@ -54270,7 +54270,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					num = 94;
 				}
 				打开仓库中 = false;
-				World.Zxape();
+				World.ZRape();
 				break;
 			case 163:
 			{
@@ -54639,7 +54639,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							World.AddNpcboss(item3.FLD_PID, item3.FLD_X, item3.FLD_Y, item3.FLD_MID);
 						}
 					}
-					xemoveItem(物品类2.物品位置, 1);
+					RemoveItem(物品类2.物品位置, 1);
 			World.BroadcastSystemNotice(base.UserName + "使用地下密路结界符咒,进入内部结界", 6, "公告");
 				}
 				打开仓库中 = false;
@@ -55054,8 +55054,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					SendCouplePrompt(15, base.UserName, base.FLD_DoiTuongTinhNhan);
 					players.UpdateCoupleSystem(2, base.UserName, string.Empty, players.DemNguocHuyQuanHe, DateTime.Now);
 					UpdateCoupleSystem(2, base.FLD_DoiTuongTinhNhan, string.Empty, DemNguocHuyQuanHe, DateTime.Now);
-					xemoveItem(位置, 1);
-					players.xemoveItem(位置2, 1);
+					RemoveItem(位置, 1);
+					players.RemoveItem(位置2, 1);
 					xxjhClass.UpdateMaritalStatus(base.FLD_DoiTuongTinhNhan, 0);
 					CharacterRelog(null, 0);
 					players.CharacterRelog(null, 0);
@@ -55576,7 +55576,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							}
 							if (shopClass.冰魄水玉 != 0)
 							{
-								xemoveItem(物品类2.物品位置, shopClass.冰魄水玉 * num5);
+								RemoveItem(物品类2.物品位置, shopClass.冰魄水玉 * num5);
 								SendSystemMessage(shopClass.冰魄水玉 * num5 + " 冰魄水玉减少");
 								UpdateSkillsAndStatus();
 								SaveCharacterDataStoredProcedure();
@@ -55660,9 +55660,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 								return;
 							}
 							num15 = 100000000L;
-							if (base.Player_Money + 100000000 > base.FLD_MoxongNganLuong)
+							if (base.Player_Money + 100000000 > base.FLD_MoRongNganLuong)
 							{
-								SendSystemMessage("个人随身携带金额上限为[" + base.FLD_MoxongNganLuong / 100000000 + "亿]两。");
+								SendSystemMessage("个人随身携带金额上限为[" + base.FLD_MoRongNganLuong / 100000000 + "亿]两。");
 								return;
 							}
 							base.Player_Money += num15;
@@ -55673,9 +55673,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 								return;
 							}
 							num15 = 5000000000L;
-							if (base.Player_Money + 5000000000L > base.FLD_MoxongNganLuong)
+							if (base.Player_Money + 5000000000L > base.FLD_MoRongNganLuong)
 							{
-								SendSystemMessage("个人随身携带金额上限为[" + base.FLD_MoxongNganLuong / 100000000 + "亿]两。");
+								SendSystemMessage("个人随身携带金额上限为[" + base.FLD_MoRongNganLuong / 100000000 + "亿]两。");
 								return;
 							}
 							base.Player_Money += num15;
@@ -55686,9 +55686,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 								return;
 							}
 							num15 = 10000000000L;
-							if (base.Player_Money + 10000000000L > base.FLD_MoxongNganLuong)
+							if (base.Player_Money + 10000000000L > base.FLD_MoRongNganLuong)
 							{
-								SendSystemMessage("个人随身携带金额上限为[" + base.FLD_MoxongNganLuong / 100000000 + "亿]两。");
+								SendSystemMessage("个人随身携带金额上限为[" + base.FLD_MoRongNganLuong / 100000000 + "亿]两。");
 								return;
 							}
 							base.Player_Money += num15;
@@ -55711,9 +55711,9 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							{
 								return;
 							}
-							if (base.Player_Money + num15 > base.FLD_MoxongNganLuong)
+							if (base.Player_Money + num15 > base.FLD_MoRongNganLuong)
 							{
-								SendSystemMessage("个人随身携带金额上限为[" + base.FLD_MoxongNganLuong / 100000000 + "亿]两。");
+								SendSystemMessage("个人随身携带金额上限为[" + base.FLD_MoRongNganLuong / 100000000 + "亿]两。");
 								return;
 							}
 							base.Player_Money += num15;
@@ -56288,7 +56288,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		{
 			if (iii == 3)
 			{
-				if (BitConverter.ToInt32(KhoLuuxieng[i].物品ID, 0) == 0)
+				if (BitConverter.ToInt32(KhoLuuRieng[i].物品ID, 0) == 0)
 				{
 					return i;
 				}
@@ -56861,7 +56861,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		{
 			if (物品ID == 2000000000)
 			{
-				if (base.Player_Money + 数量 > base.FLD_MoxongNganLuong)
+				if (base.Player_Money + 数量 > base.FLD_MoRongNganLuong)
 				{
 					return;
 				}
@@ -56900,7 +56900,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				switch (仓库类型)
 				{
 				case 5:
-					物品类2 = KhoLuuxieng[位置];
+					物品类2 = KhoLuuRieng[位置];
 					break;
 				case 6:
 					物品类2 = KhoLuuChung[位置];
@@ -56923,7 +56923,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					switch (仓库类型)
 					{
 					case 5:
-						KhoLuuxieng[位置].物品_byte = new byte[World.数据库单个物品大小];
+						KhoLuuRieng[位置].物品_byte = new byte[World.数据库单个物品大小];
 						break;
 					case 6:
 						KhoLuuChung[位置].物品_byte = new byte[World.数据库单个物品大小];
@@ -56945,7 +56945,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					switch (仓库类型)
 					{
 					case 5:
-						KhoLuuxieng[位置].物品_byte = new byte[World.数据库单个物品大小];
+						KhoLuuRieng[位置].物品_byte = new byte[World.数据库单个物品大小];
 						break;
 					case 6:
 						KhoLuuChung[位置].物品_byte = new byte[World.数据库单个物品大小];
@@ -56991,12 +56991,12 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					switch (仓库类型)
 					{
 					case 5:
-						if (KhoLuuxieng[位置].物品绑定)
+						if (KhoLuuRieng[位置].物品绑定)
 						{
 							物品ID -= 20000;
 						}
-						ProcessWarehouseItemOperation(38144, 仓库类型, 物品ID, 0L, KhoLuuxieng[位置], 位置, 费用);
-						KhoLuuxieng[位置].物品_byte = new byte[World.数据库单个物品大小];
+						ProcessWarehouseItemOperation(38144, 仓库类型, 物品ID, 0L, KhoLuuRieng[位置], 位置, 费用);
+						KhoLuuRieng[位置].物品_byte = new byte[World.数据库单个物品大小];
 						break;
 					case 6:
 						ProcessWarehouseItemOperation(38144, 仓库类型, 物品ID, 0L, KhoLuuChung[位置], 位置, 费用);
@@ -57068,13 +57068,13 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					case 5:
 						if (num <= 0)
 						{
-							ProcessWarehouseItemOperation(38144, 仓库类型, 物品ID, 0L, KhoLuuxieng[位置], 位置, 费用);
-							KhoLuuxieng[位置].物品_byte = new byte[World.数据库单个物品大小];
+							ProcessWarehouseItemOperation(38144, 仓库类型, 物品ID, 0L, KhoLuuRieng[位置], 位置, 费用);
+							KhoLuuRieng[位置].物品_byte = new byte[World.数据库单个物品大小];
 						}
 						else
 						{
-							KhoLuuxieng[位置].物品数量 = BitConverter.GetBytes(num);
-							ProcessWarehouseItemOperation(38144, 仓库类型, 物品ID, num, KhoLuuxieng[位置], 位置, 费用);
+							KhoLuuRieng[位置].物品数量 = BitConverter.GetBytes(num);
+							ProcessWarehouseItemOperation(38144, 仓库类型, 物品ID, num, KhoLuuRieng[位置], 位置, 费用);
 						}
 						break;
 					case 6:
@@ -57208,7 +57208,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					if (数量 > 1)
 					{
 						Form1.WriteLine(6, "非法复制_仓库存取_放东西到仓库3[" + base.Userid + "]-[" + base.UserName + "]_[" + 仓库类型 + "]物品名称[" + 物品类2.GetItemName() + "]物品数量[" + BitConverter.ToInt32(物品类2.物品数量, 0) + "]数量[" + 数量 + "]");
-						xemoveItem(位置, BitConverter.ToInt32(物品类2.物品数量, 0));
+						RemoveItem(位置, BitConverter.ToInt32(物品类2.物品数量, 0));
 						return;
 					}
 					if (BitConverter.ToInt32(物品类2.物品数量, 0) == 数量)
@@ -57227,8 +57227,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						switch (仓库类型)
 						{
 						case 3:
-							KhoLuuxieng[仓库位置].物品_byte = array;
-							ProcessWarehouseItemOperation(38144, 仓库类型, 物品ID, 数量, KhoLuuxieng[仓库位置], 仓库位置, 0);
+							KhoLuuRieng[仓库位置].物品_byte = array;
+							ProcessWarehouseItemOperation(38144, 仓库类型, 物品ID, 数量, KhoLuuRieng[仓库位置], 仓库位置, 0);
 							break;
 						case 4:
 							KhoLuuChung[仓库位置].物品_byte = array;
@@ -57247,7 +57247,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 					else
 					{
-						xemoveItem(位置, BitConverter.ToInt32(物品类2.物品数量, 0));
+						RemoveItem(位置, BitConverter.ToInt32(物品类2.物品数量, 0));
 					}
 				}
 				else
@@ -57302,8 +57302,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					switch (仓库类型)
 					{
 					case 3:
-						KhoLuuxieng[仓库位置].物品_byte = array3;
-						ProcessWarehouseItemOperation(38144, 仓库类型, 物品ID, KhoLuuxieng[仓库位置].Get物品数量, KhoLuuxieng[仓库位置], 仓库位置, 0);
+						KhoLuuRieng[仓库位置].物品_byte = array3;
+						ProcessWarehouseItemOperation(38144, 仓库类型, 物品ID, KhoLuuRieng[仓库位置].Get物品数量, KhoLuuRieng[仓库位置], 仓库位置, 0);
 						break;
 					case 4:
 						KhoLuuChung[仓库位置].物品_byte = array3;
@@ -57357,15 +57357,15 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			发包类.Write4(8);
 			for (int i = 0; i < 60; i++)
 			{
-				if (BitConverter.ToInt32(KhoLuuxieng[i].物品数量, 0) == 0)
+				if (BitConverter.ToInt32(KhoLuuRieng[i].物品数量, 0) == 0)
 				{
-					KhoLuuxieng[i].物品_byte = new byte[World.数据库单个物品大小];
+					KhoLuuRieng[i].物品_byte = new byte[World.数据库单个物品大小];
 				}
-				if (KhoLuuxieng[i].IntermediateSoulAttachment <= 22 && KhoLuuxieng[i].IntermediateSoulAttachment >= 21 && KhoLuuxieng[i].AwakeningState > 0)
+				if (KhoLuuRieng[i].IntermediateSoulAttachment <= 22 && KhoLuuRieng[i].IntermediateSoulAttachment >= 21 && KhoLuuRieng[i].AwakeningState > 0)
 				{
-					KhoLuuxieng[i].物品_中级附魂_追加_觉醒 = KhoLuuxieng[i].IntermediateSoulAttachment - 20;
+					KhoLuuRieng[i].物品_中级附魂_追加_觉醒 = KhoLuuRieng[i].IntermediateSoulAttachment - 20;
 				}
-				发包类.Write(KhoLuuxieng[i].GetByte(), 0, World.发包单个物品大小);
+				发包类.Write(KhoLuuRieng[i].GetByte(), 0, World.发包单个物品大小);
 			}
 			发包类.Write8(base.SoTienTrongKhoCaNhan);
 			if (base.Client != null)
@@ -57674,11 +57674,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						else if (itme.怪物PID > 0 && itme.开启公告 == 1)
 						{
 							string text = "恭喜[" + base.UserName + "]从[" + 坐标Class.getmapname(base.NhanVatToaDo_BanDo) + "]的[" + itme.怪物名字 + "]身上获得了[" + itme.物品名字 + "]";
-							World.conn.SendText("刷怪掉宝|" + int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[0]) + "|" + text + "|" + World.IDMayChu);
+							World.conn.SendText("刷怪掉宝|" + int.Parse(World.MauThongBaoRoiDoMoHopVaGietNguoi[0]) + "|" + text + "|" + World.IDMayChu);
 						}
 						if (World.LanDauTieuDiet == 1)
 						{
-							foreach (FirstDropxewardxecord value5 in World.装备首爆.Values)
+							foreach (FirstDropRewardRecord value5 in World.装备首爆.Values)
 							{
 								if (BitConverter.ToInt32(itme.物品.物品ID, 0) == value5.ItemId && itme.物品.FLD_MAGIC0 == value5.ItemAttribute && !players.Client.IsBot)
 								{
@@ -57687,37 +57687,37 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 									string text2 = string.Empty;
 									int num4 = 0;
 						DataTable dataTable = xxjhClass.GetFirstDropRecord(BitConverter.ToInt32(itme.物品.物品ID, 0), World.MaPhanKhu, itme.物品.FLD_MAGIC0);
-									if (value5.xeward1 != 0 && (dataTable == null || dataTable.Rows.Count == 0))
+									if (value5.Reward1 != 0 && (dataTable == null || dataTable.Rows.Count == 0))
 									{
-										元宝 = value5.xeward1;
+										元宝 = value5.Reward1;
 										flag2 = true;
 										text2 = "第一位";
 										num4 = 41;
 									}
-									else if (value5.xeward2 != 0 && dataTable.Rows.Count == 1)
+									else if (value5.Reward2 != 0 && dataTable.Rows.Count == 1)
 									{
-										元宝 = value5.xeward2;
+										元宝 = value5.Reward2;
 										flag2 = true;
 										text2 = "第二位";
 										num4 = 38;
 									}
-									else if (value5.xeward3 != 0 && dataTable.Rows.Count == 2)
+									else if (value5.Reward3 != 0 && dataTable.Rows.Count == 2)
 									{
-										元宝 = value5.xeward3;
+										元宝 = value5.Reward3;
 										flag2 = true;
 										text2 = "第三位";
 										num4 = 35;
 									}
-									else if (value5.xeward4 != 0 && dataTable.Rows.Count == 3)
+									else if (value5.Reward4 != 0 && dataTable.Rows.Count == 3)
 									{
-										元宝 = value5.xeward4;
+										元宝 = value5.Reward4;
 										flag2 = true;
 										text2 = "第四位";
 										num4 = 204;
 									}
-									else if (value5.xeward5 != 0 && dataTable.Rows.Count == 4)
+									else if (value5.Reward5 != 0 && dataTable.Rows.Count == 4)
 									{
-										元宝 = value5.xeward5;
+										元宝 = value5.Reward5;
 										flag2 = true;
 										text2 = "第五位";
 										num4 = 204;
@@ -57780,7 +57780,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		{
 			if (dictionary.TryGetValue(BitConverter.ToInt64(play.TuiOTrangBi[i].物品全局ID, 0), out var value))
 			{
-				play.xemoveItem(i, value.Get物品数量);
+				play.RemoveItem(i, value.Get物品数量);
 			}
 			else
 			{
@@ -57846,15 +57846,15 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						concurrentDictionary.TryAdd(BitConverter.ToInt64(value2.TuiOTrangBi[l].物品全局ID, 0), value2.TuiOTrangBi[l]);
 					}
 				}
-				for (int m = 0; m < value2.KhoLuuxieng.Length; m++)
+				for (int m = 0; m < value2.KhoLuuRieng.Length; m++)
 				{
-					if (concurrentDictionary.TryGetValue(BitConverter.ToInt64(value2.KhoLuuxieng[m].物品全局ID, 0), out value))
+					if (concurrentDictionary.TryGetValue(BitConverter.ToInt64(value2.KhoLuuRieng[m].物品全局ID, 0), out value))
 					{
-						value2.ValidateAndRemoveDuplicatedItem(value2, "个人仓库", ref value2.KhoLuuxieng[m]);
+						value2.ValidateAndRemoveDuplicatedItem(value2, "个人仓库", ref value2.KhoLuuRieng[m]);
 					}
 					else
 					{
-						concurrentDictionary.TryAdd(BitConverter.ToInt64(value2.KhoLuuxieng[m].物品全局ID, 0), value2.KhoLuuxieng[m]);
+						concurrentDictionary.TryAdd(BitConverter.ToInt64(value2.KhoLuuRieng[m].物品全局ID, 0), value2.KhoLuuRieng[m]);
 					}
 				}
 				for (int n = 0; n < value2.KhoLuuChung.Length; n++)
@@ -58086,7 +58086,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			if (TuiOTrangBi[num].物品类型 == 0)
 			{
 				扔捡物品提示(num, BitConverter.ToInt32(TuiOTrangBi[num].物品数量, 0));
-				xemoveItem(num, BitConverter.ToInt32(TuiOTrangBi[num].物品数量, 0));
+				RemoveItem(num, BitConverter.ToInt32(TuiOTrangBi[num].物品数量, 0));
 				Buffer.BlockCopy(BitConverter.GetBytes(1), 0, array, 12, 4);
 				LoaiVatPhamTrenMatDat 地面物品类2 = new LoaiVatPhamTrenMatDat(array, base.NhanVatToaDo_X, base.NhanVatToaDo_Y, base.NhanVatToaDo_Z, base.NhanVatToaDo_BanDo, this, 1);
 				if (!World.ItmeTeM.TryGetValue(BitConverter.ToInt64(array2, 0), out var value2))
@@ -58112,7 +58112,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				try
 				{
 					扔捡物品提示(num, num3);
-					xemoveItem(num, num3);
+					RemoveItem(num, num3);
 					Buffer.BlockCopy(BitConverter.GetBytes(num3), 0, array, 12, 4);
 					LoaiVatPhamTrenMatDat 地面物品类3 = new LoaiVatPhamTrenMatDat(array, base.NhanVatToaDo_X, base.NhanVatToaDo_Y, base.NhanVatToaDo_Z, base.NhanVatToaDo_BanDo, this, 1);
 					if (!World.ItmeTeM.TryGetValue(BitConverter.ToInt64(array2, 0), out var value3))
@@ -58164,7 +58164,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	// Trừ vật phẩm khỏi vị trí túi theo số lượng yêu cầu.
 	// Nghiệp vụ: loại bỏ số lượng vật phẩm khỏi vị trí hành trang.
 	// Nghiệp vụ: loại bỏ số lượng vật phẩm khỏi hành trang.
-	public void xemoveItem(int position, int quantity)
+	public void RemoveItem(int position, int quantity)
 	{
 		减去物品(position, quantity);
 	}
@@ -58244,10 +58244,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				int num = BitConverter.ToInt32(array, 0) - 减去数量;
 				if (num <= 2000000000)
 				{
-					xemoveItem(位置, 1);
+					RemoveItem(位置, 1);
 					return;
 				}
-				xemoveItem(位置, BitConverter.ToInt32(array2, 0));
+				RemoveItem(位置, BitConverter.ToInt32(array2, 0));
 				Buffer.BlockCopy(BitConverter.GetBytes(num), 0, array5, 0, 4);
 				AddItem(array3, array4, 位置, array2, array5);
 			}
@@ -58575,7 +58575,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				Buffer.BlockCopy(BitConverter.GetBytes(0), 0, array, 76, 1);
 			}
-			KhoLuuxieng[位置].物品_byte = array;
+			KhoLuuRieng[位置].物品_byte = array;
 		}
 		catch (Exception ex)
 		{
@@ -58636,7 +58636,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				Buffer.BlockCopy(BitConverter.GetBytes(0), 0, array, 76, 1);
 			}
-			KhoLuuxieng[位置].物品_byte = array;
+			KhoLuuRieng[位置].物品_byte = array;
 		}
 		catch (Exception ex)
 		{
@@ -60086,21 +60086,21 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		{
 			return;
 		}
-		if (num5 == KhoLuuxieng[num2].Get物品数量 && BitConverter.ToInt32(KhoLuuxieng[num2].物品ID, 0) != 0 && World.Itme.TryGetValue(BitConverter.ToInt32(KhoLuuxieng[num2].物品ID, 0), out var value))
+		if (num5 == KhoLuuRieng[num2].Get物品数量 && BitConverter.ToInt32(KhoLuuRieng[num2].物品ID, 0) != 0 && World.Itme.TryGetValue(BitConverter.ToInt32(KhoLuuRieng[num2].物品ID, 0), out var value))
 		{
 			ItmeClass value2;
-			if (BitConverter.ToInt32(KhoLuuxieng[num4].物品ID, 0) == 0)
+			if (BitConverter.ToInt32(KhoLuuRieng[num4].物品ID, 0) == 0)
 			{
-				KhoLuuxieng[num4].物品_byte = KhoLuuxieng[num2].物品_byte;
-				KhoLuuxieng[num2].物品_byte = new byte[World.数据库单个物品大小];
-				更换装备位置(num, num2, num3, num4, KhoLuuxieng[num4].物品_byte, BitConverter.ToInt32(KhoLuuxieng[num4].物品数量, 0));
+				KhoLuuRieng[num4].物品_byte = KhoLuuRieng[num2].物品_byte;
+				KhoLuuRieng[num2].物品_byte = new byte[World.数据库单个物品大小];
+				更换装备位置(num, num2, num3, num4, KhoLuuRieng[num4].物品_byte, BitConverter.ToInt32(KhoLuuRieng[num4].物品数量, 0));
 			}
-			else if (World.Itme.TryGetValue(BitConverter.ToInt32(KhoLuuxieng[num4].物品ID, 0), out value2) && (BitConverter.ToInt32(KhoLuuxieng[num4].物品ID, 0) != BitConverter.ToInt32(KhoLuuxieng[num2].物品ID, 0) || (value2.FLD_SIDE != 1 && value.FLD_SIDE != 1)))
+			else if (World.Itme.TryGetValue(BitConverter.ToInt32(KhoLuuRieng[num4].物品ID, 0), out value2) && (BitConverter.ToInt32(KhoLuuRieng[num4].物品ID, 0) != BitConverter.ToInt32(KhoLuuRieng[num2].物品ID, 0) || (value2.FLD_SIDE != 1 && value.FLD_SIDE != 1)))
 			{
-				byte[] 物品_byte = KhoLuuxieng[num4].物品_byte;
-				KhoLuuxieng[num4].物品_byte = KhoLuuxieng[num2].物品_byte;
-				KhoLuuxieng[num2].物品_byte = 物品_byte;
-				更换装备位置(num, num2, num3, num4, KhoLuuxieng[num4].物品_byte, BitConverter.ToInt32(KhoLuuxieng[num4].物品数量, 0));
+				byte[] 物品_byte = KhoLuuRieng[num4].物品_byte;
+				KhoLuuRieng[num4].物品_byte = KhoLuuRieng[num2].物品_byte;
+				KhoLuuRieng[num2].物品_byte = 物品_byte;
+				更换装备位置(num, num2, num3, num4, KhoLuuRieng[num4].物品_byte, BitConverter.ToInt32(KhoLuuRieng[num4].物品数量, 0));
 				InitializePersonalWarehouse();
 			}
 		}
@@ -60778,13 +60778,13 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			int num = FindBoxInventoryEmptySlot(this);
 			int num2 = data[11];
 			byte[] array = new byte[4];
-			string[] array2 = World.MaVatPhamDamBaoKhiMoxuong.Split(';');
+			string[] array2 = World.MaVatPhamDamBaoKhiMoRuong.Split(';');
 			Buffer.BlockCopy(data, 14, array, 0, 4);
 			if (BitConverter.ToInt32(TuiOTrangBi[num2].物品ID, 0) != BitConverter.ToInt32(array, 0) || num == -1)
 			{
 				return;
 			}
-			if (BitConverter.ToInt32(array, 0) == World.MaxuongDamBaoKhiMo)
+			if (BitConverter.ToInt32(array, 0) == World.MaRuongDamBaoKhiMo)
 			{
 				开箱保底++;
 			}
@@ -60850,7 +60850,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					}
 				}
 				SendSystemMessage("使用 " + ItmeClass.GetItemName(BitConverter.ToInt32(array, 0)));
-				xemoveItem(num2, 1);
+				RemoveItem(num2, 1);
 				switch (open.FLD_PIDX)
 				{
 				case 909000001:
@@ -60897,7 +60897,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					开箱保底 = 0;
 					SendSystemMessage("恭喜你提前获得:" + ItmeClass.GetItemName(open.FLD_PIDX) + " 开箱保底重置:" + 开箱保底 + "次", 10, "系统提示");
 				}
-				if (开箱保底 == World.SoLanMoxuongDamBao)
+				if (开箱保底 == World.SoLanMoRuongDamBao)
 				{
 					开箱保底 = 0;
 					AddItemWithAttributes(int.Parse(array2[0]), GetInventoryEmptySlotPosition(), int.Parse(array2[1]), int.Parse(array2[2]), int.Parse(array2[3]), int.Parse(array2[4]), int.Parse(array2[5]), int.Parse(array2[6]), int.Parse(array2[7]), int.Parse(array2[8]), int.Parse(array2[9]), int.Parse(array2[10]), int.Parse(array2[11]));
@@ -60914,14 +60914,14 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					else
 					{
 						string text = "恭喜[" + base.UserName + "]获得了[" + open.FLD_NAME + "]内的[" + open.FLD_NAMEX + "]";
-						World.conn.SendText("开启宝盒|" + int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[1]) + "|" + text + "|" + World.IDMayChu);
+						World.conn.SendText("开启宝盒|" + int.Parse(World.MauThongBaoRoiDoMoHopVaGietNguoi[1]) + "|" + text + "|" + World.IDMayChu);
 					}
 				}
 				xxjhClass.RecordBoxOpening(base.Userid, base.UserName, base.ID_ToanServerCuaNhanVat, open.FLD_PID, open.FLD_NAMEX, open.FLD_MAGIC1, open.FLD_MAGIC2, open.FLD_MAGIC3, open.FLD_MAGIC4, open.FLD_MAGIC5, base.NhanVatToaDo_BanDo, (int)base.NhanVatToaDo_X, (int)base.NhanVatToaDo_Y, "开盒", World.MaPhanKhu);
 			}
 			else
 			{
-				xemoveItem(num2, 1);
+				RemoveItem(num2, 1);
 				if (BitConverter.ToInt32(array, 0) == 1000000006)
 				{
 					SendSystemMessage("乾坤箱115级才可以获得物品", 50, "");
@@ -62773,7 +62773,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				if ((double)xNG.Next(1, 100) > World.TyLeTienHoa2VuKhiVaGiap)
 				{
 					AddItemWithAttributes(BitConverter.ToInt32(TuiOTrangBi[0].物品ID, 0), num89, 1, TuiOTrangBi[0].FLD_MAGIC0, TuiOTrangBi[0].FLD_MAGIC1, TuiOTrangBi[0].FLD_MAGIC2, TuiOTrangBi[0].FLD_MAGIC3, TuiOTrangBi[0].FLD_MAGIC4, TuiOTrangBi[0].AwakeningState, TuiOTrangBi[0].IntermediateSoulAttachment, 2, 0, 0);
-					xemoveItem(0, 1);
+					RemoveItem(0, 1);
 					SendSystemMessage("恭喜玩家★" + base.UserName + "★使用[真龙宝器[防具]]成功把防具进化v2...！", 10, "系统提示");
 				}
 				else
@@ -62814,7 +62814,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				if ((double)xNG.Next(1, 100) > World.TyLeTienHoa2VuKhiVaGiap)
 				{
 					AddItemWithAttributes(BitConverter.ToInt32(TuiOTrangBi[0].物品ID, 0), num97, 1, TuiOTrangBi[0].FLD_MAGIC0, TuiOTrangBi[0].FLD_MAGIC1, TuiOTrangBi[0].FLD_MAGIC2, TuiOTrangBi[0].FLD_MAGIC3, TuiOTrangBi[0].FLD_MAGIC4, TuiOTrangBi[0].AwakeningState, TuiOTrangBi[0].IntermediateSoulAttachment, 2, 0, 0);
-					xemoveItem(0, 1);
+					RemoveItem(0, 1);
 					SendSystemMessage("恭喜玩家★" + base.UserName + "★使用[真龙宝器[武器]]成功把武器进化v2...！", 10, "系统提示");
 				}
 				else
@@ -63844,7 +63844,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				return;
 			case 900000231:
 			{
-				foreach (EquipmentAttributexerollxule value47 in World.装备洗髓系统.Values)
+				foreach (EquipmentAttributeRerollRule value47 in World.装备洗髓系统.Values)
 				{
 					if (TuiOTrangBi[0].Get物品ID == value47.EquipmentId)
 					{
@@ -63884,7 +63884,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						{
 							SendSystemMessage("恭喜第四条属性已满属性", 3, "系统提示");
 						}
-						xemoveItem(0, 1);
+						RemoveItem(0, 1);
 						SuDungVatPham(num2, num3, 1);
 						AddItemWithAttributes(value47.EquipmentId, 0, 1, 0, num56, num57, num58, num59, 0, 0, 0, 0, 0);
 						SendSystemMessage("恭喜你洗髓成功,属性已经重置", 10, "系统提示");
@@ -64244,8 +64244,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					return;
 				}
 				AddItemWithAttributes(BitConverter.ToInt32(TuiOTrangBi[1].物品ID, 0), num73, 1, TuiOTrangBi[0].FLD_MAGIC0, TuiOTrangBi[0].FLD_MAGIC1, TuiOTrangBi[0].FLD_MAGIC2, TuiOTrangBi[0].FLD_MAGIC3, TuiOTrangBi[0].FLD_MAGIC4, 0, 0, 0, 0, 0);
-				xemoveItem(0, 1);
-				xemoveItem(1, 1);
+				RemoveItem(0, 1);
+				RemoveItem(1, 1);
 				SuDungVatPham(num2, num3, 1);
 				string text3 = value28.ItmeNAME.ToString();
 				string text4 = value29.ItmeNAME.ToString();
@@ -65483,14 +65483,14 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				base.NhanVatThemToiDa_HP += 300;
 				base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.1;
 				base.FLD_NhanVat_Them_GoldTheoPhanTram += 0.4;
-				base.FLD_NhanVat_Them_PhanTramXacSuatxoiVatPham += 0.2;
+				base.FLD_NhanVat_Them_PhanTramXacSuatRoiVatPham += 0.2;
 				ApplyStatusEffect(BitConverter.GetBytes(1008000248), 1, num51);
 				追加状态类61 = new LoaiTrangThaiThem(this, num51, 1008000248, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类61.FLD_PID, 追加状态类61);
 				base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 1.0;
 				base.FLD_NhanVat_Them_KyNangTheoPhanTram += 1.0;
 				base.FLD_NhanVat_Them_GoldTheoPhanTram += 1.0;
-				base.FLD_NhanVat_Them_PhanTramXacSuatxoiVatPham += 1.0;
+				base.FLD_NhanVat_Them_PhanTramXacSuatRoiVatPham += 1.0;
 				ApplyStatusEffect(BitConverter.GetBytes(1008000362), 1, num51);
 				追加状态类61 = new LoaiTrangThaiThem(this, num51, 1008000362, 1);
 				DanhSachTrangThaiThem.TryAdd(追加状态类61.FLD_PID, 追加状态类61);
@@ -65553,7 +65553,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				using (new Lock(World.开箱Lock, "锤子开箱Lock"))
 				{
-					xemoveItem(物品类10.物品位置, 1);
+					RemoveItem(物品类10.物品位置, 1);
 					SuDungVatPham(num2, num3, 1);
 					OpenClass openClass2 = OpenClass.GetHammerOpen(1000000899);
 					if (openClass2 != null)
@@ -65596,7 +65596,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 								else
 								{
 									string text2 = "恭喜[" + base.UserName + "]获得了[" + openClass2.FLD_NAME + "]内的[" + openClass2.FLD_NAMEX + "]";
-									World.conn.SendText("开启宝盒|" + int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[1]) + "|" + text2 + "|" + World.IDMayChu);
+									World.conn.SendText("开启宝盒|" + int.Parse(World.MauThongBaoRoiDoMoHopVaGietNguoi[1]) + "|" + text2 + "|" + World.IDMayChu);
 								}
 							}
 							xxjhClass.RecordBoxOpening(base.Userid, base.UserName, base.ID_ToanServerCuaNhanVat, openClass2.FLD_PID, openClass2.FLD_NAMEX, openClass2.FLD_MAGIC1, openClass2.FLD_MAGIC2, openClass2.FLD_MAGIC3, openClass2.FLD_MAGIC4, openClass2.FLD_MAGIC5, base.NhanVatToaDo_BanDo, (int)base.NhanVatToaDo_X, (int)base.NhanVatToaDo_Y, "锤子", World.MaPhanKhu);
@@ -66683,7 +66683,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				using (new Lock(World.开箱Lock, "钥匙开箱Lock"))
 				{
-					xemoveItem(物品类8.物品位置, 1);
+					RemoveItem(物品类8.物品位置, 1);
 					SuDungVatPham(num2, num3, 1);
 					OpenClass openClass = OpenClass.GetKeyOpen(1008000216);
 					if (openClass != null)
@@ -66726,7 +66726,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 								else
 								{
 									string text = "恭喜[" + base.UserName + "]获得了[" + openClass.FLD_NAME + "]内的[" + openClass.FLD_NAMEX + "]";
-									World.conn.SendText("开启宝盒|" + int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[1]) + "|" + text + "|" + World.IDMayChu);
+									World.conn.SendText("开启宝盒|" + int.Parse(World.MauThongBaoRoiDoMoHopVaGietNguoi[1]) + "|" + text + "|" + World.IDMayChu);
 								}
 							}
 							xxjhClass.RecordBoxOpening(base.Userid, base.UserName, base.ID_ToanServerCuaNhanVat, openClass.FLD_PID, openClass.FLD_NAMEX, openClass.FLD_MAGIC1, openClass.FLD_MAGIC2, openClass.FLD_MAGIC3, openClass.FLD_MAGIC4, openClass.FLD_MAGIC5, base.NhanVatToaDo_BanDo, (int)base.NhanVatToaDo_X, (int)base.NhanVatToaDo_Y, "钥匙", World.MaPhanKhu);
@@ -66843,7 +66843,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				base.NhanVatThemToiDa_HP += 300;
 				base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 0.1;
 				base.FLD_NhanVat_Them_GoldTheoPhanTram += 0.4;
-				base.FLD_NhanVat_Them_PhanTramXacSuatxoiVatPham += 0.2;
+				base.FLD_NhanVat_Them_PhanTramXacSuatRoiVatPham += 0.2;
 				ApplyStatusEffect(array, 1, 7200000);
 				UpdatePlayerData(this);
 		BroadcastPlayerData();
@@ -66974,7 +66974,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					ApplyStatusEffect(array, 1, 14400000);
 					base.FLD_NhanVat_Them_KinhNghiemTheoPhanTram += 1.0;
 					base.FLD_NhanVat_Them_GoldTheoPhanTram += 1.0;
-					base.FLD_NhanVat_Them_PhanTramXacSuatxoiVatPham += 1.0;
+					base.FLD_NhanVat_Them_PhanTramXacSuatRoiVatPham += 1.0;
 					base.FLD_NhanVat_Them_KyNangTheoPhanTram += 1.0;
 					xeduceItemAttributeQuantity(num3, 1);
 					xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
@@ -68026,13 +68026,13 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				break;
 			case 1008002700:
-				base.FLD_MoxongNganLuong = 100000000000L;
+				base.FLD_MoRongNganLuong = 100000000000L;
 				SendSystemMessage("行囊金币扩展至1000亿。");
 				SuDungVatPham(num2, num3, 1);
 				InitializeQiGong();
 				break;
 			case 1008002703:
-				base.FLD_MoxongNganLuong = 500000000000L;
+				base.FLD_MoRongNganLuong = 500000000000L;
 				SendSystemMessage("行囊金币扩展至5000亿。");
 				SuDungVatPham(num2, num3, 1);
 				InitializeQiGong();
@@ -68192,7 +68192,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				if ((double)xNG.Next(1, 100) > World.TyLeTienHoa2VuKhiVaGiap)
 				{
 					AddItemWithAttributes(BitConverter.ToInt32(TuiOTrangBi[0].物品ID, 0), num95, 1, TuiOTrangBi[0].FLD_MAGIC0, TuiOTrangBi[0].FLD_MAGIC1, TuiOTrangBi[0].FLD_MAGIC2, TuiOTrangBi[0].FLD_MAGIC3, TuiOTrangBi[0].FLD_MAGIC4, TuiOTrangBi[0].AwakeningState, TuiOTrangBi[0].IntermediateSoulAttachment, 2, 0, 0);
-					xemoveItem(0, 1);
+					RemoveItem(0, 1);
 					SendSystemMessage("恭喜玩家★" + base.UserName + "★使用[真龙宝器[防具]]成功把防具进化v2...！", 10, "系统提示");
 				}
 				else
@@ -68233,7 +68233,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				if ((double)xNG.Next(1, 100) > World.TyLeTienHoa2VuKhiVaGiap)
 				{
 					AddItemWithAttributes(BitConverter.ToInt32(TuiOTrangBi[0].物品ID, 0), num91, 1, TuiOTrangBi[0].FLD_MAGIC0, TuiOTrangBi[0].FLD_MAGIC1, TuiOTrangBi[0].FLD_MAGIC2, TuiOTrangBi[0].FLD_MAGIC3, TuiOTrangBi[0].FLD_MAGIC4, TuiOTrangBi[0].AwakeningState, TuiOTrangBi[0].IntermediateSoulAttachment, 2, 0, 0);
-					xemoveItem(0, 1);
+					RemoveItem(0, 1);
 					SendSystemMessage("恭喜玩家★" + base.UserName + "★使用[真龙宝器[武器]]成功把武器进化v2...！", 10, "系统提示");
 				}
 				else
@@ -68502,7 +68502,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					xxjhClass.RecordBoxOpening(base.Userid, base.UserName, base.ID_ToanServerCuaNhanVat, openClass4.FLD_PID, openClass4.FLD_NAMEX, openClass4.FLD_MAGIC1, openClass4.FLD_MAGIC2, openClass4.FLD_MAGIC3, openClass4.FLD_MAGIC4, openClass4.FLD_MAGIC5, base.NhanVatToaDo_BanDo, (int)base.NhanVatToaDo_X, (int)base.NhanVatToaDo_Y, "立即孵化符", World.MaPhanKhu);
 					SuDungVatPham(num2, num3, 1);
 					SendEnhancementNews(base.UserName, 0, BitConverter.GetBytes(openClass4.FLD_PIDX), base.Player_Zx, 5);
-					xemoveItem(num70, 1);
+					RemoveItem(num70, 1);
 					if (ThuocTheoThoiGian.ContainsKey(1000001150))
 					{
 						ThuocTheoThoiGian.TryRemove(1000001150, out var _);
@@ -69233,8 +69233,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					SendFourGodsChangePrompt(num3, num5, 8);
 				}
-				xemoveItem(num3, 1);
-				xemoveItem(物品类7.物品位置, 1);
+				RemoveItem(num3, 1);
+				RemoveItem(物品类7.物品位置, 1);
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				return;
 			}
@@ -69307,8 +69307,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					四神变更提示(num3, num5, 8);
 				}
-				xemoveItem(num3, 1);
-				xemoveItem(物品类5.物品位置, 1);
+				RemoveItem(num3, 1);
+				RemoveItem(物品类5.物品位置, 1);
 				xxjhClass.RecordMedicineUsage(base.Userid, base.UserName, num5, value.ItmeNAME, 1, World.MaPhanKhu);
 				return;
 			}
@@ -69663,7 +69663,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					if (BitConverter.ToInt32(TuiOTrangBi[l].物品ID, 0) == int.Parse(array3[0]))
 					{
-						xemoveItem(l, int.Parse(array3[1]));
+						RemoveItem(l, int.Parse(array3[1]));
 						break;
 					}
 				}
@@ -69723,7 +69723,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					{
 						if (BitConverter.ToInt32(TuiOTrangBi[l].物品ID, 0) == num5)
 						{
-							xemoveItem(l, 数量);
+							RemoveItem(l, 数量);
 							break;
 						}
 					}
@@ -69787,7 +69787,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					if (BitConverter.ToInt32(TuiOTrangBi[l].物品ID, 0) == int.Parse(array3[0]))
 					{
-						xemoveItem(l, int.Parse(array3[1]));
+						RemoveItem(l, int.Parse(array3[1]));
 						break;
 					}
 				}
@@ -70586,7 +70586,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					if (int.Parse(array[0]) == TuiOTrangBi[i].Get物品ID && TuiOTrangBi[i].Get物品数量 >= int.Parse(array[1]))
 					{
-						xemoveItem(i, 1);
+						RemoveItem(i, 1);
 						if (value.元宝 != 0 && base.FLD_RXPIONT != World.帐号总元宝上限)
 						{
 							num += value.元宝;
@@ -70640,7 +70640,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 					if (TuiOTrangBi[i].FLD_强化数量 == 0 && TuiOTrangBi[i].Get物品ID == value.FLD_PID && value.回收字段.Contains("一键回收"))
 					{
-						xemoveItem(i, 1);
+						RemoveItem(i, 1);
 						if (value.FLD_HEAD_WEAR != 0 && base.NapTichLuy != World.帐号总元宝上限)
 						{
 							num += value.FLD_HEAD_WEAR;
@@ -70722,23 +70722,23 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		{
 			if (BitConverter.ToInt32(TuiOTrangBi[j].物品ID, 0) == 1000000161)
 			{
-				xemoveItem(j, 1);
+				RemoveItem(j, 1);
 			}
 			else if (BitConverter.ToInt32(TuiOTrangBi[j].物品ID, 0) == 1000000162)
 			{
-				xemoveItem(j, 1);
+				RemoveItem(j, 1);
 			}
 			else if (BitConverter.ToInt32(TuiOTrangBi[j].物品ID, 0) == 1000000163)
 			{
-				xemoveItem(j, 1);
+				RemoveItem(j, 1);
 			}
 			else if (BitConverter.ToInt32(TuiOTrangBi[j].物品ID, 0) == 1000000164)
 			{
-				xemoveItem(j, 1);
+				RemoveItem(j, 1);
 			}
 			else if (BitConverter.ToInt32(TuiOTrangBi[j].物品ID, 0) == 1000000199)
 			{
-				xemoveItem(j, 1);
+				RemoveItem(j, 1);
 			}
 		}
 		int num6 = GetInventoryEmptySlot(this);
@@ -70871,43 +70871,43 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					SendSystemMessage("防具升级需要" + int.Parse(array2[4]) + "个防具升级材料,放背包第4格。", 10, "系统提示");
 					return;
 				}
-				xemoveItem(0, 1);
-				xemoveItem(1, 1);
-				xemoveItem(2, 1);
+				RemoveItem(0, 1);
+				RemoveItem(1, 1);
+				RemoveItem(2, 1);
 				if (itmeClass.FLD_RESIDE2 == 4)
 				{
 					if (itmeClass.FLD_LEVEL == 160)
 					{
-						xemoveItem(3, int.Parse(array[1]));
+						RemoveItem(3, int.Parse(array[1]));
 					}
 					else if (itmeClass.FLD_LEVEL == 170)
 					{
-						xemoveItem(3, int.Parse(array[2]));
+						RemoveItem(3, int.Parse(array[2]));
 					}
 					else if (itmeClass.FLD_LEVEL == 180)
 					{
-						xemoveItem(3, int.Parse(array[3]));
+						RemoveItem(3, int.Parse(array[3]));
 					}
 					else if (itmeClass.FLD_LEVEL == 190)
 					{
-						xemoveItem(3, int.Parse(array[4]));
+						RemoveItem(3, int.Parse(array[4]));
 					}
 				}
 				else if (itmeClass.FLD_LEVEL == 160)
 				{
-					xemoveItem(3, int.Parse(array2[1]));
+					RemoveItem(3, int.Parse(array2[1]));
 				}
 				else if (itmeClass.FLD_LEVEL == 170)
 				{
-					xemoveItem(3, int.Parse(array2[2]));
+					RemoveItem(3, int.Parse(array2[2]));
 				}
 				else if (itmeClass.FLD_LEVEL == 180)
 				{
-					xemoveItem(3, int.Parse(array2[3]));
+					RemoveItem(3, int.Parse(array2[3]));
 				}
 				else if (itmeClass.FLD_LEVEL == 190)
 				{
-					xemoveItem(3, int.Parse(array2[4]));
+					RemoveItem(3, int.Parse(array2[4]));
 				}
 				int num4 = GetInventoryEmptySlot(this);
 				if (num4 != -1)
@@ -71012,7 +71012,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				}
 				if (flag && 坐标Class.getmapname(base.NhanVatToaDo_BanDo) != value.地图名)
 				{
-					xemoveItem(位置, 1);
+					RemoveItem(位置, 1);
 					return 1;
 				}
 			}
@@ -72895,8 +72895,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					物品ID2 = BitConverter.GetBytes(BitConverter.ToInt32(物品ID, 0) + 10000000);
 				}
 			}
-			xemoveItem(num, 1);
-			xemoveItem(位置, 1);
+			RemoveItem(num, 1);
+			RemoveItem(位置, 1);
 			AddItem(物品全局ID, 物品ID2, num, BitConverter.GetBytes(1), array2);
 			Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
 			if (base.Client != null)
@@ -72982,7 +72982,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				byte[] 物品ID = TuiOTrangBi[num3].物品ID;
 				byte[] 物品全局ID = TuiOTrangBi[num3].物品全局ID;
 				Buffer.BlockCopy(TuiOTrangBi[num3].物品_byte, 16, array2, 0, 60);
-				xemoveItem(num3, 1);
+				RemoveItem(num3, 1);
 				增加物品带绑定(物品全局ID, 物品ID, num3, BitConverter.GetBytes(1), array2, 绑定: true);
 				SendSystemMessage("恭喜，加锁成功！");
 			}
@@ -73044,7 +73044,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				byte[] 物品ID = TuiOTrangBi[num].物品ID;
 				byte[] 物品全局ID = TuiOTrangBi[num].物品全局ID;
 				Buffer.BlockCopy(TuiOTrangBi[num].物品_byte, 16, array, 0, 60);
-				xemoveItem(num, 1);
+				RemoveItem(num, 1);
 				增加物品带绑定(物品全局ID, 物品ID, num, BitConverter.GetBytes(1), array, 绑定: false);
 			}
 		}
@@ -73883,11 +73883,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
 	public void 学习技能包(byte[] packetData, int packetLength)
 	{
-		PacketReader packetxeader = new PacketReader(packetData, packetLength, fixedSize: false);
-		packetxeader.Seek(4, SeekOrigin.Begin);
-		int num = packetxeader.ReadInt16();
-		packetxeader.Seek(10, SeekOrigin.Begin);
-		int num2 = packetxeader.ReadInt32();
+		PacketReader packetReader = new PacketReader(packetData, packetLength, fixedSize: false);
+		packetReader.Seek(4, SeekOrigin.Begin);
+		int num = packetReader.ReadInt16();
+		packetReader.Seek(10, SeekOrigin.Begin);
+		int num2 = packetReader.ReadInt32();
 		LoaiVoCong value2;
 		if (num == base.ID_ToanServerCuaNhanVat)
 		{
@@ -74619,15 +74619,15 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		{
 			LoaiVoCong 武功类2 = World.TBL_KONGFU[武功ID];
 			using 发包类 发包类 = new 发包类();
-			bool flag = player.CungThu_TanCongDienxong_KichHoat_NgungThan;
+			bool flag = player.CungThu_TanCongDienRong_KichHoat_NgungThan;
 			发包类.Write4(NPC全服ID);
 			发包类.Write2(武功ID);
 			发包类.Write4(群攻击.Count);
 			发包类.Write4(武功ID);
-			if (player.Player_Job == 4 && 武功类2.FLD_TYPE == 4 && player.CungThu_TanCongDienxong_KichHoat_NgungThan)
+			if (player.Player_Job == 4 && 武功类2.FLD_TYPE == 4 && player.CungThu_TanCongDienRong_KichHoat_NgungThan)
 			{
 				发包类.Write4(武功类2.FLD_EFFERT);
-				player.CungThu_TanCongDienxong_KichHoat_NgungThan = false;
+				player.CungThu_TanCongDienRong_KichHoat_NgungThan = false;
 			}
 			else
 			{
@@ -74876,10 +74876,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					发包类.Write4(0);
 					发包类.Write4(0);
 					发包类.Write4(武功ID);
-					if (Play.Player_Job == 4 && value.FLD_TYPE == 4 && Play.CungThu_TanCongDienxong_KichHoat_NgungThan)
+					if (Play.Player_Job == 4 && value.FLD_TYPE == 4 && Play.CungThu_TanCongDienRong_KichHoat_NgungThan)
 					{
 						发包类.Write4(136);
-						Play.CungThu_TanCongDienxong_KichHoat_NgungThan = false;
+						Play.CungThu_TanCongDienRong_KichHoat_NgungThan = false;
 					}
 					else
 					{
@@ -77298,7 +77298,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						players.DuLieuDeTu[num3].STWG1 = 0;
 						players.DuLieuDeTu[num3].STWG2 = 0;
 						players.DuLieuDeTu[num3].STWG3 = 0;
-						SendSystemMessage("拜师成功,您的师傅是" + base.FLD_SuDoTamThoi + "。CTxL+B打开师徒界面。");
+						SendSystemMessage("拜师成功,您的师傅是" + base.FLD_SuDoTamThoi + "。CTRL+B打开师徒界面。");
 						players.AcceptMentorRequest(258, players.FLD_SuDoTamThoi);
 						UpdateDiscipleMentorState();
 							players.UpdateMasterMentorState(num3);
@@ -78758,7 +78758,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				base.SoLanChuyenSinh++;
 				if (num != -1)
 				{
-					xemoveItem(num, base.SoLanChuyenSinh);
+					RemoveItem(num, base.SoLanChuyenSinh);
 				}
 				if (num4 > 0)
 				{
@@ -83200,19 +83200,19 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					num3 = 1;
 				}
 				string itmeNAME = value.ItmeNAME;
-				int fLD_xECYCLE_MONEY = value.FLD_RECYCLE_MONEY;
+				int fLD_RECYCLE_MONEY = value.FLD_RECYCLE_MONEY;
 				if (BitConverter.ToInt32(playe.TuiOTrangBi[i].物品ID, 0) >= 1)
 				{
 					if (value.FLD_RESIDE2 != 0 && num3 != 0)
 					{
 						内挂存仓库(playe, num, i, num2, itmeNAME);
 					}
-					else if (fLD_xECYCLE_MONEY > 0)
+					else if (fLD_RECYCLE_MONEY > 0)
 					{
-						playe.Player_Money += fLD_xECYCLE_MONEY;
+						playe.Player_Money += fLD_RECYCLE_MONEY;
 						playe.UpdateMoneyAndWeight();
-						playe.SendMoneyPrompt((uint)fLD_xECYCLE_MONEY);
-						playe.xemoveItem(i, num2);
+						playe.SendMoneyPrompt((uint)fLD_RECYCLE_MONEY);
+						playe.RemoveItem(i, num2);
 					}
 				}
 			}
@@ -83851,19 +83851,19 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		base.PlayerDeath = false;
 	}
 
-	void ICompetitionPlayer.ExtremeArenaSetxewards(int competitionxesult, int totalDamage, int killCount, int deathCount, int participantCount, ref int points, ref int stampCount)
+	void ICompetitionPlayer.ExtremeArenaSetxewards(int competitionResult, int totalDamage, int killCount, int deathCount, int participantCount, ref int points, ref int stampCount)
 	{
 		SendSystemMessage("=============================", 50, "");
-		SendSystemMessage("竞赛结果: " + ((competitionxesult == 1) ? "胜利" : "失败"), 50, "");
+		SendSystemMessage("竞赛结果: " + ((competitionResult == 1) ? "胜利" : "失败"), 50, "");
 		SendSystemMessage($"持有点数: {base.ExtremeArenaPoints}", 50, "");
 		SendSystemMessage($"累计伤害: {totalDamage}", 50, "");
 		SendSystemMessage($"击杀次数: {killCount}", 50, "");
 		SendSystemMessage($"死亡次数: {deathCount}", 50, "");
 		SendSystemMessage($"参赛人数: {participantCount}", 50, "");
-		SendSystemMessage(string.Format("{0}点数: {1}", (competitionxesult == 1) ? "获得" : "扣除", points), 50, "");
+		SendSystemMessage(string.Format("{0}点数: {1}", (competitionResult == 1) ? "获得" : "扣除", points), 50, "");
 		SendSystemMessage($"获得印章: {stampCount}", 50, "");
 		SendSystemMessage("==============================", 50, "");
-		if (competitionxesult == 1)
+		if (competitionResult == 1)
 		{
 			GrantEventReward(10);
 		}

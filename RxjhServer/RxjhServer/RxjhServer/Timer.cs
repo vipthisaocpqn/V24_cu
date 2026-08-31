@@ -106,7 +106,7 @@ public class Timer
 		}
 
 		// Nghiệp vụ: loại timer khỏi bộ điều phối runtime.
-		public static void xemoveTimer(Timer t)
+		public static void RemoveTimer(Timer t)
 		{
 			Change(t, -1, isAdd: false);
 		}
@@ -221,7 +221,7 @@ public class Timer
 
 	private TimeSpan m_Interval;
 
-	private bool m_xunning;
+	private bool m_Running;
 
 	private int m_Index;
 
@@ -250,7 +250,7 @@ public class Timer
 			if (m_Priority != value)
 			{
 				m_Priority = value;
-				if (m_xunning)
+				if (m_Running)
 				{
 					TimerThread.PriorityChange(this, (int)m_Priority);
 				}
@@ -400,9 +400,9 @@ public class Timer
 
 	public void Start()
 	{
-		if (!m_xunning)
+		if (!m_Running)
 		{
-			m_xunning = true;
+			m_Running = true;
 			TimerThread.AddTimer(this);
 			GetProfile()?.RegenerateRobotStart();
 		}
@@ -410,10 +410,10 @@ public class Timer
 
 	public void Stop()
 	{
-		if (m_xunning)
+		if (m_Running)
 		{
-			m_xunning = false;
-			TimerThread.xemoveTimer(this);
+			m_Running = false;
+			TimerThread.RemoveTimer(this);
 			GetProfile()?.RegenerateRobotStopped();
 		}
 	}

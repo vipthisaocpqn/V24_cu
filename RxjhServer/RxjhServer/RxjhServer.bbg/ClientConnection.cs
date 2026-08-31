@@ -6,7 +6,7 @@ namespace xxjhServer.bbg;
 
 public class ClientConnection : SockClienT
 {
-	public ClientConnection(Socket sock, xemoveClientDelegateE rcd)
+	public ClientConnection(Socket sock, RemoveClientDelegateE rcd)
 		: base(sock, rcd)
 	{
 	}

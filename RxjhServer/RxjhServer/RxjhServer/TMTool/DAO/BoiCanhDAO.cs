@@ -66,8 +66,8 @@
 
 //        public List<YZ_BoiCanh> GetListOverExpire()
 //        {
-//            List<YZ_BoiCanh> lstxesult = db.YZ_BoiCanh.Where(m => m.ToDate <= DateTime.Now).ToList();
-//            return lstxesult;
+//            List<YZ_BoiCanh> lstResult = db.YZ_BoiCanh.Where(m => m.ToDate <= DateTime.Now).ToList();
+//            return lstResult;
 //        }
 
 //        public void DeleteBoiCanh(Players p_Player, int id)

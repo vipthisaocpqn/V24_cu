@@ -6,7 +6,7 @@ namespace xxjhServer.DbClss;
 
 public class SqlDBA
 {
-	public static int xunProc(SqlConnection conn, string procName, SqlParameter[] prams, string 名字)
+	public static int RunProc(SqlConnection conn, string procName, SqlParameter[] prams, string 名字)
 	{
 		try
 		{
@@ -48,7 +48,7 @@ public class SqlDBA
 		return (int)sqlCommand.Parameters["ReturnValue"].Value;
 	}
 
-	public static int xunProcSql(SqlConnection conn, string procName, SqlParameter[] prams, string 名字)
+	public static int RunProcSql(SqlConnection conn, string procName, SqlParameter[] prams, string 名字)
 	{
 		int result = -1;
 		try
@@ -90,7 +90,7 @@ public class SqlDBA
 		}
 	}
 
-	public static DataTable xunProcc(SqlConnection conn, string procName, SqlParameter[] prams)
+	public static DataTable RunProcc(SqlConnection conn, string procName, SqlParameter[] prams)
 	{
 		DataTable dataTable = new DataTable();
 		SqlCommand sqlCommand = CreateCommand(conn, procName, prams);

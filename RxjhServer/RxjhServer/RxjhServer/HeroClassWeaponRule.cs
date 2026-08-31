@@ -1,7 +1,7 @@
 namespace xxjhServer;
 
 // Maps rows from `TBL_英雄职业武器` while preserving the database schema names.
-public class HeroClassWeaponxule
+public class HeroClassWeaponRule
 {
 	private int _equipmentId;
 

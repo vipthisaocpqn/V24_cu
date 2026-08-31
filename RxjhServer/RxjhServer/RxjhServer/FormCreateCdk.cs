@@ -111,11 +111,11 @@ public class FormCreateCdk : Form
 			{
 				for (int i = 0; i < dBToDataTable.Rows.Count; i++)
 				{
-					DataRow dataxow = dBToDataTable.Rows[i];
+					DataRow dataRow = dBToDataTable.Rows[i];
 					string[] array = new string[10]
 					{
-						dataxow["ID"]?.ToString() ?? "",
-						dataxow["FLD_CDK"]?.ToString() ?? "",
+						dataRow["ID"]?.ToString() ?? "",
+						dataRow["FLD_CDK"]?.ToString() ?? "",
 						null,
 						null,
 						null,
@@ -125,16 +125,16 @@ public class FormCreateCdk : Form
 						null,
 						null
 					};
-					int key = (int)dataxow["ID"];
+					int key = (int)dataRow["ID"];
 					兑换码Class 兑换码Class2 = World.兑换码[key];
 					array[2] = 兑换码Class2.玩家名字;
 					array[3] = 称号名字(兑换码Class2.称号).ToString();
 					array[4] = 兑换码Class2.物品编号.ToString();
 					array[5] = 兑换码Class2.元宝.ToString();
 					array[6] = 兑换码Class2.IP地址.ToString();
-					array[7] = (((int)dataxow["是否使用"] == 1) ? "已使用" : "未使用");
-					array[8] = dataxow["时间"]?.ToString() ?? "";
-					array[9] = dataxow["说明"]?.ToString();
+					array[7] = (((int)dataRow["是否使用"] == 1) ? "已使用" : "未使用");
+					array[8] = dataRow["时间"]?.ToString() ?? "";
+					array[9] = dataRow["说明"]?.ToString();
 					listView1.Items.Add(new ListViewItem(array));
 				}
 				dBToDataTable.Dispose();
@@ -220,10 +220,10 @@ public class FormCreateCdk : Form
 			{
 				for (int i = 0; i < dBToDataTable.Rows.Count; i++)
 				{
-					DataRow dataxow = dBToDataTable.Rows[i];
-					int key = (int)dataxow["ID"];
+					DataRow dataRow = dBToDataTable.Rows[i];
+					int key = (int)dataRow["ID"];
 					兑换码Class 兑换码Class2 = World.兑换码[key];
-					string text = dataxow["FLD_CDK"].ToString();
+					string text = dataRow["FLD_CDK"].ToString();
 					string item = "称号: " + 称号名字(兑换码Class2.称号) + " 说明: " + 兑换码Class2.说明 + " 卡号: " + text + " 分区: " + 分区名字(兑换码Class2.分区) + "  状态: " + 是否使用(兑换码Class2.是否使用);
 					if (dictionary.ContainsKey(key))
 					{
@@ -304,11 +304,11 @@ public class FormCreateCdk : Form
 			{
 				for (int i = 0; i < dBToDataTable.Rows.Count; i++)
 				{
-					DataRow dataxow = dBToDataTable.Rows[i];
+					DataRow dataRow = dBToDataTable.Rows[i];
 					string[] array = new string[11]
 					{
-						dataxow["ID"]?.ToString() ?? "",
-						dataxow["FLD_CDK"]?.ToString() ?? "",
+						dataRow["ID"]?.ToString() ?? "",
+						dataRow["FLD_CDK"]?.ToString() ?? "",
 						null,
 						null,
 						null,
@@ -319,17 +319,17 @@ public class FormCreateCdk : Form
 						null,
 						null
 					};
-					int key = (int)dataxow["ID"];
+					int key = (int)dataRow["ID"];
 					兑换码Class 兑换码Class2 = World.兑换码[key];
 					array[2] = 兑换码Class2.玩家名字;
 					array[3] = 兑换码Class2.称号.ToString();
 					array[4] = 兑换码Class2.物品编号.ToString();
 					array[5] = 兑换码Class2.元宝.ToString();
 					array[6] = xxjhClass.GetUserIpadds(兑换码Class2.IP地址.ToString()).ToString();
-					array[7] = (((int)dataxow["是否使用"] == 1) ? "已使用" : "未使用");
-					array[8] = dataxow["时间"]?.ToString() ?? "";
-					array[9] = dataxow["说明"]?.ToString();
-					array[10] = 分区名字(dataxow["分区"]?.ToString()).ToString();
+					array[7] = (((int)dataRow["是否使用"] == 1) ? "已使用" : "未使用");
+					array[8] = dataRow["时间"]?.ToString() ?? "";
+					array[9] = dataRow["说明"]?.ToString();
+					array[10] = 分区名字(dataRow["分区"]?.ToString()).ToString();
 					listView2.Items.Add(new ListViewItem(array));
 				}
 				dBToDataTable.Dispose();

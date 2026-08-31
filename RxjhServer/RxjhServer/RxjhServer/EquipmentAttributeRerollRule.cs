@@ -1,7 +1,7 @@
 namespace xxjhServer;
 
 // Maps rows from `TBL_装备洗髓` while preserving the database schema names.
-public class EquipmentAttributexerollxule
+public class EquipmentAttributeRerollRule
 {
 	private int attribute1MaxValue;
 

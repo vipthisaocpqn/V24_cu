@@ -31,7 +31,7 @@ public class RegisterForm : Form
 
 	private void button1_Click(object sender, EventArgs e)
 	{
-		string text = Aes.Decrypt("ZDCVBGHYTxSDSGHJKGFD123568GFFSAL", textBox2.Text);
+		string text = Aes.Decrypt("ZDCVBGHYTRSDSGHJKGFD123568GFFSAL", textBox2.Text);
 		if (text != null && text.StartsWith(Aes.GetMachineCode()))
 		{
 			string text2 = Aes.Decrypt("ziuyt12s35whgfyjlkmnhttrtiudsfla", textBox3.Text);
@@ -52,7 +52,7 @@ public class RegisterForm : Form
 	{
 		try
 		{
-			string text = Aes.Decrypt("ZDCVBGHYTxSDSGHJKGFD123568GFFSAL", World.Key1);
+			string text = Aes.Decrypt("ZDCVBGHYTRSDSGHJKGFD123568GFFSAL", World.Key1);
 			if (text != null && text.StartsWith(Aes.GetMachineCode()))
 			{
 				string text2 = Aes.Decrypt("ziuyt12s35whgfyjlkmnhttrtiudsfla", World.Key2);

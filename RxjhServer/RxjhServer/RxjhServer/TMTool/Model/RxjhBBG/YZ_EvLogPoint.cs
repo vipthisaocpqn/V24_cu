@@ -25,7 +25,7 @@
 //        public string Description { get; set; }
 
 //        [StringLength(20)]
-//        public string PxDID { get; set; }
+//        public string PRDID { get; set; }
 
 //        public DateTime? CreateDate { get; set; }
 

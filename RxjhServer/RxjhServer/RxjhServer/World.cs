@@ -307,11 +307,11 @@ public class World
 
     public static int GioiHanCapDoKhiVutVatPham;
 
-    public static int MaxuongDamBaoKhiMo;
+    public static int MaRuongDamBaoKhiMo;
 
-    public static int SoLanMoxuongDamBao;
+    public static int SoLanMoRuongDamBao;
 
-    public static string MaVatPhamDamBaoKhiMoxuong;
+    public static string MaVatPhamDamBaoKhiMoRuong;
 
     public static int ThoiGianGiuVatPhamTrongGiaoDich;
 
@@ -776,7 +776,7 @@ public class World
 
     public static double HeSoKinhNghiemKhiThuongGapDoi;
 
-    public static int HeSoTiLexotVatPhamKhiThuongGapDoi;
+    public static int HeSoTiLeRotVatPhamKhiThuongGapDoi;
 
     public static int HeSoVoHuanKhiThuongGapDoi;
 
@@ -1192,7 +1192,7 @@ public class World
 
     public static int LichSuDangNhap;
 
-    public static int LichSuxoiDo;
+    public static int LichSuRoiDo;
 
     public static int LanDauTieuDiet;
 
@@ -1276,7 +1276,7 @@ public class World
 
     public static double PhanTramGiamChoNgheNghiep2;
 
-    public static int BatTatxuongKhoBauDatabase;
+    public static int BatTatRuongKhoBauDatabase;
 
     public static int HocKyNangCheTaoVaDoThanhThao;
 
@@ -1382,7 +1382,7 @@ public class World
 
     public static int TyLeThayTheThanhCongThuocTinh4;
 
-    public static int TyLexoiDo;
+    public static int TyLeRoiDo;
 
     public static int CoBatPhuHonKhong;
 
@@ -1428,7 +1428,7 @@ public class World
 
     public static double 首饰加工十成功率;
 
-    public static double TyLeThanhCongxutTinh;
+    public static double TyLeThanhCongRutTinh;
 
     public static int CongTacBachBaoCac;
 
@@ -1700,19 +1700,19 @@ public class World
 
     public static double TangTiLeKhiToDoi8Nguoi;
 
-    public static double PhanTramTyLexoiDoKhiNhom2Nguoi;
+    public static double PhanTramTyLeRoiDoKhiNhom2Nguoi;
 
-    public static double PhanTramTyLexoiDoKhiNhom3Nguoi;
+    public static double PhanTramTyLeRoiDoKhiNhom3Nguoi;
 
-    public static double PhanTramTyLexoiDoKhiNhom4Nguoi;
+    public static double PhanTramTyLeRoiDoKhiNhom4Nguoi;
 
-    public static double PhanTramTyLexoiDoKhiNhom5Nguoi;
+    public static double PhanTramTyLeRoiDoKhiNhom5Nguoi;
 
-    public static double PhanTramTyLexoiDoKhiNhom6Nguoi;
+    public static double PhanTramTyLeRoiDoKhiNhom6Nguoi;
 
-    public static double PhanTramTyLexoiDoKhiNhom7Nguoi;
+    public static double PhanTramTyLeRoiDoKhiNhom7Nguoi;
 
-    public static double PhanTramTyLexoiDoKhiNhom8Nguoi;
+    public static double PhanTramTyLeRoiDoKhiNhom8Nguoi;
 
     public static double TangTiLeKhiBangPhaiCap4;
 
@@ -1760,7 +1760,7 @@ public class World
 
     public static double 其他职业打怪距离;
 
-    public static int TangTiLexoiDoDanhChoVIP;
+    public static int TangTiLeRoiDoDanhChoVIP;
 
     public static int CuongHoaAoChoangCoTieuHaoCashHayKhong;
 
@@ -1808,7 +1808,7 @@ public class World
 
     public static ConcurrentDictionary<int, AlchemyItemRecipe> 制药物品列表;
 
-    public static string[] xanString;
+    public static string[] RanString;
 
     public static string LenhDongGopCash;
 
@@ -1846,7 +1846,7 @@ public class World
 
     public static ConcurrentDictionary<int, 公告类> 公告;
 
-    public static ConcurrentDictionary<int, LevelxewardTier> 等级奖励;
+    public static ConcurrentDictionary<int, LevelRewardTier> 等级奖励;
 
     public static ConcurrentDictionary<int, BotLevelRewardTier> 假人等级奖励;
 
@@ -1876,11 +1876,11 @@ public class World
 
     public static ConcurrentDictionary<int, 物品回收类> 物品回收数据;
 
-    public static ConcurrentDictionary<int, EquipmentAttributexerollxule> 装备洗髓系统;
+    public static ConcurrentDictionary<int, EquipmentAttributeRerollRule> 装备洗髓系统;
 
-    public static ConcurrentDictionary<int, FirstDropxewardxecord> 装备首爆;
+    public static ConcurrentDictionary<int, FirstDropRewardRecord> 装备首爆;
 
-    public static ConcurrentDictionary<int, HeroClassWeaponxule> 英雄职业武器系统;
+    public static ConcurrentDictionary<int, HeroClassWeaponRule> 英雄职业武器系统;
 
     public static ConcurrentDictionary<int, CumulativeRechargeRewardTier> 累计充值称号;
 
@@ -2246,11 +2246,11 @@ public class World
 
     public static int SoNguoiDuocMoiVaoBietThu;
 
-    public static string[] CongTacThongBaoxoiDoMoHopGietNguoi;
+    public static string[] CongTacThongBaoRoiDoMoHopGietNguoi;
 
-    public static string[] NoiDungThongBaoxoiDoMoHopGietNguoi;
+    public static string[] NoiDungThongBaoRoiDoMoHopGietNguoi;
 
-    public static string[] MauThongBaoxoiDoMoHopVaGietNguoi;
+    public static string[] MauThongBaoRoiDoMoHopVaGietNguoi;
 
     public static string NgayTrongTuanBatDauCongThanhChien;
 
@@ -2396,7 +2396,7 @@ public class World
 
     public static int VoHuanLonNhatTrongMuaLiXi;
 
-    public static int xoiVatPhamKhiMoMuaLiXi;
+    public static int RoiVatPhamKhiMoMuaLiXi;
 
     public static int 红包雨进程;
 
@@ -2442,7 +2442,7 @@ public class World
 
     public static string VatPhamThuongKhiThamGiaDaiLoanDau;
 
-    public static int CoBatVuNoDienxongCuaYamaHayKhong;
+    public static int CoBatVuNoDienRongCuaYamaHayKhong;
 
     public static int KhoangCachVuNoCuaYama;
 
@@ -3235,9 +3235,9 @@ public class World
         世外药品 = "1008002585;1008002586;1008002587";
         xiaoliu = "";
         物品回收数据 = new ConcurrentDictionary<int, 物品回收类>();
-        装备洗髓系统 = new ConcurrentDictionary<int, EquipmentAttributexerollxule>();
-        装备首爆 = new ConcurrentDictionary<int, FirstDropxewardxecord>();
-        英雄职业武器系统 = new ConcurrentDictionary<int, HeroClassWeaponxule>();
+        装备洗髓系统 = new ConcurrentDictionary<int, EquipmentAttributeRerollRule>();
+        装备首爆 = new ConcurrentDictionary<int, FirstDropRewardRecord>();
+        英雄职业武器系统 = new ConcurrentDictionary<int, HeroClassWeaponRule>();
         累计充值称号 = new ConcurrentDictionary<int, CumulativeRechargeRewardTier>();
         冲关地图list = new ConcurrentDictionary<string, 冲关地图类>();
         地图安全区 = new ConcurrentDictionary<int, 安全区Class>();
@@ -3251,7 +3251,7 @@ public class World
         假人加入门派 = 0;
         KhoangCachVuNoCuaYama = 15;
         TyLeGiamSatThuongCuaYama = 100;
-        CoBatVuNoDienxongCuaYamaHayKhong = 0;
+        CoBatVuNoDienRongCuaYamaHayKhong = 0;
         CoBatChucNangXemTrangBihayKhong = 1;
         MuocThamGiaDauLoanDau = 0;
         GioBatDauCuaDaiLoanDau = 0;
@@ -3276,7 +3276,7 @@ public class World
         红包雨进程 = 0;
         CashKichHoatMuaLiXi = 0;
         VoHuanKichHoatMuaLiXi = 0;
-        xoiVatPhamKhiMoMuaLiXi = 0;
+        RoiVatPhamKhiMoMuaLiXi = 0;
         BatGioiHanGoiDuLieu = 0;
         KhoangThoiGianXuLyGiuaCacGoiDuLieuCungLoai = 100;
         GioMoCamDiemTrongDauVo = 0;
@@ -3430,8 +3430,8 @@ public class World
         GioiHanCapDoGiaoDich = 1;
         GioiHanCapDoVaoCuaHang = 1;
         GioiHanCapDoKhiVutVatPham = 1;
-        MaxuongDamBaoKhiMo = 0;
-        SoLanMoxuongDamBao = 0;
+        MaRuongDamBaoKhiMo = 0;
+        SoLanMoRuongDamBao = 0;
         活动开启中 = 1;
         BatDoiKenh1 = 0;
         BatDoiKenh2 = 0;
@@ -3748,7 +3748,7 @@ public class World
         LichSuKhoa = 0;
         LichSuVatPham = 0;
         LichSuDangNhap = 0;
-        LichSuxoiDo = 0;
+        LichSuRoiDo = 0;
         LanDauTieuDiet = 0;
         LichSuMoHop = 0;
         LichSuCuaHang = 0;
@@ -3788,7 +3788,7 @@ public class World
         SoLuongYeuCauDeNhanSuPhu = 10;
         ThoiGianNhiemVuNhanSuPhu = 3;
         SoLuongDongGopSuDo = 2000;
-        BatTatxuongKhoBauDatabase = 0;
+        BatTatRuongKhoBauDatabase = 0;
         HocKyNangCheTaoVaDoThanhThao = 0;
         GiaTriDiemThanMatCuaCapDoi = 35000;
         MaVatPhamTangKhiKetHon = 1008000562;
@@ -3837,7 +3837,7 @@ public class World
         TyLeThayTheThanhCongThuocTinh2 = 10;
         TyLeThayTheThanhCongThuocTinh3 = 10;
         TyLeThayTheThanhCongThuocTinh4 = 10;
-        TyLexoiDo = 800;
+        TyLeRoiDo = 800;
         CoBatPhuHonKhong = 0;
         SoLuongPhuHonToiDa = 5;
         PhuHonTangSucChienDau = 5;
@@ -3860,7 +3860,7 @@ public class World
         首饰加工八成功率 = 100.0;
         首饰加工九成功率 = 100.0;
         首饰加工十成功率 = 100.0;
-        TyLeThanhCongxutTinh = 0.0;
+        TyLeThanhCongRutTinh = 0.0;
         CongTacBachBaoCac = 1;
         DiaChiBachBaoCacCu = "http://bbg.xwwl.net/login.aspx?server=1";
         老百宝阁服务器IP = "127.0.0.1";
@@ -3990,13 +3990,13 @@ public class World
         TangTiLeKhiToDoi6Nguoi = 0.25;
         TangTiLeKhiToDoi7Nguoi = 0.3;
         TangTiLeKhiToDoi8Nguoi = 0.35;
-        PhanTramTyLexoiDoKhiNhom2Nguoi = 0.05;
-        PhanTramTyLexoiDoKhiNhom3Nguoi = 0.1;
-        PhanTramTyLexoiDoKhiNhom4Nguoi = 0.15;
-        PhanTramTyLexoiDoKhiNhom5Nguoi = 0.2;
-        PhanTramTyLexoiDoKhiNhom6Nguoi = 0.25;
-        PhanTramTyLexoiDoKhiNhom7Nguoi = 0.3;
-        PhanTramTyLexoiDoKhiNhom8Nguoi = 0.35;
+        PhanTramTyLeRoiDoKhiNhom2Nguoi = 0.05;
+        PhanTramTyLeRoiDoKhiNhom3Nguoi = 0.1;
+        PhanTramTyLeRoiDoKhiNhom4Nguoi = 0.15;
+        PhanTramTyLeRoiDoKhiNhom5Nguoi = 0.2;
+        PhanTramTyLeRoiDoKhiNhom6Nguoi = 0.25;
+        PhanTramTyLeRoiDoKhiNhom7Nguoi = 0.3;
+        PhanTramTyLeRoiDoKhiNhom8Nguoi = 0.35;
         TangTiLeKhiBangPhaiCap4 = 0.02;
         TangTiLeKhiBangPhaiCap5 = 0.03;
         TangTiLeKhiBangPhaiCap6 = 0.05;
@@ -4020,14 +4020,14 @@ public class World
         神女打怪距离 = 50.0;
         梅柳真打怪距离 = 60.0;
         其他职业打怪距离 = 40.0;
-        TangTiLexoiDoDanhChoVIP = 0;
+        TangTiLeRoiDoDanhChoVIP = 0;
         CoBatThuongGapDoiHayKhong = 0;
         GioBatDauThuongGapDoi = 21;
         PhutBatDauThuongGapDoi = 0;
         GiayBatDauThuongGapDoi = 0;
         ThoiGianKetThucThuongGapDoi = 120;
         HeSoKinhNghiemKhiThuongGapDoi = 2.0;
-        HeSoTiLexotVatPhamKhiThuongGapDoi = 2;
+        HeSoTiLeRotVatPhamKhiThuongGapDoi = 2;
         HeSoVoHuanKhiThuongGapDoi = 2;
         CuongHoaAoChoangCoTieuHaoCashHayKhong = 0;
         SoLuongCuongHoaToiDaCuaLinhThu = 100;
@@ -4073,7 +4073,7 @@ public class World
         PhiXemBoiBangCash = 200;
         制作物品列表 = new ConcurrentDictionary<int, CraftingItemRecipe>();
         制药物品列表 = new ConcurrentDictionary<int, AlchemyItemRecipe>();
-        xanString = new string[14]
+        RanString = new string[14]
         {
             "~", "/", "@", "#", "$", "%", "^", "&", "*", "|",
             "<", ">", ":", "`"
@@ -4137,7 +4137,7 @@ public class World
             帮战Namelist = new ConcurrentDictionary<int, 帮战Class>();
             W组队 = new ConcurrentDictionary<int, 组队Class>();
             公告 = new ConcurrentDictionary<int, 公告类>();
-            等级奖励 = new ConcurrentDictionary<int, LevelxewardTier>();
+            等级奖励 = new ConcurrentDictionary<int, LevelRewardTier>();
             假人等级奖励 = new ConcurrentDictionary<int, BotLevelRewardTier>();
             比武泡点奖励 = new ConcurrentDictionary<int, ArenaPointRewardTier>();
             大乱斗奖励 = new ConcurrentDictionary<int, BattleRoyaleRewardTier>();
@@ -5303,13 +5303,13 @@ public class World
     // wrapper tương thích cho caller legacy phát thông báo mở rương toàn cục.
     public static void 开箱全局提示(string name, int type, string msg) => BroadcastBoxGlobalNotice(name, type, msg);
 
-    /// 【xeadIntFromConfig】— Đọc một giá trị int từ file config.ini với giá trị mặc định.
+    /// 【ReadIntFromConfig】— Đọc một giá trị int từ file config.ini với giá trị mặc định.
     /// Chức năng: dùng Config.InixeadValue(section, key) lấy chuỗi; TryParse sang int — thất bại/rỗng thì trả defaultValue.
     /// Giúp nạp cấu hình an toàn không bị crash khi thiếu key.
     /// Liên quan: Config.InixeadValue, SetConfig/SetConfig2 (nạp cấu hình chính).
     /// </summary>
     // Nghiệp vụ: đọc số nguyên cấu hình với giá trị mặc định an toàn.
-    public static int xeadIntFromConfig(string section, string key, int defaultValue)
+    public static int ReadIntFromConfig(string section, string key, int defaultValue)
     {
         string val = Config.InixeadValue(section, key).Trim();
         return int.TryParse(val, out int result) ? result : defaultValue;
@@ -5320,7 +5320,7 @@ public class World
     /// Chức năng: đọc các key trong section [GameServer]: Language_Charset, 主服务器, số kết nối tối đa của cổng đăng nhập game,
     /// Chặn IP/Ngắt kết nối, Key1/Key2, hệ số nhân kinh nghiệm/tiền/kỹ năng, tỷ lệ rơi đồ, số người online tối đa, bao lì xì,
     /// hấp thụ linh hồn...; thiếu key thì giữ giá trị mặc định; biến `text` đánh dấu bước để log vị trí lỗi.
-    /// Liên quan: Config.Path/InixeadValue, xeadIntFromConfig (helper), SetConfig2 (nạp kết nối DB), Form1.WriteLine (log).
+    /// Liên quan: Config.Path/InixeadValue, ReadIntFromConfig (helper), SetConfig2 (nạp kết nối DB), Form1.WriteLine (log).
     /// </summary>
     // Nghiệp vụ: nạp cấu hình vận hành chính của World.
     // Nghiệp vụ: nạp cấu hình khởi động chung của game server.
@@ -5347,7 +5347,7 @@ public class World
             HeSoNhanKyNang = ((Config.InixeadValue("GameServer", "Hệ Số Nhân Kỹ Năng").Trim().Length == 0) ? HeSoNhanKyNang : int.Parse(Config.InixeadValue("GameServer", "Hệ Số Nhân Kỹ Năng").Trim()));
             TyLeThayTheThanhCongThuocTinh1 = ((Config.InixeadValue("GameServer", "Tỷ Lệ Thay Thế Thành Công Thuộc Tính 1").Trim().Length == 0) ? TyLeThayTheThanhCongThuocTinh1 : int.Parse(Config.InixeadValue("GameServer", "Tỷ Lệ Thay Thế Thành Công Thuộc Tính 1").Trim()));
             text = "20";
-            TyLexoiDo = ((Config.InixeadValue("GameServer", "Tỷ Lệ xơi Đồ").Trim().Length == 0) ? TyLexoiDo : int.Parse(Config.InixeadValue("GameServer", "Tỷ Lệ xơi Đồ").Trim()));
+            TyLeRoiDo = ((Config.InixeadValue("GameServer", "Tỷ Lệ Rơi Đồ").Trim().Length == 0) ? TyLeRoiDo : int.Parse(Config.InixeadValue("GameServer", "Tỷ Lệ Rơi Đồ").Trim()));
             SoNguoiOnlineToiDa = ((Config.InixeadValue("GameServer", "Số Người Online Tối Đa").Trim().Length == 0) ? SoNguoiOnlineToiDa : int.Parse(Config.InixeadValue("GameServer", "Số Người Online Tối Đa").Trim()));
             IDNhomMayChu = ((Config.InixeadValue("GameServer", "ID Nhóm Máy Chủ").Trim().Length == 0) ? IDNhomMayChu : int.Parse(Config.InixeadValue("GameServer", "ID Nhóm Máy Chủ").Trim()));
             IDMayChu = ((Config.InixeadValue("GameServer", "ID Máy Chủ").Trim().Length == 0) ? IDMayChu : int.Parse(Config.InixeadValue("GameServer", "ID Máy Chủ").Trim()));
@@ -5389,7 +5389,7 @@ public class World
             TyLeThanhCongCuonTuThan = ((Config.InixeadValue("GameServer", "Tỷ Lệ Thành Công Cuộn Tứ Thần").Length == 0) ? TyLeThanhCongCuonTuThan : double.Parse(Config.InixeadValue("GameServer", "Tỷ Lệ Thành Công Cuộn Tứ Thần")));
             TyLeThanhCongPhuChuyenCuongHoa = ((Config.InixeadValue("GameServer", "Tỷ Lệ Thành Công Phù Chuyển Cường Hóa").Length == 0) ? TyLeThanhCongPhuChuyenCuongHoa : double.Parse(Config.InixeadValue("GameServer", "Tỷ Lệ Thành Công Phù Chuyển Cường Hóa")));
             text = "60";
-            TyLeThanhCongxutTinh = ((Config.InixeadValue("GameServer", "Tỷ Lệ Thành Công xút Tinh").Length == 0) ? TyLeThanhCongxutTinh : double.Parse(Config.InixeadValue("GameServer", "Tỷ Lệ Thành Công xút Tinh")));
+            TyLeThanhCongRutTinh = ((Config.InixeadValue("GameServer", "Tỷ Lệ Thành Công xút Tinh").Length == 0) ? TyLeThanhCongRutTinh : double.Parse(Config.InixeadValue("GameServer", "Tỷ Lệ Thành Công xút Tinh")));
             HopThanhCash = ((Config.InixeadValue("GameServer", "Hợp Thành Cash").Trim().Length == 0) ? HopThanhCash : int.Parse(Config.InixeadValue("GameServer", "Hợp Thành Cash").Trim()));
             BatTatTinhNangDoiCashSangDiem = ((Config.InixeadValue("GameServer", "Bật Hoặc Tắt Tính Năng Đổi Cash Sang Điểm").Trim().Length == 0) ? BatTatTinhNangDoiCashSangDiem : int.Parse(Config.InixeadValue("GameServer", "Bật Hoặc Tắt Tính Năng Đổi Cash Sang Điểm").Trim()));
             BatTatBangXepHangTieuDungBachBaoCac = ((Config.InixeadValue("GameServer", "Bật Hoặc Tắt Bảng Xếp Hạng Tiêu Dùng Bách Bảo Các").Trim().Length == 0) ? BatTatBangXepHangTieuDungBachBaoCac : int.Parse(Config.InixeadValue("GameServer", "Bật Hoặc Tắt Bảng Xếp Hạng Tiêu Dùng Bách Bảo Các").Trim()));
@@ -5429,7 +5429,7 @@ public class World
             TuDongLuu = ((Config.InixeadValue("GameServer", "Tự Động Lưu").Trim().Length == 0) ? TuDongLuu : int.Parse(Config.InixeadValue("GameServer", "Tự Động Lưu").Trim()));
             LichSuVatPham = ((Config.InixeadValue("GameServer", "Lịch Sử Vật Phẩm").Trim().Length == 0) ? LichSuVatPham : int.Parse(Config.InixeadValue("GameServer", "Lịch Sử Vật Phẩm").Trim()));
             LichSuDangNhap = ((Config.InixeadValue("GameServer", "Lịch Sử Đăng Nhập").Trim().Length == 0) ? LichSuDangNhap : int.Parse(Config.InixeadValue("GameServer", "Lịch Sử Đăng Nhập").Trim()));
-            LichSuxoiDo = ((Config.InixeadValue("GameServer", "Lịch Sử xơi Đồ").Trim().Length == 0) ? LichSuxoiDo : int.Parse(Config.InixeadValue("GameServer", "Lịch Sử xơi Đồ").Trim()));
+            LichSuRoiDo = ((Config.InixeadValue("GameServer", "Lịch Sử Rơi Đồ").Trim().Length == 0) ? LichSuRoiDo : int.Parse(Config.InixeadValue("GameServer", "Lịch Sử Rơi Đồ").Trim()));
             LichSuDungThuoc = ((Config.InixeadValue("GameServer", "Lịch Sử Dùng Thuốc").Trim().Length == 0) ? LichSuDungThuoc : int.Parse(Config.InixeadValue("GameServer", "Lịch Sử Dùng Thuốc").Trim()));
             LichSuHopThanh = ((Config.InixeadValue("GameServer", "Lịch Sử Hợp Thành").Trim().Length == 0) ? LichSuHopThanh : int.Parse(Config.InixeadValue("GameServer", "Lịch Sử Hợp Thành").Trim()));
             LichSuKho = ((Config.InixeadValue("GameServer", "Lịch Sử Kho").Trim().Length == 0) ? LichSuKho : int.Parse(Config.InixeadValue("GameServer", "Lịch Sử Kho").Trim()));
@@ -5659,7 +5659,7 @@ public class World
             PhutBatDauThuongGapDoi = int.Parse(Config.InixeadValue("GameServer", "Phút Bắt Đầu Thưởng Gấp Đôi").Trim());
             GiayBatDauThuongGapDoi = int.Parse(Config.InixeadValue("GameServer", "Giây Bắt Đầu Thưởng Gấp Đôi").Trim());
             ThoiGianKetThucThuongGapDoi = int.Parse(Config.InixeadValue("GameServer", "Thời Gian Kết Thúc Thưởng Gấp Đôi").Trim());
-            HeSoTiLexotVatPhamKhiThuongGapDoi = int.Parse(Config.InixeadValue("GameServer", "Hệ Số Tỉ Lệ Vật Phẩm Khi Thưởng Gấp Đôi").Trim());
+            HeSoTiLeRotVatPhamKhiThuongGapDoi = int.Parse(Config.InixeadValue("GameServer", "Hệ Số Tỉ Lệ Vật Phẩm Khi Thưởng Gấp Đôi").Trim());
             HeSoVoHuanKhiThuongGapDoi = int.Parse(Config.InixeadValue("GameServer", "Hệ Số Võ Huân Khi Thưởng Gấp Đôi").Trim());
             NoiDungThongBaoThuongGapDoi = Config.InixeadValue("GameServer", "Nội Dung Thông Báo Thưởng Gấp Đôi").Trim();
             HeSoKinhNghiemKhiThuongGapDoi = ((Config.InixeadValue("GameServer", "Hệ Số Kinh Nghiệm Khi Thưởng Gấp Đôi").Trim().Length == 0) ? HeSoKinhNghiemKhiThuongGapDoi : double.Parse(Config.InixeadValue("GameServer", "Hệ Số Kinh Nghiệm Khi Thưởng Gấp Đôi").Trim()));
@@ -5812,7 +5812,7 @@ public class World
             SoLuongGioiHanChoNgheNghiep2 = int.Parse(Config.InixeadValue("GameServer", "Số Lượng Giới Hạn Cho Nghề Nghiệp 2").Trim());
             PhanTramGiamChoNgheNghiep1 = ((Config.InixeadValue("GameServer", "Phần Trăm Giảm Cho Nghề Nghiệp 1").Length == 0) ? PhanTramGiamChoNgheNghiep1 : double.Parse(Config.InixeadValue("GameServer", "Phần Trăm Giảm Cho Nghề Nghiệp 1")));
             PhanTramGiamChoNgheNghiep2 = ((Config.InixeadValue("GameServer", "Phần Trăm Giảm Cho Nghề Nghiệp 2").Length == 0) ? PhanTramGiamChoNgheNghiep2 : double.Parse(Config.InixeadValue("GameServer", "Phần Trăm Giảm Cho Nghề Nghiệp 2")));
-            BatTatxuongKhoBauDatabase = ((Config.InixeadValue("GameServer", "Bật Hoặc Tắt xương Kho Báu Database").Trim().Length == 0) ? BatTatxuongKhoBauDatabase : int.Parse(Config.InixeadValue("GameServer", "Bật Hoặc Tắt xương Kho Báu Database").Trim()));
+            BatTatRuongKhoBauDatabase = ((Config.InixeadValue("GameServer", "Bật Hoặc Tắt xương Kho Báu Database").Trim().Length == 0) ? BatTatRuongKhoBauDatabase : int.Parse(Config.InixeadValue("GameServer", "Bật Hoặc Tắt xương Kho Báu Database").Trim()));
             CoBatThongBaoHoanThanhKetHonKhong = ((Config.InixeadValue("GameServer", "Có Bật Thông Báo Hoàn Thành Kết Hôn Không").Trim().Length == 0) ? CoBatThongBaoHoanThanhKetHonKhong : int.Parse(Config.InixeadValue("GameServer", "Có Bật Thông Báo Hoàn Thành Kết Hôn Không").Trim()));
             CoBatYeuCauVatPhamKhiToTinhKhong = ((Config.InixeadValue("GameServer", "Có Bật Yêu Cầu Vật Phẩm Khi Tỏ Tình Không").Trim().Length == 0) ? CoBatYeuCauVatPhamKhiToTinhKhong : int.Parse(Config.InixeadValue("GameServer", "Có Bật Yêu Cầu Vật Phẩm Khi Tỏ Tình Không").Trim()));
             HocKyNangCheTaoVaDoThanhThao = ((Config.InixeadValue("GameServer", "Học Kỹ Năng Chế Tạo Và Độ Thành Thạo").Trim().Length == 0) ? HocKyNangCheTaoVaDoThanhThao : int.Parse(Config.InixeadValue("GameServer", "Học Kỹ Năng Chế Tạo Và Độ Thành Thạo").Trim()));
@@ -5867,7 +5867,7 @@ public class World
             text = "560";
              NhomDaiPhuTangTyLeRoiDo = int.Parse(Config.IniReadValue("GameServer", "Nhóm Đại Phu Tăng Tỷ Lệ Rơi Đồ").Trim());
             TangKinhNghiemKhiChuaBenhNhomCuaDaiPhu = ((Config.InixeadValue("GameServer", "Tăng Kinh Nghiệm Khi Chữa Bệnh Nhóm Của Đại Phu").Trim().Length == 0) ? TangKinhNghiemKhiChuaBenhNhomCuaDaiPhu : double.Parse(Config.InixeadValue("GameServer", "Tăng Kinh Nghiệm Khi Chữa Bệnh Nhóm Của Đại Phu").Trim()));
-            TangTiLexoiDoDanhChoVIP = int.Parse(Config.InixeadValue("GameServer", "Tăng Tỉ Lệ xơi Đồ Dành Cho VIP").Trim());
+             TangTiLeRoiDoDanhChoVIP = int.Parse(Config.IniReadValue("GameServer", "Tăng Tỉ Lệ Rơi Đồ Dành Cho VIP").Trim());
             BatKyNangKhoa = int.Parse(Config.InixeadValue("GameServer", "Bật Kỹ Năng Khóa").Trim());
             SoLanDungKyNangKhoa = int.Parse(Config.InixeadValue("GameServer", "Số Lần Dùng Kỹ Năng Khóa").Trim());
             冲关地图模式切换 = int.Parse(Config.InixeadValue("GameServer", "冲关地图模式切换").Trim());
@@ -5950,9 +5950,9 @@ public class World
             LenhMoiVaoBietThu = Config.InixeadValue("GameServer", "Lệnh Mời Vào Biệt Thự").Trim();
             SoNguoiDuocMoiVaoBietThu = int.Parse(Config.InixeadValue("GameServer", "Số Người Được Mời Vào Biệt Thự").Trim());
             GioiHanIPKhiMoiVaoBietThu = int.Parse(Config.InixeadValue("GameServer", "Giới Hạn IP Khi Mời Vào Biệt Thự").Trim());
-            CongTacThongBaoxoiDoMoHopGietNguoi = Config.InixeadValue("GameServer", "Công Tắc Thông Báo xơi Đồ Mở Hộp Và Giết Người").Trim().Split(';');
-            NoiDungThongBaoxoiDoMoHopGietNguoi = Config.InixeadValue("GameServer", "Nội Dung Thông Báo xơi Đồ Mở Hộp Và Giết NGười").Trim().Split(';');
-            MauThongBaoxoiDoMoHopVaGietNguoi = Config.InixeadValue("GameServer", "Màu Thông Báo xơi Đồ Mở Hộp Và Giết Người").Trim().Split(';');
+            CongTacThongBaoRoiDoMoHopGietNguoi = Config.InixeadValue("GameServer", "Công Tắc Thông Báo Rơi Đồ Mở Hộp Và Giết Người").Trim().Split(';');
+            NoiDungThongBaoRoiDoMoHopGietNguoi = Config.InixeadValue("GameServer", "Nội Dung Thông Báo Rơi Đồ Mở Hộp Và Giết NGười").Trim().Split(';');
+            MauThongBaoRoiDoMoHopVaGietNguoi = Config.InixeadValue("GameServer", "Màu Thông Báo Rơi Đồ Mở Hộp Và Giết Người").Trim().Split(';');
             NgayTrongTuanBatDauCongThanhChien = Config.InixeadValue("GameServer", "Ngày Trong Tuần Bắt Đầu Công Thành Chiến").Trim();
             NgayTrongTuanMoTLC = Config.InixeadValue("GameServer", "Ngày Trong Tuần Mở Thế Lực Chiến").Trim();
             NgayTrongTuanMoTranChienTienMa = Config.InixeadValue("GameServer", "Ngày Trong Tuần Mở Trận Chiến Tiên Ma").Trim();
@@ -6022,9 +6022,9 @@ public class World
             十一转每日武勋上限 = ((Config.InixeadValue("GameServer", "十一转每日武勋上限").Trim().Length == 0) ? 十一转每日武勋上限 : int.Parse(Config.InixeadValue("GameServer", "十一转每日武勋上限").Trim()));
             GioiHanCapDoVaoCuaHang = int.Parse(Config.InixeadValue("GameServer", "Giới Hạn Cấp Độ Vào Cửa Hàng").Trim());
             GioiHanCapDoKhiVutVatPham = int.Parse(Config.InixeadValue("GameServer", "Giới Hạn Cấp Độ Khi Vứt Vật Phẩm").Trim());
-            MaxuongDamBaoKhiMo = int.Parse(Config.InixeadValue("GameServer", "Mã xương Đảm Bảo Khi Mở").Trim());
-            SoLanMoxuongDamBao = int.Parse(Config.InixeadValue("GameServer", "Số Lần Mở xương Đảm Bảo").Trim());
-            MaVatPhamDamBaoKhiMoxuong = Config.InixeadValue("GameServer", "Mã Vật Phẩm Đảm Bảo Khi Mở xương").Trim();
+             MaRuongDamBaoKhiMo = int.Parse(Config.IniReadValue("GameServer", "Mã Rương Đảm Bảo Khi Mở").Trim());
+             SoLanMoRuongDamBao = int.Parse(Config.IniReadValue("GameServer", "Số Lần Mở Rương Đảm Bảo").Trim());
+             MaVatPhamDamBaoKhiMoRuong = Config.IniReadValue("GameServer", "Mã Vật Phẩm Đảm Bảo Khi Mở Rương").Trim();
             TyLeTienHoa2VuKhiVaGiap = ((Config.InixeadValue("GameServer", "Tỷ Lệ Tiến Hóa 2 Vũ Khí Và Giáp").Length == 0) ? TyLeTienHoa2VuKhiVaGiap : double.Parse(Config.InixeadValue("GameServer", "Tỷ Lệ Tiến Hóa 2 Vũ Khí Và Giáp")));
             ThoiGianMuaDoTaiCuaHang = int.Parse(Config.InixeadValue("GameServer", "Thời Gian Mua Đồ Tại Cửa Hàng").Trim());
             ThoiGianMuaDoTaiBachBaoCac = int.Parse(Config.InixeadValue("GameServer", "Thời Gian Mua Đồ Tại Bách Bảo Các").Trim());
@@ -6042,19 +6042,19 @@ public class World
             GiayBatDauMuaLiXi = int.Parse(Config.InixeadValue("GameServer", "Giây Bắt Đầu Mưa Lì Xì").Trim());
             CashKichHoatMuaLiXi = int.Parse(Config.InixeadValue("GameServer", "Cash Kích Hoạt Mưa Lì Xì").Trim());
             VoHuanKichHoatMuaLiXi = int.Parse(Config.InixeadValue("GameServer", "Võ Huân Kích Hoạt Mưa Lì Xì").Trim());
-            xoiVatPhamKhiMoMuaLiXi = int.Parse(Config.InixeadValue("GameServer", "xơi Vật Phẩm Khi Mở Mưa Lì Xì").Trim());
+            RoiVatPhamKhiMoMuaLiXi = int.Parse(Config.InixeadValue("GameServer", "Rơi Vật Phẩm Khi Mở Mưa Lì Xì").Trim());
             VatPhamThuongMuaLiXi = Config.InixeadValue("GameServer", "Vật Phẩm Thưởng Mưa Lì Xì").Trim();
             SoLanGioiHanKetNoiNhanh = ((Config.InixeadValue("GameServer", "Số Lần Giới Hạn Kết Nối Nhanh") == "") ? SoLanGioiHanKetNoiNhanh : int.Parse(Config.InixeadValue("GameServer", "Số Lần Giới Hạn Kết Nối Nhanh")));
             ThoiGianGioiHanKetNoiNhanh = ((Config.InixeadValue("GameServer", "Thời Gian Giới Hạn Kết Nối Nhanh") == "") ? ThoiGianGioiHanKetNoiNhanh : int.Parse(Config.InixeadValue("GameServer", "Thời Gian Giới Hạn Kết Nối Nhanh")));
             BatKetNoiNhanh = Config.InixeadValue("GameServer", "Bật Kết Nối Nhanh").Trim().ToLower() == "true";
-            PhanTramTyLexoiDoKhiNhom2Nguoi = ((Config.InixeadValue("GameServer", "Phần Trăm Tỷ Lệ xơi Đồ Khi Nhóm 2 Người").Trim().Length == 0) ? PhanTramTyLexoiDoKhiNhom2Nguoi : double.Parse(Config.InixeadValue("GameServer", "Phần Trăm Tỷ Lệ xơi Đồ Khi Nhóm 2 Người").Trim()));
-            PhanTramTyLexoiDoKhiNhom3Nguoi = ((Config.InixeadValue("GameServer", "Phần Trăm Tỷ Lệ xơi Đồ Khi Nhóm 3 Người").Trim().Length == 0) ? PhanTramTyLexoiDoKhiNhom3Nguoi : double.Parse(Config.InixeadValue("GameServer", "Phần Trăm Tỷ Lệ xơi Đồ Khi Nhóm 3 Người").Trim()));
-            PhanTramTyLexoiDoKhiNhom4Nguoi = ((Config.InixeadValue("GameServer", "Phần Trăm Tỷ Lệ xơi Đồ Khi Nhóm 4 Người").Trim().Length == 0) ? PhanTramTyLexoiDoKhiNhom4Nguoi : double.Parse(Config.InixeadValue("GameServer", "Phần Trăm Tỷ Lệ xơi Đồ Khi Nhóm 4 Người").Trim()));
-            PhanTramTyLexoiDoKhiNhom5Nguoi = ((Config.InixeadValue("GameServer", "Phần Trăm Tỷ Lệ xơi Đồ Khi Nhóm 5 Người").Trim().Length == 0) ? PhanTramTyLexoiDoKhiNhom5Nguoi : double.Parse(Config.InixeadValue("GameServer", "Phần Trăm Tỷ Lệ xơi Đồ Khi Nhóm 5 Người").Trim()));
-            PhanTramTyLexoiDoKhiNhom6Nguoi = ((Config.InixeadValue("GameServer", "Phần Trăm Tỷ Lệ xơi Đồ Khi Nhóm 6 Người").Trim().Length == 0) ? PhanTramTyLexoiDoKhiNhom6Nguoi : double.Parse(Config.InixeadValue("GameServer", "Phần Trăm Tỷ Lệ xơi Đồ Khi Nhóm 6 Người").Trim()));
-            PhanTramTyLexoiDoKhiNhom7Nguoi = ((Config.InixeadValue("GameServer", "Phần Trăm Tỷ Lệ xơi Đồ Khi Nhóm 7 Người").Trim().Length == 0) ? PhanTramTyLexoiDoKhiNhom7Nguoi : double.Parse(Config.InixeadValue("GameServer", "Phần Trăm Tỷ Lệ xơi Đồ Khi Nhóm 7 Người").Trim()));
+            PhanTramTyLeRoiDoKhiNhom2Nguoi = ((Config.InixeadValue("GameServer", "Phần Trăm Tỷ Lệ Rơi Đồ Khi Nhóm 2 Người").Trim().Length == 0) ? PhanTramTyLeRoiDoKhiNhom2Nguoi : double.Parse(Config.InixeadValue("GameServer", "Phần Trăm Tỷ Lệ Rơi Đồ Khi Nhóm 2 Người").Trim()));
+            PhanTramTyLeRoiDoKhiNhom3Nguoi = ((Config.InixeadValue("GameServer", "Phần Trăm Tỷ Lệ Rơi Đồ Khi Nhóm 3 Người").Trim().Length == 0) ? PhanTramTyLeRoiDoKhiNhom3Nguoi : double.Parse(Config.InixeadValue("GameServer", "Phần Trăm Tỷ Lệ Rơi Đồ Khi Nhóm 3 Người").Trim()));
+            PhanTramTyLeRoiDoKhiNhom4Nguoi = ((Config.InixeadValue("GameServer", "Phần Trăm Tỷ Lệ Rơi Đồ Khi Nhóm 4 Người").Trim().Length == 0) ? PhanTramTyLeRoiDoKhiNhom4Nguoi : double.Parse(Config.InixeadValue("GameServer", "Phần Trăm Tỷ Lệ Rơi Đồ Khi Nhóm 4 Người").Trim()));
+            PhanTramTyLeRoiDoKhiNhom5Nguoi = ((Config.InixeadValue("GameServer", "Phần Trăm Tỷ Lệ Rơi Đồ Khi Nhóm 5 Người").Trim().Length == 0) ? PhanTramTyLeRoiDoKhiNhom5Nguoi : double.Parse(Config.InixeadValue("GameServer", "Phần Trăm Tỷ Lệ Rơi Đồ Khi Nhóm 5 Người").Trim()));
+            PhanTramTyLeRoiDoKhiNhom6Nguoi = ((Config.InixeadValue("GameServer", "Phần Trăm Tỷ Lệ Rơi Đồ Khi Nhóm 6 Người").Trim().Length == 0) ? PhanTramTyLeRoiDoKhiNhom6Nguoi : double.Parse(Config.InixeadValue("GameServer", "Phần Trăm Tỷ Lệ Rơi Đồ Khi Nhóm 6 Người").Trim()));
+            PhanTramTyLeRoiDoKhiNhom7Nguoi = ((Config.InixeadValue("GameServer", "Phần Trăm Tỷ Lệ Rơi Đồ Khi Nhóm 7 Người").Trim().Length == 0) ? PhanTramTyLeRoiDoKhiNhom7Nguoi : double.Parse(Config.InixeadValue("GameServer", "Phần Trăm Tỷ Lệ Rơi Đồ Khi Nhóm 7 Người").Trim()));
             text = "850";
-            PhanTramTyLexoiDoKhiNhom8Nguoi = ((Config.InixeadValue("GameServer", "Phần Trăm Tỷ Lệ xơi Đồ Khi Nhóm 8 Người").Trim().Length == 0) ? PhanTramTyLexoiDoKhiNhom8Nguoi : double.Parse(Config.InixeadValue("GameServer", "Phần Trăm Tỷ Lệ xơi Đồ Khi Nhóm 8 Người").Trim()));
+            PhanTramTyLeRoiDoKhiNhom8Nguoi = ((Config.InixeadValue("GameServer", "Phần Trăm Tỷ Lệ Rơi Đồ Khi Nhóm 8 Người").Trim().Length == 0) ? PhanTramTyLeRoiDoKhiNhom8Nguoi : double.Parse(Config.InixeadValue("GameServer", "Phần Trăm Tỷ Lệ Rơi Đồ Khi Nhóm 8 Người").Trim()));
             南林钟离开关 = int.Parse(Config.InixeadValue("GameServer", "南林钟离开关").Trim());
             南林钟离总时间 = int.Parse(Config.InixeadValue("GameServer", "南林钟离总时间").Trim());
             南林钟离时间 = Config.InixeadValue("GameServer", "南林钟离时间").Trim();
@@ -6079,7 +6079,7 @@ public class World
             VatPhamThuongKhiThamGiaDaiLoanDau = Config.InixeadValue("GameServer", "Vật Phẩm Thưởng Khi Tham Gia Đại Loạn Đấu").Trim();
             HanhTrangGioiHanThoiGian = int.Parse(Config.InixeadValue("GameServer", "Hành Trang Giới Hạn Thời Gian").Trim());
             ThoiGianGiuVatPhamTrongGiaoDich = int.Parse(Config.InixeadValue("GameServer", "Thời Gian Giữ Vật Phẩm Trong Giao Dịch").Trim());
-            CoBatVuNoDienxongCuaYamaHayKhong = int.Parse(Config.InixeadValue("GameServer", "Có Bật Vụ Nổ Diện xộng Của Yama Hay Không").Trim());
+             CoBatVuNoDienRongCuaYamaHayKhong = int.Parse(Config.IniReadValue("GameServer", "Có Bật Vụ Nổ Diện Rộng Của Yama Hay Không").Trim());
             KhoangCachVuNoCuaYama = int.Parse(Config.InixeadValue("GameServer", "Khoảng Cách Vụ Nộ Của Yama").Trim());
             TyLeGiamSatThuongCuaYama = int.Parse(Config.InixeadValue("GameServer", "Tỷ Lệ Giảm Sát Thương Của Yama").Trim());
             CoBatChucNangXemTrangBihayKhong = ((Config.InixeadValue("GameServer", "Có Bật Chức Năng Xem Trang Bị Hay Không").Trim() == "") ? CoBatChucNangXemTrangBihayKhong : int.Parse(Config.InixeadValue("GameServer", "Có Bật Chức Năng Xem Trang Bị Hay Không").Trim()));
@@ -6691,7 +6691,7 @@ public class World
             装备洗髓系统.Clear();
             for (int i = 0; i < dBToDataTable.Rows.Count; i++)
             {
-                EquipmentAttributexerollxule value = new EquipmentAttributexerollxule
+                EquipmentAttributeRerollRule value = new EquipmentAttributeRerollRule
                 {
                     EquipmentId = (int)dBToDataTable.Rows[i]["装备ID"],
                     Type = (int)dBToDataTable.Rows[i]["类型"],
@@ -6730,15 +6730,15 @@ public class World
             装备首爆.Clear();
             for (int i = 0; i < dBToDataTable.Rows.Count; i++)
             {
-                FirstDropxewardxecord value = new FirstDropxewardxecord
+                FirstDropRewardRecord value = new FirstDropRewardRecord
                 {
                     ItemId = (int)dBToDataTable.Rows[i]["物品ID"],
                     ItemAttribute = (int)dBToDataTable.Rows[i]["物品属性"],
-                    xeward1 = (int)dBToDataTable.Rows[i]["奖励一"],
-                    xeward2 = (int)dBToDataTable.Rows[i]["奖励二"],
-                    xeward3 = (int)dBToDataTable.Rows[i]["奖励三"],
-                    xeward4 = (int)dBToDataTable.Rows[i]["奖励四"],
-                    xeward5 = (int)dBToDataTable.Rows[i]["奖励五"]
+                    Reward1 = (int)dBToDataTable.Rows[i]["奖励一"],
+                    Reward2 = (int)dBToDataTable.Rows[i]["奖励二"],
+                    Reward3 = (int)dBToDataTable.Rows[i]["奖励三"],
+                    Reward4 = (int)dBToDataTable.Rows[i]["奖励四"],
+                    Reward5 = (int)dBToDataTable.Rows[i]["奖励五"]
                 };
                 装备首爆.TryAdd(i, value);
             }
@@ -6765,7 +6765,7 @@ public class World
             英雄职业武器系统.Clear();
             for (int i = 0; i < dBToDataTable.Rows.Count; i++)
             {
-                HeroClassWeaponxule value = new HeroClassWeaponxule
+                HeroClassWeaponRule value = new HeroClassWeaponRule
                 {
                     EquipmentId = (int)dBToDataTable.Rows[i]["装备ID"],
                     Job = (int)dBToDataTable.Rows[i]["职业"],
@@ -6846,7 +6846,7 @@ public class World
                 {
 					MinimumRecharge = (int)dBToDataTable.Rows[i]["累计最小"],
 					MaximumRecharge = (int)dBToDataTable.Rows[i]["累计最大"],
-                    xewardPackageId = (int)dBToDataTable.Rows[i]["礼包编号"],
+                    RewardPackageId = (int)dBToDataTable.Rows[i]["礼包编号"],
                     Tier = (int)dBToDataTable.Rows[i]["档次"],
                     Attack = (int)dBToDataTable.Rows[i]["攻击"],
                     Defense = (int)dBToDataTable.Rows[i]["防御"],
@@ -6986,7 +6986,7 @@ public class World
             等级奖励.Clear();
             for (int i = 0; i < dBToDataTable.Rows.Count; i++)
             {
-                等级奖励.TryAdd(i, new LevelxewardTier
+                等级奖励.TryAdd(i, new LevelRewardTier
                 {
                     Level = (int)dBToDataTable.Rows[i]["级别"],
                     MartialHonor = (int)dBToDataTable.Rows[i]["武勋"],
@@ -7191,8 +7191,8 @@ public class World
                 string wp = dBToDataTable.Rows[i]["需要物品"].ToString();
                 if (!所有可组合道具.ContainsKey(num))
                 {
-                    ItemCombinationRule itemCombinationxule = new ItemCombinationRule(nPCID, num, wp);
-                    所有可组合道具.Add(itemCombinationxule.ItemId, itemCombinationxule);
+                    ItemCombinationRule itemCombinationRule = new ItemCombinationRule(nPCID, num, wp);
+                    所有可组合道具.Add(itemCombinationRule.ItemId, itemCombinationRule);
                 }
             }
             Form1.WriteLine(2, "Reload cơ sở dữ liệu [ 道具组合 ] hoàn tất : " + dBToDataTable.Rows.Count);
@@ -7508,8 +7508,8 @@ public class World
                     任务类2.QuestId = (int)dBToDataTable.Rows[i]["FLD_PID"];
                     rwpid = 任务类2.QuestId;
                     任务类2.QuestName = dBToDataTable.Rows[i]["FLD_NAME"].ToString();
-                    任务类2.xequiredLevel = (int)dBToDataTable.Rows[i]["FLD_LEVEL"];
-                    任务类2.Alignmentxequirement = (int)dBToDataTable.Rows[i]["FLD_ZX"];
+                    任务类2.RequiredLevel = (int)dBToDataTable.Rows[i]["FLD_LEVEL"];
+                    任务类2.AlignmentRequirement = (int)dBToDataTable.Rows[i]["FLD_ZX"];
                     任务类2.JobId = (int)dBToDataTable.Rows[i]["FLD_JOB"];
                     任务类2.NpcId = (int)dBToDataTable.Rows[i]["FLD_NPCID"];
                     任务类2.NpcName = dBToDataTable.Rows[i]["FLD_NPCNAME"].ToString();
@@ -7520,11 +7520,11 @@ public class World
                     任务类2.QuestType = (int)dBToDataTable.Rows[i]["FLD_TYPE"];
                     int num = (int)dBToDataTable.Rows[i]["FLD_ZHMR"];
                     任务类2.IsAccountDaily = ((num != 0) ? true : false);
-                    任务类2.xequiredStatusItemId = (int)dBToDataTable.Rows[i]["FLD_ZJPID"];
-                    任务类2.xequiredItemId = (int)dBToDataTable.Rows[i]["FLD_WPPID"];
-                    任务类2.xequiredItemQuantity = (int)dBToDataTable.Rows[i]["FLD_WPSL"];
+                    任务类2.RequiredStatusItemId = (int)dBToDataTable.Rows[i]["FLD_ZJPID"];
+                    任务类2.RequiredItemId = (int)dBToDataTable.Rows[i]["FLD_WPPID"];
+                    任务类2.RequiredItemQuantity = (int)dBToDataTable.Rows[i]["FLD_WPSL"];
                     int num2 = (int)dBToDataTable.Rows[i]["FLD_ZDHD"];
-                    任务类2.IsPartyxewardEnabled = ((num2 != 0) ? true : false);
+                    任务类2.IsPartyRewardEnabled = ((num2 != 0) ? true : false);
                     DataTable dataTable = xxjhClass.GetCustomTaskStages(rwpid);
                     if (dataTable != null)
                     {
@@ -7543,13 +7543,13 @@ public class World
                                 string[] array5 = array4;
                                 foreach (string text2 in array5)
                                 {
-                                    QuestxequiredItem questxequiredItem = new QuestxequiredItem();
+                                    QuestxequiredItem questRequiredItem = new QuestxequiredItem();
                                     string[] array6 = text2.Split(',');
-                                    questxequiredItem.ItemId = int.Parse(array6[0]);
-                                    questxequiredItem.ItemQuantity = int.Parse(array6[1]);
-                                    questxequiredItem.NpcPid = int.Parse(array6[2]);
-                                    questxequiredItem.Difficulty = int.Parse(array6[3]);
-                                    questStage.RequiredItems.Add(questxequiredItem);
+                                    questRequiredItem.ItemId = int.Parse(array6[0]);
+                                    questRequiredItem.ItemQuantity = int.Parse(array6[1]);
+                                    questRequiredItem.NpcPid = int.Parse(array6[2]);
+                                    questRequiredItem.Difficulty = int.Parse(array6[3]);
+                                    questStage.RequiredItems.Add(questRequiredItem);
                                 }
                             }
                             string text3 = dataTable.Rows[j]["FLD_GET_ITEM"].ToString();
@@ -7562,14 +7562,14 @@ public class World
                                 string[] array11 = array10;
                                 foreach (string text4 in array11)
                                 {
-                                    QuestxewardItem questxewardItem = new QuestxewardItem();
+                                    QuestxewardItem questRewardItem = new QuestxewardItem();
                                     string[] array12 = text4.Split(',');
-                                    questxewardItem.ItemId = int.Parse(array12[0]);
-                                    questxewardItem.ItemQuantity = int.Parse(array12[1]);
-                                    questxewardItem.IsBound = int.Parse(array12[2]);
-                                    questxewardItem.xewardType = int.Parse(array12[3]);
-                                    questxewardItem.Duration = int.Parse(array12[4]);
-                                    questStage.xewardItems.Add(questxewardItem);
+                                    questRewardItem.ItemId = int.Parse(array12[0]);
+                                    questRewardItem.ItemQuantity = int.Parse(array12[1]);
+                                    questRewardItem.IsBound = int.Parse(array12[2]);
+                                    questRewardItem.RewardType = int.Parse(array12[3]);
+                                    questRewardItem.Duration = int.Parse(array12[4]);
+                                    questStage.RewardItems.Add(questRewardItem);
                                 }
                             }
                             任务类2.Stages.Add(questStage);
@@ -7604,22 +7604,22 @@ public class World
         制药物品列表.Clear();
         for (int i = 0; i < dBToDataTable.Rows.Count; i++)
         {
-            AlchemyItemRecipe alchemyItemxecipe = new AlchemyItemRecipe();
+            AlchemyItemRecipe alchemyItemRecipe = new AlchemyItemRecipe();
             try
             {
-                alchemyItemxecipe.ItemId = (int)dBToDataTable.Rows[i]["物品ID"];
-                alchemyItemxecipe.ItemName = dBToDataTable.Rows[i]["物品名"].ToString();
-                alchemyItemxecipe.ItemQuantity = (int)dBToDataTable.Rows[i]["物品数量"];
+                alchemyItemRecipe.ItemId = (int)dBToDataTable.Rows[i]["物品ID"];
+                alchemyItemRecipe.ItemName = dBToDataTable.Rows[i]["物品名"].ToString();
+                alchemyItemRecipe.ItemQuantity = (int)dBToDataTable.Rows[i]["物品数量"];
                 string value = dBToDataTable.Rows[i]["需要物品"].ToString();
-                alchemyItemxecipe.RequiredItems = JsonConvert.DeserializeObject<List<AlchemyRequiredItem>>(value);
-                if (!制药物品列表.ContainsKey(alchemyItemxecipe.ItemId))
+                alchemyItemRecipe.RequiredItems = JsonConvert.DeserializeObject<List<AlchemyRequiredItem>>(value);
+                if (!制药物品列表.ContainsKey(alchemyItemRecipe.ItemId))
                 {
-                    制药物品列表.TryAdd(alchemyItemxecipe.ItemId, alchemyItemxecipe);
+                    制药物品列表.TryAdd(alchemyItemRecipe.ItemId, alchemyItemRecipe);
                 }
             }
             catch (Exception ex)
             {
-                Form1.WriteLine(1, "加载制药物品 错误" + alchemyItemxecipe.ItemId + "  " + ex.Message);
+                Form1.WriteLine(1, "加载制药物品 错误" + alchemyItemRecipe.ItemId + "  " + ex.Message);
             }
         }
         Form1.WriteLine(2, "Reload cơ sở dữ liệu [ 制药物品列表 ] hoàn tất : " + dBToDataTable.Rows.Count);
@@ -8277,35 +8277,35 @@ public class World
         制作物品列表.Clear();
         for (int i = 0; i < dBToDataTable.Rows.Count; i++)
         {
-            CraftingItemRecipe craftingItemxecipe = new CraftingItemRecipe();
+            CraftingItemRecipe craftingItemRecipe = new CraftingItemRecipe();
             try
             {
-                craftingItemxecipe.ItemId = (int)dBToDataTable.Rows[i]["物品ID"];
-                craftingItemxecipe.ItemName = dBToDataTable.Rows[i]["物品名"].ToString();
-                craftingItemxecipe.ItemQuantity = (int)dBToDataTable.Rows[i]["物品数量"];
-                craftingItemxecipe.CraftType = (int)dBToDataTable.Rows[i]["制作类型"];
-                craftingItemxecipe.CraftLevel = (int)dBToDataTable.Rows[i]["制作等级"];
-                craftingItemxecipe.xequiredVitalEnergy = (int)dBToDataTable.Rows[i]["消耗精力"];
-					craftingItemxecipe.SuccessRate = (int)dBToDataTable.Rows[i]["制作成功率"];
+                craftingItemRecipe.ItemId = (int)dBToDataTable.Rows[i]["物品ID"];
+                craftingItemRecipe.ItemName = dBToDataTable.Rows[i]["物品名"].ToString();
+                craftingItemRecipe.ItemQuantity = (int)dBToDataTable.Rows[i]["物品数量"];
+                craftingItemRecipe.CraftType = (int)dBToDataTable.Rows[i]["制作类型"];
+                craftingItemRecipe.CraftLevel = (int)dBToDataTable.Rows[i]["制作等级"];
+                craftingItemRecipe.RequiredVitalEnergy = (int)dBToDataTable.Rows[i]["消耗精力"];
+					craftingItemRecipe.SuccessRate = (int)dBToDataTable.Rows[i]["制作成功率"];
                 string[] array = dBToDataTable.Rows[i]["需要物品"].ToString().Split('|');
-                craftingItemxecipe.RequiredItems.Clear();
+                craftingItemRecipe.RequiredItems.Clear();
                 for (int j = 0; j < array.Length; j++)
                 {
                     string[] array2 = array[j].Split(',');
-                    craftingItemxecipe.RequiredItems.Add(new CraftingRequiredItem
+                    craftingItemRecipe.RequiredItems.Add(new CraftingRequiredItem
                     {
                         ItemId = int.Parse(array2[0]),
                         Quantity = int.Parse(array2[1])
                     });
                 }
-                if (!制作物品列表.ContainsKey(craftingItemxecipe.ItemId))
+                if (!制作物品列表.ContainsKey(craftingItemRecipe.ItemId))
                 {
-                    制作物品列表.TryAdd(craftingItemxecipe.ItemId, craftingItemxecipe);
+                    制作物品列表.TryAdd(craftingItemRecipe.ItemId, craftingItemRecipe);
                 }
             }
             catch (Exception ex)
             {
-                Form1.WriteLine(1, "加载制作物品  错误" + craftingItemxecipe.ItemId + "    " + ex.Message);
+                Form1.WriteLine(1, "加载制作物品  错误" + craftingItemRecipe.ItemId + "    " + ex.Message);
             }
         }
     }
@@ -8915,25 +8915,25 @@ public class World
                 result = 0.0;
                 break;
             case 2:
-                result = PhanTramTyLexoiDoKhiNhom2Nguoi;
+                result = PhanTramTyLeRoiDoKhiNhom2Nguoi;
                 break;
             case 3:
-                result = PhanTramTyLexoiDoKhiNhom3Nguoi;
+                result = PhanTramTyLeRoiDoKhiNhom3Nguoi;
                 break;
             case 4:
-                result = PhanTramTyLexoiDoKhiNhom4Nguoi;
+                result = PhanTramTyLeRoiDoKhiNhom4Nguoi;
                 break;
             case 5:
-                result = PhanTramTyLexoiDoKhiNhom5Nguoi;
+                result = PhanTramTyLeRoiDoKhiNhom5Nguoi;
                 break;
             case 6:
-                result = PhanTramTyLexoiDoKhiNhom6Nguoi;
+                result = PhanTramTyLeRoiDoKhiNhom6Nguoi;
                 break;
             case 7:
-                result = PhanTramTyLexoiDoKhiNhom7Nguoi;
+                result = PhanTramTyLeRoiDoKhiNhom7Nguoi;
                 break;
             case 8:
-                result = PhanTramTyLexoiDoKhiNhom8Nguoi;
+                result = PhanTramTyLeRoiDoKhiNhom8Nguoi;
                 break;
         }
         Players players = 检查玩家name(party.队长);
@@ -9917,10 +9917,10 @@ public class World
 
     /// <summary>
     /// 【ProcessSqlQueue】(xử lý hàng đợi SQL) — xút và thực thi toàn bộ câu SQL trong hàng đợi World.SqlPool.
-    /// Chức năng: while (SqlPool.Count &gt; 0) dequeue DbPoolClass và chạy DbPoolClassxun(conn, sql, prams...);
+    /// Chức năng: while (SqlPool.Count &gt; 0) dequeue DbPoolClass và chạy DbPoolClassRun(conn, sql, prams...);
     /// nếu trả -1 (DB lỗi): ghi 卡号记录 "卡数据队列5" và kick người chơi liên quan (chống treo dữ liệu tiền tệ);
     /// mọi lỗi log qua Form1.WriteLine. Là cầu nối giữa game loop và DB bất đồng bộ.
-    /// Liên quan: World.SqlPool, DbPoolClass.DbPoolClassxun, Players.LuuDuLieuCash/LuuDuLieuNhanVat (nguồn đẩy vào queue),
+    /// Liên quan: World.SqlPool, DbPoolClass.DbPoolClassRun, Players.LuuDuLieuCash/LuuDuLieuNhanVat (nguồn đẩy vào queue),
     /// xxjhClass.卡号记录; được gọi định kỳ từ timer server.
     /// </summary>
     public static void ProcessSqlQueue()
@@ -9940,7 +9940,7 @@ public class World
                 DbPoolClass dbPoolClass = (DbPoolClass)SqlPool.Dequeue();
                 try
                 {
-                    if (DbPoolClass.DbPoolClassxun(dbPoolClass.Conn, dbPoolClass.Sql, dbPoolClass.Prams, dbPoolClass.Type, dbPoolClass.名字) == -1)
+                    if (DbPoolClass.DbPoolClassRun(dbPoolClass.Conn, dbPoolClass.Sql, dbPoolClass.Prams, dbPoolClass.Type, dbPoolClass.名字) == -1)
                     {
                         Players players = 检查玩家name(dbPoolClass.名字);
                         if (players != null)
@@ -9964,12 +9964,12 @@ public class World
     }
 
     /// <summary>
-    /// 【Zxape】— Vòng lặp tính SHA1 username cho mọi người chơi online (tiện ích hash/seed).
+    /// 【ZRape】— Vòng lặp tính SHA1 username cho mọi người chơi online (tiện ích hash/seed).
     /// Chức năng: duyệt allConnectedChars, với từng người chơi tính SHA1(UserName) dạng hex gán vào biến static xiaoliu
     /// (ghi đè lần lượt — chỉ giá trị cuối cùng còn giữ). Tên hàm không thể hiện nghiệp vụ rõ; nội dung chỉ là hash.
     /// Liên quan: World.xiaoliu (biến nhận kết quả), SHA1, GetRandomSeed (tiện ích ngẫu nhiên cùng nhóm).
     /// </summary>
-    public static void Zxape()
+    public static void ZRape()
     {
         foreach (Players value in allConnectedChars.Values)
         {
@@ -9999,7 +9999,7 @@ public class World
     /// 【GetRandomSeed】— Sinh seed ngẫu nhiên bảo mật từ RNGCryptoServiceProvider.
     /// Chức năng: lấy 4 byte crypto-random rồi BitConverter.ToInt32 trả về int — dùng làm seed cho xNG của server
     /// (tốt hơn Random mặc định).
-    /// Liên quan: RNGCryptoServiceProvider, World.xNG (bộ sinh ngẫu nhiên dùng chung), Zxape.
+    /// Liên quan: RNGCryptoServiceProvider, World.xNG (bộ sinh ngẫu nhiên dùng chung), ZRape.
     /// </summary>
     public static int GetRandomSeed()
     {
@@ -11265,7 +11265,7 @@ public class World
 	// Nghiệp vụ: giới hạn cấp độ khi vứt vật phẩm.
 	public static int DropItemLevelLimit { get => GioiHanCapDoKhiVutVatPham; set => GioiHanCapDoKhiVutVatPham = value; }
 	// Nghiệp vụ: cấp độ bảo vệ vật phẩm khi mở khóa.
-    public static int ItemProtectionLevelLimit { get => MaxuongDamBaoKhiMo; set => MaxuongDamBaoKhiMo = value; }
+    public static int ItemProtectionLevelLimit { get => MaRuongDamBaoKhiMo; set => MaRuongDamBaoKhiMo = value; }
     // Nghiệp vụ: trạng thái hoạt động, chống gian lận và chiến tranh môn phái.
     public static int ActivityInProgress { get => 活动开启中; set => 活动开启中 = value; }
 	// Nghiệp vụ: giới hạn số lần tấn công nhanh liên tiếp.

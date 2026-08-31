@@ -1,6 +1,6 @@
 namespace xxjhServer;
 
-public class StagexewardItem
+public class StageRewardItem
 {
 	private int itemIdValue;
 

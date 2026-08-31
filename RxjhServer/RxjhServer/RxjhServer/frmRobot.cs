@@ -430,8 +430,8 @@ public class frmRobot : Form
 	private List<string> ReadTxtContent(string Path)
 	{
 		List<string> list = new List<string>();
-		StreamReader streamxeader = new StreamReader(Path, Encoding.UTF8);
-		string text = streamxeader.ReadToEnd();
+		StreamReader streamReader = new StreamReader(Path, Encoding.UTF8);
+		string text = streamReader.ReadToEnd();
 		if (string.IsNullOrEmpty(text))
 		{
 			MessageBox.Show("Thư viện từ : " + Path + " Không có dữ liệu, vui lòng kiểm tra");
@@ -580,7 +580,7 @@ public class frmRobot : Form
 		catch
 		{
 			label13.Text = "Vui lòng nhập số Ả xập";
-			Form1.WriteLine(1, "xobot tạo môn phái tại vị trí ---" + num);
+			Form1.WriteLine(1, "Robot tạo môn phái tại vị trí ---" + num);
 		}
 	}
 

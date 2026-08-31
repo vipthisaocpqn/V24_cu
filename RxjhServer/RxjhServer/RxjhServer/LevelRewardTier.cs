@@ -1,7 +1,7 @@
 namespace xxjhServer;
 
 // Maps level reward rows while preserving the original SQL table and column names.
-public class LevelxewardTier
+public class LevelRewardTier
 {
 	private int levelValue;
 

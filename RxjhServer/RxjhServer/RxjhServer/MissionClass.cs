@@ -1454,23 +1454,23 @@ public class MissionClass : IDisposable
 		{
 			if (BitConverter.ToInt32(Play.TuiOTrangBi[j].物品ID, 0) == 1000000161)
 			{
-				Play.xemoveItem(j, 1);
+				Play.RemoveItem(j, 1);
 			}
 			else if (BitConverter.ToInt32(Play.TuiOTrangBi[j].物品ID, 0) == 1000000162)
 			{
-				Play.xemoveItem(j, 1);
+				Play.RemoveItem(j, 1);
 			}
 			else if (BitConverter.ToInt32(Play.TuiOTrangBi[j].物品ID, 0) == 1000000163)
 			{
-				Play.xemoveItem(j, 1);
+				Play.RemoveItem(j, 1);
 			}
 			else if (BitConverter.ToInt32(Play.TuiOTrangBi[j].物品ID, 0) == 1000000164)
 			{
-				Play.xemoveItem(j, 1);
+				Play.RemoveItem(j, 1);
 			}
 			else if (BitConverter.ToInt32(Play.TuiOTrangBi[j].物品ID, 0) == 1000000199)
 			{
-				Play.xemoveItem(j, 1);
+				Play.RemoveItem(j, 1);
 			}
 		}
 		Play.AddItem(BitConverter.GetBytes(xxjhClass.GetDBItmeId()), BitConverter.GetBytes(1000000365), Play.GetInventoryEmptySlot(Play), BitConverter.GetBytes(1), new byte[60]);

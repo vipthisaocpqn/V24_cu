@@ -13,6 +13,6 @@ namespace xxjhServer
     {
         void MergeSafe(TKey key, TValue newValue);
 
-        void xemoveSafe(TKey key);
+        void RemoveSafe(TKey key);
     }
 }

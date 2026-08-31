@@ -2,7 +2,7 @@ namespace xxjhServer;
 
 public class 群攻击类
 {
-    public int xemainingHp;
+    public int RemainingHp;
 
     private int _characterId;
 
@@ -77,8 +77,8 @@ public class 群攻击类
     // wrapper tương thích: giữ sinh lực còn lại theo API tiếng Trung cũ.
     public int 剩余血量
     {
-        get => xemainingHp;
-        set => xemainingHp = value;
+        get => RemainingHp;
+        set => RemainingHp = value;
     }
 
     // wrapper tương thích: giữ mã nhân vật theo API tiếng Trung cũ.

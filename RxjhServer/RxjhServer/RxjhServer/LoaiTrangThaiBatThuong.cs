@@ -352,7 +352,7 @@ public class LoaiTrangThaiBatThuong : IDisposable
 					Npc.FLD_JSAT = 0.0;
 					break;
 				case 44:
-					if (World.CoBatVuNoDienxongCuaYamaHayKhong == 1)
+					if (World.CoBatVuNoDienRongCuaYamaHayKhong == 1)
 					{
 						Npc.TriggerYanwangBurst(playerS, NpcplayerId);
 					}

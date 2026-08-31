@@ -678,15 +678,15 @@ public class YbiForm : Form
 		Stream stream;
 		if ((stream = openFileDialog.OpenFile()) != null)
 		{
-			BinaryReader binaryxeader = new BinaryReader(stream);
+			BinaryReader binaryReader = new BinaryReader(stream);
 			using (FileStream fileStream = new FileStream("YBi.cfg.bak", FileMode.Create, FileAccess.Write, FileShare.Read))
 			{
-				int value = binaryxeader.ReadInt32();
-				int value2 = binaryxeader.ReadInt32();
+				int value = binaryReader.ReadInt32();
+				int value2 = binaryReader.ReadInt32();
 				fileStream.Write(BitConverter.GetBytes(value), 0, 4);
 				fileStream.Write(BitConverter.GetBytes(value2), 0, 4);
 				byte[] array = new byte[4];
-				while (binaryxeader.Read(array, 0, 4) > 0)
+				while (binaryReader.Read(array, 0, 4) > 0)
 				{
 					fileStream.Write(BitConverter.GetBytes(YbiDecrypt(BitConverter.ToUInt32(array, 0), 0)), 0, 4);
 				}
@@ -700,20 +700,20 @@ public class YbiForm : Form
 	{
 		using (FileStream input = new FileStream("YBi.cfg.bak", FileMode.Open, FileAccess.Read, FileShare.Read))
 		{
-			BinaryReader binaryxeader = new BinaryReader(input);
-			binaryxeader.ReadInt32();
-			binaryxeader.ReadInt32();
-			读取数据(binaryxeader, 852, 20000, ref 物品);
-			读取数据(binaryxeader, 64, 1, ref KEY);
-			读取数据(binaryxeader, 6736, 1024, ref 武功);
-			读取数据(binaryxeader, 1388, 1024, ref 气功);
-			读取数据(binaryxeader, 72, 128, ref 称号);
-			读取数据(binaryxeader, 64, 2048, ref 屏蔽1);
-			读取数据(binaryxeader, 128, 2048, ref 屏蔽2);
-			读取数据(binaryxeader, 7860, 2048, ref NPC);
-			读取数据(binaryxeader, 16, 6, ref 未知1);
-			读取数据(binaryxeader, 100, 1024, ref 地图名);
-			读取数据(binaryxeader, 96, 1024, ref 未知2);
+			BinaryReader binaryReader = new BinaryReader(input);
+			binaryReader.ReadInt32();
+			binaryReader.ReadInt32();
+			读取数据(binaryReader, 852, 20000, ref 物品);
+			读取数据(binaryReader, 64, 1, ref KEY);
+			读取数据(binaryReader, 6736, 1024, ref 武功);
+			读取数据(binaryReader, 1388, 1024, ref 气功);
+			读取数据(binaryReader, 72, 128, ref 称号);
+			读取数据(binaryReader, 64, 2048, ref 屏蔽1);
+			读取数据(binaryReader, 128, 2048, ref 屏蔽2);
+			读取数据(binaryReader, 7860, 2048, ref NPC);
+			读取数据(binaryReader, 16, 6, ref 未知1);
+			读取数据(binaryReader, 100, 1024, ref 地图名);
+			读取数据(binaryReader, 96, 1024, ref 未知2);
 		}
 		显示物品名();
 	}
@@ -1002,9 +1002,9 @@ public class YbiForm : Form
 			using (FileStream fileStream = new FileStream("YBi.cfg.bak", FileMode.Open, FileAccess.Read, FileShare.Read))
 			{
 				using FileStream fileStream2 = new FileStream("YBi.cfg1.bak", FileMode.Create, FileAccess.Write, FileShare.Read);
-				using BinaryReader binaryxeader = new BinaryReader(fileStream);
-				fileStream2.Write(BitConverter.GetBytes(binaryxeader.ReadInt32()), 0, 4);
-				fileStream2.Write(BitConverter.GetBytes(binaryxeader.ReadInt32()), 0, 4);
+				using BinaryReader binaryReader = new BinaryReader(fileStream);
+				fileStream2.Write(BitConverter.GetBytes(binaryReader.ReadInt32()), 0, 4);
+				fileStream2.Write(BitConverter.GetBytes(binaryReader.ReadInt32()), 0, 4);
 				int num = 8;
 				fileStream2.Seek(8L, SeekOrigin.Begin);
 				foreach (YbiClass value in ybidate.Values)
@@ -1035,7 +1035,7 @@ public class YbiForm : Form
 				}
 				fileStream.Seek(num, SeekOrigin.Begin);
 				byte[] array = new byte[4];
-				while (binaryxeader.Read(array, 0, 4) > 0)
+				while (binaryReader.Read(array, 0, 4) > 0)
 				{
 					fileStream2.Write(array, 0, array.Length);
 				}
@@ -1055,11 +1055,11 @@ public class YbiForm : Form
 			using (FileStream input = new FileStream("YBi.cfg1.bak", FileMode.Open, FileAccess.Read, FileShare.Read))
 			{
 				using FileStream fileStream = new FileStream("YBiNew.cfg", FileMode.Create, FileAccess.Write, FileShare.Read);
-				BinaryReader binaryxeader = new BinaryReader(input);
-				fileStream.Write(BitConverter.GetBytes(binaryxeader.ReadInt32()), 0, 4);
-				fileStream.Write(BitConverter.GetBytes(binaryxeader.ReadInt32()), 0, 4);
+				BinaryReader binaryReader = new BinaryReader(input);
+				fileStream.Write(BitConverter.GetBytes(binaryReader.ReadInt32()), 0, 4);
+				fileStream.Write(BitConverter.GetBytes(binaryReader.ReadInt32()), 0, 4);
 				byte[] array = new byte[4];
-				while (binaryxeader.Read(array, 0, 4) > 0)
+				while (binaryReader.Read(array, 0, 4) > 0)
 				{
 					fileStream.Write(BitConverter.GetBytes(YbiDecrypt(BitConverter.ToUInt32(array, 0), 1)), 0, 4);
 				}
@@ -1115,12 +1115,12 @@ public class YbiForm : Form
 		return num;
 	}
 
-	public void 读取数据(BinaryReader tdbxeader, int Size, int Count, ref byte[] 数据)
+	public void 读取数据(BinaryReader tdbReader, int Size, int Count, ref byte[] 数据)
 	{
 		for (int i = 0; i < Count; i++)
 		{
 			byte[] array = new byte[Size];
-			tdbxeader.Read(array, 0, array.Length);
+			tdbReader.Read(array, 0, array.Length);
 			Buffer.BlockCopy(array, 0, 数据, i * array.Length, array.Length);
 		}
 	}

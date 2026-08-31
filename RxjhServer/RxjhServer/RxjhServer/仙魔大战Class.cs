@@ -84,12 +84,12 @@ public class 仙魔大战Class : IDisposable
 					if (World.IDMayChu == 28)
 					{
 						string text = num + "秒后将在银币广场,开启仙魔大战.请要参加的玩家前往银币广场参加";
-						World.conn.SendText("全线提示|" + int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[3]) + "|" + text + "|" + World.IDMayChu);
+						World.conn.SendText("全线提示|" + int.Parse(World.MauThongBaoRoiDoMoHopVaGietNguoi[3]) + "|" + text + "|" + World.IDMayChu);
 					}
 					else
 					{
 						string text2 = num + "秒后将在" + World.IDMayChu + "线,开启仙魔大战.请要参加的玩家前往" + World.IDMayChu + "线参加";
-						World.conn.SendText("全线提示|" + int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[3]) + "|" + text2 + "|" + World.IDMayChu);
+						World.conn.SendText("全线提示|" + int.Parse(World.MauThongBaoRoiDoMoHopVaGietNguoi[3]) + "|" + text2 + "|" + World.IDMayChu);
 					}
 				}
 				if (value.NhanVatToaDo_BanDo == 41001)

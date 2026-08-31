@@ -19,7 +19,7 @@ public class QuestDefinition
 
 	private int _stageCount;
 
-	private int _alignmentxequirement;
+	private int _alignmentRequirement;
 
 	private int _jobId;
 
@@ -39,7 +39,7 @@ public class QuestDefinition
 
 	private int _requiredItemQuantity;
 
-	private bool _isPartyxewardEnabled;
+	private bool _isPartyRewardEnabled;
 
 	public byte[] QuestStateBytes
 	{
@@ -129,7 +129,7 @@ public class QuestDefinition
 		}
 	}
 
-	public int xequiredLevel
+	public int RequiredLevel
 	{
 		get
 		{
@@ -141,15 +141,15 @@ public class QuestDefinition
 		}
 	}
 
-	public int Alignmentxequirement
+	public int AlignmentRequirement
 	{
 		get
 		{
-			return _alignmentxequirement;
+			return _alignmentRequirement;
 		}
 		set
 		{
-			_alignmentxequirement = value;
+			_alignmentRequirement = value;
 		}
 	}
 
@@ -237,7 +237,7 @@ public class QuestDefinition
 		}
 	}
 
-	public int xequiredStatusItemId
+	public int RequiredStatusItemId
 	{
 		get
 		{
@@ -249,7 +249,7 @@ public class QuestDefinition
 		}
 	}
 
-	public int xequiredItemId
+	public int RequiredItemId
 	{
 		get
 		{
@@ -261,7 +261,7 @@ public class QuestDefinition
 		}
 	}
 
-	public int xequiredItemQuantity
+	public int RequiredItemQuantity
 	{
 		get
 		{
@@ -273,15 +273,15 @@ public class QuestDefinition
 		}
 	}
 
-	public bool IsPartyxewardEnabled
+	public bool IsPartyRewardEnabled
 	{
 		get
 		{
-			return _isPartyxewardEnabled;
+			return _isPartyRewardEnabled;
 		}
 		set
 		{
-			_isPartyxewardEnabled = value;
+			_isPartyRewardEnabled = value;
 		}
 	}
 

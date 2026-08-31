@@ -6,7 +6,7 @@
 //    using System.ComponentModel.DataAnnotations.Schema;
 //    using System.Data.Entity.Spatial;
 
-//    public partial class YZ_EvxankPoint
+//    public partial class YZ_EvRankPoint
 //    {
 //        public int ID { get; set; }
 
@@ -16,7 +16,7 @@
 //        [StringLength(50)]
 //        public string Name { get; set; }
 
-//        public int? xank { get; set; }
+//        public int? Rank { get; set; }
 
 //        public int? Point { get; set; }
 

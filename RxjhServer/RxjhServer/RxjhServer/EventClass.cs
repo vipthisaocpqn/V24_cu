@@ -104,12 +104,12 @@ public class EventClass : IDisposable
 					if (World.IDMayChu == 1)
 					{
 						string noticeText = remainingSeconds + "秒后将在银币广场,开启" + World.势力战参加最低转职 + "～" + World.势力战参加最高转职 + "转势力战.请要参加的玩家前往银币广场参加";
-						World.conn.SendText("全线提示|" + int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[3]) + "|" + noticeText + "|" + World.IDMayChu);
+						World.conn.SendText("全线提示|" + int.Parse(World.MauThongBaoRoiDoMoHopVaGietNguoi[3]) + "|" + noticeText + "|" + World.IDMayChu);
 					}
 					else
 					{
 						string lineNoticeText = remainingSeconds + "秒后将在" + World.IDNhomMayChu + "线,开启" + World.势力战参加最低转职 + "～" + World.势力战参加最高转职 + "转势力战.请要参加的玩家前往" + World.IDNhomMayChu + "线参加";
-						World.conn.SendText("全线提示|" + int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[3]) + "|" + lineNoticeText + "|" + World.IDMayChu);
+						World.conn.SendText("全线提示|" + int.Parse(World.MauThongBaoRoiDoMoHopVaGietNguoi[3]) + "|" + lineNoticeText + "|" + World.IDMayChu);
 					}
 				}
 				{

@@ -357,7 +357,7 @@ public class DropClass
 		int num = xNG.Next(1, 8000);
 		foreach (DropClass item in World.BossDrop)
 		{
-			if (item.FLD_PP != 0 && item.FLD_PP != 0 && item.FLD_LEVEL1 <= level && item.FLD_LEVEL2 >= level && item.FLD_PP + World.TyLexoiDo / 6 >= num)
+			if (item.FLD_PP != 0 && item.FLD_PP != 0 && item.FLD_LEVEL1 <= level && item.FLD_LEVEL2 >= level && item.FLD_PP + World.TyLeRoiDo / 6 >= num)
 			{
 				list.Add(item);
 			}

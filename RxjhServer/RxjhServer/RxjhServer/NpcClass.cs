@@ -2673,7 +2673,7 @@ public class NpcClass : IDisposable
 		{
 			foreach (QuestDefinition value in play.NhiemVu.Values)
 			{
-				if (value.ActiveStageId == 0 || (isParty && !value.IsPartyxewardEnabled))
+				if (value.ActiveStageId == 0 || (isParty && !value.IsPartyRewardEnabled))
 				{
 					continue;
 				}
@@ -3278,15 +3278,15 @@ public class NpcClass : IDisposable
 							{
 								num12 *= World.HeSoKinhNghiemChoCapDuoi106;
 							}
-							if (value3.FLD_SPxEADEx_LEVEL == 1)
+							if (value3.FLD_SPREADER_LEVEL == 1)
 							{
 								num12 *= World.TangPhanTramKinhNghiemTuCap1GioiThieu;
 							}
-							else if (value3.FLD_SPxEADEx_LEVEL == 2)
+							else if (value3.FLD_SPREADER_LEVEL == 2)
 							{
 								num12 *= World.TangPhanTramKinhNghiemTuCap2GioiThieu;
 							}
-							else if (value3.FLD_SPxEADEx_LEVEL == 3)
+							else if (value3.FLD_SPREADER_LEVEL == 3)
 							{
 								num12 *= World.TangPhanTramKinhNghiemTuCap3GioiThieu;
 							}
@@ -3483,15 +3483,15 @@ public class NpcClass : IDisposable
 				{
 					num26 *= World.HeSoKinhNghiemChoCapDuoi106;
 				}
-				if (player.FLD_SPxEADEx_LEVEL == 1)
+				if (player.FLD_SPREADER_LEVEL == 1)
 				{
 					num26 *= World.TangPhanTramKinhNghiemTuCap1GioiThieu;
 				}
-				else if (player.FLD_SPxEADEx_LEVEL == 2)
+				else if (player.FLD_SPREADER_LEVEL == 2)
 				{
 					num26 *= World.TangPhanTramKinhNghiemTuCap2GioiThieu;
 				}
-				else if (player.FLD_SPxEADEx_LEVEL == 3)
+				else if (player.FLD_SPREADER_LEVEL == 3)
 				{
 					num26 *= World.TangPhanTramKinhNghiemTuCap1GioiThieu;
 				}
@@ -3928,10 +3928,10 @@ public class NpcClass : IDisposable
 				ProcessElitePlayerDrop(yxqname);
 			}
 			int num = xNG.Next(1, 8000);
-			int num2 = World.TyLexoiDo + 坐标Class.GetMapDropRateBonus(yxqname.NhanVatToaDo_BanDo) + yxqname.NhanVatTyLeChiMang;
+			int num2 = World.TyLeRoiDo + 坐标Class.GetMapDropRateBonus(yxqname.NhanVatToaDo_BanDo) + yxqname.NhanVatTyLeChiMang;
 			if (World.开启全服经验 != null)
 			{
-				num2 *= World.HeSoTiLexotVatPhamKhiThuongGapDoi;
+				num2 *= World.HeSoTiLeRotVatPhamKhiThuongGapDoi;
 			}
 			if (yxqname.PartyId != 0 && World.W组队.TryGetValue(yxqname.PartyId, out var value))
 			{
@@ -3939,9 +3939,9 @@ public class NpcClass : IDisposable
 			}
 			if (yxqname != null)
 			{
-				if (yxqname.FLD_NhanVat_Them_PhanTramXacSuatxoiVatPham > 0.0)
+				if (yxqname.FLD_NhanVat_Them_PhanTramXacSuatRoiVatPham > 0.0)
 				{
-					num2 += (int)((double)num2 * yxqname.FLD_NhanVat_Them_PhanTramXacSuatxoiVatPham);
+					num2 += (int)((double)num2 * yxqname.FLD_NhanVat_Them_PhanTramXacSuatRoiVatPham);
 				}
 				if (yxqname.查询天关地图(yxqname.NhanVatToaDo_BanDo))
 				{
@@ -3953,17 +3953,17 @@ public class NpcClass : IDisposable
 				}
 				if (yxqname.FLD_VIP == 1)
 				{
-					num2 *= World.TangTiLexoiDoDanhChoVIP;
+					num2 *= World.TangTiLeRoiDoDanhChoVIP;
 				}
-				if (yxqname.FLD_SPxEADEx_LEVEL == 1)
+				if (yxqname.FLD_SPREADER_LEVEL == 1)
 				{
 					num2 += 20;
 				}
-				else if (yxqname.FLD_SPxEADEx_LEVEL == 2)
+				else if (yxqname.FLD_SPREADER_LEVEL == 2)
 				{
 					num2 += 30;
 				}
-				else if (yxqname.FLD_SPxEADEx_LEVEL == 3)
+				else if (yxqname.FLD_SPREADER_LEVEL == 3)
 				{
 					num2 += 50;
 				}
@@ -4340,10 +4340,10 @@ public class NpcClass : IDisposable
 				return;
 			}
 			int num = xNG.Next(1, 8000);
-			int num2 = World.TyLexoiDo + 坐标Class.GetMapDropRateBonus(yxqname.NhanVatToaDo_BanDo) + yxqname.NhanVatTyLeChiMang;
+			int num2 = World.TyLeRoiDo + 坐标Class.GetMapDropRateBonus(yxqname.NhanVatToaDo_BanDo) + yxqname.NhanVatTyLeChiMang;
 			if (World.开启全服经验 != null)
 			{
-				num2 *= World.HeSoTiLexotVatPhamKhiThuongGapDoi;
+				num2 *= World.HeSoTiLeRotVatPhamKhiThuongGapDoi;
 			}
 			if (yxqname.PartyId != 0 && World.W组队.TryGetValue(yxqname.PartyId, out var value))
 			{
@@ -4351,9 +4351,9 @@ public class NpcClass : IDisposable
 			}
 			if (yxqname != null)
 			{
-				if (yxqname.FLD_NhanVat_Them_PhanTramXacSuatxoiVatPham > 0.0)
+				if (yxqname.FLD_NhanVat_Them_PhanTramXacSuatRoiVatPham > 0.0)
 				{
-					num2 += (int)((double)num2 * yxqname.FLD_NhanVat_Them_PhanTramXacSuatxoiVatPham);
+					num2 += (int)((double)num2 * yxqname.FLD_NhanVat_Them_PhanTramXacSuatRoiVatPham);
 				}
 				if (yxqname.查询天关地图(yxqname.NhanVatToaDo_BanDo))
 				{
@@ -4365,17 +4365,17 @@ public class NpcClass : IDisposable
 				}
 				if (yxqname.FLD_VIP == 1)
 				{
-					num2 *= World.TangTiLexoiDoDanhChoVIP;
+					num2 *= World.TangTiLeRoiDoDanhChoVIP;
 				}
-				if (yxqname.FLD_SPxEADEx_LEVEL == 1)
+				if (yxqname.FLD_SPREADER_LEVEL == 1)
 				{
 					num2 += 20;
 				}
-				else if (yxqname.FLD_SPxEADEx_LEVEL == 2)
+				else if (yxqname.FLD_SPREADER_LEVEL == 2)
 				{
 					num2 += 30;
 				}
-				else if (yxqname.FLD_SPxEADEx_LEVEL == 3)
+				else if (yxqname.FLD_SPREADER_LEVEL == 3)
 				{
 					num2 += 50;
 				}

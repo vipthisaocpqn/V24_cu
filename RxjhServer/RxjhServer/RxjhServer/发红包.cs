@@ -12,7 +12,7 @@ public class 发红包
 
 	private string string_0;
 
-	public int xemainCount
+	public int RemainCount
 	{
 		get
 		{
@@ -24,7 +24,7 @@ public class 发红包
 		}
 	}
 
-	public double xemainMonry
+	public double RemainMonry
 	{
 		get
 		{

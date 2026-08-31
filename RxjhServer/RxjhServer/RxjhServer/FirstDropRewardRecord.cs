@@ -1,7 +1,7 @@
 namespace xxjhServer;
 
 // Maps rows from the `装备首爆` table while keeping SQL column names unchanged.
-public class FirstDropxewardxecord
+public class FirstDropRewardRecord
 {
 	private int itemIdValue;
 
@@ -41,7 +41,7 @@ public class FirstDropxewardxecord
 		}
 	}
 
-	public int xeward1
+	public int Reward1
 	{
 		get
 		{
@@ -53,7 +53,7 @@ public class FirstDropxewardxecord
 		}
 	}
 
-	public int xeward2
+	public int Reward2
 	{
 		get
 		{
@@ -65,7 +65,7 @@ public class FirstDropxewardxecord
 		}
 	}
 
-	public int xeward3
+	public int Reward3
 	{
 		get
 		{
@@ -77,7 +77,7 @@ public class FirstDropxewardxecord
 		}
 	}
 
-	public int xeward4
+	public int Reward4
 	{
 		get
 		{
@@ -89,7 +89,7 @@ public class FirstDropxewardxecord
 		}
 	}
 
-	public int xeward5
+	public int Reward5
 	{
 		get
 		{

@@ -41,7 +41,7 @@ public interface ICompetitionPlayer
 
 	void ExtremeArenaCentralxevive();
 
-	void ExtremeArenaSetxewards(int competitionxesult, int totalDamage, int killCount, int deathCount, int participantCount, ref int points, ref int stampCount);
+	void ExtremeArenaSetxewards(int competitionResult, int totalDamage, int killCount, int deathCount, int participantCount, ref int points, ref int stampCount);
 
 	void SendFullPacket(byte[] fullPacket);
 }

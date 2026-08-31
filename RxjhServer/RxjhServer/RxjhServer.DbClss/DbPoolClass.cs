@@ -75,16 +75,16 @@ public class DbPoolClass
 		}
 	}
 
-	public static int DbPoolClassxun(string SqlConnection, string procName, SqlParameter[] prams, int Type, string 名字)
+	public static int DbPoolClassRun(string SqlConnection, string procName, SqlParameter[] prams, int Type, string 名字)
 	{
 		try
 		{
 			SqlConnection sqlConnection = new SqlConnection(SqlConnection);
-			return (Type != 1) ? ((SqlDBA.xunProc(sqlConnection, procName, prams, 名字) == -1) ? (-1) : 0) : ((SqlDBA.xunProcSql(sqlConnection, procName, prams, 名字) == -1) ? (-1) : 0);
+			return (Type != 1) ? ((SqlDBA.RunProc(sqlConnection, procName, prams, 名字) == -1) ? (-1) : 0) : ((SqlDBA.RunProcSql(sqlConnection, procName, prams, 名字) == -1) ? (-1) : 0);
 		}
 		catch (Exception ex)
 		{
-			Form1.WriteLine(1, "DbPoolClassxun出错" + ex);
+			Form1.WriteLine(1, "DbPoolClassRun出错" + ex);
 			return -1;
 		}
 	}

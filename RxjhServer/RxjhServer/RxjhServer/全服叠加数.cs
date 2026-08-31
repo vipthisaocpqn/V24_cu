@@ -119,9 +119,9 @@ public class 全服叠加数 : Form
 		listViewItem1.Items.Clear();
 		foreach (Players value in World.allConnectedChars.Values)
 		{
-			for (int i = 0; i < value.KhoLuuxieng.Length; i++)
+			for (int i = 0; i < value.KhoLuuRieng.Length; i++)
 			{
-				LoaiVatPham 物品类2 = value.KhoLuuxieng[i];
+				LoaiVatPham 物品类2 = value.KhoLuuRieng[i];
 				if (物品类2 != null && 物品类2.Get物品数量 >= int.Parse(textBoxKey.Text) && 禁止物品(物品类2.Get物品ID))
 				{
 					string[] array = new string[9];
@@ -217,7 +217,7 @@ public class 全服叠加数 : Form
 				players.InitializeEquipmentBag();
 				break;
 			case 2:
-				players.KhoLuuxieng[num].物品_byte = new byte[World.数据库单个物品大小];
+				players.KhoLuuRieng[num].物品_byte = new byte[World.数据库单个物品大小];
 				players.InitializePersonalWarehouse();
 				break;
 			case 3:
@@ -260,13 +260,13 @@ public class 全服叠加数 : Form
 			case 2:
 			{
 				byte[] array2 = new byte[60];
-				players.KhoLuuxieng[num].物品绑定 = true;
-				players.KhoLuuxieng[num].锁定 = true;
-				byte[] 物品ID2 = players.KhoLuuxieng[num].物品ID;
-				byte[] 物品全局ID2 = players.KhoLuuxieng[num].物品全局ID;
-				Buffer.BlockCopy(players.KhoLuuxieng[num].物品_byte, 16, array2, 0, 60);
-				int get物品数量2 = players.KhoLuuxieng[num].Get物品数量;
-				players.KhoLuuxieng[num].物品_byte = new byte[World.数据库单个物品大小];
+				players.KhoLuuRieng[num].物品绑定 = true;
+				players.KhoLuuRieng[num].锁定 = true;
+				byte[] 物品ID2 = players.KhoLuuRieng[num].物品ID;
+				byte[] 物品全局ID2 = players.KhoLuuRieng[num].物品全局ID;
+				Buffer.BlockCopy(players.KhoLuuRieng[num].物品_byte, 16, array2, 0, 60);
+				int get物品数量2 = players.KhoLuuRieng[num].Get物品数量;
+				players.KhoLuuRieng[num].物品_byte = new byte[World.数据库单个物品大小];
 				players.增加物品带绑定个人仓库(物品全局ID2, 物品ID2, num, BitConverter.GetBytes(get物品数量2), array2, 绑定: true);
 				players.InitializePersonalWarehouse();
 				break;
@@ -321,13 +321,13 @@ public class 全服叠加数 : Form
 			case 2:
 			{
 				byte[] array2 = new byte[60];
-				players.KhoLuuxieng[num].物品绑定 = false;
-				players.KhoLuuxieng[num].锁定 = false;
-				byte[] 物品ID2 = players.KhoLuuxieng[num].物品ID;
-				byte[] 物品全局ID2 = players.KhoLuuxieng[num].物品全局ID;
-				Buffer.BlockCopy(players.KhoLuuxieng[num].物品_byte, 16, array2, 0, 60);
-				int get物品数量2 = players.KhoLuuxieng[num].Get物品数量;
-				players.KhoLuuxieng[num].物品_byte = new byte[World.数据库单个物品大小];
+				players.KhoLuuRieng[num].物品绑定 = false;
+				players.KhoLuuRieng[num].锁定 = false;
+				byte[] 物品ID2 = players.KhoLuuRieng[num].物品ID;
+				byte[] 物品全局ID2 = players.KhoLuuRieng[num].物品全局ID;
+				Buffer.BlockCopy(players.KhoLuuRieng[num].物品_byte, 16, array2, 0, 60);
+				int get物品数量2 = players.KhoLuuRieng[num].Get物品数量;
+				players.KhoLuuRieng[num].物品_byte = new byte[World.数据库单个物品大小];
 				players.增加物品带绑定个人仓库(物品全局ID2, 物品ID2, num, BitConverter.GetBytes(get物品数量2), array2, 绑定: false);
 				players.InitializePersonalWarehouse();
 				break;

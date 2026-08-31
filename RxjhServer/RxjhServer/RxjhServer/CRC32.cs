@@ -4,7 +4,7 @@ using System.IO;
 
 namespace xxjhServer;
 
-public class CxC32
+public class CRC32
 {
 	private static uint[] crcTable = new uint[256]
 	{
@@ -55,9 +55,9 @@ public class CxC32
 			string fileName = Process.GetCurrentProcess().MainModule.FileName;
 			using (FileStream input = new FileStream(fileName, FileMode.Open, FileAccess.Read, FileShare.Read))
 			{
-				BinaryReader binaryxeader = new BinaryReader(input);
-				byte[] array = new byte[binaryxeader.BaseStream.Length];
-				binaryxeader.Read(array, 0, array.Length);
+				BinaryReader binaryReader = new BinaryReader(input);
+				byte[] array = new byte[binaryReader.BaseStream.Length];
+				binaryReader.Read(array, 0, array.Length);
 				result = GetCRC32(array).ToString("X");
 			}
 			return result;

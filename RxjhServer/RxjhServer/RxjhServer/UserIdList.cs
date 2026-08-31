@@ -128,7 +128,7 @@ public class UserIdList : Form
 			additmes("人物_追加_获得游戏币百分比", value.FLD_NhanVat_Them_GoldTheoPhanTram);
 			additmes("人物_追加_经验百分比", value.FLD_NhanVat_Them_KinhNghiemTheoPhanTram);
 			additmes("宠物_追加_经验百分比", value.FLD_ThuCung_Them_KinhNghiemTheoPhanTram);
-			additmes("人物_追加_物品掉落概率百分比", value.FLD_NhanVat_Them_PhanTramXacSuatxoiVatPham);
+			additmes("人物_追加_物品掉落概率百分比", value.FLD_NhanVat_Them_PhanTramXacSuatRoiVatPham);
 			additmes("人物_追加_历练百分比", value.FLD_NhanVat_Them_KyNangTheoPhanTram);
 			additmes("所在位置----------------------------", "-------------------");
 			additmes("地图ID", value.NhanVatToaDo_BanDo);

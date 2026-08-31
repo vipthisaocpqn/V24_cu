@@ -19,7 +19,7 @@
 //        public virtual DbSet<YZ_EvGiftDetail> YZ_EvGiftDetail { get; set; }
 //        public virtual DbSet<YZ_EvGiftPoint> YZ_EvGiftPoint { get; set; }
 //        public virtual DbSet<YZ_EvLogPoint> YZ_EvLogPoint { get; set; }
-//        public virtual DbSet<YZ_EvxankPoint> YZ_EvxankPoint { get; set; }
+//        public virtual DbSet<YZ_EvRankPoint> YZ_EvRankPoint { get; set; }
 //        public virtual DbSet<YZ_EvUserPoint> YZ_EvUserPoint { get; set; }
 //        public virtual DbSet<QUAYSO> QUAYSOes { get; set; }
 
@@ -54,10 +54,10 @@
 //        //        .IsUnicode(false);
 
 //        //    modelBuilder.Entity<YZ_EvLogPoint>()
-//        //        .Property(e => e.PxDID)
+//        //        .Property(e => e.PRDID)
 //        //        .IsUnicode(false);
 
-//        //    modelBuilder.Entity<YZ_EvxankPoint>()
+//        //    modelBuilder.Entity<YZ_EvRankPoint>()
 //        //        .Property(e => e.IDEvent)
 //        //        .IsUnicode(false);
 

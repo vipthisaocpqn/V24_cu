@@ -18,7 +18,7 @@ public class SockClienT
 
 	private MemoryStream memoryStream_0;
 
-	private xemoveClientDelegateE removeClientDelegateE_0;
+	private RemoveClientDelegateE removeClientDelegateE_0;
 
 	[CompilerGenerated]
 	private MessageeDelegaterE messageeDelegaterE_0;
@@ -75,7 +75,7 @@ public class SockClienT
 		}
 	}
 
-	public SockClienT(Socket from, xemoveClientDelegateE rftsl)
+	public SockClienT(Socket from, RemoveClientDelegateE rftsl)
 	{
 		byte_0 = new byte[1500];
 		bool_0 = false;
@@ -217,7 +217,7 @@ public class SockClienT
 		clientSocket.BeginReceive(byte_0, 0, byte_0.Length, SocketFlags.None, OnReceiveData, this);
 	}
 
-	public void xaiseMessageEvent(string Msg)
+	public void RaiseMessageEvent(string Msg)
 	{
 		if (messageeDelegaterE_0 != null)
 		{

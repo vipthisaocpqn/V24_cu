@@ -824,7 +824,7 @@ public class 灵兽类 : IDisposable
 			宠物装备栏[i] = new LoaiVatPham(array, i);
 			FLD_负重 += 宠物装备栏[i].物品总重量;
 		}
-		byte[] src2 = (byte[])table2.Rows[0]["FLD_WEAxITEM"];
+		byte[] src2 = (byte[])table2.Rows[0]["FLD_WEARITEM"];
 		for (int j = 0; j < 5; j++)
 		{
 			byte[] array2 = new byte[World.数据库单个物品大小];
@@ -1351,7 +1351,7 @@ public class 灵兽类 : IDisposable
 			SqlDBA.MakeInParam("@exp", SqlDbType.VarChar, 50, FLD_EXP.ToString()),
 			SqlDBA.MakeInParam("@hp", SqlDbType.Int, 0, FLD_HP),
 			SqlDBA.MakeInParam("@mp", SqlDbType.Int, 0, FLD_MP),
-			SqlDBA.MakeInParam("@strWearitem", SqlDbType.VarBinary, 385, GetWEAxITEMCodes()),
+			SqlDBA.MakeInParam("@strWearitem", SqlDbType.VarBinary, 385, GetWEARITEMCodes()),
 			SqlDBA.MakeInParam("@strItem", SqlDbType.VarBinary, 1232, GetFLD_ITEMCodes()),
 			SqlDBA.MakeInParam("@strKongfu", SqlDbType.VarBinary, 128, GetFLD_KONGFUCodes()),
 			SqlDBA.MakeInParam("@bs", SqlDbType.Int, 0, Bs),
@@ -1369,7 +1369,7 @@ public class 灵兽类 : IDisposable
 		});
 	}
 
-	public byte[] GetWEAxITEMCodes()
+	public byte[] GetWEARITEMCodes()
 	{
 		byte[] array = new byte[World.数据库单个物品大小 * 5];
 		for (int i = 0; i < 5; i++)

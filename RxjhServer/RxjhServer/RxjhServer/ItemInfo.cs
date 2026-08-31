@@ -479,7 +479,7 @@ namespace xxjhServer
                         break; 
 
                     case 1: //túi đồ Nhân vâòt                    
-                        Player.制造xemoveItem(index, 1);
+                        Player.制造RemoveItem(index, 1);
                         Player.SendSystemMessage("ÐaÞ xoìa item õÒ ô thýì " + index + 1 + " trong tuìi ðôÌ cuÒa baòn", 10, "Hêò thôìng");
                         if ((!Player.TuiOTrangBi[index].物品绑定 && (Player.TuiOTrangBi[index].Get物品ID != 1000000415L)))
                         {
@@ -488,7 +488,7 @@ namespace xxjhServer
                         break;
 
                     case 2: //kho riêng
-                        Player.KhoLuuxieng[index].物品_byte = new byte[0x49];
+                        Player.KhoLuuRieng[index].物品_byte = new byte[0x49];
                         Player.InitializePersonalWarehouse();
                         Player.InitializeSharedWarehouse();
                         Player.SendSystemMessage("ÐaÞ xoìa item õÒ ô thýì " + index + 1 + " trong kho riêng cuÒa baòn", 10, "Hêò thôìng");

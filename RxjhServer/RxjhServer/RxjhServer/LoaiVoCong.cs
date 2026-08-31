@@ -29,7 +29,7 @@ public class LoaiVoCong : IDisposable
 
 	public int FLD_TYPE;
 
-	private int _FLD_EFFExT;
+	private int _FLD_EFFERT;
 
 	private int _FLD_INDEX;
 
@@ -200,15 +200,15 @@ public class LoaiVoCong : IDisposable
 		}
 	}
 
-	public int FLD_EFFExT
+	public int FLD_EFFERT
 	{
 		get
 		{
-			return _FLD_EFFExT;
+			return _FLD_EFFERT;
 		}
 		set
 		{
-			_FLD_EFFExT = value;
+			_FLD_EFFERT = value;
 		}
 	}
 
@@ -395,7 +395,7 @@ public class LoaiVoCong : IDisposable
 		{
 			FLD_NAME = value.FLD_NAME;
 			FLD_AT = value.FLD_AT;
-			FLD_EFFExT = value.FLD_EFFExT;
+			FLD_EFFERT = value.FLD_EFFERT;
 			FLD_INDEX = value.FLD_INDEX;
 			FLD_JOB = value.FLD_JOB;
 			FLD_JOBLEVEL = value.FLD_JOBLEVEL;

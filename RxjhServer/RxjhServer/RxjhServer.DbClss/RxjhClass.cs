@@ -152,7 +152,7 @@ public class xxjhClass
 	// Nghiệp vụ: cập nhật IP đăng nhập của tài khoản và nhân vật trong hệ thống xác thực.
 	public static void UpdateLoginIp(string userId, string ip, string characterName)
 	{
-		SqlDBA.xunProc(new SqlConnection(DBA.getstrConnection("rxjhaccount")), "XWWL_UPDATE_ACCOUNT_ZOGINIP", new SqlParameter[2]
+		SqlDBA.RunProc(new SqlConnection(DBA.getstrConnection("rxjhaccount")), "XWWL_UPDATE_ACCOUNT_ZOGINIP", new SqlParameter[2]
 		{
 			SqlDBA.MakeInParam("@id", SqlDbType.VarChar, 30, userId),
 			SqlDBA.MakeInParam("@ip", SqlDbType.VarChar, 30, ip)
@@ -199,7 +199,7 @@ public class xxjhClass
 		string dropUserId = userId, dropUserName = userName, dropItemName = itemName, regionCode = regionId;
 		long dropGlobalId = globalId;
 		int dropItemId = itemId, magicValue0 = magic0, magicValue1 = magic1, magicValue2 = magic2, magicValue3 = magic3, magicValue4 = magic4, dropMapId = mapId;
-		if (World.LichSuxoiDo == 1)
+		if (World.LichSuRoiDo == 1)
 		{
 			string sql = "INSERT  INTO  掉落记录  (FLD_ID,FLD_NAME,FLD_QJID,FLD_PID,FLD_INAME,FLD_MAGIC0,FLD_MAGIC1,FLD_MAGIC2,FLD_MAGIC3,FLD_MAGIC4,FLD_MAP,FLD_X,FLD_Y,FLD_TYPE, 分区) VALUES (@UserId,@UserName,@qjid,@pid,@iname,@magic0,@magic1,@magic2,@magic3,@magic4,@map,@x,@y,@type, @fq)";
 			SqlParameter[] prams = new SqlParameter[15]
@@ -363,7 +363,7 @@ public class xxjhClass
 	// Cập nhật số dư tiền tệ và cấp độ giới thiệu của tài khoản.
 	public static void SaveAccountCurrencyData(string userId, int currencyAmount, int currencyBonus, int referralScore, int spreaderLevel, string accountName)
 	{
-		SqlDBA.xunProc(new SqlConnection(DBA.getstrConnection("rxjhaccount")), "XWWL_UPDATE_xXPIONTX", new SqlParameter[5]
+		SqlDBA.RunProc(new SqlConnection(DBA.getstrConnection("rxjhaccount")), "XWWL_UPDATE_RXPIONTX", new SqlParameter[5]
 		{
 			SqlDBA.MakeInParam("@id", SqlDbType.VarChar, 20, userId),
 			SqlDBA.MakeInParam("@rxpiont", SqlDbType.Int, 4, currencyAmount),
@@ -380,7 +380,7 @@ public class xxjhClass
 	// Lấy danh sách tài khoản offline thuộc mã giới thiệu được chỉ định.
 	public static DataTable GetOfflineAccounts(string strSpId)
 	{
-		DataTable dataTable = SqlDBA.xunProcc(new SqlConnection(DBA.getstrConnection("rxjhaccount")), "XWWL_WEB_LOAD_ACCOUNT_SPxEADExID", new SqlParameter[1] { SqlDBA.MakeInParam("@id", SqlDbType.VarChar, 30, strSpId) });
+		DataTable dataTable = SqlDBA.RunProcc(new SqlConnection(DBA.getstrConnection("rxjhaccount")), "XWWL_WEB_LOAD_ACCOUNT_SPREADERID", new SqlParameter[1] { SqlDBA.MakeInParam("@id", SqlDbType.VarChar, 30, strSpId) });
 		if (dataTable != null)
 		{
 			if (dataTable.Rows.Count > 0)
@@ -399,7 +399,7 @@ public class xxjhClass
 	// Lấy danh sách tài khoản online thuộc mã giới thiệu được chỉ định.
 	public static DataTable GetOnlineAccounts(string strSpId)
 	{
-		DataTable dataTable = SqlDBA.xunProcc(new SqlConnection(DBA.getstrConnection("rxjhaccount")), "XWWL_WEB_LOAD_ACCOUNT_USExID", new SqlParameter[1] { SqlDBA.MakeInParam("@id", SqlDbType.VarChar, 30, strSpId) });
+		DataTable dataTable = SqlDBA.RunProcc(new SqlConnection(DBA.getstrConnection("rxjhaccount")), "XWWL_WEB_LOAD_ACCOUNT_USERID", new SqlParameter[1] { SqlDBA.MakeInParam("@id", SqlDbType.VarChar, 30, strSpId) });
 		if (dataTable != null)
 		{
 			if (dataTable.Rows.Count > 0)
@@ -418,7 +418,7 @@ public class xxjhClass
 	// Tải dữ liệu các nhân vật thuộc tài khoản để xử lý nghiệp vụ game.
 	public static DataTable GetCharacterDataByAccountId(string Userid)
 	{
-		DataTable dataTable = SqlDBA.xunProcc(new SqlConnection(DBA.getstrConnection(null)), "XWWL_LOAD_CHAxS", new SqlParameter[1] { SqlDBA.MakeInParam("@id", SqlDbType.VarChar, 30, Userid) });
+		DataTable dataTable = SqlDBA.RunProcc(new SqlConnection(DBA.getstrConnection(null)), "XWWL_LOAD_CHARS", new SqlParameter[1] { SqlDBA.MakeInParam("@id", SqlDbType.VarChar, 30, Userid) });
 		if (dataTable != null)
 		{
 			if (dataTable.Rows.Count > 0)
@@ -964,7 +964,7 @@ public class xxjhClass
 	// Thêm người chơi vào guild hiện có sau khi kiểm tra điều kiện gia nhập.
 	public static int JoinGuild(string playerName, string guildName, int level, string regionId, int playerJob)
 	{
-		return (int)DBA.GetDBValue_3(string.Format("EXEC  XWWL_Jx_Guild_DATA_New  @name,@bpname,@leve,@sfzx,@fq,@job", playerName, guildName, level, playerJob), new SqlParameter[6]
+		return (int)DBA.GetDBValue_3(string.Format("EXEC  XWWL_JR_Guild_DATA_New  @name,@bpname,@leve,@sfzx,@fq,@job", playerName, guildName, level, playerJob), new SqlParameter[6]
 		{
 			SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, playerName),
 			SqlDBA.MakeInParam("@bpname", SqlDbType.VarChar, 30, guildName),
@@ -1082,7 +1082,7 @@ public class xxjhClass
 		{
 			return dBToDataTable;
 		}
-		string sqlCommand2 = "EXEC XWWL_CW_USEx_BANK @Userid,@Username,@zb,@fq";
+		string sqlCommand2 = "EXEC XWWL_CW_USER_BANK @Userid,@Username,@zb,@fq";
 		SqlParameter[] prams2 = new SqlParameter[4]
 		{
 			SqlDBA.MakeInParam("@Userid", SqlDbType.VarChar, 50, string_0),
@@ -1119,7 +1119,7 @@ public class xxjhClass
 		{
 			return dBToDataTable;
 		}
-		string sqlCommand2 = "EXEC XWWL_LW_USEx_BANK @Userid,@Username,@zb,@fq";
+		string sqlCommand2 = "EXEC XWWL_LW_USER_BANK @Userid,@Username,@zb,@fq";
 		SqlParameter[] prams2 = new SqlParameter[4]
 		{
 			SqlDBA.MakeInParam("@Userid", SqlDbType.VarChar, 50, string_0),
@@ -1158,7 +1158,7 @@ public class xxjhClass
 		{
 			return dBToDataTable;
 		}
-		DBA.ExeSqlCommand("EXEC  XWWL_CxEATE_USEx_BANK  @Userid,@Username,@aa,@zb,@fq", new SqlParameter[5]
+		DBA.ExeSqlCommand("EXEC  XWWL_CREATE_USER_BANK  @Userid,@Username,@aa,@zb,@fq", new SqlParameter[5]
 		{
 			SqlDBA.MakeInParam("@Userid", SqlDbType.VarChar, 30, Userid),
 			SqlDBA.MakeInParam("@Username", SqlDbType.VarChar, 30, Username),
@@ -1192,7 +1192,7 @@ public class xxjhClass
 		}
 		Converter.ToString1(new byte[4620]);
 		Converter.ToString1(new byte[60]);
-		DBA.ExeSqlCommand("EXEC  XWWL_CxEATE_ID_BANK      @Userid,@aaa,@ck,@ck1,@fq", new SqlParameter[5]
+		DBA.ExeSqlCommand("EXEC  XWWL_CREATE_ID_BANK      @Userid,@aaa,@ck,@ck1,@fq", new SqlParameter[5]
 		{
 			SqlDBA.MakeInParam("@Userid", SqlDbType.VarChar, 30, Userid),
 			SqlDBA.MakeInParam("@aaa", SqlDbType.Int, 0, 0),
@@ -1405,7 +1405,7 @@ public class xxjhClass
 			num3 = 136;
 			break;
 		}
-		return (DBA.ExeSqlCommand("EXEC XWWL_INT_USEx_DATA @FLD_ID,@name,@rwid,@zy,@hp,@mp,@coue,@xrwhex,@xrwhex2,@xrwhex3", new SqlParameter[10]
+		return (DBA.ExeSqlCommand("EXEC XWWL_INT_USER_DATA @FLD_ID,@name,@rwid,@zy,@hp,@mp,@coue,@xrwhex,@xrwhex2,@xrwhex3", new SqlParameter[10]
 		{
 			SqlDBA.MakeInParam("@FLD_ID", SqlDbType.VarChar, 30, id),
 			SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, name),
@@ -1603,7 +1603,7 @@ public class xxjhClass
 		if (dBToDataTable.Rows.Count == 0)
 		{
 			dBToDataTable.Dispose();
-			return (DBA.ExeSqlCommand(string.Format("EXEC  XWWL_INT_xY_DATA @lx,@name,@job,@level,@zx,@bpname,@mzname,@jf,@fq", honorTypeId, characterDisplayName, jobId, characterLevel, factionId, guildDisplayName, guildMasterDisplayName, honorScore, regionCode), new SqlParameter[9]
+			return (DBA.ExeSqlCommand(string.Format("EXEC  XWWL_INT_RY_DATA @lx,@name,@job,@level,@zx,@bpname,@mzname,@jf,@fq", honorTypeId, characterDisplayName, jobId, characterLevel, factionId, guildDisplayName, guildMasterDisplayName, honorScore, regionCode), new SqlParameter[9]
 			{
 				SqlDBA.MakeInParam("@lx", SqlDbType.Int, 0, honorTypeId),
 				SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, characterDisplayName),
@@ -1638,7 +1638,7 @@ public class xxjhClass
 			dBToDataTable.Dispose();
 			int num = 3;
 			string empty = string.Empty;
-			return (DBA.ExeSqlCommand(string.Format("EXEC  XWWL_INT_xY_DATA  @lx,@name,@job,@level,@zx,@bpname,@mzname,@jf,@fq", num, empty, jobId, characterLevel, factionId, guildDisplayName, guildMasterDisplayName, honorScore, regionCode), new SqlParameter[9]
+			return (DBA.ExeSqlCommand(string.Format("EXEC  XWWL_INT_RY_DATA  @lx,@name,@job,@level,@zx,@bpname,@mzname,@jf,@fq", num, empty, jobId, characterLevel, factionId, guildDisplayName, guildMasterDisplayName, honorScore, regionCode), new SqlParameter[9]
 			{
 				SqlDBA.MakeInParam("@lx", SqlDbType.Int, 0, num),
 				SqlDBA.MakeInParam("@name", SqlDbType.VarChar, 30, empty),
@@ -2211,8 +2211,8 @@ public class xxjhClass
 	// wrapper tương thích cho API Chinese xóa quan hệ sư đồ.
 	public static int 解除师徒关系(string apprenticeName, string masterName) => RemoveMasterApprenticeRelation(apprenticeName, masterName);
 
-	public static void BachBaoCacxecord(string string_0, string string_1, double double_0, string string_2, int int_0, int int_1)
+	public static void BachBaoCacRecord(string string_0, string string_1, double double_0, string string_2, int int_0, int int_1)
     {
-        DBA.ExeSqlCommand(string.Format("INSERT  INTO  BachBaoCacxecord (UserId,UserName,VatPham_ID,VatPhamTen,VatPhamSoLuong, NguyenBaoSoLuong)  VALUES  ('{0}','{1}','{2}','{3}',{4},{5})", string_0, string_1, double_0, string_2, int_0, int_1));
+        DBA.ExeSqlCommand(string.Format("INSERT  INTO  BachBaoCacRecord (UserId,UserName,VatPham_ID,VatPhamTen,VatPhamSoLuong, NguyenBaoSoLuong)  VALUES  ('{0}','{1}','{2}','{3}',{4},{5})", string_0, string_1, double_0, string_2, int_0, int_1));
     }
 }

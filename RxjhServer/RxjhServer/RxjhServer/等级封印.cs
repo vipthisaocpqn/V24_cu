@@ -156,7 +156,7 @@ public class 等级封印 : Form
 		textBox2.Text = World.HeSoNhanKinhNghiem.ToString() ?? "";
 		textBox3.Text = World.HeSoNhanKyNang.ToString() ?? "";
 		textBox4.Text = World.HeSoNhanTien.ToString() ?? "";
-		textBox5.Text = World.TyLexoiDo.ToString() ?? "";
+		textBox5.Text = World.TyLeRoiDo.ToString() ?? "";
 		textBox6.Text = World.CapKinhNghiemTuyChinh.ToString() ?? "";
 		textBox7.Text = World.HeSoKinhNghiemTheoCapTuyChinh.ToString() ?? "";
 		textBox8.Text = World.HeSoKinhNghiemChoCapDuoi35.ToString() ?? "";
@@ -971,7 +971,7 @@ public class 等级封印 : Form
 	private void button5_Click(object sender, EventArgs e)
 	{
 		ini.SetString("暴率", textBox5.Text);
-		World.TyLexoiDo = int.Parse(textBox5.Text);
+		World.TyLeRoiDo = int.Parse(textBox5.Text);
 		MessageBox.Show("修改完成");
 	}
 

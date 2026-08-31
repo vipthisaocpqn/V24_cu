@@ -9,7 +9,7 @@ namespace xxjhServer;
 
 public class Aes
 {
-	public const string Key1 = "ZDCVBGHYTxSDSGHJKGFD123568GFFSAL";
+	public const string Key1 = "ZDCVBGHYTRSDSGHJKGFD123568GFFSAL";
 
 	public const string Key2 = "ziuyt12s35whgfyjlkmnhttrtiudsfla";
 
@@ -55,8 +55,8 @@ public class Aes
 			ICryptoTransform transform = aesManaged.CreateDecryptor(aesManaged.Key, aesManaged.IV);
 			using MemoryStream stream = new MemoryStream(cipherText);
 			using CryptoStream stream2 = new CryptoStream(stream, transform, CryptoStreamMode.Read);
-			using StreamReader streamxeader = new StreamReader(stream2);
-			result = streamxeader.ReadToEnd();
+			using StreamReader streamReader = new StreamReader(stream2);
+			result = streamReader.ReadToEnd();
 		}
 		return result;
 	}

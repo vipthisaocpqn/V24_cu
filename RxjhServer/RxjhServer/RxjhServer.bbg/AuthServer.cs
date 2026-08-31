@@ -17,7 +17,7 @@ public class AuthServer
 
 	private int int_0;
 
-	public int totalxeceive;
+	public int totalReceive;
 
 	public int totalSend;
 
@@ -57,7 +57,7 @@ public class AuthServer
 	public AuthServer(string i, int pt)
 	{
 		totalSend = 0;
-		totalxeceive = 0;
+		totalReceive = 0;
 		string_0 = i;
 		int_0 = pt;
 		Start();
@@ -94,7 +94,7 @@ public class AuthServer
 			Socket socket = socket_0.EndAccept(ar);
 			if (socket != null)
 			{
-				ClientConnection clientConnection = new ClientConnection(socket, xemoveClient);
+				ClientConnection clientConnection = new ClientConnection(socket, RemoveClient);
 				clients.Add(clientConnection);
 				clientConnection.OnSockMessage += method_0;
 				clientConnection.Start();
@@ -114,9 +114,9 @@ public class AuthServer
 		}
 	}
 
-	public void xemoveClient(SockClienT client)
+	public void RemoveClient(SockClienT client)
 	{
-		using (new Lock(clients, "xemoveClient"))
+		using (new Lock(clients, "RemoveClient"))
 		{
 			clients.Remove(client);
 		}

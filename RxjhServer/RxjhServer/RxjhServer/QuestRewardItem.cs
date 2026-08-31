@@ -48,7 +48,7 @@ public class QuestxewardItem
 		}
 	}
 
-	public int xewardType
+	public int RewardType
 	{
 		get
 		{

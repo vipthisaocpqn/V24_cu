@@ -964,12 +964,12 @@ public class Wedding : IDisposable
 			LoaiVatPham 物品类2 = _groom.GetInventoryItem(1000000416);
 			if (物品类2 != null)
 			{
-				_groom.xemoveItem(物品类2.物品位置, 1);
+				_groom.RemoveItem(物品类2.物品位置, 1);
 			}
 			LoaiVatPham 物品类3 = _bride.GetInventoryItem(1000000416);
 			if (物品类3 != null)
 			{
-				_bride.xemoveItem(物品类3.物品位置, 1);
+				_bride.RemoveItem(物品类3.物品位置, 1);
 			}
 			int num = _groom.GetInventoryEmptySlot(_groom);
 			if (num != -1)

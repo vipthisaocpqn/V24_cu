@@ -215,7 +215,7 @@ public class 讨伐战队伍类
 					}
 				int time2 = (int)World.讨伐战副本.ExpeditionEndTime.Subtract(DateTime.Now).TotalSeconds;
 					讨伐战系统.SendExpeditionEntryNotice(player, time2);
-					player.xemoveItem(物品类2.物品位置, 1);
+					player.RemoveItem(物品类2.物品位置, 1);
 				}
 				else
 				{
@@ -280,7 +280,7 @@ public class 讨伐战队伍类
 								value2.发送副本复活剩余次数();
 								int time = (int)World.讨伐战副本.ExpeditionEndTime.Subtract(DateTime.Now).TotalSeconds;
 								讨伐战系统.SendExpeditionEntryNotice(value2, time);
-								value2.xemoveItem(物品类3.物品位置, 1);
+								value2.RemoveItem(物品类3.物品位置, 1);
 							}
 							else
 							{

@@ -291,7 +291,7 @@ public class PlayersBes : 气功属性
 
 	public int PhienBanDuLieuKhoLuuChung;
 
-	public LoaiVatPham[] KhoLuuxieng;
+	public LoaiVatPham[] KhoLuuRieng;
 
 	public LoaiVatPham[] KhoLuuChung;
 
@@ -555,7 +555,7 @@ public class PlayersBes : 气功属性
 
 	private int _ID_KyNangDangKichHoat;
 
-	private bool _CungThu_TanCongDienxong_KichHoat_NgungThan;
+	private bool _CungThu_TanCongDienRong_KichHoat_NgungThan;
 
 	private int _SoNguoiBiGietTrongDaiChien_ChinhTa;
 
@@ -583,7 +583,7 @@ public class PlayersBes : 气功属性
 
 	private long _FLD_KiemTraSoVang;
 
-	private long _FLD_MoxongNganLuong;
+	private long _FLD_MoRongNganLuong;
 
 	private int _SoLuot_ThuongHaDieu;
 
@@ -1803,15 +1803,15 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public bool CungThu_TanCongDienxong_KichHoat_NgungThan // 弓群攻触发心神
+	public bool CungThu_TanCongDienRong_KichHoat_NgungThan // 弓群攻触发心神
     {
 		get
 		{
-			return _CungThu_TanCongDienxong_KichHoat_NgungThan;
+			return _CungThu_TanCongDienRong_KichHoat_NgungThan;
 		}
 		set
 		{
-			_CungThu_TanCongDienxong_KichHoat_NgungThan = value;
+			_CungThu_TanCongDienRong_KichHoat_NgungThan = value;
 		}
 	}
 
@@ -2105,21 +2105,21 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public long FLD_MoxongNganLuong // FLD_银两扩展 // Tăng dung lượng tiền bạc
+	public long FLD_MoRongNganLuong // FLD_银两扩展 // Tăng dung lượng tiền bạc
     {
 		get
 		{
-			return _FLD_MoxongNganLuong;
+			return _FLD_MoRongNganLuong;
 		}
 		set
 		{
 			if (value < 0)
 			{
-				_FLD_MoxongNganLuong = 0L;
+				_FLD_MoRongNganLuong = 0L;
 			}
 			else
 			{
-				_FLD_MoxongNganLuong = value;
+				_FLD_MoRongNganLuong = value;
 			}
 		}
 	}
@@ -4730,7 +4730,7 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public double FLD_NhanVat_Them_PhanTramXacSuatxoiVatPham
+	public double FLD_NhanVat_Them_PhanTramXacSuatRoiVatPham
 	{
 		get
 		{
@@ -6582,7 +6582,7 @@ public class PlayersBes : 气功属性
 		FLD_Pet_Them_HP_ToiDa = 0;
 		FLD_Pet_Them_CongLucVoCong = 0.0;
 		FLD_Pet_Them_PhongThuVoCong = 0.0;
-		CungThu_TanCongDienxong_KichHoat_NgungThan = false;
+		CungThu_TanCongDienRong_KichHoat_NgungThan = false;
 		HBQ_SucTanCong_ThienMaCuongHuyet = 0.0;
 		FLD_CapDoTinhYeu = 0;
 		FLD_CoTheTangHoaHayKhong = true;
@@ -6648,7 +6648,7 @@ public class PlayersBes : 气功属性
 		TuiBaLo = new LoaiVatPham[3];
 		TuiBaLoHangTapHoa = new LoaiVatPham[24];
 		KhiCong = new LoaiKhiCong[15];
-		KhoLuuxieng = new LoaiVatPham[60];
+		KhoLuuRieng = new LoaiVatPham[60];
 		KhoLuuChung = new LoaiVatPham[60];
 		灵宠仓库 = new LoaiVatPham[20];
 		灵兽仓库 = new LoaiVatPham[3];
@@ -6742,7 +6742,7 @@ public class PlayersBes : 气功属性
 		FLD_NhanVat_Them_KinhNghiemTheoPhanTram = 0.0;
 		GMTool_XacSuat_CuongHoa_HopThanh = 0.0;
 		FLD_ThuCung_Them_KinhNghiemTheoPhanTram = 0.0;
-		FLD_NhanVat_Them_PhanTramXacSuatxoiVatPham = 0.0;
+		FLD_NhanVat_Them_PhanTramXacSuatRoiVatPham = 0.0;
 		FLD_NhanVat_Them_KyNangTheoPhanTram = 0.0;
 		FLD_NhanVat_Them_PhongThuVoCong = 0.0;
 		TruongHongQuanThien_Them_TanCong = 0;
@@ -7212,7 +7212,7 @@ public class PlayersBes : 气功属性
 		FLD_Pet_Them_HP_ToiDa = 0;
 		FLD_Pet_Them_CongLucVoCong = 0.0;
 		FLD_Pet_Them_PhongThuVoCong = 0.0;
-		CungThu_TanCongDienxong_KichHoat_NgungThan = false;
+		CungThu_TanCongDienRong_KichHoat_NgungThan = false;
 		HBQ_SucTanCong_ThienMaCuongHuyet = 0.0;
 		NangCapLevelVoCongKhiCongThangThien = 0.0;
 		FLD_CapDoTinhYeu = 0;
@@ -9238,7 +9238,7 @@ public class PlayersBes : 气功属性
 				num = 43;
 				_FLD_KiemTraSoVang = long.Parse(dBToDataTable.Rows[0]["FLD_金币检测"].ToString());
 				num = 44;
-				_FLD_MoxongNganLuong = long.Parse(dBToDataTable.Rows[0]["FLD_行囊金币"].ToString());
+				_FLD_MoRongNganLuong = long.Parse(dBToDataTable.Rows[0]["FLD_行囊金币"].ToString());
 			}
 			catch
 			{
@@ -9248,7 +9248,7 @@ public class PlayersBes : 气功属性
 				num = 45;
 				_FLD_KiemTraSoVang = 0L;
 				num = 46;
-				_FLD_MoxongNganLuong = 0L;
+				_FLD_MoRongNganLuong = 0L;
 			}
 			num = 10;
 			_NhanVatChuaCongDiemKhiCong = (int)dBToDataTable.Rows[0]["FLD_POINT"];
@@ -10330,14 +10330,14 @@ public class PlayersBes : 气功属性
 						Console.WriteLine(value6);
 					}
 				}
-				KhoLuuxieng[num40] = new LoaiVatPham(array46, num40);
+				KhoLuuRieng[num40] = new LoaiVatPham(array46, num40);
 				byte[] array47 = new byte[4];
-				Buffer.BlockCopy(KhoLuuxieng[num40].物品_byte, 56, array47, 0, 4);
+				Buffer.BlockCopy(KhoLuuRieng[num40].物品_byte, 56, array47, 0, 4);
 				int num41 = BitConverter.ToInt32(array47, 0);
 				if (num41 > 0 && DateTime.Now.Subtract(new DateTime(1970, 1, 1, 8, 0, 0).AddSeconds(num41)).TotalSeconds >= 0.0)
 				{
-					SendSystemMessage("个人仓库有物品过期[" + KhoLuuxieng[num40].GetItemName() + "],系统已删除！", 9, "系统提示");
-					KhoLuuxieng[num40].物品_byte = new byte[World.数据库单个物品大小];
+					SendSystemMessage("个人仓库有物品过期[" + KhoLuuRieng[num40].GetItemName() + "],系统已删除！", 9, "系统提示");
+					KhoLuuRieng[num40].物品_byte = new byte[World.数据库单个物品大小];
 				}
 				num3 = num40 + 1;
 			}
@@ -15655,7 +15655,7 @@ public class PlayersBes : 气功属性
 							continue;
 						}
 						num = 3;
-						foreach (LevelxewardTier value2 in World.等级奖励.Values)
+						foreach (LevelRewardTier value2 in World.等级奖励.Values)
 						{
 							if (Player_Level == value2.Level)
 							{
@@ -17342,7 +17342,7 @@ public class PlayersBes : 气功属性
 
 	/// <summary>
 	/// 【更新金钱和负重】(cập nhật tiền và tải trọng) — Tính lại tiền/tải trọng và gửi packet về client.
-	/// Chức năng: chống tiền âm, kẹp Player_Money ≤ FLD_MoxongNganLuong; tính SucTaiHienTaiCuaNhanVat = tổng 物品总重量
+	/// Chức năng: chống tiền âm, kẹp Player_Money ≤ FLD_MoRongNganLuong; tính SucTaiHienTaiCuaNhanVat = tổng 物品总重量
 	/// của 96 ô TuiOTrangBi (nếu không bật World.KhongGioiHanTrongLuong); dựng packet Write8 tiền + Write2 tải hiện tại/tối đa,
 	/// gửi opcode 31744; toàn bộ nằm trong try/catch rỗng.
 	/// Liên quan: UpdateMoneyAndWeight (bridge), TuiOTrangBi, World.KhongGioiHanTrongLuong, opcode 31744 (giữ nguyên).
@@ -17356,9 +17356,9 @@ public class PlayersBes : 气功属性
 			{
 				Player_Money = 0L;
 			}
-			if (Player_Money >= FLD_MoxongNganLuong)
+			if (Player_Money >= FLD_MoRongNganLuong)
 			{
-				Player_Money = FLD_MoxongNganLuong;
+				Player_Money = FLD_MoRongNganLuong;
 			}
 			SucTaiHienTaiCuaNhanVat = 0;
 			if (World.KhongGioiHanTrongLuong == 0)
@@ -17423,11 +17423,11 @@ public class PlayersBes : 气功属性
 		发包类.Write4(0);
 		发包类.Write2(0);
 		发包类.Write2(IDTrangThaiKhoaAnToan);
-		if (FLD_MoxongNganLuong >= 500000000000L)
+		if (FLD_MoRongNganLuong >= 500000000000L)
 		{
 			发包类.Write2(2);
 		}
-		else if (FLD_MoxongNganLuong >= 100000000000L)
+		else if (FLD_MoRongNganLuong >= 100000000000L)
 		{
 			发包类.Write2(1);
 		}
@@ -19128,7 +19128,7 @@ public class PlayersBes : 气功属性
 				发包类.Write2(value.SuccessRate);
 				发包类.Write2(0);
 				发包类.Write2(1);
-				发包类.Write2(value.xequiredVitalEnergy);
+				发包类.Write2(value.RequiredVitalEnergy);
 				if (FLD_LoaiCheTao == 3)
 				{
 					发包类.Write2(FLD_LoaiCheTao);
@@ -19258,7 +19258,7 @@ public class PlayersBes : 气功属性
 		{
 			发包类2.Write8(value2.ItemId);
 			发包类2.Write8(concurrentDictionary4[value2.ItemId]);
-			发包类2.Write8(value2.xequiredVitalEnergy);
+			发包类2.Write8(value2.RequiredVitalEnergy);
 		}
 		if (Client != null)
 		{
@@ -19334,7 +19334,7 @@ public class PlayersBes : 气功属性
 				SqlDBA.MakeInParam("@menow", SqlDbType.Int, 0, NhanVatToaDo_BanDo),
 				SqlDBA.MakeInParam("@money", SqlDbType.BigInt, 0, Player_Money),
 				SqlDBA.MakeInParam("@moneyc", SqlDbType.BigInt, 0, FLD_KiemTraVang),
-				SqlDBA.MakeInParam("@hnkzj", SqlDbType.BigInt, 0, FLD_MoxongNganLuong),
+				SqlDBA.MakeInParam("@hnkzj", SqlDbType.BigInt, 0, FLD_MoRongNganLuong),
 				SqlDBA.MakeInParam("@hp", SqlDbType.Int, 0, HP_NhanVat),
 				SqlDBA.MakeInParam("@mp", SqlDbType.Int, 0, NhanVat_MP),
 				SqlDBA.MakeInParam("@sp", SqlDbType.Int, 0, NhanVat_SP),
@@ -19345,7 +19345,7 @@ public class PlayersBes : 气功属性
 				SqlDBA.MakeInParam("@se", SqlDbType.Int, 0, NhanVatChinhTa),
 				SqlDBA.MakeInParam("@point", SqlDbType.Int, 0, Player_Qigong_point),
 				SqlDBA.MakeInParam("@strSkills", SqlDbType.VarBinary, 30, GetWgCodesbyte()),
-				SqlDBA.MakeInParam("@strWearitem", SqlDbType.VarBinary, 3650, GetWEAxITEMCodesbyte()),
+				SqlDBA.MakeInParam("@strWearitem", SqlDbType.VarBinary, 3650, GetWEARITEMCodesbyte()),
 				SqlDBA.MakeInParam("@strItem", SqlDbType.VarBinary, 7392, GetFLD_ITEMCodesbyte()),
 				SqlDBA.MakeInParam("@strnszItem", SqlDbType.VarBinary, 462, GetFLD_ITEMNSZCodesbyte()),
 				SqlDBA.MakeInParam("@strhnItem", SqlDbType.VarBinary, 231, GetFLD_ITEMHNCodesbyte()),
@@ -19409,7 +19409,7 @@ public class PlayersBes : 气功属性
 				名字 = UserName,
 				Conn = DBA.getstrConnection(null),
 				Prams = prams,
-				Sql = "XWWL_UPDATE_USEx_DATA_NEW"
+				Sql = "XWWL_UPDATE_USER_DATA_NEW"
 			});
 			if (DuLieuSuPhu.TID != -1)
 			{
@@ -19478,7 +19478,7 @@ public class PlayersBes : 气功属性
 				名字 = UserName,
 				Conn = DBA.getstrConnection(null),
 				Prams = prams,
-				Sql = "XWWL_UPDATE_USEx_CWarehouse"
+				Sql = "XWWL_UPDATE_USER_CWarehouse"
 			};
 			World.SqlPool.Enqueue(obj);
 		}
@@ -19508,7 +19508,7 @@ public class PlayersBes : 气功属性
 				名字 = UserName,
 				Conn = DBA.getstrConnection(null),
 				Prams = prams,
-				Sql = "XWWL_UPDATE_USEx_LWarehouse"
+				Sql = "XWWL_UPDATE_USER_LWarehouse"
 			};
 			World.SqlPool.Enqueue(obj);
 		}
@@ -19539,7 +19539,7 @@ public class PlayersBes : 气功属性
 				名字 = UserName,
 				Conn = DBA.getstrConnection(null),
 				Prams = prams,
-				Sql = "XWWL_UPDATE_USEx_Warehouse"
+				Sql = "XWWL_UPDATE_USER_Warehouse"
 			});
 		}
 		catch (Exception ex)
@@ -19861,8 +19861,8 @@ public class PlayersBes : 气功属性
 	/// <summary>
 	/// 【LuuDuLieuCash】(lưu dữ liệu tiền tệ) — Lưu dữ liệu tài khoản tiền tệ (ngân/đá/coin) vào DB bất đồng bộ.
 	/// Chức năng: dựng 13 tham số SQL (@rxpiont ngân, @rxpiontx đá, @coin, tiêu hao, nạp, tổng nạp, khóa tài khoản, 游戏安全码,
-	/// FLD_ZJF, spreader level...) và đẩy vào World.SqlPool với câu "XWWL_UPDATE_xXPIONT" — lưu qua hàng đợi DB pool, không chặn game loop.
-	/// Liên quan: 检察元宝数据/检察钻石数据 (gọi sau mỗi thay đổi tiền), DbPoolClass, stored procedure XWWL_UPDATE_xXPIONT (giữ nguyên).
+	/// FLD_ZJF, spreader level...) và đẩy vào World.SqlPool với câu "XWWL_UPDATE_RXPIONT" — lưu qua hàng đợi DB pool, không chặn game loop.
+	/// Liên quan: 检察元宝数据/检察钻石数据 (gọi sau mỗi thay đổi tiền), DbPoolClass, stored procedure XWWL_UPDATE_RXPIONT (giữ nguyên).
 	/// </summary>
 	public void LuuDuLieuCash()
 	{
@@ -19889,7 +19889,7 @@ public class PlayersBes : 气功属性
 				名字 = UserName,
 				Conn = DBA.getstrConnection("rxjhaccount"),
 				Prams = prams,
-				Sql = "XWWL_UPDATE_xXPIONT"
+				Sql = "XWWL_UPDATE_RXPIONT"
 			});
 		}
 		catch (Exception ex)
@@ -20221,7 +20221,7 @@ public class PlayersBes : 气功属性
 			{
 				try
 				{
-					Buffer.BlockCopy(KhoLuuxieng[i].物品_byte, 0, array, i * World.数据库单个物品大小, World.数据库单个物品大小);
+					Buffer.BlockCopy(KhoLuuRieng[i].物品_byte, 0, array, i * World.数据库单个物品大小, World.数据库单个物品大小);
 				}
 				catch
 				{
@@ -20287,7 +20287,7 @@ public class PlayersBes : 气功属性
 	/// <summary>
 	/// 【GetWgCodesbyte】(Get武功Codesbyte) — Serialize danh sách kỹ năng (武功) thành mảng byte để lưu DB.
 	/// Chức năng: duyệt VoCongMoi và trả về mảng byte dữ liệu kỹ năng dùng cho câu lệnh lưu nhân vật.
-	/// Liên quan: cùng nhóm serialize: GetWEAxITEMCodesbyte, GetFLD_ITEMCodesbyte, GetFLD_KONGFUCodesbyte; LuuDuLieuNhanVat.
+	/// Liên quan: cùng nhóm serialize: GetWEARITEMCodesbyte, GetFLD_ITEMCodesbyte, GetFLD_KONGFUCodesbyte; LuuDuLieuNhanVat.
 	/// </summary>
 	public byte[] GetWgCodesbyte()
 	{
@@ -20316,11 +20316,11 @@ public class PlayersBes : 气功属性
 	}
 
 	/// <summary>
-	/// 【GetWEAxITEMCodesbyte】(Get trang bị đang mặc Codesbyte) — Serialize trang bị đang mặc thành mảng byte để lưu DB.
+	/// 【GetWEARITEMCodesbyte】(Get trang bị đang mặc Codesbyte) — Serialize trang bị đang mặc thành mảng byte để lưu DB.
 	/// Chức năng: duyệt TrangBiMangTran (hoặc mảng tương đương) ghép 物品_byte từng món thành mảng byte cho câu lưu nhân vật.
 	/// Liên quan: cùng nhóm Get*Codesbyte, InitializeEquippedItems, LuuDuLieuNhanVat.
 	/// </summary>
-	public byte[] GetWEAxITEMCodesbyte()
+	public byte[] GetWEARITEMCodesbyte()
 	{
 		byte[] array = new byte[3650];
 		try
@@ -20709,7 +20709,7 @@ public class PlayersBes : 气功属性
 			{
 				if (Play.NhanVatToaDo_BanDo == 2351)
 				{
-					string value = string.Format("{0}{1}", "大乱斗使者", World.xanString[xNG.Next(0, 13)]);
+					string value = string.Format("{0}{1}", "大乱斗使者", World.RanString[xNG.Next(0, 13)]);
 					发包类.WriteName(value);
 				}
 				else
@@ -22845,7 +22845,7 @@ public class PlayersBes : 气功属性
 	/// <summary>
 	/// 【GetInventoryItemPosition】— Tìm vị trí ô chứa vật phẩm theo ID trong túi đồ (96 ô).
 	/// Chức năng: duyệt TuiOTrangBi tìm ô có 物品ID == itemId, trả về index; không thấy trả -1.
-	/// Liên quan: 得到包裹物品位置 (wrapper ZH gọi hàm này), GetInventoryItem (lấy đối tượng vật phẩm), xemoveItem.
+	/// Liên quan: 得到包裹物品位置 (wrapper ZH gọi hàm này), GetInventoryItem (lấy đối tượng vật phẩm), RemoveItem.
 	/// </summary>
 	// Nghiệp vụ: xác định vị trí vật phẩm theo ID để phục vụ thao tác túi đồ.
 	public int GetInventoryItemPosition(int itemId)
@@ -23068,7 +23068,7 @@ public class PlayersBes : 气功属性
 	{
 		if (warehouseType == 3)
 		{
-			LoaiVatPham[] array = KhoLuuxieng;
+			LoaiVatPham[] array = KhoLuuRieng;
 			LoaiVatPham[] array2 = array;
 			LoaiVatPham[] array3 = array2;
 			foreach (LoaiVatPham 物品类2 in array3)
@@ -25390,7 +25390,7 @@ public class PlayersBes : 气功属性
 	}
 
     /// <summary>
-    /// 【DUOC_KIEN_HANG_xONG_VI_TxI】(được kiện hàng rỗng vị trí — tiếng Việt) — Tìm ô trống đầu tiên trong mảng TrangBiDaMacTrongO.
+    /// 【DUOC_KIEN_HANG_RONG_VI_TRI】(được kiện hàng rỗng vị trí — tiếng Việt) — Tìm ô trống đầu tiên trong mảng TrangBiDaMacTrongO.
     /// Chức năng: duyệt TrangBiDaMacTrongO[0..95] trả về index ô có byte đầu (物品_byte[0]) = 0; không có trả -1.
     /// Tên hàm là tiếng Việt (khác nhóm English/ZH) nhưng cùng pattern tìm ô trống như GetInventoryEmptySlotPosition.
     /// Liên quan: GetInventoryEmptySlotPosition (túi đồ chính), TrangBiDaMacTrongO (mảng trang bị/kho hàng kiện).
@@ -25410,7 +25410,7 @@ public class PlayersBes : 气功属性
     // wrapper tương thích cho API khởi tạo trang bị legacy.
     public void 初始化已装备物品() => InitializeEquippedItemsCore();
 
-	public int DUOC_KIEN_HANG_xONG_VI_TxI()
+	public int DUOC_KIEN_HANG_RONG_VI_TRI()
     {
         for (int i = 0; i < 96; ++i)
         {

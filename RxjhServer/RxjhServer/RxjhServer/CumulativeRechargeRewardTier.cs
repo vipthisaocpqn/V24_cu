@@ -58,7 +58,8 @@ public class CumulativeRechargeRewardTier
 	// wrapper tương thích cho tên ngưỡng nạp tối đa legacy.
 	public int Maximumxecharge { get => MaximumRecharge; set => MaximumRecharge = value; }
 
-	public int xewardPackageId
+	// Nghiệp vụ: lưu mã gói thưởng của mốc nạp tích lũy.
+	public int RewardPackageId
 	{
 		get
 		{
@@ -69,6 +70,9 @@ public class CumulativeRechargeRewardTier
 			rewardPackageIdValue = value;
 		}
 	}
+
+	// Wrapper tương thích cho tên mã gói thưởng legacy bị biến dạng.
+	public int xewardPackageId { get => RewardPackageId; set => RewardPackageId = value; }
 
 	public int Tier
 	{

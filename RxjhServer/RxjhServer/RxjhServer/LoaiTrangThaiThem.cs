@@ -1039,10 +1039,10 @@ public class LoaiTrangThaiThem : IDisposable
 						{
 							Play.FLD_NhanVat_Them_GoldTheoPhanTram = 0.0;
 						}
-						Play.FLD_NhanVat_Them_PhanTramXacSuatxoiVatPham -= 0.2;
-						if (Play.FLD_NhanVat_Them_PhanTramXacSuatxoiVatPham < 0.0)
+						Play.FLD_NhanVat_Them_PhanTramXacSuatRoiVatPham -= 0.2;
+						if (Play.FLD_NhanVat_Them_PhanTramXacSuatRoiVatPham < 0.0)
 						{
-							Play.FLD_NhanVat_Them_PhanTramXacSuatxoiVatPham = 0.0;
+							Play.FLD_NhanVat_Them_PhanTramXacSuatRoiVatPham = 0.0;
 						}
 						if (Play.FLD_NhanVat_Them_KinhNghiemTheoPhanTram < 0.0)
 						{
@@ -1250,7 +1250,7 @@ public class LoaiTrangThaiThem : IDisposable
 					case 1008000248:
 						Play.FLD_NhanVat_Them_KinhNghiemTheoPhanTram -= 1.0;
 						Play.FLD_NhanVat_Them_GoldTheoPhanTram -= 1.0;
-						Play.FLD_NhanVat_Them_PhanTramXacSuatxoiVatPham -= 1.0;
+						Play.FLD_NhanVat_Them_PhanTramXacSuatRoiVatPham -= 1.0;
 						Play.FLD_NhanVat_Them_KyNangTheoPhanTram -= 1.0;
 						if (Play.FLD_NhanVat_Them_KinhNghiemTheoPhanTram < 0.0)
 						{

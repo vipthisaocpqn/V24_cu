@@ -30,7 +30,7 @@ internal class ExtremeArenaPacketFactory
 
 	private const int _opcodeReviveCountStatus = 323;
 
-	private const int _opcodeTopThreexankingPodium = 790;
+	private const int _opcodeTopThreeRankingPodium = 790;
 
 	private const int _opcodeRankingListOrParticipationRecords = 346;
 

@@ -311,7 +311,7 @@ public class OpenClass
 	public static OpenClass GetOpen(int Pid, int job, int ZX, int SEX, int playerLevel)
 	{
 		ArrayList arrayList = new ArrayList();
-		if (Pid == 1000000071 && World.BatTatxuongKhoBauDatabase == 1)
+		if (Pid == 1000000071 && World.BatTatRuongKhoBauDatabase == 1)
 		{
 			foreach (ItmeClass value in World.Itme.Values)
 			{
@@ -343,7 +343,7 @@ public class OpenClass
 				}
 			}
 		}
-		if (Pid == 1000000251 && World.BatTatxuongKhoBauDatabase == 1)
+		if (Pid == 1000000251 && World.BatTatRuongKhoBauDatabase == 1)
 		{
 			foreach (ItmeClass value3 in World.Itme.Values)
 			{
@@ -359,7 +359,7 @@ public class OpenClass
 				}
 			}
 		}
-		if (Pid == 1008000491 && World.BatTatxuongKhoBauDatabase == 1)
+		if (Pid == 1008000491 && World.BatTatRuongKhoBauDatabase == 1)
 		{
 			foreach (ItmeClass value4 in World.Itme.Values)
 			{
@@ -375,7 +375,7 @@ public class OpenClass
 				}
 			}
 		}
-		if (Pid == 1000000595 && World.BatTatxuongKhoBauDatabase == 1)
+		if (Pid == 1000000595 && World.BatTatRuongKhoBauDatabase == 1)
 		{
 			foreach (ItmeClass value5 in World.Itme.Values)
 			{

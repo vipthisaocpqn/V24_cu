@@ -431,7 +431,7 @@ public class SendItem : Form
 			if (checkBox1.Checked && textBox15.Text != "")
 			{
 				string text = "恭喜[" + Player.UserName + "]从[" + 坐标Class.getmapname(Player.NhanVatToaDo_BanDo) + "]的[" + FLD_Name + "]身上获得了[" + textBox15.Text + "]";
-				World.conn.SendText("刷怪掉宝|" + int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[0]) + "|" + text + "|" + World.IDMayChu);
+				World.conn.SendText("刷怪掉宝|" + int.Parse(World.MauThongBaoRoiDoMoHopVaGietNguoi[0]) + "|" + text + "|" + World.IDMayChu);
 			}
 			xxjhClass.RecordItemEvolution(Player.Userid, Player.UserName, num2, "GS内置工具1", itemQuantity, (int)xxjhClass.GetDBItmeId(), ItmeClass.GetItemName(num2), World.MaPhanKhu);
 			MessageBox.Show("发送成功，人物:" + Player.UserName + " 物品: " + listBox3.SelectedItem);
@@ -965,8 +965,8 @@ public class SendItem : Form
 			}
 			else if (Player.个人商店 != null && Player.个人商店.个人商店是否开启)
 			{
-				DialogResult dialogxesult = MessageBox.Show("确定关闭商店吗?", "关店", MessageBoxButtons.OKCancel, MessageBoxIcon.Question);
-				if (dialogxesult == DialogResult.OK)
+				DialogResult dialogResult = MessageBox.Show("确定关闭商店吗?", "关店", MessageBoxButtons.OKCancel, MessageBoxIcon.Question);
+				if (dialogResult == DialogResult.OK)
 				{
 					Player.CloseStore();
 					label29.Text = "已关店";
@@ -1069,7 +1069,7 @@ public class SendItem : Form
 					if (drop.DropNoticeEnabled == 1)
 					{
 						string text = "恭喜[" + yxqname.UserName + "]从[" + 坐标Class.getmapname(Player.NhanVatToaDo_BanDo) + "]的[" + FLD_Name + "]身上获得了[" + drop.FLD_NAME + "]";
-						World.conn.SendText("刷怪掉宝|" + int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[0]) + "|" + text + "|" + World.IDMayChu);
+						World.conn.SendText("刷怪掉宝|" + int.Parse(World.MauThongBaoRoiDoMoHopVaGietNguoi[0]) + "|" + text + "|" + World.IDMayChu);
 					}
 					Buffer.BlockCopy(BitConverter.GetBytes(drop.FLD_MAGIC0), 0, array2, 0, 4);
 					Buffer.BlockCopy(BitConverter.GetBytes(drop.FLD_MAGIC1), 0, array2, 4, 4);

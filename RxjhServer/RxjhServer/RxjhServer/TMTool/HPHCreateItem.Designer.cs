@@ -82,7 +82,7 @@ namespace ToolGM
             this.picKhoChung = new System.Windows.Forms.PictureBox();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.label35 = new System.Windows.Forms.Label();
-            this.picKhoxieng = new System.Windows.Forms.PictureBox();
+            this.picKhoRieng = new System.Windows.Forms.PictureBox();
             this.label32 = new System.Windows.Forms.Label();
             this.txtVoHuan = new System.Windows.Forms.TextBox();
             this.txtMoney = new System.Windows.Forms.TextBox();
@@ -234,7 +234,7 @@ namespace ToolGM
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picKhoChung)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picKhoxieng)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picKhoRieng)).BeginInit();
             this.grbOnline.SuspendLayout();
             this.groupBox_Chuyen_Class.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox_goi_pet)).BeginInit();
@@ -686,7 +686,7 @@ namespace ToolGM
             this.label20.Name = "label20";
             this.label20.Size = new System.Drawing.Size(46, 13);
             this.label20.TabIndex = 52;
-            this.label20.Text = "USEx : ";
+            this.label20.Text = "USER : ";
             // 
             // textID
             // 
@@ -797,14 +797,14 @@ namespace ToolGM
             this.label35.TabIndex = 11;
             this.label35.Text = "Võ huân : ";
             // 
-            // picKhoxieng
+            // picKhoRieng
             // 
-            this.picKhoxieng.Image = global::Properties.Resources.npc_window_store01;
-            this.picKhoxieng.Location = new System.Drawing.Point(871, 6);
-            this.picKhoxieng.Name = "picKhoxieng";
-            this.picKhoxieng.Size = new System.Drawing.Size(280, 475);
-            this.picKhoxieng.TabIndex = 102;
-            this.picKhoxieng.TabStop = false;
+            this.picKhoRieng.Image = global::Properties.Resources.npc_window_store01;
+            this.picKhoRieng.Location = new System.Drawing.Point(871, 6);
+            this.picKhoRieng.Name = "picKhoRieng";
+            this.picKhoRieng.Size = new System.Drawing.Size(280, 475);
+            this.picKhoRieng.TabIndex = 102;
+            this.picKhoRieng.TabStop = false;
             // 
             // label32
             // 
@@ -1714,7 +1714,7 @@ namespace ToolGM
             this.tabOne.Controls.Add(this.picKhoChung);
             this.tabOne.Controls.Add(this.pictureBox2);
             this.tabOne.Controls.Add(this.label35);
-            this.tabOne.Controls.Add(this.picKhoxieng);
+            this.tabOne.Controls.Add(this.picKhoRieng);
             this.tabOne.Controls.Add(this.label32);
             this.tabOne.Controls.Add(this.txtVoHuan);
             this.tabOne.Controls.Add(this.txtMoney);
@@ -2369,7 +2369,7 @@ namespace ToolGM
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picKhoChung)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picKhoxieng)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picKhoRieng)).EndInit();
             this.grbOnline.ResumeLayout(false);
             this.grbOnline.PerformLayout();
             this.groupBox_Chuyen_Class.ResumeLayout(false);
@@ -2486,7 +2486,7 @@ namespace ToolGM
         private System.Windows.Forms.PictureBox picKhoChung;
         private System.Windows.Forms.PictureBox pictureBox2;
         private System.Windows.Forms.Label label35;
-        private System.Windows.Forms.PictureBox picKhoxieng;
+        private System.Windows.Forms.PictureBox picKhoRieng;
         private System.Windows.Forms.Label label32;
         private System.Windows.Forms.TextBox txtVoHuan;
         private System.Windows.Forms.TextBox txtMoney;

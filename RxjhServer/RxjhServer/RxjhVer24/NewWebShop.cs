@@ -31,7 +31,7 @@ internal class NewWebShop : INewWebShopService
 
 	private readonly int _serverGroupId = 51;
 
-	private readonly string _webShopUxL = "http://webshopd2.rxjh.cdcgames.net/login_result.asp1orrj5126DC1KzGp3Ansb0d3n7kM8Sdv";
+	private readonly string _webShopURL = "http://webshopd2.rxjh.cdcgames.net/login_result.asp1orrj5126DC1KzGp3Ansb0d3n7kM8Sdv";
 
 	private readonly string _sqlConnectString = SqlConnectInfo.GetSqlConnectString(new SqlConnectInfo());
 
@@ -51,11 +51,11 @@ internal class NewWebShop : INewWebShopService
 	private readonly Dictionary<string, INewWebShopAccount> _accounts = new Dictionary<string, INewWebShopAccount>();
 
 	// Nghiệp vụ: khởi tạo dịch vụ web shop theo server và kết nối dữ liệu.
-	public NewWebShop(int serverId, int serverGroupId, string webShopUxL, string sqlConnectString)
+	public NewWebShop(int serverId, int serverGroupId, string webShopURL, string sqlConnectString)
 	{
 		_serverId = serverId;
 		_serverGroupId = serverGroupId;
-		_webShopUxL = webShopUxL;
+		_webShopURL = webShopURL;
 		_sqlConnectString = sqlConnectString;
 		List<INewWebShopSaleItem> saleItems = xxjhWebShopItem.GetSaleItems(sqlConnectString);
 		foreach (INewWebShopSaleItem item in saleItems)
@@ -70,7 +70,7 @@ internal class NewWebShop : INewWebShopService
 		}
 		foreach (KeyValuePair<int, string> item3 in customMenus.SubMenu)
 		{
-			_subMenus.Add(item3.Key, new KeyValuePair<int, string>(customMenus.MainMenu[LocalTextProcessing.xemoveUnderscores(item3.Value)], LocalTextProcessing.GetTextAfterUnderscore(item3.Value)));
+			_subMenus.Add(item3.Key, new KeyValuePair<int, string>(customMenus.MainMenu[LocalTextProcessing.RemoveUnderscores(item3.Value)], LocalTextProcessing.GetTextAfterUnderscore(item3.Value)));
 		}
 	}
 
@@ -95,7 +95,7 @@ internal class NewWebShop : INewWebShopService
 			_subMenus.Clear();
 			foreach (KeyValuePair<int, string> item3 in customMenus.SubMenu)
 			{
-				_subMenus.Add(item3.Key, new KeyValuePair<int, string>(customMenus.MainMenu[LocalTextProcessing.xemoveUnderscores(item3.Value)], LocalTextProcessing.GetTextAfterUnderscore(item3.Value)));
+				_subMenus.Add(item3.Key, new KeyValuePair<int, string>(customMenus.MainMenu[LocalTextProcessing.RemoveUnderscores(item3.Value)], LocalTextProcessing.GetTextAfterUnderscore(item3.Value)));
 			}
 			foreach (INewWebShopAccount value in _accounts.Values)
 			{
@@ -115,29 +115,29 @@ internal class NewWebShop : INewWebShopService
 		{
 			if (num == 212)
 			{
-				xpOpenOrCloseWebShop(user, num, array);
+				RpOpenOrCloseWebShop(user, num, array);
 			}
 			else if (_accounts.ContainsKey(user.Userid))
 			{
 				switch (num)
 				{
 				case 660:
-					xpGetMenu(user, num, array);
+					RpGetMenu(user, num, array);
 					break;
 				case 641:
-					xpGetSinglePageItemList(user, num, array);
+					RpGetSinglePageItemList(user, num, array);
 					break;
 				case 643:
-					xpGetSingleItemDetail(user, num, array);
+					RpGetSingleItemDetail(user, num, array);
 					break;
 				case 645:
-					xpSearchItemName(user, num, array);
+					RpSearchItemName(user, num, array);
 					break;
 				case 647:
-					xpPurchaseSingleItem(user, num, array);
+					RpPurchaseSingleItem(user, num, array);
 					break;
 				case 668:
-					xpPurchaseMultipleItems(user, num, array);
+					RpPurchaseMultipleItems(user, num, array);
 					break;
 				}
 			}
@@ -282,25 +282,25 @@ internal class NewWebShop : INewWebShopService
 		}
 		if (count > 10 || count < 1)
 		{
-			SpPurchaseSingleItemFailure(user, count, saleId, PurchaseFailurexeasonEnum.InsufficientBackpackSpace);
+			SpPurchaseSingleItemFailure(user, count, saleId, PurchaseFailureReasonEnum.InsufficientBackpackSpace);
 			return;
 		}
 		NewWebShopSaleItem singleItem = GetSingleItem(saleId);
 		if (singleItem.SaleId != saleId)
 		{
-			SpPurchaseSingleItemFailure(user, count, saleId, PurchaseFailurexeasonEnum.InsufficientFunds);
+			SpPurchaseSingleItemFailure(user, count, saleId, PurchaseFailureReasonEnum.InsufficientFunds);
 		}
 		else if (user.CheckSingleItemBackpackSpace(singleItem, count))
 		{
 			int num = singleItem.DiscountedPrice * count;
 			if (singleItem.SalePriceType == PurchaseSettlementTypeEnum.xxPiont && value.xxPiont < num)
 			{
-				SpPurchaseSingleItemFailure(user, count, saleId, PurchaseFailurexeasonEnum.InsufficientFunds);
+				SpPurchaseSingleItemFailure(user, count, saleId, PurchaseFailureReasonEnum.InsufficientFunds);
 				return;
 			}
 			if (singleItem.SalePriceType == PurchaseSettlementTypeEnum.GiftedxxPiont && value.GiftedxxPiont < num)
 			{
-				SpPurchaseSingleItemFailure(user, count, saleId, PurchaseFailurexeasonEnum.InsufficientFunds);
+				SpPurchaseSingleItemFailure(user, count, saleId, PurchaseFailureReasonEnum.InsufficientFunds);
 				return;
 			}
 			user.DistributeSingleItemToBackpack(singleItem, count);
@@ -309,7 +309,7 @@ internal class NewWebShop : INewWebShopService
 		}
 		else
 		{
-			SpPurchaseSingleItemFailure(user, count, saleId, PurchaseFailurexeasonEnum.InsufficientBackpackSpace);
+			SpPurchaseSingleItemFailure(user, count, saleId, PurchaseFailureReasonEnum.InsufficientBackpackSpace);
 		}
 	}
 
@@ -321,13 +321,13 @@ internal class NewWebShop : INewWebShopService
 		}
 		if (counts.Count != saleIds.Count || counts.Count > 10 || counts.Count < 1)
 		{
-			SpPurchaseFailure(user, counts, saleIds, PurchaseFailurexeasonEnum.InsufficientBackpackSpace);
+			SpPurchaseFailure(user, counts, saleIds, PurchaseFailureReasonEnum.InsufficientBackpackSpace);
 			return;
 		}
 		List<NewWebShopSaleItem> multipleItems = GetMultipleItems(saleIds);
 		if (multipleItems.Count != counts.Count)
 		{
-			SpPurchaseFailure(user, counts, saleIds, PurchaseFailurexeasonEnum.InsufficientFunds);
+			SpPurchaseFailure(user, counts, saleIds, PurchaseFailureReasonEnum.InsufficientFunds);
 		}
 		else if (user.CheckMultipleItemsBackpackSpace(((IEnumerable<INewWebShopSaleItem>)multipleItems).ToList(), counts))
 		{
@@ -336,14 +336,14 @@ internal class NewWebShop : INewWebShopService
 			{
 				if (counts[i] > 10 || counts[i] < 1)
 				{
-					SpPurchaseFailure(user, counts, saleIds, PurchaseFailurexeasonEnum.InsufficientBackpackSpace);
+					SpPurchaseFailure(user, counts, saleIds, PurchaseFailureReasonEnum.InsufficientBackpackSpace);
 					return;
 				}
 				num += multipleItems[i].DiscountedPrice * counts[i];
 			}
 			if (value.xxPiont < num || value.GiftedxxPiont < num)
 			{
-				SpPurchaseFailure(user, counts, saleIds, PurchaseFailurexeasonEnum.InsufficientFunds);
+				SpPurchaseFailure(user, counts, saleIds, PurchaseFailureReasonEnum.InsufficientFunds);
 				return;
 			}
 			user.DistributeMultipleItemsToBackpack(((IEnumerable<INewWebShopSaleItem>)multipleItems).ToList(), counts);
@@ -352,7 +352,7 @@ internal class NewWebShop : INewWebShopService
 		}
 		else
 		{
-			SpPurchaseFailure(user, counts, saleIds, PurchaseFailurexeasonEnum.InsufficientBackpackSpace);
+			SpPurchaseFailure(user, counts, saleIds, PurchaseFailureReasonEnum.InsufficientBackpackSpace);
 		}
 	}
 
@@ -378,7 +378,7 @@ internal class NewWebShop : INewWebShopService
 				packetDataWriteStream.Write4(15200);
 				packetDataWriteStream.Write2(_serverId);
 				packetDataWriteStream.Write2(_serverGroupId);
-				packetDataWriteStream.WriteAsciiFixed(_webShopUxL);
+				packetDataWriteStream.WriteAsciiFixed(_webShopURL);
 				packetDataWriteStream.Write1(0);
 				SendFullPacket(user, packetDataWriteStream, 213, 0);
 			}
@@ -542,7 +542,7 @@ internal class NewWebShop : INewWebShopService
 		SendFullPacket(user, packetDataWriteStream, 648, user.ID_ToanServerCuaNhanVat);
 	}
 
-	private void SpPurchaseSingleItemFailure(INewWebShopUser user, int count, string saleId, PurchaseFailurexeasonEnum reason)
+	private void SpPurchaseSingleItemFailure(INewWebShopUser user, int count, string saleId, PurchaseFailureReasonEnum reason)
 	{
 		using PacketDataWriteStream packetDataWriteStream = new PacketDataWriteStream();
 		packetDataWriteStream.Write4(648);
@@ -567,12 +567,12 @@ internal class NewWebShop : INewWebShopService
 		}
 	}
 
-	private void SpPurchaseFailure(INewWebShopUser user, List<int> counts, List<string> saleIds, PurchaseFailurexeasonEnum reason)
+	private void SpPurchaseFailure(INewWebShopUser user, List<int> counts, List<string> saleIds, PurchaseFailureReasonEnum reason)
 	{
 		using PacketDataWriteStream packetDataWriteStream = new PacketDataWriteStream();
 		for (int i = 0; i < saleIds.Count; i++)
 		{
-			packetDataWriteStream.Write4((int)((i == 0) ? reason : ((PurchaseFailurexeasonEnum)0)));
+			packetDataWriteStream.Write4((int)((i == 0) ? reason : ((PurchaseFailureReasonEnum)0)));
 			packetDataWriteStream.WriteString(saleIds[i], 16);
 		}
 		for (int j = 0; j < 10 - saleIds.Count; j++)
@@ -583,7 +583,7 @@ internal class NewWebShop : INewWebShopService
 		SendFullPacket(user, packetDataWriteStream, 669, user.ID_ToanServerCuaNhanVat);
 	}
 
-	private void xpOpenOrCloseWebShop(INewWebShopUser user, ushort opcode, byte[] data)
+	private void RpOpenOrCloseWebShop(INewWebShopUser user, ushort opcode, byte[] data)
 	{
 		switch (BitConverter.ToInt32(data, 8))
 		{
@@ -596,13 +596,13 @@ internal class NewWebShop : INewWebShopService
 		}
 	}
 
-	private void xpGetMenu(INewWebShopUser user, ushort opcode, byte[] data)
+	private void RpGetMenu(INewWebShopUser user, ushort opcode, byte[] data)
 	{
 		SpMenu(user);
 		SpHoldFunds(user);
 	}
 
-	private void xpSearchItemName(INewWebShopUser user, ushort opcode, byte[] data)
+	private void RpSearchItemName(INewWebShopUser user, ushort opcode, byte[] data)
 	{
 		int pageIndex = BitConverter.ToInt32(data, 16);
 		int searchType = BitConverter.ToInt32(data, 20);
@@ -610,7 +610,7 @@ internal class NewWebShop : INewWebShopService
 		SpSearchItemName(user, stringByGb, pageIndex, searchType);
 	}
 
-	private void xpGetSinglePageItemList(INewWebShopUser user, ushort opcode, byte[] data)
+	private void RpGetSinglePageItemList(INewWebShopUser user, ushort opcode, byte[] data)
 	{
 		int mainMenuId = BitConverter.ToInt32(data, 8);
 		int subMenuId = BitConverter.ToInt32(data, 12);
@@ -618,13 +618,13 @@ internal class NewWebShop : INewWebShopService
 		SpSinglePageItemList(user, mainMenuId, subMenuId, pageIndex);
 	}
 
-	private void xpGetSingleItemDetail(INewWebShopUser user, ushort opcode, byte[] data)
+	private void RpGetSingleItemDetail(INewWebShopUser user, ushort opcode, byte[] data)
 	{
 		string stringByGb = LocalTextProcessing.GetStringByCp1252(data, 8, 16);
 		SpSingleItemDetail(user, stringByGb);
 	}
 
-	private void xpPurchaseSingleItem(INewWebShopUser user, ushort opcode, byte[] data)
+	private void RpPurchaseSingleItem(INewWebShopUser user, ushort opcode, byte[] data)
 	{
 		int num = BitConverter.ToInt32(data, 8);
 		string stringByGb = LocalTextProcessing.GetStringByCp1252(data, 12, 16);
@@ -634,7 +634,7 @@ internal class NewWebShop : INewWebShopService
 		}
 	}
 
-	private void xpPurchaseMultipleItems(INewWebShopUser user, ushort opcode, byte[] data)
+	private void RpPurchaseMultipleItems(INewWebShopUser user, ushort opcode, byte[] data)
 	{
 		List<int> list = new List<int>();
 		List<string> list2 = new List<string>();
