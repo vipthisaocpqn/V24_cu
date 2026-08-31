@@ -183,23 +183,23 @@ namespace loginServer
 				{
 					byte[] array = new byte[4];
 					Buffer.BlockCopy(data, 2, array, 0, 4);
-					int num2 = BitConverter.ToInt32(array, 0);
-					if (length < num2 + 6)
+					int frameLength = BitConverter.ToInt32(array, 0);
+					if (length < frameLength + 6)
 					{
 						return null;
 					}
 					while (true)
 					{
-						byte[] array2 = new byte[num2];
-						Buffer.BlockCopy(data, num + 6, array2, 0, num2);
-						num += num2 + 6;
-						DispatchReceivedCommand(array2, num2);
+						byte[] framePayload = new byte[frameLength];
+						Buffer.BlockCopy(data, num + 6, framePayload, 0, frameLength);
+						num += frameLength + 6;
+						DispatchReceivedCommand(framePayload, frameLength);
 						if (num >= length || data[num] != 204 || data[num + 1] != 153)
 						{
 							break;
 						}
 						Buffer.BlockCopy(data, num + 2, array, 0, 4);
-						num2 = BitConverter.ToInt16(array, 0);
+						frameLength = BitConverter.ToInt16(array, 0);
 					}
 				}
 				else if (World.TicketRedTextEnabled == 1)
@@ -247,8 +247,8 @@ namespace loginServer
 						try
 						{
 							string[] array8 = array[l].Split(';');
-							int value4 = 0;
-							if (World.PVPList.TryGetValue(array8[0], out value4))
+							int pvpScore = 0;
+							if (World.PVPList.TryGetValue(array8[0], out pvpScore))
 							{
 								World.PVPList.Remove(array8[0]);
 							}
@@ -262,21 +262,21 @@ namespace loginServer
 					{
 						break;
 					}
-					int num2 = 0;
-					string text5 = string.Empty;
+					int pvpEntryCount = 0;
+					string pvpEntries = string.Empty;
 					foreach (KeyValuePair<string, int> item in World.PVPList.OrderByDescending((KeyValuePair<string, int> pair) => pair.Value))
 					{
-						if (num2 < 20)
+						if (pvpEntryCount < 20)
 						{
-							text5 = text5 + "|" + item.Key;
-							num2++;
+							pvpEntries = pvpEntries + "|" + item.Key;
+							pvpEntryCount++;
 							continue;
 						}
 						break;
 					}
 					foreach (SockClient serverClient in World.ServerLst.Values)
 					{
-						serverClient.SendText("PVP" + text5);
+						serverClient.SendText("PVP" + pvpEntries);
 					}
 					break;
 				}

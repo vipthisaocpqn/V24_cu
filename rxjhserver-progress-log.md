@@ -3385,6 +3385,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Audit hướng gọi: English public -> English core; Chinese wrapper -> English public; không recursion.
 - GS và LoginServer `Debug|x86` build thành công.
 2026-08-31: renamed 20+ LoginServer broadcast-loop locals in `SockClient.cs`; command strings and forwarded fields unchanged, paired GS/LS Debug|x86 builds passed.
+2026-08-31: renamed LoginServer frame-parser/PVP locals to English role names; CC99 framing, length calculation and PVP fields unchanged, paired GS/LS Debug|x86 builds passed.
 
 # 2026-08-31 - GS counter-skill callers
 

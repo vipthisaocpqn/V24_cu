@@ -439,3 +439,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed 20+ broadcast-loop locals in `SockClient.cs` to English role names for PVP, disconnect, event, announcement, shout, drop, line, couple, PK, box, lottery and global-notice forwarding.
 - Wire command strings and forwarded message fields remain unchanged; paired builds passed.
+
+# Batch 2026-08-31: LoginServer frame/PVP locals
+
+- Renamed local frame parser and PVP aggregation variables to `frameLength`, `framePayload`, `pvpScore`, `pvpEntryCount` and `pvpEntries`.
+- Preserved CC99 framing, length calculations, PVP command and forwarded fields; paired builds passed.

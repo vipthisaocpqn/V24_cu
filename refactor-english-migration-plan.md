@@ -7103,3 +7103,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize 20+ broadcast-loop locals in `SockClient.cs` to English role names.
 - Preserve every command string and forwarded message field exactly.
+
+## Batch 2026-08-31: LoginServer frame/PVP locals
+
+- Normalize the frame parser and PVP aggregation locals to English role names.
+- Keep CC99 framing, length math, command strings and forwarded fields byte-compatible.
