@@ -7098,3 +7098,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize 20+ local references in LoginServer login, line-switch and StartTV processing.
 - Retain all wire contracts and continue to the next session-state cluster after checkpoint.
+
+## Batch 2026-08-31: LoginServer broadcast receiver locals
+
+- Normalize 20+ broadcast-loop locals in `SockClient.cs` to English role names.
+- Preserve every command string and forwarded message field exactly.

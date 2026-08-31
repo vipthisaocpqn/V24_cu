@@ -3635,3 +3635,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: migrated 20+ LoginServer `SockClient.cs` local hand-off/server-list/recheck references to English business names; no protocol, packet, SQL, wrapper or GS mapping changes, paired builds passed.
 2026-08-31: migrated 20+ LoginServer switch/reconnect local references to English business names; command strings, packet positions, fallback values, SQL and GS mapping unchanged, paired builds passed.
 2026-08-31: migrated 20+ LoginServer login/line-switch/StartTV local references to English business names; wire commands, packet values, SQL and GS mapping unchanged, paired builds passed.
+2026-08-31: migrated 20+ LoginServer broadcast-loop locals to English role names; wire commands, forwarded fields and GS behavior unchanged, paired builds passed.

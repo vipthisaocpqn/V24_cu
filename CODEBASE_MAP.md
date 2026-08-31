@@ -434,3 +434,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed 20+ local references in `SockClient.cs` login, line-switch and StartTV branches to `switchedAccount`, `switchedPlayer`, `loginAccount` and `tvPlayer`.
 - Preserved command strings, packet indexes, payload values, session properties and GS mapping; paired builds passed.
+
+# Batch 2026-08-31: LoginServer broadcast receiver locals
+
+- Renamed 20+ broadcast-loop locals in `SockClient.cs` to English role names for PVP, disconnect, event, announcement, shout, drop, line, couple, PK, box, lottery and global-notice forwarding.
+- Wire command strings and forwarded message fields remain unchanged; paired builds passed.

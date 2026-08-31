@@ -274,94 +274,94 @@ namespace loginServer
 						}
 						break;
 					}
-					foreach (SockClient value5 in World.ServerLst.Values)
+					foreach (SockClient serverClient in World.ServerLst.Values)
 					{
-						value5.SendText("PVP" + text5);
+						serverClient.SendText("PVP" + text5);
 					}
 					break;
 				}
 				case "仙魔大战掉线":
 					num = 1;
-					foreach (SockClient value6 in World.ServerLst.Values)
+					foreach (SockClient disconnectClient in World.ServerLst.Values)
 					{
-						value6.SendText("仙魔大战掉线|" + array[1] + "|" + array[2]);
+						disconnectClient.SendText("仙魔大战掉线|" + array[1] + "|" + array[2]);
 					}
 					break;
 				case "移除仙魔大战掉线":
 					num = 2;
-					foreach (SockClient value7 in World.ServerLst.Values)
+					foreach (SockClient removalClient in World.ServerLst.Values)
 					{
-						value7.SendText("移除仙魔大战掉线|" + array[1] + "|" + array[2]);
+						removalClient.SendText("移除仙魔大战掉线|" + array[1] + "|" + array[2]);
 					}
 					break;
 				case "仙魔大战进程":
 					num = 3;
-					foreach (SockClient value8 in World.ServerLst.Values)
+					foreach (SockClient eventClient in World.ServerLst.Values)
 					{
-						value8.SendText("仙魔大战进程|" + array[1]);
+						eventClient.SendText("仙魔大战进程|" + array[1]);
 					}
 					break;
 				case "仙魔大战人数":
 					num = 4;
-					foreach (SockClient value9 in World.ServerLst.Values)
+					foreach (SockClient countClient in World.ServerLst.Values)
 					{
-						value9.SendText("仙魔大战人数|" + array[1] + "|" + array[2]);
+						countClient.SendText("仙魔大战人数|" + array[1] + "|" + array[2]);
 					}
 					break;
 				case "发送公告":
 					num = 5;
-					foreach (SockClient value10 in World.ServerLst.Values)
+					foreach (SockClient announcementClient in World.ServerLst.Values)
 					{
-						value10.SendText("发送公告|" + array[1] + "|" + array[2]);
+						announcementClient.SendText("发送公告|" + array[1] + "|" + array[2]);
 					}
 					break;
 				case "狮吼功":
 					num = 6;
-					foreach (SockClient value11 in World.ServerLst.Values)
+					foreach (SockClient shoutClient in World.ServerLst.Values)
 					{
-						value11.SendText("狮吼功|" + array[1] + "|" + array[2] + "|" + array[3]);
+						shoutClient.SendText("狮吼功|" + array[1] + "|" + array[2] + "|" + array[3]);
 					}
 					break;
 				case "刷怪掉宝":
 					num = 7;
-					foreach (SockClient value12 in World.ServerLst.Values)
+					foreach (SockClient dropClient in World.ServerLst.Values)
 					{
-						value12.SendText("刷怪掉宝|" + array[1] + "|" + array[2] + "|" + array[3]);
+						dropClient.SendText("刷怪掉宝|" + array[1] + "|" + array[2] + "|" + array[3]);
 					}
 					break;
 				case "全线提示":
 					num = 8;
-					foreach (SockClient value13 in World.ServerLst.Values)
+					foreach (SockClient lineNoticeClient in World.ServerLst.Values)
 					{
-						value13.SendText("全线提示|" + array[1] + "|" + array[2] + "|" + array[3]);
+						lineNoticeClient.SendText("全线提示|" + array[1] + "|" + array[2] + "|" + array[3]);
 					}
 					break;
 				case "情侣提示":
 					num = 9;
-					foreach (SockClient value14 in World.ServerLst.Values)
+					foreach (SockClient coupleClient in World.ServerLst.Values)
 					{
-						value14.SendText("情侣提示|" + array[1] + "|" + array[2]);
+						coupleClient.SendText("情侣提示|" + array[1] + "|" + array[2]);
 					}
 					break;
 				case "PK提示":
 					num = 10;
-					foreach (SockClient value15 in World.ServerLst.Values)
+					foreach (SockClient pkClient in World.ServerLst.Values)
 					{
-						value15.SendText("PK提示|" + array[1] + "|" + array[2]);
+						pkClient.SendText("PK提示|" + array[1] + "|" + array[2]);
 					}
 					break;
 				case "开启宝盒":
 					num = 11;
-					foreach (SockClient value16 in World.ServerLst.Values)
+					foreach (SockClient boxClient in World.ServerLst.Values)
 					{
-						value16.SendText("开启宝盒|" + array[1] + "|" + array[2] + "|" + array[3]);
+						boxClient.SendText("开启宝盒|" + array[1] + "|" + array[2] + "|" + array[3]);
 					}
 					break;
 				case "百宝抽奖":
 					num = 12;
-					foreach (SockClient value17 in World.ServerLst.Values)
+					foreach (SockClient lotteryClient in World.ServerLst.Values)
 					{
-						value17.SendText("百宝抽奖|" + array[1] + "|" + array[2] + "|" + array[3]);
+						lotteryClient.SendText("百宝抽奖|" + array[1] + "|" + array[2] + "|" + array[3]);
 					}
 					break;
 				case "更新原服务器":
@@ -766,9 +766,9 @@ namespace loginServer
 					break;
 				case "全线公告":
 					num = 34;
-					foreach (SockClient value18 in World.ServerLst.Values)
+					foreach (SockClient globalNoticeClient in World.ServerLst.Values)
 					{
-						value18.SendText("全线公告|" + array[1] + "|" + array[2] + "|" + array[3]);
+						globalNoticeClient.SendText("全线公告|" + array[1] + "|" + array[2] + "|" + array[3]);
 					}
 					break;
 				case "离线挂机":
