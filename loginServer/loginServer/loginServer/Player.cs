@@ -417,7 +417,7 @@ namespace loginServer
 		// Nghiệp vụ: tiếp nhận lựa chọn server game của người chơi.
 		public void HandleServerSelection(byte[] packetData, int packetLength)
 		{
-			byte[] data = packetData; int length = packetLength;
+			byte[] selectionPacketData = packetData; int selectionPacketLength = packetLength;
 			try
 			{
 				if (RxjhClass.DAXIE(UserIdentifier) == -1)
@@ -427,8 +427,8 @@ namespace loginServer
 						if (movementRecord.MovementAttemptCount < 3)
 						{
 							movementRecord.MovementAttemptCount++;
-							byte[] array = SetMsg("检查到你使用非法复制软件\r\n连续3次使用非法注入封永久\r\n请重新登录游戏(2)");
-							Client.Send(array, array.Length);
+							byte[] securityWarningPacket = SetMsg("检查到你使用非法复制软件\r\n连续3次使用非法注入封永久\r\n请重新登录游戏(2)");
+							Client.Send(securityWarningPacket, securityWarningPacket.Length);
 						}
 						else
 						{
@@ -458,8 +458,8 @@ namespace loginServer
 						Client.Send(kickedPlayerMessage, kickedPlayerMessage.Length);
 						return;
 					}
-					int selectedRegionIndex = data[4];
-					int selectedLineIndex = data[8];
+					int selectedRegionIndex = selectionPacketData[4];
+					int selectedLineIndex = selectionPacketData[8];
 					ServerClass serverClass = World.ServerList[selectedRegionIndex - 1];
 					byte[] serverIpBytes = Encoding.Default.GetBytes(serverClass.ServerList[selectedLineIndex - 1].SERVER_IP);
 					byte[] serverPortBytes = BitConverter.GetBytes(int.Parse(serverClass.ServerList[selectedLineIndex - 1].SERVER_PORT));

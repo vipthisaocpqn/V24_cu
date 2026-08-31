@@ -3389,6 +3389,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 2026-08-31: renamed private LoginServer base magic worker fields; public/session/protocol surface unchanged; paired build pending.
 2026-08-31: renamed LoginServer Player packet-dispatcher locals; opcode, offsets, dispatch order and payload unchanged; paired build pending.
 2026-08-31: renamed LoginServer account-auth packet locals; response header, offsets, messages and session behavior unchanged; LoginServer build pass, GS build pending.
+2026-08-31: renamed LoginServer server-selection packet locals; indexes, response layout and hand-off fields unchanged; paired build pending.
 2026-08-31: renamed LoginServer `playerS` physical attack thread/starter backing fields; public properties and lifecycle preserved; paired builds passed.
 2026-08-31: renamed GS async callback parameters `ar` to `asyncResult`; socket receive/send completion behavior preserved; paired builds passed.
 2026-08-31: normalized GS user-kick session local `players` to `targetPlayer`; cleanup counters, logout and LS sync preserved; paired builds passed.

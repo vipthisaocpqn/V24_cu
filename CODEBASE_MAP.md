@@ -1080,3 +1080,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed authentication handler packet, region, IP-range and response locals to descriptive English names.
 - Preserved authentication packet layout, response header bytes, error messages and session behavior.
+
+# Batch 2026-08-31: LoginServer server-selection packet locals
+
+- Renamed selection packet alias and security warning response local.
+- Preserved selection indexes, packet layout, server hand-off state and protocol literals.
