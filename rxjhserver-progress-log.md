@@ -3385,6 +3385,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Audit hướng gọi: English public -> English core; Chinese wrapper -> English public; không recursion.
 - GS và LoginServer `Debug|x86` build thành công.
 
+### 2026-08-31 - LoginServer configuration and duplicate-session normalization
+
+- Chuẩn hóa biến vùng/line, seed, IPv4, node buffer và duplicate-session.
+- Đối chiếu giữ nguyên key cấu hình Chinese, SQL, offset node packet, hành vi recheck và kick.
+- GS và LoginServer `Debug|x86` đều build pass; chỉ còn các cảnh báo CS0219 đã biết ở `Player.cs`.
+
 ### 2026-08-31 - LoginServer session-switch local normalization
 
 - Chuẩn hóa biến nội bộ trong `NotifyPlayerServerSwitch`, `CompletePlayerServerSwitch`, `ProcessDisposedQueue` và `RegisterLoggedInPlayer`.

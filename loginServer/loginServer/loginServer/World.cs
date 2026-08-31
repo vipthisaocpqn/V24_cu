@@ -348,10 +348,10 @@ namespace loginServer
 			RecheckMultiLoginEnabled = ((Config.IniReadValue("LoginServer", "复查查询多开") == "") ? RecheckMultiLoginEnabled : int.Parse(Config.IniReadValue("LoginServer", "复查查询多开")));
 			RecheckMultiLoginAction = ((Config.IniReadValue("LoginServer", "复查查询操作") == "") ? RecheckMultiLoginAction : int.Parse(Config.IniReadValue("LoginServer", "复查查询操作")));
 			EncryptionEnabled = ((!(Config.IniReadValue("LoginServer", "是否加密") == "")) ? int.Parse(Config.IniReadValue("LoginServer", "是否加密")) : 0);
-			string[] array = Config.IniReadValue("LoginServer", "分区线路状态").Split(',');
+			string[] regionStatusValues = Config.IniReadValue("LoginServer", "分区线路状态").Split(',');
 			for (int i = 0; i < 20; i++)
 			{
-				RegionLineStatus[i] = int.Parse(array[i]);
+				RegionLineStatus[i] = int.Parse(regionStatusValues[i]);
 			}
 			Db.Clear();
 			Config.Path = Application.StartupPath + "\\config.ini";
@@ -414,9 +414,9 @@ namespace loginServer
 		// Nghiệp vụ: tạo seed ngẫu nhiên phục vụ xử lý server.
 		public static int GetRandomSeed()
 		{
-			byte[] array = new byte[4];
-			new RNGCryptoServiceProvider().GetBytes(array);
-			return BitConverter.ToInt32(array, 0);
+			byte[] seedBytes = new byte[4];
+			new RNGCryptoServiceProvider().GetBytes(seedBytes);
+			return BitConverter.ToInt32(seedBytes, 0);
 		}
 
 		// Nạp danh sách giới hạn đăng nhập nhiều tài khoản từ cơ sở dữ liệu.
@@ -458,8 +458,8 @@ namespace loginServer
 		public static long IpToInt(string ip)
 		{
 			char[] separator = new char[1] { '.' };
-			string[] array = ip.Split(separator);
-			return (long.Parse(array[0]) << 24) | (long.Parse(array[1]) << 16) | (long.Parse(array[2]) << 8) | long.Parse(array[3]);
+			string[] addressSegments = ip.Split(separator);
+			return (long.Parse(addressSegments[0]) << 24) | (long.Parse(addressSegments[1]) << 16) | (long.Parse(addressSegments[2]) << 8) | long.Parse(addressSegments[3]);
 		}
 
 		// Nạp nhóm cấu hình server và giới hạn hoạt động cuối cùng.
@@ -467,7 +467,7 @@ namespace loginServer
 		{
 			try
 			{
-				int num = 0;
+				int nodeAddressIndex = 0;
 				if (NodeEnabled != 1)
 				{
 					return;
@@ -496,8 +496,8 @@ namespace loginServer
 					}
 					if (num2 > 0)
 					{
-						Buffer.BlockCopy(BitConverter.GetBytes(num2), 0, bNodeServer, 2 + num * 4, 4);
-						num++;
+						Buffer.BlockCopy(BitConverter.GetBytes(num2), 0, bNodeServer, 2 + nodeAddressIndex * 4, 4);
+						nodeAddressIndex++;
 					}
 				}
 				Form1.WriteLine(2, "加载节点服务器完成    节点数量:" + NodeServer.Count);
@@ -1298,9 +1298,9 @@ namespace loginServer
 						World.Players.Remove(stalePlayer.UserId);
 					}
 				}
-				foreach (playerS item in duplicatePlayers)
+				foreach (playerS duplicatePlayer in duplicatePlayers)
 				{
-						KickPlayerOnServer(item.ServerId, item.WorldId);
+						KickPlayerOnServer(duplicatePlayer.ServerId, duplicatePlayer.WorldId);
 				}
 			}
 			catch (Exception)
