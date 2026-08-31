@@ -176,7 +176,6 @@ public class YbiForm : Form
 
 	private void InitializeComponent()
 	{
-		System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(xxjhTool.YbiForm));
 		this.menuStrip1 = new System.Windows.Forms.MenuStrip();
 		this.文件ToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 		this.打开YBIToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -638,7 +637,6 @@ public class YbiForm : Form
 		base.Controls.Add(this.groupBox2);
 		base.Controls.Add(this.groupBox1);
 		base.Controls.Add(this.menuStrip1);
-		base.Icon = (System.Drawing.Icon)resources.GetObject("$this.Icon");
 		base.MainMenuStrip = this.menuStrip1;
 		base.Name = "YbiForm";
 		this.Text = "YBI编辑器";
