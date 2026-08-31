@@ -6872,3 +6872,5 @@ Batch đã triển khai: 12 implementation core English + 12 Chinese compatibili
 Batch tiếp theo đã triển khai: 12 implementation cấu hình `Set...` được đổi sang English `Core`, thêm 12 wrapper tương thích (24 method surface). Các loader English là đường gọi chính; tên legacy vẫn được giữ để không phá caller cũ.
 
 Batch `PlayersBes.cs` đã triển khai: chuẩn hóa helper inventory sang English canonical và chuyển 4 implementation character-stat sang English `Core`, giữ wrapper Chinese. Tổng audit batch đạt 20 method/identifier surface.
+
+Đã mở rộng cùng batch sang 6 equipment helper implementations (custom/star equipment, four-deity counters và attribute charms), mỗi method có English core/facade và Chinese wrapper tương thích. Tổng surface batch hiện vượt 20 method.

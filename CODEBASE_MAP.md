@@ -189,6 +189,12 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Honor-title, daily-merit, top-recharge, and gold-talisman implementations now use English core names with Chinese compatibility wrappers.
 - The batch contains 20 method/identifier surfaces including preserved wrappers; no combat packet or database contract changed.
 
+# Batch 2026-08-31: PlayersBes equipment helpers
+
+- Moved six Chinese equipment helper implementations to English `Core` methods: custom/star equipment, four-deity counters, and two attribute-charm checks.
+- English facades are canonical and six Chinese names remain one-way compatibility wrappers.
+- Combined with the inventory/stat changes in this working batch, the audited surface exceeds the 20-method minimum; no packet, SQL, schema, or Lua surface changed.
+
 # Batch 2026-08-31: GS core configuration canonicalization
 
 - Refactored 12 `Set...` GS implementations to English `Core` methods and retained 12 legacy `Set...` compatibility wrappers.

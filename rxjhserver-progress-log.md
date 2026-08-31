@@ -3392,6 +3392,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Đã giữ Chinese compatibility wrappers và kiểm tra delegation một chiều.
 - Batch đạt 20 method/identifier surface; GS/LS Debug|x86 build thành công.
 
+# 2026-08-31 - PlayersBes equipment helper extension
+
+- Đã chuyển 6 implementation equipment-stat sang English core.
+- Đã thêm wrapper tương thích cho các tên Chinese cũ.
+- Audit hướng gọi một chiều và build GS/LS Debug|x86 đều thành công.
+
 # 2026-08-31 - World Set configuration batch
 
 - Đã chuẩn hóa 12 implementation `Set...` thành English `Core`.

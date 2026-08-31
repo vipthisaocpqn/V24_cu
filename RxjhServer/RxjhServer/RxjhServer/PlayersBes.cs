@@ -10750,7 +10750,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public bool 判断定制装备(int pid, int wx)
+	// Nghiệp vụ: kiểm tra vật phẩm có thuộc nhóm trang bị tùy biến theo võ huân.
+	public bool IsCustomEquipmentCore(int pid, int wx)
 	{
 		ItmeClass value;
 		return World.Itme.TryGetValue(pid, out value) && value.FLD_XW == wx;
@@ -13675,7 +13676,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public bool 判断星装(long long_5, int int_109)
+	// Nghiệp vụ: kiểm tra vật phẩm có thuộc bộ trang bị sao theo cấp cường hóa.
+	public bool IsStarEquipmentCore(long long_5, int int_109)
 	{
 		switch (int_109)
 		{
@@ -14262,7 +14264,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public int 计算武器四神相克(int weaponElement, int armorElement)
+	// Nghiệp vụ: tính tương khắc tứ thần giữa nguyên tố vũ khí và giáp.
+	public int CalculateWeaponFourDeityCounterCore(int weaponElement, int armorElement)
 	{
 
 		int result = 0;
@@ -14352,7 +14355,8 @@ public class PlayersBes : 气功属性
 		return result;
 	}
 
-	public int 计算衣服四神相克(int armorElement, int weaponElement)
+	// Nghiệp vụ: tính tương khắc tứ thần giữa nguyên tố giáp và vũ khí.
+	public int CalculateArmorFourDeityCounterCore(int armorElement, int weaponElement)
 	{
 
 		int result = 0;
@@ -23657,7 +23661,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public bool 检查五行披风属性符()
+	// Nghiệp vụ: kiểm tra bùa thuộc tính ngũ hành của áo choàng nhân vật.
+	public bool HasFiveElementsCloakCharmCore()
 	{
 		if (DanhSachTrangThaiThem.ContainsKey(1008001135) || ThuocTheoThoiGian.ContainsKey(1008001136))
 		{
@@ -23721,7 +23726,8 @@ public class PlayersBes : 气功属性
 		return true;
 	}
 
-	public bool 检查武器属性符()
+	// Nghiệp vụ: kiểm tra bùa thuộc tính vũ khí của nhân vật.
+	public bool HasWeaponAttributeCharmCore()
 	{
 		if (DanhSachTrangThaiThem.ContainsKey(900000201))
 		{
@@ -25388,9 +25394,9 @@ public class PlayersBes : 气功属性
 	// Nghiệp vụ: lấy danh sách vị trí trống theo số lượng yêu cầu.
 	public List<int> GetPackageEmptyPositionGroup(int count) => GetInventoryEmptySlotPositions(count);
 	// Nghiệp vụ: kiểm tra trạng thái và dữ liệu trang bị đặc biệt của nhân vật.
-	public bool HasFiveElementsCloakCharm() => 检查五行披风属性符();
+	public bool HasFiveElementsCloakCharm() => HasFiveElementsCloakCharmCore();
 	// Nghiệp vụ: kiểm tra nhân vật có trang bị bùa thuộc tính vũ khí hay không.
-	public bool HasWeaponAttributeCharm() => 检查武器属性符();
+	public bool HasWeaponAttributeCharm() => HasWeaponAttributeCharmCore();
 	// Nghiệp vụ: cung cấp các phép tính và truy vấn chỉ số nhân vật bằng tên English.
 	// Nghiệp vụ: lấy bonus khí công theo loại và cấp nhân vật.
 	// wrapper tương thích cho API Chinese lấy bonus khí công.
@@ -25411,13 +25417,13 @@ public class PlayersBes : 气功属性
 	// wrapper tương thích cho API Chinese kiểm tra trang bị PVP.
 	public bool 判断PVP装备(int playerId, int characterLevel) => IsPvpEquipment(playerId, characterLevel);
 	// Nghiệp vụ: kiểm tra trang bị tùy biến theo ID và võ huân.
-	public bool IsCustomEquipment(int itemId, int martialMerit) => 判断定制装备(itemId, martialMerit);
+	public bool IsCustomEquipment(int itemId, int martialMerit) => IsCustomEquipmentCore(itemId, martialMerit);
 	// Nghiệp vụ: kiểm tra trang bị có thuộc bộ sao hay không.
-	public bool IsStarEquipment(long globalItemId, int enhancementStage) => 判断星装(globalItemId, enhancementStage);
+	public bool IsStarEquipment(long globalItemId, int enhancementStage) => IsStarEquipmentCore(globalItemId, enhancementStage);
 	// Nghiệp vụ: tính tương khắc tứ thần giữa vũ khí và giáp.
-	public int CalculateWeaponFourDeityCounter(int weaponDeity, int armorDeity) => 计算武器四神相克(weaponDeity, armorDeity);
+	public int CalculateWeaponFourDeityCounter(int weaponDeity, int armorDeity) => CalculateWeaponFourDeityCounterCore(weaponDeity, armorDeity);
 	// Nghiệp vụ: tính tương khắc tứ thần giữa giáp và vũ khí.
-	public int CalculateArmorFourDeityCounter(int armorDeity, int weaponDeity) => 计算衣服四神相克(armorDeity, weaponDeity);
+	public int CalculateArmorFourDeityCounter(int armorDeity, int weaponDeity) => CalculateArmorFourDeityCounterCore(armorDeity, weaponDeity);
 	// Nghiệp vụ: lấy danh hiệu vinh dự hiện tại của nhân vật.
 	public int GetCurrentHonorTitle() => GetCurrentHonorTitleCore();
 	// Nghiệp vụ: tính lượng võ huân hằng ngày theo cấp nhân vật.
@@ -25529,4 +25535,16 @@ public class PlayersBes : 气功属性
 	public int 计算每日武勋量(int level) => CalculateDailyMartialMerit(level);
 	// wrapper tương thích cho API Chinese kiểm tra top mười nạp tiền.
 	public bool 充值前十名字(Players player) => IsTopTenRechargeName(player);
+	// wrapper tương thích cho API Chinese kiểm tra trang bị tùy biến.
+	public bool 判断定制装备(int pid, int wx) => IsCustomEquipment(pid, wx);
+	// wrapper tương thích cho API Chinese kiểm tra trang bị sao.
+	public bool 判断星装(long globalItemId, int enhancementStage) => IsStarEquipment(globalItemId, enhancementStage);
+	// wrapper tương thích cho API Chinese tính tương khắc vũ khí tứ thần.
+	public int 计算武器四神相克(int weaponElement, int armorElement) => CalculateWeaponFourDeityCounter(weaponElement, armorElement);
+	// wrapper tương thích cho API Chinese tính tương khắc giáp tứ thần.
+	public int 计算衣服四神相克(int armorElement, int weaponElement) => CalculateArmorFourDeityCounter(armorElement, weaponElement);
+	// wrapper tương thích cho API Chinese kiểm tra bùa áo choàng ngũ hành.
+	public bool 检查五行披风属性符() => HasFiveElementsCloakCharm();
+	// wrapper tương thích cho API Chinese kiểm tra bùa thuộc tính vũ khí.
+	public bool 检查武器属性符() => HasWeaponAttributeCharm();
 }

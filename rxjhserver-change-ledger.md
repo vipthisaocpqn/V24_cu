@@ -3569,3 +3569,10 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 - Changed: inventory aliases and four character helper implementations to English canonical/core paths.
 - Added/preserved: Chinese compatibility wrappers with Vietnamese wrapper comments.
 - Verification: 20-method/identifier audit, recursion/caller checks, and paired GS/LS Debug|x86 builds passed.
+
+# 2026-08-31 - PlayersBes equipment extension
+
+- Changed: six equipment helper implementations to English core paths.
+- Added: six Chinese compatibility wrappers with Vietnamese business comments.
+- Preserved: item calculations, packet behavior, SQL/schema and protected runtime names.
+- Verification: paired Debug|x86 builds passed; core/wrapper delegation audit passed.
