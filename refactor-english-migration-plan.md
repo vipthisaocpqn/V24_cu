@@ -7952,3 +7952,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Align add-member internal variables with the English core method contract.
 - Verify callers and paired builds; leave Chinese API names unchanged.
+
+## Batch 2026-08-31: GS party removal variable alignment
+
+- Align the party-removal core variables with the English method contract.
+- Audit residue and caller mapping; paired builds passed after one missed caller was corrected.

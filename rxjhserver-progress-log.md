@@ -3397,6 +3397,8 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 
 2026-08-31: aligned add-member internal variable references to English naming; GS and LoginServer Debug|x86 builds passed.
 
+2026-08-31: aligned the party-removal core parameter and internal references to English naming; fixed one compiler-detected residue; GS and LoginServer Debug|x86 builds passed.
+
 ## Batch 2026-08-31: LoginServer socket/session state
 
 - Chuẩn hóa identifier nội bộ của `NetState`, `WGSockClient`, `SockClient`.

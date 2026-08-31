@@ -484,36 +484,34 @@ public class 组队Class : IDisposable
 	// Nghiệp vụ: xử lý thành viên rời party và dọn trạng thái liên quan.
 	public void RemovePartyMemberCore(Players partyMember, int leaveId)
 	{
-		Players 队员 = partyMember;
-		int 退出ID = leaveId;
 		try
 		{
-			队员.FLD_PhuongThienLinhThuTangTheoPhanTram = 0.0;
-			队员.FLD_PhanTramThemToDoiCuaThaiCucThanDan = 0.0;
-			队员.FLD_PhanTramThemBuffToDoi = 0.0;
-			队员.UpdateSkillsAndStatus();
-			if (组队列表 != null && 组队列表.ContainsKey(队员.ID_ToanServerCuaNhanVat))
+			partyMember.FLD_PhuongThienLinhThuTangTheoPhanTram = 0.0;
+			partyMember.FLD_PhanTramThemToDoiCuaThaiCucThanDan = 0.0;
+			partyMember.FLD_PhanTramThemBuffToDoi = 0.0;
+			partyMember.UpdateSkillsAndStatus();
+			if (组队列表 != null && 组队列表.ContainsKey(partyMember.ID_ToanServerCuaNhanVat))
 			{
-				组队列表.TryRemove(队员.ID_ToanServerCuaNhanVat, out var _);
-				if (退出ID == 1 && 组队列表.Count >= 2 && !离线队员列表.ContainsKey(队员.Userid))
+				组队列表.TryRemove(partyMember.ID_ToanServerCuaNhanVat, out var _);
+				if (leaveId == 1 && 组队列表.Count >= 2 && !离线队员列表.ContainsKey(partyMember.Userid))
 				{
-					离线队员列表.TryAdd(队员.Userid, new 离线队员
+					离线队员列表.TryAdd(partyMember.Userid, new 离线队员
 					{
-						组队id = 队员.组队id,
-						UserName = 队员.UserName
+						组队id = partyMember.组队id,
+						UserName = partyMember.UserName
 					});
 				}
 			}
-			if (队员.GetAddState(1000000050))
+			if (partyMember.GetAddState(1000000050))
 			{
-				队员.DanhSachTrangThaiThem[1000000050].ClearAdditionalStatus();
+				partyMember.DanhSachTrangThaiThem[1000000050].ClearAdditionalStatus();
 			}
-			if (队员.FLD_DoiTuongTinhNhan != "")
+			if (partyMember.FLD_DoiTuongTinhNhan != "")
 			{
-				队员.DangLapToDoiVoChong = false;
+				partyMember.DangLapToDoiVoChong = false;
 				foreach (Players value2 in 组队列表.Values)
 				{
-					if (value2.UserName == 队员.FLD_DoiTuongTinhNhan)
+					if (value2.UserName == partyMember.FLD_DoiTuongTinhNhan)
 					{
 						value2.DangLapToDoiVoChong = false;
 						break;
@@ -522,17 +520,17 @@ public class 组队Class : IDisposable
 			}
 			if (组队列表.Count >= 2)
 			{
-				if (队长 != 队员.UserName)
+				if (队长 != partyMember.UserName)
 				{
 					foreach (Players value3 in 组队列表.Values)
 					{
-						value3.退出组队提示(队员);
+						value3.退出组队提示(partyMember);
 						value3.DisplayPartyMembers();
 					}
 				}
 				else
 				{
-					Players toPlaye = 队员;
+					Players toPlaye = partyMember;
 					bool flag = true;
 					foreach (Players value4 in 组队列表.Values)
 					{
@@ -542,8 +540,8 @@ public class 组队Class : IDisposable
 							toPlaye = value4;
 							flag = false;
 						}
-						value4.委任队长提示(队员, toPlaye);
-						value4.退出组队提示(队员);
+						value4.委任队长提示(partyMember, toPlaye);
+						value4.退出组队提示(partyMember);
 						value4.DisplayPartyMembers();
 					}
 				}
@@ -555,9 +553,9 @@ public class 组队Class : IDisposable
 			{
 				Dispose();
 			}
-			队员.本人退出组队提示();
-			队员.组队id = 0;
-			队员.GiaiDoanToDoi = 0;
+			partyMember.本人退出组队提示();
+			partyMember.组队id = 0;
+			partyMember.GiaiDoanToDoi = 0;
 		}
 		catch (Exception ex)
 		{
@@ -565,8 +563,8 @@ public class 组队Class : IDisposable
 		}
 		finally
 		{
-			队员.组队id = 0;
-			队员.GiaiDoanToDoi = 0;
+			partyMember.组队id = 0;
+			partyMember.GiaiDoanToDoi = 0;
 		}
 	}
 
