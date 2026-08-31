@@ -2525,20 +2525,20 @@ public class NpcClass : IDisposable
 				}
 				}
 			}
-			if (xxjh_Map == 伏魔洞地图ID(1) && FLD_PID == 伏魔洞怪物ID(1) && World.伏魔洞副本 != null)
+			if (xxjh_Map == GetFumoCaveMapId(1) && FLD_PID == GetFumoCaveMonsterId(1) && World.伏魔洞副本 != null)
 			{
 				World.伏魔洞副本.bossgcsj = DateTime.Now.AddMinutes(1.0);
 			}
-			if (xxjh_Map == 冰宫内城地图ID(1) && FLD_PID == 冰宫内城怪物ID(1) && World.冰宫内城副本 != null)
+			if (xxjh_Map == GetIcePalaceMapId(1) && FLD_PID == GetIcePalaceMonsterId(1) && World.冰宫内城副本 != null)
 			{
 				World.冰宫内城副本.bossgcsj = DateTime.Now.AddMinutes(1.0);
 			}
-			if (xxjh_Map == 活动副本地图ID(1) && FLD_PID == 活动副本怪物ID(1) && player.NhanVatToaDo_BanDo == 活动副本地图ID(1))
+			if (xxjh_Map == GetEventInstanceMapId(1) && FLD_PID == GetEventInstanceMonsterId(1) && player.NhanVatToaDo_BanDo == GetEventInstanceMapId(1))
 			{
 				player.ThoiGianHoatDongCuaDungeon = DateTime.Now.AddMinutes(1.0);
 				player.SendOtherActivityCountdown((int)player.ThoiGianHoatDongCuaDungeon.Subtract(DateTime.Now).TotalSeconds);
 			}
-			if (xxjh_Map == 活动副本地图ID(2) && FLD_PID == 活动副本怪物ID(2) && player.NhanVatToaDo_BanDo == 活动副本地图ID(2))
+			if (xxjh_Map == GetEventInstanceMapId(2) && FLD_PID == GetEventInstanceMonsterId(2) && player.NhanVatToaDo_BanDo == GetEventInstanceMapId(2))
 			{
 				player.ThoiGianHoatDongCuaDungeon = DateTime.Now.AddMinutes(1.0);
 				player.SendOtherActivityCountdown((int)player.ThoiGianHoatDongCuaDungeon.Subtract(DateTime.Now).TotalSeconds);
@@ -2550,7 +2550,8 @@ public class NpcClass : IDisposable
 		}
 	}
 
-	private int 活动副本地图ID(int difficultyTier)
+	// Nghiệp vụ: lấy mã bản đồ phó bản sự kiện theo cấp độ.
+	private int GetEventInstanceMapId(int difficultyTier)
 	{
 		int 档次 = difficultyTier;
 		int result = 0;
@@ -2564,7 +2565,8 @@ public class NpcClass : IDisposable
 		return result;
 	}
 
-	private int 活动副本怪物ID(int difficultyTier)
+	// Nghiệp vụ: lấy mã NPC phó bản sự kiện theo cấp độ.
+	private int GetEventInstanceMonsterId(int difficultyTier)
 	{
 		int 档次 = difficultyTier;
 		int result = 0;
@@ -2578,7 +2580,8 @@ public class NpcClass : IDisposable
 		return result;
 	}
 
-	private int 伏魔洞地图ID(int difficultyTier)
+	// Nghiệp vụ: lấy mã bản đồ Phục Ma Động theo cấp độ.
+	private int GetFumoCaveMapId(int difficultyTier)
 	{
 		int 档次 = difficultyTier;
 		int result = 0;
@@ -2592,7 +2595,8 @@ public class NpcClass : IDisposable
 		return result;
 	}
 
-	private int 伏魔洞怪物ID(int difficultyTier)
+	// Nghiệp vụ: lấy mã NPC Phục Ma Động theo cấp độ.
+	private int GetFumoCaveMonsterId(int difficultyTier)
 	{
 		int 档次 = difficultyTier;
 		int result = 0;
@@ -2606,7 +2610,8 @@ public class NpcClass : IDisposable
 		return result;
 	}
 
-	private int 冰宫内城地图ID(int difficultyTier)
+	// Nghiệp vụ: lấy mã bản đồ nội thành Băng Cung theo cấp độ.
+	private int GetIcePalaceMapId(int difficultyTier)
 	{
 		int 档次 = difficultyTier;
 		int result = 0;
@@ -2620,7 +2625,8 @@ public class NpcClass : IDisposable
 		return result;
 	}
 
-	private int 冰宫内城怪物ID(int difficultyTier)
+	// Nghiệp vụ: lấy mã NPC nội thành Băng Cung theo cấp độ.
+	private int GetIcePalaceMonsterId(int difficultyTier)
 	{
 		int 档次 = difficultyTier;
 		int result = 0;
@@ -2763,7 +2769,7 @@ public class NpcClass : IDisposable
 				switch (xxjh_Map)
 				{
 				case 5201:
-					if (FLD_PID == 冰宫内城怪物ID(2))
+					if (FLD_PID == GetIcePalaceMonsterId(2))
 					{
 						World.冰宫内城副怪是否死亡++;
 					}
@@ -2776,7 +2782,7 @@ public class NpcClass : IDisposable
 					}
 					break;
 				case 21001:
-					if (FLD_PID == 伏魔洞怪物ID(2))
+					if (FLD_PID == GetFumoCaveMonsterId(2))
 					{
 						World.伏魔洞副怪是否死亡++;
 					}

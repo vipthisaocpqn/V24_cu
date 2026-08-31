@@ -1212,6 +1212,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed 22 private backing fields in `ItemSellClass` and `Itimesx`.
 - Preserved public item/DB properties, SQL mapping and item attribute semantics.
 
+# Batch 2026-08-31: GS instance map/NPC helper methods
+
+- Renamed six private Chinese helper methods in `NpcClass` to English and added Vietnamese business comments.
+- Preserved all private callers, public APIs, wrappers, map/NPC IDs and protocol behavior.
+
 # Batch 2026-08-31: LoginServer session model state
 
 - Renamed private session/account/connection backing state in `KillClass` and `playerS`.

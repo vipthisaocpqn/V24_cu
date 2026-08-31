@@ -7867,6 +7867,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Refactored 22 private backing identifiers in item sale and attribute models.
 - Residue/caller/type audit and paired GS/LoginServer builds passed; DB/protocol surfaces unchanged.
 
+## Batch 2026-08-31: GS instance map/NPC helper methods
+
+- Renamed six private instance map/NPC lookup methods with Vietnamese comments immediately above each method.
+- Caller mapping and paired builds passed; no public wrapper or protected surface changed.
+
 ## Batch 2026-08-31: LoginServer session model state
 
 - Refactored private session/account/connection state in `KillClass` and `playerS`.
