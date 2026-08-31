@@ -3403,6 +3403,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Giữ nguyên command Chinese, wrapper, dispose session và định tuyến server/world.
 - GS và LoginServer `Debug|x86` build pass.
 
+### 2026-08-31 - Login callback and duplicate-session normalization
+
+- Đổi biến session đăng nhập trùng ở GS thành `duplicateSession`.
+- Giữ nguyên chữ ký callback LoginServer, server ID, command, kick flow và wrapper.
+- GS và LoginServer `Debug|x86` build pass.
+
 ### 2026-08-31 - Login/logout routing normalization
 
 - Chuẩn hóa lookup active session ở LoginServer và target world ở GS cho callback login/hand-off.

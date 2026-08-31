@@ -550,6 +550,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Normalized LoginServer active-session lookup and GS target-world routing locals for login and hand-off callbacks.
 - Preserved command fields, server IDs, overloads, wrapper direction and session hand-off behavior; paired builds passed.
 
+# Batch 2026-08-31: login callback and duplicate-session locals
+
+- Renamed the GS duplicate-login session local to `duplicateSession`.
+- Preserved LoginServer callback signatures, server IDs, duplicate-login kick flow, command strings and wrappers; paired builds passed.
+
 # Batch 2026-08-31: LoginServer session-switch locals
 
 - Renamed local session/world references in `NotifyPlayerServerSwitch`, `CompletePlayerServerSwitch`, `ProcessDisposedQueue`, and `RegisterLoggedInPlayer`.

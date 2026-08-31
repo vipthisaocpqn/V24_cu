@@ -7214,6 +7214,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Normalize active-session and target-world references across LoginServer and GS callbacks.
 - Audit callers, overloads, server IDs, field indexes and hand-off behavior without changing protocol strings.
 
+## Batch 2026-08-31: login callback and duplicate-session locals
+
+- Normalize duplicate-login session naming in the GS callback path.
+- Audit LoginServer callback signature, callers, kick behavior and protocol strings.
+
 ## Batch 2026-08-31: LoginServer session-switch locals
 
 - Normalize local session, world-id, disposal-queue and registration names.

@@ -617,14 +617,14 @@ public class Connect
 	{
 		if (World.IDMayChu != serverId)
 		{
-			Players players = World.FindPlayerByUserId(userId);
-			if (players != null)
+			Players duplicateSession = World.FindPlayerByUserId(userId);
+			if (duplicateSession != null)
 			{
 				logo.账号登陆记录("账号--" + userId + ",name-" + userName + " 重复登陆T出");
-				players?.Logout("重复登陆");
-				players?.SendClientOperation(1);
-				players?.Client.Dispose();
-				players?.Dispose();
+				duplicateSession?.Logout("重复登陆");
+				duplicateSession?.SendClientOperation(1);
+				duplicateSession?.Client.Dispose();
+				duplicateSession?.Dispose();
 			}
 		}
 	}
