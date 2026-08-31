@@ -1212,6 +1212,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed 22 private backing fields in `ItemSellClass` and `Itimesx`.
 - Preserved public item/DB properties, SQL mapping and item attribute semantics.
 
+# Batch 2026-08-31: LoginServer session model state
+
+- Renamed private session/account/connection backing state in `KillClass` and `playerS`.
+- Preserved public English properties, Chinese compatibility wrappers and hand-off identifiers.
+
 # Batch 2026-08-31: GS drop API parameter normalization
 
 - Normalized abbreviated internal parameters in `DropClass` methods to English semantic names.

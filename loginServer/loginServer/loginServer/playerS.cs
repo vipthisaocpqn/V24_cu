@@ -47,19 +47,19 @@ namespace loginServer
 
 		private int serverSwitchState;
 
-		private string _UserIp;
+		private string userIpValue;
 
-		private string _ServerID;
+		private string serverIdValue;
 
-		private string _WorldID;
+		private string worldIdValue;
 
-		private string _goldTalisman;
+		private string goldTalismanState;
 
-		private string _profession;
+		private string professionState;
 
-		private int _conn;
+		private int connectionCountValue;
 
-		private bool _skillStuck;
+		private bool skillStuckState;
 
 		private Thread magicMonsterAttackThreadState;
 
@@ -255,9 +255,9 @@ namespace loginServer
 		// Nghiệp vụ: định danh world hiện tại trao đổi giữa LoginServer và GS.
 		public string CurrentWorldIdentifier { get => WorldID; set => WorldID = value; }
 		// Nghiệp vụ: trạng thái bùa vàng được đồng bộ trong phiên.
-		public string GoldTalisman { get => _goldTalisman; set => _goldTalisman = value; }
+		public string GoldTalisman { get => goldTalismanState; set => goldTalismanState = value; }
 		// Nghiệp vụ: nghề nghiệp nhân vật dùng khi chọn và chuyển server.
-		public string Profession { get => _profession; set => _profession = value; }
+		public string Profession { get => professionState; set => professionState = value; }
 		// Nghiệp vụ: trạng thái kết nối hiện tại của phiên người chơi.
 		public int ConnectionState { get => conn; set => conn = value; }
 		// Nghiệp vụ: lưu trạng thái luyện công offline của phiên.
@@ -265,11 +265,11 @@ namespace loginServer
 		// Nghiệp vụ: lưu cờ phiên đang chuyển line/server.
 		public int ServerSwitchingState { get => serverSwitchState; set => serverSwitchState = value; }
 		// Nghiệp vụ: lưu trạng thái bùa vàng của nhân vật.
-		public string GoldTalismanState { get => _goldTalisman; set => _goldTalisman = value; }
+		public string GoldTalismanState { get => goldTalismanState; set => goldTalismanState = value; }
 		// Nghiệp vụ: lưu nghề nghiệp dùng trong xác thực phiên.
-		public string CharacterProfession { get => _profession; set => _profession = value; }
+		public string CharacterProfession { get => professionState; set => professionState = value; }
 		// Nghiệp vụ: lưu cờ nhân vật bị kẹt thao tác kỹ năng.
-		public bool IsSkillStuck { get => _skillStuck; set => _skillStuck = value; }
+		public bool IsSkillStuck { get => skillStuckState; set => skillStuckState = value; }
 		// Nghiệp vụ: quản lý worker phép biến thể số một khi xử lý quái.
 		public Thread MagicMonsterAttackVariant1Thread { get => magicMonsterAttackVariant1ThreadState; set => magicMonsterAttackVariant1ThreadState = value; }
 		// Nghiệp vụ: quản lý callback phép biến thể số một khi xử lý quái.
@@ -330,11 +330,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _UserIp;
+				return userIpValue;
 			}
 			set
 			{
-				_UserIp = value;
+				userIpValue = value;
 			}
 		}
 
@@ -342,11 +342,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _ServerID;
+				return serverIdValue;
 			}
 			set
 			{
-				_ServerID = value;
+				serverIdValue = value;
 			}
 		}
 
@@ -354,11 +354,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _WorldID;
+				return worldIdValue;
 			}
 			set
 			{
-				_WorldID = value;
+				worldIdValue = value;
 			}
 		}
 
@@ -392,11 +392,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _conn;
+				return connectionCountValue;
 			}
 			set
 			{
-				_conn = value;
+				connectionCountValue = value;
 			}
 		}
 
@@ -791,7 +791,7 @@ namespace loginServer
 		}
 
 		// Theo dõi trạng thái khóa kỹ năng để điều phối thread chiến đấu tự động.
-		public bool SkillExecutionBlocked { get => _skillStuck; set => _skillStuck = value; }
+		public bool SkillExecutionBlocked { get => skillStuckState; set => skillStuckState = value; }
 
 		// Nghiệp vụ: lưu số thứ tự server nguồn trong quy trình chuyển line.
 		public int OriginalServerIndex { get => originalServerIndex; set => originalServerIndex = value; }

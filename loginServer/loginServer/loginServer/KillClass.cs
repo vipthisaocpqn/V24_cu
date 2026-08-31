@@ -15,21 +15,21 @@ namespace loginServer
 		// Nghiệp vụ: thời điểm hết hạn của phiên đang bị theo dõi.
 		public DateTime ExpirationTime { get => time; set => time = value; }
 
-		private string userId;
+		private string trackedUserIdValue;
 
-		private int _conn;
+		private int connectionAttemptCountValue;
 
-		private int _move;
+		private int movementAttemptCountValue;
 
 		public string UserId
 		{
 			get
 			{
-				return userId;
+				return trackedUserIdValue;
 			}
 			set
 			{
-				userId = value;
+				trackedUserIdValue = value;
 			}
 		}
 
@@ -37,11 +37,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _conn;
+				return connectionAttemptCountValue;
 			}
 			set
 			{
-				_conn = value;
+				connectionAttemptCountValue = value;
 			}
 		}
 
@@ -49,11 +49,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _move;
+				return movementAttemptCountValue;
 			}
 			set
 			{
-				_move = value;
+				movementAttemptCountValue = value;
 			}
 		}
 

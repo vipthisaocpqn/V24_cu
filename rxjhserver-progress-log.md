@@ -3391,6 +3391,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Giữ nguyên public item/DB properties và semantics thuộc tính vật phẩm.
 - Audit và build GS/LoginServer `Debug|x86` thành công.
 
+## Batch 2026-08-31: LoginServer session model state
+
+- Chuẩn hóa private session/account/connection state trong `KillClass` và `playerS`.
+- Giữ nguyên public property, Chinese compatibility wrapper và hand-off identifiers.
+- Audit và build GS/LoginServer thành công.
+
 ## Batch 2026-08-31: GS NPC death-reward locals
 
 - Chuẩn hóa tên tham số/biến trung gian trong luồng quest drop, death và reward.
