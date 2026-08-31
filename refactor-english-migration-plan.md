@@ -7174,6 +7174,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Normalize local names in `HandleVersionVerification`.
 - Preserve the fixed response payload and send behavior exactly.
 
+## Batch 2026-08-31: LoginServer message-packet locals
+
+- Normalize local buffers in `SetMsg`.
+- Preserve header, offsets, lengths and caller behavior exactly.
+
 ## Batch 2026-08-31: LoginServer registry lookup/disconnect locals
 
 - Normalize local state in player lookup, kick, online-count and server disconnect flows.

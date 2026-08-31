@@ -73,14 +73,14 @@ namespace loginServer
 		// Nghiệp vụ: đóng gói thông báo phản hồi theo định dạng client LoginServer.
 		public byte[] SetMsg(string msg)
 		{
-			byte[] array = Converter.hexStringToByte("0180040017000300");
-			byte[] bytes = Encoding.Default.GetBytes(msg);
-			byte[] array2 = new byte[array.Length + bytes.Length + 1];
-			Buffer.BlockCopy(array, 0, array2, 0, array.Length);
-			Buffer.BlockCopy(bytes, 0, array2, 8, bytes.Length);
-			Buffer.BlockCopy(BitConverter.GetBytes(bytes.Length + 1), 0, array2, 2, 2);
-			Buffer.BlockCopy(BitConverter.GetBytes(bytes.Length), 0, array2, 6, 2);
-			return array2;
+			byte[] messageHeader = Converter.hexStringToByte("0180040017000300");
+			byte[] messageBytes = Encoding.Default.GetBytes(msg);
+			byte[] messagePacket = new byte[messageHeader.Length + messageBytes.Length + 1];
+			Buffer.BlockCopy(messageHeader, 0, messagePacket, 0, messageHeader.Length);
+			Buffer.BlockCopy(messageBytes, 0, messagePacket, 8, messageBytes.Length);
+			Buffer.BlockCopy(BitConverter.GetBytes(messageBytes.Length + 1), 0, messagePacket, 2, 2);
+			Buffer.BlockCopy(BitConverter.GetBytes(messageBytes.Length), 0, messagePacket, 6, 2);
+			return messagePacket;
 		}
 
 		// Nghiệp vụ: tiếp nhận và xử lý thông tin xác thực tài khoản.

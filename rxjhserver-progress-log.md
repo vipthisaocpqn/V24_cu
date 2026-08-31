@@ -3399,6 +3399,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 2026-08-31: renamed LoginServer `HandleServerListRequest` locals to English role names; opcode 23, offsets, lengths, ordering and wrapper behavior unchanged, paired GS/LS Debug|x86 builds passed.
 2026-08-31: renamed LoginServer `HandleServerSelection` local buffers/state to English role names; selection packet offsets, lengths, messages and hand-off fields unchanged, paired GS/LS Debug|x86 builds passed.
 2026-08-31: renamed LoginServer `HandleVersionVerification` locals to English role names; fixed response hex payload and send behavior unchanged, paired GS/LS Debug|x86 builds passed.
+2026-08-31: renamed LoginServer `SetMsg` packet locals to English role names; header, offsets, lengths and callers unchanged, paired GS/LS Debug|x86 builds passed.
 2026-08-31: renamed LoginServer registry lookup/kick/online-count/disconnect locals to English business names; public APIs and session/server identity behavior unchanged, paired GS/LS Debug|x86 builds passed.
 
 # 2026-08-31 - GS counter-skill callers
