@@ -3403,6 +3403,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Giữ nguyên command Chinese, wrapper, dispose session và định tuyến server/world.
 - GS và LoginServer `Debug|x86` build pass.
 
+### 2026-08-31 - GS broadcast recipient normalization
+
+- Chuẩn hóa biến người nhận trong luồng broadcast và global announcement của GS.
+- Giữ nguyên nội dung thông báo, type ID, wrapper Chinese và routing caller.
+- GS và LoginServer `Debug|x86` build pass.
+
 ### 2026-08-31 - Login callback and duplicate-session normalization
 
 - Đổi biến session đăng nhập trùng ở GS thành `duplicateSession`.

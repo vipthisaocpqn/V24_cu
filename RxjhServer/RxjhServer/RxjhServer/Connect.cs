@@ -688,9 +688,9 @@ public class Connect
 		string name = characterName; string message = noticeText; string lineId = serverLineId;
 		try
 		{
-			foreach (Players value in World.allConnectedChars.Values)
+			foreach (Players connectedPlayer in World.allConnectedChars.Values)
 			{
-				value?.SendSystemMessage(message, 21, name + "「" + lineId + "线」");
+				connectedPlayer?.SendSystemMessage(message, 21, name + "「" + lineId + "线」");
 			}
 		}
 		catch (Exception ex)
@@ -821,16 +821,16 @@ public class Connect
 		string message = noticeText;
 		try
 		{
-			foreach (Players value in World.allConnectedChars.Values)
+			foreach (Players connectedPlayer in World.allConnectedChars.Values)
 			{
-				if (!value.Client.IsOfflineTraining && value != null)
+				if (!connectedPlayer.Client.IsOfflineTraining && connectedPlayer != null)
 				{
 					switch (announcementId)
 					{
-					case 0: value.SendSystemAnnouncement(message); break;
-					case 1: value.SendBannerAnnouncement(message); break;
-					case 2: value.SendSystemMessage(message, 10, "系统提示"); break;
-					case 3: value.SendSystemMessage(message, 6, "公告"); break;
+					case 0: connectedPlayer.SendSystemAnnouncement(message); break;
+					case 1: connectedPlayer.SendBannerAnnouncement(message); break;
+					case 2: connectedPlayer.SendSystemMessage(message, 10, "系统提示"); break;
+					case 3: connectedPlayer.SendSystemMessage(message, 6, "公告"); break;
 					}
 				}
 			}

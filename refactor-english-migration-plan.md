@@ -7219,6 +7219,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Normalize duplicate-login session naming in the GS callback path.
 - Audit LoginServer callback signature, callers, kick behavior and protocol strings.
 
+## Batch 2026-08-31: GS broadcast recipient locals
+
+- Normalize recipient references in broadcast/announcement methods.
+- Audit notice payload text, type IDs, wrappers and callers without changing protocol commands.
+
 ## Batch 2026-08-31: LoginServer session-switch locals
 
 - Normalize local session, world-id, disposal-queue and registration names.

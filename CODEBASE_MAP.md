@@ -555,6 +555,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed the GS duplicate-login session local to `duplicateSession`.
 - Preserved LoginServer callback signatures, server IDs, duplicate-login kick flow, command strings and wrappers; paired builds passed.
 
+# Batch 2026-08-31: GS broadcast recipient locals
+
+- Normalized connected-player locals in GS broadcast and global-announcement paths.
+- Preserved notice text, announcement type IDs, Chinese compatibility wrappers and caller routing; paired builds passed.
+
 # Batch 2026-08-31: LoginServer session-switch locals
 
 - Renamed local session/world references in `NotifyPlayerServerSwitch`, `CompletePlayerServerSwitch`, `ProcessDisposedQueue`, and `RegisterLoggedInPlayer`.
