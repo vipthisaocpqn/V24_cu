@@ -1094,35 +1094,52 @@ public class PlayersBes : 气功属性
 	private double _FLD_装备_追加_升天一飞花点翠 { get => _FLD_Equipment_AdditionalAscension1_FlyingFlower; set => _FLD_Equipment_AdditionalAscension1_FlyingFlower = value; }
 	private double _FLD_装备_追加_升天一行风弄舞 { get => _FLD_Equipment_AdditionalAscension1_WindDance; set => _FLD_Equipment_AdditionalAscension1_WindDance = value; }
 
-	private double _FLD_装备_追加_升天二穷途末路;
+	private double _FLD_Equipment_AdditionalAscension2_EndlessRoad;
 
-	private double _FLD_装备_追加_升天三火龙之火;
+	private double _FLD_Equipment_AdditionalAscension3_FireDragon;
 
-	private double _FLD_装备_追加_升天二天地同寿;
+	private double _FLD_Equipment_AdditionalAscension2_HeavenEarthLongevity;
 
-	private double _FLD_装备_追加_升天一护身罡气;
+	private double _FLD_Equipment_AdditionalAscension1_ProtectiveAura;
 
-	private double _FLD_装备_追加_升天二以退为进;
+	private double _FLD_Equipment_AdditionalAscension2_RetreatAdvance;
 
-	private double _FLD_装备_追加_升天二千钧压驼;
+	private double _FLD_Equipment_AdditionalAscension2_ThousandJinPressure;
 
-	private double _FLD_装备_追加_升天二顺水推舟;
+	private double _FLD_Equipment_AdditionalAscension2_GoWithFlow;
 
-	private double _FLD_装备_追加_升天二三潭映月;
+	private double _FLD_Equipment_AdditionalAscension2_ThreePoolsMoon;
 
-	private double _FLD_装备_追加_升天二天魔护体;
+	private double _FLD_Equipment_AdditionalAscension2_DemonGuard;
 
-	private double _FLD_装备_追加_升天二万物回春;
+	private double _FLD_Equipment_AdditionalAscension2_RestoreAll;
 
-	private double _FLD_装备_追加_升天一护身气甲;
+	private double _FLD_Equipment_AdditionalAscension1_QiArmor;
 
-	private double _FLD_装备_追加_升天三火凤临朝;
+	private double _FLD_Equipment_AdditionalAscension3_Phoenix;
 
-	private double _FLD_装备_追加_升天三天外三矢;
+	private double _FLD_Equipment_AdditionalAscension3_ThreeArrows;
 
-	private double _FLD_装备_追加_升天三无情打击;
+	private double _FLD_Equipment_AdditionalAscension3_RuthlessStrike;
 
-	private double _FLD_装备_追加_升天三明镜止水;
+	private double _FLD_Equipment_AdditionalAscension3_MirrorStillWater;
+
+	// wrapper tương thích nội bộ cho backing skill legacy; English fields là canonical.
+	private double _FLD_装备_追加_升天二穷途末路 { get => _FLD_Equipment_AdditionalAscension2_EndlessRoad; set => _FLD_Equipment_AdditionalAscension2_EndlessRoad = value; }
+	private double _FLD_装备_追加_升天三火龙之火 { get => _FLD_Equipment_AdditionalAscension3_FireDragon; set => _FLD_Equipment_AdditionalAscension3_FireDragon = value; }
+	private double _FLD_装备_追加_升天二天地同寿 { get => _FLD_Equipment_AdditionalAscension2_HeavenEarthLongevity; set => _FLD_Equipment_AdditionalAscension2_HeavenEarthLongevity = value; }
+	private double _FLD_装备_追加_升天一护身罡气 { get => _FLD_Equipment_AdditionalAscension1_ProtectiveAura; set => _FLD_Equipment_AdditionalAscension1_ProtectiveAura = value; }
+	private double _FLD_装备_追加_升天二以退为进 { get => _FLD_Equipment_AdditionalAscension2_RetreatAdvance; set => _FLD_Equipment_AdditionalAscension2_RetreatAdvance = value; }
+	private double _FLD_装备_追加_升天二千钧压驼 { get => _FLD_Equipment_AdditionalAscension2_ThousandJinPressure; set => _FLD_Equipment_AdditionalAscension2_ThousandJinPressure = value; }
+	private double _FLD_装备_追加_升天二顺水推舟 { get => _FLD_Equipment_AdditionalAscension2_GoWithFlow; set => _FLD_Equipment_AdditionalAscension2_GoWithFlow = value; }
+	private double _FLD_装备_追加_升天二三潭映月 { get => _FLD_Equipment_AdditionalAscension2_ThreePoolsMoon; set => _FLD_Equipment_AdditionalAscension2_ThreePoolsMoon = value; }
+	private double _FLD_装备_追加_升天二天魔护体 { get => _FLD_Equipment_AdditionalAscension2_DemonGuard; set => _FLD_Equipment_AdditionalAscension2_DemonGuard = value; }
+	private double _FLD_装备_追加_升天二万物回春 { get => _FLD_Equipment_AdditionalAscension2_RestoreAll; set => _FLD_Equipment_AdditionalAscension2_RestoreAll = value; }
+	private double _FLD_装备_追加_升天一护身气甲 { get => _FLD_Equipment_AdditionalAscension1_QiArmor; set => _FLD_Equipment_AdditionalAscension1_QiArmor = value; }
+	private double _FLD_装备_追加_升天三火凤临朝 { get => _FLD_Equipment_AdditionalAscension3_Phoenix; set => _FLD_Equipment_AdditionalAscension3_Phoenix = value; }
+	private double _FLD_装备_追加_升天三天外三矢 { get => _FLD_Equipment_AdditionalAscension3_ThreeArrows; set => _FLD_Equipment_AdditionalAscension3_ThreeArrows = value; }
+	private double _FLD_装备_追加_升天三无情打击 { get => _FLD_Equipment_AdditionalAscension3_RuthlessStrike; set => _FLD_Equipment_AdditionalAscension3_RuthlessStrike = value; }
+	private double _FLD_装备_追加_升天三明镜止水 { get => _FLD_Equipment_AdditionalAscension3_MirrorStillWater; set => _FLD_Equipment_AdditionalAscension3_MirrorStillWater = value; }
 
 	private double _FLD_装备_追加_升天三子夜秋歌;
 

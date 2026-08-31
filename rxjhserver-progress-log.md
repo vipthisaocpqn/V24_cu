@@ -3427,6 +3427,8 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 
 2026-08-31: added fifteen English canonical GS ascension skill backing fields with one-way Chinese compatibility accessors; skill values and types preserved; paired builds passed.
 
+2026-08-31: added fifteen English canonical tiered ascension skill backing fields with Chinese compatibility accessors; duplicate/residue audit and paired builds passed.
+
 2026-08-31: added fifteen English canonical HP/MP/experience backing fields with private Chinese compatibility accessors; GS and LoginServer Debug|x86 builds passed.
 
 ## Batch 2026-08-31: LoginServer socket/session state

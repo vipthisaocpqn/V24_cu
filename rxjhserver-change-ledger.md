@@ -3841,5 +3841,7 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 
 2026-08-31: added fifteen English canonical ascension skill backing fields with legacy accessors; preserved skill values, types and behavior; paired builds passed.
 
+2026-08-31: added fifteen English canonical tiered ascension skill backing fields with legacy accessors; values, types and behavior preserved; paired builds passed.
+
 2026-08-31: added fifteen English canonical HP/MP/experience backing fields and one-way private Chinese compatibility accessors; public contracts and behavior preserved; paired builds passed.
 2026-08-31: normalized GS DropClass internal method parameters; preserved overloads, wrappers, FLD mapping and drop behavior; paired build passed.
