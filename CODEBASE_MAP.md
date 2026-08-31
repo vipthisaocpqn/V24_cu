@@ -530,6 +530,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Normalized region status, random seed, IPv4 segment, node address index and duplicate-session references.
 - Preserved Chinese configuration keys, SQL, node packet offsets, recheck behavior and kick routing; paired builds passed.
 
+# Batch 2026-08-31: GS LoginServer dispatch context
+
+- Renamed the dispatch log/context local from `@string` to `commandText`.
+- Preserved command strings, payload field array, opcode/length framing and all English handlers/wrappers; paired builds passed.
+
 # Batch 2026-08-31: LoginServer session-switch locals
 
 - Renamed local session/world references in `NotifyPlayerServerSwitch`, `CompletePlayerServerSwitch`, `ProcessDisposedQueue`, and `RegisterLoggedInPlayer`.

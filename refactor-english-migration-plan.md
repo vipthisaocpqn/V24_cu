@@ -7194,6 +7194,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Normalize configuration parsing and duplicate-session local names.
 - Audit Chinese config keys, SQL/query surfaces, node buffer offsets and recheck/kick behavior.
 
+## Batch 2026-08-31: GS LoginServer dispatch context
+
+- Normalize only the non-payload dispatch text local.
+- Keep payload field arrays and protocol command/framing surfaces unchanged.
+
 ## Batch 2026-08-31: LoginServer session-switch locals
 
 - Normalize local session, world-id, disposal-queue and registration names.

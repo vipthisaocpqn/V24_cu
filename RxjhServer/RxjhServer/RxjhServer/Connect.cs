@@ -337,10 +337,10 @@ public class Connect
 	// Phân phối payload đã tách tới handler nghiệp vụ tương ứng của GS.
 	public void DispatchReceivedData(byte[] data, int length)
 	{
-		string @string = Encoding.Default.GetString(data);
+		string commandText = Encoding.Default.GetString(data);
 		try
 		{
-			string[] array = @string.Split('|');
+			string[] array = commandText.Split('|');
 			switch (array[0])
 			{
 			case "查人物":
@@ -415,7 +415,7 @@ public class Connect
 				ApplyServerSwitchConfiguration(array[1], array[2]);
 				break;
 			case "用户换线登陆":
-				Form1.WriteLine(1, "收到LS：" + @string);
+						Form1.WriteLine(1, "收到LS：" + commandText);
 				HandleUserServerSwitchLogin(int.Parse(array[4]), array[1], array[2], array[3], array[7], array[8], array[9], array[10], array[11], array[12], array[13], array[6], array[14]);
 				break;
 			case "用户踢出":
@@ -565,7 +565,7 @@ public class Connect
 		}
 		catch (Exception ex)
 		{
-			Form1.WriteLine(1, "验证服务器接收出错：" + @string + ex.Message);
+			Form1.WriteLine(1, "验证服务器接收出错：" + commandText + ex.Message);
 		}
 	}
 

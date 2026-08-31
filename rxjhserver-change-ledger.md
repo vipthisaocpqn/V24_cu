@@ -3654,4 +3654,5 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: migrated LoginServer registry lookup/kick/online-count/disconnect locals to English business names; APIs, wrappers and session/server identity behavior unchanged, paired builds passed.
 2026-08-31: migrated LoginServer queued-login whitelist/duplicate-account locals; multi-login rules, kick behavior, SQL/account state and wire command unchanged, paired builds passed.
 2026-08-31: migrated LoginServer configuration, IPv4, node-buffer and duplicate-session locals; Chinese config keys, SQL, packet offsets, recheck behavior and kick routing unchanged, paired builds passed.
+2026-08-31: migrated GS `DispatchReceivedData` logging/context local to `commandText`; payload fields, protocol commands, framing, handler mapping and wrappers unchanged, paired builds passed.
 2026-08-31: migrated LoginServer session-switch, disposal-queue and logged-in registration locals; canonical APIs, Chinese compatibility wrappers, return codes, queue limit, session/account tables and hand-off behavior unchanged, paired builds passed.

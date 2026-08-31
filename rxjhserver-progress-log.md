@@ -3391,6 +3391,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Đối chiếu giữ nguyên key cấu hình Chinese, SQL, offset node packet, hành vi recheck và kick.
 - GS và LoginServer `Debug|x86` đều build pass; chỉ còn các cảnh báo CS0219 đã biết ở `Player.cs`.
 
+### 2026-08-31 - GS dispatch context normalization
+
+- Đổi biến ngữ cảnh log của `DispatchReceivedData` sang `commandText`.
+- Không đổi mảng field payload, command string, opcode/length hoặc handler mapping.
+- Build GS và LoginServer `Debug|x86` pass.
+
 ### 2026-08-31 - LoginServer session-switch local normalization
 
 - Chuẩn hóa biến nội bộ trong `NotifyPlayerServerSwitch`, `CompletePlayerServerSwitch`, `ProcessDisposedQueue` và `RegisterLoggedInPlayer`.
