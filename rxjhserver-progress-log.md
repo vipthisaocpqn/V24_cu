@@ -3397,6 +3397,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Giữ nguyên public property, Chinese compatibility wrapper và hand-off identifiers.
 - Audit và build GS/LoginServer thành công.
 
+## Batch 2026-08-31: LoginServer World configuration/session backing state
+
+- Chuẩn hóa 25 private backing identifiers trong `World.cs`.
+- Giữ nguyên config keys, public properties, defaults, routing session và protocol values.
+- Audit residue/caller/type và build GS/LoginServer `Debug|x86` thành công.
+
 ## Batch 2026-08-31: GS NPC death-reward locals
 
 - Chuẩn hóa tên tham số/biến trung gian trong luồng quest drop, death và reward.

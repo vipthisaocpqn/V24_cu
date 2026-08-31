@@ -24,13 +24,13 @@ namespace loginServer
 		public static Queue Connect = Queue.Synchronized(new Queue());
 
 		// Nghiệp vụ: lưu hàng đợi thông báo shout cần phát qua LoginServer.
-		private static Queue _lionRoarQueue = Queue.Synchronized(new Queue());
+		private static Queue LionRoarQueueValue = Queue.Synchronized(new Queue());
 
 		// Nghiệp vụ: sinh mã tuần tự cho thông báo shout.
-		private static int _lionRoarId = 0;
+		private static int LionRoarIdValue = 0;
 
 		// Nghiệp vụ: giới hạn số thông báo shout được xử lý trong hàng đợi.
-		private static int _lionRoarMaxCount = 100;
+		private static int LionRoarMaxCountValue = 100;
 
 		public static Dictionary<string, DbClass> Db = new Dictionary<string, DbClass>();
 
@@ -51,74 +51,74 @@ namespace loginServer
 		public static Dictionary<string, RunMoreClass> RunMoreClass = new Dictionary<string, RunMoreClass>();
 
 		// Nghiệp vụ: lưu cổng gateway tiếp nhận kết nối điều phối.
-		private static int _gatewayPort = 50200;
+		private static int GatewayPortValue = 50200;
 
 		// Nghiệp vụ: lưu cổng xác thực tài khoản của LoginServer.
-		private static int _accountValidationPort = 55970;
+		private static int AccountValidationPortValue = 55970;
 
 		public static int AtPort = 55980;
 
 		// Nghiệp vụ: lưu cổng LoginServer chính nhận kết nối game client.
-		private static int _gameLoginPort = 1300;
+		private static int GameLoginPortValue = 1300;
 
 		// Nghiệp vụ: lưu cổng LoginServer phụ dùng khi chuyển tuyến kết nối.
-		private static int _secondaryGameLoginPort = 1300;
+		private static int SecondaryGameLoginPortValue = 1300;
 
 		// Nghiệp vụ: giới hạn số kết nối đồng thời tới cổng đăng nhập.
-		private static int _gameLoginMaxConnections = 100;
+		private static int GameLoginMaxConnectionsValue = 100;
 
 		// Nghiệp vụ: thời gian tối đa giữ kết nối đăng nhập.
-		private static int _gameLoginMaxConnectionTime = 1000;
+		private static int GameLoginMaxConnectionTimeValue = 1000;
 
 		// Nghiệp vụ: lưu mã khu vực dùng để định tuyến danh sách server.
-		private static string _regionId = "";
+		private static string RegionIdValue = "";
 
 		// Nghiệp vụ: lưu trạng thái bật tắt chặn IP của LoginServer.
-		private static int _ipBlockMode = 0;
+		private static int IpBlockModeValue = 0;
 
 		public static int ver = 1;
 
 		// Nghiệp vụ: bật cơ chế chuyển line thực tế cho phiên người chơi.
-		private static int _realLineSwitchEnabled = 0;
+		private static int RealLineSwitchEnabledValue = 0;
 
 		// Nghiệp vụ: lưu danh sách khu vực bị hạn chế đăng nhập.
-		private static string _bannedRegion = "";
+		private static string BannedRegionValue = "";
 
 		// Nghiệp vụ: lưu các dải IP bị hạn chế đăng nhập.
-		private static string _bannedIpRange = "";
+		private static string BannedIpRangeValue = "";
 
 		// Nghiệp vụ: địa chỉ website đăng ký tài khoản hiển thị cho người chơi.
-		private static string _registrationWebsite = "http://rxjh.xwwl.net";
+		private static string RegistrationWebsiteValue = "http://rxjh.xwwl.net";
 
 		// Nghiệp vụ: lưu trạng thái hoạt động của từng line theo khu vực.
-		private static int[] _regionLineStates = new int[20];
+		private static int[] RegionLineStatesValue = new int[20];
 
 		// Nghiệp vụ: lưu danh sách khu vực được miễn hạn chế.
-		private static string _unblockedRegion = "";
+		private static string UnblockedRegionValue = "";
 
 		// Nghiệp vụ: khoảng thời gian tự động thử lại kết nối tới GS.
-		private static int _connectionRetryMilliseconds = 10000;
+		private static int ConnectionRetryMillisecondsValue = 10000;
 
 		// Nghiệp vụ: trạng thái listener socket chính của LoginServer.
-		private static bool _primarySocketEnabled = false;
+		private static bool PrimarySocketEnabledValue = false;
 
 		// Nghiệp vụ: chính sách ngắt phiên khi kết nối không hợp lệ.
-		private static bool _disconnectOnInvalidSession = true;
+		private static bool DisconnectOnInvalidSessionValue = true;
 
 		// Nghiệp vụ: xác định có thêm kết nối vào danh sách lọc hay không.
-		private static bool _addToFilterList = true;
+		private static bool AddToFilterListValue = true;
 
 		// Nghiệp vụ: xác định có đóng socket khi phát hiện lỗi hay không.
-		private static bool _closeSocketOnError = true;
+		private static bool CloseSocketOnErrorValue = true;
 
 		// Nghiệp vụ: bật kiểm tra nhiều phiên đăng nhập cùng tài khoản.
-		private static int _autoMultiLoginCheck = 0;
+		private static int AutoMultiLoginCheckValue = 0;
 
 		// Nghiệp vụ: chọn cách xử lý khi phát hiện multi-login.
-		private static int _multiLoginAction = 0;
+		private static int MultiLoginActionValue = 0;
 
 		// Nghiệp vụ: giới hạn số phiên được phép đăng nhập đồng thời.
-		private static int _multiLoginLimit = 0;
+		private static int MultiLoginLimitValue = 0;
 
 		// Nghiệp vụ: bật kiểm tra lại các phiên multi-login.
 		private static int _recheckMultiLoginEnabled = 0;
@@ -230,80 +230,80 @@ namespace loginServer
 		public static int 狮子吼最大数 { get => LionRoarMaxCount; set => LionRoarMaxCount = value; }
 
 		// Nghiệp vụ: hàng đợi và mã định danh thông báo server shout.
-		public static Queue LionRoarQueue { get => _lionRoarQueue; set => _lionRoarQueue = value; }
-		public static int LionRoarId { get => _lionRoarId; set => _lionRoarId = value; }
+		public static Queue LionRoarQueue { get => LionRoarQueueValue; set => LionRoarQueueValue = value; }
+		public static int LionRoarId { get => LionRoarIdValue; set => LionRoarIdValue = value; }
 		// Nghiệp vụ: số lượng shout tối đa được phép trong phiên.
-		public static int LionRoarMaxCount { get => _lionRoarMaxCount; set => _lionRoarMaxCount = value; }
+		public static int LionRoarMaxCount { get => LionRoarMaxCountValue; set => LionRoarMaxCountValue = value; }
 		// Nghiệp vụ: trạng thái và thông tin tuyến LoginServer.
-		public static string RegionLineId { get => _regionId; set => _regionId = value; }
-		public static int IpBlockMode { get => _ipBlockMode; set => _ipBlockMode = value; }
-		public static string RegionBlockList { get => _bannedRegion; set => _bannedRegion = value; }
-		public static string IpBlockRange { get => _bannedIpRange; set => _bannedIpRange = value; }
-		public static string UnblockedRegionList { get => _unblockedRegion; set => _unblockedRegion = value; }
-		public static int[] RegionLineStates { get => _regionLineStates; set => _regionLineStates = value; }
-		public static int ConnectionRetryMilliseconds { get => _connectionRetryMilliseconds; set => _connectionRetryMilliseconds = value; }
+		public static string RegionLineId { get => RegionIdValue; set => RegionIdValue = value; }
+		public static int IpBlockMode { get => IpBlockModeValue; set => IpBlockModeValue = value; }
+		public static string RegionBlockList { get => BannedRegionValue; set => BannedRegionValue = value; }
+		public static string IpBlockRange { get => BannedIpRangeValue; set => BannedIpRangeValue = value; }
+		public static string UnblockedRegionList { get => UnblockedRegionValue; set => UnblockedRegionValue = value; }
+		public static int[] RegionLineStates { get => RegionLineStatesValue; set => RegionLineStatesValue = value; }
+		public static int ConnectionRetryMilliseconds { get => ConnectionRetryMillisecondsValue; set => ConnectionRetryMillisecondsValue = value; }
 		// Nghiệp vụ: bật tắt các kênh socket và chính sách ngắt kết nối.
-		public static bool PrimarySocketEnabled { get => _primarySocketEnabled; set => _primarySocketEnabled = value; }
-		public static bool DisconnectOnInvalidSession { get => _disconnectOnInvalidSession; set => _disconnectOnInvalidSession = value; }
-		public static bool AddToFilterList { get => _addToFilterList; set => _addToFilterList = value; }
-		public static bool CloseSocketOnError { get => _closeSocketOnError; set => _closeSocketOnError = value; }
+		public static bool PrimarySocketEnabled { get => PrimarySocketEnabledValue; set => PrimarySocketEnabledValue = value; }
+		public static bool DisconnectOnInvalidSession { get => DisconnectOnInvalidSessionValue; set => DisconnectOnInvalidSessionValue = value; }
+		public static bool AddToFilterList { get => AddToFilterListValue; set => AddToFilterListValue = value; }
+		public static bool CloseSocketOnError { get => CloseSocketOnErrorValue; set => CloseSocketOnErrorValue = value; }
 		// Nghiệp vụ: cấu hình kiểm tra và xử lý multi-login.
-		public static int AutoMultiLoginCheck { get => _autoMultiLoginCheck; set => _autoMultiLoginCheck = value; }
-		public static int MultiLoginOperation { get => _multiLoginAction; set => _multiLoginAction = value; }
-		public static int MultiLoginLimit { get => _multiLoginLimit; set => _multiLoginLimit = value; }
+		public static int AutoMultiLoginCheck { get => AutoMultiLoginCheckValue; set => AutoMultiLoginCheckValue = value; }
+		public static int MultiLoginOperation { get => MultiLoginActionValue; set => MultiLoginActionValue = value; }
+		public static int MultiLoginLimit { get => MultiLoginLimitValue; set => MultiLoginLimitValue = value; }
 		public static int RecheckMultiLoginOperation { get => _recheckMultiLoginAction; set => _recheckMultiLoginAction = value; }
 		public static int RecheckMultiLoginLimit { get => _recheckMultiLoginLimit; set => _recheckMultiLoginLimit = value; }
 
 		// Nghiệp vụ: cổng gateway tiếp nhận kết nối điều phối.
-		public static int GatewayPort { get => _gatewayPort; set => _gatewayPort = value; }
+		public static int GatewayPort { get => GatewayPortValue; set => GatewayPortValue = value; }
 		// Nghiệp vụ: cổng xác thực tài khoản của LoginServer.
-		public static int AccountValidationPort { get => _accountValidationPort; set => _accountValidationPort = value; }
+		public static int AccountValidationPort { get => AccountValidationPortValue; set => AccountValidationPortValue = value; }
 		// Nghiệp vụ: cổng kết nối máy chủ AT.
 		public static int AtServerPort { get => AtPort; set => AtPort = value; }
 		// Nghiệp vụ: cổng đăng nhập game server chính.
-		public static int GameLoginPort { get => _gameLoginPort; set => _gameLoginPort = value; }
+		public static int GameLoginPort { get => GameLoginPortValue; set => GameLoginPortValue = value; }
 		// Nghiệp vụ: cổng đăng nhập game server phụ.
-		public static int SecondaryGameLoginPort { get => _secondaryGameLoginPort; set => _secondaryGameLoginPort = value; }
+		public static int SecondaryGameLoginPort { get => SecondaryGameLoginPortValue; set => SecondaryGameLoginPortValue = value; }
 		// Nghiệp vụ: giới hạn số thông báo kiểu hét được phát trong hệ thống.
-		public static int LionRoarLimit { get => _lionRoarMaxCount; set => _lionRoarMaxCount = value; }
+		public static int LionRoarLimit { get => LionRoarMaxCountValue; set => LionRoarMaxCountValue = value; }
 		// Nghiệp vụ: phiên bản cấu hình/protocol của LoginServer.
 		public static int ConfigurationVersion { get => ver; set => ver = value; }
 		// Nghiệp vụ: giới hạn số kết nối đồng thời tới cổng đăng nhập.
-		public static int GameLoginMaxConnections { get => _gameLoginMaxConnections; set => _gameLoginMaxConnections = value; }
+		public static int GameLoginMaxConnections { get => GameLoginMaxConnectionsValue; set => GameLoginMaxConnectionsValue = value; }
 		// Nghiệp vụ: thời gian tối đa duy trì kết nối đăng nhập.
-		public static int GameLoginMaxConnectionTime { get => _gameLoginMaxConnectionTime; set => _gameLoginMaxConnectionTime = value; }
+		public static int GameLoginMaxConnectionTime { get => GameLoginMaxConnectionTimeValue; set => GameLoginMaxConnectionTimeValue = value; }
 		// Nghiệp vụ: mã khu vực dùng để chọn danh sách server.
-		public static string RegionId { get => _regionId; set => _regionId = value; }
+		public static string RegionId { get => RegionIdValue; set => RegionIdValue = value; }
 		// Nghiệp vụ: bật hoặc tắt kiểm tra IP bị cấm.
-		public static int IpBanEnabled { get => _ipBlockMode; set => _ipBlockMode = value; }
+		public static int IpBanEnabled { get => IpBlockModeValue; set => IpBlockModeValue = value; }
 		// Nghiệp vụ: bật hoặc tắt chuyển line thực tế.
-		public static int RealLineSwitchEnabled { get => _realLineSwitchEnabled; set => _realLineSwitchEnabled = value; }
+		public static int RealLineSwitchEnabled { get => RealLineSwitchEnabledValue; set => RealLineSwitchEnabledValue = value; }
 		// Nghiệp vụ: bật hoặc tắt node server trong LoginServer.
 		public static int NodeEnabled { get => _nodeEnabled; set => _nodeEnabled = value; }
 		// Nghiệp vụ: thao tác xử lý khi phát hiện đăng nhập nhiều tài khoản.
-		public static int MultiLoginAction { get => _multiLoginAction; set => _multiLoginAction = value; }
+		public static int MultiLoginAction { get => MultiLoginActionValue; set => MultiLoginActionValue = value; }
 		// Nghiệp vụ: danh sách khu vực bị hạn chế đăng nhập.
-		public static string BannedRegion { get => _bannedRegion; set => _bannedRegion = value; }
+		public static string BannedRegion { get => BannedRegionValue; set => BannedRegionValue = value; }
 		// Nghiệp vụ: danh sách dải IP bị hạn chế đăng nhập.
-		public static string BannedIpRange { get => _bannedIpRange; set => _bannedIpRange = value; }
+		public static string BannedIpRange { get => BannedIpRangeValue; set => BannedIpRangeValue = value; }
 		// Nghiệp vụ: địa chỉ website đăng ký tài khoản.
-		public static string RegistrationWebsite { get => _registrationWebsite; set => _registrationWebsite = value; }
+		public static string RegistrationWebsite { get => RegistrationWebsiteValue; set => RegistrationWebsiteValue = value; }
 		// Nghiệp vụ: địa chỉ IP mặc định của game server.
 		public static string GameServerIp { get => _gameServerIp; set => _gameServerIp = value; }
 		// Nghiệp vụ: khoảng thời gian tự động kết nối lại server.
-		public static int ConnectionInterval { get => _connectionRetryMilliseconds; set => _connectionRetryMilliseconds = value; }
+		public static int ConnectionInterval { get => ConnectionRetryMillisecondsValue; set => ConnectionRetryMillisecondsValue = value; }
 		// Nghiệp vụ: trạng thái socket chính của LoginServer.
-		public static bool MainSocketEnabled { get => _primarySocketEnabled; set => _primarySocketEnabled = value; }
+		public static bool MainSocketEnabled { get => PrimarySocketEnabledValue; set => PrimarySocketEnabledValue = value; }
 		// Nghiệp vụ: cho phép đóng kết nối khi phiên không hợp lệ.
-		public static bool DisconnectEnabled { get => _disconnectOnInvalidSession; set => _disconnectOnInvalidSession = value; }
+		public static bool DisconnectEnabled { get => DisconnectOnInvalidSessionValue; set => DisconnectOnInvalidSessionValue = value; }
 		// Nghiệp vụ: cho phép thêm người chơi vào danh sách lọc.
-		public static bool FilterListEnabled { get => _addToFilterList; set => _addToFilterList = value; }
+		public static bool FilterListEnabled { get => AddToFilterListValue; set => AddToFilterListValue = value; }
 		// Nghiệp vụ: cho phép đóng socket khi xử lý lỗi kết nối.
-		public static bool CloseConnectionEnabled { get => _closeSocketOnError; set => _closeSocketOnError = value; }
+		public static bool CloseConnectionEnabled { get => CloseSocketOnErrorValue; set => CloseSocketOnErrorValue = value; }
 		// Nghiệp vụ: bật kiểm tra đăng nhập nhiều tài khoản tự động.
-		public static int MultiLoginCheckEnabled { get => _autoMultiLoginCheck; set => _autoMultiLoginCheck = value; }
+		public static int MultiLoginCheckEnabled { get => AutoMultiLoginCheckValue; set => AutoMultiLoginCheckValue = value; }
 		// Nghiệp vụ: giới hạn số tài khoản được phép đăng nhập đồng thời.
-		public static int AllowedMultiLoginCount { get => _multiLoginLimit; set => _multiLoginLimit = value; }
+		public static int AllowedMultiLoginCount { get => MultiLoginLimitValue; set => MultiLoginLimitValue = value; }
 		// Nghiệp vụ: tên hiển thị của cụm LoginServer.
 		public static string ServerName { get => _serverName; set => _serverName = value; }
 		// Nghiệp vụ: bật kiểm tra lại các phiên đăng nhập nhiều tài khoản.
@@ -320,9 +320,9 @@ namespace loginServer
 		// Nghiệp vụ: bật mã hóa dữ liệu giữa LoginServer và máy chủ AT.
 		public static int EncryptionEnabled { get => _encryptionEnabled; set => _encryptionEnabled = value; }
 		// Nghiệp vụ: danh sách khu vực được phép ngoại lệ khỏi lệnh cấm.
-		public static string UnbannedRegion { get => _unblockedRegion; set => _unblockedRegion = value; }
+		public static string UnbannedRegion { get => UnblockedRegionValue; set => UnblockedRegionValue = value; }
 		// Nghiệp vụ: trạng thái line của từng khu vực server.
-		public static int[] RegionLineStatus { get => _regionLineStates; set => _regionLineStates = value; }
+		public static int[] RegionLineStatus { get => RegionLineStatesValue; set => RegionLineStatesValue = value; }
 
 		// Nạp cấu hình chính của LoginServer từ nguồn cấu hình hiện tại.
 		public void SetConfig()

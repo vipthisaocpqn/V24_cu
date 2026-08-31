@@ -7872,6 +7872,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Refactored private session/account/connection state in `KillClass` and `playerS`.
 - Wrapper direction, property callers and paired builds verified; hand-off/protocol surfaces unchanged.
 
+## Batch 2026-08-31: LoginServer World configuration/session backing state
+
+- Refactored 25 private backing identifiers in `World.cs`.
+- Verified config-key preservation, callers, types and paired builds; no protocol value changed.
+
 ## Batch 2026-08-31: GS drop API parameter normalization
 
 - Normalized `leve`, `play`, `MID`, `NID` internal parameters across drop methods.

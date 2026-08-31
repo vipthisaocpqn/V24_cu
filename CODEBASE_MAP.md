@@ -1217,6 +1217,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed private session/account/connection backing state in `KillClass` and `playerS`.
 - Preserved public English properties, Chinese compatibility wrappers and hand-off identifiers.
 
+# Batch 2026-08-31: LoginServer World configuration/session backing state
+
+- Renamed 25 private backing identifiers in `World.cs`.
+- Preserved config keys, public properties, defaults, session routing and protocol values.
+
 # Batch 2026-08-31: GS drop API parameter normalization
 
 - Normalized abbreviated internal parameters in `DropClass` methods to English semantic names.

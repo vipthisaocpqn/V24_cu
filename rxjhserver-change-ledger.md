@@ -3791,4 +3791,5 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: renamed 20 NpcClass private attribute backing fields; restored public Max_xxjh_HP/FLD_SFYJ after caller audit; paired build passed.
 2026-08-31: renamed 22 ItemSellClass/Itimesx private backing fields; preserved public item/DB properties and attribute semantics; paired build passed.
 2026-08-31: renamed LoginServer KillClass/playerS private session backing state; preserved public properties, wrappers and hand-off identifiers; paired build passed.
+2026-08-31: renamed 25 LoginServer World private backing identifiers; preserved config keys, public properties, defaults and routing/protocol values; paired build passed.
 2026-08-31: normalized GS DropClass internal method parameters; preserved overloads, wrappers, FLD mapping and drop behavior; paired build passed.
