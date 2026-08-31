@@ -479,3 +479,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed local state in `GetAccountNetworkState` and `ProcessSerQueue` to `networkState`, `processedCount`, `loginRequest`, `queuedPlayer`, `multiLoginCount`, `multiLoginSummary` and `withinExceptionLimit`.
 - Preserved multi-login limits, SQL/account state, kick behavior and server routing; paired builds passed.
+
+# Batch 2026-08-31: LoginServer multi-login/broadcast locals
+
+- Renamed local matching-player and server-client variables in `CountMultiLoginUsers`, `ProcessServerShoutQueue` and related message broadcasters.
+- Preserved wrapper direction, multi-login counting, queue behavior, command strings and forwarded payloads; paired builds passed.

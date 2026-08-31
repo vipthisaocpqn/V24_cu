@@ -671,18 +671,18 @@ namespace loginServer
 			{
 				return 0;
 			}
-			int num = 0;
-			foreach (playerS item in (IEnumerable<playerS>)Players.Values)
+			int matchingPlayerCount = 0;
+			foreach (playerS loggedInPlayer in (IEnumerable<playerS>)Players.Values)
 			{
-				if (item != null && RxjhClass.IsEquals(item.BoundAccount, accountName) && item.OfflineTraining == "0")
+				if (loggedInPlayer != null && RxjhClass.IsEquals(loggedInPlayer.BoundAccount, accountName) && loggedInPlayer.OfflineTraining == "0")
 				{
-					message += item.UserId;
+					message += loggedInPlayer.UserId;
 					message += "        ";
-					num++;
+					matchingPlayerCount++;
 				}
 			}
 			message += accountName;
-			return num;
+			return matchingPlayerCount;
 		}
 
 		// wrapper tương thích cho caller legacy kiểm tra multi-login.
@@ -701,9 +701,9 @@ namespace loginServer
 				return;
 			}
 			LionRoarEntry shoutEntry = (LionRoarEntry)LionRoarQueue.Dequeue();
-			foreach (SockClient value in ServerLst.Values)
+			foreach (SockClient serverClient in ServerLst.Values)
 			{
-				value.SendText("狮子吼|OK|" + shoutEntry.FLD_INDEX + "|" + shoutEntry.UserName + "|" + shoutEntry.TxtId + "|" + shoutEntry.Txt + "|" + shoutEntry.LineId + "|" + shoutEntry.Map + "|" + shoutEntry.Style);
+				serverClient.SendText("狮子吼|OK|" + shoutEntry.FLD_INDEX + "|" + shoutEntry.UserName + "|" + shoutEntry.TxtId + "|" + shoutEntry.Txt + "|" + shoutEntry.LineId + "|" + shoutEntry.Map + "|" + shoutEntry.Style);
 			}
 		}
 
@@ -718,9 +718,9 @@ namespace loginServer
 		// Nghiệp vụ: gửi tin nhắn truyền âm tới nhân vật hoặc nhóm đích.
 		public static void SendVoiceMessage(string characterGlobalId, string name, string targetName, string msg, int msgType, string stringHex)
 		{
-			foreach (SockClient value in ServerLst.Values)
+			foreach (SockClient serverClient in ServerLst.Values)
 			{
-				value.SendText("传音消息|" + characterGlobalId + "|" + name + "|" + targetName + "|" + msg + "|" + msgType + "|" + stringHex);
+				serverClient.SendText("传音消息|" + characterGlobalId + "|" + name + "|" + targetName + "|" + msg + "|" + msgType + "|" + stringHex);
 			}
 		}
 
@@ -735,9 +735,9 @@ namespace loginServer
 		// Nghiệp vụ: phát thông báo tới thành viên bang hội.
 		public static void SendFactionMessage(string factionName, string stringHex)
 		{
-			foreach (SockClient value in ServerLst.Values)
+			foreach (SockClient serverClient in ServerLst.Values)
 			{
-				value.SendText("帮派消息|" + factionName + "|" + stringHex);
+				serverClient.SendText("帮派消息|" + factionName + "|" + stringHex);
 			}
 		}
 
@@ -752,9 +752,9 @@ namespace loginServer
 		// Nghiệp vụ: phát thông báo tới các bang hội trong cùng liên minh.
 		public static void SendAllianceMessage(string factionName, string username, string msg, string serverGroup)
 		{
-			foreach (SockClient value in ServerLst.Values)
+			foreach (SockClient serverClient in ServerLst.Values)
 			{
-				value.SendText("同盟聊天|OK|" + factionName + "|" + username + "|" + msg + "|" + int.Parse(serverGroup));
+				serverClient.SendText("同盟聊天|OK|" + factionName + "|" + username + "|" + msg + "|" + int.Parse(serverGroup));
 			}
 		}
 
@@ -769,9 +769,9 @@ namespace loginServer
 		// Nghiệp vụ: phát thông báo hoạt động tới người chơi thuộc nhóm máy chủ.
 		public static void SendActivityMessage(string factionName, string username, string msg, string serverGroup)
 		{
-			foreach (SockClient value in ServerLst.Values)
+			foreach (SockClient serverClient in ServerLst.Values)
 			{
-				value.SendText("活动开启|势力战|" + factionName + "|" + username + "|" + msg + "|" + int.Parse(serverGroup));
+				serverClient.SendText("活动开启|势力战|" + factionName + "|" + username + "|" + msg + "|" + int.Parse(serverGroup));
 			}
 		}
 
