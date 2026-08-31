@@ -3387,6 +3387,8 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 
 2026-08-31: renamed eight private GS World lifecycle/timer helpers with Vietnamese business comments; preserved timer intervals and callback wiring; GS and LoginServer Debug|x86 builds passed.
 
+2026-08-31: renamed eight private identifiers across the Fumo Cave and Ice Palace instance workflows; preserved party membership and monster/map behavior; GS build passed and LoginServer verification follows.
+
 ## Batch 2026-08-31: LoginServer socket/session state
 
 - Chuẩn hóa identifier nội bộ của `NetState`, `WGSockClient`, `SockClient`.

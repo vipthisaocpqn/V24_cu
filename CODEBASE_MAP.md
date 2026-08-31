@@ -1257,6 +1257,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed eight private World timer/lifecycle helpers to English with Vietnamese business comments.
 - Preserved timer intervals, callback wiring, world logic and all protocol/config surfaces.
 
+# Batch 2026-08-31: GS dungeon instance state
+
+- Renamed eight private state identifiers across Fumo Cave and Ice Palace instances.
+- Preserved party membership, monster dictionaries, map IDs and gameplay behavior.
+
 # Batch 2026-08-31: GS drop API parameter normalization
 
 - Normalized abbreviated internal parameters in `DropClass` methods to English semantic names.

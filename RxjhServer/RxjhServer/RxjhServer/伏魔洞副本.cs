@@ -19,9 +19,9 @@ public class 伏魔洞副本 : IDisposable
 
 	private int _completionCountdownSeconds = 0;
 
-	private readonly ConcurrentDictionary<int, NpcClass> 副本怪物;
+	private readonly ConcurrentDictionary<int, NpcClass> instanceMonsters;
 
-	private readonly 组队Class 参加队伍;
+	private readonly 组队Class participatingParty;
 
 	public 伏魔洞副本(组队Class 组队)
 	{
@@ -31,13 +31,13 @@ public class 伏魔洞副本 : IDisposable
 			{
 				Form1.WriteLine(0, "EventClass-");
 			}
-			参加队伍 = 组队;
-			foreach (Players value in 参加队伍.组队列表.Values)
+			participatingParty = 组队;
+			foreach (Players value in participatingParty.组队列表.Values)
 			{
 				value.SendSystemMessage("伏魔洞副本申请成功,一分钟后将被传送到伏魔洞1层");
 			}
-			副本怪物 = new ConcurrentDictionary<int, NpcClass>();
-			副本怪物.Clear();
+			instanceMonsters = new ConcurrentDictionary<int, NpcClass>();
+			instanceMonsters.Clear();
 			World.伏魔洞副怪是否死亡 = 0;
 			_preparationDeadline = DateTime.Now.AddMinutes(1.0);
 			_fumoPreparationTimer = new System.Timers.Timer(20000.0);
@@ -61,7 +61,7 @@ public class 伏魔洞副本 : IDisposable
 		try
 		{
 			int num = (_preparationCountdownSeconds = (int)_preparationDeadline.Subtract(DateTime.Now).TotalSeconds);
-			foreach (Players value in 参加队伍.组队列表.Values)
+			foreach (Players value in participatingParty.组队列表.Values)
 			{
 					value.SendOtherActivityCountdown(_preparationCountdownSeconds);
 			}
@@ -72,7 +72,7 @@ public class 伏魔洞副本 : IDisposable
 			_fumoPreparationTimer.Enabled = false;
 			_fumoPreparationTimer.Close();
 			_fumoPreparationTimer.Dispose();
-			foreach (Players value2 in 参加队伍.组队列表.Values)
+			foreach (Players value2 in participatingParty.组队列表.Values)
 			{
 				if (value2.HoiPhucTheLuc >= 20)
 				{
@@ -91,9 +91,9 @@ public class 伏魔洞副本 : IDisposable
 				foreach (伏魔洞怪物 item in World.伏魔洞怪物列表)
 				{
 					NpcClass npcClass = World.AddBossEveNpc(item.FLD_PID, item.FLD_X, item.FLD_Y, item.FLD_MID);
-					if (npcClass != null && !副本怪物.ContainsKey(npcClass.FLD_INDEX))
+					if (npcClass != null && !instanceMonsters.ContainsKey(npcClass.FLD_INDEX))
 					{
-						副本怪物.TryAdd(npcClass.FLD_INDEX, npcClass);
+						instanceMonsters.TryAdd(npcClass.FLD_INDEX, npcClass);
 					}
 				}
 			}
@@ -124,7 +124,7 @@ public class 伏魔洞副本 : IDisposable
 		try
 		{
 			int num = (_completionCountdownSeconds = (int)bossgcsj.Subtract(DateTime.Now).TotalSeconds);
-			foreach (Players value in 参加队伍.组队列表.Values)
+			foreach (Players value in participatingParty.组队列表.Values)
 			{
 				if (value.NhanVatToaDo_BanDo == 21001)
 				{
@@ -153,7 +153,7 @@ public class 伏魔洞副本 : IDisposable
 			Form1.WriteLine(0, "伏魔洞副本出错6");
 		}
 		List<NpcClass> list = new List<NpcClass>();
-		foreach (NpcClass value in 副本怪物.Values)
+		foreach (NpcClass value in instanceMonsters.Values)
 		{
 			list.Add(value);
 		}
@@ -165,7 +165,7 @@ public class 伏魔洞副本 : IDisposable
 			}
 			list.Clear();
 		}
-		副本怪物.Clear();
+		instanceMonsters.Clear();
 		if (_fumoPreparationTimer != null)
 		{
 			_fumoPreparationTimer.Enabled = false;

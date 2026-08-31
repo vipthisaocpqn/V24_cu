@@ -7927,3 +7927,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Rename eight private world timer and offline-play helpers with Vietnamese business comments.
 - Preserve timer intervals and callback wiring; paired build passed.
+
+## Batch 2026-08-31: GS dungeon instance state
+
+- Rename the private party and instance-monster state in both dungeon implementations.
+- Preserve party APIs, monster/map data and protocol surfaces; paired build required.
