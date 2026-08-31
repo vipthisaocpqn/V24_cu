@@ -8002,3 +8002,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Rename seven private PlayersBes backing fields while preserving public accessors and types.
 - Audit getter/setter pairs, caller residue and paired builds.
+
+## Batch 2026-08-31: GS equipment backing state
+
+- Rename ten equipment and necklace backing fields through their accessor pairs.
+- Audit residue and preserve public property contracts; paired builds passed.

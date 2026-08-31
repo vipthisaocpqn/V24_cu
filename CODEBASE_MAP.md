@@ -1332,6 +1332,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed seven private PlayersBes backing fields for special party bonus, wedding gift and pet attributes.
 - Preserved public property names, types, callers and gameplay values.
 
+# Batch 2026-08-31: GS equipment backing state
+
+- Renamed ten private equipment/necklace attribute backing fields to English.
+- Preserved public accessors, types and all equipment calculation behavior.
+
 # Batch 2026-08-31: GS drop API parameter normalization
 
 - Normalized abbreviated internal parameters in `DropClass` methods to English semantic names.

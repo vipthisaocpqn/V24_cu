@@ -923,25 +923,25 @@ public class PlayersBes : 气功属性
 
 	private double _FLD_装备_武功防御力;
 
-	private int _FLD_装备_追加_攻击;
+	private int _FLD_Equipment_AdditionalAttack;
 
-	private int _FLD_装备_追加_防御;
+	private int _FLD_Equipment_AdditionalDefense;
 
-	private int _FLD_装备_追加_战斗力;
+	private int _FLD_Equipment_AdditionalCombatPower;
 
-	private int _FLD_装备_追加_武器_强化;
+	private int _FLD_Equipment_AdditionalWeaponEnhancement;
 
-	private int _FLD_装备_追加_防具_强化;
+	private int _FLD_Equipment_AdditionalArmorEnhancement;
 
-	private int _FLD_项链_追加_防具_强化;
+	private int _FLD_Necklace_AdditionalArmorEnhancement;
 
-	private int _FLD_项链_追加_武器_强化;
+	private int _FLD_Necklace_AdditionalWeaponEnhancement;
 
-	private int _FLD_装备_追加_命中;
+	private int _FLD_Equipment_AdditionalHit;
 
-	private double _FLD_装备_追加_降低百分比攻击;
+	private double _FLD_Equipment_AdditionalAttackReductionPercent;
 
-	private double _FLD_装备_追加_降低百分比防御;
+	private double _FLD_Equipment_AdditionalDefenseReductionPercent;
 
 	private double _FLD_装备_追加_隐藏百分比攻击;
 
@@ -4776,11 +4776,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_装备_追加_攻击;
+			return _FLD_Equipment_AdditionalAttack;
 		}
 		set
 		{
-			_FLD_装备_追加_攻击 = value;
+			_FLD_Equipment_AdditionalAttack = value;
 		}
 	}
 
@@ -4788,11 +4788,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_装备_追加_防御;
+			return _FLD_Equipment_AdditionalDefense;
 		}
 		set
 		{
-			_FLD_装备_追加_防御 = value;
+			_FLD_Equipment_AdditionalDefense = value;
 		}
 	}
 
@@ -4800,11 +4800,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_装备_追加_战斗力;
+			return _FLD_Equipment_AdditionalCombatPower;
 		}
 		set
 		{
-			_FLD_装备_追加_战斗力 = value;
+			_FLD_Equipment_AdditionalCombatPower = value;
 		}
 	}
 
@@ -4812,11 +4812,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_装备_追加_武器_强化;
+			return _FLD_Equipment_AdditionalWeaponEnhancement;
 		}
 		set
 		{
-			_FLD_装备_追加_武器_强化 = value;
+			_FLD_Equipment_AdditionalWeaponEnhancement = value;
 		}
 	}
 
@@ -4824,11 +4824,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_装备_追加_防具_强化;
+			return _FLD_Equipment_AdditionalArmorEnhancement;
 		}
 		set
 		{
-			_FLD_装备_追加_防具_强化 = value;
+			_FLD_Equipment_AdditionalArmorEnhancement = value;
 		}
 	}
 
@@ -4836,11 +4836,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_项链_追加_防具_强化;
+			return _FLD_Necklace_AdditionalArmorEnhancement;
 		}
 		set
 		{
-			_FLD_项链_追加_防具_强化 = value;
+			_FLD_Necklace_AdditionalArmorEnhancement = value;
 		}
 	}
 
@@ -4848,11 +4848,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_项链_追加_武器_强化;
+			return _FLD_Necklace_AdditionalWeaponEnhancement;
 		}
 		set
 		{
-			_FLD_项链_追加_武器_强化 = value;
+			_FLD_Necklace_AdditionalWeaponEnhancement = value;
 		}
 	}
 
@@ -4860,11 +4860,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_装备_追加_命中;
+			return _FLD_Equipment_AdditionalHit;
 		}
 		set
 		{
-			_FLD_装备_追加_命中 = value;
+			_FLD_Equipment_AdditionalHit = value;
 		}
 	}
 
@@ -4872,11 +4872,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_装备_追加_降低百分比攻击;
+			return _FLD_Equipment_AdditionalAttackReductionPercent;
 		}
 		set
 		{
-			_FLD_装备_追加_降低百分比攻击 = value;
+			_FLD_Equipment_AdditionalAttackReductionPercent = value;
 		}
 	}
 
@@ -4884,11 +4884,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_装备_追加_降低百分比防御;
+			return _FLD_Equipment_AdditionalDefenseReductionPercent;
 		}
 		set
 		{
-			_FLD_装备_追加_降低百分比防御 = value;
+			_FLD_Equipment_AdditionalDefenseReductionPercent = value;
 		}
 	}
 
