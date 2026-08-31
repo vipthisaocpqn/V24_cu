@@ -744,3 +744,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed internal connection fields to `lastActivityTime`, `sessionKey`, `remoteAddress`, `connectionInfo`, `isRunning` and `connectionDescription`.
 - Added the required `Ljtime` compatibility bridge after caller audit; public legacy access remains functional.
+
+# Batch 2026-08-31: LoginServer NetState canonical fields
+
+- Canonicalized connection state fields to English while retaining the direct `Ljtime` compatibility bridge used by `Listener.cs`.
+- GS comparison confirmed its protocol-facing fields remain protected; no cross-server contract was changed.

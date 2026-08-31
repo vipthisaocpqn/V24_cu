@@ -3392,6 +3392,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 2026-08-31: renamed LoginServer `WGSockClient` private removal callback and constructor parameters to `removeGatewayClient`, `acceptedSocket` and `removeClientCallback`; public socket surface, delegate, disposal timing and behavior preserved; paired GS/LS Debug|x86 passed.
 2026-08-31: normalized LoginServer `NetState.cs` IP/world/send/packet locals to English business names; world routing, native send pointer/length, packet dispatch and compatibility members preserved; paired GS/LS Debug|x86 passed.
 2026-08-31: renamed LoginServer `NetState` internal fields to English canonical names and retained `Ljtime` as a documented compatibility bridge for `Listener.cs`; paired GS/LS Debug|x86 passed.
+2026-08-31: cross-checked GS `NetState` before finalizing LoginServer canonical field batch; protocol-facing GS fields were protected from mechanical renaming, and paired Debug|x86 builds passed.
 
 ### 2026-08-31 - GS RecheckUserLogins normalization
 

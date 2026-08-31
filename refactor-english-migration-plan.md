@@ -7408,3 +7408,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize internal NetState connection fields to English names.
 - Audit direct callers and retain a one-way `Ljtime` compatibility bridge without changing routing or packet behavior.
+
+## Batch 2026-08-31: LoginServer NetState canonical fields
+
+- Complete private connection-state normalization after cross-checking GS `NetState`.
+- Leave GS public/protocol-facing fields protected; audit callers, compatibility bridge and build evidence.
