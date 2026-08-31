@@ -996,6 +996,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed the GS user-kick session local from generic `players` to `targetPlayer`.
 - Preserved offline/cloud/bot cleanup counters, logout commands and LoginServer synchronization.
 
+# Batch 2026-08-31: LoginServer session/config loop indices
+
+- Renamed configuration and database-row loop indices to `regionIndex` and `rowIndex` in `World.cs`.
+- Preserved configuration keys, SQL query/column names, row ordering and session initialization behavior.
+
 # Batch 2026-08-31: GS hex transport loop naming
 
 - Renamed the private hex-to-byte conversion loop index to `hexByteIndex`.

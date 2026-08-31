@@ -349,9 +349,9 @@ namespace loginServer
 			RecheckMultiLoginAction = ((Config.IniReadValue("LoginServer", "复查查询操作") == "") ? RecheckMultiLoginAction : int.Parse(Config.IniReadValue("LoginServer", "复查查询操作")));
 			EncryptionEnabled = ((!(Config.IniReadValue("LoginServer", "是否加密") == "")) ? int.Parse(Config.IniReadValue("LoginServer", "是否加密")) : 0);
 			string[] regionStatusValues = Config.IniReadValue("LoginServer", "分区线路状态").Split(',');
-			for (int i = 0; i < 20; i++)
+			for (int regionIndex = 0; regionIndex < 20; regionIndex++)
 			{
-				RegionLineStatus[i] = int.Parse(regionStatusValues[i]);
+				RegionLineStatus[regionIndex] = int.Parse(regionStatusValues[regionIndex]);
 			}
 			Db.Clear();
 			Config.Path = Application.StartupPath + "\\config.ini";
@@ -434,12 +434,12 @@ namespace loginServer
 			}
 			else
 			{
-				for (int i = 0; i < dBToDataTable.Rows.Count; i++)
+				for (int rowIndex = 0; rowIndex < dBToDataTable.Rows.Count; rowIndex++)
 				{
 					RunMoreClass runMoreClass = new RunMoreClass();
-					runMoreClass.ProcessIdentifier = dBToDataTable.Rows[i]["FLD_PID"].ToString();
-					runMoreClass.ExpirationTime = (DateTime)dBToDataTable.Rows[i]["FLD_TIME"];
-					runMoreClass.AllowedConcurrentSessions = (int)dBToDataTable.Rows[i]["FLD_NUMBER"];
+					runMoreClass.ProcessIdentifier = dBToDataTable.Rows[rowIndex]["FLD_PID"].ToString();
+					runMoreClass.ExpirationTime = (DateTime)dBToDataTable.Rows[rowIndex]["FLD_TIME"];
+					runMoreClass.AllowedConcurrentSessions = (int)dBToDataTable.Rows[rowIndex]["FLD_NUMBER"];
 					if (!RunMoreClass.ContainsKey(runMoreClass.ProcessIdentifier))
 					{
 						RunMoreClass.Add(runMoreClass.ProcessIdentifier, runMoreClass);

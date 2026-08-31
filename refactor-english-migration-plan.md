@@ -7650,6 +7650,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Chuẩn hóa local phiên bị kick từ `players` thành `targetPlayer`.
 - Audit cleanup offline/cloud/bot, logout command và đồng bộ LoginServer; hai build pass.
 
+## Batch 2026-08-31: LoginServer session/config loop indices
+
+- Chuẩn hóa loop indices cấu hình và database row thành `regionIndex`/`rowIndex`.
+- Giữ nguyên config keys, SQL query/columns, thứ tự row và session initialization; hai build pass.
+
 ## Batch 2026-08-31: GS hex transport loop naming
 
 - Chuẩn hóa loop index chuyển hex thành byte sang `hexByteIndex`.
