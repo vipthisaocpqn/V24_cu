@@ -25,12 +25,12 @@ namespace loginServer
 	// Nghiệp vụ: xử lý packet tấn công vật lý của người chơi lên người chơi.
 	public void ProcessPhysicalPlayerAttack(object attackContext)
 		{
-			object parameter = attackContext;
+			object physicalPlayerContext = attackContext;
 			try
 			{
-				byte[] databyte = ((ThreadParameter)parameter).Databyte;
-				Thread.Sleep(BitConverter.ToInt16(databyte, 18));
-				SendBinaryPayload(databyte, 36);
+				byte[] physicalPlayerPacket = ((ThreadParameter)physicalPlayerContext).Databyte;
+				Thread.Sleep(BitConverter.ToInt16(physicalPlayerPacket, 18));
+				SendBinaryPayload(physicalPlayerPacket, 36);
 			}
 			catch (Exception)
 			{
@@ -46,12 +46,12 @@ namespace loginServer
 	// Nghiệp vụ: xử lý packet tấn công vật lý của người chơi lên quái vật.
 	public void ProcessPhysicalMonsterAttack(object attackContext)
 		{
-			object parameter = attackContext;
+			object physicalMonsterContext = attackContext;
 			try
 			{
-				byte[] databyte = ((ThreadParameter)parameter).Databyte;
-				Thread.Sleep(BitConverter.ToInt16(databyte, 18));
-				SendBinaryPayload(databyte, 36);
+				byte[] physicalMonsterPacket = ((ThreadParameter)physicalMonsterContext).Databyte;
+				Thread.Sleep(BitConverter.ToInt16(physicalMonsterPacket, 18));
+				SendBinaryPayload(physicalMonsterPacket, 36);
 			}
 			catch (Exception)
 			{
@@ -67,12 +67,12 @@ namespace loginServer
 	// Nghiệp vụ: xử lý biến thể thứ nhất của packet tấn công vật lý lên quái vật.
 	public void ProcessPhysicalMonsterAttackVariant1(object attackContext)
 		{
-			object parameter = attackContext;
+			object physicalMonsterVariant1Context = attackContext;
 			try
 			{
-				byte[] databyte = ((ThreadParameter)parameter).Databyte;
-				Thread.Sleep(BitConverter.ToInt16(databyte, 18));
-				SendBinaryPayload(databyte, 36);
+				byte[] physicalMonsterVariant1Packet = ((ThreadParameter)physicalMonsterVariant1Context).Databyte;
+				Thread.Sleep(BitConverter.ToInt16(physicalMonsterVariant1Packet, 18));
+				SendBinaryPayload(physicalMonsterVariant1Packet, 36);
 			}
 			catch (Exception)
 			{
@@ -88,12 +88,12 @@ namespace loginServer
 	// Nghiệp vụ: xử lý packet tấn công phép lên quái vật.
 	public void ProcessMagicMonsterAttack(object attackContext)
 		{
-			object parameter = attackContext;
+			object magicMonsterContext = attackContext;
 			try
 			{
-				byte[] databyte = ((ThreadParameter)parameter).Databyte;
-				Thread.Sleep(BitConverter.ToInt16(databyte, 18));
-				SendBinaryPayload(databyte, 36);
+				byte[] magicMonsterPacket = ((ThreadParameter)magicMonsterContext).Databyte;
+				Thread.Sleep(BitConverter.ToInt16(magicMonsterPacket, 18));
+				SendBinaryPayload(magicMonsterPacket, 36);
 			}
 			catch (Exception)
 			{
@@ -109,12 +109,12 @@ namespace loginServer
 	// Nghiệp vụ: xử lý biến thể thứ nhất của packet tấn công phép lên quái vật.
 	public void ProcessMagicMonsterAttackVariant1(object attackContext)
 		{
-			object parameter = attackContext;
+			object magicMonsterVariant1Context = attackContext;
 			try
 			{
-				byte[] databyte = ((ThreadParameter)parameter).Databyte;
-				Thread.Sleep(BitConverter.ToInt16(databyte, 18));
-				SendBinaryPayload(databyte, 36);
+				byte[] magicMonsterVariant1Packet = ((ThreadParameter)magicMonsterVariant1Context).Databyte;
+				Thread.Sleep(BitConverter.ToInt16(magicMonsterVariant1Packet, 18));
+				SendBinaryPayload(magicMonsterVariant1Packet, 36);
 			}
 			catch (Exception)
 			{
@@ -130,12 +130,12 @@ namespace loginServer
 		// Nghiệp vụ: xử lý biến thể thứ hai của packet tấn công phép lên quái vật.
 		public void ProcessMagicMonsterAttackVariant2(object attackContext)
 		{
-			object parameter = attackContext;
+			object magicMonsterVariant2Context = attackContext;
 			try
 			{
-				byte[] databyte = ((ThreadParameter)parameter).Databyte;
-				Thread.Sleep(BitConverter.ToInt16(databyte, 18));
-				SendBinaryPayload(databyte, 36);
+				byte[] magicMonsterVariant2Packet = ((ThreadParameter)magicMonsterVariant2Context).Databyte;
+				Thread.Sleep(BitConverter.ToInt16(magicMonsterVariant2Packet, 18));
+				SendBinaryPayload(magicMonsterVariant2Packet, 36);
 			}
 			catch (Exception)
 			{
@@ -151,12 +151,12 @@ namespace loginServer
 		// Nghiệp vụ: xử lý biến thể thứ ba của packet tấn công phép lên quái vật.
 		public void ProcessMagicMonsterAttackVariant3(object attackContext)
 		{
-			object parameter = attackContext;
+			object magicMonsterVariant3Context = attackContext;
 			try
 			{
-				byte[] databyte = ((ThreadParameter)parameter).Databyte;
-				Thread.Sleep(BitConverter.ToInt16(databyte, 18));
-				SendBinaryPayload(databyte, 36);
+				byte[] magicMonsterVariant3Packet = ((ThreadParameter)magicMonsterVariant3Context).Databyte;
+				Thread.Sleep(BitConverter.ToInt16(magicMonsterVariant3Packet, 18));
+				SendBinaryPayload(magicMonsterVariant3Packet, 36);
 			}
 			catch (Exception)
 			{
@@ -172,12 +172,12 @@ namespace loginServer
 		// Nghiệp vụ: xử lý biến thể thứ tư của packet tấn công phép lên quái vật.
 		public void ProcessMagicMonsterAttackVariant4(object attackContext)
 		{
-			object parameter = attackContext;
+			object magicMonsterVariant4Context = attackContext;
 			try
 			{
-				byte[] databyte = ((ThreadParameter)parameter).Databyte;
-				Thread.Sleep(BitConverter.ToInt16(databyte, 18));
-				SendBinaryPayload(databyte, 36);
+				byte[] magicMonsterVariant4Packet = ((ThreadParameter)magicMonsterVariant4Context).Databyte;
+				Thread.Sleep(BitConverter.ToInt16(magicMonsterVariant4Packet, 18));
+				SendBinaryPayload(magicMonsterVariant4Packet, 36);
 			}
 			catch (Exception)
 			{
@@ -193,12 +193,12 @@ namespace loginServer
 		// Nghiệp vụ: xử lý biến thể thứ năm của packet tấn công phép lên quái vật.
 		public void ProcessMagicMonsterAttackVariant5(object attackContext)
 		{
-			object parameter = attackContext;
+			object magicMonsterVariant5Context = attackContext;
 			try
 			{
-				byte[] databyte = ((ThreadParameter)parameter).Databyte;
-				Thread.Sleep(BitConverter.ToInt16(databyte, 18));
-				SendBinaryPayload(databyte, 36);
+				byte[] magicMonsterVariant5Packet = ((ThreadParameter)magicMonsterVariant5Context).Databyte;
+				Thread.Sleep(BitConverter.ToInt16(magicMonsterVariant5Packet, 18));
+				SendBinaryPayload(magicMonsterVariant5Packet, 36);
 			}
 			catch (Exception)
 			{
@@ -214,14 +214,14 @@ namespace loginServer
 	// Nghiệp vụ: xử lý packet tấn công phép của người chơi lên người chơi.
 	public void ProcessMagicPlayerAttack(object attackContext)
 		{
-			object parameter = attackContext;
+			object magicPlayerContext = attackContext;
 			try
 			{
-				ThreadParameter threadParameter = (ThreadParameter)parameter;
-				byte[] databyte = threadParameter.Databyte;
+				ThreadParameter threadParameter = (ThreadParameter)magicPlayerContext;
+				byte[] magicPlayerPacket = threadParameter.Databyte;
 				playerS playerS2 = threadParameter.players;
-				int num = BitConverter.ToInt16(databyte, 18);
-				for (int i = 0; i < num / 6; i++)
+				int attackCount = BitConverter.ToInt16(magicPlayerPacket, 18);
+				for (int i = 0; i < attackCount / 6; i++)
 				{
 					Thread.Sleep(5);
 					if (playerS2.SkillExecutionBlocked)
@@ -229,7 +229,7 @@ namespace loginServer
 						return;
 					}
 				}
-				SendBinaryPayload(databyte, 36);
+				SendBinaryPayload(magicPlayerPacket, 36);
 			}
 			catch (Exception)
 			{

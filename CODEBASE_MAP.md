@@ -1095,3 +1095,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Clarified region server and built-line packet locals in `BuildRegionPacket`.
 - Preserved region/line ordering, packet headers, lengths, offsets and compatibility wrapper.
+
+# Batch 2026-08-31: LoginServer AT attack worker locals
+
+- Renamed attack context, packet and attack-count locals across physical/magic worker handlers.
+- Preserved delegate signatures, combat offsets, payload length and worker dispatch behavior.
