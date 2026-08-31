@@ -211,3 +211,10 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - 2026-08-31: `Players.cs` auto-play packet/event extension moved seven implementations to English core with seven one-way Chinese wrappers; packet signatures and payloads unchanged.
 - 2026-08-31: Players English facades for auto-play/nearby/mentor now call existing English cores directly; Chinese wrappers remain compatibility-only.
 - 2026-08-31: `组队Class.cs` party helpers now expose English core methods with seven one-way Chinese compatibility wrappers; party state and data behavior unchanged.
+
+# Batch 2026-08-31: GS item state property canonicalization
+
+- Added English canonical item-state properties in `LoaiVatPham.cs` for global ID, item ID, quantity, type, unit weight, total weight and raw item bytes; legacy Chinese/mixed properties remain one-way compatibility accessors.
+- Preserved byte offsets `0`, `8`, and `12`, item serialization types, SQL/schema, packet/protocol, Lua, reflection and native surfaces.
+- LoginServer has no matching item-state contract, so no artificial LS API was introduced; cross-project audit confirmed the change is GS-local and does not alter the LS-GS boundary.
+- Verification: compiler, wrapper direction, collision and protected-surface audits passed; paired GS/LS `Debug|x86` builds passed.

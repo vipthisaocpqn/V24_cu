@@ -172,9 +172,17 @@ public class LoaiVatPham : IDisposable
 		}
 	}
 
-	public long Get物品全局ID => BitConverter.ToInt64(物品_byte, 0);
+	// Trả về global ID của vật phẩm từ vùng byte dữ liệu item.
+	public long GlobalItemId => BitConverter.ToInt64(ItemBytes, 0);
 
-	public long Get物品ID => BitConverter.ToInt32(物品_byte, 8);
+	// Trả về ID vật phẩm từ vùng byte dữ liệu item.
+	public long ItemId => BitConverter.ToInt32(ItemBytes, 8);
+
+	// wrapper tương thích cho API legacy đọc global ID vật phẩm.
+	public long Get物品全局ID => GlobalItemId;
+
+	// wrapper tương thích cho API legacy đọc ID vật phẩm.
+	public long Get物品ID => ItemId;
 
 	public int FLD_Intrgration
 	{
@@ -182,9 +190,9 @@ public class LoaiVatPham : IDisposable
 		{
 			try
 			{
-				if (Get物品ID != 0)
+				if (ItemId != 0)
 				{
-					return World.Itme[(int)Get物品ID].FLD_INTEGxATION;
+					return World.Itme[(int)ItemId].FLD_INTEGxATION;
 				}
 			}
 			catch
@@ -194,7 +202,11 @@ public class LoaiVatPham : IDisposable
 		}
 	}
 
-	public int Get物品数量 => BitConverter.ToInt32(物品_byte, 12);
+	// Trả về số lượng vật phẩm đang được lưu trong packet item.
+	public int ItemQuantity => BitConverter.ToInt32(ItemBytes, 12);
+
+	// wrapper tương thích cho API legacy đọc số lượng vật phẩm.
+	public int Get物品数量 => ItemQuantity;
 
 	public int 物品位置
 	{
@@ -208,13 +220,26 @@ public class LoaiVatPham : IDisposable
 		}
 	}
 
-	public int 物品类型 => GetItemType();
+	// Trả về loại vật phẩm phục vụ các nghiệp vụ inventory.
+	public int ItemType => GetItemType();
 
-	public int 物品单个重量 => GetSingleItemWeight();
+	// wrapper tương thích cho API legacy đọc loại vật phẩm.
+	public int 物品类型 => ItemType;
 
-	public int 物品总重量 => GetItemWeight();
+	// Trả về trọng lượng của một đơn vị vật phẩm.
+	public int SingleItemWeight => GetSingleItemWeight();
 
-	public byte[] 物品_byte
+	// wrapper tương thích cho API legacy đọc trọng lượng đơn vị.
+	public int 物品单个重量 => SingleItemWeight;
+
+	// Trả về tổng trọng lượng vật phẩm theo số lượng hiện tại.
+	public int ItemWeight => GetItemWeight();
+
+	// wrapper tương thích cho API legacy đọc tổng trọng lượng.
+	public int 物品总重量 => ItemWeight;
+
+	// Truy cập vùng byte lưu trạng thái và payload nội bộ của vật phẩm.
+	public byte[] ItemBytes
 	{
 		get
 		{
@@ -1313,25 +1338,20 @@ public class LoaiVatPham : IDisposable
 		return 0;
 	}
 
+	// wrapper tương thích cho API legacy truy cập vùng byte vật phẩm.
+	public byte[] 物品_byte
+	{
+		get => ItemBytes;
+		set => ItemBytes = value;
+	}
+
 	// wrapper tương thích cho API lấy bonus khí công Huyết Thạch legacy.
 	public int 得到装备热血石单气功加成值(int qigongId) => GetSingleQiGongBonusFromBloodstone(qigongId);
 
-	// Nghiệp vụ: đọc ID toàn server của item.
-	public long GlobalItemId => Get物品全局ID;
-	// Nghiệp vụ: đọc ID cấu hình của item.
-	public long ItemId => Get物品ID;
-	// Nghiệp vụ: đọc số lượng item hiện có.
-	public int ItemQuantity => Get物品数量;
 	// Nghiệp vụ: đọc vị trí lưu trữ của item.
 	public int ItemPosition { get => 物品位置; set => 物品位置 = value; }
-	// Nghiệp vụ: đọc loại item đã phân loại.
-	public int ItemType => 物品类型;
-	// Nghiệp vụ: đọc trọng lượng một đơn vị item.
-	public int SingleItemWeight => 物品单个重量;
 	// Nghiệp vụ: đọc tổng trọng lượng item.
 	public int TotalItemWeight => 物品总重量;
-	// Nghiệp vụ: truy xuất vùng byte trạng thái gốc của item.
-	public byte[] ItemBytes { get => 物品_byte; set => 物品_byte = value; }
 	// Nghiệp vụ: truy xuất byte số lượng dùng khi ghi item.
 	public byte[] ItemQuantityBytes { get => 物品数量; set => 物品数量 = value; }
 	// Nghiệp vụ: tạo dữ liệu thuộc tính item theo định dạng game.

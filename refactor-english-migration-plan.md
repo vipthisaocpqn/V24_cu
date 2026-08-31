@@ -13,6 +13,13 @@ Refactor the `loginServer` and `RxjhServer` source code to use English identifie
 - Existing config keys
 - Existing database schema names
 
+## Batch 2026-08-31: GS item state property canonicalization
+
+- Promoted seven GS item-state properties to English canonical names: `GlobalItemId`, `ItemId`, `ItemQuantity`, `ItemType`, `SingleItemWeight`, `ItemWeight`, and `ItemBytes`.
+- Kept legacy Chinese/mixed properties as explicitly marked `wrapper tương thích`; no item byte offsets, types, serialization, SQL/schema, packet/protocol, Lua or reflection names changed.
+- LoginServer was checked for a matching contract and intentionally unchanged because this item model is GS-only.
+- Verification: collision/compiler/wrapper/protected-surface audit passed; both projects built `Debug|x86` successfully.
+
 ## Re-audit Baseline: 2026-08-28 18:41 +07:00
 
 ## Batch AE: trade-state English aliases and callers
