@@ -8007,3 +8007,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Rename ten equipment and necklace backing fields through their accessor pairs.
 - Audit residue and preserve public property contracts; paired builds passed.
+
+## Batch 2026-08-31: GS equipment combat backing state
+
+- Rename eleven equipment combat/stat backing fields through getter/setter pairs.
+- Audit old-name residue, types and public property compatibility; paired builds passed.

@@ -949,27 +949,27 @@ public class PlayersBes : 气功属性
 
 	private double _martialHonorDefensePercentReduction;
 
-	private double _FLD_装备_追加_命中百分比;
+	private double _FLD_Equipment_AdditionalHitPercent;
 
-	private int _FLD_装备_追加_愤怒;
+	private int _FLD_Equipment_AdditionalRage;
 
-	private double _FLD_装备_追加_回避百分比;
+	private double _FLD_Equipment_AdditionalEvasionPercent;
 
-	private double _FLD_装备_降低_伤害值;
+	private double _FLD_Equipment_DamageReductionValue;
 
-	private int _FLD_装备_追加_伤害值;
+	private int _FLD_Equipment_AdditionalDamageValue;
 
-	private double _FLD_装备_追加_初始化愤怒概率百分比;
+	private double _FLD_Equipment_InitialRageChancePercent;
 
-	private double _FLD_装备_追加_中毒概率百分比;
+	private double _FLD_Equipment_AdditionalPoisonChancePercent;
 
-	private int _FLD_装备_追加_回避;
+	private int _FLD_Equipment_AdditionalEvasion;
 
-	private int _FLD_装备_追加_气功;
+	private int _FLD_Equipment_AdditionalChi;
 
-	private int _FLD_装备_追加_反气功;
+	private int _FLD_Equipment_AdditionalAntiChi;
 
-	private double _FLD_装备_追加_经验百分比;
+	private double _FLD_Equipment_AdditionalExperiencePercent;
 
 	private double _FLD_装备_隐藏_经验百分比;
 
@@ -4932,11 +4932,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_装备_追加_命中百分比;
+			return _FLD_Equipment_AdditionalHitPercent;
 		}
 		set
 		{
-			_FLD_装备_追加_命中百分比 = value;
+			_FLD_Equipment_AdditionalHitPercent = value;
 		}
 	}
 
@@ -4944,11 +4944,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_装备_追加_愤怒;
+			return _FLD_Equipment_AdditionalRage;
 		}
 		set
 		{
-			_FLD_装备_追加_愤怒 = value;
+			_FLD_Equipment_AdditionalRage = value;
 		}
 	}
 
@@ -4956,11 +4956,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_装备_追加_回避百分比;
+			return _FLD_Equipment_AdditionalEvasionPercent;
 		}
 		set
 		{
-			_FLD_装备_追加_回避百分比 = value;
+			_FLD_Equipment_AdditionalEvasionPercent = value;
 		}
 	}
 
@@ -4968,11 +4968,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_装备_降低_伤害值;
+			return _FLD_Equipment_DamageReductionValue;
 		}
 		set
 		{
-			_FLD_装备_降低_伤害值 = value;
+			_FLD_Equipment_DamageReductionValue = value;
 		}
 	}
 
@@ -4980,11 +4980,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_装备_追加_伤害值;
+			return _FLD_Equipment_AdditionalDamageValue;
 		}
 		set
 		{
-			_FLD_装备_追加_伤害值 = value;
+			_FLD_Equipment_AdditionalDamageValue = value;
 		}
 	}
 
@@ -4992,11 +4992,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_装备_追加_初始化愤怒概率百分比;
+			return _FLD_Equipment_InitialRageChancePercent;
 		}
 		set
 		{
-			_FLD_装备_追加_初始化愤怒概率百分比 = value;
+			_FLD_Equipment_InitialRageChancePercent = value;
 		}
 	}
 
@@ -5004,11 +5004,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_装备_追加_中毒概率百分比;
+			return _FLD_Equipment_AdditionalPoisonChancePercent;
 		}
 		set
 		{
-			_FLD_装备_追加_中毒概率百分比 = value;
+			_FLD_Equipment_AdditionalPoisonChancePercent = value;
 		}
 	}
 
@@ -5016,11 +5016,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_装备_追加_回避;
+			return _FLD_Equipment_AdditionalEvasion;
 		}
 		set
 		{
-			_FLD_装备_追加_回避 = value;
+			_FLD_Equipment_AdditionalEvasion = value;
 		}
 	}
 
@@ -5028,11 +5028,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_装备_追加_反气功;
+			return _FLD_Equipment_AdditionalAntiChi;
 		}
 		set
 		{
-			_FLD_装备_追加_反气功 = value;
+			_FLD_Equipment_AdditionalAntiChi = value;
 		}
 	}
 
@@ -5040,11 +5040,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_装备_追加_气功;
+			return _FLD_Equipment_AdditionalChi;
 		}
 		set
 		{
-			_FLD_装备_追加_气功 = value;
+			_FLD_Equipment_AdditionalChi = value;
 		}
 	}
 
@@ -5052,11 +5052,11 @@ public class PlayersBes : 气功属性
 	{
 		get
 		{
-			return _FLD_装备_追加_经验百分比;
+			return _FLD_Equipment_AdditionalExperiencePercent;
 		}
 		set
 		{
-			_FLD_装备_追加_经验百分比 = value;
+			_FLD_Equipment_AdditionalExperiencePercent = value;
 		}
 	}
 

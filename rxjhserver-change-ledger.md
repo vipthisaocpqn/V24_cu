@@ -3832,4 +3832,6 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: renamed seven GS PlayersBes pet/wedding backing fields; preserved public property names, types, callers and gameplay values; paired builds passed.
 
 2026-08-31: renamed ten GS PlayersBes equipment/necklace backing fields; preserved public accessors, types and equipment behavior; paired builds passed.
+
+2026-08-31: renamed eleven GS PlayersBes equipment combat/stat backing fields; preserved public properties, numeric types and behavior; paired builds passed.
 2026-08-31: normalized GS DropClass internal method parameters; preserved overloads, wrappers, FLD mapping and drop behavior; paired build passed.

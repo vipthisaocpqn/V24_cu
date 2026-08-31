@@ -3419,6 +3419,8 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 
 2026-08-31: renamed ten GS PlayersBes equipment/necklace backing fields through getter/setter pairs; one unrelated Chinese hit-rate field remains for the next mapped batch; paired builds passed.
 
+2026-08-31: renamed eleven GS PlayersBes equipment combat/stat backing fields; old-name audit and type/accessor checks passed; paired builds passed.
+
 ## Batch 2026-08-31: LoginServer socket/session state
 
 - Chuẩn hóa identifier nội bộ của `NetState`, `WGSockClient`, `SockClient`.
