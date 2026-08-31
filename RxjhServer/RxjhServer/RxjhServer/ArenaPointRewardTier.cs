@@ -4,32 +4,32 @@ namespace xxjhServer;
 // Nghiệp vụ: mô hình phần thưởng điểm đấu trường.
 public class ArenaPointRewardTier
 {
-	private int _ranking;
+	private int rankingValue;
 
-	private int _placement;
+	private int placementValue;
 
-	private int _diamond;
+	private int diamondValue;
 
-	private int _martialHonor;
+	private int martialHonorValue;
 
-	private int _ingot;
+	private int ingotValue;
 
-	private string _money;
+	private string moneyValue;
 
-	private int _equipmentSetId;
+	private int equipmentSetIdValue;
 
-	private string _singleItem;
+	private string singleItemValue;
 
 	// Nghiệp vụ: lưu thứ hạng dùng để xác định phần thưởng đấu trường.
 	public int Ranking
 	{
 		get
 		{
-			return _ranking;
+			return rankingValue;
 		}
 		set
 		{
-			_ranking = value;
+			rankingValue = value;
 		}
 	}
 
@@ -40,11 +40,11 @@ public class ArenaPointRewardTier
 	{
 		get
 		{
-			return _placement;
+			return placementValue;
 		}
 		set
 		{
-			_placement = value;
+			placementValue = value;
 		}
 	}
 
@@ -52,11 +52,11 @@ public class ArenaPointRewardTier
 	{
 		get
 		{
-			return _diamond;
+			return diamondValue;
 		}
 		set
 		{
-			_diamond = value;
+			diamondValue = value;
 		}
 	}
 
@@ -64,11 +64,11 @@ public class ArenaPointRewardTier
 	{
 		get
 		{
-			return _martialHonor;
+			return martialHonorValue;
 		}
 		set
 		{
-			_martialHonor = value;
+			martialHonorValue = value;
 		}
 	}
 
@@ -76,11 +76,11 @@ public class ArenaPointRewardTier
 	{
 		get
 		{
-			return _ingot;
+			return ingotValue;
 		}
 		set
 		{
-			_ingot = value;
+			ingotValue = value;
 		}
 	}
 
@@ -88,11 +88,11 @@ public class ArenaPointRewardTier
 	{
 		get
 		{
-			return _money;
+			return moneyValue;
 		}
 		set
 		{
-			_money = value;
+			moneyValue = value;
 		}
 	}
 
@@ -100,11 +100,11 @@ public class ArenaPointRewardTier
 	{
 		get
 		{
-			return _equipmentSetId;
+			return equipmentSetIdValue;
 		}
 		set
 		{
-			_equipmentSetId = value;
+			equipmentSetIdValue = value;
 		}
 	}
 
@@ -112,11 +112,11 @@ public class ArenaPointRewardTier
 	{
 		get
 		{
-			return _singleItem;
+			return singleItemValue;
 		}
 		set
 		{
-			_singleItem = value;
+			singleItemValue = value;
 		}
 	}
 }

@@ -1130,3 +1130,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed four private `SevConnClass` connection/IP/server/world backing fields.
 - Preserved public properties, Chinese compatibility wrappers and hand-off state values.
+
+# Batch 2026-08-31: GS reward tier backing fields
+
+- Renamed 16 private reward model backing fields across arena and battle-royale tiers.
+- Preserved public properties, legacy typo wrappers, reward values and database mapping.
