@@ -579,9 +579,9 @@ public class Connect
 			hexString += "      ";
 		}
 		byte[] hexBytes = new byte[hexString.Length / 2];
-		for (int i = 0; i < hexBytes.Length; i++)
+		for (int hexByteIndex = 0; hexByteIndex < hexBytes.Length; hexByteIndex++)
 		{
-			hexBytes[i] = Convert.ToByte(hexString.Substring(i * 2, 2), 16);
+			hexBytes[hexByteIndex] = Convert.ToByte(hexString.Substring(hexByteIndex * 2, 2), 16);
 		}
 		return hexBytes;
 	}

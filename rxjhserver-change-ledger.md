@@ -3747,4 +3747,5 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: migrated additional GS broadcast/chat/faction/session field reads to `commandFields`; LoginServer interoperability unchanged; paired builds passed.
 2026-08-31: removed GS `Connect` dispatcher alias `array`; canonical payload field naming is complete in this dispatcher; protocol behavior unchanged.
 2026-08-31: renamed GS kick-session local `players` to `targetPlayer`; no logout command, cleanup counter or LoginServer sync change; paired builds passed.
+2026-08-31: renamed GS hex conversion loop index to `hexByteIndex`; no protocol or payload behavior change; paired builds passed.
 2026-08-31: removed LoginServer dispatcher alias `array`; canonical `commandFields` is now used across all branches without protocol or payload changes; paired builds passed.
