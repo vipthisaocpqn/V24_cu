@@ -7088,3 +7088,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize 20+ local references in `SockClient.cs` hand-off, server-list and login-recheck processing to English business names.
 - Preserve protocol command text, positional indexes, packet payloads, session properties and GS mapping; continue with the next large local-state cluster after checkpoint.
+
+## Batch 2026-08-31: LoginServer switch/reconnect locals
+
+- Normalize 20+ local references in switch notification, hand-off fallback, account lookup and reconnect branches.
+- Keep wire commands, indexes, fallback literals and cross-server state behavior unchanged.

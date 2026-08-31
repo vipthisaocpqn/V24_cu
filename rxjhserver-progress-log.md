@@ -3509,6 +3509,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 2026-08-31: completed remaining guild-war result identity reads using English canonical members; paired GS/LS Debug|x86 builds passed.
 2026-08-31: completed the final mapped `ApplicantCharacters` caller in `帮派战_门战.cs`; wrapper direction and collection semantics preserved, paired GS/LS Debug|x86 builds passed.
 2026-08-31: renamed 20+ local player-state references in LoginServer `SockClient.cs` hand-off/server-list/recheck branches to English business names; protocol indexes/commands and GS mapping unchanged, paired GS/LS Debug|x86 builds passed.
+2026-08-31: renamed 20+ local player references in LoginServer switch/reconnect and hand-off fallback branches; compiler, scope and protected protocol audits passed, paired GS/LS Debug|x86 builds passed.
 
 - Đối chiếu 22 entry point Chinese trong `Player`, `playerS` và `ATPlayerHandler`.
 - Xác nhận toàn bộ là wrapper/delegate tương thích gọi vào implementation English; không còn implementation Chinese độc lập trong phạm vi này.

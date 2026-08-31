@@ -424,3 +424,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed local player variables in `SockClient.cs` hand-off/server-list/recheck branches to English business names such as `originalServerPlayer`, `serverListPlayer`, `recheckedPlayer` and `accountPlayer`.
 - This is local-only: packet indexes, command strings, English properties, session behavior and GS receiver mapping are unchanged.
 - Verification: changed-scope residue, scope/collision review, protected protocol review, `git diff --check`, and paired GS/LoginServer `Debug|x86` builds passed.
+
+# Batch 2026-08-31: LoginServer switch/reconnect locals
+
+- Renamed additional local player references in switch notification, hand-off fallback, account lookup and reconnect branches to `switchingPlayer`, `targetPlayer`, `accountLookup` and `newPlayer`.
+- Preserved all command strings, positional packet fields, fallback values and GS hand-off semantics; paired builds passed.
