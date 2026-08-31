@@ -686,12 +686,12 @@ public class Connect
 	// Nghiệp vụ: phát thông báo truyền âm tới người chơi trong line.
 	public void BroadcastServerShout(string characterName, string noticeText, string serverLineId)
 	{
-		string name = characterName; string message = noticeText; string lineId = serverLineId;
+		string characterNameValue = characterName; string noticeMessage = noticeText; string serverLineValue = serverLineId;
 		try
 		{
 			foreach (Players connectedPlayer in World.allConnectedChars.Values)
 			{
-				connectedPlayer?.SendSystemMessage(message, 21, name + "「" + lineId + "线」");
+				connectedPlayer?.SendSystemMessage(noticeMessage, 21, characterNameValue + "「" + serverLineValue + "线」");
 			}
 		}
 		catch (Exception ex)
@@ -704,12 +704,12 @@ public class Connect
 	// Nghiệp vụ: phát thông báo vật phẩm rơi tới line server.
 	public void BroadcastDropNotice(string characterName, string noticeText, string serverLineId)
 	{
-		string name = characterName; string message = noticeText; string lineId = serverLineId;
+		string characterNameValue = characterName; string noticeMessage = noticeText; string serverLineValue = serverLineId;
 		try
 		{
 			string noticeTemplate = World.NoiDungThongBaoxoiDoMoHopGietNguoi[0];
 			int noticeStyle = int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[0]);
-			World.BroadcastDropGlobalNotice(lineId + "线" + noticeTemplate, noticeStyle, message);
+			World.BroadcastDropGlobalNotice(serverLineValue + "线" + noticeTemplate, noticeStyle, noticeMessage);
 		}
 		catch (Exception ex)
 		{
@@ -721,12 +721,12 @@ public class Connect
 	// Nghiệp vụ: phát thông báo chung tới người chơi trong line.
 	public void BroadcastLineNotice(string characterName, string noticeText, string serverLineId)
 	{
-		string name = characterName; string message = noticeText; string lineId = serverLineId;
+		string characterNameValue = characterName; string noticeMessage = noticeText; string serverLineValue = serverLineId;
 		try
 		{
 			string noticeTemplate = World.NoiDungThongBaoxoiDoMoHopGietNguoi[3];
 			int noticeStyle = int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[3]);
-			World.BroadcastGlobalNotice(lineId + "线" + noticeTemplate, noticeStyle, message);
+			World.BroadcastGlobalNotice(serverLineValue + "线" + noticeTemplate, noticeStyle, noticeMessage);
 		}
 		catch (Exception ex)
 		{
@@ -738,12 +738,12 @@ public class Connect
 	// Nghiệp vụ: phát thông báo sự kiện đôi lứa tới client.
 	public void BroadcastCoupleNotice(string characterName, string noticeText)
 	{
-		string name = characterName; string message = noticeText;
+		string characterNameValue = characterName; string noticeMessage = noticeText;
 		try
 		{
 			string noticeTemplate = World.NoiDungThongBaoxoiDoMoHopGietNguoi[4];
 			int noticeStyle = int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[4]);
-			World.BroadcastGlobalNotice(noticeTemplate ?? "", noticeStyle, message);
+			World.BroadcastGlobalNotice(noticeTemplate ?? "", noticeStyle, noticeMessage);
 		}
 		catch (Exception ex)
 		{
@@ -755,12 +755,12 @@ public class Connect
 	// Nghiệp vụ: phát thông báo PK tới người chơi liên quan.
 	public void BroadcastPkNotice(string characterName, string noticeText)
 	{
-		string name = characterName; string message = noticeText;
+		string characterNameValue = characterName; string noticeMessage = noticeText;
 		try
 		{
 			string noticeTemplate = World.NoiDungThongBaoxoiDoMoHopGietNguoi[2];
 			int noticeStyle = int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[2]);
-			World.BroadcastPkGlobalNotice(noticeTemplate ?? "", noticeStyle, message);
+			World.BroadcastPkGlobalNotice(noticeTemplate ?? "", noticeStyle, noticeMessage);
 		}
 		catch (Exception ex)
 		{
@@ -772,12 +772,12 @@ public class Connect
 	// Nghiệp vụ: phát thông báo mở bảo hộp tới line server.
 	public void BroadcastBoxNotice(string characterName, string noticeText, string serverLineId)
 	{
-		string name = characterName; string message = noticeText; string lineId = serverLineId;
+		string characterNameValue = characterName; string noticeMessage = noticeText; string serverLineValue = serverLineId;
 		try
 		{
 			string noticeTemplate = World.NoiDungThongBaoxoiDoMoHopGietNguoi[1];
 			int noticeStyle = int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[1]);
-			World.BroadcastBoxGlobalNotice(lineId + "线" + noticeTemplate, noticeStyle, message);
+			World.BroadcastBoxGlobalNotice(serverLineValue + "线" + noticeTemplate, noticeStyle, noticeMessage);
 		}
 		catch (Exception ex)
 		{
@@ -789,12 +789,12 @@ public class Connect
 	// Nghiệp vụ: phát thông báo kết quả quay thưởng tới line server.
 	public void BroadcastLotteryNotice(string characterName, string noticeText, string serverLineId)
 	{
-		string name = characterName; string message = noticeText; string lineId = serverLineId;
+		string characterNameValue = characterName; string noticeMessage = noticeText; string serverLineValue = serverLineId;
 		try
 		{
 			string noticeTemplate = World.NoiDungThongBaoxoiDoMoHopGietNguoi[5];
 			int noticeStyle = int.Parse(World.MauThongBaoxoiDoMoHopVaGietNguoi[5]);
-			World.BroadcastBoxGlobalNotice(noticeTemplate ?? "", noticeStyle, message);
+			World.BroadcastBoxGlobalNotice(noticeTemplate ?? "", noticeStyle, noticeMessage);
 		}
 		catch (Exception ex)
 		{
@@ -819,7 +819,7 @@ public class Connect
 	// Nghiệp vụ: gửi thông báo hệ thống toàn server theo cấp độ.
 	public void SendGlobalAnnouncement(int announcementId, string noticeText)
 	{
-		string message = noticeText;
+		string announcementMessage = noticeText;
 		try
 		{
 			foreach (Players connectedPlayer in World.allConnectedChars.Values)
@@ -828,10 +828,10 @@ public class Connect
 				{
 					switch (announcementId)
 					{
-					case 0: connectedPlayer.SendSystemAnnouncement(message); break;
-					case 1: connectedPlayer.SendBannerAnnouncement(message); break;
-					case 2: connectedPlayer.SendSystemMessage(message, 10, "系统提示"); break;
-					case 3: connectedPlayer.SendSystemMessage(message, 6, "公告"); break;
+					case 0: connectedPlayer.SendSystemAnnouncement(announcementMessage); break;
+					case 1: connectedPlayer.SendBannerAnnouncement(announcementMessage); break;
+					case 2: connectedPlayer.SendSystemMessage(announcementMessage, 10, "系统提示"); break;
+					case 3: connectedPlayer.SendSystemMessage(announcementMessage, 6, "公告"); break;
 					}
 				}
 			}

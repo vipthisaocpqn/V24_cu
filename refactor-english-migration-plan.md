@@ -7580,3 +7580,9 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Chuẩn hóa các private backing fields của `LionRoarEntry` và `TxtClass` sang English.
 - Giữ nguyên property public, Chinese compatibility wrapper, dữ liệu message và serialization shape.
 - Audit collision/reference và build GS + LoginServer `Debug|x86` đều thành công.
+
+## Batch 2026-08-31: GS inter-server broadcast locals
+
+- Chuẩn hóa locals English trong 8 luồng broadcast liên server/client.
+- Audit wrapper direction, substring collision, notice index/style và protected protocol strings.
+- GS và LoginServer `Debug|x86` build thành công.

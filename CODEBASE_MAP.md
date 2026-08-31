@@ -915,3 +915,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed private backing fields in `LionRoarEntry` and `TxtClass` to English names.
 - Preserved public property names, Chinese compatibility type/property wrappers, serialization shape and message routing data.
+
+# Batch 2026-08-31: GS inter-server broadcast locals
+
+- Normalized English local identifiers across shout, drop, line, couple, PK, box, lottery and global announcement flows.
+- Preserved Chinese command strings, notice indexes/styles, packet behavior and compatibility wrappers.
