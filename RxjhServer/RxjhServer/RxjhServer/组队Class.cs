@@ -305,8 +305,10 @@ public class 组队Class : IDisposable
 	}
 
 	// Nghiệp vụ: chuyển quyền trưởng party và đồng bộ thành viên.
-	public void TransferPartyLeaderCore(Players 本人, Players 队长类)
+	public void TransferPartyLeaderCore(Players member, Players newLeader)
 	{
+		Players 本人 = member;
+		Players 队长类 = newLeader;
 		try
 		{
 			队长 = 队长类.UserName;
@@ -324,8 +326,9 @@ public class 组队Class : IDisposable
 	}
 
 	// Nghiệp vụ: gửi thông báo và cập nhật hiệu ứng khi thêm thành viên party.
-	public void AddPartyMemberPromptCore(Players 队员)
+	public void AddPartyMemberPromptCore(Players partyMember)
 	{
+		Players 队员 = partyMember;
 		try
 		{
 			计算方天灵盾组队加成();
@@ -479,8 +482,10 @@ public class 组队Class : IDisposable
 	}
 
 	// Nghiệp vụ: xử lý thành viên rời party và dọn trạng thái liên quan.
-	public void RemovePartyMemberCore(Players 队员, int 退出ID)
+	public void RemovePartyMemberCore(Players partyMember, int leaveId)
 	{
+		Players 队员 = partyMember;
+		int 退出ID = leaveId;
 		try
 		{
 			队员.FLD_PhuongThienLinhThuTangTheoPhanTram = 0.0;

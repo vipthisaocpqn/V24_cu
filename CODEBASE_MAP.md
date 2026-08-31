@@ -1272,6 +1272,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed private wedding venue, ceremony-end and bride-entrance timer state to English.
 - Preserved Chinese venue values, timer behavior and public property compatibility.
 
+# Batch 2026-08-31: GS party core parameter bridge
+
+- Added English semantic parameter names to party leader transfer and member add/remove core methods.
+- Preserved Chinese local aliases and wrappers, party behavior and all protocol surfaces.
+
 # Batch 2026-08-31: GS drop API parameter normalization
 
 - Normalized abbreviated internal parameters in `DropClass` methods to English semantic names.

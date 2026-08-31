@@ -7942,3 +7942,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Rename private ceremony state and timer backing fields with exact caller mapping.
 - Preserve venue literals, public accessors and event timing; paired build passed.
+
+## Batch 2026-08-31: GS party core parameter bridge
+
+- Introduce English parameter names for core party operations while preserving legacy aliases and wrappers.
+- Audit parameter types/callers and paired builds before the next party batch.
