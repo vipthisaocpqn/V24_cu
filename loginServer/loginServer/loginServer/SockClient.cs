@@ -717,12 +717,12 @@ namespace loginServer
 					break;
 				case "更新服务器配置":
 					commandCode = 24;
-					MaxOnlinePlayers = int.Parse(array[2]);
+					MaxOnlinePlayers = int.Parse(commandFields[2]);
 					Form1.WriteLine(3, "帐号验证收到：" + commandText);
 					break;
 				case "服务器连接登陆":
 					commandCode = 25;
-					HandleServerConnectionLogin(array[1], array[2], commandText);
+					HandleServerConnectionLogin(commandFields[1], commandFields[2], commandText);
 					break;
 				case "狮子吼":
 					commandCode = 30;
@@ -730,14 +730,14 @@ namespace loginServer
 					{
 						World.LionRoarQueue.Enqueue(new 狮子吼Class
 						{
-							FLD_INDEX = int.Parse(array[1]),
-							UserName = array[2],
+							FLD_INDEX = int.Parse(commandFields[1]),
+							UserName = commandFields[2],
 							TxtId = World.LionRoarId,
-							Txt = array[3],
-							UserClientIP = array[4],
-									LineId = int.Parse(array[5]),
-							Map = int.Parse(array[6]),
-									Style = int.Parse(array[7])
+							Txt = commandFields[3],
+							UserClientIP = commandFields[4],
+									LineId = int.Parse(commandFields[5]),
+							Map = int.Parse(commandFields[6]),
+									Style = int.Parse(commandFields[7])
 						});
 						if (World.LionRoarId >= 127)
 						{
@@ -750,36 +750,36 @@ namespace loginServer
 					}
 					else
 					{
-						SendText("狮子吼|NO|" + array[1]);
+						SendText("狮子吼|NO|" + commandFields[1]);
 					}
 					break;
 				case "传音消息":
 					commandCode = 31;
-					World.SendVoiceMessage(array[1], array[2], array[3], array[4], int.Parse(array[5]), array[6]);
+					World.SendVoiceMessage(commandFields[1], commandFields[2], commandFields[3], commandFields[4], int.Parse(commandFields[5]), commandFields[6]);
 					break;
 				case "帮派消息":
 					commandCode = 32;
-					World.SendFactionMessage(array[1], array[3]);
+					World.SendFactionMessage(commandFields[1], commandFields[3]);
 					break;
 				case "同盟聊天":
 					commandCode = 33;
-					World.SendAllianceMessage(array[1], array[2], array[3], array[4]);
+					World.SendAllianceMessage(commandFields[1], commandFields[2], commandFields[3], commandFields[4]);
 					break;
 				case "全线公告":
 					commandCode = 34;
 					foreach (SockClient globalNoticeClient in World.ServerLst.Values)
 					{
-						globalNoticeClient.SendText("全线公告|" + array[1] + "|" + array[2] + "|" + array[3]);
+						globalNoticeClient.SendText("全线公告|" + commandFields[1] + "|" + commandFields[2] + "|" + commandFields[3]);
 					}
 					break;
 				case "离线挂机":
 				{
 					commandCode = 35;
-					if (World.Players.TryGetValue(array[1], out var onlinePlayer))
+					if (World.Players.TryGetValue(commandFields[1], out var onlinePlayer))
 					{
 						onlinePlayer.OfflineTraining = "1";
 					}
-					var accountTrainingState = World.QueryAccountPlayer(array[1]);
+					var accountTrainingState = World.QueryAccountPlayer(commandFields[1]);
 					if (accountTrainingState != null)
 					{
 						accountTrainingState.OfflineTraining = "1";
@@ -790,7 +790,7 @@ namespace loginServer
 				{
 					commandCode = 36;
 					commandCode = 37;
-					string[] characterNames = array[2].Split(';');
+					string[] characterNames = commandFields[2].Split(';');
 					string matchedNames = string.Empty;
 					commandCode = 38;
 					string[] characterNameAliases = characterNames;
@@ -818,15 +818,15 @@ namespace loginServer
 					if (matchedNames.Length > 0)
 					{
 						commandCode = 44;
-						SendText("查人物|" + array[1] + "|" + matchedNames);
+						SendText("查人物|" + commandFields[1] + "|" + matchedNames);
 					}
 					break;
 				}
 				case "更新服务器端口":
 				{
 					commandCode = 45;
-					string targetZoneId = array[1];
-					string targetServerPort = array[2];
+					string targetZoneId = commandFields[1];
+					string targetServerPort = commandFields[2];
 					foreach (ServerClass serverGroup in World.ServerList)
 					{
 						foreach (ServerXlClass serverLine in serverGroup.ServerList)
@@ -837,7 +837,7 @@ namespace loginServer
 							}
 						}
 					}
-					Form1.WriteLine(3, "更新服务器端口ID：" + array[1] + array[2]);
+					Form1.WriteLine(3, "更新服务器端口ID：" + commandFields[1] + commandFields[2]);
 					break;
 				}
 				case "StartTV":

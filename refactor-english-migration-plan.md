@@ -7615,6 +7615,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Chuẩn hóa các field còn lại của `换线登陆` và `用户登陆` sang `commandFields`.
 - Audit account/world/server/IP/username mapping, queue và payload order; hai build pass.
 
+## Batch 2026-08-31: LoginServer session/logout message fields
+
+- Chuẩn hóa field reads của logout, cấu hình server, message routing, offline và tra cứu nhân vật.
+- Audit command literal, index cấu hình, session state và caller; GS + LoginServer `Debug|x86` pass.
+
 ## Batch 2026-08-31: LoginServer message model backing fields
 
 - Chuẩn hóa các private backing fields của `LionRoarEntry` và `TxtClass` sang English.

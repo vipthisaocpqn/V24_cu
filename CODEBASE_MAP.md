@@ -960,3 +960,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Migrated remaining `换线登陆` and `用户登陆` session field reads to `commandFields`.
 - Preserved account/world/server/IP/username mapping, connection queue behavior and command payload order.
+
+# Batch 2026-08-31: LoginServer session/logout message fields
+
+- Migrated logout, server configuration, server connection, shout/chat, offline and character lookup field reads to `commandFields`.
+- Preserved command literals, message routing, configuration indexes and session state behavior.
