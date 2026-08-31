@@ -3384,6 +3384,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Đã thêm 12 Chinese compatibility wrapper, tổng 24 method surface.
 - Audit hướng gọi: English public -> English core; Chinese wrapper -> English public; không recursion.
 - GS và LoginServer `Debug|x86` build thành công.
+
+### 2026-08-31 - LoginServer session-switch local normalization
+
+- Chuẩn hóa biến nội bộ trong `NotifyPlayerServerSwitch`, `CompletePlayerServerSwitch`, `ProcessDisposedQueue` và `RegisterLoggedInPlayer`.
+- Kiểm tra wrapper Chinese vẫn một chiều gọi English canonical; không sửa return code, giới hạn queue, bảng session/account hoặc hand-off.
+- GS build pass; LoginServer build pass với 2 cảnh báo CS0219 cũ trong `Player.cs`.
 2026-08-31: renamed 20+ LoginServer broadcast-loop locals in `SockClient.cs`; command strings and forwarded fields unchanged, paired GS/LS Debug|x86 builds passed.
 2026-08-31: renamed LoginServer frame-parser/PVP locals to English role names; CC99 framing, length calculation and PVP fields unchanged, paired GS/LS Debug|x86 builds passed.
 2026-08-31: renamed complete LoginServer `复查用户登陆` local arrays to `recheckEntries`/`entryFields`; positional mapping and session fields unchanged, paired GS/LS Debug|x86 builds passed.

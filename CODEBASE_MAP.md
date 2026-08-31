@@ -524,3 +524,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed `ProcessSerQueue` local whitelist and duplicate-account references to `whitelistEntry` and `existingAccountPlayer`.
 - Preserved multi-login exception rules, kick behavior, SQL/account state and the `用户登陆` wire command; paired builds passed.
+
+# Batch 2026-08-31: LoginServer session-switch locals
+
+- Renamed local session/world references in `NotifyPlayerServerSwitch`, `CompletePlayerServerSwitch`, `ProcessDisposedQueue`, and `RegisterLoggedInPlayer`.
+- Preserved English canonical APIs, Chinese compatibility wrappers, return codes, queue limit, account/session tables and hand-off behavior; paired builds passed.

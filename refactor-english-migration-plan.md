@@ -7188,3 +7188,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize whitelist and duplicate-account locals in `ProcessSerQueue`.
 - Preserve multi-login rules, kick behavior, SQL/account state and wire command.
+
+## Batch 2026-08-31: LoginServer session-switch locals
+
+- Normalize local session, world-id, disposal-queue and registration names.
+- Audit wrapper direction and preserve hand-off return codes, queue limit, tables and protocol behavior.

@@ -836,18 +836,18 @@ namespace loginServer
 		// Xử lý yêu cầu chuyển nhân vật sang line/server khác trong phiên đăng nhập.
 		public static int NotifyPlayerServerSwitch(string userId)
 		{
-			int result = 0;
+			int worldId = 0;
 			lock (Players)
 			{
-				foreach (playerS item in (IEnumerable<playerS>)Players.Values)
+				foreach (playerS session in (IEnumerable<playerS>)Players.Values)
 				{
-					if (RxjhClass.IsEquals(item.UserId, userId) && item.ConnectionState == 0)
+					if (RxjhClass.IsEquals(session.UserId, userId) && session.ConnectionState == 0)
 					{
-						item.BeginServerSwitch();
-						return int.Parse(item.WorldId);
+						session.BeginServerSwitch();
+						return int.Parse(session.WorldId);
 					}
 				}
-				return result;
+				return worldId;
 			}
 		}
 
@@ -869,18 +869,18 @@ namespace loginServer
 		// Nghiệp vụ: hoàn tất trạng thái chuyển máy chủ của nhân vật.
 		public static int CompletePlayerServerSwitch(string userId)
 		{
-			int result = 0;
+			int worldId = 0;
 			lock (Players)
 			{
-				foreach (playerS item in (IEnumerable<playerS>)Players.Values)
+				foreach (playerS session in (IEnumerable<playerS>)Players.Values)
 				{
-					if (RxjhClass.IsEquals(item.UserId, userId) && item.ConnectionState == 0)
+					if (RxjhClass.IsEquals(session.UserId, userId) && session.ConnectionState == 0)
 					{
-						item.ServerSwitchState = 0;
-						return int.Parse(item.WorldId);
+						session.ServerSwitchState = 0;
+						return int.Parse(session.WorldId);
 					}
 				}
-				return result;
+				return worldId;
 			}
 		}
 
@@ -891,14 +891,14 @@ namespace loginServer
 		{
 			try
 			{
-				int num = 0;
-				while (num < 200 && m_Disposed.Count > 0)
+				int disposedCount = 0;
+				while (disposedCount < 200 && m_Disposed.Count > 0)
 				{
-					num++;
-					NetState netState = (NetState)m_Disposed.Dequeue();
+					disposedCount++;
+					NetState disposedState = (NetState)m_Disposed.Dequeue();
 					try
 					{
-						netState.RemoveWorldId();
+						disposedState.RemoveWorldId();
 					}
 					catch (Exception ex)
 					{
@@ -920,22 +920,22 @@ namespace loginServer
 			{
 				if (QueryPlayer(userId) == null)
 				{
-					playerS playerS2 = new playerS();
-					playerS2.UserId = userId;
-					playerS2.ConnectionState = 1;
+					playerS registeredPlayer = new playerS();
+					registeredPlayer.UserId = userId;
+					registeredPlayer.ConnectionState = 1;
 					lock (Players)
 					{
-						Players.Add(userId, playerS2);
+						Players.Add(userId, registeredPlayer);
 					}
 				}
 				if (QueryAccountPlayer(userId) == null)
 				{
-					playerS playerS3 = new playerS();
-					playerS3.UserId = userId;
-					playerS3.ConnectionState = 1;
+					playerS accountPlayer = new playerS();
+					accountPlayer.UserId = userId;
+					accountPlayer.ConnectionState = 1;
 					lock (PlayersTemp)
 					{
-						PlayersTemp.Add(userId, playerS3);
+						PlayersTemp.Add(userId, accountPlayer);
 					}
 				}
 				return true;
