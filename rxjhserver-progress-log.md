@@ -3391,6 +3391,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Giữ nguyên public item/DB properties và semantics thuộc tính vật phẩm.
 - Audit và build GS/LoginServer `Debug|x86` thành công.
 
+## Batch 2026-08-31: GS PVP and boss-siege lifecycle state
+
+- Chuẩn hóa 20 private timer/player/event state trong `EvePVPClass` và `boss攻城`.
+- Audit substring collision đã sửa một residue; giữ nguyên handler/wrapper và gameplay protocol.
+- GS và LoginServer `Debug|x86` build thành công.
+
 ## Batch 2026-08-31: GS instance map/NPC helper methods
 
 - Đổi sáu helper private Chinese lấy map/NPC phó bản sang English.

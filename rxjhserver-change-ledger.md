@@ -3790,6 +3790,7 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: normalized NpcClass death-reward internal parameters/locals; preserved wrappers, overloads, packet paths and gameplay calculations; paired build passed.
 2026-08-31: renamed 20 NpcClass private attribute backing fields; restored public Max_xxjh_HP/FLD_SFYJ after caller audit; paired build passed.
 2026-08-31: renamed 22 ItemSellClass/Itimesx private backing fields; preserved public item/DB properties and attribute semantics; paired build passed.
+2026-08-31: renamed 20 private EvePVPClass/boss siege lifecycle identifiers; fixed one substring collision; preserved handlers, wrappers and gameplay protocol; paired build passed.
 2026-08-31: renamed six private NpcClass instance map/NPC helpers with Vietnamese business comments; preserved callers, IDs and public/protocol surfaces; paired build passed.
 2026-08-31: renamed LoginServer KillClass/playerS private session backing state; preserved public properties, wrappers and hand-off identifiers; paired build passed.
 2026-08-31: renamed 25 LoginServer World private backing identifiers; preserved config keys, public properties, defaults and routing/protocol values; paired build passed.

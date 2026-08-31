@@ -13,27 +13,27 @@ public class boss攻城 : IDisposable
 	// wrapper tương thích cho kết thúc công thành BOSS.
 	// wrapper tương thích: kết thúc sự kiện công thành Boss.
 	public void BOSS战攻城结束(object timerSource, ElapsedEventArgs timerEvent) => EndBossSiegeEvent(timerSource, timerEvent);
-	private System.Timers.Timer timer_0;
+	private System.Timers.Timer countdownTimer;
 
-	private System.Timers.Timer timer_1;
+	private System.Timers.Timer eventEndTimer;
 
-	private DateTime dateTime_0;
+	private DateTime eventDeadline;
 
-	private DateTime iqOqpBruKS;
+	private DateTime eventStartTime;
 
-	private ConcurrentDictionary<int, NpcClass> dictionary_0;
+	private ConcurrentDictionary<int, NpcClass> siegeNpcs;
 
-	private int int_0;
+	private int eventState;
 
 	public boss攻城()
 	{
-		dictionary_0 = new ConcurrentDictionary<int, NpcClass>();
-		dictionary_0.Clear();
-		dateTime_0 = DateTime.Now.AddMinutes(World.BOSS攻城倒计时);
-		timer_0 = new System.Timers.Timer(60000.0);
-		timer_0.Elapsed += BroadcastBossSiegeCountdown;
-		timer_0.Enabled = true;
-		timer_0.AutoReset = true;
+		siegeNpcs = new ConcurrentDictionary<int, NpcClass>();
+		siegeNpcs.Clear();
+		eventDeadline = DateTime.Now.AddMinutes(World.BOSS攻城倒计时);
+		countdownTimer = new System.Timers.Timer(60000.0);
+		countdownTimer.Elapsed += BroadcastBossSiegeCountdown;
+		countdownTimer.Enabled = true;
+		countdownTimer.AutoReset = true;
 		BroadcastBossSiegeCountdown(null, null);
 	}
 
@@ -42,7 +42,7 @@ public class boss攻城 : IDisposable
 	{
 		try
 		{
-			int num = (int)dateTime_0.Subtract(DateTime.Now).TotalSeconds;
+			int num = (int)eventDeadline.Subtract(DateTime.Now).TotalSeconds;
 			if (num > 0)
 			{
 				foreach (Players value in World.allConnectedChars.Values)
@@ -52,23 +52,23 @@ public class boss攻城 : IDisposable
 				}
 				return;
 			}
-			timer_0.Enabled = false;
-			timer_0.Close();
-			timer_0.Dispose();
-			iqOqpBruKS = DateTime.Now.AddMinutes(World.BOSS攻城时间);
-			timer_1 = new System.Timers.Timer(60000.0);
-		timer_1.Elapsed += EndBossSiegeEvent;
-			timer_1.Enabled = true;
+			countdownTimer.Enabled = false;
+			countdownTimer.Close();
+			countdownTimer.Dispose();
+			eventStartTime = DateTime.Now.AddMinutes(World.BOSS攻城时间);
+			eventEndTimer = new System.Timers.Timer(60000.0);
+		eventEndTimer.Elapsed += EndBossSiegeEvent;
+			eventEndTimer.Enabled = true;
 			try
 			{
 				foreach (攻城怪物 item in World.攻城怪物列表)
 				{
 					NpcClass npcClass = World.AddBossEveNpc(item.FLD_PID, item.FLD_X, item.FLD_Y, item.FLD_MID);
-					if (npcClass != null && !dictionary_0.ContainsKey(npcClass.FLD_INDEX))
+					if (npcClass != null && !siegeNpcs.ContainsKey(npcClass.FLD_INDEX))
 					{
-						dictionary_0.TryAdd(npcClass.FLD_INDEX, npcClass);
+						siegeNpcs.TryAdd(npcClass.FLD_INDEX, npcClass);
 					}
-					int_0 = item.FLD_MID;
+					eventState = item.FLD_MID;
 				}
 				World.BroadcastSystemNotice("BOSS攻城开始。大家有" + World.BOSS攻城时间 + "分钟的时间来清理BOSS", 6, "公告");
 			}
@@ -89,10 +89,10 @@ public class boss攻城 : IDisposable
 		try
 		{
 			int num = 0;
-			int num2 = (int)iqOqpBruKS.Subtract(DateTime.Now).TotalSeconds;
+			int num2 = (int)eventStartTime.Subtract(DateTime.Now).TotalSeconds;
 			if (num2 > 0)
 			{
-				foreach (NpcClass value in dictionary_0.Values)
+				foreach (NpcClass value in siegeNpcs.Values)
 				{
 					if (!value.NPC死亡)
 					{
@@ -112,10 +112,10 @@ public class boss攻城 : IDisposable
 					return;
 				}
 			}
-			timer_1.Enabled = false;
-			timer_1.Close();
-			timer_1.Dispose();
-			foreach (NpcClass value3 in dictionary_0.Values)
+			eventEndTimer.Enabled = false;
+			eventEndTimer.Close();
+			eventEndTimer.Dispose();
+			foreach (NpcClass value3 in siegeNpcs.Values)
 			{
 				if (!value3.NPC死亡)
 				{
@@ -124,12 +124,12 @@ public class boss攻城 : IDisposable
 			}
 			if (num > 0)
 			{
-				World.BroadcastSystemNotice("非常遗憾，怪物们已经占领[" + 坐标Class.GetMapName(int_0) + "]你们的安全正在受到威胁，请在下一次战斗中务必把可恶的怪物消灭掉", 6, "公告");
+				World.BroadcastSystemNotice("非常遗憾，怪物们已经占领[" + 坐标Class.GetMapName(eventState) + "]你们的安全正在受到威胁，请在下一次战斗中务必把可恶的怪物消灭掉", 6, "公告");
 				Dispose();
 			}
 			else
 			{
-				World.BroadcastSystemNotice("[" + 坐标Class.GetMapName(int_0) + "]保卫战中获得胜利", 6, "公告");
+				World.BroadcastSystemNotice("[" + 坐标Class.GetMapName(eventState) + "]保卫战中获得胜利", 6, "公告");
 				Dispose();
 			}
 		}
@@ -144,7 +144,7 @@ public class boss攻城 : IDisposable
 		try
 		{
 			List<NpcClass> list = new List<NpcClass>();
-			foreach (NpcClass value in dictionary_0.Values)
+			foreach (NpcClass value in siegeNpcs.Values)
 			{
 				list.Add(value);
 			}
@@ -156,18 +156,18 @@ public class boss攻城 : IDisposable
 				}
 				list.Clear();
 			}
-			dictionary_0.Clear();
-			if (timer_0 != null)
+			siegeNpcs.Clear();
+			if (countdownTimer != null)
 			{
-				timer_0.Enabled = false;
-				timer_0.Close();
-				timer_0.Dispose();
+				countdownTimer.Enabled = false;
+				countdownTimer.Close();
+				countdownTimer.Dispose();
 			}
-			if (timer_1 != null)
+			if (eventEndTimer != null)
 			{
-				timer_1.Enabled = false;
-				timer_1.Close();
-				timer_1.Dispose();
+				eventEndTimer.Enabled = false;
+				eventEndTimer.Close();
+				eventEndTimer.Dispose();
 			}
 			World.boss攻城 = null;
 			Form1.WriteLine(22, "BOSS攻城活动结束");
