@@ -103,10 +103,10 @@ namespace loginServer
 		}
 
 		// Nghiệp vụ: kiểm tra connection native đã tồn tại trong danh sách server.
-		private bool InList(IntPtr key)
+		private bool InList(IntPtr nativeConnectionId)
 		{
-			SockClient value;
-			return World.ServerLst.TryGetValue(key, out value);
+			SockClient registeredClient;
+			return World.ServerLst.TryGetValue(nativeConnectionId, out registeredClient);
 		}
 
 		// Nghiệp vụ: đóng phiên kết nối game server và đồng bộ toàn bộ người chơi liên quan.

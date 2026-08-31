@@ -3679,3 +3679,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: renamed GS private socket field `listenSocket` to `connectionSocket`; socket lifecycle, async callbacks and native semantics unchanged, paired builds passed.
 2026-08-31: renamed GS retry timer and setup endpoint locals to `connectionRetryTimer` and `loginServerEndpoint`; interval, config values, callbacks and socket lifecycle unchanged, paired builds passed.
 2026-08-31: renamed LoginServer private `SevConn`/`ServerInfo` fields to `connectionSession`/`serverInfo`; public bridges, native identity, queueing and disposal behavior unchanged, paired builds passed.
+2026-08-31: migrated LoginServer private `InList` lookup locals to `nativeConnectionId` and `registeredClient`; registry identity, callers and socket compatibility unchanged, paired builds passed.

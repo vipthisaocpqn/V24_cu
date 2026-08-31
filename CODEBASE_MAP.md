@@ -654,3 +654,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed private `SevConn` and `ServerInfo` fields to `connectionSession` and `serverInfo`.
 - Preserved public compatibility properties, native connection identity, session queueing and disposal behavior; paired builds passed.
+
+# Batch 2026-08-31: LoginServer connection registry helper
+
+- Normalized private `InList` lookup names to `nativeConnectionId` and `registeredClient`.
+- Preserved registry identity, caller behavior and socket compatibility contract; paired builds passed.

@@ -7318,3 +7318,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize private session and server-info storage names.
 - Audit public property bridges, native identity, queueing and disposal behavior.
+
+## Batch 2026-08-31: LoginServer connection registry helper
+
+- Normalize private connection-registry lookup names.
+- Audit registry identity, callers and socket compatibility behavior.
