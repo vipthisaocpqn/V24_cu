@@ -1207,6 +1207,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed 20 private NPC attribute backing fields in `NpcClass`.
 - Preserved public `Max_xxjh_HP`, `FLD_SFYJ`, coordinate and DB-facing property names after caller audit.
 
+# Batch 2026-08-31: GS item-sale and item-attribute model state
+
+- Renamed 22 private backing fields in `ItemSellClass` and `Itimesx`.
+- Preserved public item/DB properties, SQL mapping and item attribute semantics.
+
 # Batch 2026-08-31: GS drop API parameter normalization
 
 - Normalized abbreviated internal parameters in `DropClass` methods to English semantic names.

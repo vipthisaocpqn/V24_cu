@@ -3789,4 +3789,5 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: refactored 19 private NpcClass state identifiers; retained public templayer after protected-surface audit; paired build passed.
 2026-08-31: normalized NpcClass death-reward internal parameters/locals; preserved wrappers, overloads, packet paths and gameplay calculations; paired build passed.
 2026-08-31: renamed 20 NpcClass private attribute backing fields; restored public Max_xxjh_HP/FLD_SFYJ after caller audit; paired build passed.
+2026-08-31: renamed 22 ItemSellClass/Itimesx private backing fields; preserved public item/DB properties and attribute semantics; paired build passed.
 2026-08-31: normalized GS DropClass internal method parameters; preserved overloads, wrappers, FLD mapping and drop behavior; paired build passed.

@@ -7862,6 +7862,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Refactored 20 private backing identifiers for NPC attributes and lifecycle state.
 - Compiler audit restored public `Max_xxjh_HP`/`FLD_SFYJ`; no external caller or protected surface was changed.
 
+## Batch 2026-08-31: GS item-sale and item-attribute model state
+
+- Refactored 22 private backing identifiers in item sale and attribute models.
+- Residue/caller/type audit and paired GS/LoginServer builds passed; DB/protocol surfaces unchanged.
+
 ## Batch 2026-08-31: GS drop API parameter normalization
 
 - Normalized `leve`, `play`, `MID`, `NID` internal parameters across drop methods.

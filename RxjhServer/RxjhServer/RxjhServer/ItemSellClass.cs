@@ -2,49 +2,49 @@ namespace xxjhServer;
 
 public class ItemSellClass
 {
-	private int _ID;
+	private int itemIdValue;
 
-	private int _NJ;
+	private int itemLevelValue;
 
-	private int _xeside;
+	private int sideValue;
 
-	private int _Type;
+	private int itemTypeValue;
 
-	private int _Magic0;
+	private int magicValue0;
 
-	private int _Magic1;
+	private int magicValue1;
 
-	private int _Magic2;
+	private int magicValue2;
 
-	private int _Magic3;
+	private int magicValue3;
 
-	private int _Magic4;
+	private int magicValue4;
 
-	private int _Magic5;
+	private int magicValue5;
 
-	private int _awakening;
+	private int awakeningValue;
 
-	private int _evolution;
+	private int evolutionValue;
 
-	private string _name;
+	private string itemNameValue;
 
-	private int _intermediateSoulBinding;
+	private int intermediateSoulBindingValue;
 
-	private string _sql;
+	private string sqlTextValue;
 
-	private int _DAYS;
+	private int durationDaysValue;
 
-	private int _BD;
+	private int bindingValue;
 
 	public int 中级附魂
 	{
 		get
 		{
-			return _intermediateSoulBinding;
+			return intermediateSoulBindingValue;
 		}
 		set
 		{
-			_intermediateSoulBinding = value;
+			intermediateSoulBindingValue = value;
 		}
 	}
 
@@ -52,11 +52,11 @@ public class ItemSellClass
 	{
 		get
 		{
-			return _name;
+			return itemNameValue;
 		}
 		set
 		{
-			_name = value;
+			itemNameValue = value;
 		}
 	}
 
@@ -64,11 +64,11 @@ public class ItemSellClass
 	{
 		get
 		{
-			return _sql;
+			return sqlTextValue;
 		}
 		set
 		{
-			_sql = value;
+			sqlTextValue = value;
 		}
 	}
 
@@ -76,11 +76,11 @@ public class ItemSellClass
 	{
 		get
 		{
-			return _NJ;
+			return itemLevelValue;
 		}
 		set
 		{
-			_NJ = value;
+			itemLevelValue = value;
 		}
 	}
 
@@ -88,11 +88,11 @@ public class ItemSellClass
 	{
 		get
 		{
-			return _DAYS;
+			return durationDaysValue;
 		}
 		set
 		{
-			_DAYS = value;
+			durationDaysValue = value;
 		}
 	}
 
@@ -100,11 +100,11 @@ public class ItemSellClass
 	{
 		get
 		{
-			return _BD;
+			return bindingValue;
 		}
 		set
 		{
-			_BD = value;
+			bindingValue = value;
 		}
 	}
 
@@ -112,11 +112,11 @@ public class ItemSellClass
 	{
 		get
 		{
-			return _Magic0;
+			return magicValue0;
 		}
 		set
 		{
-			_Magic0 = value;
+			magicValue0 = value;
 		}
 	}
 
@@ -124,11 +124,11 @@ public class ItemSellClass
 	{
 		get
 		{
-			return _ID;
+			return itemIdValue;
 		}
 		set
 		{
-			_ID = value;
+			itemIdValue = value;
 		}
 	}
 
@@ -136,11 +136,11 @@ public class ItemSellClass
 	{
 		get
 		{
-			return _Magic4;
+			return magicValue4;
 		}
 		set
 		{
-			_Magic4 = value;
+			magicValue4 = value;
 		}
 	}
 
@@ -148,11 +148,11 @@ public class ItemSellClass
 	{
 		get
 		{
-			return _Type;
+			return itemTypeValue;
 		}
 		set
 		{
-			_Type = value;
+			itemTypeValue = value;
 		}
 	}
 
@@ -160,11 +160,11 @@ public class ItemSellClass
 	{
 		get
 		{
-			return _Magic1;
+			return magicValue1;
 		}
 		set
 		{
-			_Magic1 = value;
+			magicValue1 = value;
 		}
 	}
 
@@ -172,11 +172,11 @@ public class ItemSellClass
 	{
 		get
 		{
-			return _Magic2;
+			return magicValue2;
 		}
 		set
 		{
-			_Magic2 = value;
+			magicValue2 = value;
 		}
 	}
 
@@ -184,11 +184,11 @@ public class ItemSellClass
 	{
 		get
 		{
-			return _Magic5;
+			return magicValue5;
 		}
 		set
 		{
-			_Magic5 = value;
+			magicValue5 = value;
 		}
 	}
 
@@ -196,11 +196,11 @@ public class ItemSellClass
 	{
 		get
 		{
-			return _Magic3;
+			return magicValue3;
 		}
 		set
 		{
-			_Magic3 = value;
+			magicValue3 = value;
 		}
 	}
 
@@ -208,11 +208,11 @@ public class ItemSellClass
 	{
 		get
 		{
-			return _awakening;
+			return awakeningValue;
 		}
 		set
 		{
-			_awakening = value;
+			awakeningValue = value;
 		}
 	}
 
@@ -220,11 +220,11 @@ public class ItemSellClass
 	{
 		get
 		{
-			return _evolution;
+			return evolutionValue;
 		}
 		set
 		{
-			_evolution = value;
+			evolutionValue = value;
 		}
 	}
 
@@ -232,11 +232,11 @@ public class ItemSellClass
 	{
 		get
 		{
-			return _xeside;
+			return sideValue;
 		}
 		set
 		{
-			_xeside = value;
+			sideValue = value;
 		}
 	}
 

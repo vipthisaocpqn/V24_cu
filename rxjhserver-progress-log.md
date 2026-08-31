@@ -3385,6 +3385,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Audit hướng gọi: English public -> English core; Chinese wrapper -> English public; không recursion.
 - GS và LoginServer `Debug|x86` build thành công.
 
+## Batch 2026-08-31: GS item-sale and item-attribute model state
+
+- Chuẩn hóa 22 private backing fields trong `ItemSellClass` và `Itimesx`.
+- Giữ nguyên public item/DB properties và semantics thuộc tính vật phẩm.
+- Audit và build GS/LoginServer `Debug|x86` thành công.
+
 ## Batch 2026-08-31: GS NPC death-reward locals
 
 - Chuẩn hóa tên tham số/biến trung gian trong luồng quest drop, death và reward.

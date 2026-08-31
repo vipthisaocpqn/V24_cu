@@ -4,24 +4,24 @@ namespace xxjhServer;
 
 public class Itimesx
 {
-	private int _quantity;
+	private int quantityValue;
 
-	private int _attributeType;
+	private int attributeTypeValue;
 
-	private int _qigongAttributeType;
+	private int qigongAttributeTypeValue;
 
-	private int _attributeQuantity;
+	private int attributeQuantityValue;
 
 	// Nghiệp vụ: lưu số lượng thuộc tính của item trong dữ liệu hợp thành.
 	public int Quantity
 	{
 		get
 		{
-			return _quantity;
+			return quantityValue;
 		}
 		set
 		{
-			_quantity = value;
+			quantityValue = value;
 		}
 	}
 
@@ -30,11 +30,11 @@ public class Itimesx
 	{
 		get
 		{
-			return _attributeType;
+			return attributeTypeValue;
 		}
 		set
 		{
-			_attributeType = value;
+			attributeTypeValue = value;
 		}
 	}
 
@@ -43,11 +43,11 @@ public class Itimesx
 	{
 		get
 		{
-			return _qigongAttributeType;
+			return qigongAttributeTypeValue;
 		}
 		set
 		{
-			_qigongAttributeType = value;
+			qigongAttributeTypeValue = value;
 		}
 	}
 
@@ -56,11 +56,11 @@ public class Itimesx
 	{
 		get
 		{
-			return _attributeQuantity;
+			return attributeQuantityValue;
 		}
 		set
 		{
-			_attributeQuantity = value;
+			attributeQuantityValue = value;
 		}
 	}
 
