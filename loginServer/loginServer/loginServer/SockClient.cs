@@ -904,15 +904,15 @@ namespace loginServer
 
 		// Đóng gói và gửi payload LS-GS với header độ dài hiện hữu.
 		// Nghiệp vụ: ghi header length và gửi packet đã frame qua native socket.
-		public unsafe void SendFramedPacket(byte[] packetData, int packetLength)
+		public unsafe void SendFramedPacket(byte[] payloadBytes, int payloadLength)
 		{
 			try
 			{
-				byte[] framedPayload = new byte[packetLength + 6];
+				byte[] framedPayload = new byte[payloadLength + 6];
 				framedPayload[0] = 204;
 				framedPayload[1] = 153;
-				Buffer.BlockCopy(BitConverter.GetBytes(packetLength), 0, framedPayload, 2, 4);
-				Buffer.BlockCopy(packetData, 0, framedPayload, 6, packetLength);
+				Buffer.BlockCopy(BitConverter.GetBytes(payloadLength), 0, framedPayload, 2, 4);
+				Buffer.BlockCopy(payloadBytes, 0, framedPayload, 6, payloadLength);
 				fixed (byte* packetPointer = framedPayload)
 				{
 					serverInfo.ListenerServer.Send(serverInfo.NativeConnectionId, (IntPtr)packetPointer, framedPayload.Length);
@@ -925,9 +925,9 @@ namespace loginServer
 		}
 
 		// wrapper tương thích cho caller legacy gửi payload đã mã hóa.
-		public unsafe void 发送(byte[] packetData, int packetLength)
+		public unsafe void 发送(byte[] payloadBytes, int payloadLength)
 		{
-			SendFramedPacket(packetData, packetLength);
+			SendFramedPacket(payloadBytes, payloadLength);
 		}
 
 		// Nghiệp vụ: bật trạng thái xử lý hoạt động của kết nối LoginServer-GS.

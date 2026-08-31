@@ -7655,6 +7655,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Chuẩn hóa loop indices cấu hình và database row thành `regionIndex`/`rowIndex`.
 - Giữ nguyên config keys, SQL query/columns, thứ tự row và session initialization; hai build pass.
 
+## Batch 2026-08-31: LoginServer framed-send parameter naming
+
+- Chuẩn hóa tham số `SendFramedPacket` và wrapper gửi packet thành `payloadBytes`/`payloadLength`.
+- Giữ nguyên header CC99, length, offset copy và native send; hai build pass.
+
 ## Batch 2026-08-31: GS hex transport loop naming
 
 - Chuẩn hóa loop index chuyển hex thành byte sang `hexByteIndex`.

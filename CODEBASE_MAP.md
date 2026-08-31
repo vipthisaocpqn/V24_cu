@@ -1001,6 +1001,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed configuration and database-row loop indices to `regionIndex` and `rowIndex` in `World.cs`.
 - Preserved configuration keys, SQL query/column names, row ordering and session initialization behavior.
 
+# Batch 2026-08-31: LoginServer framed-send parameter naming
+
+- Renamed `SendFramedPacket` and Chinese wrapper parameter locals to `payloadBytes`/`payloadLength`.
+- Preserved CC99 header, length field, copy offsets and native send behavior.
+
 # Batch 2026-08-31: GS hex transport loop naming
 
 - Renamed the private hex-to-byte conversion loop index to `hexByteIndex`.

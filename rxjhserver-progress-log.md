@@ -3386,6 +3386,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - GS và LoginServer `Debug|x86` build thành công.
 2026-08-31: normalized GS user-kick session local `players` to `targetPlayer`; cleanup counters, logout and LS sync preserved; paired builds passed.
 2026-08-31: renamed LoginServer `World` config/data loop indices to `regionIndex` and `rowIndex`; SQL/config surfaces unchanged; paired builds passed.
+2026-08-31: renamed LoginServer framed-send parameters to `payloadBytes`/`payloadLength` in English method and Chinese wrapper; transport behavior preserved; paired builds passed.
 2026-08-31: renamed GS private hex conversion loop index `i` to `hexByteIndex`; byte conversion and transport behavior preserved; paired builds passed.
 2026-08-31: renamed private LoginServer message-model backing fields in `狮子吼Class.cs`/`TxtClass.cs`; public properties and Chinese compatibility wrappers preserved; paired builds passed.
 2026-08-31: normalized GS Connect broadcast locals for shout/drop/line/couple/PK/box/lottery/announcement; packet strings and wrappers preserved; paired builds passed.
