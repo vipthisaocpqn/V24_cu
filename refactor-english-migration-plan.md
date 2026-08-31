@@ -6978,6 +6978,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Kept public APIs, compatibility wrappers, packet layout, protocol strings, SQL/schema and protected fields unchanged.
 - Compiler, scope and protected-surface audits passed; paired GS/LS `Debug|x86` builds passed.
 
+## Batch 2026-08-31: GS drop property wrappers
+
+- Converted seven direct Chinese `DropClass` properties into one-way compatibility wrappers over existing English properties.
+- Preserved drop state, counters, flags and protected DB/protocol contracts; paired builds passed.
+
 ## Batch 2026-08-31: GS GM local identifiers
 
 - Canonicalized Chinese local variables across the GM item, gold and martial-merit handlers.

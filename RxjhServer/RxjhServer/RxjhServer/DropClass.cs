@@ -80,63 +80,68 @@ public class DropClass
 		}
 	}
 
+	// wrapper tương thích cho giới hạn số lượng vật phẩm rơi legacy.
 	public int 数量控制
 	{
 		get
 		{
-			return _quantityControl;
+			return QuantityControl;
 		}
 		set
 		{
-			_quantityControl = value;
+			QuantityControl = value;
 		}
 	}
 
+	// wrapper tương thích cho số lượng hiện tại legacy.
 	public int 当前数量
 	{
 		get
 		{
-			return _currentQuantity;
+			return CurrentQuantity;
 		}
 		set
 		{
-			_currentQuantity = value;
+			CurrentQuantity = value;
 		}
 	}
 
+	// wrapper tương thích cho giới hạn số lượng tối đa legacy.
 	public int 最大数量
 	{
 		get
 		{
-			return _maximumQuantity;
+			return MaximumQuantity;
 		}
 		set
 		{
-			_maximumQuantity = value;
+			MaximumQuantity = value;
 		}
 	}
 
+	// wrapper tương thích cho tỷ lệ rơi thành viên legacy.
 	public int 会员掉落
 	{
 		get
 		{
-			return _会员掉落;
+			return MemberDropEnabled;
 		}
 		set
 		{
-			_会员掉落 = value;
+			MemberDropEnabled = value;
 		}
 	}
 
+	// wrapper tương thích cho cờ thông báo drop legacy.
 	public int 是否开启公告
 	{
 		get
 		{
-			return _是否开启公告;
+			return DropNoticeEnabled;
 		}
 		set
 		{
-			_是否开启公告 = value;
+			DropNoticeEnabled = value;
 		}
 	}
 
@@ -332,15 +337,16 @@ public class DropClass
 		}
 	}
 
+	// wrapper tương thích cho cờ bắt buộc rơi legacy.
 	public int 是否必掉
 	{
 		get
 		{
-			return _guaranteedDrop;
+			return GuaranteedDrop;
 		}
 		set
 		{
-			_guaranteedDrop = value;
+			GuaranteedDrop = value;
 		}
 	}
 

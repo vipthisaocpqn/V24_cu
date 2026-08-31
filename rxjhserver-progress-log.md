@@ -3391,6 +3391,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Phạm vi: thêm/kiểm tra vật phẩm, sách kỹ năng, recipe và Tianji-stone; public API, wrapper, packet, SQL/schema giữ nguyên.
 - Audit scope/caller/recursion/collision và build GS/LoginServer `Debug|x86` đều đạt.
 
+# 2026-08-31 - GS drop property wrappers
+
+- Chuyển 7 property Chinese của `DropClass` thành `wrapper tương thích` một chiều trên property English đã có.
+- Giữ nguyên bộ đếm drop, cờ thành viên/thông báo/bắt buộc rơi và contract DB/protocol.
+- GS/LoginServer `Debug|x86` build thành công.
+
 # 2026-08-31 - GS GM identifier batch
 
 - Đổi các biến cục bộ Chinese trong handler tạo vật phẩm, cộng/trừ ngân và võ huân sang English.

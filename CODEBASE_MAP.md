@@ -309,6 +309,12 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Preserved public methods, Chinese compatibility wrappers, packet offsets/lengths, SQL/schema, command strings and protected fields.
 - Verification: scope/caller/recursion/collision audit passed; paired GS/LS `Debug|x86` builds passed.
 
+# Batch 2026-08-31: GS drop property wrappers
+
+- Converted seven `DropClass` Chinese properties to one-way `wrapper tương thích` accessors over existing English canonical properties.
+- Preserved drop counters, member/notice flags, guaranteed-drop behavior and all database/protocol surfaces.
+- Paired GS/LS `Debug|x86` builds passed after duplicate-definition audit.
+
 # Batch 2026-08-31: GS GM local identifiers
 
 - Renamed the Chinese local variables used by GM item creation, gold adjustment and martial-merit adjustment handlers to English.
