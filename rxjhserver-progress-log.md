@@ -3391,6 +3391,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Đối chiếu đủ 15 vị trí field, delimiter, command `复查用户登陆`, GC và wrapper; payload không đổi.
 - GS và LoginServer `Debug|x86` build pass.
 
+### 2026-08-31 - GS reconnect state normalization
+
+- Đổi timer retry thành `connectionRetryTimer`, endpoint thành `loginServerEndpoint`.
+- Giữ nguyên interval 5 giây, IP/port config, callback, lifecycle và shutdown.
+- GS và LoginServer `Debug|x86` build pass.
+
 ### 2026-08-31 - GS connection socket normalization
 
 - Đổi private field `listenSocket` thành `connectionSocket` trong toàn bộ lifecycle socket GS.

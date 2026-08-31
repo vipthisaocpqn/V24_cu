@@ -7308,3 +7308,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Rename the private GS socket field to English terminology.
 - Audit all lifecycle references and preserve async/native socket semantics.
+
+## Batch 2026-08-31: GS reconnect state components
+
+- Normalize retry timer and LoginServer endpoint terminology.
+- Audit retry interval, config values, callbacks and socket shutdown behavior.

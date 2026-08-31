@@ -16,7 +16,7 @@ public class Connect
 	public void 发送(string message) => SendText(message);
 	// wrapper tương thích cho cập nhật cấu hình hand-off legacy.
 	public void 更新配置(string userId, string date) => ApplyServerSwitchConfiguration(userId, date);
-	private System.Timers.Timer autoConnectTimer;
+	private System.Timers.Timer connectionRetryTimer;
 
 	private Socket connectionSocket;
 
@@ -26,10 +26,10 @@ public class Connect
 	public Connect()
 	{
 		receiveBuffer = new byte[102400];
-		autoConnectTimer = new System.Timers.Timer(5000.0);
-		autoConnectTimer.Elapsed += HandleAutomaticConnectionTimerElapsed;
-		autoConnectTimer.AutoReset = true;
-		autoConnectTimer.Enabled = true;
+		connectionRetryTimer = new System.Timers.Timer(5000.0);
+		connectionRetryTimer.Elapsed += HandleAutomaticConnectionTimerElapsed;
+		connectionRetryTimer.AutoReset = true;
+		connectionRetryTimer.Enabled = true;
 	}
 
 	// Nghiệp vụ: tự động khôi phục kết nối GS tới LoginServer khi socket mất.
@@ -47,9 +47,9 @@ public class Connect
 	{
 		try
 		{
-			IPEndPoint remoteEP = new IPEndPoint(IPAddress.Parse(World.IPMayChuXacThucTaiKhoan), World.PortMayChuXacThucTaiKhoan);
+			IPEndPoint loginServerEndpoint = new IPEndPoint(IPAddress.Parse(World.IPMayChuXacThucTaiKhoan), World.PortMayChuXacThucTaiKhoan);
 			connectionSocket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
-			connectionSocket.BeginConnect(remoteEP, ConnectCallback, connectionSocket);
+			connectionSocket.BeginConnect(loginServerEndpoint, ConnectCallback, connectionSocket);
 		}
 		catch (Exception ex)
 		{
@@ -61,11 +61,11 @@ public class Connect
 	// Nghiệp vụ: giải phóng socket và tài nguyên kết nối liên server.
 	public void Dispose()
 	{
-		if (autoConnectTimer != null)
+		if (connectionRetryTimer != null)
 		{
-			autoConnectTimer.Enabled = false;
-			autoConnectTimer.Close();
-			autoConnectTimer.Dispose();
+			connectionRetryTimer.Enabled = false;
+			connectionRetryTimer.Close();
+			connectionRetryTimer.Dispose();
 		}
 		try
 		{

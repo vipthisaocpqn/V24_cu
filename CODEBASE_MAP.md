@@ -644,3 +644,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed private `listenSocket` to `connectionSocket` across the full GS socket lifecycle.
 - Preserved setup, connect, receive, send, shutdown, close and callback semantics; paired builds passed.
+
+# Batch 2026-08-31: GS reconnect state components
+
+- Renamed private retry timer to `connectionRetryTimer` and setup endpoint local to `loginServerEndpoint`.
+- Preserved retry interval, endpoint config values, callbacks, socket lifecycle and shutdown semantics; paired builds passed.
