@@ -3395,6 +3395,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 2026-08-31: cross-checked GS `NetState` before finalizing LoginServer canonical field batch; protocol-facing GS fields were protected from mechanical renaming, and paired Debug|x86 builds passed.
 2026-08-31: renamed GS `NetState.InList` private lookup locals to `worldId` and `registeredState`; dictionary keying and protocol-facing members preserved; paired GS/LS Debug|x86 builds passed with existing warnings.
 2026-08-31: normalized GS `NetState` receive-frame parser locals to English names; marker bytes, offsets, lengths, encryption, logging and dispatch preserved; paired GS/LS Debug|x86 builds passed with existing warnings.
+2026-08-31: normalized GS `NetState` multi/single packet send locals to `payloadLength`, `payloadPacket` and `framedPacket`; markers, offsets, lengths, encryption mode and send order preserved; paired builds passed.
 
 ### 2026-08-31 - GS RecheckUserLogins normalization
 

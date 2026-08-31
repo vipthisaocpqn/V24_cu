@@ -759,3 +759,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed frame parser locals to `bufferedLength`, `packetLength`, `framedLength`, `packetBuffer`, `packetText`, `operationId`, `operationBytes` and `packetId`.
 - Preserved marker bytes, offsets, encryption, logging fields and packet dispatch.
+
+# Batch 2026-08-31: GS NetState packet send locals
+
+- Normalized locals across multi/single packet framing to `payloadLength`, `payloadPacket` and `framedPacket`.
+- Preserved marker bytes, payload offsets, encoded lengths, encryption mode and send order.

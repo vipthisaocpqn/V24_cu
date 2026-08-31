@@ -325,10 +325,10 @@ public class NetState : IDisposable
 	// Nghiệp vụ: chuẩn bị phần dữ liệu packet nhiều phần trước khi đóng khung gửi client.
 	private void SendMultiPacketCore(byte[] packetData, int packetLength)
 	{
-		int num = BitConverter.ToInt16(packetData, 8);
-		byte[] array = new byte[num + 6];
-		Buffer.BlockCopy(packetData, 4, array, 0, array.Length);
-		SendMultiPacketEncrypted(array, array.Length, 1);
+		int payloadLength = BitConverter.ToInt16(packetData, 8);
+		byte[] payloadPacket = new byte[payloadLength + 6];
+		Buffer.BlockCopy(packetData, 4, payloadPacket, 0, payloadPacket.Length);
+		SendMultiPacketEncrypted(payloadPacket, payloadPacket.Length, 1);
 	}
 
 	// wrapper tương thích: giữ API Chinese gửi packet nhiều phần.
@@ -339,14 +339,14 @@ public class NetState : IDisposable
 	{
 		try
 		{
-			byte[] array = new byte[packetData.Length + 15];
-			array[0] = 170;
-			array[1] = 85;
-			Buffer.BlockCopy(BitConverter.GetBytes(packetData.Length + 9), 0, array, 2, 2);
-			Buffer.BlockCopy(packetData, 0, array, 4, packetData.Length);
-			array[array.Length - 2] = 85;
-			array[array.Length - 1] = 170;
-			Send(array, array.Length);
+			byte[] framedPacket = new byte[packetData.Length + 15];
+			framedPacket[0] = 170;
+			framedPacket[1] = 85;
+			Buffer.BlockCopy(BitConverter.GetBytes(packetData.Length + 9), 0, framedPacket, 2, 2);
+			Buffer.BlockCopy(packetData, 0, framedPacket, 4, packetData.Length);
+			framedPacket[framedPacket.Length - 2] = 85;
+			framedPacket[framedPacket.Length - 1] = 170;
+			Send(framedPacket, framedPacket.Length);
 		}
 		catch (Exception ex)
 		{
@@ -359,14 +359,14 @@ public class NetState : IDisposable
 	// Nghiệp vụ: đóng khung packet đơn theo định dạng kết nối client.
 	public void SendSinglePacketFramed(byte[] packetData, int packetLength)
 	{
-		byte[] array = new byte[packetLength + 15];
-		array[0] = 170;
-		array[1] = 85;
-		Buffer.BlockCopy(BitConverter.GetBytes(packetLength + 9), 0, array, 2, 2);
-		Buffer.BlockCopy(packetData, 0, array, 5, packetLength);
-		array[array.Length - 2] = 85;
-		array[array.Length - 1] = 170;
-		Send(array, array.Length);
+		byte[] framedPacket = new byte[packetLength + 15];
+		framedPacket[0] = 170;
+		framedPacket[1] = 85;
+		Buffer.BlockCopy(BitConverter.GetBytes(packetLength + 9), 0, framedPacket, 2, 2);
+		Buffer.BlockCopy(packetData, 0, framedPacket, 5, packetLength);
+		framedPacket[framedPacket.Length - 2] = 85;
+		framedPacket[framedPacket.Length - 1] = 170;
+		Send(framedPacket, framedPacket.Length);
 	}
 
 	// wrapper tương thích: giữ API Chinese đóng khung packet đơn cho caller chưa chuyển đổi.
@@ -378,9 +378,9 @@ public class NetState : IDisposable
 	// Nghiệp vụ: chuẩn bị phần dữ liệu packet đơn trước khi đóng khung gửi client.
 	private void SendSinglePacketCore(byte[] packetData, int packetLength)
 	{
-		byte[] array = new byte[BitConverter.ToInt16(packetData, 9) + 7];
-		Buffer.BlockCopy(packetData, 5, array, 0, array.Length);
-		SendSinglePacketFramed(array, array.Length);
+		byte[] payloadPacket = new byte[BitConverter.ToInt16(packetData, 9) + 7];
+		Buffer.BlockCopy(packetData, 5, payloadPacket, 0, payloadPacket.Length);
+		SendSinglePacketFramed(payloadPacket, payloadPacket.Length);
 	}
 
 	// wrapper tương thích: giữ API Chinese gửi packet đơn.

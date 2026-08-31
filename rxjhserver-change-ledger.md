@@ -3700,3 +3700,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: cross-checked GS `NetState` public/protocol-facing fields and intentionally preserved them; LoginServer private canonical fields plus `Ljtime` bridge remain build-verified with no contract changes.
 2026-08-31: renamed GS `NetState.InList` private lookup parameters to `worldId`/`registeredState`; dictionary keying, callers and protected cross-server surfaces unchanged; paired builds passed.
 2026-08-31: normalized GS `NetState` receive-frame parser locals; marker bytes, offsets, lengths, encryption, logging and dispatch unchanged; paired builds passed.
+2026-08-31: normalized GS `NetState` packet-send locals across multi/single framing; marker bytes, offsets, lengths, encryption mode and send order unchanged; paired builds passed.

@@ -7423,3 +7423,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize receive-frame parser locals to English business names.
 - Audit marker bytes, offsets, lengths, encryption, logging, dispatch and LoginServer compatibility.
+
+## Batch 2026-08-31: GS NetState packet send locals
+
+- Normalize packet construction locals across multi/single send paths.
+- Audit marker bytes, offsets, encoded lengths, encryption mode, overloads and send order.
