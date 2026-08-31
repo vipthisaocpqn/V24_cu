@@ -346,7 +346,7 @@ public class Connect
 			{
 			case "查人物":
 			{
-				Players players4 = World.FindPlayerByWorldId(int.Parse(commandFields[1]));
+				Players worldPlayer = World.FindPlayerByWorldId(int.Parse(commandFields[1]));
 				if (commandFields[1] == "th")
 				{
 					if (int.TryParse(commandFields[4], out var result))
@@ -354,7 +354,7 @@ public class Connect
 						HandleDuplicateLogin(commandFields[2], commandFields[3], result);
 					}
 				}
-				else if (players4 != null && commandFields[2].Length > 0)
+				else if (worldPlayer != null && commandFields[2].Length > 0)
 				{
 				}
 				break;
@@ -369,11 +369,11 @@ public class Connect
 			{
 				for (int fieldIndex = 1; fieldIndex < commandFields.Length; fieldIndex++)
 				{
-					Players players2 = World.FindPlayerByName(commandFields[fieldIndex]);
-					if (players2 != null)
+					Players namedPlayer = World.FindPlayerByName(commandFields[fieldIndex]);
+					if (namedPlayer != null)
 					{
-						players2.FLD_VIP = 1;
-						players2.UpdatePlayerData(players2);
+						namedPlayer.FLD_VIP = 1;
+						namedPlayer.UpdatePlayerData(namedPlayer);
 					}
 				}
 				break;
@@ -931,8 +931,8 @@ public class Connect
 			{
 				return;
 			}
-			string playerUserId = targetPlayer.Userid;
-			string userName = targetPlayer.UserName;
+			string targetUserId = targetPlayer.Userid;
+			string targetUserName = targetPlayer.UserName;
 			targetPlayer.Client.ToString();
 			if (targetPlayer.Client.IsBot)
 			{

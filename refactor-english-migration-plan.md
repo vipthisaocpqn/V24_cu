@@ -7650,6 +7650,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Chuẩn hóa local phiên bị kick từ `players` thành `targetPlayer`.
 - Audit cleanup offline/cloud/bot, logout command và đồng bộ LoginServer; hai build pass.
 
+## Batch 2026-08-31: GS player cleanup local naming
+
+- Chuẩn hóa locals parser/kick thành `worldPlayer`, `namedPlayer`, `targetUserId`, `targetUserName`.
+- Giữ nguyên lookup, VIP update, cleanup và logout sync; hai build pass.
+
 ## Batch 2026-08-31: LoginServer session/config loop indices
 
 - Chuẩn hóa loop indices cấu hình và database row thành `regionIndex`/`rowIndex`.

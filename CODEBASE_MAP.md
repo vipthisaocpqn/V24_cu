@@ -996,6 +996,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed the GS user-kick session local from generic `players` to `targetPlayer`.
 - Preserved offline/cloud/bot cleanup counters, logout commands and LoginServer synchronization.
 
+# Batch 2026-08-31: GS player cleanup local naming
+
+- Renamed GS parser/kick locals to `worldPlayer`, `namedPlayer`, `targetUserId` and `targetUserName`.
+- Preserved player lookup, VIP update, cleanup and logout synchronization behavior.
+
 # Batch 2026-08-31: LoginServer session/config loop indices
 
 - Renamed configuration and database-row loop indices to `regionIndex` and `rowIndex` in `World.cs`.
