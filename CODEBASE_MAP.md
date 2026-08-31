@@ -844,3 +844,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed AT decrypt input to `encryptedPacket` and timer callback parameters to `timerSource`/`elapsedEventArgs`.
 - Preserved XOR processing, key indexing, timer registration and AT transport behavior.
+
+# Batch 2026-08-31: LoginServer AT retry state
+
+- Renamed private AT fields `atPort` and `automaticConnectionTimer` to `authenticationPort` and `connectionRetryTimer`.
+- Audited and fixed the remaining diagnostic reference; preserved retry interval, endpoint, callback and transport behavior.

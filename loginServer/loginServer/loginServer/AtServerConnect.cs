@@ -10,22 +10,22 @@ namespace loginServer
 {
 	public class AtServerConnect
 	{
-		private int atPort;
+		private int authenticationPort;
 
 		private Socket connectionSocket;
 
-		private System.Timers.Timer automaticConnectionTimer;
+		private System.Timers.Timer connectionRetryTimer;
 
 		public byte[] g_cur_key = new byte[8] { 54, 50, 51, 203, 80, 71, 40, 233 };
 
 	// Nghiệp vụ: khởi tạo kết nối LoginServer tới dịch vụ AT của GameServer.
 	public AtServerConnect(int port)
 		{
-			atPort = port;
-			automaticConnectionTimer = new System.Timers.Timer(5000.0);
-			automaticConnectionTimer.Elapsed += HandleAutomaticServerConnection;
-			automaticConnectionTimer.AutoReset = true;
-			automaticConnectionTimer.Enabled = true;
+			authenticationPort = port;
+			connectionRetryTimer = new System.Timers.Timer(5000.0);
+			connectionRetryTimer.Elapsed += HandleAutomaticServerConnection;
+			connectionRetryTimer.AutoReset = true;
+			connectionRetryTimer.Enabled = true;
 		}
 
 	// Giải mã dữ liệu kết nối máy chủ xác thực theo cơ chế hiện hữu.
@@ -52,7 +52,7 @@ namespace loginServer
 				((Socket)asyncResult.AsyncState).EndConnect(asyncResult);
 				try
 				{
-					Form1.WriteLine(2, "攻击伺服器连接成功 IP " + World.GameServerIp.ToString() + " 端口 " + atPort);
+					Form1.WriteLine(2, "攻击伺服器连接成功 IP " + World.GameServerIp.ToString() + " 端口 " + authenticationPort);
 					Thread.Sleep(10);
 					byte[] handshakePacket = Converter.hexStringToByte("AA551A002C0114200C00CF070000A102000024010000000000000000000055AA");
 					if (World.EncryptionEnabled == 1)
@@ -147,7 +147,7 @@ namespace loginServer
 		{
 			if (connectionSocket != null && !connectionSocket.Connected)
 			{
-				Setup(atPort);
+				Setup(authenticationPort);
 			}
 		}
 	}

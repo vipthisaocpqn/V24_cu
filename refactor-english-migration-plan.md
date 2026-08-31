@@ -7508,3 +7508,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize AT decrypt and timer callback parameter names.
 - Audit XOR processing, key indexing, timer registration and transport behavior.
+
+## Batch 2026-08-31: LoginServer AT retry state
+
+- Normalize private AT port and retry-timer state.
+- Audit all references, diagnostic logging, retry interval, callback and transport behavior.
