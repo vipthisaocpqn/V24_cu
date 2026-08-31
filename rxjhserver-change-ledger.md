@@ -3616,4 +3616,6 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 
 2026-08-31: canonicalized `LoaiVoCong` skill level/ID-byte properties and migrated two callers; byte serialization, wrappers and protected surfaces unchanged. Paired builds passed.
 
+2026-08-31: migrated 20+ GS qigong state caller occurrences to English canonical properties; packet serialization and compatibility wrappers unchanged. Paired builds passed.
+
 2026-08-31: migrated 13 GS event score callers to English canonical properties; ranking values and packet/SQL protected surfaces unchanged. Paired builds passed.

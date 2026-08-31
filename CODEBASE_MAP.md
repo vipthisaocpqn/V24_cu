@@ -349,6 +349,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Chinese properties remain one-way `wrapper tương thích`; two internal skill initialization callers use English APIs.
 - Skill byte serialization and state behavior unchanged; paired builds passed.
 
+# Batch 2026-08-31: GS qigong state caller migration
+
+- Migrated 20+ traced `KhiCong` state caller occurrences in `Players.cs` to `SkillId`, `SkillDataBytes` and `SkillAmount`.
+- Kept packet serialization callers and Chinese compatibility wrappers unchanged; paired builds passed.
+
 # Batch 2026-08-31: GS event ranking caller migration
 
 - Migrated traced event scoring callers in `EventClass` and `NpcClass` to English canonical score properties.

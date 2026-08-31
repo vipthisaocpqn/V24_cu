@@ -4854,17 +4854,17 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	{
 		if (type == 0)
 		{
-			if (BitConverter.ToInt16(KhiCong[qigongPosition].气功_byte, 0) == 255)
+			if (BitConverter.ToInt16(KhiCong[qigongPosition].SkillDataBytes, 0) == 255)
 			{
 				KhiCong[qigongPosition] = new LoaiKhiCong(new byte[2]);
-				KhiCong[qigongPosition].气功ID = GetQiGongId(qigongPosition, base.Player_Job);
+				KhiCong[qigongPosition].SkillId = GetQiGongId(qigongPosition, base.Player_Job);
 				UpdateSkillsAndStatus();
 			}
 		}
 		else
 		{
 			KhiCong[qigongPosition] = new LoaiKhiCong(new byte[2]);
-			KhiCong[qigongPosition].气功ID = GetQiGongId(qigongPosition, base.Player_Job);
+			KhiCong[qigongPosition].SkillId = GetQiGongId(qigongPosition, base.Player_Job);
 			UpdateSkillsAndStatus();
 		}
 	}
@@ -7193,11 +7193,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				{
 				case 12:
 					ChangeCharacterClass(2, 2);
-					if (BitConverter.ToInt16(KhiCong[6].气功_byte, 0) == 255)
+					if (BitConverter.ToInt16(KhiCong[6].SkillDataBytes, 0) == 255)
 					{
 						KhiCong[6] = new LoaiKhiCong(new byte[2]);
-						KhiCong[6].气功ID = GetQiGongId(6, base.Player_Job);
-						KhiCong[6].气功量 = 0;
+						KhiCong[6].SkillId = GetQiGongId(6, base.Player_Job);
+						KhiCong[6].SkillAmount = 0;
 					}
 					InitializeQiGong();
 					base.Player_Money += 2000000L;
@@ -7205,11 +7205,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					break;
 				case 11:
 					ChangeCharacterClass(1, 2);
-					if (BitConverter.ToInt16(KhiCong[6].气功_byte, 0) == 255)
+					if (BitConverter.ToInt16(KhiCong[6].SkillDataBytes, 0) == 255)
 					{
 						KhiCong[6] = new LoaiKhiCong(new byte[2]);
-						KhiCong[6].气功ID = GetQiGongId(6, base.Player_Job);
-						KhiCong[6].气功量 = 0;
+						KhiCong[6].SkillId = GetQiGongId(6, base.Player_Job);
+						KhiCong[6].SkillAmount = 0;
 					}
 					base.Player_Money += 2000000L;
 					InitializeQiGong();
@@ -7217,11 +7217,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					break;
 				case 54:
 					ChangeCharacterClass(base.Player_Zx, 3);
-					if (BitConverter.ToInt16(KhiCong[7].气功_byte, 0) == 255)
+					if (BitConverter.ToInt16(KhiCong[7].SkillDataBytes, 0) == 255)
 					{
 						KhiCong[7] = new LoaiKhiCong(new byte[2]);
-						KhiCong[7].气功ID = GetQiGongId(7, base.Player_Job);
-						KhiCong[7].气功量 = 0;
+						KhiCong[7].SkillId = GetQiGongId(7, base.Player_Job);
+						KhiCong[7].SkillAmount = 0;
 					}
 					base.Player_Money += 3000000L;
 					InitializeQiGong();

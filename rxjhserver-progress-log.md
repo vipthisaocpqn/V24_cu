@@ -3391,6 +3391,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Giữ nguyên giá trị xếp hạng, packet/SQL surface và wrapper tương thích.
 - GS/LoginServer `Debug|x86` build thành công.
 
+# 2026-08-31 - GS qigong state callers
+
+- Chuyển hơn 20 occurrence caller state `KhiCong` sang property English canonical.
+- Giữ nguyên packet serialization, offset byte và wrapper tương thích.
+- GS/LoginServer `Debug|x86` build thành công.
+
 # 2026-08-31 - GS martial-skill state
 
 - Thêm `SkillLevel` và `SkillIdBytes` làm API English canonical trong `LoaiVoCong`.
