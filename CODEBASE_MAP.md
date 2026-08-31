@@ -719,3 +719,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Normalized receive/send locals in `WGSockClient` to `receivedLength`, `responsePacket`, `messageBytes`, `framedPacket` and `payloadCopy`.
 - Preserved gateway framing markers, packet lengths, socket callbacks and overload behavior.
+
+# Batch 2026-08-31: LoginServer gateway callback parameters
+
+- Renamed gateway callback parameters from `ar` to `asyncResult` and text parameter `str` to `messageText`.
+- Preserved callback delegate flow, overload signatures, socket operations and payload encoding.

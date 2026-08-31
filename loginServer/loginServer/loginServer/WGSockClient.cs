@@ -62,7 +62,7 @@ namespace loginServer
 	// Hoàn tất nhận dữ liệu bất đồng bộ từ gateway.
 	// Nhận frame dữ liệu bất đồng bộ từ game server.
 	// Nghiệp vụ: tiếp nhận dữ liệu bất đồng bộ từ GameServer.
-	public virtual void OnReceiveData(IAsyncResult ar)
+		public virtual void OnReceiveData(IAsyncResult asyncResult)
 		{
 			try
 			{
@@ -70,7 +70,7 @@ namespace loginServer
 				{
 					return;
 				}
-				int receivedLength = clientSocket.EndReceive(ar);
+				int receivedLength = clientSocket.EndReceive(asyncResult);
 				if (receivedLength <= 0)
 				{
 					Dispose();
@@ -96,14 +96,14 @@ namespace loginServer
 	// Hoàn tất thao tác gửi dữ liệu tới gateway.
 	// Hoàn tất callback gửi dữ liệu gateway.
 	// Nghiệp vụ: hoàn tất gửi packet trên kết nối GameServer.
-	public void OnSended(IAsyncResult ar)
+		public void OnSended(IAsyncResult asyncResult)
 		{
 			try
 			{
 				if (!isDisposed)
 				{
-					clientSocket.EndSend(ar);
-					clientSocket.BeginReceive((ar.AsyncState as WGSockClient).receiveBuffer, 0, (ar.AsyncState as WGSockClient).receiveBuffer.Length, SocketFlags.None, OnReceiveData, ar.AsyncState);
+					clientSocket.EndSend(asyncResult);
+					clientSocket.BeginReceive((asyncResult.AsyncState as WGSockClient).receiveBuffer, 0, (asyncResult.AsyncState as WGSockClient).receiveBuffer.Length, SocketFlags.None, OnReceiveData, asyncResult.AsyncState);
 				}
 			}
 			catch
@@ -114,13 +114,13 @@ namespace loginServer
 	// Hoàn tất thao tác gửi dữ liệu phụ tới gateway.
 	// Hoàn tất callback gửi dữ liệu phiên thứ hai của gateway.
 	// Nghiệp vụ: hoàn tất gửi dữ liệu dạng callback thứ hai.
-	public void OnSended2(IAsyncResult ar)
+		public void OnSended2(IAsyncResult asyncResult)
 		{
 			try
 			{
 				if (!isDisposed)
 				{
-					clientSocket.EndSend(ar);
+					clientSocket.EndSend(asyncResult);
 				}
 			}
 			catch (Exception)
@@ -149,9 +149,9 @@ namespace loginServer
 	// Gửi command text tới gateway qua kết nối hiện tại.
 	// Gửi command text đã framing tới game server.
 	// Nghiệp vụ: gửi lệnh text điều khiển tới GameServer.
-	public virtual void SendText(string str)
+		public virtual void SendText(string messageText)
 		{
-			byte[] messageBytes = Encoding.Default.GetBytes(str);
+			byte[] messageBytes = Encoding.Default.GetBytes(messageText);
 			SendFramedBytes(messageBytes, messageBytes.Length);
 		}
 

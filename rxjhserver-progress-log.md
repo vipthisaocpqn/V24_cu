@@ -3387,6 +3387,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 2026-08-31: renamed all LoginServer `DispatchReceivedCommand` status-code locals from `num` to `commandCode`; numeric mapping 1-46, command strings, packet fields and GS compatibility preserved; paired GS/LS Debug|x86 builds pending verification.
 2026-08-31: renamed private LoginServer `WGSockClient` state `dataReceive`/`disposed` to `receiveBuffer`/`isDisposed`; callbacks, public APIs, framing markers, lengths and gateway behavior preserved; paired GS/LS Debug|x86 passed.
 2026-08-31: normalized LoginServer `WGSockClient` receive/send locals to `receivedLength`, `responsePacket`, `messageBytes`, `framedPacket` and `payloadCopy`; framing, lengths, callbacks, overloads and payload behavior preserved; paired GS/LS Debug|x86 passed.
+2026-08-31: renamed LoginServer `WGSockClient` callback parameters `ar` to `asyncResult` and text parameter `str` to `messageText`; delegate flow, overloads, encoding and packet behavior preserved; paired GS/LS Debug|x86 passed.
 
 ### 2026-08-31 - GS RecheckUserLogins normalization
 
