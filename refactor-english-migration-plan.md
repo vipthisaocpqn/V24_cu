@@ -7611,6 +7611,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Scope: `Player.ManagePacket` local packet aliases and opcode buffer.
 - Protected: opcode constants, read offsets, dispatch order, payload and Chinese API wrappers.
 
+## Batch 2026-08-31: LoginServer account-auth packet locals
+
+- Scope: local aliases in `Player.HandleLoginCredentials`.
+- Protected: response header bytes, packet offsets/lengths, authentication messages, SQL and LoginServer-GS command mapping.
+
 ## Batch 2026-08-31: LoginServer GS command parser locals
 
 - Chuẩn hóa locals parser frame và dispatcher command trong `SockClient.cs`.

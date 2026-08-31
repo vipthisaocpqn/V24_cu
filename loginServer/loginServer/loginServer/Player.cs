@@ -87,21 +87,21 @@ namespace loginServer
 		// Nghiệp vụ: xác thực thông tin đăng nhập và tạo phiên người chơi.
 		public void HandleLoginCredentials(byte[] packetData, int packetLength)
 		{
-			byte[] data = packetData; int length = packetLength;
-			bool flag = false;
-			byte[] array = Converter.hexStringToByte("018004000A000300");
+			byte[] loginPacketBytes = packetData; int loginPacketLength = packetLength;
+			bool loginAccepted = false;
+			byte[] loginResponseHeader = Converter.hexStringToByte("018004000A000300");
 			Converter.hexStringToByte("018004000B000300");
 			Converter.hexStringToByte("0180040009000300");
 			try
 			{
-				string text = RxjhClass.GetUserIpadds(Client.ToString()).Replace("  ", "").Trim();
+				string clientIpText = RxjhClass.GetUserIpadds(Client.ToString()).Replace("  ", "").Trim();
 				if (World.BannedRegion != "")
 				{
-					bool flag2 = false;
-					string[] array2 = World.BannedRegion.Split(',');
-					for (int i = 0; i < array2.Length; i++)
+					bool regionAllowedByException = false;
+					string[] bannedRegions = World.BannedRegion.Split(',');
+					for (int i = 0; i < bannedRegions.Length; i++)
 					{
-						if (text.IndexOf(array2[i]) == -1)
+						if (clientIpText.IndexOf(bannedRegions[i]) == -1)
 						{
 							continue;
 						}
@@ -109,53 +109,53 @@ namespace loginServer
 						{
 							string unbannedRegion = World.UnbannedRegion;
 							char[] separator = new char[1] { ',' };
-							string[] array3 = unbannedRegion.Split(separator);
-							string[] array4 = array3;
-							string[] array5 = array4;
-							foreach (string value in array5)
+							string[] unbannedRegions = unbannedRegion.Split(separator);
+							string[] regionExceptions = unbannedRegions;
+							string[] regionsToCheck = regionExceptions;
+							foreach (string value in regionsToCheck)
 							{
-								if (text.IndexOf(value) != -1)
+								if (clientIpText.IndexOf(value) != -1)
 								{
-									flag2 = true;
+								regionAllowedByException = true;
 								}
 							}
 						}
-						if (!flag2)
+						if (!regionAllowedByException)
 						{
-							byte[] array6 = SetMsg("该地区已经被禁止登陆,请联系客服处理");
-							Form1.WriteLine(1, text + "用户登陆[" + Client.ToString() + "]被封" + array2[i]);
-							Client.Send(array6, array6.Length);
+							byte[] bannedRegionMessage = SetMsg("该地区已经被禁止登陆,请联系客服处理");
+							Form1.WriteLine(1, clientIpText + "用户登陆[" + Client.ToString() + "]被封" + bannedRegions[i]);
+							Client.Send(bannedRegionMessage, bannedRegionMessage.Length);
 							return;
 						}
 					}
 				}
 				if (World.BannedIpRange != "")
 				{
-					string[] array7 = World.BannedIpRange.Split(',');
-					for (int k = 0; k < array7.Length; k++)
+					string[] bannedIpRanges = World.BannedIpRange.Split(',');
+					for (int k = 0; k < bannedIpRanges.Length; k++)
 					{
-						if (Client.ToString().Remove(6) == array7[k].Remove(6))
+						if (Client.ToString().Remove(6) == bannedIpRanges[k].Remove(6))
 						{
-							byte[] array8 = SetMsg("你的IP段已被管理员停封");
-							Form1.WriteLine(1, text + "用户登陆[" + Client.ToString() + "]IP段被封" + array7[k].Remove(6) + "开头");
-							Client.Send(array8, array8.Length);
+							byte[] bannedIpRangeMessage = SetMsg("你的IP段已被管理员停封");
+							Form1.WriteLine(1, clientIpText + "用户登陆[" + Client.ToString() + "]IP段被封" + bannedIpRanges[k].Remove(6) + "开头");
+							Client.Send(bannedIpRangeMessage, bannedIpRangeMessage.Length);
 							return;
 						}
 					}
 				}
 				if (RxjhClass.GetUserIP(Client.ToString()) == -1)
 				{
-					byte[] array9 = SetMsg("你的IP已被管理员停封");
+					byte[] bannedIpMessage = SetMsg("你的IP已被管理员停封");
 					Form1.WriteLine(2, "用户登陆[" + Client.ToString() + "]被封");
-					Client.Send(array9, array9.Length);
+					Client.Send(bannedIpMessage, bannedIpMessage.Length);
 					return;
 				}
 				string text2;
 				try
 				{
-					byte[] array10 = new byte[data[4]];
-					Buffer.BlockCopy(data, 6, array10, 0, array10.Length);
-					text2 = Encoding.Default.GetString(array10).Trim();
+					byte[] accountBytes = new byte[loginPacketBytes[4]];
+					Buffer.BlockCopy(loginPacketBytes, 6, accountBytes, 0, accountBytes.Length);
+					text2 = Encoding.Default.GetString(accountBytes).Trim();
 				}
 				catch (Exception ex)
 				{
@@ -167,9 +167,9 @@ namespace loginServer
 				string text3;
 				try
 				{
-					byte[] array12 = new byte[data[6 + data[4]]];
-					Buffer.BlockCopy(data, 8 + data[4], array12, 0, array12.Length);
-					text3 = Encoding.Default.GetString(array12).Trim();
+					byte[] passwordBytes = new byte[loginPacketBytes[6 + loginPacketBytes[4]]];
+					Buffer.BlockCopy(loginPacketBytes, 8 + loginPacketBytes[4], passwordBytes, 0, passwordBytes.Length);
+					text3 = Encoding.Default.GetString(passwordBytes).Trim();
 				}
 				catch (Exception ex2)
 				{
@@ -211,7 +211,7 @@ namespace loginServer
 				}
 				catch (Exception ex3)
 				{
-					Form1.WriteLine(1, Converter.ToString(data));
+					Form1.WriteLine(1, Converter.ToString(loginPacketBytes));
 					Form1.WriteLine(1, ex3.Message);
 				}
 				switch (num)
@@ -269,7 +269,7 @@ namespace loginServer
 						{
 							value4.ConnectionAttemptCount++;
 							Form1.WriteLine(2, "用户登陆[" + text2 + "]-[" + text3 + "]密码错误");
-							Client.Send(array, array.Length);
+							Client.Send(loginResponseHeader, loginResponseHeader.Length);
 						}
 						else
 						{
@@ -287,7 +287,7 @@ namespace loginServer
 							conn = 1
 						});
 						Form1.WriteLine(2, "用户登陆[" + text2 + "]-[" + text3 + "]密码错误");
-						Client.Send(array, array.Length);
+						Client.Send(loginResponseHeader, loginResponseHeader.Length);
 					}
 					return;
 				}
@@ -361,7 +361,7 @@ namespace loginServer
 						{
 							if (RxjhClass.GetRegionId(text2) == array31[l])
 							{
-								flag = true;
+								loginAccepted = true;
 								break;
 							}
 						}
@@ -373,7 +373,7 @@ namespace loginServer
 					Client.Send(array32, array32.Length);
 					return;
 				}
-				if (!flag)
+				if (!loginAccepted)
 				{
 					byte[] array33 = SetMsg("帐号未激活或进错分区,请联系管理员8");
 					Client.Send(array33, array33.Length);
@@ -394,7 +394,7 @@ namespace loginServer
 					value5.PlayerIp = Client.ToString();
 				}
 				LoginProcessState = 1;
-				Form1.WriteLine(2, "用户登陆[" + text2 + "]-[" + text3 + "]登陆成功  " + text + "  " + Client.ToString());
+				Form1.WriteLine(2, "用户登陆[" + text2 + "]-[" + text3 + "]登陆成功  " + clientIpText + "  " + Client.ToString());
 			}
 			catch (Exception ex7)
 			{

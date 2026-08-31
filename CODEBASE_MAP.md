@@ -1075,3 +1075,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed dispatcher packet bytes, length and opcode buffer locals to descriptive English names.
 - Preserved opcode values, packet offsets, dispatch order and error behavior.
+
+# Batch 2026-08-31: LoginServer account-auth packet locals
+
+- Renamed authentication handler packet, region, IP-range and response locals to descriptive English names.
+- Preserved authentication packet layout, response header bytes, error messages and session behavior.
