@@ -207,3 +207,4 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Converted 20 Chinese implementations in `Players.cs` to English `Core` methods covering movement state, nearby refresh, auto-play equipment/medicine, map reading, NPC targeting, and auto-play chat.
 - Added 20 one-way Chinese compatibility wrappers; English facades remain the canonical internal path.
 - Preserved packet parameters, combat behavior, SQL, schema, and protocol payloads.
+- 2026-08-31: `Players.cs` movement/mentor extension converted 10 implementations to English core and added 10 one-way Chinese wrappers; packet/SQL/schema preserved.

@@ -41335,7 +41335,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public bool 检查玩家是否在挂机双倍区域(Players playe)
+	// Nghiệp vụ: kiểm tra nhân vật có ở khu vực nhận kinh nghiệm offline hay không.
+	public bool IsInOfflineDoubleExperienceAreaCore(Players playe)
 	{
 		try
 		{
@@ -42005,7 +42006,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public bool 检查玩家是否在对练区内(Players Playe)
+	// Nghiệp vụ: kiểm tra nhân vật có đang ở khu vực đối luyện PVP hay không.
+	public bool IsInPvpTrainingAreaCore(Players Playe)
 	{
 		foreach (坐标Class item in World.对练区)
 		{
@@ -49962,7 +49964,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public void 精神宝珠包(int id, double 经验)
+	// Nghiệp vụ: gửi packet cập nhật kinh nghiệm của tinh thần bảo châu.
+	public void SendSpiritOrbPacketCore(int id, double 经验)
 	{
 		int num = 0;
 		for (int i = 0; i < 6; i++)
@@ -51375,7 +51378,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public void 魔法不足提示()
+	// Nghiệp vụ: thông báo nhân vật không đủ nội lực để sử dụng kỹ năng.
+	public void ShowInsufficientManaPromptCore()
 	{
 		if (!base.PlayerDeath)
 		{
@@ -76057,7 +76061,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		BroadcastDataToNearbyPlayers(array, array.Length);
 	}
 
-	public void 吃药效果(int 物品id)
+	// Nghiệp vụ: áp dụng hiệu ứng của vật phẩm thuốc cho nhân vật.
+	public void ApplyCharacterPotionEffectCore(int 物品id)
 	{
 		using 发包类 发包类 = new 发包类();
 		发包类.Write8(物品id);
@@ -76216,7 +76221,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 
 	// wrapper tương thích cho API kiểm tra phạm vi người chơi legacy.
 // Nghiệp vụ: Kiểm tra người chơi có nằm trong phạm vi khoảng cách.
-	public bool 查找范围玩家(int 距离, Players Playe) => IsPlayerWithinRange(距离, Playe);
+	// Nghiệp vụ: kiểm tra nhân vật mục tiêu nằm trong khoảng cách xử lý.
+	public bool IsPlayerInRangeCore(int 距离, Players Playe) => IsPlayerWithinRange(距离, Playe);
 
 	// Nghiệp vụ: kiểm tra nhân vật có thể tương tác với NPC trong phạm vi bản đồ hiện tại.
 	// Nghiệp vụ: kiểm tra NPC cụ thể có cùng bản đồ và nằm trong phạm vi tương tác.
@@ -76961,7 +76967,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public void 师徒提示(int id, string 对方名字)
+	// Nghiệp vụ: gửi thông báo tương tác giữa sư phụ và đệ tử.
+	public void SendMentorPromptCore(int id, string 对方名字)
 	{
 		byte[] array = Converter.hexStringToByte("AA552000B9004110120029000F0000000000000000000000000000000000000000001C8455AA");
 		Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
@@ -77598,7 +77605,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public void 徒弟更新师徒系统()
+	// Nghiệp vụ: cập nhật trạng thái hệ thống sư đồ phía đệ tử.
+	public void UpdateDiscipleMentorStateCore()
 	{
 		if (DuLieuSuPhu.STLEVEL > 0)
 		{
@@ -77747,7 +77755,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public void 师傅更新师徒系统(int index)
+	// Nghiệp vụ: cập nhật trạng thái hệ thống sư đồ phía sư phụ.
+	public void UpdateMasterMentorStateCore(int index)
 	{
 		byte[] array = Converter.hexStringToByte("AA554E0077044B104800020F000000000000000000000000000000010A02D0E50D00A0252600000000000000000000000000323032303032313330300020202020202020202020202020202000202020202055AA");
 		Buffer.BlockCopy(BitConverter.GetBytes(base.ID_ToanServerCuaNhanVat), 0, array, 4, 2);
@@ -77830,7 +77839,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public void 加载门战数据()
+	// Nghiệp vụ: nạp dữ liệu chiến tranh môn phái cho nhân vật.
+	public void LoadGuildBattleDataForPlayerCore()
 	{
 		DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FxOM  门战胜利门派 where 分区信息= '" + World.MaPhanKhu + "'", "GameServer");
 		if (dBToDataTable == null)
@@ -84744,10 +84754,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
     // wrapper tương thích cho API PK legacy.
     // wrapper tương thích cho API chuyển chế độ PVP legacy.
     // Nghiệp vụ: kiểm tra nhân vật có đang ở khu vực đối luyện PVP hay không.
-    public bool IsInPvpTrainingArea(Players player) => 检查玩家是否在对练区内(player);
+    public bool IsInPvpTrainingArea(Players player) => IsInPvpTrainingAreaCore(player);
     // Nghiệp vụ: di chuyển nhân vật tới tọa độ đích trong bản đồ event.
     // Nghiệp vụ: kiểm tra nhân vật có đang ở vùng được hưởng nhân đôi khi offline hay không.
-    public bool IsInOfflineDoubleExperienceArea(Players player) => 检查玩家是否在挂机双倍区域(player);
+    public bool IsInOfflineDoubleExperienceArea(Players player) => IsInOfflineDoubleExperienceAreaCore(player);
 
     // Nghiệp vụ: cập nhật trạng thái di chuyển của nhân vật bằng packet trạng thái hiện hữu.
     public void UpdateCharacterMovementState(byte[] packetData, int stateId) => UpdateCharacterMovementStateCore(packetData, stateId);
@@ -84756,7 +84766,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
     public void UpdatePetMovementState(byte[] petId, int stateId) => UpdatePetMovementStateCore(petId, stateId);
 
     // Nghiệp vụ: áp dụng hiệu ứng sử dụng thuốc hồi phục cho nhân vật.
-    public void ApplyCharacterPotionEffect(int itemId) => 吃药效果(itemId);
+    public void ApplyCharacterPotionEffect(int itemId) => ApplyCharacterPotionEffectCore(itemId);
 
     // Nghiệp vụ: gửi packet di chuyển của hệ thống nội quải theo tọa độ và khoảng cách.
     public void SendAutoPlayMovementPacket(Players player, float x, float y, float distance) => SendAutoPlayMovementPacketCore(player, x, y, distance);
@@ -84774,10 +84784,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
     public void HandlePlayerSkillAttack(int skillId, int targetPlayerId, byte[] x, byte[] y, byte[] z) => HandlePlayerSkillAttackCore(skillId, targetPlayerId, x, y, z);
 
     // Nghiệp vụ: tìm nhân vật trong phạm vi để phục vụ chọn mục tiêu và broadcast.
-    public bool IsPlayerInRange(int distance, Players player) => 查找范围玩家(distance, player);
+    public bool IsPlayerInRange(int distance, Players player) => IsPlayerInRangeCore(distance, player);
 
     // Nghiệp vụ: gửi thông báo khi nhân vật không đủ nội lực để dùng kỹ năng.
-    public void ShowInsufficientManaPrompt() => 魔法不足提示();
+    public void ShowInsufficientManaPrompt() => ShowInsufficientManaPromptCore();
 
     // Nghiệp vụ: phát sinh đòn đánh vật lý lên quái vật theo mục tiêu hiện tại.
     public void HandleMonsterAttack(int targetId) => ProcessMonsterPhysicalAttack(targetId);
@@ -84912,16 +84922,16 @@ MoveCharacter(1022f, -695f, 15f, 30100);
     public void SendSiegeRemainingTime(int remainingSeconds) => 发送攻城战剩余时间(remainingSeconds);
 
     // Nghiệp vụ: gửi packet cập nhật tinh thần châu và kinh nghiệm tương ứng cho nhân vật.
-    public void SendSpiritOrbPacket(int orbId, double experience) => 精神宝珠包(orbId, experience);
+    public void SendSpiritOrbPacket(int orbId, double experience) => SendSpiritOrbPacketCore(orbId, experience);
 
     // Nghiệp vụ: gửi thông báo trạng thái sư đồ theo mã prompt và tên đối phương.
-    public void SendMentorPrompt(int promptId, string otherName) => 师徒提示(promptId, otherName);
+    public void SendMentorPrompt(int promptId, string otherName) => SendMentorPromptCore(promptId, otherName);
 
     // Nghiệp vụ: đồng bộ trạng thái sư đồ của nhân vật học trò và các hiệu ứng liên quan.
-    public void UpdateDiscipleMentorState() => 徒弟更新师徒系统();
+    public void UpdateDiscipleMentorState() => UpdateDiscipleMentorStateCore();
 
     // Nghiệp vụ: đồng bộ trạng thái sư đồ của nhân vật sư phụ theo vị trí thành viên.
-    public void UpdateMasterMentorState(int memberIndex) => 师傅更新师徒系统(memberIndex);
+    public void UpdateMasterMentorState(int memberIndex) => UpdateMasterMentorStateCore(memberIndex);
 
     // Nghiệp vụ: điều phối di chuyển nhân vật tới tọa độ và bản đồ đích.
     public void MoveCharacter(float x, float y, float z, int map) => 移动(x, y, z, map);
@@ -84929,7 +84939,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
     // Nghiệp vụ: xử lý packet command movement của game client, giữ nguyên payload hiện hữu.
     public void HandleCommandMovement(byte[] packetData, int packetLength) => 命令移动(packetData, packetLength);
     // Nghiệp vụ: nạp dữ liệu chiến tranh môn phái vào trạng thái nhân vật.
-    public void LoadGuildBattleDataForPlayer() => 加载门战数据();
+    public void LoadGuildBattleDataForPlayer() => LoadGuildBattleDataForPlayerCore();
     // Nghiệp vụ: đưa nhân vật ra khỏi trạng thái tham gia faction war.
     public void RemoveFromFactionWar() => 移出势力战();
     // Nghiệp vụ: di chuyển nhân vật sau khi chết tới vị trí hồi sinh của event.
@@ -85048,6 +85058,26 @@ MoveCharacter(1022f, -695f, 15f, 30100);
     public bool 内挂自动攻击范围Npc(Players player, int int_75, NpcClass npcClass_0, float float_0, float float_1) => TryAutoAttackNpcCore(player, int_75, npcClass_0, float_0, float_1);
     // wrapper tương thích cho API Chinese gửi chat auto-play.
     public void 内挂喊话(Players player, string 内容) => SendAutoPlayChatCore(player, 内容);
+    // wrapper tương thích cho API Chinese kiểm tra khu vực kinh nghiệm offline.
+    public bool 检查玩家是否在挂机双倍区域(Players playe) => IsInOfflineDoubleExperienceAreaCore(playe);
+    // wrapper tương thích cho API Chinese kiểm tra khu vực đối luyện PVP.
+    public bool 检查玩家是否在对练区内(Players Playe) => IsInPvpTrainingAreaCore(Playe);
+    // wrapper tương thích cho API Chinese gửi packet tinh thần bảo châu.
+    public void 精神宝珠包(int id, double 经验) => SendSpiritOrbPacketCore(id, 经验);
+    // wrapper tương thích cho API Chinese thông báo thiếu nội lực.
+    public void 魔法不足提示() => ShowInsufficientManaPromptCore();
+    // wrapper tương thích cho API Chinese áp dụng hiệu ứng thuốc.
+    public void 吃药效果(int 物品id) => ApplyCharacterPotionEffectCore(物品id);
+    // wrapper tương thích cho API Chinese kiểm tra khoảng cách người chơi.
+    public bool 查找范围玩家(int 距离, Players Playe) => IsPlayerInRangeCore(距离, Playe);
+    // wrapper tương thích cho API Chinese gửi thông báo sư đồ.
+    public void 师徒提示(int id, string 对方名字) => SendMentorPromptCore(id, 对方名字);
+    // wrapper tương thích cho API Chinese cập nhật trạng thái đệ tử.
+    public void 徒弟更新师徒系统() => UpdateDiscipleMentorStateCore();
+    // wrapper tương thích cho API Chinese cập nhật trạng thái sư phụ.
+    public void 师傅更新师徒系统(int index) => UpdateMasterMentorStateCore(index);
+    // wrapper tương thích cho API Chinese nạp dữ liệu chiến tranh môn phái.
+    public void 加载门战数据() => LoadGuildBattleDataForPlayerCore();
 
     private void LearnSkillIf(int group, int id, bool condition = true)
     {

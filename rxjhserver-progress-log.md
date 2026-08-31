@@ -3406,3 +3406,4 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - GS và LoginServer `Debug|x86` build thành công.
 - 2026-08-31: six inventory aliases were connected directly to English canonical methods; paired builds passed.
 2026-08-31: Batch `Players.cs` auto-play/movement gồm 20 implementation English core và 20 Chinese compatibility wrapper; GS/LS Debug|x86 build pass.
+- 2026-08-31: completed the Players movement/mentor extension with 10 implementations and 10 wrappers; GS/LS Debug|x86 passed.
