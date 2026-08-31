@@ -455,10 +455,10 @@ namespace loginServer
 
 		// Chuyển địa chỉ IPv4 dạng chuỗi sang số dùng trong quản lý kết nối.
 		// Nghiệp vụ: chuyển địa chỉ IPv4 sang số để so sánh mạng.
-		public static long IpToInt(string ip)
+		public static long IpToInt(string remoteIp)
 		{
-			char[] separator = new char[1] { '.' };
-			string[] addressSegments = ip.Split(separator);
+			char[] addressSeparator = new char[1] { '.' };
+			string[] addressSegments = remoteIp.Split(addressSeparator);
 			return (long.Parse(addressSegments[0]) << 24) | (long.Parse(addressSegments[1]) << 16) | (long.Parse(addressSegments[2]) << 8) | long.Parse(addressSegments[3]);
 		}
 
@@ -474,18 +474,18 @@ namespace loginServer
 				}
 				bNodeServer = new byte[(NodeServer.Count + 1) * 4 + 2];
 				bNodeServer[0] = (byte)NodeEnabled;
-				foreach (string value in NodeServer.Values)
+				foreach (string nodeAddress in NodeServer.Values)
 				{
-					long num2;
+					long nodeAddressValue;
 					try
 					{
-						num2 = IpToInt(value);
+						nodeAddressValue = IpToInt(nodeAddress);
 					}
 					catch
 					{
 						try
 						{
-							num2 = IpToInt(Dns.GetHostEntry(value).AddressList[0].ToString());
+							nodeAddressValue = IpToInt(Dns.GetHostEntry(nodeAddress).AddressList[0].ToString());
 							goto end_IL_0068;
 						}
 						catch
@@ -494,9 +494,9 @@ namespace loginServer
 						continue;
 						end_IL_0068:;
 					}
-					if (num2 > 0)
+					if (nodeAddressValue > 0)
 					{
-						Buffer.BlockCopy(BitConverter.GetBytes(num2), 0, bNodeServer, 2 + nodeAddressIndex * 4, 4);
+						Buffer.BlockCopy(BitConverter.GetBytes(nodeAddressValue), 0, bNodeServer, 2 + nodeAddressIndex * 4, 4);
 						nodeAddressIndex++;
 					}
 				}

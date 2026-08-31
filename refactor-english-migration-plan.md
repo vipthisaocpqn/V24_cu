@@ -7680,6 +7680,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Chuẩn hóa loop indices cấu hình và database row thành `regionIndex`/`rowIndex`.
 - Giữ nguyên config keys, SQL query/columns, thứ tự row và session initialization; hai build pass.
 
+## Batch 2026-08-31: LoginServer node-address session setup
+
+- Chuẩn hóa locals địa chỉ node và tham số `IpToInt` sang English.
+- Giữ nguyên config keys, IPv4 conversion, byte layout và session initialization; hai build pass.
+
 ## Batch 2026-08-31: LoginServer framed-send parameter naming
 
 - Chuẩn hóa tham số `SendFramedPacket` và wrapper gửi packet thành `payloadBytes`/`payloadLength`.

@@ -1026,6 +1026,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed configuration and database-row loop indices to `regionIndex` and `rowIndex` in `World.cs`.
 - Preserved configuration keys, SQL query/column names, row ordering and session initialization behavior.
 
+# Batch 2026-08-31: LoginServer node-address session setup
+
+- Renamed `World.SetConfig4` node address locals and `IpToInt` parameter to descriptive English names.
+- Preserved node config keys, IPv4 conversion, byte layout and connection/session initialization.
+
 # Batch 2026-08-31: LoginServer framed-send parameter naming
 
 - Renamed `SendFramedPacket` and Chinese wrapper parameter locals to `payloadBytes`/`payloadLength`.
