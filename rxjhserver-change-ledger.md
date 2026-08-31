@@ -3738,3 +3738,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: renamed LoginServer dispatcher loop indices to descriptive English names; no protocol, payload or ordering change; paired builds passed.
 2026-08-31: migrated LoginServer hand-off dispatcher reads from `array` to `commandFields`; `用户换线通知/用户换线登陆` protocol mapping unchanged; paired builds passed.
 2026-08-31: migrated LoginServer kick/disconnect dispatcher field reads to `commandFields`; no command, payload or session behavior change; paired builds passed.
+2026-08-31: migrated additional `用户换线登陆` session/account field reads to `commandFields`; registry and protocol behavior unchanged; paired builds passed.

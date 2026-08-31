@@ -7605,6 +7605,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Chuẩn hóa đọc payload của các nhánh kick/disconnect sang `commandFields`.
 - Audit ID positions, switch-state check, literal command và hành vi ngắt phiên; hai build pass.
 
+## Batch 2026-08-31: LoginServer hand-off session branch fields
+
+- Chuyển thêm field reads của nhánh `用户换线登陆` sang `commandFields`.
+- Audit registry lock, fallback route, payload index và command literal; hai build `Debug|x86` pass.
+
 ## Batch 2026-08-31: LoginServer message model backing fields
 
 - Chuẩn hóa các private backing fields của `LionRoarEntry` và `TxtClass` sang English.

@@ -596,9 +596,9 @@ namespace loginServer
 							try
 							{
 								Monitor.Enter(playerRegistryLock = World.Players, ref lockTaken);
-								if (World.QueryPlayer(array[1]) == null)
+								if (World.QueryPlayer(commandFields[1]) == null)
 								{
-									World.Players.Add(array[1], newPlayer);
+									World.Players.Add(commandFields[1], newPlayer);
 								}
 							}
 							finally
@@ -612,9 +612,9 @@ namespace loginServer
 							try
 							{
 								Monitor.Enter(playerRegistryLock = World.PlayersTemp, ref lockTaken2);
-								if (World.QueryAccountPlayer(array[1]) == null)
+								if (World.QueryAccountPlayer(commandFields[1]) == null)
 								{
-								World.PlayersTemp.Add(array[1], newPlayer);
+								World.PlayersTemp.Add(commandFields[1], newPlayer);
 								}
 							}
 							finally
@@ -628,17 +628,17 @@ namespace loginServer
 						}
 						if (accountLookup.OfflineTraining == "0")
 						{
-							SendText("用户换线登陆|" + array[1] + "|" + array[2] + "|" + array[3] + "|" + array[4] + "|" + array[5] + "|" + array[6] + "|" + accountLookup.BoundAccount + "|" + accountLookup.OriginalServerIp + "|" + accountLookup.OriginalServerPort + "|" + accountLookup.SilverSquareServerIp + "|" + accountLookup.SilverSquareServerPort + "|" + accountLookup.OriginalServerIndex + "|" + accountLookup.OriginalServerId + "|" + targetPlayer.PacketServerSwitchFlag);
+							SendText("用户换线登陆|" + commandFields[1] + "|" + commandFields[2] + "|" + commandFields[3] + "|" + commandFields[4] + "|" + commandFields[5] + "|" + commandFields[6] + "|" + accountLookup.BoundAccount + "|" + accountLookup.OriginalServerIp + "|" + accountLookup.OriginalServerPort + "|" + accountLookup.SilverSquareServerIp + "|" + accountLookup.SilverSquareServerPort + "|" + accountLookup.OriginalServerIndex + "|" + accountLookup.OriginalServerId + "|" + targetPlayer.PacketServerSwitchFlag);
 							lock (World.Players)
 							{
-							accountLookup.PlayerIp = array[5];
-							World.Players.Add(array[1], accountLookup);
+							accountLookup.PlayerIp = commandFields[5];
+							World.Players.Add(commandFields[1], accountLookup);
 							}
 							return null;
 						}
 					}
-					SendText("用户踢出|" + array[4]);
-					World.TryKickPlayer(array[1]);
+					SendText("用户踢出|" + commandFields[4]);
+					World.TryKickPlayer(commandFields[1]);
 					break;
 				}
 				case "换线登陆":

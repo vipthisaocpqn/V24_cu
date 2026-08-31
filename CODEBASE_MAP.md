@@ -950,3 +950,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Migrated kick and disconnect branch payload reads from legacy `array` to `commandFields`.
 - Preserved kick command literals, player ID positions, switch-state checks and disconnect behavior.
+
+# Batch 2026-08-31: LoginServer hand-off session branch fields
+
+- Migrated additional `用户换线登陆` session/account registry reads from `array` to `commandFields`.
+- Preserved fallback routing, registry locks, command literals and payload indexes.
