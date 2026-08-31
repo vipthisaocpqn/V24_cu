@@ -7036,5 +7036,5 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 ## Batch 2026-08-31: item attribute caller migration
 
-- Promote four `LoaiVatPham` attribute slots to English canonical aliases and migrate 20 internal readers.
+- Promote four `LoaiVatPham` attribute slots to English canonical aliases; defer `HPHCreateItem` readers until their legacy surface is explicitly mapped.
 - Audit type binding before caller replacement; preserve all Chinese wrappers and protected serialization surfaces.

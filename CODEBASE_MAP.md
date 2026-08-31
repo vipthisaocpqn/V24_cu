@@ -371,5 +371,5 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 # Batch 2026-08-31: item attribute caller migration
 
-- Added `Attribute1`-`Attribute4` canonical aliases to `LoaiVatPham` and migrated 20 `HPHCreateItem` attribute readers from Chinese accessors.
+- Added `Attribute1`-`Attribute4` canonical aliases to `LoaiVatPham` after type audit; no `HPHCreateItem` caller migration was committed.
 - Kept Chinese wrappers, item byte layout, packet writers, SQL and LoginServer surfaces unchanged; paired builds passed.
