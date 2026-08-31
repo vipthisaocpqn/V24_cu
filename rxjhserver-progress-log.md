@@ -3408,3 +3408,4 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 2026-08-31: Batch `Players.cs` auto-play/movement gồm 20 implementation English core và 20 Chinese compatibility wrapper; GS/LS Debug|x86 build pass.
 - 2026-08-31: completed the Players movement/mentor extension with 10 implementations and 10 wrappers; GS/LS Debug|x86 passed.
 - 2026-08-31: auto-play packet/event extension completed; seven core methods and seven compatibility wrappers build successfully in GS/LS Debug|x86.
+- 2026-08-31: cleaned 10 Players facade calls to bypass Chinese wrappers; paired GS/LS build passed.

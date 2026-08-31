@@ -6878,3 +6878,4 @@ Batch `PlayersBes.cs` đã triển khai: chuẩn hóa helper inventory sang Engl
 Batch `Players.cs` auto-play/movement đã triển khai 20 implementation English core và 20 Chinese compatibility wrapper; English facades là đường gọi chính, tham số packet và logic giữ nguyên.
 - `Players.cs` movement/mentor extension: 10 English core implementations plus 10 Chinese compatibility wrappers, paired build passed.
 - Auto-play extension completed: pickup/attack packet, movement speed, command movement, death movement, siege timer, and event reward now use English core with Chinese compatibility wrappers.
+- Cleanup tiếp theo: nối 10 English facade Players trực tiếp vào English core, không thay đổi contract.

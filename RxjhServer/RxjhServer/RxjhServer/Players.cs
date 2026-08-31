@@ -84845,37 +84845,37 @@ MoveCharacter(1022f, -695f, 15f, 30100);
     public void LearnAdvancedMartialArts(Players player) => LearnAdvancedMartialArtsCore(player);
 
     // Nghiệp vụ: tự động học khí công thăng thiên cho nhân vật.
-    public void LearnAdvancedQiGong(Players player) => 内挂学习升天气功(player);
+    public void LearnAdvancedQiGong(Players player) => LearnAdvancedQiGongCore(player);
 
     // Nghiệp vụ: bổ sung điểm khí động cho chế độ nội quải.
-    public void RestoreAutoPlayEnergy(Players player) => 内挂加气动点(player);
+    public void RestoreAutoPlayEnergy(Players player) => RestoreAutoPlayEnergyCore(player);
 
     // Nghiệp vụ: bán vật phẩm theo quy trình auto-play của nhân vật.
-    public void SellAutoPlayItems(Players player) => 内挂出售(player);
+    public void SellAutoPlayItems(Players player) => SellAutoPlayItemsCore(player);
 
     // Nghiệp vụ: gửi nội dung chat tự động tới kênh nội quải.
-    public void SendAutoPlayChat(Players player, string content) => 内挂喊话(player, content);
+    public void SendAutoPlayChat(Players player, string content) => SendAutoPlayChatCore(player, content);
 
     // Nghiệp vụ: chọn mục tiêu NPC cho đòn đánh tự động.
-    public int SelectAutoAttackNpcTarget(Players player, float x, float y) => 内挂自动攻击NPC目标(player, x, y);
+    public int SelectAutoAttackNpcTarget(Players player, float x, float y) => SelectAutoAttackNpcTargetCore(player, x, y);
 
     // Nghiệp vụ: kiểm tra và thực hiện đánh NPC trong phạm vi auto-play.
-    public bool TryAutoAttackNpc(Players player, int attackRange, NpcClass npc, float x, float y) => 内挂自动攻击范围Npc(player, attackRange, npc, x, y);
+    public bool TryAutoAttackNpc(Players player, int attackRange, NpcClass npc, float x, float y) => TryAutoAttackNpcCore(player, attackRange, npc, x, y);
 
     // Nghiệp vụ: gửi dữ liệu cho người chơi trong phạm vi cần rà soát; wrapper tương thích giữ implementation Chinese.
-    public void RefreshNearbyPlayers() => 获取复查范围玩家();
+    public void RefreshNearbyPlayers() => RefreshNearbyPlayersCore();
 
     // Nghiệp vụ: xóa các trạng thái hỗ trợ tạm thời của nhân vật; wrapper tương thích giữ implementation Chinese.
-    public void ClearAssistStatus() => 清空辅助状态();
+    public void ClearAssistStatus() => ClearAssistStatusCore();
 
     // Nghiệp vụ: xử lý chấp nhận yêu cầu sư đồ theo loại và tên đối phương; wrapper tương thích giữ implementation Chinese.
     public void AcceptMentorRequest(int requestId, string otherName) => 师徒请求接受(requestId, otherName);
 
     // Nghiệp vụ: cập nhật danh sách NPC trong phạm vi hiển thị của nhân vật.
-    public void RefreshNearbyNpcs() => 获取复查范围Npc();
+    public void RefreshNearbyNpcs() => RefreshNearbyNpcsCore();
 
     // Nghiệp vụ: cập nhật các vật phẩm đang nằm trên mặt đất trong phạm vi hiển thị.
-    public void RefreshNearbyGroundItems() => 获取复查范围地面物品();
+    public void RefreshNearbyGroundItems() => RefreshNearbyGroundItemsCore();
 
     // Nghiệp vụ: đưa nhân vật rời bản đồ hiện tại và cập nhật trạng thái chuyển bản đồ.
     public void LeaveCurrentMap(int targetMap) => 移动离开当前地图(targetMap);
@@ -84920,7 +84920,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
     public void UpdateMovementSpeed() => UpdateMovementSpeedCore();
 
     // Nghiệp vụ: cập nhật hiệu ứng trạng thái của linh thú và gửi packet trạng thái tương ứng.
-    public void ApplyPetStatusEffect(byte[] petSkillId, int enabledState, int duration) => 状态效果人物灵兽(petSkillId, enabledState, duration);
+    public void ApplyPetStatusEffect(byte[] petSkillId, int enabledState, int duration) => ApplyPetStatusEffectCore(petSkillId, enabledState, duration);
 
     // Nghiệp vụ: cập nhật tốc độ tấn công theo trạng thái nhân vật và hiệu ứng hiện hành.
     public void UpdateAttackSpeed() => 更新攻击速度();
