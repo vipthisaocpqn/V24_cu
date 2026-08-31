@@ -7630,6 +7630,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Chuẩn hóa tham số close-session `connId` thành `connectionId`.
 - Giữ nguyên native connection key, registry removal và wrapper Chinese; hai build pass.
 
+## Batch 2026-08-31: GS auth dispatcher canonical fields
+
+- Chuẩn hóa field reads dispatcher GS cho login/cấu hình/kick/shout sang `commandFields`.
+- Audit mapping LS-GS, literal command và payload position; hai build `Debug|x86` pass.
+
 ## Batch 2026-08-31: LoginServer dispatcher canonical payload fields
 
 - Loại bỏ hoàn toàn alias `array` khỏi dispatcher; dùng thống nhất `commandFields`.

@@ -341,8 +341,9 @@ public class Connect
 		string commandText = Encoding.Default.GetString(data);
 		try
 		{
-			string[] array = commandText.Split('|');
-			switch (array[0])
+			string[] commandFields = commandText.Split('|');
+			string[] array = commandFields;
+			switch (commandFields[0])
 			{
 			case "查人物":
 			{
@@ -410,32 +411,32 @@ public class Connect
 				break;
 			}
 			case "用户登陆":
-				HandleUserLogin(array[2], array[1], array[3], array[4], array[5], array[6], array[7], array[8], array[9]);
+				HandleUserLogin(commandFields[2], commandFields[1], commandFields[3], commandFields[4], commandFields[5], commandFields[6], commandFields[7], commandFields[8], commandFields[9]);
 				break;
 			case "更新配置":
-				ApplyServerSwitchConfiguration(array[1], array[2]);
+				ApplyServerSwitchConfiguration(commandFields[1], commandFields[2]);
 				break;
 			case "用户换线登陆":
 						Form1.WriteLine(1, "收到LS：" + commandText);
-				HandleUserServerSwitchLogin(int.Parse(array[4]), array[1], array[2], array[3], array[7], array[8], array[9], array[10], array[11], array[12], array[13], array[6], array[14]);
+				HandleUserServerSwitchLogin(int.Parse(commandFields[4]), commandFields[1], commandFields[2], commandFields[3], commandFields[7], commandFields[8], commandFields[9], commandFields[10], commandFields[11], commandFields[12], commandFields[13], commandFields[6], commandFields[14]);
 				break;
 			case "用户踢出":
-				if (array[1].Length != 0)
+				if (commandFields[1].Length != 0)
 				{
-					HandleUserKick(int.Parse(array[1]));
+					HandleUserKick(int.Parse(commandFields[1]));
 				}
 				break;
 			case "用户踢出ID":
-				if (array[1].Length != 0)
+				if (commandFields[1].Length != 0)
 				{
-					HandleUserKickByUserId(array[1]);
+					HandleUserKickByUserId(commandFields[1]);
 				}
 				break;
 			case "发送公告":
-				SendGlobalAnnouncement(int.Parse(array[1]), array[2]);
+				SendGlobalAnnouncement(int.Parse(commandFields[1]), commandFields[2]);
 				break;
 			case "狮吼功":
-				BroadcastServerShout(array[1], array[2], array[3]);
+				BroadcastServerShout(commandFields[1], commandFields[2], commandFields[3]);
 				break;
 			case "刷怪掉宝":
 				if (int.Parse(World.CongTacThongBaoxoiDoMoHopGietNguoi[0]) == 1)
