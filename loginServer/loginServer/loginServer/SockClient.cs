@@ -178,12 +178,12 @@ namespace loginServer
 			byte[] data = packetData; int length = packetLength;
 			try
 			{
-				int num = 0;
+				int frameOffset = 0;
 				if (204 == data[0] && 153 == data[1])
 				{
-					byte[] array = new byte[4];
-					Buffer.BlockCopy(data, 2, array, 0, 4);
-					int frameLength = BitConverter.ToInt32(array, 0);
+					byte[] lengthBytes = new byte[4];
+					Buffer.BlockCopy(data, 2, lengthBytes, 0, 4);
+					int frameLength = BitConverter.ToInt32(lengthBytes, 0);
 					if (length < frameLength + 6)
 					{
 						return null;
@@ -191,15 +191,15 @@ namespace loginServer
 					while (true)
 					{
 						byte[] framePayload = new byte[frameLength];
-						Buffer.BlockCopy(data, num + 6, framePayload, 0, frameLength);
-						num += frameLength + 6;
+						Buffer.BlockCopy(data, frameOffset + 6, framePayload, 0, frameLength);
+						frameOffset += frameLength + 6;
 						DispatchReceivedCommand(framePayload, frameLength);
-						if (num >= length || data[num] != 204 || data[num + 1] != 153)
+						if (frameOffset >= length || data[frameOffset] != 204 || data[frameOffset + 1] != 153)
 						{
 							break;
 						}
-						Buffer.BlockCopy(data, num + 2, array, 0, 4);
-						frameLength = BitConverter.ToInt16(array, 0);
+						Buffer.BlockCopy(data, frameOffset + 2, lengthBytes, 0, 4);
+						frameLength = BitConverter.ToInt16(lengthBytes, 0);
 					}
 				}
 				else if (World.TicketRedTextEnabled == 1)

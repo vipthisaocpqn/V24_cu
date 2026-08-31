@@ -3666,4 +3666,5 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: migrated GS `RecheckUserLogins` session/state locals to English business names; all 15 payload positions, delimiters, command, GC behavior and wrapper unchanged, paired builds passed.
 2026-08-31: migrated GS dispatch player references in `查人物`, `PVP` and `获取服务器列表`; payload indexes, commands, update semantics and wrapper mapping unchanged, paired builds passed.
 2026-08-31: aligned GS `ProcessReceivedFrame` locals with LoginServer frame terminology; CC99 markers, length reads, payload offset, multi-frame loop and dispatch unchanged, paired builds passed.
+2026-08-31: aligned LoginServer `ProcessReceivedFrames` locals with GS frame terminology; CC99 markers, length reads, payload offset, multi-frame loop and dispatch unchanged, paired builds passed.
 2026-08-31: migrated LoginServer server-list callback locals to English business names; command, server/line ordering, field values, trim behavior and GS caller mapping unchanged, paired builds passed.

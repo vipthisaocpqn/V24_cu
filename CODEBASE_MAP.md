@@ -590,6 +590,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Aligned `ProcessReceivedFrame` locals with LoginServer naming: `frameOffset`, `lengthBytes`, `frameLength`, `framePayload`.
 - Preserved CC99 markers, length reads, +6 payload offset, multi-frame loop and dispatch mapping; paired builds passed.
 
+# Batch 2026-08-31: LoginServer frame parser alignment
+
+- Aligned `ProcessReceivedFrames` locals with GS: `frameOffset` and `lengthBytes`.
+- Preserved CC99 markers, length reads, +6 payload offset, multi-frame loop and dispatch mapping; paired builds passed.
+
 # Batch 2026-08-31: LoginServer server-list callback locals
 
 - Renamed requested IP, match flag, line-server and server-list message locals.

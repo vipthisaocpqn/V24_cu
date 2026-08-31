@@ -7254,6 +7254,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Align GS frame parser local names with the LoginServer parser.
 - Audit CC99 markers, length reads, payload offset, multi-frame handling and dispatch.
 
+## Batch 2026-08-31: LoginServer frame parser alignment
+
+- Align LoginServer frame parser offset and length-buffer terminology with GS.
+- Audit framing markers, payload offset, multi-frame loop and command dispatch.
+
 ## Batch 2026-08-31: LoginServer server-list callback locals
 
 - Normalize server-list lookup and response-builder local names.
