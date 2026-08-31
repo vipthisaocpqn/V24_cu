@@ -35,8 +35,18 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Remove="RxjhServer\RWSXB.resx" />
+    <EmbeddedResource Include="RxjhServer\RWSXB.resx">
+      <LogicalName>xxjhServer.xWSXB.resources</LogicalName>
+    </EmbeddedResource>
     <EmbeddedResource Update="RxjhServer\*.resx">
       <LogicalName>xxjhServer.%(Filename).resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Update="RxjhServer\*.resx">
+      <LogicalName>xxjhServer.%(Filename).resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Update="RxjhServer\RxjhServer\RWSXB.resx">
+      <LogicalName>xxjhServer.xWSXB.resources</LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Update="RxjhServer\TMTool\*.resx">
       <LogicalName>ToolGM.%(Filename).resources</LogicalName>
@@ -60,6 +70,9 @@
     </EmbeddedResource>
     <EmbeddedResource Update="RxjhServer\Form1.resx">
       <LogicalName>xxjhServer.Form1.resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Update="RxjhServer\RWSXB.resx">
+      <LogicalName>xxjhServer.xWSXB.resources</LogicalName>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
