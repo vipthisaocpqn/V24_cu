@@ -7534,6 +7534,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Normalize listener close locals and socket-operation naming.
 - Audit player matching, logout ordering, extra-map removal, diagnostics and disconnect behavior.
 
+## Batch 2026-08-31: LoginServer listener construction parameters
+
+- Normalize listener and client-registration parameter names.
+- Audit listener port, native ID, client registration and socket lifecycle behavior.
+
 ## Batch 2026-08-31: LoginServer AT retry state
 
 - Normalize private AT port and retry-timer state.

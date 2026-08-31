@@ -31,13 +31,13 @@ namespace loginServer
 			SetAppState(AppState.Stoped);
 		}
 
-		public Listener(ushort port)
+		public Listener(ushort listenerPort)
 		{
 			try
 			{
 				m_Disposed = false;
 				SetServerState();
-				Start(port);
+				Start(listenerPort);
 			}
 			catch (Exception ex)
 			{
@@ -46,18 +46,18 @@ namespace loginServer
 			}
 		}
 
-		private void Start(ushort port)
+		private void Start(ushort listenerPort)
 		{
 			try
 			{
 				SetAppState(AppState.Starting);
 				Server.IpAddress = "0.0.0.0";
-				Server.Port = port;
+				Server.Port = listenerPort;
 				Server.SendPolicy = SendPolicy.Direct;
 				if (Server.StartTcpServer(World.ServerIDStart))
 				{
 					World.MainSocketEnabled = true;
-					AddMsg(string.Format("开始监听端口 {0}:{1}", "0.0.0.0", port));
+					AddMsg(string.Format("开始监听端口 {0}:{1}", "0.0.0.0", listenerPort));
 					SetAppState(AppState.Started);
 					return;
 				}
@@ -144,15 +144,15 @@ namespace loginServer
 			return HandleResult.Ok;
 		}
 
-		private ClientInfo InitClientData(IntPtr connId, string ip, ushort port)
+		private ClientInfo InitClientData(IntPtr connectionId, string remoteIp, ushort remotePort)
 		{
 			try
 			{
 				return new ClientInfo
 				{
-					ConnId = connId,
-					IpAddress = ip,
-					Port = port,
+					ConnId = connectionId,
+					IpAddress = remoteIp,
+					Port = remotePort,
 					Server = Server,
 					WorldId = WorldIdd()
 				};

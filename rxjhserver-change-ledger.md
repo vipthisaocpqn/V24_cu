@@ -3722,4 +3722,5 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: normalized LoginServer `Listener.OnAccept` connection locals; IP-ban limits, native registration, disconnect ordering and client protocol behavior unchanged; paired builds passed.
 2026-08-31: normalized LoginServer listener receive/send locals to `sentBytes`, `payloadLength` and `packetBuffer`; native copy length, dispatch, return codes and GS interoperability unchanged; paired builds passed.
 2026-08-31: normalized LoginServer `Listener.OnClose` locals to `closeStep`, `userId`, `registeredPlayer` and `socketOperation`; logout matching, extra removal, diagnostics and disconnect behavior unchanged; paired builds passed.
+2026-08-31: normalized LoginServer listener constructor/start and client initialization parameters; port, native ID, registration and lifecycle behavior unchanged; paired builds passed.
 2026-08-31: renamed LoginServer private AT fields `atPort`/`automaticConnectionTimer` to `authenticationPort`/`connectionRetryTimer`; all references audited and paired builds passed.
