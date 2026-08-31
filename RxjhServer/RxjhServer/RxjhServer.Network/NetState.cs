@@ -213,11 +213,11 @@ public class NetState : IDisposable
 	public void delWorldIdd() => RemoveWorldRegistration();
 
 	// Nghiệp vụ: khởi tạo trạng thái mạng cho một kết nối client.
-	public NetState(ClientInfo Ci)
+	public NetState(ClientInfo clientInfo)
 	{
 		try
 		{
-			CInfo = Ci;
+			CInfo = clientInfo;
 			LastActivityTime = DateTime.Now;
 			IsOfflineTraining = false;
 			IsBot = false;
@@ -257,7 +257,7 @@ public class NetState : IDisposable
 	}
 
 	// Nghiệp vụ: tự động đóng kết nối client khi quá thời gian xác thực phiên bản.
-	private void HandleAutomaticDisconnect(object source, ElapsedEventArgs e)
+	private void HandleAutomaticDisconnect(object callbackSource, ElapsedEventArgs elapsedEventArgs)
 	{
 		if (!IsVersionVerified)
 		{
@@ -387,9 +387,9 @@ public class NetState : IDisposable
 	public void Send单包(byte[] packetData, int packetLength) => SendSinglePacketCore(packetData, packetLength);
 
 	// Nghiệp vụ: gửi nguyên packet theo định dạng client phiên bản V22.
-	public void SendFullPacket_V22(byte[] fullPacket)
+	public void SendFullPacket_V22(byte[] fullPacketBytes)
 	{
-		CInfo.Server.Send(CInfo.ConnId, fullPacket, fullPacket.Length);
+		CInfo.Server.Send(CInfo.ConnId, fullPacketBytes, fullPacketBytes.Length);
 	}
 
 	// Nghiệp vụ: gửi buffer packet thường qua kết nối mạng.

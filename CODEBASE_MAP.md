@@ -790,6 +790,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed private typo `SendFullPakct` to `SendFullPacketFramedCore` and added its Vietnamese business comment.
 - Preserved all callers, public compatibility wrappers, native send and framing behavior.
 
+# Batch 2026-08-31: GS NetState callback and V22 packet parameters
+
+- Renamed constructor/callback/packet parameters to `clientInfo`, `callbackSource`, `elapsedEventArgs` and `fullPacketBytes`.
+- Preserved timer callback registration, V22 native send behavior, method signatures and protocol payloads.
+
 # Batch 2026-08-31: GS packet API parameter alignment
 
 - Aligned packet API parameters to `packetTemplate`, `packetBytes`, `payloadLength` and `encryptionMode` across send paths.
