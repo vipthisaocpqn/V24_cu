@@ -8119,3 +8119,5 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Restored 154 uniquely matched GS tokens across DB helpers, packet readers, tools, missions, rewards, web shop, player state and configuration keys; compatibility aliases with collisions remain wrappers.
 - LoginServer had no matching corruption candidates. GS and LoginServer canonical `Debug|AnyCPU` builds passed; GS startup passed the previous config markers `560`, `750`, `800` and `900` without a new error entry.
 - Packet opcodes, payload offsets, Lua exports and intentional legacy resource alias `xWSXB` were preserved.
+
+- LoginServer log surface now uses a read-only selectable `RichTextBox` with colored messages, `Ctrl+C`, `Ctrl+A`, and Vietnamese copy/select-all context actions; socket/protocol behavior is unchanged.

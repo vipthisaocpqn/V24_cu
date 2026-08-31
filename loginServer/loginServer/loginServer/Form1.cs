@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Reflection;
+using System.Text;
 using System.Threading;
 using System.Timers;
 using System.Windows.Forms;
@@ -52,6 +53,12 @@ namespace loginServer
 		private ToolStripMenuItem reloadConfigMenuItem;
 
 		private StatusStrip statusStrip1;
+
+		private RichTextBox logTextBox;
+
+		private ToolStripStatusLabel connectionStatusLabel;
+
+		private string lastRenderedLogText = string.Empty;
 
 		private ToolStripMenuItem sendAnnouncementMenuItem;
 
@@ -144,17 +151,20 @@ namespace loginServer
 				return;
 			}
 			int num = 20;
-			txt.Add(new TxtClass(type, txtt));
-			int count = txt.Count;
-			if (num <= 0)
+			lock (txt)
 			{
-				num = 20;
-			}
-			if (count > num)
-			{
-				for (int i = 0; i < count - num; i++)
+				txt.Add(new TxtClass(type, txtt));
+				int count = txt.Count;
+				if (num <= 0)
 				{
-					txt.RemoveAt(0);
+					num = 20;
+				}
+				if (count > num)
+				{
+					for (int i = 0; i < count - num; i++)
+					{
+						txt.RemoveAt(0);
+					}
 				}
 			}
 		}
@@ -503,7 +513,60 @@ namespace loginServer
 
 		private void timer1_Tick(object sender, EventArgs e)
 		{
-			GraphPanel.Invalidate();
+			RefreshCopyableLogView();
+			connectionStatusLabel.Text = "连接:" + World.ConnectLst.Count + "  主Socket:" + World.MainSocketEnabled + "  服务器数量:" + World.ServerLst.Count + "  在线玩家:" + World.Players.Count + "  登陆列队:" + World.Connect.Count + "  狮子列队:" + World.LionRoarQueue.Count;
+		}
+
+		// Hiển thị log LoginServer dưới dạng văn bản có thể chọn và sao chép.
+		private void RefreshCopyableLogView()
+		{
+			List<TxtClass> snapshot;
+			lock (txt)
+			{
+				snapshot = new List<TxtClass>(txt);
+			}
+
+			StringBuilder builder = new StringBuilder();
+			foreach (TxtClass item in snapshot)
+			{
+				builder.AppendLine(item.MessageText);
+			}
+
+			string renderedText = builder.ToString();
+			if (renderedText == lastRenderedLogText || logTextBox.SelectionLength > 0)
+			{
+				return;
+			}
+
+			logTextBox.Clear();
+			foreach (TxtClass item in snapshot)
+			{
+				logTextBox.SelectionColor = GetLogMessageColor(item.MessageType);
+				logTextBox.AppendText(item.MessageText + Environment.NewLine);
+			}
+			lastRenderedLogText = renderedText;
+			logTextBox.SelectionStart = logTextBox.TextLength;
+			logTextBox.ScrollToCaret();
+		}
+
+		// Chọn màu hiển thị theo mức độ của thông báo LoginServer.
+		private static Color GetLogMessageColor(int messageType)
+		{
+			switch (messageType)
+			{
+			case 1:
+				return Color.Red;
+			case 3:
+				return Color.Green;
+			case 4:
+				return Color.Teal;
+			case 5:
+				return Color.DodgerBlue;
+			case 6:
+				return Color.Blue;
+			default:
+				return Color.Black;
+			}
 		}
 
 		// Nạp lại cấu hình LoginServer mà không thay đổi dữ liệu giao thức.
@@ -599,6 +662,8 @@ namespace loginServer
 			this.timer2 = new System.Windows.Forms.Timer(this.components);
 			this.GraphPanel = new loginServer.FlickerFreePanel();
 			this.statusStrip1 = new System.Windows.Forms.StatusStrip();
+			this.logTextBox = new System.Windows.Forms.RichTextBox();
+			this.connectionStatusLabel = new System.Windows.Forms.ToolStripStatusLabel();
 			this.menuStrip1.SuspendLayout();
 			this.toolStrip1.SuspendLayout();
 			this.GraphPanel.SuspendLayout();
@@ -676,19 +741,38 @@ namespace loginServer
 			this.GraphPanel.BackColor = System.Drawing.Color.GhostWhite;
 			this.GraphPanel.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D;
 			this.GraphPanel.Controls.Add(this.statusStrip1);
+			this.GraphPanel.Controls.Add(this.logTextBox);
 			this.GraphPanel.Dock = System.Windows.Forms.DockStyle.Fill;
 			this.GraphPanel.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25f, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, 0);
 			this.GraphPanel.Location = new System.Drawing.Point(0, 50);
 			this.GraphPanel.Name = "GraphPanel";
 			this.GraphPanel.Size = new System.Drawing.Size(671, 394);
 			this.GraphPanel.TabIndex = 0;
-			this.GraphPanel.Paint += new System.Windows.Forms.PaintEventHandler(GraphPanel_Paint);
+			this.logTextBox.BackColor = System.Drawing.Color.GhostWhite;
+			this.logTextBox.BorderStyle = System.Windows.Forms.BorderStyle.None;
+			this.logTextBox.DetectUrls = false;
+			this.logTextBox.Dock = System.Windows.Forms.DockStyle.Fill;
+			this.logTextBox.HideSelection = false;
+			this.logTextBox.Location = new System.Drawing.Point(0, 0);
+			this.logTextBox.Name = "logTextBox";
+			this.logTextBox.ReadOnly = true;
+			this.logTextBox.ScrollBars = System.Windows.Forms.RichTextBoxScrollBars.Both;
+			this.logTextBox.Size = new System.Drawing.Size(667, 368);
+			this.logTextBox.TabIndex = 1;
+			this.logTextBox.WordWrap = false;
+			System.Windows.Forms.ContextMenuStrip logMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
+			logMenu.Items.Add("Sao chép", null, delegate { if (this.logTextBox.SelectionLength > 0) this.logTextBox.Copy(); });
+			logMenu.Items.Add("Chọn tất cả", null, delegate { this.logTextBox.SelectAll(); });
+			this.logTextBox.ContextMenuStrip = logMenu;
 			this.statusStrip1.ImageScalingSize = new System.Drawing.Size(20, 20);
+			this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[1] { this.connectionStatusLabel });
 			this.statusStrip1.Location = new System.Drawing.Point(0, 368);
 			this.statusStrip1.Name = "statusStrip1";
 			this.statusStrip1.Size = new System.Drawing.Size(667, 22);
 			this.statusStrip1.TabIndex = 0;
 			this.statusStrip1.Text = "statusStrip1";
+			this.connectionStatusLabel.Name = "connectionStatusLabel";
+			this.connectionStatusLabel.Size = new System.Drawing.Size(0, 17);
 			base.AutoScaleDimensions = new System.Drawing.SizeF(6f, 12f);
 			base.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
 			base.ClientSize = new System.Drawing.Size(671, 444);

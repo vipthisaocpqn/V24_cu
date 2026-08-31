@@ -3907,3 +3907,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: normalized 20+ English parameter identifiers in GS DB transaction wrappers and `Connsend.Send`; no method, SQL, schema, command or payload surface changed; paired builds passed.
 
 2026-08-31: restored project-wide identifiers where `x` had replaced `R/r`, using unique clean-reference matches only; excluded ambiguous/colliding compatibility aliases, preserved packet/Lua/resource contracts, fixed Vietnamese INI keys (`Rơi`, `Rương`, `Rộng`), and verified GS/LS canonical builds plus GS runtime startup.
+2026-08-31: made the LoginServer log panel selectable and copyable via a read-only `RichTextBox`; preserved message colors and moved connection counters to the status bar, with synchronized access to the shared log list.

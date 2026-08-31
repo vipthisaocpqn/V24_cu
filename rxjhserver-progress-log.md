@@ -3417,6 +3417,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - GS và LoginServer `Debug|x86` build thành công.
 
 2026-08-31: completed project-wide `x`-for-`R/r` corruption audit against clean GS/LS references; restored 154 unique token mappings (1,148 references) across 69 GS files, retained ambiguous compatibility bridges, fixed config-key corruption through marker 900, and passed GS plus LoginServer canonical Debug|AnyCPU builds and GS startup smoke test.
+2026-08-31: replaced LoginServer's painted log pixels with a copyable read-only colored text view, added copy/select-all commands and synchronized log snapshots; LoginServer Debug|AnyCPU build and listener startup passed.
 
 2026-08-31: renamed eight private GS World lifecycle/timer helpers with Vietnamese business comments; preserved timer intervals and callback wiring; GS and LoginServer Debug|x86 builds passed.
 
