@@ -935,3 +935,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Introduced `commandFields` as the English canonical local for the GS command dispatcher and migrated auth/broadcast/kick field reads in this batch.
 - Kept the legacy local alias only for remaining dispatcher branches; command literals and payload indexes remain unchanged.
+
+# Batch 2026-08-31: LoginServer dispatcher loop indices
+
+- Renamed PVP and server-list loop indices to `fieldIndex` and `serverIndex`.
+- Preserved iteration bounds, payload field positions and server-list ordering.

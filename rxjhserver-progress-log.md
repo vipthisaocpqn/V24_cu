@@ -3389,6 +3389,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 2026-08-31: renamed LoginServer `playerS` hand-off backing fields for timers, account, source server, switch state and packet flag; public wrappers/payload preserved; paired builds passed.
 2026-08-31: normalized LoginServer `SockClient` frame/command parser locals; CC99 framing, offsets, command literals and payload order preserved; paired builds passed.
 2026-08-31: migrated a large dispatcher subset from generic `array` reads to canonical `commandFields`; auth/broadcast/kick payload indexes and command literals preserved; paired builds passed.
+2026-08-31: renamed LoginServer dispatcher loop indices `l`/`k` to `fieldIndex`/`serverIndex`; iteration and payload behavior preserved; paired builds passed.
 2026-08-31: renamed LoginServer private listener lifecycle field `m_Disposed` to `isDisposed`; constructor/Stop/Dispose references audited and paired builds passed.
 2026-08-31: renamed GS private receive alias `mBuffer` to `receiveQueue`; public buffer compatibility, lock scope, queue operations and packet processing preserved; paired builds passed.
 2026-08-31: normalized LoginServer `AtServerConnect` decryption/callback locals; key indexing, packet contents, callback flow, socket operations and offsets preserved; paired builds passed.

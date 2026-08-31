@@ -243,11 +243,11 @@ namespace loginServer
 					break;
 				case "PVP":
 				{
-					for (int l = 1; l < commandFields.Length; l++)
+					for (int fieldIndex = 1; fieldIndex < commandFields.Length; fieldIndex++)
 					{
 						try
 						{
-							string[] pvpFields = commandFields[l].Split(';');
+							string[] pvpFields = commandFields[fieldIndex].Split(';');
 							int existingScore = 0;
 							if (World.PVPList.TryGetValue(pvpFields[0], out existingScore))
 							{
@@ -411,9 +411,9 @@ namespace loginServer
 					if (serverListPlayer != null)
 					{
 						string serverListMessage = "获取服务器列表|" + serverListPlayer.UserId + "|";
-						for (int k = 0; k < serverClass.ServerList.Count; k++)
+						for (int serverIndex = 0; serverIndex < serverClass.ServerList.Count; serverIndex++)
 						{
-							serverListMessage = serverListMessage + serverClass.ServerList[k].ServerId + "," + serverClass.ServerList[k].SERVER_IP + "," + serverClass.ServerList[k].SERVER_PORT + "," + serverClass.ServerList[k].ServerZId + "|";
+							serverListMessage = serverListMessage + serverClass.ServerList[serverIndex].ServerId + "," + serverClass.ServerList[serverIndex].SERVER_IP + "," + serverClass.ServerList[serverIndex].SERVER_PORT + "," + serverClass.ServerList[serverIndex].ServerZId + "|";
 						}
 						SendText(serverListMessage.TrimEnd('|'));
 					}
