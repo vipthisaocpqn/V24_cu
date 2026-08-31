@@ -239,31 +239,31 @@ namespace loginServer
 		// Nghiệp vụ: phân tích dữ liệu nhận từ AT server và tách các frame packet.
 		public override byte[] ProcessDataReceived(byte[] packetData, int packetLength)
 		{
-			byte[] data = packetData; int length = packetLength;
+			byte[] receivedFrameBytes = packetData; int receivedFrameLength = packetLength;
 			try
 			{
-				int num = 0;
-				if (170 == data[0] && 102 == data[1])
+				int frameOffset = 0;
+				if (170 == receivedFrameBytes[0] && 102 == receivedFrameBytes[1])
 				{
-					byte[] array = new byte[4];
-					Buffer.BlockCopy(data, 2, array, 0, 4);
-					int num2 = BitConverter.ToInt32(array, 0);
-					if (length < num2 + 6)
+					byte[] frameLengthBytes = new byte[4];
+					Buffer.BlockCopy(receivedFrameBytes, 2, frameLengthBytes, 0, 4);
+					int currentFrameLength = BitConverter.ToInt32(frameLengthBytes, 0);
+					if (receivedFrameLength < currentFrameLength + 6)
 					{
 						return null;
 					}
 					while (true)
 					{
-						byte[] array2 = new byte[num2];
-						Buffer.BlockCopy(data, num + 6, array2, 0, num2);
-						num += num2 + 6;
-						DataReceived(array2, num2);
-						if (num >= length || data[num] != 170 || data[num + 1] != 102)
+						byte[] currentFramePayload = new byte[currentFrameLength];
+						Buffer.BlockCopy(receivedFrameBytes, frameOffset + 6, currentFramePayload, 0, currentFrameLength);
+						frameOffset += currentFrameLength + 6;
+						DataReceived(currentFramePayload, currentFrameLength);
+						if (frameOffset >= receivedFrameLength || receivedFrameBytes[frameOffset] != 170 || receivedFrameBytes[frameOffset + 1] != 102)
 						{
 							break;
 						}
-						Buffer.BlockCopy(data, num + 2, array, 0, 4);
-						num2 = BitConverter.ToInt16(array, 0);
+						Buffer.BlockCopy(receivedFrameBytes, frameOffset + 2, frameLengthBytes, 0, 4);
+						currentFrameLength = BitConverter.ToInt16(frameLengthBytes, 0);
 					}
 				}
 				return null;

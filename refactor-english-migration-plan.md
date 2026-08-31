@@ -7580,6 +7580,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Scope: local identifiers in physical/magic attack worker implementations.
 - Protected: Chinese delegate wrappers, signatures, combat offsets `18`, payload length `36` and dispatch mapping.
 
+## Batch 2026-08-31: LoginServer AT frame parser locals
+
+- Scope: local identifiers in `ATPlayerHandler.ProcessDataReceived`.
+- Protected: frame markers, length parsing, read offsets, payload bytes and `DataReceived` dispatch.
+
 ## Batch 2026-08-31: LoginServer magic-monster worker state variants 1-2
 
 - Scope: four private `Thread`/`ParameterizedThreadStart` backing fields in `playerS.cs`.
