@@ -865,6 +865,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Normalized `OnSend` and `OnPointerDataReceive` locals to `sentBytes`, `payloadLength` and `packetBuffer`.
 - Preserved native copy length, packet dispatch, return codes and LoginServer/GS receive behavior.
 
+# Batch 2026-08-31: LoginServer listener close locals
+
+- Normalized `OnClose` locals to `closeStep`, `userId` and `registeredPlayer`, plus `socketOperation`.
+- Preserved player logout matching, extra-map removal, error diagnostics and disconnect behavior.
+
 # Batch 2026-08-31: LoginServer AT retry state
 
 - Renamed private AT fields `atPort` and `automaticConnectionTimer` to `authenticationPort` and `connectionRetryTimer`.

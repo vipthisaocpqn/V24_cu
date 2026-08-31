@@ -7529,6 +7529,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Normalize listener send/receive buffer and length locals.
 - Audit native copy length, packet dispatch, return codes and GS interoperability.
 
+## Batch 2026-08-31: LoginServer listener close locals
+
+- Normalize listener close locals and socket-operation naming.
+- Audit player matching, logout ordering, extra-map removal, diagnostics and disconnect behavior.
+
 ## Batch 2026-08-31: LoginServer AT retry state
 
 - Normalize private AT port and retry-timer state.

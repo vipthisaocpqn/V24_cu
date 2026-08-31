@@ -322,40 +322,40 @@ namespace loginServer
 			}
 		}
 
-		private HandleResult OnClose(IntPtr connId, SocketOperation enOperation, int errorCode)
+		private HandleResult OnClose(IntPtr connId, SocketOperation socketOperation, int errorCode)
 		{
-			int num = 0;
+			int closeStep = 0;
 			try
 			{
 				ClientInfo clientInfo = extra.Get(connId);
 				if (clientInfo != null)
 				{
-					num = 1;
-					string text = string.Empty;
-					foreach (playerS value in World.Players.Values)
+					closeStep = 1;
+					string userId = string.Empty;
+					foreach (playerS registeredPlayer in World.Players.Values)
 					{
-						if (value.UserId == clientInfo.NetworkState.ConnectedPlayer.UserIdentifier && clientInfo.NetworkState.ConnectedPlayer.LoginProcessState == 2)
+						if (registeredPlayer.UserId == clientInfo.NetworkState.ConnectedPlayer.UserIdentifier && clientInfo.NetworkState.ConnectedPlayer.LoginProcessState == 2)
 						{
-							text = value.UserId;
+							userId = registeredPlayer.UserId;
 						}
 					}
-					if (text.Length > 0)
+					if (userId.Length > 0)
 					{
-						World.LogoutPlayer(text);
+						World.LogoutPlayer(userId);
 					}
 					clientInfo.NetworkState.Dispose();
-					num = 2;
+					closeStep = 2;
 				}
-				num = 3;
+				closeStep = 3;
 				if (!extra.Remove(connId))
 				{
-					num = 4;
-					AddMsg($"[断开错误:SetConnectionExtra({connId}, null) fail ExceStep:{num}] -> OP:{enOperation},CODE:{errorCode}");
+					closeStep = 4;
+					AddMsg($"[断开错误:SetConnectionExtra({connId}, null) fail ExceStep:{closeStep}] -> OP:{socketOperation},CODE:{errorCode}");
 				}
 			}
 			catch (Exception ex)
 			{
-				AddMsg("断开错误 连接ID:" + connId + " OP:" + enOperation.ToString() + " CODE:" + errorCode + " ExceStep:" + num + " ExceptionMsg:" + ex.Message);
+				AddMsg("断开错误 连接ID:" + connId + " OP:" + socketOperation.ToString() + " CODE:" + errorCode + " ExceStep:" + closeStep + " ExceptionMsg:" + ex.Message);
 			}
 			return HandleResult.Ok;
 		}
