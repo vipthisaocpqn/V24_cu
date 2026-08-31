@@ -774,14 +774,14 @@ namespace loginServer
 				case "离线挂机":
 				{
 					num = 35;
-					if (World.Players.TryGetValue(array[1], out var value))
+					if (World.Players.TryGetValue(array[1], out var onlinePlayer))
 					{
-						value.OfflineTraining = "1";
+						onlinePlayer.OfflineTraining = "1";
 					}
-					value = World.QueryAccountPlayer(array[1]);
-					if (value != null)
+					var accountTrainingState = World.QueryAccountPlayer(array[1]);
+					if (accountTrainingState != null)
 					{
-						value.OfflineTraining = "1";
+						accountTrainingState.OfflineTraining = "1";
 					}
 					break;
 				}
@@ -824,15 +824,15 @@ namespace loginServer
 				case "更新服务器端口":
 				{
 					num = 45;
-					string s = array[1];
-					string sERVER_PORT = array[2];
-					foreach (ServerClass server3 in World.ServerList)
+					string targetZoneId = array[1];
+					string targetServerPort = array[2];
+					foreach (ServerClass serverGroup in World.ServerList)
 					{
-						foreach (ServerXlClass server4 in server3.ServerList)
+						foreach (ServerXlClass serverLine in serverGroup.ServerList)
 						{
-							if (server4.ServerZId == int.Parse(s))
+							if (serverLine.ServerZId == int.Parse(targetZoneId))
 							{
-								server4.SERVER_PORT = sERVER_PORT;
+								serverLine.SERVER_PORT = targetServerPort;
 							}
 						}
 					}

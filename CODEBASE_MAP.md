@@ -459,3 +459,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed local character-query arrays and accumulator variables to `characterNames`, `characterNameAliases`, `characterNameEntries`, `characterNameFields`, `characterName` and `matchedNames`.
 - Preserved the `查人物` command, semicolon delimiters, matching behavior and response payload; paired builds passed.
+
+# Batch 2026-08-31: LoginServer offline/port locals
+
+- Renamed local offline-state and port-update variables to `onlinePlayer`, `accountTrainingState`, `targetZoneId`, `targetServerPort`, `serverGroup` and `serverLine`.
+- Preserved the `离线挂机`/`更新服务器端口` commands, config values and server-line behavior; paired builds passed.

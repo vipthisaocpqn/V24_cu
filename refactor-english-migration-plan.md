@@ -7123,3 +7123,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize the complete character-query local array chain and accumulator to English names.
 - Keep command text, delimiters, matching semantics and response payload unchanged.
+
+## Batch 2026-08-31: LoginServer offline/port locals
+
+- Normalize local state in offline-training and server-port update branches.
+- Preserve command text, configured values and line routing behavior.
