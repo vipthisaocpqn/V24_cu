@@ -7590,6 +7590,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Scope: `ThreadParameter` locals in `DataReceived` attack branches.
 - Protected: selector mapping, worker lifecycle, delegate targets, packet bytes and protocol command surfaces.
 
+## Batch 2026-08-31: LoginServer AT player lookup locals
+
+- Scope: local identifiers for player ID extraction and legacy lookup delegation.
+- Protected: packet offset `22`, maximum ID length `12`, dictionary key and Chinese wrapper API.
+
 ## Batch 2026-08-31: LoginServer magic-monster worker state variants 1-2
 
 - Scope: four private `Thread`/`ParameterizedThreadStart` backing fields in `playerS.cs`.

@@ -1110,3 +1110,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed `ThreadParameter` locals by physical/magic attack branch and variant.
 - Preserved attack selector values, worker properties, delegate targets and packet payload construction.
+
+# Batch 2026-08-31: LoginServer AT player lookup locals
+
+- Renamed player-ID extraction and compatibility-wrapper locals in `FindPlayerFromPacket`.
+- Preserved ID offset `22`, maximum length `12`, lookup key and wrapper delegation.

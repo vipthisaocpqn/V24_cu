@@ -3770,3 +3770,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: renamed LoginServer AT attack worker locals across physical/magic handlers; preserved delegate wrappers, offsets and payload length; paired build pending.
 2026-08-31: renamed LoginServer AT frame parser locals; preserved markers, lengths, offsets and payload bytes; paired build pending.
 2026-08-31: renamed LoginServer AT dispatch ThreadParameter locals across physical/magic variants; preserved worker mapping and payload; paired build pending.
+2026-08-31: renamed LoginServer AT player lookup locals; preserved ID offset/length, lookup key and wrapper delegation; paired build pending.

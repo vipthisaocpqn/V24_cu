@@ -495,23 +495,23 @@ namespace loginServer
 		// Nghiệp vụ: tìm phiên player tương ứng từ định danh trong packet AT.
 		private playerS FindPlayerFromPacket(byte[] packetData, int packetLength)
 		{
-			byte[] data = packetData; int length = packetLength;
+			byte[] playerLookupPacket = packetData; int playerLookupLength = packetLength;
 			try
 			{
-				int num = 12;
+				int playerIdLength = 12;
 				for (int i = 0; i < 12; i++)
 				{
-					if (data[22 + i] == 0)
+					if (playerLookupPacket[22 + i] == 0)
 					{
-						num = i;
+						playerIdLength = i;
 						break;
 					}
 				}
-				byte[] array = new byte[num];
-				Buffer.BlockCopy(data, 22, array, 0, array.Length);
-				string @string = Encoding.Default.GetString(array);
+				byte[] playerIdBytes = new byte[playerIdLength];
+				Buffer.BlockCopy(playerLookupPacket, 22, playerIdBytes, 0, playerIdBytes.Length);
+				string playerId = Encoding.Default.GetString(playerIdBytes);
 				playerS value;
-				return World.Players.TryGetValue(@string, out value) ? value : null;
+				return World.Players.TryGetValue(playerId, out value) ? value : null;
 			}
 			catch
 			{
@@ -524,8 +524,8 @@ namespace loginServer
 		// Nghiệp vụ: tra cứu phiên người chơi từ định danh trong packet AT.
 		public playerS players(byte[] packetData, int packetLength)
 		{
-			byte[] data = packetData; int lenght = packetLength;
-			return FindPlayerFromPacket(data, lenght);
+			byte[] lookupPacket = packetData; int lookupPacketLength = packetLength;
+			return FindPlayerFromPacket(lookupPacket, lookupPacketLength);
 		}
 		// wrapper tương thích cho delegate legacy tấn công vật lý người chơi.
 // Nghiệp vụ: Xử lý packet đòn đánh vật lý lên người chơi.
