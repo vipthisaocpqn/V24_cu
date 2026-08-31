@@ -63,177 +63,39 @@ public class HcItimesClass
 	// Nghiệp vụ: lưu thuộc tính hợp thành thứ tư của item.
 	public Itimesx Attribute4 { get => _attribute4; set => _attribute4 = value; }
 
-	public int 位置
-	{
-		get
-		{
-			return _slot;
-		}
-		set
-		{
-			_slot = value;
-		}
-	}
-
-	public byte[] 物品
-	{
-		get
-		{
-			return _itemData;
-		}
-		set
-		{
-			_itemData = value;
-		}
-	}
-
-	public byte[] 物品id
-	{
-		get
-		{
-			return 得到物品Id();
-		}
-		set
-		{
-			_itemIdData = value;
-		}
-	}
-
+	// wrapper tương thích cho API legacy đọc/ghi vị trí item.
+	public int 位置 { get => Slot; set => Slot = value; }
+	// wrapper tương thích cho API legacy đọc/ghi dữ liệu item.
+	public byte[] 物品 { get => ItemData; set => ItemData = value; }
+	// wrapper tương thích cho API legacy đọc/ghi ID item.
+	public byte[] 物品id { get => GetItemId(); set => ItemIdData = value; }
+	// wrapper tương thích cho API legacy đọc global ID item.
 	public byte[] 物品全局ID => GlobalItemId;
-
-	public byte[] 物品数量
-	{
-		get
-		{
-			return ItemQuantity;
-		}
-		set
-		{
-			SetItemQuantity(value);
-		}
-	}
-
+	// wrapper tương thích cho API legacy đọc/ghi số lượng item.
+	public byte[] 物品数量 { get => ItemQuantity; set => SetItemQuantity(value); }
+	// wrapper tương thích cho API legacy đọc thuộc tính item.
 	public byte[] 物品属性 => ItemAttributes;
+	// wrapper tương thích cho API legacy đọc/ghi loại cường hóa.
+	public int 强化类型 { get => EnhancementType; set => EnhancementType = value; }
+	// wrapper tương thích cho API legacy đọc/ghi số lượng cường hóa.
+	public int 强化数量 { get => EnhancementAmount; set => EnhancementAmount = value; }
+	// wrapper tương thích cho API legacy đọc/ghi loại stage.
+	public int 阶段类型 { get => StageType; set => StageType = value; }
+	// wrapper tương thích cho API legacy đọc/ghi loại khí công.
+	public int 气功属性类型 { get => QigongAttributeType; set => QigongAttributeType = value; }
+	// wrapper tương thích cho API legacy đọc/ghi loại khí công tách ra.
+	public int 截取气功属性类型 { get => ExtractedQigongAttributeType; set => ExtractedQigongAttributeType = value; }
+	// wrapper tương thích cho API legacy đọc/ghi số lượng stage.
+	public int 阶段数量 { get => StageAmount; set => StageAmount = value; }
 
-	public int 强化类型
-	{
-		get
-		{
-			return _enhancementType;
-		}
-		set
-		{
-			_enhancementType = value;
-		}
-	}
-
-	public int 强化数量
-	{
-		get
-		{
-			return _enhancementAmount;
-		}
-		set
-		{
-			_enhancementAmount = value;
-		}
-	}
-
-	public int 阶段类型
-	{
-		get
-		{
-			return _stageType;
-		}
-		set
-		{
-			_stageType = value;
-		}
-	}
-
-	public int 气功属性类型
-	{
-		get
-		{
-			return _qigongAttributeType;
-		}
-		set
-		{
-			_qigongAttributeType = value;
-		}
-	}
-
-	public int 截取气功属性类型
-	{
-		get
-		{
-			return _extractedQigongAttributeType;
-		}
-		set
-		{
-			_extractedQigongAttributeType = value;
-		}
-	}
-
-	public int 阶段数量
-	{
-		get
-		{
-			return _stageAmount;
-		}
-		set
-		{
-			_stageAmount = value;
-		}
-	}
-
-	public Itimesx 属性1
-	{
-		get
-		{
-			return _attribute1;
-		}
-		set
-		{
-			_attribute1 = value;
-		}
-	}
-
-	public Itimesx 属性2
-	{
-		get
-		{
-			return _attribute2;
-		}
-		set
-		{
-			_attribute2 = value;
-		}
-	}
-
-	public Itimesx 属性3
-	{
-		get
-		{
-			return _attribute3;
-		}
-		set
-		{
-			_attribute3 = value;
-		}
-	}
-
-	public Itimesx 属性4
-	{
-		get
-		{
-			return _attribute4;
-		}
-		set
-		{
-			_attribute4 = value;
-		}
-	}
+	// wrapper tương thích cho API legacy đọc/ghi thuộc tính hợp thành thứ nhất.
+	public Itimesx 属性1 { get => Attribute1; set => Attribute1 = value; }
+	// wrapper tương thích cho API legacy đọc/ghi thuộc tính hợp thành thứ hai.
+	public Itimesx 属性2 { get => Attribute2; set => Attribute2 = value; }
+	// wrapper tương thích cho API legacy đọc/ghi thuộc tính hợp thành thứ ba.
+	public Itimesx 属性3 { get => Attribute3; set => Attribute3 = value; }
+	// wrapper tương thích cho API legacy đọc/ghi thuộc tính hợp thành thứ tư.
+	public Itimesx 属性4 { get => Attribute4; set => Attribute4 = value; }
 
 	public int FLD_MAGIC4
 	{

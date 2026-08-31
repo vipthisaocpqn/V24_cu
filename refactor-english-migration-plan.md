@@ -6887,3 +6887,10 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Auto-play extension completed: pickup/attack packet, movement speed, command movement, death movement, siege timer, and event reward now use English core with Chinese compatibility wrappers.
 - Cleanup tiếp theo: nối 10 English facade Players trực tiếp vào English core, không thay đổi contract.
 - Party batch started: seven `组队Class` implementations moved to English core with preserved Chinese compatibility wrappers; expand with matching event helpers before batch close.
+
+## Batch 2026-08-31: GS composition item model properties
+
+- Canonicalized 18 `HcItimesClass` properties in English, covering item data and composition state.
+- Retained all Chinese property names as explicitly marked `wrapper tương thích` with one-way delegation; no backing field, byte layout, packet, SQL/schema, Lua or reflection surface changed.
+- LoginServer was checked and has no corresponding composition-item contract; no artificial LS change was made.
+- Verification: full delegation/collision/protected-surface audit passed and both `Debug|x86` projects built successfully.

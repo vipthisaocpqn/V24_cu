@@ -3410,4 +3410,5 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - 2026-08-31: auto-play packet/event extension completed; seven core methods and seven compatibility wrappers build successfully in GS/LS Debug|x86.
 - 2026-08-31: cleaned 10 Players facade calls to bypass Chinese wrappers; paired GS/LS build passed.
 - 2026-08-31: party helper core/wrapper conversion completed; GS/LS Debug|x86 build passed.
+- 2026-08-31: `HcItimesClass` composition-item batch canonicalized 18 properties to English and retained marked Chinese compatibility wrappers; byte serialization and protected contracts unchanged. GS/LS `Debug|x86` passed.
 - 2026-08-31: item-state batch promoted seven `LoaiVatPham` properties to English canonical accessors; legacy properties remain `wrapper tương thích`, offsets and serialization unchanged. GS/LS Debug|x86 passed.

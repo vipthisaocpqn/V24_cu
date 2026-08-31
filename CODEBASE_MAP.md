@@ -218,3 +218,9 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Preserved byte offsets `0`, `8`, and `12`, item serialization types, SQL/schema, packet/protocol, Lua, reflection and native surfaces.
 - LoginServer has no matching item-state contract, so no artificial LS API was introduced; cross-project audit confirmed the change is GS-local and does not alter the LS-GS boundary.
 - Verification: compiler, wrapper direction, collision and protected-surface audits passed; paired GS/LS `Debug|x86` builds passed.
+
+# Batch 2026-08-31: GS composition item model properties
+
+- Canonicalized 18 `HcItimesClass` item-composition properties under English names for slot, raw item/ID data, quantity, attributes, enhancement/stage state, qigong state and four composition attributes.
+- Chinese properties remain one-way `wrapper tương thích`; backing fields, byte serialization, packet data, SQL/schema, Lua, reflection and LoginServer contracts were unchanged.
+- Verification: comment, wrapper-direction, recursion, overload/collision and protected-surface audits passed; paired GS/LS `Debug|x86` builds passed.
