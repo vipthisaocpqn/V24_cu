@@ -3778,3 +3778,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: renamed GS cumulative-recharge reward backing fields; preserved thresholds, properties, wrappers and database mapping; paired build pending.
 2026-08-31: renamed GS bot-level/level reward backing fields; preserved properties, legacy type wrapper and reward mapping; paired build pending.
 2026-08-31: renamed GS first-drop/stage reward backing fields; preserved properties, reward slots and item mapping; paired build pending.
+2026-08-31: renamed 19 GS GuildRanking/EventTopClass backing fields; preserved public properties, Chinese compatibility wrappers and ranking data mapping; protocol/SQL/Lua unchanged; paired build pending.

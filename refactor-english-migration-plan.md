@@ -7812,6 +7812,12 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Giữ nguyên property public, Chinese compatibility wrapper, dữ liệu message và serialization shape.
 - Audit collision/reference và build GS + LoginServer `Debug|x86` đều thành công.
 
+## Batch 2026-08-31: GS ranking model state
+
+- Scope: `GuildRanking` and `EventTopClass` private backing state.
+- Renamed 19 backing identifiers to English without changing public property names or legacy Chinese wrappers.
+- Required audit: residue, collision, wrapper direction, caller surface and paired GS/LoginServer build.
+
 ## Batch 2026-08-31: GS inter-server broadcast locals
 
 - Chuẩn hóa locals English trong 8 luồng broadcast liên server/client.

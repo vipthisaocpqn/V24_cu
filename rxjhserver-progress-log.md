@@ -3384,6 +3384,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Đã thêm 12 Chinese compatibility wrapper, tổng 24 method surface.
 - Audit hướng gọi: English public -> English core; Chinese wrapper -> English public; không recursion.
 - GS và LoginServer `Debug|x86` build thành công.
+
+## Batch 2026-08-31: GS ranking model state
+
+- Đổi 19 private backing identifiers trong `GuildRanking` và `EventTopClass` sang English rõ nghĩa.
+- Giữ nguyên property public, Chinese compatibility wrapper, dữ liệu xếp hạng và protocol surface.
+- Audit residue/collision/wrapper direction hoàn tất; build cặp sẽ được ghi nhận sau bước xác minh.
 2026-08-31: renamed GS arena/battle-royale reward backing fields; public properties, legacy wrappers and reward mapping unchanged; paired build pending.
 2026-08-31: renamed GS cumulative-recharge reward backing fields; thresholds, properties, wrappers and database mapping unchanged; paired build pending.
 2026-08-31: renamed GS bot-level/level reward backing fields; properties, legacy type wrapper and reward mapping unchanged; paired build pending.

@@ -1146,6 +1146,12 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed 14 private backing fields across bot-level and level reward models.
 - Preserved public properties, legacy class wrappers and reward/database semantics.
 
+# Batch 2026-08-31: GS ranking model state
+
+- Renamed 19 private backing fields in `GuildRanking` and `EventTopClass` to explicit English `...Value` state.
+- Preserved public English properties, Chinese compatibility wrappers, ranking fields and serialization semantics.
+- No SQL/schema, packet/opcode, command or Lua export surface was changed.
+
 # Batch 2026-08-31: GS first-drop and stage reward state
 
 - Renamed nine private backing fields across first-drop and stage reward models.

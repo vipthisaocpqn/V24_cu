@@ -3,77 +3,77 @@ namespace xxjhServer;
 // Nghiệp vụ: model dữ liệu xếp hạng bang hội và nhân vật.
 public class GuildRanking
 {
-    private int _alignment;
+    private int alignmentValue;
 
-    private int _job;
+    private int jobValue;
 
-    private int _honorPoints;
+    private int honorPointsValue;
 
-    private int _rebirth;
+    private int rebirthValue;
 
-    private int _guildLevel;
+    private int guildLevelValue;
 
-    private int _characterLevel;
+    private int characterLevelValue;
 
-    private string _characterName;
+    private string characterNameValue;
 
-    private string _serverId;
+    private string serverIdValue;
 
-    private string _guildName;
+    private string guildNameValue;
 
     public string GuildName
     {
-        get => _guildName;
-        set => _guildName = value;
+        get => guildNameValue;
+        set => guildNameValue = value;
     }
 
     public int GuildLevel
     {
-        get => _guildLevel;
-        set => _guildLevel = value;
+        get => guildLevelValue;
+        set => guildLevelValue = value;
     }
 
     public string ServerId
     {
-        get => _serverId;
-        set => _serverId = value;
+        get => serverIdValue;
+        set => serverIdValue = value;
     }
 
     public int CharacterLevel
     {
-        get => _characterLevel;
-        set => _characterLevel = value;
+        get => characterLevelValue;
+        set => characterLevelValue = value;
     }
 
     public string CharacterName
     {
-        get => _characterName;
-        set => _characterName = value;
+        get => characterNameValue;
+        set => characterNameValue = value;
     }
 
     public int HonorPoints
     {
-        get => _honorPoints;
-        set => _honorPoints = value;
+        get => honorPointsValue;
+        set => honorPointsValue = value;
     }
 
     public int Alignment
     {
-        get => _alignment;
-        set => _alignment = value;
+        get => alignmentValue;
+        set => alignmentValue = value;
     }
 
     public int Job
     {
-        get => _job;
-        set => _job = value;
+        get => jobValue;
+        set => jobValue = value;
     }
 
     // Nghiệp vụ: lưu số lần nhân vật đã tái sinh trong bảng xếp hạng bang hội.
     public int Rebirth
     {
-        get => _rebirth;
-        set => _rebirth = value;
+        get => rebirthValue;
+        set => rebirthValue = value;
     }
 
     // wrapper tương thích cho tên English cũ bị thiếu chữ đầu.
