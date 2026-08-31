@@ -3385,6 +3385,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Audit hướng gọi: English public -> English core; Chinese wrapper -> English public; không recursion.
 - GS và LoginServer `Debug|x86` build thành công.
 
+## Batch 2026-08-31: GS drop model and LoginServer BBD listener state
+
+- Chuẩn hóa 25 private identifiers ở `DropClass` và `BbdServer`.
+- Giữ nguyên FLD/public DB mapping, socket lifecycle, command và protocol surface.
+- Audit residue/caller/type hoàn tất; hai build `Debug|x86` thành công.
+
 ## Batch 2026-08-31: GS faction-event lifecycle state
 
 - Chuẩn hóa private state và locals tính thời gian/kết quả trong `EventClass`.

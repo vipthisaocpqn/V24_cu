@@ -1181,3 +1181,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed private event timers/deadlines/NPC state and local event calculations in `EventClass`.
 - Preserved public English methods, Chinese compatibility wrappers, event subscriptions and gameplay data flow.
+
+# Batch 2026-08-31: GS drop model and LoginServer BBD listener state
+
+- Renamed 25 private backing/listener identifiers in `DropClass` and `BbdServer`.
+- Preserved FLD/public DB mapping, socket lifecycle, command strings and protected protocol surfaces.

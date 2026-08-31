@@ -7837,6 +7837,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Refactored 20+ internal identifiers in `WGHandler` and `ThreadParameter`.
 - Audit caught and fixed two stale local references; paired builds then passed.
 
+## Batch 2026-08-31: GS drop model and LoginServer BBD listener state
+
+- Refactored 25 private identifiers across drop mapping and BBD listener state.
+- Residue/collision/caller/type audit passed; paired builds passed with only legacy warnings.
+
 ## Batch 2026-08-31: GS faction-event lifecycle state
 
 - Refactored 20+ internal identifiers in `EventClass`.

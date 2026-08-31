@@ -6,13 +6,13 @@ namespace xxjhServer;
 
 public class DropClass
 {
-	private int _FLD_LEVEL1;
+	private int dropLevelMinValue;
 
-	private int _FLD_LEVEL2;
+	private int dropLevelMaxValue;
 
-	private int _FLD_PID;
+	private int dropItemIdValue;
 
-	private int _FLD_PP;
+	private int dropProbabilityValue;
 
 	public int FLD_PIDNew;
 
@@ -26,43 +26,43 @@ public class DropClass
 
 	public int FLD_MAGICNew4;
 
-	private int _FLD_MAGIC0;
+	private int magicValue0;
 
-	private int _FLD_MAGIC1;
+	private int magicValue1;
 
-	private int _FLD_SUNX;
+	private int sunxValue;
 
-	private int _FLD_SUND;
+	private int sundValue;
 
-	private int _guaranteedDrop;
+	private int guaranteedDropValue;
 
-	private int _FLD_MAGIC2;
+	private int magicValue2;
 
-	private int _FLD_MAGIC3;
+	private int magicValue3;
 
-	private int _FLD_MAGIC4;
+	private int magicValue4;
 
-	private string _FLD_NAME;
+	private string dropNameValue;
 
-	private int _basicSoulBinding;
+	private int basicSoulBindingValue;
 
-	private int _intermediateSoulBinding;
+	private int intermediateSoulBindingValue;
 
-	private int _evolution;
+	private int evolutionValue;
 
-	private int _FLD_绑定;
+	private int itemBindingValue;
 
 	public int _是否开启公告;
 
 	public int _会员掉落;
 
-	private int _quantityControl;
+	private int quantityControlValue;
 
-	private int _currentQuantity;
+	private int currentQuantityValue;
 
-	private int _maximumQuantity;
+	private int maximumQuantityValue;
 
-	private int _ID;
+	private int dropRecordIdValue;
 
 	public int NPCPID;
 
@@ -72,11 +72,11 @@ public class DropClass
 	{
 		get
 		{
-			return _ID;
+			return dropRecordIdValue;
 		}
 		set
 		{
-			_ID = value;
+			dropRecordIdValue = value;
 		}
 	}
 
@@ -149,11 +149,11 @@ public class DropClass
 	{
 		get
 		{
-			return _FLD_LEVEL1;
+			return dropLevelMinValue;
 		}
 		set
 		{
-			_FLD_LEVEL1 = value;
+			dropLevelMinValue = value;
 		}
 	}
 
@@ -161,11 +161,11 @@ public class DropClass
 	{
 		get
 		{
-			return _FLD_LEVEL2;
+			return dropLevelMaxValue;
 		}
 		set
 		{
-			_FLD_LEVEL2 = value;
+			dropLevelMaxValue = value;
 		}
 	}
 
@@ -173,11 +173,11 @@ public class DropClass
 	{
 		get
 		{
-			return _FLD_PID;
+			return dropItemIdValue;
 		}
 		set
 		{
-			_FLD_PID = value;
+			dropItemIdValue = value;
 		}
 	}
 
@@ -185,11 +185,11 @@ public class DropClass
 	{
 		get
 		{
-			return _FLD_PP;
+			return dropProbabilityValue;
 		}
 		set
 		{
-			_FLD_PP = value;
+			dropProbabilityValue = value;
 		}
 	}
 
@@ -197,11 +197,11 @@ public class DropClass
 	{
 		get
 		{
-			return _FLD_MAGIC0;
+			return magicValue0;
 		}
 		set
 		{
-			_FLD_MAGIC0 = value;
+			magicValue0 = value;
 		}
 	}
 
@@ -209,11 +209,11 @@ public class DropClass
 	{
 		get
 		{
-			return _FLD_MAGIC1;
+			return magicValue1;
 		}
 		set
 		{
-			_FLD_MAGIC1 = value;
+			magicValue1 = value;
 		}
 	}
 
@@ -221,11 +221,11 @@ public class DropClass
 	{
 		get
 		{
-			return _FLD_MAGIC2;
+			return magicValue2;
 		}
 		set
 		{
-			_FLD_MAGIC2 = value;
+			magicValue2 = value;
 		}
 	}
 
@@ -233,11 +233,11 @@ public class DropClass
 	{
 		get
 		{
-			return _FLD_MAGIC3;
+			return magicValue3;
 		}
 		set
 		{
-			_FLD_MAGIC3 = value;
+			magicValue3 = value;
 		}
 	}
 
@@ -245,11 +245,11 @@ public class DropClass
 	{
 		get
 		{
-			return _FLD_MAGIC4;
+			return magicValue4;
 		}
 		set
 		{
-			_FLD_MAGIC4 = value;
+			magicValue4 = value;
 		}
 	}
 
@@ -257,11 +257,11 @@ public class DropClass
 	{
 		get
 		{
-			return _FLD_NAME;
+			return dropNameValue;
 		}
 		set
 		{
-			_FLD_NAME = value;
+			dropNameValue = value;
 		}
 	}
 
@@ -269,11 +269,11 @@ public class DropClass
 	{
 		get
 		{
-			return _basicSoulBinding;
+			return basicSoulBindingValue;
 		}
 		set
 		{
-			_basicSoulBinding = value;
+			basicSoulBindingValue = value;
 		}
 	}
 
@@ -281,11 +281,11 @@ public class DropClass
 	{
 		get
 		{
-			return _intermediateSoulBinding;
+			return intermediateSoulBindingValue;
 		}
 		set
 		{
-			_intermediateSoulBinding = value;
+			intermediateSoulBindingValue = value;
 		}
 	}
 
@@ -293,11 +293,11 @@ public class DropClass
 	{
 		get
 		{
-			return _evolution;
+			return evolutionValue;
 		}
 		set
 		{
-			_evolution = value;
+			evolutionValue = value;
 		}
 	}
 
@@ -305,11 +305,11 @@ public class DropClass
 	{
 		get
 		{
-			return _FLD_绑定;
+			return itemBindingValue;
 		}
 		set
 		{
-			_FLD_绑定 = value;
+			itemBindingValue = value;
 		}
 	}
 
@@ -317,11 +317,11 @@ public class DropClass
 	{
 		get
 		{
-			return _FLD_SUNX;
+			return sunxValue;
 		}
 		set
 		{
-			_FLD_SUNX = value;
+			sunxValue = value;
 		}
 	}
 
@@ -329,11 +329,11 @@ public class DropClass
 	{
 		get
 		{
-			return _FLD_SUND;
+			return sundValue;
 		}
 		set
 		{
-			_FLD_SUND = value;
+			sundValue = value;
 		}
 	}
 
@@ -661,29 +661,29 @@ public class DropClass
 	}
 
 	// Nghiệp vụ: giới hạn số lượng vật phẩm rơi theo cấu hình drop.
-	public int QuantityControl { get => _quantityControl; set => _quantityControl = value; }
+	public int QuantityControl { get => quantityControlValue; set => quantityControlValue = value; }
 	// Nghiệp vụ: số lượng vật phẩm hiện đã rơi trong chu kỳ.
-	public int CurrentQuantity { get => _currentQuantity; set => _currentQuantity = value; }
+	public int CurrentQuantity { get => currentQuantityValue; set => currentQuantityValue = value; }
 	// Nghiệp vụ: số lượng vật phẩm tối đa được phép rơi.
-	public int MaximumQuantity { get => _maximumQuantity; set => _maximumQuantity = value; }
+	public int MaximumQuantity { get => maximumQuantityValue; set => maximumQuantityValue = value; }
 	// Nghiệp vụ: cờ drop dành cho người chơi thành viên.
 	public int MemberDropEnabled { get => _会员掉落; set => _会员掉落 = value; }
 	// Nghiệp vụ: cờ bật thông báo khi vật phẩm được drop.
 	public int DropNoticeEnabled { get => _是否开启公告; set => _是否开启公告 = value; }
 	// Nghiệp vụ: cờ vật phẩm bắt buộc phải rơi từ quái.
-	public int GuaranteedDrop { get => _guaranteedDrop; set => _guaranteedDrop = value; }
+	public int GuaranteedDrop { get => guaranteedDropValue; set => guaranteedDropValue = value; }
 	// Nghiệp vụ: giá trị liên kết hồn sơ cấp của vật phẩm drop.
-	public int BasicSoulBinding { get => _basicSoulBinding; set => _basicSoulBinding = value; }
+	public int BasicSoulBinding { get => basicSoulBindingValue; set => basicSoulBindingValue = value; }
 	// Nghiệp vụ: giá trị liên kết hồn trung cấp của vật phẩm drop.
-	public int IntermediateSoulBinding { get => _intermediateSoulBinding; set => _intermediateSoulBinding = value; }
+	public int IntermediateSoulBinding { get => intermediateSoulBindingValue; set => intermediateSoulBindingValue = value; }
 	// Nghiệp vụ: cờ tiến hóa của vật phẩm drop.
-	public int EvolutionEnabled { get => _evolution; set => _evolution = value; }
+	public int EvolutionEnabled { get => evolutionValue; set => evolutionValue = value; }
 	// Nghiệp vụ: cờ liên kết vật phẩm drop với nhân vật.
-	public int ItemBindingEnabled { get => _FLD_绑定; set => _FLD_绑定 = value; }
+	public int ItemBindingEnabled { get => itemBindingValue; set => itemBindingValue = value; }
 	// Nghiệp vụ: mã thuộc tính phụ SUNX của vật phẩm drop.
-	public int SunxValue { get => _FLD_SUNX; set => _FLD_SUNX = value; }
+	public int SunxValue { get => sunxValue; set => sunxValue = value; }
 	// Nghiệp vụ: mã thuộc tính phụ SUND của vật phẩm drop.
-	public int SundValue { get => _FLD_SUND; set => _FLD_SUND = value; }
+	public int SundValue { get => sundValue; set => sundValue = value; }
 
 	// wrapper tương thích cho kiểm tra drop bắt buộc.
 	// wrapper tương thích cho API kiểm tra drop bắt buộc quái tinh anh legacy.

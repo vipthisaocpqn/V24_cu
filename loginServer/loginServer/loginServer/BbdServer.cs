@@ -9,23 +9,23 @@ namespace loginServer
 	{
 		public static ArrayList clients = new ArrayList();
 
-		private IPAddress address;
+		private IPAddress listenerAddress;
 
-		private AddressFamily addressFamily;
+		private AddressFamily listenerAddressFamily;
 
-		private string ip;
+		private string listenerIp;
 
-		private Socket listenSocket;
+		private Socket listenerSocket;
 
-		private int port;
+		private int listenerPort;
 
 		public BbdServer(string i, int pt)
 		{
-			ip = i;
-			port = pt;
-			IPEndPoint iPEndPoint = new IPEndPoint(IPAddress.Any, port);
-			addressFamily = iPEndPoint.Address.AddressFamily;
-			address = iPEndPoint.Address;
+			listenerIp = i;
+			listenerPort = pt;
+			IPEndPoint iPEndPoint = new IPEndPoint(IPAddress.Any, listenerPort);
+			listenerAddressFamily = iPEndPoint.Address.AddressFamily;
+			listenerAddress = iPEndPoint.Address;
 		}
 
 	// Giải phóng listener BBD và toàn bộ tài nguyên socket.
@@ -38,14 +38,14 @@ namespace loginServer
 			}
 			try
 			{
-				listenSocket.Shutdown(SocketShutdown.Both);
+				listenerSocket.Shutdown(SocketShutdown.Both);
 			}
 			catch
 			{
 			}
-			if (listenSocket != null)
+			if (listenerSocket != null)
 			{
-				listenSocket.Close();
+				listenerSocket.Close();
 			}
 		}
 
@@ -54,7 +54,7 @@ namespace loginServer
 		{
 			try
 			{
-				Socket socket = listenSocket.EndAccept(ar);
+				Socket socket = listenerSocket.EndAccept(ar);
 				if (socket != null)
 				{
 					ATPlayerHandler aTPlayerHandler = new ATPlayerHandler(socket, RemoveClient);
@@ -70,7 +70,7 @@ namespace loginServer
 			}
 			try
 			{
-				listenSocket.BeginAccept(OnAccept, listenSocket);
+				listenerSocket.BeginAccept(OnAccept, listenerSocket);
 			}
 			catch
 			{
@@ -94,19 +94,19 @@ namespace loginServer
 		{
 			try
 			{
-				listenSocket = new Socket(addressFamily, SocketType.Stream, ProtocolType.Tcp);
-				listenSocket.UseOnlyOverlappedIO = true;
-				listenSocket.LingerState.Enabled = false;
-				listenSocket.ExclusiveAddressUse = false;
-				listenSocket.Bind(new IPEndPoint(IPAddress.Any, port));
-				Form1.WriteLine(3, "开始监听端口:" + port + " 地址:" + address.ToString());
-				listenSocket.Listen(1000);
-				listenSocket.BeginAccept(OnAccept, listenSocket);
+				listenerSocket = new Socket(listenerAddressFamily, SocketType.Stream, ProtocolType.Tcp);
+				listenerSocket.UseOnlyOverlappedIO = true;
+				listenerSocket.LingerState.Enabled = false;
+				listenerSocket.ExclusiveAddressUse = false;
+				listenerSocket.Bind(new IPEndPoint(IPAddress.Any, listenerPort));
+				Form1.WriteLine(3, "开始监听端口:" + listenerPort + " 地址:" + listenerAddress.ToString());
+				listenerSocket.Listen(1000);
+				listenerSocket.BeginAccept(OnAccept, listenerSocket);
 			}
 			catch (Exception ex)
 			{
-				Console.WriteLine("Failled to list on port {0}\n{1}", port, ex.Message);
-				listenSocket = null;
+				Console.WriteLine("Failled to list on listenerPort {0}\n{1}", listenerPort, ex.Message);
+				listenerSocket = null;
 				return false;
 			}
 			return true;

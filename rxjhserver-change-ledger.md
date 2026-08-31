@@ -3784,3 +3784,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: paired build verified for synchronized server-model batch; next scope recorded as LoginServer gateway/session and GS event state.
 2026-08-31: refactored 20+ LoginServer WGHandler/ThreadParameter internal identifiers; preserved AA66 frame, command strings, public API and hand-off; paired build passed.
 2026-08-31: refactored 20+ GS EventClass lifecycle identifiers; preserved faction-event methods, Chinese wrappers, timer subscriptions and gameplay data; paired build passed.
+2026-08-31: refactored 25 private DropClass/BbdServer identifiers; preserved FLD DB mapping, socket lifecycle and protected protocol surfaces; paired build passed.
