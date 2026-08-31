@@ -41,16 +41,16 @@ public class 帮派战_血战
 			主方分数 = 0;
 			客方分数 = 0;
 			结束 = 0;
-			using (new Lock(帮战主方.申请人物列表, "帮战客方.申请人物列表"))
+			using (new Lock(帮战主方.ApplicantCharacters, "帮战客方.申请人物列表"))
 			{
-				foreach (Players value in 帮战主方.申请人物列表.Values)
+				foreach (Players value in 帮战主方.ApplicantCharacters.Values)
 				{
 					value.SendGuildWarMatchSuccessAnnouncement(0);
 				}
 			}
-			using (new Lock(帮战客方.申请人物列表, "帮战客方.申请人物列表"))
+			using (new Lock(帮战客方.ApplicantCharacters, "帮战客方.申请人物列表"))
 			{
-				foreach (Players value2 in 帮战客方.申请人物列表.Values)
+				foreach (Players value2 in 帮战客方.ApplicantCharacters.Values)
 				{
 					value2.SendGuildWarMatchSuccessAnnouncement(0);
 				}
@@ -75,16 +75,16 @@ public class 帮派战_血战
 		{
 			TimeSpan timeSpan = _preparationDeadline.Subtract(DateTime.Now);
 			int num = (int)timeSpan.TotalSeconds;
-			using (new Lock(帮战主方.申请人物列表, "帮战客方.申请人物列表"))
+			using (new Lock(帮战主方.ApplicantCharacters, "帮战客方.申请人物列表"))
 			{
-				foreach (Players value in 帮战主方.申请人物列表.Values)
+				foreach (Players value in 帮战主方.ApplicantCharacters.Values)
 				{
 					value.SendGuildWarPreparationAnnouncement(timeSpan.Minutes.ToString());
 				}
 			}
-			using (new Lock(帮战客方.申请人物列表, "帮战客方.申请人物列表"))
+			using (new Lock(帮战客方.ApplicantCharacters, "帮战客方.申请人物列表"))
 			{
-				foreach (Players value2 in 帮战客方.申请人物列表.Values)
+				foreach (Players value2 in 帮战客方.ApplicantCharacters.Values)
 				{
 					value2.SendGuildWarPreparationAnnouncement(timeSpan.Minutes.ToString());
 				}

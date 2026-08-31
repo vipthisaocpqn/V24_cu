@@ -7068,3 +7068,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Finish the mapped guild-war result state migration on `帮派战_门战.cs` using the `GuildWarEntry` English canonical members.
 - Preserve SQL identifiers, logging text, packet surfaces and legacy Chinese compatibility accessors.
+
+## Batch 2026-08-31: guild-war applicant collection completion
+
+- Complete the remaining `ApplicantCharacters` caller migration in the blood-war processor.
+- Audit collection ownership and lock targets; preserve all legacy strings and protected surfaces.

@@ -403,3 +403,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Migrated remaining mapped guild-war result-processing reads to `GuildLeaderName`, `AppliedGuildName`, `AppliedGuildId`, `ApplicantCharacters` and `CurrentScore`.
 - Kept SQL identifiers and log text unchanged; wrapper direction, collection semantics and paired builds verified.
+
+# Batch 2026-08-31: guild-war applicant collection completion
+
+- Migrated the remaining mapped applicant collection reads/locks in `帮派战_血战.cs` to `ApplicantCharacters`.
+- Chinese compatibility accessors remain available; logging literals, SQL and packet surfaces are unchanged.
