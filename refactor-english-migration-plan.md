@@ -7580,6 +7580,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Scope: private backing fields in `ArenaPointRewardTier` and `BattleRoyaleRewardTier`.
 - Protected: public property names, legacy wrappers, reward field semantics and SQL/database mapping.
 
+## Batch 2026-08-31: GS cumulative recharge reward state
+
+- Scope: private backing fields in `CumulativeRechargeRewardTier`.
+- Protected: reward thresholds, public property names, legacy wrappers and SQL/database mapping.
+
 ## Batch 2026-08-31: LoginServer inter-server session backing state
 
 - Scope: private backing fields in `SevConnClass`.

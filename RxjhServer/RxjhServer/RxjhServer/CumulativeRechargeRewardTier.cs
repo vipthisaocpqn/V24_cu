@@ -4,38 +4,38 @@ namespace xxjhServer;
 // Nghiệp vụ: mô hình gói thưởng theo ngưỡng nạp tích lũy.
 public class CumulativeRechargeRewardTier
 {
-	private int _maximumxecharge;
+	private int maximumRechargeValue;
 
-	private int _health;
+	private int healthValue;
 
-	private int _attack;
+	private int attackValue;
 
-	private int _defense;
+	private int defenseValue;
 
-	private int _tier;
+	private int tierValue;
 
-	private int _minimumxecharge;
+	private int minimumRechargeValue;
 
-	private int _rewardPackageId;
+	private int rewardPackageIdValue;
 
-	private int _messageColor;
+	private int messageColorValue;
 
-	private int _combatPower;
+	private int combatPowerValue;
 
-	private string _customPrefix;
+	private string customPrefixValue;
 
-	private string _loginMessage;
+	private string loginMessageValue;
 
 	// Nghiệp vụ: lưu ngưỡng nạp tối thiểu của gói thưởng.
 	public int MinimumRecharge
 	{
 		get
 		{
-			return _minimumxecharge;
+			return minimumRechargeValue;
 		}
 		set
 		{
-			_minimumxecharge = value;
+			minimumRechargeValue = value;
 		}
 	}
 
@@ -47,11 +47,11 @@ public class CumulativeRechargeRewardTier
 	{
 		get
 		{
-			return _maximumxecharge;
+			return maximumRechargeValue;
 		}
 		set
 		{
-			_maximumxecharge = value;
+			maximumRechargeValue = value;
 		}
 	}
 
@@ -62,11 +62,11 @@ public class CumulativeRechargeRewardTier
 	{
 		get
 		{
-			return _rewardPackageId;
+			return rewardPackageIdValue;
 		}
 		set
 		{
-			_rewardPackageId = value;
+			rewardPackageIdValue = value;
 		}
 	}
 
@@ -74,11 +74,11 @@ public class CumulativeRechargeRewardTier
 	{
 		get
 		{
-			return _tier;
+			return tierValue;
 		}
 		set
 		{
-			_tier = value;
+			tierValue = value;
 		}
 	}
 
@@ -86,11 +86,11 @@ public class CumulativeRechargeRewardTier
 	{
 		get
 		{
-			return _defense;
+			return defenseValue;
 		}
 		set
 		{
-			_defense = value;
+			defenseValue = value;
 		}
 	}
 
@@ -98,11 +98,11 @@ public class CumulativeRechargeRewardTier
 	{
 		get
 		{
-			return _attack;
+			return attackValue;
 		}
 		set
 		{
-			_attack = value;
+			attackValue = value;
 		}
 	}
 
@@ -110,11 +110,11 @@ public class CumulativeRechargeRewardTier
 	{
 		get
 		{
-			return _health;
+			return healthValue;
 		}
 		set
 		{
-			_health = value;
+			healthValue = value;
 		}
 	}
 
@@ -122,11 +122,11 @@ public class CumulativeRechargeRewardTier
 	{
 		get
 		{
-			return _combatPower;
+			return combatPowerValue;
 		}
 		set
 		{
-			_combatPower = value;
+			combatPowerValue = value;
 		}
 	}
 
@@ -134,11 +134,11 @@ public class CumulativeRechargeRewardTier
 	{
 		get
 		{
-			return _messageColor;
+			return messageColorValue;
 		}
 		set
 		{
-			_messageColor = value;
+			messageColorValue = value;
 		}
 	}
 
@@ -146,11 +146,11 @@ public class CumulativeRechargeRewardTier
 	{
 		get
 		{
-			return _customPrefix;
+			return customPrefixValue;
 		}
 		set
 		{
-			_customPrefix = value;
+			customPrefixValue = value;
 		}
 	}
 
@@ -158,11 +158,11 @@ public class CumulativeRechargeRewardTier
 	{
 		get
 		{
-			return _loginMessage;
+			return loginMessageValue;
 		}
 		set
 		{
-			_loginMessage = value;
+			loginMessageValue = value;
 		}
 	}
 

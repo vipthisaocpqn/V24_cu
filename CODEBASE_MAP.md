@@ -1135,3 +1135,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed 16 private reward model backing fields across arena and battle-royale tiers.
 - Preserved public properties, legacy typo wrappers, reward values and database mapping.
+
+# Batch 2026-08-31: GS cumulative recharge reward state
+
+- Renamed 11 private reward backing fields to descriptive English names.
+- Preserved public properties, legacy typo compatibility wrappers and database field semantics.
