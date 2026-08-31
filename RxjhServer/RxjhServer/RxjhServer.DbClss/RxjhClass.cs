@@ -349,7 +349,7 @@ public class xxjhClass
 			Form1.WriteLine(0, "PlayersBes_保存密码数据()");
 		}
 		StringBuilder stringBuilder = new StringBuilder();
-		stringBuilder.AppendFormat("UPDATE [TBL_ACCOUNT] SET FLD_SAFEWOxD = '{1}' WHERE FLD_ID = '{0}'", id, nip);
+		stringBuilder.AppendFormat("UPDATE [TBL_ACCOUNT] SET FLD_SAFEWORD = '{1}' WHERE FLD_ID = '{0}'", id, nip);
 		if (DBA.ExeSqlCommand(stringBuilder.ToString(), "rxjhaccount") == -1)
 		{
 			Form1.WriteLine(1, "保存密码数据 数据出错[" + id + "]");
@@ -1687,13 +1687,13 @@ public class xxjhClass
 	// Nghiệp vụ: cập nhật trạng thái hôn nhân của nhân vật.
 	public static void UpdateMaritalStatus(string playerName, int maritalStatus)
 	{
-		DBA.ExeSqlCommand(string.Format("UPDATE  TBL_XWWL_Char  SET  FLD_MAxITAL_STATUS={1}  WHERE  FLD_NAME='{0}'", playerName, maritalStatus));
+		DBA.ExeSqlCommand(string.Format("UPDATE  TBL_XWWL_Char  SET  FLD_MARITAL_STATUS={1}  WHERE  FLD_NAME='{0}'", playerName, maritalStatus));
 	}
 
 	// Nghiệp vụ: hủy liên kết quan hệ đôi lứa của nhân vật.
 	public static void RemoveCoupleRelation(string playerName)
 	{
-		DBA.ExeSqlCommand(string.Format("UPDATE  TBL_XWWL_Char  SET  FLD_QlNAME='{1}',FLD_QlDu={2},FLD_LOVE_WOxD='{3}',FLD_MAxITAL_STATUS={4},FLD_MAxxIED={5}  WHERE  FLD_NAME='{0}'", playerName, string.Empty, 0, string.Empty, 0, 0));
+		DBA.ExeSqlCommand(string.Format("UPDATE  TBL_XWWL_Char  SET  FLD_QlNAME='{1}',FLD_QlDu={2},FLD_LOVE_WORD='{3}',FLD_MARITAL_STATUS={4},FLD_MAxxIED={5}  WHERE  FLD_NAME='{0}'", playerName, string.Empty, 0, string.Empty, 0, 0));
 	}
 
 	// Nghiệp vụ: tạo thư mới gửi từ một nhân vật đến nhân vật khác.

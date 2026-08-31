@@ -191,7 +191,7 @@ public class frmRobot : Form
 				DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "rxjhaccount");
 				if (dBToDataTable != null && dBToDataTable.Rows.Count == 0)
 				{
-					sqlCommand = "INSERT [TBL_ACCOUNT] (FLD_ID,FLD_PASSWOxD,FLD_CAxD,FLD_NAME,FLD_QU,FLD_ANSWEx,FLD_Mail,FLD_SEX,FLD_VIP,FLD_RXPIONT,FLD_xEGIP,FLD_FQ,FLD_ONLINE,FLD_SAFEWOxD,是否假人) " + $"VALUES ('{text}','{txtFQ.Text}','500000000000000000','热血江湖','是否机器人','机器人','qq.com',{num4},0,0,'127.0.0.1','{World.MaPhanKhu}',0,'12345678'," + textBox1.Text + ")";
+					sqlCommand = "INSERT [TBL_ACCOUNT] (FLD_ID,FLD_PASSWORD,FLD_CARD,FLD_NAME,FLD_QU,FLD_ANSWER,FLD_Mail,FLD_SEX,FLD_VIP,FLD_RXPIONT,FLD_REGIP,FLD_FQ,FLD_ONLINE,FLD_SAFEWORD,是否假人) " + $"VALUES ('{text}','{txtFQ.Text}','500000000000000000','热血江湖','是否机器人','机器人','qq.com',{num4},0,0,'127.0.0.1','{World.MaPhanKhu}',0,'12345678'," + textBox1.Text + ")";
 					if (DBA.ExeSqlCommand(sqlCommand, "rxjhaccount") > 0)
 					{
 						num++;

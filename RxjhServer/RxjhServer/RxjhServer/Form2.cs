@@ -365,9 +365,9 @@ public class Form2 : Form
 
 	public static void FlushAl20()
 	{
-		string sqlCommand = "TxUNCATE TABLE TBL_ACCOUNT";
-		string sqlCommand2 = "TxUNCATE TABLE 封IP表";
-		string sqlCommand3 = "TxUNCATE TABLE 限制IP多开表";
+		string sqlCommand = "TRUNCATE TABLE TBL_ACCOUNT";
+		string sqlCommand2 = "TRUNCATE TABLE 封IP表";
+		string sqlCommand3 = "TRUNCATE TABLE 限制IP多开表";
 		DBA.ExeSqlCommand(sqlCommand, "rxjhaccount");
 		DBA.ExeSqlCommand(sqlCommand2, "rxjhaccount");
 		DBA.ExeSqlCommand(sqlCommand3, "rxjhaccount");
@@ -377,27 +377,27 @@ public class Form2 : Form
 
 	public static void FlushAl21()
 	{
-		string sqlCommand = "TxUNCATE TABLE  TBL_XWWL_Char";
-		string sqlCommand2 = "TxUNCATE TABLE  TBL_XWWL_Cw";
-		string sqlCommand3 = "TxUNCATE TABLE  TBL_XWWL_CWarehouse";
-		string sqlCommand4 = "TxUNCATE TABLE  每日任务";
-		string sqlCommand5 = "TxUNCATE TABLE  TBL_XWWL_Guild";
-		string sqlCommand6 = "TxUNCATE TABLE  TBL_XWWL_GuildMember";
-		string sqlCommand7 = "TxUNCATE TABLE  TBL_XWWL_LWarehouse";
-		string sqlCommand8 = "TxUNCATE TABLE  TBL_XWWL_PublicWarehouse";
-		string sqlCommand9 = "TxUNCATE TABLE  TBL_XWWL_Warehouse";
-		string sqlCommand10 = "TxUNCATE TABLE   岳父玫瑰排行";
-		string sqlCommand11 = "TxUNCATE TABLE   荣誉系统排行";
-		string sqlCommand12 = "TxUNCATE TABLE   荣誉比武排行";
-		string sqlCommand13 = "TxUNCATE TABLE   TBL_师徒数据";
-		string sqlCommand14 = "TxUNCATE TABLE   荣誉乱斗排行";
-		string sqlCommand15 = "TxUNCATE TABLE   荣誉门派排行";
-		string sqlCommand16 = "TxUNCATE TABLE   荣誉势力排行";
-		string sqlCommand17 = "TxUNCATE TABLE   荣誉讨伐排行";
-		string sqlCommand18 = "TxUNCATE TABLE   荣誉武林排行";
-		string sqlCommand19 = "TxUNCATE TABLE   荣誉仙魔排行";
-		string sqlCommand20 = "TxUNCATE TABLE   充值排名";
-		string sqlCommand21 = "TxUNCATE TABLE   天魔神宫信息";
+		string sqlCommand = "TRUNCATE TABLE  TBL_XWWL_Char";
+		string sqlCommand2 = "TRUNCATE TABLE  TBL_XWWL_Cw";
+		string sqlCommand3 = "TRUNCATE TABLE  TBL_XWWL_CWarehouse";
+		string sqlCommand4 = "TRUNCATE TABLE  每日任务";
+		string sqlCommand5 = "TRUNCATE TABLE  TBL_XWWL_Guild";
+		string sqlCommand6 = "TRUNCATE TABLE  TBL_XWWL_GuildMember";
+		string sqlCommand7 = "TRUNCATE TABLE  TBL_XWWL_LWarehouse";
+		string sqlCommand8 = "TRUNCATE TABLE  TBL_XWWL_PublicWarehouse";
+		string sqlCommand9 = "TRUNCATE TABLE  TBL_XWWL_Warehouse";
+		string sqlCommand10 = "TRUNCATE TABLE   岳父玫瑰排行";
+		string sqlCommand11 = "TRUNCATE TABLE   荣誉系统排行";
+		string sqlCommand12 = "TRUNCATE TABLE   荣誉比武排行";
+		string sqlCommand13 = "TRUNCATE TABLE   TBL_师徒数据";
+		string sqlCommand14 = "TRUNCATE TABLE   荣誉乱斗排行";
+		string sqlCommand15 = "TRUNCATE TABLE   荣誉门派排行";
+		string sqlCommand16 = "TRUNCATE TABLE   荣誉势力排行";
+		string sqlCommand17 = "TRUNCATE TABLE   荣誉讨伐排行";
+		string sqlCommand18 = "TRUNCATE TABLE   荣誉武林排行";
+		string sqlCommand19 = "TRUNCATE TABLE   荣誉仙魔排行";
+		string sqlCommand20 = "TRUNCATE TABLE   充值排名";
+		string sqlCommand21 = "TRUNCATE TABLE   天魔神宫信息";
 		DBA.ExeSqlCommand(sqlCommand, "GameServer");
 		DBA.ExeSqlCommand(sqlCommand2, "GameServer");
 		DBA.ExeSqlCommand(sqlCommand3, "GameServer");
@@ -419,7 +419,7 @@ public class Form2 : Form
 		DBA.ExeSqlCommand(sqlCommand19, "GameServer");
 		DBA.ExeSqlCommand(sqlCommand20, "GameServer");
 		DBA.ExeSqlCommand(sqlCommand21, "GameServer");
-		DBA.ExeSqlCommand("TxUNCATE TABLE XWWL_GameServerInfo");
+		DBA.ExeSqlCommand("TRUNCATE TABLE XWWL_GameServerInfo");
 		DBA.ExeSqlCommand("INSERT INTO [XWWL_GameServerInfo]([serverid],[ItemCount]) VALUES (1 ,1)");
 		Thread.Sleep(10);
 		Form1.WriteLine(55, "所有分区数据库初始化删除完成");
@@ -427,28 +427,28 @@ public class Form2 : Form
 
 	public static void FlushAl22()
 	{
-		string sqlCommand = "TxUNCATE TABLE 血战记录";
-		string sqlCommand2 = "TxUNCATE TABLE 传书记录";
-		string sqlCommand3 = "TxUNCATE TABLE 仙魔记录";
-		string sqlCommand4 = "TxUNCATE TABLE 百宝记录";
-		string sqlCommand5 = "TxUNCATE TABLE 帮战记录";
-		string sqlCommand6 = "TxUNCATE TABLE 登陆记录";
-		string sqlCommand7 = "TxUNCATE TABLE 掉落记录";
-		string sqlCommand8 = "TxUNCATE TABLE 合成记录";
-		string sqlCommand9 = "TxUNCATE TABLE 进化记录";
-		string sqlCommand10 = "TxUNCATE TABLE 卡号记录";
-		string sqlCommand11 = "TxUNCATE TABLE 开盒记录";
-		string sqlCommand12 = "TxUNCATE TABLE 商店记录";
-		string sqlCommand13 = "TxUNCATE TABLE 门战记录";
-		string sqlCommand14 = "TxUNCATE TABLE 物品记录";
-		string sqlCommand15 = "TxUNCATE TABLE 药品记录";
-		string sqlCommand16 = "TxUNCATE TABLE 元宝记录";
-		string sqlCommand17 = "TxUNCATE TABLE 首爆记录";
-		string sqlCommand18 = "TxUNCATE TABLE 仓库记录";
-		string sqlCommand19 = "TxUNCATE TABLE 复制记录";
-		string sqlCommand20 = "TxUNCATE TABLE 锁定记录";
-		string sqlCommand21 = "TxUNCATE TABLE 武勋记录";
-		string sqlCommand22 = "TxUNCATE TABLE 兑换记录";
+		string sqlCommand = "TRUNCATE TABLE 血战记录";
+		string sqlCommand2 = "TRUNCATE TABLE 传书记录";
+		string sqlCommand3 = "TRUNCATE TABLE 仙魔记录";
+		string sqlCommand4 = "TRUNCATE TABLE 百宝记录";
+		string sqlCommand5 = "TRUNCATE TABLE 帮战记录";
+		string sqlCommand6 = "TRUNCATE TABLE 登陆记录";
+		string sqlCommand7 = "TRUNCATE TABLE 掉落记录";
+		string sqlCommand8 = "TRUNCATE TABLE 合成记录";
+		string sqlCommand9 = "TRUNCATE TABLE 进化记录";
+		string sqlCommand10 = "TRUNCATE TABLE 卡号记录";
+		string sqlCommand11 = "TRUNCATE TABLE 开盒记录";
+		string sqlCommand12 = "TRUNCATE TABLE 商店记录";
+		string sqlCommand13 = "TRUNCATE TABLE 门战记录";
+		string sqlCommand14 = "TRUNCATE TABLE 物品记录";
+		string sqlCommand15 = "TRUNCATE TABLE 药品记录";
+		string sqlCommand16 = "TRUNCATE TABLE 元宝记录";
+		string sqlCommand17 = "TRUNCATE TABLE 首爆记录";
+		string sqlCommand18 = "TRUNCATE TABLE 仓库记录";
+		string sqlCommand19 = "TRUNCATE TABLE 复制记录";
+		string sqlCommand20 = "TRUNCATE TABLE 锁定记录";
+		string sqlCommand21 = "TRUNCATE TABLE 武勋记录";
+		string sqlCommand22 = "TRUNCATE TABLE 兑换记录";
 		DBA.ExeSqlCommand(sqlCommand, "GameLog");
 		DBA.ExeSqlCommand(sqlCommand2, "GameLog");
 		DBA.ExeSqlCommand(sqlCommand3, "GameLog");

@@ -40,7 +40,7 @@ public class ItmeClass
 
 	private int _FLD_AT_Max;
 
-	private int _FLD_xECYCLE_MONEY;
+	private int _FLD_RECYCLE_MONEY;
 
 	private int _FLD_SALE_MONEY;
 
@@ -70,9 +70,9 @@ public class ItmeClass
 
 	private int _FLD_NEED_FIGHTEXP;
 
-	private int _FLD_INTEGxATION;
+	private int _FLD_INTEGRATION;
 
-	private int _FLD_SExIES;
+	private int _FLD_SERIES;
 
 	private int _FLD_DEAL_LOCK;
 
@@ -318,15 +318,15 @@ public class ItmeClass
 		}
 	}
 
-	public int FLD_xECYCLE_MONEY
+	public int FLD_RECYCLE_MONEY
 	{
 		get
 		{
-			return _FLD_xECYCLE_MONEY;
+			return _FLD_RECYCLE_MONEY;
 		}
 		set
 		{
-			_FLD_xECYCLE_MONEY = value;
+			_FLD_RECYCLE_MONEY = value;
 		}
 	}
 
@@ -498,27 +498,27 @@ public class ItmeClass
 		}
 	}
 
-	public int FLD_INTEGxATION
+	public int FLD_INTEGRATION
 	{
 		get
 		{
-			return _FLD_INTEGxATION;
+			return _FLD_INTEGRATION;
 		}
 		set
 		{
-			_FLD_INTEGxATION = value;
+			_FLD_INTEGRATION = value;
 		}
 	}
 
-	public int FLD_SExIES
+	public int FLD_SERIES
 	{
 		get
 		{
-			return _FLD_SExIES;
+			return _FLD_SERIES;
 		}
 		set
 		{
-			_FLD_SExIES = value;
+			_FLD_SERIES = value;
 		}
 	}
 

@@ -192,7 +192,7 @@ public class LoaiVatPham : IDisposable
 			{
 				if (ItemId != 0)
 				{
-					return World.Itme[(int)ItemId].FLD_INTEGxATION;
+					return World.Itme[(int)ItemId].FLD_INTEGRATION;
 				}
 			}
 			catch

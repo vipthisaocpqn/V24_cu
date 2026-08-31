@@ -8092,7 +8092,7 @@ public class World
                         itmeClass.FLD_RESIDE2 = (int)dBToDataTable.Rows[i]["FLD_RESIDE2"];
                         itmeClass.FLD_JOB_LEVEL = (int)dBToDataTable.Rows[i]["FLD_JOB_LEVEL"];
                         itmeClass.FLD_LEVEL = (int)dBToDataTable.Rows[i]["FLD_LEVEL"];
-                        itmeClass.FLD_xECYCLE_MONEY = (int)dBToDataTable.Rows[i]["FLD_xECYCLE_MONEY"];
+                        itmeClass.FLD_RECYCLE_MONEY = (int)dBToDataTable.Rows[i]["FLD_RECYCLE_MONEY"];
                         itmeClass.FLD_SALE_MONEY = (int)dBToDataTable.Rows[i]["FLD_SALE_MONEY"];
                         itmeClass.FLD_PID = int.Parse(dBToDataTable.Rows[i]["FLD_PID"].ToString());
                         itmeClass.FLD_SEX = (int)dBToDataTable.Rows[i]["FLD_SEX"];
@@ -8114,8 +8114,8 @@ public class World
                         itmeClass.FLD_LOCK = (int)dBToDataTable.Rows[i]["FLD_LOCK"];
                         itmeClass.FLD_NEED_MONEY = (double)dBToDataTable.Rows[i]["FLD_NEED_MONEY"];
                         itmeClass.FLD_NEED_FIGHTEXP = (int)dBToDataTable.Rows[i]["FLD_NEED_FIGHTEXP"];
-                        itmeClass.FLD_INTEGxATION = (int)dBToDataTable.Rows[i]["FLD_INTEGxATION"];
-                        itmeClass.FLD_SExIES = (int)dBToDataTable.Rows[i]["FLD_SExIES"];
+                        itmeClass.FLD_INTEGRATION = (int)dBToDataTable.Rows[i]["FLD_INTEGRATION"];
+                        itmeClass.FLD_SERIES = (int)dBToDataTable.Rows[i]["FLD_SERIES"];
                         itmeClass.FLD_HEAD_WEAx = (int)dBToDataTable.Rows[i]["FLD_HEAD_WEAx"];
                         itmeClass.ItmeDES = dBToDataTable.Rows[i]["FLD_ZBSJ"].ToString();
                         itmeClass.FLD_YCHP = (int)dBToDataTable.Rows[i]["FLD_YCHP"];
@@ -10814,7 +10814,7 @@ public class World
 
     /// <summary>
     /// 【WorldEventTimer1minute】(sự kiện world theo phút) — Timer 1 phút: đồng bộ tiền nạp thẻ (TBL_ADDCASH) cho người chơi.
-    /// Chức năng: SELECT account, SUM(Cash) FROM TBL_ADDCASH GxOUP BY account (rxjhaccount); với mỗi người online khớp account:
+    /// Chức năng: SELECT account, SUM(Cash) FROM TBL_ADDCASH GROUP BY account (rxjhaccount); với mỗi người online khớp account:
     /// DELETE dòng nạp, gửi thông báo số Cash, gọi 检察元宝数据(Cash, 1, "充值") cộng ngân, log logaddcash, lưu LuuDuLieuCash + LuuDuLieuNhanVat.
     /// Được đăng ký trong World() qua Timer.DelayCall(60s đầu, lặp 1.5s).
     /// Liên quan: DBA (rxjhaccount), Players.检察元宝数据/LuuDuLieuCash/LuuDuLieuNhanVat, World() (đăng ký timer).
@@ -10825,7 +10825,7 @@ public class World
         foreach (Players player in World.allConnectedChars.Values)
         {
             ///////////////////////
-            DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT account, SUM(Cash) AS Cash FROM TBL_ADDCASH GxOUP BY account", "rxjhaccount");
+            DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT account, SUM(Cash) AS Cash FROM TBL_ADDCASH GROUP BY account", "rxjhaccount");
             if (dBToDataTable != null)
             {
                 ThreadSafeDictionary<string, int> listAddCash = new ThreadSafeDictionary<string, int>();

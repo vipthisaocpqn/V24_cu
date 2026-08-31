@@ -725,13 +725,13 @@ public class PlayersBes : 气功属性
 
 	private int _FLD_ID_QuangBa;
 
-	private string _FLD_SPxEADExID = string.Empty;
+	private string _FLD_SPREADERID = string.Empty;
 
 	private string _FLD_QQ = string.Empty;
 
 	private int _FLD_ZJF;
 
-	private int _FLD_SPxEADEx_LEVEL;
+	private int _FLD_SPREADER_LEVEL;
 
 	public ConcurrentDictionary<int, LoaiThuocCongCong> ThuocCongCong;
 
@@ -3147,15 +3147,15 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public string FLD_SPxEADExID
+	public string FLD_SPREADERID
 	{
 		get
 		{
-			return _FLD_SPxEADExID;
+			return _FLD_SPREADERID;
 		}
 		set
 		{
-			_FLD_SPxEADExID = value;
+			_FLD_SPREADERID = value;
 		}
 	}
 
@@ -3183,15 +3183,15 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public int FLD_SPxEADEx_LEVEL
+	public int FLD_SPREADER_LEVEL
 	{
 		get
 		{
-			return _FLD_SPxEADEx_LEVEL;
+			return _FLD_SPREADER_LEVEL;
 		}
 		set
 		{
-			_FLD_SPxEADEx_LEVEL = value;
+			_FLD_SPREADER_LEVEL = value;
 		}
 	}
 
@@ -9303,8 +9303,8 @@ public class PlayersBes : 气功属性
 			FLD_DoiTuongTinhNhan = dBToDataTable.Rows[0]["FLD_QlNAME"].ToString();
 			FLD_NhanDoiTinhNhan = dBToDataTable.Rows[0]["FLD_QlJZNAME"].ToString();
 			FLD_TinhNhan_MucDoTinhYeu = (int)dBToDataTable.Rows[0]["FLD_QlDu"];
-			KhacChuTrenNhan = dBToDataTable.Rows[0]["FLD_LOVE_WOxD"].ToString();
-			DemNguocHuyQuanHe = (int)dBToDataTable.Rows[0]["FLD_MAxITAL_STATUS"];
+			KhacChuTrenNhan = dBToDataTable.Rows[0]["FLD_LOVE_WORD"].ToString();
+			DemNguocHuyQuanHe = (int)dBToDataTable.Rows[0]["FLD_MARITAL_STATUS"];
 			DaKetHonHayChua = (int)dBToDataTable.Rows[0]["FLD_MAxxIED"];
 			DiemVoCongThangThien = (int)dBToDataTable.Rows[0]["FLD_升天武功点"];
 			升天历练数 = (int)dBToDataTable.Rows[0]["FLD_升天历练"];
@@ -10067,7 +10067,7 @@ public class PlayersBes : 气功属性
 				SucTaiHienTaiCuaNhanVat += TuiNgocTinhThan[m].物品总重量;
 			}
 			num = 29;
-			byte[] array29 = (byte[])dBToDataTable.Rows[0]["FLD_WEAxITEM"];
+			byte[] array29 = (byte[])dBToDataTable.Rows[0]["FLD_WEARITEM"];
 			for (int num28 = 0; num28 < 47; num28 = num3)
 			{
 				byte[] array30 = new byte[World.数据库单个物品大小];
@@ -10488,9 +10488,9 @@ public class PlayersBes : 气功属性
 			}
 			num = 39;
 			byte[] array62 = null;
-			if (dBToDataTable.Rows[0]["FLD_DOOxS"] != null)
+			if (dBToDataTable.Rows[0]["FLD_DOORS"] != null)
 			{
-				array62 = (byte[])dBToDataTable.Rows[0]["FLD_DOOxS"];
+				array62 = (byte[])dBToDataTable.Rows[0]["FLD_DOORS"];
 			}
 			土灵符坐标.Clear();
 			if (array62.Length >= 128)
@@ -19663,11 +19663,11 @@ public class PlayersBes : 气功属性
 
 	public void 更新代理积分(int nPrice)
 	{
-		if (FLD_SPxEADExID.Length == 0 || nPrice <= 0)
+		if (FLD_SPREADERID.Length == 0 || nPrice <= 0)
 		{
 			return;
 		}
-		DataTable dataTable = xxjhClass.GetOnlineAccounts(FLD_SPxEADExID.ToString());
+		DataTable dataTable = xxjhClass.GetOnlineAccounts(FLD_SPREADERID.ToString());
 		if (dataTable == null || dataTable.Rows.Count <= 0)
 		{
 			return;
@@ -19679,20 +19679,20 @@ public class PlayersBes : 气功属性
 		{
 			players.FLD_ZJF += nPrice;
 			double num2;
-			switch (players.FLD_SPxEADEx_LEVEL)
+			switch (players.FLD_SPREADER_LEVEL)
 			{
 			case 1:
 				num2 = 0.02;
 				if (players.FLD_ZJF >= 20000)
 				{
-					players.FLD_SPxEADEx_LEVEL = 2;
+					players.FLD_SPREADER_LEVEL = 2;
 				}
 				break;
 			case 2:
 				num2 = 0.05;
 				if (players.FLD_ZJF >= 50000)
 				{
-					players.FLD_SPxEADEx_LEVEL = 3;
+					players.FLD_SPREADER_LEVEL = 3;
 				}
 				break;
 			case 3:
@@ -19702,11 +19702,11 @@ public class PlayersBes : 气功属性
 				num2 = 0.0;
 				if (players.FLD_ZJF >= 5000)
 				{
-					players.FLD_SPxEADEx_LEVEL = 1;
+					players.FLD_SPREADER_LEVEL = 1;
 				}
 				break;
 			}
-			if (num2 > 0.0 && players.FLD_SPxEADEx_LEVEL > 0)
+			if (num2 > 0.0 && players.FLD_SPREADER_LEVEL > 0)
 			{
 				int num3 = (int)((double)nPrice * num2);
 				if (num3 >= 1)
@@ -19719,7 +19719,7 @@ public class PlayersBes : 气功属性
 		else
 		{
 			int num4 = (int)dataTable.Rows[0]["FLD_ZJF"] + nPrice;
-			int num5 = (int)dataTable.Rows[0]["FLD_SPxEADEx_LEVEL"];
+			int num5 = (int)dataTable.Rows[0]["FLD_SPREADER_LEVEL"];
 			double num6;
 			switch (num5)
 			{
@@ -19882,7 +19882,7 @@ public class PlayersBes : 气功属性
 				SqlDBA.MakeInParam("@zhsd", SqlDbType.Int, 0, KhoaTaiKhoan),
 				SqlDBA.MakeInParam("@safeword", SqlDbType.VarChar, 20, 游戏安全码),
 				SqlDBA.MakeInParam("@zjf", SqlDbType.Int, 0, FLD_ZJF),
-				SqlDBA.MakeInParam("@spreaderlv", SqlDbType.Int, 0, FLD_SPxEADEx_LEVEL)
+				SqlDBA.MakeInParam("@spreaderlv", SqlDbType.Int, 0, FLD_SPREADER_LEVEL)
 			};
 			World.SqlPool.Enqueue(new DbPoolClass
 			{
@@ -24370,12 +24370,12 @@ public class PlayersBes : 气功属性
 		using 发包类 发包类 = new 发包类();
 		try
 		{
-			DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  FLD_FACE,FLD_WEAxITEM,FLD_JOB_LEVEL FROM  TBL_XWWL_Char where  FLD_NAME='" + 人物名 + "'", "GameServer");
+			DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  FLD_FACE,FLD_WEARITEM,FLD_JOB_LEVEL FROM  TBL_XWWL_Char where  FLD_NAME='" + 人物名 + "'", "GameServer");
 			if (dBToDataTable != null && dBToDataTable.Rows.Count != 0)
 			{
 				人物模板类 人物模板类2 = new 人物模板类((byte[])dBToDataTable.Rows[0]["FLD_FACE"]);
 				int value = (int)dBToDataTable.Rows[0]["FLD_JOB_LEVEL"];
-				byte[] array = (byte[])dBToDataTable.Rows[0]["FLD_WEAxITEM"];
+				byte[] array = (byte[])dBToDataTable.Rows[0]["FLD_WEARITEM"];
 				LoaiVatPham[] array2 = new LoaiVatPham[15];
 				for (int i = 0; i < 15; i++)
 				{

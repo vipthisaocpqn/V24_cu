@@ -30839,7 +30839,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 		if (array.Length >= 1 && array[0] == "!查安全码")
 		{
-			string sqlCommand4 = "select FLD_ID,FLD_CAxD from [TBL_ACCOUNT] where FLD_ID=@Userid";
+			string sqlCommand4 = "select FLD_ID,FLD_CARD from [TBL_ACCOUNT] where FLD_ID=@Userid";
 			SqlParameter[] prams = new SqlParameter[1] { SqlDBA.MakeInParam("@Userid", SqlDbType.VarChar, 30, base.Userid) };
 			DataTable dBToDataTable2 = DBA.GetDBToDataTable(sqlCommand4, prams, "rxjhaccount");
 			if (dBToDataTable2 == null)
@@ -30855,7 +30855,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			{
 				SendSystemMessage("您当前的安全码为:[" + GameSecurityCode + "]！", 3, "系统提示");
 			}
-			else if (dBToDataTable2.Rows[0]["FLD_CAxD"].ToString() == array[1].Trim())
+			else if (dBToDataTable2.Rows[0]["FLD_CARD"].ToString() == array[1].Trim())
 			{
 				SendSystemMessage("您当前的安全码为:[" + GameSecurityCode + "]！", 3, "系统提示");
 			}
@@ -34938,10 +34938,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			num = 1;
 			base.Client.IsOnline = true;
 			base.Client.IsAuthenticated = true;
-			DataTable dBToDataTable = DBA.GetDBToDataTable("select ID,FLD_PASSWOxD,FLD_SEX,FLD_RXPIONT,FLD_RXPIONTX,FLD_MONEY,FLD_PAY,FLD_INCOME,FLD_LOCK,FLD_VIP,FLD_VIPTIM,FLD_COIN,FLD_SAFEWOxD,FLD_LASTLOGINIP,FLD_xEGIP,FLD_SPxEADExID,FLD_ZJF,FLD_SPxEADEx_LEVEL,是否假人,账号是否在线,FLD_Mail  from  [TBL_ACCOUNT]  where  FLD_ID=@Userid", new SqlParameter[1] { SqlDBA.MakeInParam("@Userid", SqlDbType.VarChar, 30, id) }, "rxjhaccount");
+			DataTable dBToDataTable = DBA.GetDBToDataTable("select ID,FLD_PASSWORD,FLD_SEX,FLD_RXPIONT,FLD_RXPIONTX,FLD_MONEY,FLD_PAY,FLD_INCOME,FLD_LOCK,FLD_VIP,FLD_VIPTIM,FLD_COIN,FLD_SAFEWORD,FLD_LASTLOGINIP,FLD_REGIP,FLD_SPREADERID,FLD_ZJF,FLD_SPREADER_LEVEL,是否假人,账号是否在线,FLD_Mail  from  [TBL_ACCOUNT]  where  FLD_ID=@Userid", new SqlParameter[1] { SqlDBA.MakeInParam("@Userid", SqlDbType.VarChar, 30, id) }, "rxjhaccount");
 			num = 2;
 			base.FLD_ID_QuangBa = (int)dBToDataTable.Rows[0]["ID"];
-			base.Password = dBToDataTable.Rows[0]["FLD_PASSWOxD"].ToString();
+			base.Password = dBToDataTable.Rows[0]["FLD_PASSWORD"].ToString();
 			base.FLD_RXPIONT = (int)dBToDataTable.Rows[0]["FLD_RXPIONT"];
 			base.FLD_RXPIONTX = (int)dBToDataTable.Rows[0]["FLD_RXPIONTX"];
 			base.FLD_Coin = (int)dBToDataTable.Rows[0]["FLD_COIN"];
@@ -34955,11 +34955,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			base.FLD_VIPTIM = DateTime.Parse(dBToDataTable.Rows[0]["FLD_VIPTIM"].ToString());
 			base.Player_Sex = int.Parse(dBToDataTable.Rows[0]["FLD_SEX"].ToString());
 			base.lastloginip = dBToDataTable.Rows[0]["FLD_LASTLOGINIP"].ToString();
-			base.zastcoginip = dBToDataTable.Rows[0]["FLD_xEGIP"].ToString();
-			GameSecurityCode = dBToDataTable.Rows[0]["FLD_SAFEWOxD"].ToString();
-			base.FLD_SPxEADExID = dBToDataTable.Rows[0]["FLD_SPxEADExID"].ToString();
+			base.zastcoginip = dBToDataTable.Rows[0]["FLD_REGIP"].ToString();
+			GameSecurityCode = dBToDataTable.Rows[0]["FLD_SAFEWORD"].ToString();
+			base.FLD_SPREADERID = dBToDataTable.Rows[0]["FLD_SPREADERID"].ToString();
 			base.FLD_ZJF = (int)dBToDataTable.Rows[0]["FLD_ZJF"];
-			base.FLD_SPxEADEx_LEVEL = (int)dBToDataTable.Rows[0]["FLD_SPxEADEx_LEVEL"];
+			base.FLD_SPREADER_LEVEL = (int)dBToDataTable.Rows[0]["FLD_SPREADER_LEVEL"];
 			base.FLD_QQ = dBToDataTable.Rows[0]["FLD_Mail"].ToString();
 			if (World.KenhVIP == 1)
 			{
@@ -35053,7 +35053,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			base.Client.IsOnline = true;
 			base.Client.IsAuthenticated = true;
-			DataTable dataTable = DBA.GetDBToDataTable("select  ID,FLD_PASSWOxD,FLD_SEX,FLD_RXPIONT,FLD_RXPIONTX,FLD_MONEY,FLD_PAY,FLD_INCOME,FLD_LOCK,FLD_VIP,FLD_VIPTIM,FLD_COIN,FLD_SAFEWOxD,FLD_ZT,FLD_LASTLOGINIP,FLD_xEGIP,FLD_SPxEADExID,FLD_ZJF,FLD_SPxEADEx_LEVEL,是否假人,账号是否在线,FLD_Mail from  [TBL_ACCOUNT]  where  FLD_ID=@Userid", new SqlParameter[1] { SqlDBA.MakeInParam("@Userid", SqlDbType.VarChar, 30, id) }, "rxjhaccount");
+			DataTable dataTable = DBA.GetDBToDataTable("select  ID,FLD_PASSWORD,FLD_SEX,FLD_RXPIONT,FLD_RXPIONTX,FLD_MONEY,FLD_PAY,FLD_INCOME,FLD_LOCK,FLD_VIP,FLD_VIPTIM,FLD_COIN,FLD_SAFEWORD,FLD_ZT,FLD_LASTLOGINIP,FLD_REGIP,FLD_SPREADERID,FLD_ZJF,FLD_SPREADER_LEVEL,是否假人,账号是否在线,FLD_Mail from  [TBL_ACCOUNT]  where  FLD_ID=@Userid", new SqlParameter[1] { SqlDBA.MakeInParam("@Userid", SqlDbType.VarChar, 30, id) }, "rxjhaccount");
 			if (dataTable == null && base.Client != null)
 			{
 				kickidlog("换线账号登陆      出错      table1==null");
@@ -35115,7 +35115,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			text = "6变量值" + silverSquarePortValue;
 			base.Userid = id;
 			base.FLD_ID_QuangBa = (int)dataTable.Rows[0]["ID"];
-			base.Password = dataTable.Rows[0]["FLD_PASSWOxD"].ToString();
+			base.Password = dataTable.Rows[0]["FLD_PASSWORD"].ToString();
 			base.FLD_RXPIONT = (int)dataTable.Rows[0]["FLD_RXPIONT"];
 			base.FLD_RXPIONTX = (int)dataTable.Rows[0]["FLD_RXPIONTX"];
 			base.FLD_Coin = (int)dataTable.Rows[0]["FLD_COIN"];
@@ -35129,11 +35129,11 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			base.FLD_VIPTIM = DateTime.Parse(dataTable.Rows[0]["FLD_VIPTIM"].ToString());
 			base.Player_Sex = int.Parse(dataTable.Rows[0]["FLD_SEX"].ToString());
 			base.lastloginip = dataTable.Rows[0]["FLD_LASTLOGINIP"].ToString();
-			base.zastcoginip = dataTable.Rows[0]["FLD_xEGIP"].ToString();
-			GameSecurityCode = dataTable.Rows[0]["FLD_SAFEWOxD"].ToString();
-			base.FLD_SPxEADExID = dataTable.Rows[0]["FLD_SPxEADExID"].ToString();
+			base.zastcoginip = dataTable.Rows[0]["FLD_REGIP"].ToString();
+			GameSecurityCode = dataTable.Rows[0]["FLD_SAFEWORD"].ToString();
+			base.FLD_SPREADERID = dataTable.Rows[0]["FLD_SPREADERID"].ToString();
 			base.FLD_ZJF = (int)dataTable.Rows[0]["FLD_ZJF"];
-			base.FLD_SPxEADEx_LEVEL = (int)dataTable.Rows[0]["FLD_SPxEADEx_LEVEL"];
+			base.FLD_SPREADER_LEVEL = (int)dataTable.Rows[0]["FLD_SPREADER_LEVEL"];
 			base.FLD_QQ = dataTable.Rows[0]["FLD_Mail"].ToString();
 			dataTable.Dispose();
 			if (World.KenhVIP == 1)
@@ -35806,7 +35806,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			byte[] array4 = new byte[32];
 			Buffer.BlockCopy(data, 50, array4, 0, 32);
 			string @string = Encoding.Default.GetString(array4);
-			string sqlCommand = "select FLD_ID,FLD_CAxD from [TBL_ACCOUNT] where FLD_ID=@Userid";
+			string sqlCommand = "select FLD_ID,FLD_CARD from [TBL_ACCOUNT] where FLD_ID=@Userid";
 			SqlParameter[] prams = new SqlParameter[1] { SqlDBA.MakeInParam("@Userid", SqlDbType.VarChar, 30, base.Userid) };
 			DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, prams, "rxjhaccount");
 			if (dBToDataTable == null)
@@ -35818,7 +35818,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				dBToDataTable.Dispose();
 				break;
 			}
-			string value = xxjhClass.md5(dBToDataTable.Rows[0]["FLD_CAxD"].ToString());
+			string value = xxjhClass.md5(dBToDataTable.Rows[0]["FLD_CARD"].ToString());
 			dBToDataTable.Dispose();
 			if (@string.Equals(value))
 			{
@@ -35979,7 +35979,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			byte[] array = new byte[32];
 			Buffer.BlockCopy(data, 22, array, 0, array.Length);
 			string text = Encoding.Default.GetString(array).Trim();
-			string sqlCommand = "select FLD_ID,FLD_CAxD from [TBL_ACCOUNT] where FLD_ID=@Userid";
+			string sqlCommand = "select FLD_ID,FLD_CARD from [TBL_ACCOUNT] where FLD_ID=@Userid";
 			SqlParameter[] prams = new SqlParameter[1] { SqlDBA.MakeInParam("@Userid", SqlDbType.VarChar, 30, base.Userid) };
 			DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, prams, "rxjhaccount");
 			if (dBToDataTable == null && base.Client != null)
@@ -35994,7 +35994,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 				SendGuildLeaderDeletionDeniedPrompt();
 				return;
 			}
-			string value2 = xxjhClass.md5(dBToDataTable.Rows[0]["FLD_CAxD"].ToString());
+			string value2 = xxjhClass.md5(dBToDataTable.Rows[0]["FLD_CARD"].ToString());
 			if (text.Equals(value2))
 			{
 				kickidlog("删除角色成功[" + value + "]");
@@ -37749,7 +37749,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 						byte[] bytes6 = BitConverter.GetBytes((int)dBToDataTable.Rows[i]["FLD_HP"] / 10);
 						byte[] bytes7 = BitConverter.GetBytes((int)dBToDataTable.Rows[i]["FLD_MP"] / 10);
 						BitConverter.GetBytes((int)dBToDataTable.Rows[i]["FLD_SP"]);
-						byte[] src2 = (byte[])dBToDataTable.Rows[i]["FLD_WEAxITEM"];
+						byte[] src2 = (byte[])dBToDataTable.Rows[i]["FLD_WEARITEM"];
 						人物模板类 人物模板类2 = new 人物模板类((byte[])dBToDataTable.Rows[i]["FLD_FACE"]);
 						byte[] bytes8 = BitConverter.GetBytes(float.Parse(dBToDataTable.Rows[i]["FLD_X"].ToString()));
 						byte[] bytes9 = BitConverter.GetBytes(float.Parse(dBToDataTable.Rows[i]["FLD_Y"].ToString()));
@@ -37808,12 +37808,12 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 								{
 									if (j == 11)
 									{
-										if (World.Itme[num4].FLD_SExIES == 1)
+										if (World.Itme[num4].FLD_SERIES == 1)
 										{
 											num4 = int.Parse(num4.ToString().Remove(7) + "0");
 											for (int k = 0; k < 7; k++)
 											{
-												if (World.Itme.TryGetValue(num4, out var value2) && value2.FLD_SExIES == 2)
+												if (World.Itme.TryGetValue(num4, out var value2) && value2.FLD_SERIES == 2)
 												{
 													num4 = value2.FLD_PID;
 													break;
@@ -37826,7 +37826,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 											}
 										}
 									}
-									else if (World.Itme[num4].FLD_INTEGxATION == 1)
+									else if (World.Itme[num4].FLD_INTEGRATION == 1)
 									{
 										num4 -= 5000;
 									}
@@ -39627,59 +39627,59 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 			}
 			dataTable.Dispose();
 		}
-		int fLD_SPxEADEx_LEVEL = base.FLD_SPxEADEx_LEVEL;
-		switch (base.FLD_SPxEADEx_LEVEL)
+		int fLD_SPxEADEx_LEVEL = base.FLD_SPREADER_LEVEL;
+		switch (base.FLD_SPREADER_LEVEL)
 		{
 		case 0:
 			if (num >= 10)
 			{
-				base.FLD_SPxEADEx_LEVEL = 3;
+				base.FLD_SPREADER_LEVEL = 3;
 			}
 			else if (num >= 5)
 			{
-				base.FLD_SPxEADEx_LEVEL = 2;
+				base.FLD_SPREADER_LEVEL = 2;
 			}
 			else if (num >= 2)
 			{
-				base.FLD_SPxEADEx_LEVEL = 1;
+				base.FLD_SPREADER_LEVEL = 1;
 			}
 			break;
 		case 1:
 			if (num >= 10)
 			{
-				base.FLD_SPxEADEx_LEVEL = 3;
+				base.FLD_SPREADER_LEVEL = 3;
 			}
 			else if (num >= 5)
 			{
-				base.FLD_SPxEADEx_LEVEL = 2;
+				base.FLD_SPREADER_LEVEL = 2;
 			}
 			break;
 		case 2:
 			if (num >= 10)
 			{
-				base.FLD_SPxEADEx_LEVEL = 3;
+				base.FLD_SPREADER_LEVEL = 3;
 			}
 			break;
 		}
-		if (base.FLD_SPxEADEx_LEVEL > 0)
+		if (base.FLD_SPREADER_LEVEL > 0)
 		{
-			SendSystemMessage("您的推广ID为：" + base.FLD_ID_QuangBa + " 等级为：V" + base.FLD_SPxEADEx_LEVEL + "级 推广人数：" + num + "人", 6, "提示");
+			SendSystemMessage("您的推广ID为：" + base.FLD_ID_QuangBa + " 等级为：V" + base.FLD_SPREADER_LEVEL + "级 推广人数：" + num + "人", 6, "提示");
 			int num4 = 0;
 			int num5 = 0;
 			int num6 = 0;
-			if (base.FLD_SPxEADEx_LEVEL == 1)
+			if (base.FLD_SPREADER_LEVEL == 1)
 			{
 				num4 = 1;
 				num5 = 1;
 				num6 = 2;
 			}
-			else if (base.FLD_SPxEADEx_LEVEL == 2)
+			else if (base.FLD_SPREADER_LEVEL == 2)
 			{
 				num4 = 2;
 				num5 = 2;
 				num6 = 5;
 			}
-			else if (base.FLD_SPxEADEx_LEVEL == 3)
+			else if (base.FLD_SPREADER_LEVEL == 3)
 			{
 				num4 = 3;
 				num5 = 5;
@@ -39691,7 +39691,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		{
 			SendSystemMessage("您的推广ID为：" + base.FLD_ID_QuangBa + " 推广人数：" + num + "人", 6, "提示");
 		}
-		if (fLD_SPxEADEx_LEVEL != base.FLD_SPxEADEx_LEVEL)
+		if (fLD_SPxEADEx_LEVEL != base.FLD_SPREADER_LEVEL)
 		{
 			LuuDuLieuCash();
 		}
@@ -55698,7 +55698,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 							{
 								return;
 							}
-							num15 = value.FLD_xECYCLE_MONEY * num5;
+							num15 = value.FLD_RECYCLE_MONEY * num5;
 							if (base.FLD_NhanVat_Them_PhanTramGiaBan <= 0.0)
 							{
 								base.FLD_NhanVat_Them_PhanTramGiaBan = 0.0;
@@ -55922,10 +55922,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	// Nghiệp vụ: tra cứu IP đăng nhập để phục vụ kiểm soát phiên.
 	public void LookupLoginIpCore()
 	{
-		DataTable dBToDataTable = DBA.GetDBToDataTable("select  FLD_LASTLOGINIP,FLD_xEGIP,FLD_SAFEWOxD from  [TBL_ACCOUNT]  where  FLD_ID=@Userid", new SqlParameter[1] { SqlDBA.MakeInParam("@Userid", SqlDbType.VarChar, 30, base.Userid) }, "rxjhaccount");
+		DataTable dBToDataTable = DBA.GetDBToDataTable("select  FLD_LASTLOGINIP,FLD_REGIP,FLD_SAFEWORD from  [TBL_ACCOUNT]  where  FLD_ID=@Userid", new SqlParameter[1] { SqlDBA.MakeInParam("@Userid", SqlDbType.VarChar, 30, base.Userid) }, "rxjhaccount");
 		base.lastloginip = dBToDataTable.Rows[0]["FLD_LASTLOGINIP"].ToString();
-		base.zastcoginip = dBToDataTable.Rows[0]["FLD_xEGIP"].ToString();
-		游戏安全码 = dBToDataTable.Rows[0]["FLD_SAFEWOxD"].ToString();
+		base.zastcoginip = dBToDataTable.Rows[0]["FLD_REGIP"].ToString();
+		游戏安全码 = dBToDataTable.Rows[0]["FLD_SAFEWORD"].ToString();
 		dBToDataTable.Dispose();
 	}
 
@@ -58749,7 +58749,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		ConcurrentDictionary<int, ItmeClass> concurrentDictionary = new ConcurrentDictionary<int, ItmeClass>();
 		foreach (ItmeClass value in World.Itme.Values)
 		{
-			if (value.FLD_RESIDE2 == RESIDE2 && value.FLD_RESIDE1 == job && (value.FLD_SEX == sex || value.FLD_SEX == 0) && value.FLD_LEVEL == level && value.FLD_xECYCLE_MONEY != 0)
+			if (value.FLD_RESIDE2 == RESIDE2 && value.FLD_RESIDE1 == job && (value.FLD_SEX == sex || value.FLD_SEX == 0) && value.FLD_LEVEL == level && value.FLD_RECYCLE_MONEY != 0)
 			{
 				concurrentDictionary.TryAdd(value.FLD_PID, value);
 			}
@@ -83200,7 +83200,7 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 					num3 = 1;
 				}
 				string itmeNAME = value.ItmeNAME;
-				int fLD_xECYCLE_MONEY = value.FLD_xECYCLE_MONEY;
+				int fLD_xECYCLE_MONEY = value.FLD_RECYCLE_MONEY;
 				if (BitConverter.ToInt32(playe.TuiOTrangBi[i].物品ID, 0) >= 1)
 				{
 					if (value.FLD_RESIDE2 != 0 && num3 != 0)
