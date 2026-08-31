@@ -17505,7 +17505,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public int 当前荣誉称号()
+	// Nghiệp vụ: xác định danh hiệu vinh dự hiện tại của nhân vật.
+	public int GetCurrentHonorTitleCore()
 	{
 		try
 		{
@@ -18541,7 +18542,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public int 计算每日武勋量(int level)
+	// Nghiệp vụ: tính lượng võ huân hằng ngày theo cấp nhân vật.
+	public int CalculateDailyMartialMeritCore(int level)
 	{
 		string[] array = World.每日武勋解锁地图.Split(';');
 		if (array.Length >= 1)
@@ -21728,7 +21730,8 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public bool 充值前十名字(Players Play)
+	// Nghiệp vụ: kiểm tra nhân vật có thuộc nhóm mười người nạp tiền cao nhất.
+	public bool IsTopTenRechargeNameCore(Players Play)
 	{
 		return Play.UserName == World.充值榜第一名 || Play.UserName == World.充值榜第二名 || Play.UserName == World.充值榜第三名 || Play.UserName == World.充值榜第四名 || Play.UserName == World.充值榜第五名 || Play.UserName == World.充值榜第六名 || Play.UserName == World.充值榜第七名 || Play.UserName == World.充值榜第八名 || Play.UserName == World.充值榜第九名 || Play.UserName == World.充值榜第十名;
 	}
@@ -23848,7 +23851,8 @@ public class PlayersBes : 气功属性
 		return ThuocCongCong.ContainsKey(1008000027) || ThuocCongCong.ContainsKey(1008000058) || ThuocCongCong.ContainsKey(1008000028) || ThuocCongCong.ContainsKey(1008000029) || ThuocCongCong.ContainsKey(1008000141) || ThuocCongCong.ContainsKey(1008000312);
 	}
 
-	public bool 检查金符()
+	// Nghiệp vụ: kiểm tra nhân vật đang sở hữu kim phù.
+	public bool HasGoldTalismanCore()
 	{
 		bool result = false;
 		if (ThuocCongCong.ContainsKey(1008000027) || ThuocCongCong.ContainsKey(1008000058) || ThuocCongCong.ContainsKey(1008000141) || ThuocCongCong.ContainsKey(1008000312))
@@ -23859,7 +23863,7 @@ public class PlayersBes : 气功属性
 	}
 
 	// Nghiệp vụ: kiểm tra nhân vật có bùa vàng hợp lệ trong kho thuốc dùng chung.
-	public bool HasGoldTalisman() => 检查金符();
+	public bool HasGoldTalisman() => HasGoldTalismanCore();
 
 	public int 首饰升级取首饰(int reside2, int Pid, int Type)
 	{
@@ -25374,15 +25378,15 @@ public class PlayersBes : 气功属性
 	// Nghiệp vụ: tìm vị trí trống trong túi phụ của nhân vật.
 	public int FindBagEmptySlotLegacy(Players targetPlayer) => FindBagEmptySlot(targetPlayer);
 	// Nghiệp vụ: đếm số ô trống trong package của nhân vật.
-	public int GetPackageEmptySlotCount() => 得到包裹空位数();
+	public int GetPackageEmptySlotCount() => GetInventoryEmptySlotCount();
 	// Nghiệp vụ: đếm số ô trống trong túi phụ của nhân vật.
 	public int GetBagEmptySlotCountLegacy() => GetBagEmptySlotCount();
 	// Nghiệp vụ: lấy vị trí của vật phẩm trong package.
-	public int GetPackageItemPosition(int itemId) => 得到包裹物品位置(itemId);
+	public int GetPackageItemPosition(int itemId) => GetInventoryItemPosition(itemId);
 	// Nghiệp vụ: lấy một vị trí trống trong package.
-	public int GetPackageEmptyPosition() => 得到包裹空位位置();
+	public int GetPackageEmptyPosition() => GetInventoryEmptySlotPosition();
 	// Nghiệp vụ: lấy danh sách vị trí trống theo số lượng yêu cầu.
-	public List<int> GetPackageEmptyPositionGroup(int count) => 得到包裹空位位置组(count);
+	public List<int> GetPackageEmptyPositionGroup(int count) => GetInventoryEmptySlotPositions(count);
 	// Nghiệp vụ: kiểm tra trạng thái và dữ liệu trang bị đặc biệt của nhân vật.
 	public bool HasFiveElementsCloakCharm() => 检查五行披风属性符();
 	// Nghiệp vụ: kiểm tra nhân vật có trang bị bùa thuộc tính vũ khí hay không.
@@ -25415,20 +25419,20 @@ public class PlayersBes : 气功属性
 	// Nghiệp vụ: tính tương khắc tứ thần giữa giáp và vũ khí.
 	public int CalculateArmorFourDeityCounter(int armorDeity, int weaponDeity) => 计算衣服四神相克(armorDeity, weaponDeity);
 	// Nghiệp vụ: lấy danh hiệu vinh dự hiện tại của nhân vật.
-	public int GetCurrentHonorTitle() => 当前荣誉称号();
+	public int GetCurrentHonorTitle() => GetCurrentHonorTitleCore();
 	// Nghiệp vụ: tính lượng võ huân hằng ngày theo cấp nhân vật.
-	public int CalculateDailyMartialMerit(int characterLevel) => 计算每日武勋量(characterLevel);
+	public int CalculateDailyMartialMerit(int characterLevel) => CalculateDailyMartialMeritCore(characterLevel);
 	// Nghiệp vụ: tính giới hạn võ huân hằng ngày từ Võ Hoàng Đan.
 	// wrapper tương thích cho API Chinese tính giới hạn Võ Hoàng Đan.
 	public int 计算武皇丹增加每日武勋上限() => CalculateDailyMartialPillLimit();
 	// Nghiệp vụ: cập nhật dữ liệu nhân vật và trả trạng thái xử lý.
 	public bool UpdateCharacterData(Players player, 发包类 packet) => 得到更新人物数据(player, packet);
 	// Nghiệp vụ: kiểm tra nhân vật có nằm trong top nạp tiền hay không.
-	public bool IsTopTenRechargeName(Players player) => 充值前十名字(player);
+	public bool IsTopTenRechargeName(Players player) => IsTopTenRechargeNameCore(player);
 	// Nghiệp vụ: tìm vị trí item trong package theo ID.
-	public int GetPackageItemPositionById(int itemId) => 得到包裹物品位置(itemId);
+	public int GetPackageItemPositionById(int itemId) => GetInventoryItemPosition(itemId);
 	// Nghiệp vụ: đếm số ô trống còn lại trong package.
-	public int GetPackageEmptyPositionCount() => 得到包裹空位数();
+	public int GetPackageEmptyPositionCount() => GetInventoryEmptySlotCount();
 	// wrapper tương thích cho API Chinese gửi thông báo số tiền.
 	public void 得到钱的提示(uint amount) => SendMoneyPrompt(amount);
 	// wrapper tương thích cho API Chinese gửi thông báo nhặt vật phẩm.
@@ -25517,4 +25521,12 @@ public class PlayersBes : 气功属性
 	public void 初始化气功() => InitializeQiGong();
 	// wrapper tương thích cho API cập nhật hiệu ứng võ huân legacy.
 	public void 更新武勋效果() => UpdateMartialHonorEffects();
+	// wrapper tương thích cho API Chinese kiểm tra kim phù.
+	public bool 检查金符() => HasGoldTalisman();
+	// wrapper tương thích cho API Chinese lấy danh hiệu vinh dự hiện tại.
+	public int 当前荣誉称号() => GetCurrentHonorTitle();
+	// wrapper tương thích cho API Chinese tính võ huân hằng ngày.
+	public int 计算每日武勋量(int level) => CalculateDailyMartialMerit(level);
+	// wrapper tương thích cho API Chinese kiểm tra top mười nạp tiền.
+	public bool 充值前十名字(Players player) => IsTopTenRechargeName(player);
 }

@@ -6870,3 +6870,5 @@ Batch kế tiếp đã được khoanh vùng ở `RxjhServer/World.cs`, gồm h�
 Batch đã triển khai: 12 implementation core English + 12 Chinese compatibility wrappers trong `World.cs` (24 method surface). Đã giữ nguyên body nghiệp vụ, SQL/table names và event/protocol strings; English path là canonical.
 
 Batch tiếp theo đã triển khai: 12 implementation cấu hình `Set...` được đổi sang English `Core`, thêm 12 wrapper tương thích (24 method surface). Các loader English là đường gọi chính; tên legacy vẫn được giữ để không phá caller cũ.
+
+Batch `PlayersBes.cs` đã triển khai: chuẩn hóa helper inventory sang English canonical và chuyển 4 implementation character-stat sang English `Core`, giữ wrapper Chinese. Tổng audit batch đạt 20 method/identifier surface.

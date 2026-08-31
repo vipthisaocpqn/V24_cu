@@ -183,6 +183,12 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Scope: profession/enhancement parameters, guild battle data/records, recharge and honor rankings, equipment-set and qigong configuration.
 - Build and search audit found no self-recursion in the new delegation paths; protocol strings and SQL identifiers were untouched.
 
+# Batch 2026-08-31: PlayersBes inventory and character helpers
+
+- English inventory aliases now call the English inventory canonical methods directly.
+- Honor-title, daily-merit, top-recharge, and gold-talisman implementations now use English core names with Chinese compatibility wrappers.
+- The batch contains 20 method/identifier surfaces including preserved wrappers; no combat packet or database contract changed.
+
 # Batch 2026-08-31: GS core configuration canonicalization
 
 - Refactored 12 `Set...` GS implementations to English `Core` methods and retained 12 legacy `Set...` compatibility wrappers.
