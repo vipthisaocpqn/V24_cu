@@ -3384,6 +3384,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Đã thêm 12 Chinese compatibility wrapper, tổng 24 method surface.
 - Audit hướng gọi: English public -> English core; Chinese wrapper -> English public; không recursion.
 - GS và LoginServer `Debug|x86` build thành công.
+2026-08-31: renamed GS private receive alias `mBuffer` to `receiveQueue`; public buffer compatibility, lock scope, queue operations and packet processing preserved; paired builds passed.
 2026-08-31: renamed GS `NetState` encryption-loop and `SendPacket` framing locals; XOR order, key indexing, markers, offsets, lengths and send behavior preserved; paired builds passed.
 2026-08-31: renamed private GS `SendFullPakct` to `SendFullPacketFramedCore`, added Vietnamese business comment, and audited all three callers; wrappers, native send and framing preserved; paired builds passed.
 2026-08-31: aligned GS packet API parameters across multi/single send paths; method names, wrappers, markers, offsets, lengths and protocol payloads preserved; paired builds passed.

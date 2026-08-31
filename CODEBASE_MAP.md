@@ -819,3 +819,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed `HandleReceive` parameter `ns` to `networkState` and logout callback parameter `enOperation` to `socketOperation`.
 - Preserved listener caller, wrapper forwarding, callback signatures and disconnect behavior.
+
+# Batch 2026-08-31: GS NetState receive queue alias
+
+- Renamed private `mBuffer` alias to `receiveQueue` in the GS receive path.
+- Preserved public `m_Buffer`, lock scope, queue operations and packet processing behavior.

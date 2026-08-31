@@ -140,7 +140,7 @@ public class NetState : IDisposable
 	// Nghiệp vụ: xác định phiên đang chạy chế độ cloud/offline mở rộng.
 	public bool IsCloudTraining { get => 云挂机; set => 云挂机 = value; }
 
-	private ByteQueue mBuffer => m_Buffer;
+	private ByteQueue receiveQueue => m_Buffer;
 
 	public bool xunning
 	{
@@ -467,15 +467,15 @@ public class NetState : IDisposable
 		}
 		try
 		{
-			if (mBuffer == null || mBuffer.Length <= 0)
+			if (receiveQueue == null || receiveQueue.Length <= 0)
 			{
 				return;
 			}
 			ByteQueue byteQueue = new ByteQueue();
-			using (new Lock(mBuffer, "HandleReceive"))
+			using (new Lock(receiveQueue, "HandleReceive"))
 			{
-				byteQueue.Enqueue(mBuffer.m_Buffer, 0, mBuffer.Length);
-				mBuffer.Clear();
+				byteQueue.Enqueue(receiveQueue.m_Buffer, 0, receiveQueue.Length);
+				receiveQueue.Clear();
 			}
 			int bufferedLength = byteQueue.Length;
 			while (bufferedLength > 0 && xunning)

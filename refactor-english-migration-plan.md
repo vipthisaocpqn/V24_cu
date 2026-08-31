@@ -7483,3 +7483,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize receive and logout callback parameter names.
 - Audit listener caller, wrapper forwarding, callback signatures and disconnect behavior.
+
+## Batch 2026-08-31: GS NetState receive queue alias
+
+- Normalize the private receive-queue alias.
+- Audit public buffer compatibility, lock scope, queue operations and packet processing.
