@@ -880,6 +880,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Normalized `WorldIdd` locals to `hasFallbackWorldId`, `registeredState`, `candidateWorldId` and `fallbackWorldId`.
 - Preserved scan ranges, routing lookup conditions and allocated world ID behavior.
 
+# Batch 2026-08-31: LoginServer world allocation helper naming
+
+- Renamed private `WorldIdd` to `AllocateWorldId` and normalized IPv4 locals to `addressParts`.
+- Added the required Vietnamese business comment; preserved allocation ranges and routing behavior.
+
 # Batch 2026-08-31: LoginServer AT retry state
 
 - Renamed private AT fields `atPort` and `automaticConnectionTimer` to `authenticationPort` and `connectionRetryTimer`.

@@ -7544,6 +7544,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Normalize world-ID allocation helper locals.
 - Audit scan ranges, routing lookup conditions and allocated ID behavior.
 
+## Batch 2026-08-31: LoginServer world allocation helper naming
+
+- Rename and document the private world-ID allocation helper.
+- Audit caller, IPv4 parsing locals, scan ranges and routing behavior.
+
 ## Batch 2026-08-31: LoginServer AT retry state
 
 - Normalize private AT port and retry-timer state.

@@ -154,7 +154,7 @@ namespace loginServer
 					IpAddress = remoteIp,
 					Port = remotePort,
 					Server = Server,
-					WorldId = WorldIdd()
+					WorldId = AllocateWorldId()
 				};
 			}
 			catch
@@ -163,7 +163,8 @@ namespace loginServer
 			return null;
 		}
 
-		private int WorldIdd()
+		// Nghiệp vụ: cấp một World ID chưa được đăng ký cho client mới.
+		private int AllocateWorldId()
 		{
 			bool hasFallbackWorldId = false;
 			NetState registeredState;
@@ -190,8 +191,8 @@ namespace loginServer
 		private static long IpToInt(string ip)
 		{
 			char[] separator = new char[1] { '.' };
-			string[] array = ip.Split(separator);
-			return (long.Parse(array[0]) << 24) | (long.Parse(array[1]) << 16) | (long.Parse(array[2]) << 8) | long.Parse(array[3]);
+			string[] addressParts = ip.Split(separator);
+			return (long.Parse(addressParts[0]) << 24) | (long.Parse(addressParts[1]) << 16) | (long.Parse(addressParts[2]) << 8) | long.Parse(addressParts[3]);
 		}
 
 		private HandleResult OnAccept(IntPtr connId, IntPtr pClient)

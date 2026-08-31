@@ -3396,6 +3396,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 2026-08-31: normalized LoginServer `Listener.OnClose` locals to `closeStep`, `userId`, `registeredPlayer` and `socketOperation`; logout matching, extra removal, diagnostics and disconnect behavior preserved; paired builds passed.
 2026-08-31: normalized LoginServer listener constructor/start and client initialization parameters to English names; port, native ID, registration and lifecycle behavior preserved; paired builds passed.
 2026-08-31: normalized LoginServer `Listener.WorldIdd` allocation locals; scan ranges, routing lookup conditions and allocated world ID behavior preserved; paired builds passed.
+2026-08-31: renamed private LoginServer `WorldIdd` to `AllocateWorldId`, added Vietnamese business comment, and normalized IPv4 locals; allocation/routing behavior preserved; paired builds passed.
 2026-08-31: renamed LoginServer private AT fields to `authenticationPort` and `connectionRetryTimer`; fixed remaining port log reference after compiler audit; paired GS/LS Debug|x86 builds passed.
 2026-08-31: renamed GS `NetState` encryption-loop and `SendPacket` framing locals; XOR order, key indexing, markers, offsets, lengths and send behavior preserved; paired builds passed.
 2026-08-31: renamed private GS `SendFullPakct` to `SendFullPacketFramedCore`, added Vietnamese business comment, and audited all three callers; wrappers, native send and framing preserved; paired builds passed.
