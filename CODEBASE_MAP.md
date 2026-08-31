@@ -1001,6 +1001,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed GS parser/kick locals to `worldPlayer`, `namedPlayer`, `targetUserId` and `targetUserName`.
 - Preserved player lookup, VIP update, cleanup and logout synchronization behavior.
 
+# Batch 2026-08-31: GS duplicate-login dispatcher local
+
+- Renamed the duplicate-login server ID parse result to `duplicateServerId`.
+- Preserved duplicate-session routing and LoginServer command mapping.
+
 # Batch 2026-08-31: LoginServer session/config loop indices
 
 - Renamed configuration and database-row loop indices to `regionIndex` and `rowIndex` in `World.cs`.

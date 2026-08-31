@@ -349,9 +349,9 @@ public class Connect
 				Players worldPlayer = World.FindPlayerByWorldId(int.Parse(commandFields[1]));
 				if (commandFields[1] == "th")
 				{
-					if (int.TryParse(commandFields[4], out var result))
+					if (int.TryParse(commandFields[4], out var duplicateServerId))
 					{
-						HandleDuplicateLogin(commandFields[2], commandFields[3], result);
+						HandleDuplicateLogin(commandFields[2], commandFields[3], duplicateServerId);
 					}
 				}
 				else if (worldPlayer != null && commandFields[2].Length > 0)
