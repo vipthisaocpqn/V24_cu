@@ -1060,3 +1060,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed four private thread/starter backing fields to descriptive English variant-specific names.
 - Preserved public English properties, Chinese compatibility wrappers, thread lifecycle and protocol surfaces.
+
+# Batch 2026-08-31: LoginServer magic/physical worker state variants 1-4
+
+- Renamed six private thread/starter backing fields for magic variants 3-4 and physical variant 1.
+- Preserved public properties, Chinese compatibility wrappers, thread lifecycle and protocol surfaces.

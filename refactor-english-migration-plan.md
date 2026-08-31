@@ -7581,6 +7581,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - English names remain behind existing public properties and Chinese compatibility wrappers.
 - Required follow-up: paired GS/LoginServer `Debug|x86` build and next worker-state batch.
 
+## Batch 2026-08-31: LoginServer magic/physical worker state variants 1-4
+
+- Scope: six private `Thread`/`ParameterizedThreadStart` backing fields in `playerS.cs`.
+- Audit must confirm all legacy references are wrapper/accessor-free and English state names do not collide.
+
 ## Batch 2026-08-31: LoginServer player worker-thread state
 
 - Chuẩn hóa private physical attack thread/starter fields trong `playerS.cs`.

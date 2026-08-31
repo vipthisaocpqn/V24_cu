@@ -3385,6 +3385,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Audit hướng gọi: English public -> English core; Chinese wrapper -> English public; không recursion.
 - GS và LoginServer `Debug|x86` build thành công.
 2026-08-31: renamed private LoginServer `playerS` magic-monster worker fields for variants 1-2; public/session/protocol surface unchanged; paired build pending.
+2026-08-31: renamed private LoginServer `playerS` magic variants 3-4 and physical variant 1 worker fields; public/session/protocol surface unchanged; paired build pending.
 2026-08-31: renamed LoginServer `playerS` physical attack thread/starter backing fields; public properties and lifecycle preserved; paired builds passed.
 2026-08-31: renamed GS async callback parameters `ar` to `asyncResult`; socket receive/send completion behavior preserved; paired builds passed.
 2026-08-31: normalized GS user-kick session local `players` to `targetPlayer`; cleanup counters, logout and LS sync preserved; paired builds passed.
