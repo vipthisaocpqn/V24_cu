@@ -21893,65 +21893,65 @@ public class PlayersBes : 气功属性
 
 	public void SuDungVatPham(int inventoryId, int slot, int quantity)
 	{
-		int 背包ID = inventoryId; int 位置 = slot; int 数量 = quantity;
+		int inventoryType = inventoryId; int inventorySlot = slot; int requestedQuantity = quantity;
 		try
 		{
-			BitConverter.GetBytes(位置);
-			BitConverter.GetBytes(数量);
+			BitConverter.GetBytes(inventorySlot);
+			BitConverter.GetBytes(requestedQuantity);
 			byte[] array = new byte[4];
-			int num = BitConverter.ToInt32((背包ID != 1) ? 人物灵兽.宠物装备栏[位置].ItemBytes : TuiOTrangBi[位置].ItemBytes, 0);
-			if (背包ID == 1)
+			int num = BitConverter.ToInt32((inventoryType != 1) ? 人物灵兽.宠物装备栏[inventorySlot].ItemBytes : TuiOTrangBi[inventorySlot].ItemBytes, 0);
+			if (inventoryType == 1)
 			{
-				if (BitConverter.ToInt32(TuiOTrangBi[位置].ItemQuantityBytes, 0) <= 数量)
+				if (BitConverter.ToInt32(TuiOTrangBi[inventorySlot].ItemQuantityBytes, 0) <= requestedQuantity)
 				{
-					TuiOTrangBi[位置].物品_byte = new byte[World.数据库单个物品大小];
+					TuiOTrangBi[inventorySlot].物品_byte = new byte[World.数据库单个物品大小];
 					BitConverter.GetBytes(0);
 				}
 				else
 				{
-					byte[] bytes = BitConverter.GetBytes(BitConverter.ToInt32(TuiOTrangBi[位置].ItemQuantityBytes, 0) - 数量);
-					TuiOTrangBi[位置].ItemQuantityBytes = bytes;
+					byte[] bytes = BitConverter.GetBytes(BitConverter.ToInt32(TuiOTrangBi[inventorySlot].ItemQuantityBytes, 0) - requestedQuantity);
+					TuiOTrangBi[inventorySlot].ItemQuantityBytes = bytes;
 				}
 			}
-			else if (BitConverter.ToInt32(人物灵兽.宠物装备栏[位置].ItemQuantityBytes, 0) <= 数量)
+			else if (BitConverter.ToInt32(人物灵兽.宠物装备栏[inventorySlot].ItemQuantityBytes, 0) <= requestedQuantity)
 			{
-				人物灵兽.宠物装备栏[位置].物品_byte = new byte[World.数据库单个物品大小];
+				人物灵兽.宠物装备栏[inventorySlot].物品_byte = new byte[World.数据库单个物品大小];
 				BitConverter.GetBytes(0);
 			}
 			else
 			{
-				byte[] bytes2 = BitConverter.GetBytes(BitConverter.ToInt32(人物灵兽.宠物装备栏[位置].ItemQuantityBytes, 0) - 数量);
-				人物灵兽.宠物装备栏[位置].ItemQuantityBytes = bytes2;
+				byte[] bytes2 = BitConverter.GetBytes(BitConverter.ToInt32(人物灵兽.宠物装备栏[inventorySlot].ItemQuantityBytes, 0) - requestedQuantity);
+				人物灵兽.宠物装备栏[inventorySlot].ItemQuantityBytes = bytes2;
 			}
 			using 发包类 发包类 = new 发包类();
-			发包类.Write1(背包ID);
-			发包类.Write1(位置);
+			发包类.Write1(inventoryType);
+			发包类.Write1(inventorySlot);
 			发包类.Write2(0);
-			发包类.Write8(TuiOTrangBi[位置].ItemId);
-			if (数量 == 0)
+			发包类.Write8(TuiOTrangBi[inventorySlot].ItemId);
+			if (requestedQuantity == 0)
 			{
-				if (背包ID == 1)
+				if (inventoryType == 1)
 				{
-					发包类.Write4(TuiOTrangBi[位置].ItemQuantity);
+					发包类.Write4(TuiOTrangBi[inventorySlot].ItemQuantity);
 				}
 				else
 				{
-					发包类.Write4(人物灵兽.宠物装备栏[位置].ItemQuantity);
+					发包类.Write4(人物灵兽.宠物装备栏[inventorySlot].ItemQuantity);
 				}
 			}
 			else
 			{
-				发包类.Write4(数量);
+				发包类.Write4(requestedQuantity);
 			}
-			if (背包ID == 1)
+			if (inventoryType == 1)
 			{
-				发包类.Write4(TuiOTrangBi[位置].ItemQuantity);
+				发包类.Write4(TuiOTrangBi[inventorySlot].ItemQuantity);
 			}
 			else
 			{
-				发包类.Write4(人物灵兽.宠物装备栏[位置].ItemQuantity);
+				发包类.Write4(人物灵兽.宠物装备栏[inventorySlot].ItemQuantity);
 			}
-			if (背包ID == 1 && num == 1700101)
+			if (inventoryType == 1 && num == 1700101)
 			{
 				发包类.Write4(111);
 			}

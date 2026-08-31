@@ -6977,3 +6977,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Renamed 20+ Chinese local identifier occurrences in `Players.cs` and `PlayersBes.cs` across item insertion/checking, skill-book, recipe and Tianji-stone flows.
 - Kept public APIs, compatibility wrappers, packet layout, protocol strings, SQL/schema and protected fields unchanged.
 - Compiler, scope and protected-surface audits passed; paired GS/LS `Debug|x86` builds passed.
+
+## Batch 2026-08-31: GS item-use local identifiers
+
+- Canonicalized local inventory variables in `SuDungVatPham` without changing packet writes, state transitions, public wrappers or protected fields.
+- Paired GS/LS `Debug|x86` builds passed after compiler-guided reference audit.

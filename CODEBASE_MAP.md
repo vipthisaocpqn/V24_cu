@@ -308,3 +308,9 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed 20+ Chinese local identifier occurrences in `Players.cs` and `PlayersBes.cs` across script item insertion, inventory validation, skill-book handling, recipe reward logging and Tianji-stone item insertion.
 - Preserved public methods, Chinese compatibility wrappers, packet offsets/lengths, SQL/schema, command strings and protected fields.
 - Verification: scope/caller/recursion/collision audit passed; paired GS/LS `Debug|x86` builds passed.
+
+# Batch 2026-08-31: GS item-use local identifiers
+
+- Renamed the local Chinese identifiers in the `SuDungVatPham` inventory-use flow to English.
+- Preserved packet write order, inventory state, public compatibility surface and protected fields.
+- Verification: compiler and protected-surface audit passed; paired GS/LS `Debug|x86` builds passed.
