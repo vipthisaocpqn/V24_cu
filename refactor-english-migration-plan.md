@@ -7967,3 +7967,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize Taiji and special party-bonus locals using exact method scope.
 - Audit status-key literals, thresholds, wrappers and paired builds.
+
+## LoginServer session audit 2026-08-31
+
+- Compared English login/session implementations with Chinese public compatibility surfaces.
+- Defer packet-handler renames until full payload/caller mapping is complete; preserve protocol contract.

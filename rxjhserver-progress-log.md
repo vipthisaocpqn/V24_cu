@@ -3403,6 +3403,8 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 
 2026-08-31: normalized Taiji and special party-bonus locals to English semantic names; residue audit passed and GS/LoginServer Debug|x86 builds passed.
 
+2026-08-31: audited LoginServer Player/playerS/NetState session surfaces; Chinese symbols in scope are compatibility or packet-bound, so no unsafe rename was made.
+
 ## Batch 2026-08-31: LoginServer socket/session state
 
 - Chuẩn hóa identifier nội bộ của `NetState`, `WGSockClient`, `SockClient`.

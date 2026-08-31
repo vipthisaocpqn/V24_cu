@@ -1297,6 +1297,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed Taiji and special party-bonus locals to English semantic names.
 - Preserved Chinese status keys, wrapper calls, thresholds and calculation behavior.
 
+# Batch 2026-08-31: LoginServer session audit
+
+- Audited `Player`, `playerS` and `NetState` Chinese symbols against English handlers.
+- Remaining Chinese symbols in this scope are compatibility properties/wrappers or packet handlers; no unsafe rename applied.
+
 # Batch 2026-08-31: GS drop API parameter normalization
 
 - Normalized abbreviated internal parameters in `DropClass` methods to English semantic names.
