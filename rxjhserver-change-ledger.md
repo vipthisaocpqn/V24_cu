@@ -3714,3 +3714,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: renamed GS `NetState` private `_Player`/`_boundAccount` backing fields to `playerInstance`/`boundAccountValue`; accessors, offline/logout flows and session behavior unchanged; paired builds passed.
 2026-08-31: renamed GS private receive alias `mBuffer` to `receiveQueue`; public buffer compatibility, lock scope, queue operations and packet processing unchanged; paired builds passed.
 2026-08-31: normalized LoginServer `AtServerConnect` decryption/callback locals; key indexing, packet contents, callbacks, socket operations and offsets unchanged; paired builds passed.
+2026-08-31: renamed LoginServer AT endpoint local `remoteEP` to `gameServerEndpoint`; address/port, callback and AT protocol behavior unchanged; paired builds passed.

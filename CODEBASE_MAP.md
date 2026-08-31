@@ -829,3 +829,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Normalized AT decryption and callback locals to `previousCipherByte`, `payloadIndex`, `asyncResult` and `portMessageBytes`.
 - Preserved encryption key/indexing, packet contents, callback flow, socket operations and protocol offsets.
+
+# Batch 2026-08-31: LoginServer AT endpoint local
+
+- Renamed the AT setup endpoint local `remoteEP` to `gameServerEndpoint`.
+- Preserved endpoint address/port, socket connect callback and AT protocol behavior.

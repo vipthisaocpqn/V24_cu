@@ -54,12 +54,12 @@ namespace loginServer
 				{
 					Form1.WriteLine(2, "攻击伺服器连接成功 IP " + World.GameServerIp.ToString() + " 端口 " + atPort);
 					Thread.Sleep(10);
-					byte[] buff = Converter.hexStringToByte("AA551A002C0114200C00CF070000A102000024010000000000000000000055AA");
+					byte[] handshakePacket = Converter.hexStringToByte("AA551A002C0114200C00CF070000A102000024010000000000000000000055AA");
 					if (World.EncryptionEnabled == 1)
 					{
-						DecryptServerPacket(ref buff);
+						DecryptServerPacket(ref handshakePacket);
 					}
-					Send(buff, buff.Length);
+					Send(handshakePacket, handshakePacket.Length);
 					Thread.Sleep(10);
 			byte[] portMessageBytes = Encoding.Default.GetBytes("ATport" + new Random(World.GetRandomSeed()).Next(13000, 65535));
 					byte[] buff2 = Converter.hexStringToByte("AA557200000001006400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005D1201003139322E3136382E302E32353400000035304535343945414142464400000000000000000000000055AA");
@@ -124,12 +124,12 @@ namespace loginServer
 		{
 			try
 			{
-				IPEndPoint remoteEP = new IPEndPoint(IPAddress.Parse(World.GameServerIp), port);
+				IPEndPoint gameServerEndpoint = new IPEndPoint(IPAddress.Parse(World.GameServerIp), port);
 				listenSocket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
 				listenSocket.UseOnlyOverlappedIO = true;
 				listenSocket.LingerState.Enabled = false;
 				listenSocket.ExclusiveAddressUse = false;
-				listenSocket.BeginConnect(remoteEP, ConnectCallback, listenSocket);
+				listenSocket.BeginConnect(gameServerEndpoint, ConnectCallback, listenSocket);
 			}
 			catch (Exception ex)
 			{

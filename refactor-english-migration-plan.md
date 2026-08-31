@@ -7493,3 +7493,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize AT decryption and asynchronous callback locals.
 - Audit key/indexing, packet contents, callback flow, socket operations and offsets.
+
+## Batch 2026-08-31: LoginServer AT endpoint local
+
+- Normalize the AT setup endpoint local.
+- Audit address/port, socket callback, callers and protocol behavior.
