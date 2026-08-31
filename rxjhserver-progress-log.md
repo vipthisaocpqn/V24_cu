@@ -3391,6 +3391,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Giữ nguyên `FLD_*`, timer/event handler, dữ liệu phần thưởng và Chinese compatibility wrapper.
 - Audit residue/collision/event reference hoàn tất; build đôi đang xác minh.
 
+## Batch 2026-08-31: LoginServer server models and GS reroll rule state
+
+- Chuẩn hóa 22 private backing identifiers ở LoginServer và GS.
+- Giữ nguyên server-list/hand-off properties, DB mapping, lock semantics và protected surfaces.
+- Audit residue/caller/type hoàn tất; GS và LoginServer `Debug|x86` build thành công.
+
 ## Batch 2026-08-31: GS ranking model state
 
 - Đổi 19 private backing identifiers trong `GuildRanking` và `EventTopClass` sang English rõ nghĩa.

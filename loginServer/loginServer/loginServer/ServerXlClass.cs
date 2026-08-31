@@ -2,25 +2,25 @@ namespace loginServer
 {
 	public class ServerXlClass
 	{
-		private string _SERVER_NAME;
+	private string serverNameValue;
 
-		private int _ServerId;
+	private int serverIdValue;
 
-		private int _ServerZId;
+	private int serverZoneIdValue;
 
-		private string _SERVER_IP;
+	private string serverIpValue;
 
-		private string _SERVER_PORT;
+	private string serverPortValue;
 
 		public string SERVER_NAME
 		{
 			get
 			{
-				return _SERVER_NAME;
+			return serverNameValue;
 			}
 			set
 			{
-				_SERVER_NAME = value;
+			serverNameValue = value;
 			}
 		}
 
@@ -28,11 +28,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _ServerId;
+			return serverIdValue;
 			}
 			set
 			{
-				_ServerId = value;
+			serverIdValue = value;
 			}
 		}
 
@@ -40,11 +40,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _ServerZId;
+			return serverZoneIdValue;
 			}
 			set
 			{
-				_ServerZId = value;
+			serverZoneIdValue = value;
 			}
 		}
 
@@ -52,11 +52,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _SERVER_IP;
+			return serverIpValue;
 			}
 			set
 			{
-				_SERVER_IP = value;
+			serverIpValue = value;
 			}
 		}
 
@@ -64,11 +64,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _SERVER_PORT;
+			return serverPortValue;
 			}
 			set
 			{
-				_SERVER_PORT = value;
+			serverPortValue = value;
 			}
 		}
 	}

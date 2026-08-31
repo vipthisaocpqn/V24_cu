@@ -1162,3 +1162,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed 20 private state identifiers in `ChouJiangClass` and `BossClass` to English.
 - Preserved `FLD_*` public data properties, event handlers, timer behavior and legacy Chinese surfaces.
 - No SQL/schema, packet/opcode, command or Lua export surface changed.
+
+# Batch 2026-08-31: LoginServer server models and GS reroll rule state
+
+- Renamed 22 private backing identifiers across `ServerClass`, `ServerXlClass`, `RunMoreClass`, `Lock` and `EquipmentAttributexerollxule`.
+- Preserved public server-list/hand-off properties, DB-mapped property names and lock behavior.

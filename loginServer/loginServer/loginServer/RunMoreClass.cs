@@ -4,21 +4,21 @@ namespace loginServer
 {
 	public class RunMoreClass
 	{
-		private string _PID;
+	private string processIdValue;
 
-		private int _Number;
+	private int allowedSessionCountValue;
 
-		private DateTime _time;
+	private DateTime expirationTimeValue;
 
 		public string PID
 		{
 			get
 			{
-				return _PID;
+			return processIdValue;
 			}
 			set
 			{
-				_PID = value;
+			processIdValue = value;
 			}
 		}
 
@@ -26,11 +26,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _Number;
+			return allowedSessionCountValue;
 			}
 			set
 			{
-				_Number = value;
+			allowedSessionCountValue = value;
 			}
 		}
 
@@ -38,11 +38,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _time;
+			return expirationTimeValue;
 			}
 			set
 			{
-				_time = value;
+			expirationTimeValue = value;
 			}
 		}
 

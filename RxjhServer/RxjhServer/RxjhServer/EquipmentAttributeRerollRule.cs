@@ -3,37 +3,37 @@ namespace xxjhServer;
 // Maps rows from `TBL_装备洗髓` while preserving the database schema names.
 public class EquipmentAttributexerollxule
 {
-	private int _attribute1Max;
+	private int attribute1MaxValue;
 
-	private int _attribute4Min;
+	private int attribute4MinValue;
 
-	private int _type;
+	private int typeValue;
 
-	private int _equipmentId;
+	private int equipmentIdValue;
 
-	private int _attribute3Max;
+	private int attribute3MaxValue;
 
-	private int _attribute1Min;
+	private int attribute1MinValue;
 
-	private int _attribute2Max;
+	private int attribute2MaxValue;
 
-	private int _attribute2Min;
+	private int attribute2MinValue;
 
-	private int _attribute4Max;
+	private int attribute4MaxValue;
 
-	private int _attribute3Min;
+	private int attribute3MinValue;
 
-	private int _mode;
+	private int modeValue;
 
 	public int EquipmentId
 	{
 		get
 		{
-			return _equipmentId;
+			return equipmentIdValue;
 		}
 		set
 		{
-			_equipmentId = value;
+			equipmentIdValue = value;
 		}
 	}
 
@@ -41,11 +41,11 @@ public class EquipmentAttributexerollxule
 	{
 		get
 		{
-			return _type;
+			return typeValue;
 		}
 		set
 		{
-			_type = value;
+			typeValue = value;
 		}
 	}
 
@@ -53,11 +53,11 @@ public class EquipmentAttributexerollxule
 	{
 		get
 		{
-			return _mode;
+			return modeValue;
 		}
 		set
 		{
-			_mode = value;
+			modeValue = value;
 		}
 	}
 
@@ -65,11 +65,11 @@ public class EquipmentAttributexerollxule
 	{
 		get
 		{
-			return _attribute1Min;
+			return attribute1MinValue;
 		}
 		set
 		{
-			_attribute1Min = value;
+			attribute1MinValue = value;
 		}
 	}
 
@@ -77,11 +77,11 @@ public class EquipmentAttributexerollxule
 	{
 		get
 		{
-			return _attribute1Max;
+			return attribute1MaxValue;
 		}
 		set
 		{
-			_attribute1Max = value;
+			attribute1MaxValue = value;
 		}
 	}
 
@@ -89,11 +89,11 @@ public class EquipmentAttributexerollxule
 	{
 		get
 		{
-			return _attribute2Min;
+			return attribute2MinValue;
 		}
 		set
 		{
-			_attribute2Min = value;
+			attribute2MinValue = value;
 		}
 	}
 
@@ -101,11 +101,11 @@ public class EquipmentAttributexerollxule
 	{
 		get
 		{
-			return _attribute2Max;
+			return attribute2MaxValue;
 		}
 		set
 		{
-			_attribute2Max = value;
+			attribute2MaxValue = value;
 		}
 	}
 
@@ -113,11 +113,11 @@ public class EquipmentAttributexerollxule
 	{
 		get
 		{
-			return _attribute3Min;
+			return attribute3MinValue;
 		}
 		set
 		{
-			_attribute3Min = value;
+			attribute3MinValue = value;
 		}
 	}
 
@@ -125,11 +125,11 @@ public class EquipmentAttributexerollxule
 	{
 		get
 		{
-			return _attribute3Max;
+			return attribute3MaxValue;
 		}
 		set
 		{
-			_attribute3Max = value;
+			attribute3MaxValue = value;
 		}
 	}
 
@@ -137,11 +137,11 @@ public class EquipmentAttributexerollxule
 	{
 		get
 		{
-			return _attribute4Min;
+			return attribute4MinValue;
 		}
 		set
 		{
-			_attribute4Min = value;
+			attribute4MinValue = value;
 		}
 	}
 
@@ -149,11 +149,11 @@ public class EquipmentAttributexerollxule
 	{
 		get
 		{
-			return _attribute4Max;
+			return attribute4MaxValue;
 		}
 		set
 		{
-			_attribute4Max = value;
+			attribute4MaxValue = value;
 		}
 	}
 }

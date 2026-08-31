@@ -7823,6 +7823,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Renamed 20 private identifiers in lottery backing state and Nanlin Zhongli boss-event state.
 - Preserved public/database-facing properties, event subscriptions, timer behavior and protected surfaces.
 
+## Batch 2026-08-31: LoginServer server models and GS reroll rule state
+
+- Renamed 22 private backing identifiers while preserving callers, public properties, types and DB mapping.
+- Paired audit and builds completed; protocol/config/schema surfaces were excluded.
+
 ## Batch 2026-08-31: GS inter-server broadcast locals
 
 - Chuẩn hóa locals English trong 8 luồng broadcast liên server/client.

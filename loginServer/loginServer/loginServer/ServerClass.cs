@@ -6,19 +6,19 @@ namespace loginServer
 	{
 		public List<ServerXlClass> ServerList = new List<ServerXlClass>();
 
-		private int _ServerCount;
+	private int serverCountValue;
 
-		private string _SERVER_NAME;
+	private string serverNameValue;
 
 		public int ServerCount
 		{
 			get
 			{
-				return _ServerCount;
+			return serverCountValue;
 			}
 			set
 			{
-				_ServerCount = value;
+			serverCountValue = value;
 			}
 		}
 
@@ -26,11 +26,11 @@ namespace loginServer
 		{
 			get
 			{
-				return _SERVER_NAME;
+			return serverNameValue;
 			}
 			set
 			{
-				_SERVER_NAME = value;
+			serverNameValue = value;
 			}
 		}
 	}

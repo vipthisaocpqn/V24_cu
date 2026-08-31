@@ -7,7 +7,7 @@ namespace loginServer
 	{
 		public static int DefaultMillisecondsTimeout = 1000;
 
-		private object _obj;
+	private object lockedObject;
 
 		public Lock(object obj, string lei)
 		{
@@ -18,7 +18,7 @@ namespace loginServer
 		{
 			if (Monitor.TryEnter(obj, millisecondsTimeout))
 			{
-				_obj = obj;
+				lockedObject = obj;
 			}
 			else if (throwTimeoutException)
 			{
@@ -29,10 +29,10 @@ namespace loginServer
 
 		public void Dispose()
 		{
-			if (_obj != null)
+			if (lockedObject != null)
 			{
-				Monitor.Exit(_obj);
-				_obj = null;
+				Monitor.Exit(lockedObject);
+				lockedObject = null;
 			}
 		}
 	}
