@@ -997,9 +997,9 @@ namespace loginServer
 		{
 			lock (Players)
 			{
-				if (Players.TryGetValue(userId, out var value))
+				if (Players.TryGetValue(userId, out var playerSession))
 				{
-					return value;
+					return playerSession;
 				}
 			}
 			return null;
@@ -1012,9 +1012,9 @@ namespace loginServer
 		{
 			lock (PlayersTemp)
 			{
-				if (PlayersTemp.TryGetValue(userId, out var value))
+				if (PlayersTemp.TryGetValue(userId, out var playerSession))
 				{
-					return value;
+					return playerSession;
 				}
 			}
 			return null;
@@ -1027,11 +1027,11 @@ namespace loginServer
 		{
 			lock (Players)
 			{
-				foreach (playerS item in (IEnumerable<playerS>)Players.Values)
+				foreach (playerS playerSession in (IEnumerable<playerS>)Players.Values)
 				{
-					if (RxjhClass.IsEquals(item.UserId, userId) && item.ConnectionState == 0)
+					if (RxjhClass.IsEquals(playerSession.UserId, userId) && playerSession.ConnectionState == 0)
 					{
-						KickPlayerOnServer(item.ServerId, item.WorldId);
+						KickPlayerOnServer(playerSession.ServerId, playerSession.WorldId);
 						if (string.Empty != userId)
 						{
 							Players.Remove(userId);
@@ -1052,11 +1052,11 @@ namespace loginServer
 		// Đánh dấu người chơi cần bị kick khỏi phiên LoginServer hiện tại.
 		private static bool MarkLoginKickPlayerCore(string userId)
 		{
-			foreach (playerS item in (IEnumerable<playerS>)Players.Values)
+			foreach (playerS playerSession in (IEnumerable<playerS>)Players.Values)
 			{
-				if (RxjhClass.IsEquals(item.UserId, userId))
+				if (RxjhClass.IsEquals(playerSession.UserId, userId))
 				{
-					item.LoginOut = true;
+					playerSession.LoginOut = true;
 					return true;
 				}
 			}
@@ -1080,15 +1080,15 @@ namespace loginServer
 		// Nghiệp vụ: đếm số người chơi online trên server chỉ định.
 		public static int CountOnlinePlayers(string serverId)
 		{
-			int num = 0;
-			foreach (playerS value in Players.Values)
+			int onlineCount = 0;
+			foreach (playerS serverPlayer in Players.Values)
 			{
-					if (value.ServerId == serverId)
+					if (serverPlayer.ServerId == serverId)
 				{
-					num++;
+					onlineCount++;
 				}
 			}
-			return num;
+			return onlineCount;
 		}
 
 		// wrapper tương thích cho caller legacy đếm người chơi online.
@@ -1108,22 +1108,22 @@ namespace loginServer
 				{
 					return;
 				}
-				ArrayList arrayList = new ArrayList();
-				foreach (playerS item in (IEnumerable<playerS>)Players.Values)
+				ArrayList disconnectedPlayers = new ArrayList();
+				foreach (playerS playerSession in (IEnumerable<playerS>)Players.Values)
 				{
-					if (RxjhClass.IsEquals(item.ServerId, serverId))
+					if (RxjhClass.IsEquals(playerSession.ServerId, serverId))
 					{
-						arrayList.Add(item);
+						disconnectedPlayers.Add(playerSession);
 					}
 				}
-				foreach (playerS item2 in arrayList)
+				foreach (playerS disconnectedPlayer in disconnectedPlayers)
 				{
-					RxjhClass.SetUserIdONLINE(item2.UserId);
-					if (item2.SessionActivityTimer != null)
+					RxjhClass.SetUserIdONLINE(disconnectedPlayer.UserId);
+					if (disconnectedPlayer.SessionActivityTimer != null)
 					{
-						item2.SessionActivityTimer.Dispose();
+						disconnectedPlayer.SessionActivityTimer.Dispose();
 					}
-					Players.Remove(item2.UserId);
+					Players.Remove(disconnectedPlayer.UserId);
 				}
 			}
 			catch

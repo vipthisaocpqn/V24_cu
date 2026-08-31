@@ -484,3 +484,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed local matching-player and server-client variables in `CountMultiLoginUsers`, `ProcessServerShoutQueue` and related message broadcasters.
 - Preserved wrapper direction, multi-login counting, queue behavior, command strings and forwarded payloads; paired builds passed.
+
+# Batch 2026-08-31: LoginServer registry lookup/disconnect locals
+
+- Renamed local player/session and server registry variables in `World.cs` lookup, kick, online-count and disconnect flows to English business names.
+- Preserved all public APIs, wrapper direction, session behavior, server IDs and disconnect semantics; paired builds passed.
