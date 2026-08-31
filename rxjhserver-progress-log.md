@@ -3403,6 +3403,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Giữ nguyên command Chinese, wrapper, dispose session và định tuyến server/world.
 - GS và LoginServer `Debug|x86` build pass.
 
+### 2026-08-31 - LoginServer connection lookup normalization
+
+- Đổi biến lookup native connection thành `serverClient`.
+- Giữ nguyên identity kết nối, routing server-list, command fields và wrapper.
+- GS và LoginServer `Debug|x86` build pass.
+
 ### 2026-08-31 - GS broadcast template normalization
 
 - Chuẩn hóa local template/style trong sáu method broadcast GS.

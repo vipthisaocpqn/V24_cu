@@ -7229,6 +7229,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Normalize template/style local names across drop, line, couple, PK, box and lottery broadcasts.
 - Audit configuration indexes and outgoing notice payloads.
 
+## Batch 2026-08-31: LoginServer connection callback lookup
+
+- Normalize native connection lookup naming.
+- Audit connection identity, server-list callers and wrapper direction without altering protocol fields.
+
 ## Batch 2026-08-31: LoginServer session-switch locals
 
 - Normalize local session, world-id, disposal-queue and registration names.

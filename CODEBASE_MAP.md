@@ -565,6 +565,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Normalized notice template/style locals across six GS broadcast methods.
 - Preserved configuration indexes, notice payloads, broadcast routing and Chinese wrappers; paired builds passed.
 
+# Batch 2026-08-31: LoginServer connection callback lookup
+
+- Renamed the LoginServer native connection lookup local to `serverClient`.
+- Preserved server-list routing, connection identity, command fields and compatibility wrappers; paired builds passed.
+
 # Batch 2026-08-31: LoginServer session-switch locals
 
 - Renamed local session/world references in `NotifyPlayerServerSwitch`, `CompletePlayerServerSwitch`, `ProcessDisposedQueue`, and `RegisterLoggedInPlayer`.
