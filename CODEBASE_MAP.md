@@ -1016,6 +1016,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed private `NetState.IpToInt` parameters/locals to `remoteIp` and `addressSeparator`.
 - Preserved IPv4 parsing order, network byte conversion and connection registration behavior.
 
+# Batch 2026-08-31: GS frame transport parameter naming
+
+- Renamed GS `ProcessReceivedFrame`/`DispatchReceivedData` packet parameters to `packetData`/`packetLength`.
+- Preserved CC99 header checks, frame offsets, length validation and command dispatch.
+
 # Batch 2026-08-31: LoginServer session/config loop indices
 
 - Renamed configuration and database-row loop indices to `regionIndex` and `rowIndex` in `World.cs`.

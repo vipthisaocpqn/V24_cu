@@ -291,29 +291,29 @@ public class Connect
 	// Phân phối frame dữ liệu đã nhận tới handler tương ứng.
 	// Phân tích frame CC99 và chuyển payload tới bộ điều phối lệnh liên server.
 	// Nghiệp vụ: phân tích frame nhận được từ kênh kết nối liên server.
-	public void ProcessReceivedFrame(byte[] data, int length)
+	public void ProcessReceivedFrame(byte[] packetData, int packetLength)
 	{
 		try
 		{
 			int frameOffset = 0;
-			if (204 == data[0] && 153 == data[1])
+			if (204 == packetData[0] && 153 == packetData[1])
 			{
 				byte[] lengthBytes = new byte[4];
-				Buffer.BlockCopy(data, 2, lengthBytes, 0, 4);
+				Buffer.BlockCopy(packetData, 2, lengthBytes, 0, 4);
 				int frameLength = BitConverter.ToInt32(lengthBytes, 0);
-				if (length < frameLength + 6)
+				if (packetLength < frameLength + 6)
 				{
 					return;
 				}
 				while (true)
 				{
 					byte[] framePayload = new byte[frameLength];
-					Buffer.BlockCopy(data, frameOffset + 6, framePayload, 0, frameLength);
+					Buffer.BlockCopy(packetData, frameOffset + 6, framePayload, 0, frameLength);
 					frameOffset += frameLength + 6;
 					DispatchReceivedData(framePayload, frameLength);
-					if (frameOffset < length && data[frameOffset] == 204 && data[frameOffset + 1] == 153)
+					if (frameOffset < packetLength && packetData[frameOffset] == 204 && packetData[frameOffset + 1] == 153)
 					{
-						Buffer.BlockCopy(data, frameOffset + 2, lengthBytes, 0, 4);
+						Buffer.BlockCopy(packetData, frameOffset + 2, lengthBytes, 0, 4);
 						frameLength = BitConverter.ToInt16(lengthBytes, 0);
 						continue;
 					}
@@ -322,7 +322,7 @@ public class Connect
 			}
 			else
 			{
-				Form1.WriteLine(1, "LoginServer错包：" + data[0] + "      " + data[1]);
+				Form1.WriteLine(1, "LoginServer错包：" + packetData[0] + "      " + packetData[1]);
 			}
 		}
 		catch (Exception ex)
@@ -336,9 +336,9 @@ public class Connect
 
 	// Tiếp nhận frame và kích hoạt xử lý dữ liệu kết nối.
 	// Phân phối payload đã tách tới handler nghiệp vụ tương ứng của GS.
-	public void DispatchReceivedData(byte[] data, int length)
+	public void DispatchReceivedData(byte[] packetData, int packetLength)
 	{
-		string commandText = Encoding.Default.GetString(data);
+		string commandText = Encoding.Default.GetString(packetData);
 		try
 		{
 			string[] commandFields = commandText.Split('|');

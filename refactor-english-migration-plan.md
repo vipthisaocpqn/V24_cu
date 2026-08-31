@@ -7670,6 +7670,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Chuẩn hóa tham số/local của `NetState.IpToInt` thành `remoteIp`/`addressSeparator`.
 - Giữ nguyên IPv4 parsing, network byte order và connection registration; hai build pass.
 
+## Batch 2026-08-31: GS frame transport parameter naming
+
+- Chuẩn hóa tham số packet của `ProcessReceivedFrame`/`DispatchReceivedData` thành `packetData`/`packetLength`.
+- Giữ nguyên CC99 header, offsets, length validation và command dispatch; hai build pass.
+
 ## Batch 2026-08-31: LoginServer session/config loop indices
 
 - Chuẩn hóa loop indices cấu hình và database row thành `regionIndex`/`rowIndex`.
