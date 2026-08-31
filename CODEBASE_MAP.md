@@ -614,3 +614,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed the `StringToHexBytes` output buffer to `hexBytes`.
 - Preserved hex parsing, substring boundaries, byte values, packet lengths and all callers; paired builds passed.
+
+# Batch 2026-08-31: GS socket receive/send locals
+
+- Aligned GS socket callback locals with LoginServer: `receivedLength`, `messageBytes`, `framedPacket`.
+- Preserved CC99 header, length field, payload offset, async socket calls and callback routing; paired builds passed.

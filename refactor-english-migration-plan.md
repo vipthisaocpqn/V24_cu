@@ -7278,3 +7278,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize the hex conversion output-buffer name.
 - Audit substring boundaries, byte values, packet lengths and all callers.
+
+## Batch 2026-08-31: GS socket receive/send locals
+
+- Align receive length, message bytes and framed packet names with LoginServer.
+- Audit CC99 framing, async socket calls, length and payload offset.

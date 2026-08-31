@@ -217,10 +217,10 @@ public class Connect
 	{
 		try
 		{
-			int num = listenSocket.EndReceive(ar);
-			if (num > 0 && listenSocket.Connected)
+			int receivedLength = listenSocket.EndReceive(ar);
+			if (receivedLength > 0 && listenSocket.Connected)
 			{
-				ProcessReceivedFrame(dataxeceive, num);
+				ProcessReceivedFrame(dataxeceive, receivedLength);
 				listenSocket.BeginReceive(dataxeceive, 0, dataxeceive.Length, SocketFlags.None, ReceiveCallback, this);
 			}
 		}
@@ -238,8 +238,8 @@ public class Connect
 		{
 			if (listenSocket != null && listenSocket.Connected)
 			{
-				byte[] bytes = Encoding.Default.GetBytes(message);
-				Send(bytes, bytes.Length);
+				byte[] messageBytes = Encoding.Default.GetBytes(message);
+				Send(messageBytes, messageBytes.Length);
 			}
 		}
 		catch (Exception ex)
@@ -256,12 +256,12 @@ public class Connect
 	{
 		try
 		{
-			byte[] array = new byte[len + 6];
-			array[0] = 204;
-			array[1] = 153;
-			Buffer.BlockCopy(BitConverter.GetBytes(len), 0, array, 2, 4);
-			Buffer.BlockCopy(toSendBuff, 0, array, 6, len);
-			listenSocket.BeginSend(array, 0, len + 6, SocketFlags.None, SendCompletedCallback, this);
+			byte[] framedPacket = new byte[len + 6];
+			framedPacket[0] = 204;
+			framedPacket[1] = 153;
+			Buffer.BlockCopy(BitConverter.GetBytes(len), 0, framedPacket, 2, 4);
+			Buffer.BlockCopy(toSendBuff, 0, framedPacket, 6, len);
+			listenSocket.BeginSend(framedPacket, 0, len + 6, SocketFlags.None, SendCompletedCallback, this);
 		}
 		catch (SocketException ex)
 		{
