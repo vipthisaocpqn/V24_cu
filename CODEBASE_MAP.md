@@ -378,3 +378,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Migrated 20+ internal nested attribute accesses in `HcItimesClass` to `Attribute1`-`Attribute4`, `AttributeType`, `QigongAttributeType` and `AttributeQuantity`.
 - Preserved generated item attribute values, byte/packet layout, Chinese wrappers and protected contracts; paired builds passed.
+
+# Batch 2026-08-31: Itimesx attribute parser locals
+
+- Migrated the internal parser state in `Itimesx.ParseAttributeStage` to `attributeBytes`, `Quantity`, `AttributeType`, `QigongAttributeType` and `AttributeQuantity`.
+- Preserved substring offsets, length branches, Chinese wrappers and item encoding behavior; paired builds passed.

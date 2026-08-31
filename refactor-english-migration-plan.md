@@ -7043,3 +7043,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Canonicalize the internal attribute-string calculation callers after confirming `HcItimesClass` and `Itimesx` types.
 - Verify output-equivalent expressions and preserve all serialization offsets and legacy accessors.
+
+## Batch 2026-08-31: Itimesx attribute parser locals
+
+- Normalize the parser's internal locals and canonical state properties after confirming every substring offset.
+- Keep the Chinese parsing wrapper and encoded attribute output unchanged.

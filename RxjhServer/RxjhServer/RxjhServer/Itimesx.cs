@@ -83,48 +83,48 @@ public class Itimesx
 	// Phân tích byte thuộc tính stage của item hợp thành.
 	public void ParseAttributeStage(byte[] attributes)
 	{
-		byte[] 属性 = attributes;
-		string text = BitConverter.ToInt32(属性, 0).ToString();
+		byte[] attributeBytes = attributes;
+		string text = BitConverter.ToInt32(attributeBytes, 0).ToString();
 		switch (text.Length)
 		{
 		case 8:
-			数量 = 1;
-			属性类型 = int.Parse(text.Substring(0, 1));
-			if (属性类型 == 8)
+			Quantity = 1;
+			AttributeType = int.Parse(text.Substring(0, 1));
+			if (AttributeType == 8)
 			{
-				气功属性类型 = int.Parse(text.Substring(4, 2));
+				QigongAttributeType = int.Parse(text.Substring(4, 2));
 			}
 			if (World.是否支持扩展物品属性位数 == 0)
 			{
-				属性数量 = int.Parse(text.Substring(6, 2));
+				AttributeQuantity = int.Parse(text.Substring(6, 2));
 			}
 			else
 			{
-				属性数量 = int.Parse(text) - int.Parse(text.Substring(0, 1)) * 10000000;
+				AttributeQuantity = int.Parse(text) - int.Parse(text.Substring(0, 1)) * 10000000;
 			}
 			break;
 		case 9:
-			数量 = 1;
-			属性类型 = int.Parse(text.Substring(0, 2));
+			Quantity = 1;
+			AttributeType = int.Parse(text.Substring(0, 2));
 			if (World.是否支持扩展物品属性位数 == 0)
 			{
-				属性数量 = int.Parse(text.Substring(7, 2));
+				AttributeQuantity = int.Parse(text.Substring(7, 2));
 			}
 			else
 			{
-				属性数量 = int.Parse(text) - int.Parse(text.Substring(0, 2)) * 10000000;
+				AttributeQuantity = int.Parse(text) - int.Parse(text.Substring(0, 2)) * 10000000;
 			}
 			break;
 		case 10:
-			数量 = 1;
-			属性类型 = int.Parse(text.Substring(0, 2));
+			Quantity = 1;
+			AttributeType = int.Parse(text.Substring(0, 2));
 			if (World.是否支持扩展物品属性位数 == 0)
 			{
-				属性数量 = int.Parse(text.Substring(7, 2));
+				AttributeQuantity = int.Parse(text.Substring(7, 2));
 			}
 			else
 			{
-				属性数量 = int.Parse(text) - int.Parse(text.Substring(0, 3)) * 10000000;
+				AttributeQuantity = int.Parse(text) - int.Parse(text.Substring(0, 3)) * 10000000;
 			}
 			break;
 		}

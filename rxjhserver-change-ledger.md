@@ -3624,3 +3624,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: documented 20 qigong/attack Chinese compatibility wrappers with Vietnamese business comments; delegation and protected contracts unchanged.
 2026-08-31: added four English item-attribute aliases after type audit; no reader migration committed, packet/SQL/Lua contracts unchanged, paired builds passed.
 2026-08-31: migrated 20+ `HcItimesClass` attribute calculation accesses to English canonical properties; output/serialization and protected contracts unchanged, paired builds passed.
+2026-08-31: normalized `Itimesx` parser locals/state to English canonical names; substring offsets, wrappers and encoded item output unchanged, paired builds passed.
