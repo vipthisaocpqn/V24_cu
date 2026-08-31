@@ -1070,3 +1070,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed four private magic-monster/player thread and starter backing fields.
 - Preserved public properties, Chinese compatibility wrappers and session behavior.
+
+# Batch 2026-08-31: LoginServer client packet dispatcher locals
+
+- Renamed dispatcher packet bytes, length and opcode buffer locals to descriptive English names.
+- Preserved opcode values, packet offsets, dispatch order and error behavior.

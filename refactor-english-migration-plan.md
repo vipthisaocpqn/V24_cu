@@ -7606,6 +7606,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Scope: four private `Thread`/`ParameterizedThreadStart` backing fields in `playerS.cs`.
 - Preserve public English API and Chinese compatibility wrappers; audit old-token residue before build.
 
+## Batch 2026-08-31: LoginServer client packet dispatcher locals
+
+- Scope: `Player.ManagePacket` local packet aliases and opcode buffer.
+- Protected: opcode constants, read offsets, dispatch order, payload and Chinese API wrappers.
+
 ## Batch 2026-08-31: LoginServer GS command parser locals
 
 - Chuẩn hóa locals parser frame và dispatcher command trong `SockClient.cs`.

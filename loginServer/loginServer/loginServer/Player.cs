@@ -32,24 +32,24 @@ namespace loginServer
 		// Nghiệp vụ: phân loại và điều phối packet nhận từ client đăng nhập.
 		public void ManagePacket(byte[] packetData, int packetLength)
 		{
-			byte[] data = packetData; int length = packetLength;
+			byte[] packetBytes = packetData; int packetByteLength = packetLength;
 			try
 			{
-				byte[] array = new byte[4];
-				Buffer.BlockCopy(data, 0, array, 0, 2);
-				switch (BitConverter.ToInt32(array, 0))
+				byte[] opcodeBuffer = new byte[4];
+				Buffer.BlockCopy(packetBytes, 0, opcodeBuffer, 0, 2);
+				switch (BitConverter.ToInt32(opcodeBuffer, 0))
 				{
 				case 32768:
-					HandleLoginCredentials(data, length);
+					HandleLoginCredentials(packetBytes, packetByteLength);
 					return;
 				case 32778:
-					HandleVersionVerification(data, length);
+					HandleVersionVerification(packetBytes, packetByteLength);
 					return;
 				case 32780:
-					HandleServerSelection(data, length);
+					HandleServerSelection(packetBytes, packetByteLength);
 					return;
 				case 32790:
-					HandleServerListRequest(data, length);
+					HandleServerListRequest(packetBytes, packetByteLength);
 					return;
 				}
 				if (Client != null)
