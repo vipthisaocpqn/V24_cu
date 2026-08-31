@@ -971,6 +971,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Normalized StartTV account lookup and outgoing command/framing locals in `SockClient.cs`.
 - Preserved StartTV operation code, port values, CC99 header bytes, length and payload copy offsets.
 
+# Batch 2026-08-31: LoginServer close-session parameter naming
+
+- Renamed English close-session parameters `connId` to `connectionId` in `SockClient`.
+- Preserved native connection key, server registry removal and Chinese `Logout` compatibility wrapper.
+
 # Batch 2026-08-31: LoginServer dispatcher canonical payload fields
 
 - Removed the remaining dispatcher alias `array`; all command branches now read payload fields through `commandFields`.

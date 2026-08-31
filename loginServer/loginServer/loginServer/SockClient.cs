@@ -111,12 +111,12 @@ namespace loginServer
 
 		// Nghiệp vụ: đóng phiên kết nối game server và đồng bộ toàn bộ người chơi liên quan.
 		// Nghiệp vụ: đóng phiên GS và loại server khỏi bảng định tuyến khi socket ngắt.
-		public void DisconnectSession(IntPtr connId)
+		public void DisconnectSession(IntPtr connectionId)
 		{
 			try
 			{
 				World.DisconnectServer(ServerId);
-				World.ServerLst.Remove(connId);
+				World.ServerLst.Remove(connectionId);
 				Form1.WriteLine(3, "服务器已断开      ID：" + ServerId);
 			}
 			catch (Exception ex)
@@ -867,7 +867,7 @@ namespace loginServer
 
 		// wrapper tương thích cho caller legacy đóng phiên game server.
 		// wrapper tương thích cho API đăng xuất legacy.
-		public void Logout(IntPtr connId) => DisconnectSession(connId);
+		public void Logout(IntPtr connectionId) => DisconnectSession(connectionId);
 
 		// Nghiệp vụ: đồng bộ trạng thái logout của người chơi từ game server.
 		// Nghiệp vụ: xử lý yêu cầu logout người chơi do GS gửi tới LoginServer.

@@ -3396,6 +3396,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 2026-08-31: migrated remaining LoginServer switch/login session reads to `commandFields`; account/world/server/IP mapping and queue behavior preserved; paired builds passed.
 2026-08-31: migrated LoginServer logout/configuration/message/offline/character-lookup field reads to `commandFields`; literals and routing behavior preserved; paired builds passed.
 2026-08-31: normalized LoginServer StartTV and framed-send locals; operation code, CC99 framing, lengths and offsets preserved; paired builds passed.
+2026-08-31: renamed LoginServer `SockClient` close-session parameter `connId` to `connectionId`; registry and wrapper behavior preserved; paired builds passed.
 2026-08-31: removed the final LoginServer `SockClient` dispatcher `array` alias; all command branches use `commandFields`; paired builds passed.
 2026-08-31: renamed LoginServer private listener lifecycle field `m_Disposed` to `isDisposed`; constructor/Stop/Dispose references audited and paired builds passed.
 2026-08-31: renamed GS private receive alias `mBuffer` to `receiveQueue`; public buffer compatibility, lock scope, queue operations and packet processing preserved; paired builds passed.

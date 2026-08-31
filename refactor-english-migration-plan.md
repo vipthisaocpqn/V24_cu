@@ -7625,6 +7625,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Chuẩn hóa locals tra cứu StartTV và đóng khung/gửi command.
 - Audit operation code, port, header CC99, length và offset copy; hai build `Debug|x86` pass.
 
+## Batch 2026-08-31: LoginServer close-session parameter naming
+
+- Chuẩn hóa tham số close-session `connId` thành `connectionId`.
+- Giữ nguyên native connection key, registry removal và wrapper Chinese; hai build pass.
+
 ## Batch 2026-08-31: LoginServer dispatcher canonical payload fields
 
 - Loại bỏ hoàn toàn alias `array` khỏi dispatcher; dùng thống nhất `commandFields`.
