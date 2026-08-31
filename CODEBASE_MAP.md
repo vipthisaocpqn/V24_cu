@@ -1115,3 +1115,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed player-ID extraction and compatibility-wrapper locals in `FindPlayerFromPacket`.
 - Preserved ID offset `22`, maximum length `12`, lookup key and wrapper delegation.
+
+# Batch 2026-08-31: LoginServer AT attack selector local
+
+- Renamed the AT attack selector local in `DataReceived`.
+- Preserved selector byte offset `20`, switch cases and worker dispatch mapping.

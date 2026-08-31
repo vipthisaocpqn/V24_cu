@@ -283,11 +283,11 @@ namespace loginServer
 			{
 				if (length != 20 && length != 19)
 				{
-					int num = data[20];
+					int attackType = data[20];
 					playerS playerS2 = FindPlayerFromPacket(data, 36);
 					if (playerS2 != null)
 					{
-						switch (num)
+						switch (attackType)
 						{
 						case 0:
 							if (playerS2.PhysicalPlayerAttackThread != null)
