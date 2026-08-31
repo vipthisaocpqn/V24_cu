@@ -7263,3 +7263,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize server-list lookup and response-builder local names.
 - Audit command, line ordering, field values, trimming and GS counterpart behavior.
+
+## Batch 2026-08-31: GS voice/faction callback locals
+
+- Normalize voice queue target and faction payload local names.
+- Audit command fields, payload byte length and callback routing.

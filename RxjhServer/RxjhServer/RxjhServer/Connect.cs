@@ -468,14 +468,14 @@ public class Connect
 				break;
 			case "狮子吼":
 			{
-				NetState value2;
+				NetState targetSession;
 				if (array[1] == "OK")
 				{
 					World.BroadcastGlobalServerShoutPacket(int.Parse(array[2]), array[3], int.Parse(array[4]), array[5], int.Parse(array[6]), int.Parse(array[7]), int.Parse(array[8]));
 				}
-				else if (World.list.TryGetValue(int.Parse(array[2]), out value2))
+				else if (World.list.TryGetValue(int.Parse(array[2]), out targetSession))
 				{
-					value2.Player.SendSystemMessage("狮子吼列队以满请等待.....");
+					targetSession.Player.SendSystemMessage("狮子吼列队以满请等待.....");
 				}
 				break;
 			}
@@ -490,8 +490,8 @@ public class Connect
 				break;
 			case "帮派消息":
 			{
-				byte[] array2 = StringToHexBytes(array[2]);
-				World.SendFactionPacket(array[1], array2, array2.Length);
+				byte[] factionPayload = StringToHexBytes(array[2]);
+				World.SendFactionPacket(array[1], factionPayload, factionPayload.Length);
 				break;
 			}
 			case "全线公告":

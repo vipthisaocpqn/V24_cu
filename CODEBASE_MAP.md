@@ -599,3 +599,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed requested IP, match flag, line-server and server-list message locals.
 - Preserved `获取服务器列表` command, server/line ordering, field values, trim behavior and callers; paired builds passed.
+
+# Batch 2026-08-31: GS voice/faction callback locals
+
+- Renamed the voice-queue target session and faction packet locals.
+- Preserved command fields, payload bytes, lengths and callback routing; paired builds passed.
