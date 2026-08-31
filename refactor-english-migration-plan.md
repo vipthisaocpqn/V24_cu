@@ -7621,6 +7621,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Scope: local aliases in `Player.HandleServerSelection`.
 - Protected: selection indexes, response construction, server hand-off fields and protocol literals.
 
+## Batch 2026-08-31: LoginServer server-list packet locals
+
+- Scope: `HandleServerListRequest` aliases and `BuildLinePacket` parameter names.
+- Protected: packet byte layout, status calculation, lengths, offsets and protocol compatibility wrapper.
+
 ## Batch 2026-08-31: LoginServer GS command parser locals
 
 - Chuẩn hóa locals parser frame và dispatcher command trong `SockClient.cs`.

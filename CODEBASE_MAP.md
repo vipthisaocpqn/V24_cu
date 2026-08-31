@@ -1085,3 +1085,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed selection packet alias and security warning response local.
 - Preserved selection indexes, packet layout, server hand-off state and protocol literals.
+
+# Batch 2026-08-31: LoginServer server-list packet locals
+
+- Clarified request aliases and line-packet builder identifiers.
+- Preserved line/region packet layout, status bytes, lengths and server ordering.

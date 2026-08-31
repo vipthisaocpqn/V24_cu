@@ -507,7 +507,7 @@ namespace loginServer
 		// Nghiệp vụ: trả danh sách server game khả dụng cho client.
 		public void HandleServerListRequest(byte[] packetData, int packetLength)
 		{
-			byte[] data = packetData; int length = packetLength;
+			byte[] serverListRequestBytes = packetData; int serverListRequestLength = packetLength;
 			List<byte[]> regionPackets = new List<byte[]>();
 			int serverCount = World.ServerCount;
 			int regionPayloadLength = 0;
@@ -554,14 +554,14 @@ namespace loginServer
 		public void 得到服务器列表(byte[] packetData, int packetLength) => HandleServerListRequest(packetData, packetLength);
 
 		// Nghiệp vụ: tạo packet thông tin một line server, giữ nguyên layout giao thức.
-		public byte[] BuildLinePacket(int regionLineStatus, int id, int Zid, string lineName)
+		public byte[] BuildLinePacket(int regionLineStatus, int lineId, int serverZoneId, string lineName)
 		{
 			double num = -1.0;
 			double num2 = 1000.0;
 			double num4;
 			try
 			{
-				SockClient sockClient = World.QueryServer(Zid.ToString());
+				SockClient sockClient = World.QueryServer(serverZoneId.ToString());
 				if (sockClient != null)
 				{
 					num = sockClient.CurrentOnlinePlayers;
@@ -596,7 +596,7 @@ namespace loginServer
 				num4 = 101.0;
 			}
 			byte[] lineNameBytes = Encoding.Default.GetBytes(lineName);
-			byte[] lineIdBytes = BitConverter.GetBytes(id + 1);
+			byte[] lineIdBytes = BitConverter.GetBytes(lineId + 1);
 			byte[] statusBytes;
 			if (World.RealLineSwitchEnabled != 0)
 			{
