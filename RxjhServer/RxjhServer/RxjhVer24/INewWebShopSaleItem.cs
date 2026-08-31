@@ -34,7 +34,7 @@ public interface INewWebShopSaleItem
 
 	int FLD_EVOLUTION_LEVEL { get; set; }
 
-	int FLD_FOUx_GODS_POWEx { get; set; }
+	int FLD_FOUR_GODS_POWER { get; set; }
 
 	int FLD_IS_BOUND { get; set; }
 

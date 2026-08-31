@@ -76,7 +76,7 @@ internal class NewWebShopSaleItem : INewWebShopSaleItem
 
 	int INewWebShopSaleItem.FLD_EVOLUTION_LEVEL { get; set; }
 
-	int INewWebShopSaleItem.FLD_FOUx_GODS_POWEx { get; set; }
+	int INewWebShopSaleItem.FLD_FOUR_GODS_POWER { get; set; }
 
 	int INewWebShopSaleItem.FLD_IS_BOUND { get; set; }
 
@@ -105,7 +105,7 @@ internal class NewWebShopSaleItem : INewWebShopSaleItem
 		IntermediateSoulAttribute = saleItem.FLD_INTERMEDIATE_SOUL_ATTRIBUTE;
 		SoulAwakeningStage = saleItem.FLD_SOUL_AWAKENING_STAGE;
 		EvolutionLevel = saleItem.FLD_EVOLUTION_LEVEL;
-		FourGodsPower = saleItem.FLD_FOUx_GODS_POWEx;
+		FourGodsPower = saleItem.FLD_FOUR_GODS_POWER;
 		IsBound = saleItem.FLD_IS_BOUND;
 		AvailableDays = saleItem.FLD_AVAILABLE_DAYS;
 		((INewWebShopSaleItem)this).FLD_SALE_ID = saleItem.FLD_SALE_ID;
@@ -124,7 +124,7 @@ internal class NewWebShopSaleItem : INewWebShopSaleItem
 		((INewWebShopSaleItem)this).FLD_INTERMEDIATE_SOUL_ATTRIBUTE = saleItem.FLD_INTERMEDIATE_SOUL_ATTRIBUTE;
 		((INewWebShopSaleItem)this).FLD_SOUL_AWAKENING_STAGE = saleItem.FLD_SOUL_AWAKENING_STAGE;
 		((INewWebShopSaleItem)this).FLD_EVOLUTION_LEVEL = saleItem.FLD_EVOLUTION_LEVEL;
-		((INewWebShopSaleItem)this).FLD_FOUx_GODS_POWEx = saleItem.FLD_FOUx_GODS_POWEx;
+		((INewWebShopSaleItem)this).FLD_FOUR_GODS_POWER = saleItem.FLD_FOUR_GODS_POWER;
 		((INewWebShopSaleItem)this).FLD_IS_BOUND = saleItem.FLD_IS_BOUND;
 		((INewWebShopSaleItem)this).FLD_AVAILABLE_DAYS = saleItem.FLD_AVAILABLE_DAYS;
 	}

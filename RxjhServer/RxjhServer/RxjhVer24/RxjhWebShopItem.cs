@@ -39,7 +39,7 @@ internal class xxjhWebShopItem : INewWebShopSaleItem
 
 	public int FLD_EVOLUTION_LEVEL { get; set; }
 
-	public int FLD_FOUx_GODS_POWEx { get; set; }
+	public int FLD_FOUR_GODS_POWER { get; set; }
 
 	public int FLD_IS_BOUND { get; set; }
 
@@ -73,7 +73,7 @@ internal class xxjhWebShopItem : INewWebShopSaleItem
 				FLD_INTERMEDIATE_SOUL_ATTRIBUTE = (int)sqlDataReader["FLD_INTERMEDIATE_SOUL_ATTRIBUTE"],
 				FLD_SOUL_AWAKENING_STAGE = (int)sqlDataReader["FLD_SOUL_AWAKENING_STAGE"],
 				FLD_EVOLUTION_LEVEL = (int)sqlDataReader["FLD_EVOLUTION_LEVEL"],
-				FLD_FOUx_GODS_POWEx = (int)sqlDataReader["FLD_FOUx_GODS_POWEx"],
+				FLD_FOUR_GODS_POWER = (int)sqlDataReader["FLD_FOUR_GODS_POWER"],
 				FLD_IS_BOUND = (int)sqlDataReader["FLD_IS_BOUND"],
 				FLD_AVAILABLE_DAYS = (int)sqlDataReader["FLD_AVAILABLE_DAYS"]
 			};
