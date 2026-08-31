@@ -7957,3 +7957,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Align the party-removal core variables with the English method contract.
 - Audit residue and caller mapping; paired builds passed after one missed caller was corrected.
+
+## Batch 2026-08-31: GS party leadership and bonus variables
+
+- Migrate leadership-transfer and Fangtian bonus locals while retaining Chinese wrapper entry points.
+- Audit residue, wrapper direction, status keys and paired builds.

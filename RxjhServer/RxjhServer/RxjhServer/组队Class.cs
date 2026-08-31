@@ -307,16 +307,14 @@ public class 组队Class : IDisposable
 	// Nghiệp vụ: chuyển quyền trưởng party và đồng bộ thành viên.
 	public void TransferPartyLeaderCore(Players member, Players newLeader)
 	{
-		Players 本人 = member;
-		Players 队长类 = newLeader;
 		try
 		{
-			队长 = 队长类.UserName;
-			离线队长 = 队长类;
-			foreach (Players value in 组队列表.Values)
+			队长 = newLeader.UserName;
+			离线队长 = newLeader;
+			foreach (Players partyMember in 组队列表.Values)
 			{
-				value.委任队长提示(本人, 队长类);
-				value.DisplayPartyMembers();
+				partyMember.委任队长提示(member, newLeader);
+				partyMember.DisplayPartyMembers();
 			}
 		}
 		catch (Exception ex)
@@ -373,36 +371,36 @@ public class 组队Class : IDisposable
 	// Nghiệp vụ: tính bonus party từ kỹ năng Phương Thiên Linh Thuẫn.
 	public void CalculateFangtianPartyBonusCore()
 	{
-		foreach (Players value in 组队列表.Values)
+		foreach (Players partyMember in 组队列表.Values)
 		{
-			value.FLD_PhuongThienLinhThuTangTheoPhanTram = 0.0;
+			partyMember.FLD_PhuongThienLinhThuTangTheoPhanTram = 0.0;
 		}
-		double num = 0.0;
-		foreach (Players value2 in 组队列表.Values)
+		double bonusRate = 0.0;
+		foreach (Players partyCandidate in 组队列表.Values)
 		{
-			if (value2.ThuocTheoThoiGian != null && value2.ThuocTheoThoiGian.ContainsKey(1008000195))
+			if (partyCandidate.ThuocTheoThoiGian != null && partyCandidate.ThuocTheoThoiGian.ContainsKey(1008000195))
 			{
-				num += 0.01;
+				bonusRate += 0.01;
 			}
 		}
-		if (num > 0.0)
+		if (bonusRate > 0.0)
 		{
-			num -= 0.01;
+			bonusRate -= 0.01;
 		}
-		if (num < 0.0)
+		if (bonusRate < 0.0)
 		{
-			num = 0.0;
+			bonusRate = 0.0;
 		}
-		if (num > 0.07)
+		if (bonusRate > 0.07)
 		{
-			num = 0.07;
+			bonusRate = 0.07;
 		}
-		foreach (Players value3 in 组队列表.Values)
+		foreach (Players eligibleMember in 组队列表.Values)
 		{
-			if (value3.ThuocTheoThoiGian != null && value3.ThuocTheoThoiGian.ContainsKey(1008000195))
+			if (eligibleMember.ThuocTheoThoiGian != null && eligibleMember.ThuocTheoThoiGian.ContainsKey(1008000195))
 			{
-				value3.FLD_PhuongThienLinhThuTangTheoPhanTram = num;
-				value3.UpdateSkillsAndStatus();
+				eligibleMember.FLD_PhuongThienLinhThuTangTheoPhanTram = bonusRate;
+				eligibleMember.UpdateSkillsAndStatus();
 			}
 		}
 	}

@@ -1287,6 +1287,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Migrated the party-removal core parameter and internal references to `partyMember`/`leaveId`.
 - Preserved Chinese notification calls, party IDs, offline-member state and protocol behavior.
 
+# Batch 2026-08-31: GS party leadership and bonus variables
+
+- Aligned leadership transfer and Fangtian party-bonus locals to English semantic names.
+- Preserved Chinese wrappers, notification calls, IDs, status keys and behavior.
+
 # Batch 2026-08-31: GS drop API parameter normalization
 
 - Normalized abbreviated internal parameters in `DropClass` methods to English semantic names.
