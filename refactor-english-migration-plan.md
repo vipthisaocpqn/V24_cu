@@ -7288,3 +7288,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize address and line-server references in connection-source validation.
 - Audit IP checks, server-list matching and connection identity behavior.
+
+## Batch 2026-08-31: LoginServer invalid-frame log local
+
+- Normalize invalid-frame diagnostic naming.
+- Audit raw-byte logging and ensure parser/protocol behavior remains unchanged.

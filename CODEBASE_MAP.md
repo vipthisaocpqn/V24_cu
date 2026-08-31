@@ -624,3 +624,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed address-part and line-server locals in `IsFromGameServer`.
 - Preserved loopback/private-IP checks, server-list matching and connection validation behavior; paired builds passed.
+
+# Batch 2026-08-31: LoginServer invalid-frame log local
+
+- Renamed the invalid-frame diagnostic text local to `invalidFrameText`.
+- Preserved error-path logging, raw bytes, parser behavior and protocol surfaces; paired builds passed.
