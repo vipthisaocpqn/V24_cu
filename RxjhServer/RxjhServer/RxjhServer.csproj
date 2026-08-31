@@ -35,6 +35,14 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Update="RxjhServer\*.resx">
+      <LogicalName>xxjhServer.%(Filename).resources</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Update="RxjhServer\TMTool\*.resx">
+      <LogicalName>ToolGM.%(Filename).resources</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
     <Compile Update="Properties\Resources.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
@@ -45,6 +53,7 @@
     <EmbeddedResource Update="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <LogicalName>Properties.Resources.resources</LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Update="RxjhServer\Form1.resx">
       <LogicalName>xxjhServer.Form1.resources</LogicalName>
