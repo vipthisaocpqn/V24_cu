@@ -1322,6 +1322,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed stale/disconnected member locals in both party timer cleanup paths.
 - Preserved member IDs, removal flow and all packet/API surfaces.
 
+# Audit 2026-08-31: LoginServer SockClient hand-off
+
+- Verified English frame/session implementations and one-way Chinese send wrapper.
+- Preserved all wire command strings, delimiters, payload fields and hand-off ordering.
+
 # Batch 2026-08-31: GS drop API parameter normalization
 
 - Normalized abbreviated internal parameters in `DropClass` methods to English semantic names.

@@ -7992,3 +7992,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize stale-member locals in secondary timer cleanup and disconnect cleanup.
 - Audit member ID removal and paired builds.
+
+## Audit 2026-08-31: LoginServer SockClient hand-off
+
+- Keep existing English frame/session handlers as canonical implementation.
+- Do not rename Chinese wire commands; continue with private non-protocol state only.

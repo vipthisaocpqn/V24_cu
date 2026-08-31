@@ -3826,4 +3826,6 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: normalized GS party timer locals; preserved status ID `1000000050`, packet bytes/offsets, Chinese calls and behavior; paired builds passed.
 
 2026-08-31: normalized GS secondary party timer cleanup locals; preserved member IDs, removal flow and packet/API surfaces; paired builds passed.
+
+2026-08-31: audited LoginServer SockClient hand-off mapping; no protocol-bound rename applied; command strings, delimiters, payload fields and ordering preserved.
 2026-08-31: normalized GS DropClass internal method parameters; preserved overloads, wrappers, FLD mapping and drop behavior; paired build passed.
