@@ -3397,6 +3397,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Giữ nguyên tên cột SQL Chinese, state drop, packet và wrapper tương thích.
 - GS/LoginServer `Debug|x86` build thành công.
 
+# 2026-08-31 - GS OpenClass properties
+
+- Thêm 3 property English canonical cho thông báo mở vật phẩm, cấp trang bị và thuộc tính ngẫu nhiên.
+- Property Chinese giữ làm `wrapper tương thích`; backing field và DB/protocol giữ nguyên.
+- GS/LoginServer `Debug|x86` build thành công.
+
 # 2026-08-31 - GS drop property wrappers
 
 - Chuyển 7 property Chinese của `DropClass` thành `wrapper tương thích` một chiều trên property English đã có.

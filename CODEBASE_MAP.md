@@ -315,6 +315,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Preserved Chinese SQL column names, drop state values, packet construction and legacy wrappers.
 - Verification: residue/caller/protected-surface audit passed; paired GS/LS `Debug|x86` builds passed.
 
+# Batch 2026-08-31: GS OpenClass canonical properties
+
+- Added English canonical properties for open-item announcement, equipment level and random-attribute state, with marked one-way Chinese compatibility wrappers.
+- Preserved the existing backing fields and database/protocol values; paired builds passed.
+
 # Batch 2026-08-31: GS drop property wrappers
 
 - Converted seven `DropClass` Chinese properties to one-way `wrapper tương thích` accessors over existing English canonical properties.

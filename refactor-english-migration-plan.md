@@ -6919,6 +6919,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Migrated mapped `DropClass` property callers across `World`, `NpcClass` and `SendItem` to English APIs.
 - Retained SQL column literals, packet behavior and Chinese compatibility wrappers; paired builds passed.
 
+## Batch 2026-08-31: GS OpenClass canonical properties
+
+- Canonicalized three open-item model properties in English with Vietnamese business comments and compatibility wrappers.
+- Backing fields and protected DB/protocol values unchanged; paired GS/LS builds passed.
+
 ## Batch 2026-08-31: GS local item/recipe identifier normalization
 
 - Renamed more than 20 local Chinese identifiers to English in `Players.cs` and `SendItem.cs` for item insertion/checking, skill-book grants and recipe rewards.

@@ -238,15 +238,18 @@ public class OpenClass
 		}
 	}
 
+	// Nghiệp vụ: cờ bật thông báo khi vật phẩm mở được kích hoạt.
+	public int DropAnnouncementEnabled { get => _是否开启公告; set => _是否开启公告 = value; }
+	// wrapper tương thích cho cờ thông báo mở vật phẩm legacy.
 	public int 是否开启公告
 	{
 		get
 		{
-			return _是否开启公告;
+			return DropAnnouncementEnabled;
 		}
 		set
 		{
-			_是否开启公告 = value;
+			DropAnnouncementEnabled = value;
 		}
 	}
 
@@ -274,27 +277,33 @@ public class OpenClass
 		}
 	}
 
+	// Nghiệp vụ: cấp trang bị yêu cầu khi mở vật phẩm.
+	public int EquipmentLevel { get => _equipmentLevel; set => _equipmentLevel = value; }
+	// wrapper tương thích cho cấp trang bị legacy.
 	public int 装备等级
 	{
 		get
 		{
-			return _equipmentLevel;
+			return EquipmentLevel;
 		}
 		set
 		{
-			_equipmentLevel = value;
+			EquipmentLevel = value;
 		}
 	}
 
+	// Nghiệp vụ: cờ xác định vật phẩm mở có thuộc tính ngẫu nhiên.
+	public int RandomAttributesEnabled { get => _randomAttributesEnabled; set => _randomAttributesEnabled = value; }
+	// wrapper tương thích cho cờ thuộc tính ngẫu nhiên legacy.
 	public int 是否随机属性
 	{
 		get
 		{
-			return _randomAttributesEnabled;
+			return RandomAttributesEnabled;
 		}
 		set
 		{
-			_randomAttributesEnabled = value;
+			RandomAttributesEnabled = value;
 		}
 	}
 
