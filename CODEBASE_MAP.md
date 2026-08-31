@@ -986,6 +986,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Migrated additional GS broadcast, chat, faction and session field reads to `commandFields`.
 - Preserved event names, notice indexes, payload positions and LoginServer interoperability.
 
+# Batch 2026-08-31: GS event/session dispatcher canonical fields
+
+- Removed the remaining GS `Connect` dispatcher `array` alias and migrated event/session reads to `commandFields`.
+- Preserved event literals, payload indexes, online/session state and LoginServer interoperability.
+
 # Batch 2026-08-31: LoginServer dispatcher canonical payload fields
 
 - Removed the remaining dispatcher alias `array`; all command branches now read payload fields through `commandFields`.

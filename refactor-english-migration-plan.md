@@ -7640,6 +7640,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Chuẩn hóa thêm field reads dispatcher GS cho broadcast/chat/faction/session.
 - Audit event literal, notice index, payload position và interoperability; hai build pass.
 
+## Batch 2026-08-31: GS event/session dispatcher canonical fields
+
+- Loại bỏ alias `array` khỏi dispatcher GS, chuẩn hóa reads sang `commandFields`.
+- Audit event literal, payload index, session state và interoperability; hai build pass.
+
 ## Batch 2026-08-31: LoginServer dispatcher canonical payload fields
 
 - Loại bỏ hoàn toàn alias `array` khỏi dispatcher; dùng thống nhất `commandFields`.

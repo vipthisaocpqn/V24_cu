@@ -342,20 +342,19 @@ public class Connect
 		try
 		{
 			string[] commandFields = commandText.Split('|');
-			string[] array = commandFields;
 			switch (commandFields[0])
 			{
 			case "查人物":
 			{
-				Players players4 = World.FindPlayerByWorldId(int.Parse(array[1]));
-				if (array[1] == "th")
+				Players players4 = World.FindPlayerByWorldId(int.Parse(commandFields[1]));
+				if (commandFields[1] == "th")
 				{
-					if (int.TryParse(array[4], out var result))
+					if (int.TryParse(commandFields[4], out var result))
 					{
-						HandleDuplicateLogin(array[2], array[3], result);
+						HandleDuplicateLogin(commandFields[2], commandFields[3], result);
 					}
 				}
-				else if (players4 != null && array[2].Length > 0)
+				else if (players4 != null && commandFields[2].Length > 0)
 				{
 				}
 				break;
@@ -368,9 +367,9 @@ public class Connect
 				break;
 			case "PVP":
 			{
-				for (int i = 1; i < array.Length; i++)
+				for (int fieldIndex = 1; fieldIndex < commandFields.Length; fieldIndex++)
 				{
-					Players players2 = World.FindPlayerByName(array[i]);
+					Players players2 = World.FindPlayerByName(commandFields[fieldIndex]);
 					if (players2 != null)
 					{
 						players2.FLD_VIP = 1;
@@ -380,32 +379,32 @@ public class Connect
 				break;
 			}
 			case "仙魔大战掉线":
-				if (World.仙魔大战掉线玩家 != null && !World.仙魔大战掉线玩家.ContainsKey(array[1]))
+				if (World.仙魔大战掉线玩家 != null && !World.仙魔大战掉线玩家.ContainsKey(commandFields[1]))
 				{
-					World.仙魔大战掉线玩家.TryAdd(array[1], array[2]);
+					World.仙魔大战掉线玩家.TryAdd(commandFields[1], commandFields[2]);
 				}
 				break;
 			case "移除仙魔大战掉线":
-				if (World.仙魔大战掉线玩家 != null && World.仙魔大战掉线玩家.ContainsKey(array[1]))
+				if (World.仙魔大战掉线玩家 != null && World.仙魔大战掉线玩家.ContainsKey(commandFields[1]))
 				{
-					World.仙魔大战掉线玩家.TryRemove(array[1], out var _);
+					World.仙魔大战掉线玩家.TryRemove(commandFields[1], out var _);
 				}
 				break;
 			case "仙魔大战进程":
-				World.仙魔大战进程 = int.Parse(array[1]);
+				World.仙魔大战进程 = int.Parse(commandFields[1]);
 				break;
 			case "仙魔大战人数":
-				World.仙魔大战正人数 = int.Parse(array[1]);
-				World.仙魔大战邪人数 = int.Parse(array[2]);
+				World.仙魔大战正人数 = int.Parse(commandFields[1]);
+				World.仙魔大战邪人数 = int.Parse(commandFields[2]);
 				break;
 			case "获取服务器列表":
 			{
-				Players players3 = World.FindPlayerByUserId(array[1]);
+				Players players3 = World.FindPlayerByUserId(commandFields[1]);
 				if (players3 != null)
 				{
-					for (int j = 2; j < array.Length - 1; j++)
+					for (int serverFieldIndex = 2; serverFieldIndex < commandFields.Length - 1; serverFieldIndex++)
 					{
-						players3.UpdateServerList(array[j]);
+						players3.UpdateServerList(commandFields[serverFieldIndex]);
 					}
 				}
 				break;
@@ -525,39 +524,39 @@ public class Connect
 								connectedPlayer.InviteSilverCoinMarket();
 							}
 						}
-						World.活动开启中 = int.Parse(array[1]);
+						World.活动开启中 = int.Parse(commandFields[1]);
 					}
 					break;
 				}
 			case "全线提示":
 				if (int.Parse(World.CongTacThongBaoxoiDoMoHopGietNguoi[3]) == 1)
 				{
-					BroadcastLineNotice(array[1], array[2], array[3]);
+					BroadcastLineNotice(commandFields[1], commandFields[2], commandFields[3]);
 				}
 				break;
 			case "限制用户":
 			{
-				Players restrictedPlayer = World.FindPlayerByWorldId(int.Parse(array[1]));
+				Players restrictedPlayer = World.FindPlayerByWorldId(int.Parse(commandFields[1]));
 				if (restrictedPlayer != null)
 				{
-					if (array[2] == "0")
+					if (commandFields[2] == "0")
 					{
-						restrictedPlayer.LS_Giam_PhanTram_TyLeChiMang = (double)int.Parse(array[3]) * 0.01;
+						restrictedPlayer.LS_Giam_PhanTram_TyLeChiMang = (double)int.Parse(commandFields[3]) * 0.01;
 						restrictedPlayer.SendSystemMessage("你的暴率被降低了" + restrictedPlayer.LS_Giam_PhanTram_TyLeChiMang * 100.0 + "%.....");
 					}
-					if (array[2] == "1")
+					if (commandFields[2] == "1")
 					{
-						restrictedPlayer.LS_Giam_PhanTram_KinhNghiem = (double)int.Parse(array[3]) * 0.01;
+						restrictedPlayer.LS_Giam_PhanTram_KinhNghiem = (double)int.Parse(commandFields[3]) * 0.01;
 						restrictedPlayer.SendSystemMessage("你的经验被降低了" + restrictedPlayer.LS_Giam_PhanTram_KinhNghiem * 100.0 + "%.....");
 					}
-					if (array[2] == "2")
+					if (commandFields[2] == "2")
 					{
-						restrictedPlayer.LS_Giam_PhanTram_KyNang = (double)int.Parse(array[3]) * 0.01;
+						restrictedPlayer.LS_Giam_PhanTram_KyNang = (double)int.Parse(commandFields[3]) * 0.01;
 						restrictedPlayer.SendSystemMessage("你的历练被降低了" + restrictedPlayer.LS_Giam_PhanTram_KyNang * 100.0 + "%.....");
 					}
-					if (array[2] == "3")
+					if (commandFields[2] == "3")
 					{
-						restrictedPlayer.LS_Giam_PhanTram_Gold = (double)int.Parse(array[3]) * 0.01;
+						restrictedPlayer.LS_Giam_PhanTram_Gold = (double)int.Parse(commandFields[3]) * 0.01;
 						restrictedPlayer.SendSystemMessage("你的金钱被降低了" + restrictedPlayer.LS_Giam_PhanTram_Gold * 100.0 + "%.....");
 					}
 				}
