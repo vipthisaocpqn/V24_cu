@@ -609,3 +609,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed target-player, restricted-player and configuration-packet locals in GS callbacks.
 - Preserved item checks, config/command values, packet offset, restriction formulas and routing; paired builds passed.
+
+# Batch 2026-08-31: GS hex protocol helper local
+
+- Renamed the `StringToHexBytes` output buffer to `hexBytes`.
+- Preserved hex parsing, substring boundaries, byte values, packet lengths and all callers; paired builds passed.

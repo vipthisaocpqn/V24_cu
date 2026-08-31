@@ -577,12 +577,12 @@ public class Connect
 		{
 			hexString += "      ";
 		}
-		byte[] array = new byte[hexString.Length / 2];
-		for (int i = 0; i < array.Length; i++)
+		byte[] hexBytes = new byte[hexString.Length / 2];
+		for (int i = 0; i < hexBytes.Length; i++)
 		{
-			array[i] = Convert.ToByte(hexString.Substring(i * 2, 2), 16);
+			hexBytes[i] = Convert.ToByte(hexString.Substring(i * 2, 2), 16);
 		}
-		return array;
+		return hexBytes;
 	}
 
 	// Áp dụng packet cập nhật cấu hình hand-off cho nhân vật đang online.

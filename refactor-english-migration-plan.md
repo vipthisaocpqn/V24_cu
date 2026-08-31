@@ -7273,3 +7273,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize target-player and packet locals in hand-off configuration/restriction callbacks.
 - Audit item checks, config values, packet offset, formulas and command routing.
+
+## Batch 2026-08-31: GS hex protocol helper local
+
+- Normalize the hex conversion output-buffer name.
+- Audit substring boundaries, byte values, packet lengths and all callers.

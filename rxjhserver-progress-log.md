@@ -3391,6 +3391,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Đối chiếu đủ 15 vị trí field, delimiter, command `复查用户登陆`, GC và wrapper; payload không đổi.
 - GS và LoginServer `Debug|x86` build pass.
 
+### 2026-08-31 - GS hex helper normalization
+
+- Đổi output buffer của `StringToHexBytes` thành `hexBytes`.
+- Giữ nguyên substring boundary, byte values, packet length và callers.
+- GS và LoginServer `Debug|x86` build pass.
+
 ### 2026-08-31 - GS hand-off configuration and restriction normalization
 
 - Chuẩn hóa `targetPlayer`, `restrictedPlayer`, `configurationPacket` trong callback GS.
