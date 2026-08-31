@@ -8033,6 +8033,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Continue canonicalizing fifteen tiered ascension skill backing fields.
 - Preserve legacy accessors and audit duplicate names, value mapping and paired builds.
 
+## Batch 2026-08-31: GS ascension skill backing bridge III
+
+- Continue canonicalizing fifteen tiered ascension skill backing fields.
+- Preserve legacy accessors and verify value mapping, duplicate names and paired builds.
+
 ## Batch 2026-08-31: GS HP/MP experience backing bridge
 
 - Introduce English canonical backing fields for HP/MP/experience and reduction values.

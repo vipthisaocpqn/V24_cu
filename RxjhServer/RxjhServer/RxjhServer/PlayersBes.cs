@@ -1141,35 +1141,52 @@ public class PlayersBes : 气功属性
 	private double _FLD_装备_追加_升天三无情打击 { get => _FLD_Equipment_AdditionalAscension3_RuthlessStrike; set => _FLD_Equipment_AdditionalAscension3_RuthlessStrike = value; }
 	private double _FLD_装备_追加_升天三明镜止水 { get => _FLD_Equipment_AdditionalAscension3_MirrorStillWater; set => _FLD_Equipment_AdditionalAscension3_MirrorStillWater = value; }
 
-	private double _FLD_装备_追加_升天三子夜秋歌;
+	private double _FLD_Equipment_AdditionalAscension3_MidnightSong;
 
-	private double _FLD_装备_追加_升天三内息行心;
+	private double _FLD_Equipment_AdditionalAscension3_InternalBreath;
 
-	private double _FLD_装备_追加_升天三以柔克刚;
+	private double _FLD_Equipment_AdditionalAscension3_SoftOvercomesHard;
 
-	private double _FLD_装备_追加_升天四红月狂风;
+	private double _FLD_Equipment_AdditionalAscension4_RedMoonWind;
 
-	private double _FLD_装备_追加_升天四毒蛇出洞;
+	private double _FLD_Equipment_AdditionalAscension4_ViperStrike;
 
-	private double _FLD_装备_追加_升天四满月狂风;
+	private double _FLD_Equipment_AdditionalAscension4_FullMoonWind;
 
-	private double _FLD_装备_追加_升天四烈日炎炎;
+	private double _FLD_Equipment_AdditionalAscension4_BlazingSun;
 
-	private double _FLD_装备_追加_升天四长虹贯天;
+	private double _FLD_Equipment_AdditionalAscension4_RainbowPierceSky;
 
-	private double _FLD_装备_追加_升天四哀鸿遍野;
+	private double _FLD_Equipment_AdditionalAscension4_WidespreadSorrow;
 
-	private double _FLD_装备_追加_升天一夺命连环;
+	private double _FLD_Equipment_AdditionalAscension1_DeadlyChain;
 
-	private double _FLD_装备_追加_升天一电光石火;
+	private double _FLD_Equipment_AdditionalAscension1_LightningSpark;
 
-	private double _FLD_装备_追加_升天一精益求精;
+	private double _FLD_Equipment_AdditionalAscension1_PerfectPractice;
 
-	private double _FLD_装备_追加_升天四望梅添花;
+	private double _FLD_Equipment_AdditionalAscension4_PlumBlossom;
 
-	private double _FLD_装备_追加_升天四悬丝诊脉;
+	private double _FLD_Equipment_AdditionalAscension4_SilkPulse;
 
-	private double _FLD_装备_追加_升天五惊天动地;
+	private double _FLD_Equipment_AdditionalAscension5_ShockingEarth;
+
+	// wrapper tương thích nội bộ cho backing skill legacy; English fields là canonical.
+	private double _FLD_装备_追加_升天三子夜秋歌 { get => _FLD_Equipment_AdditionalAscension3_MidnightSong; set => _FLD_Equipment_AdditionalAscension3_MidnightSong = value; }
+	private double _FLD_装备_追加_升天三内息行心 { get => _FLD_Equipment_AdditionalAscension3_InternalBreath; set => _FLD_Equipment_AdditionalAscension3_InternalBreath = value; }
+	private double _FLD_装备_追加_升天三以柔克刚 { get => _FLD_Equipment_AdditionalAscension3_SoftOvercomesHard; set => _FLD_Equipment_AdditionalAscension3_SoftOvercomesHard = value; }
+	private double _FLD_装备_追加_升天四红月狂风 { get => _FLD_Equipment_AdditionalAscension4_RedMoonWind; set => _FLD_Equipment_AdditionalAscension4_RedMoonWind = value; }
+	private double _FLD_装备_追加_升天四毒蛇出洞 { get => _FLD_Equipment_AdditionalAscension4_ViperStrike; set => _FLD_Equipment_AdditionalAscension4_ViperStrike = value; }
+	private double _FLD_装备_追加_升天四满月狂风 { get => _FLD_Equipment_AdditionalAscension4_FullMoonWind; set => _FLD_Equipment_AdditionalAscension4_FullMoonWind = value; }
+	private double _FLD_装备_追加_升天四烈日炎炎 { get => _FLD_Equipment_AdditionalAscension4_BlazingSun; set => _FLD_Equipment_AdditionalAscension4_BlazingSun = value; }
+	private double _FLD_装备_追加_升天四长虹贯天 { get => _FLD_Equipment_AdditionalAscension4_RainbowPierceSky; set => _FLD_Equipment_AdditionalAscension4_RainbowPierceSky = value; }
+	private double _FLD_装备_追加_升天四哀鸿遍野 { get => _FLD_Equipment_AdditionalAscension4_WidespreadSorrow; set => _FLD_Equipment_AdditionalAscension4_WidespreadSorrow = value; }
+	private double _FLD_装备_追加_升天一夺命连环 { get => _FLD_Equipment_AdditionalAscension1_DeadlyChain; set => _FLD_Equipment_AdditionalAscension1_DeadlyChain = value; }
+	private double _FLD_装备_追加_升天一电光石火 { get => _FLD_Equipment_AdditionalAscension1_LightningSpark; set => _FLD_Equipment_AdditionalAscension1_LightningSpark = value; }
+	private double _FLD_装备_追加_升天一精益求精 { get => _FLD_Equipment_AdditionalAscension1_PerfectPractice; set => _FLD_Equipment_AdditionalAscension1_PerfectPractice = value; }
+	private double _FLD_装备_追加_升天四望梅添花 { get => _FLD_Equipment_AdditionalAscension4_PlumBlossom; set => _FLD_Equipment_AdditionalAscension4_PlumBlossom = value; }
+	private double _FLD_装备_追加_升天四悬丝诊脉 { get => _FLD_Equipment_AdditionalAscension4_SilkPulse; set => _FLD_Equipment_AdditionalAscension4_SilkPulse = value; }
+	private double _FLD_装备_追加_升天五惊天动地 { get => _FLD_Equipment_AdditionalAscension5_ShockingEarth; set => _FLD_Equipment_AdditionalAscension5_ShockingEarth = value; }
 
 	private double _FLD_装备_追加_升天一玄武雷电;
 
