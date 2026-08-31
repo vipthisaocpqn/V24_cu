@@ -6875,3 +6875,4 @@ Batch `PlayersBes.cs` đã triển khai: chuẩn hóa helper inventory sang Engl
 
 Đã mở rộng cùng batch sang 6 equipment helper implementations (custom/star equipment, four-deity counters và attribute charms), mỗi method có English core/facade và Chinese wrapper tương thích. Tổng surface batch hiện vượt 20 method.
 - Follow-up inventory: six package aliases now call English canonical methods directly; remaining helpers await independent contract verification.
+Batch `Players.cs` auto-play/movement đã triển khai 20 implementation English core và 20 Chinese compatibility wrapper; English facades là đường gọi chính, tham số packet và logic giữ nguyên.

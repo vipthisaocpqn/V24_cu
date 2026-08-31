@@ -75428,7 +75428,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public void 行走状态人物灵兽(byte[] wg_id, int 状态ID)
+	// Nghiệp vụ: cập nhật trạng thái di chuyển của linh thú trong phiên nhân vật.
+	public void UpdatePetMovementStateCore(byte[] wg_id, int 状态ID)
 	{
 		byte[] array = Converter.hexStringToByte("AA55260000003D0018000E2C09000101000000000000000000000000000000000000000000000000000055AA");
 		Buffer.BlockCopy(wg_id, 0, array, 11, 4);
@@ -75466,7 +75467,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		BroadcastDataToNearbyPlayers(array, array.Length);
 	}
 
-	public void 行走状态(byte[] packetData, int 状态ID)
+	// Nghiệp vụ: cập nhật trạng thái di chuyển của nhân vật từ packet.
+	public void UpdateCharacterMovementStateCore(byte[] packetData, int 状态ID)
 	{
 		byte[] array = Converter.hexStringToByte("AA55260060033D002000010000000100010000000000000000000000000000000000000000000000000055AA");
 		Buffer.BlockCopy(packetData, 0, array, 10, 4);
@@ -75499,7 +75501,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 	}
 
 	// wrapper tương thích cho API trạng thái linh thú legacy.
-	public void 状态效果人物灵兽(byte[] wg_id, int 开关int, int sj)
+	// Nghiệp vụ: áp dụng hoặc hủy hiệu ứng trạng thái cho linh thú.
+	public void ApplyPetStatusEffectCore(byte[] wg_id, int 开关int, int sj)
 	{
 		using 发包类 发包类 = new 发包类();
 		发包类.Write8(BitConverter.ToInt32(wg_id, 0));
@@ -76154,7 +76157,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public void 移动离开当前地图(int tomap)
+	// Nghiệp vụ: đưa nhân vật rời bản đồ hiện tại theo bản đồ đích.
+	public void LeaveCurrentMapCore(int tomap)
 	{
 		if (World.jlMsg == 1)
 		{
@@ -76416,7 +76420,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		return (int)Math.Sqrt((double)num * (double)num + (double)num2 * (double)num2) <= far_;
 	}
 
-	public void 获取复查范围玩家()
+	// Nghiệp vụ: làm mới danh sách người chơi trong phạm vi quan sát.
+	public void RefreshNearbyPlayersCore()
 	{
 		try
 		{
@@ -76615,7 +76620,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 // Nghiệp vụ: Kiểm tra NPC có nằm trong phạm vi khoảng cách.
 	public bool 查找范围Npc(int NPCID, int far_) => IsNpcWithinRange(NPCID, far_);
 
-	public void 获取复查范围Npc()
+	// Nghiệp vụ: làm mới danh sách NPC trong phạm vi quan sát.
+	public void RefreshNearbyNpcsCore()
 	{
 		if (World.jlMsg == 1)
 		{
@@ -76696,7 +76702,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		return (int)Math.Sqrt((double)num * (double)num + (double)num2 * (double)num2) <= far_;
 	}
 
-	public void 获取复查范围地面物品()
+	// Nghiệp vụ: làm mới danh sách vật phẩm trên mặt đất trong phạm vi quan sát.
+	public void RefreshNearbyGroundItemsCore()
 	{
 		if (DanhSachVatPhamTrenMatDat == null)
 		{
@@ -78255,7 +78262,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public void 清空辅助状态()
+	// Nghiệp vụ: xóa trạng thái hỗ trợ tự động của nhân vật.
+	public void ClearAssistStatusCore()
 	{
 		try
 		{
@@ -78961,7 +78969,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public void 内挂学习升天武功(Players player)
+	// Nghiệp vụ: học võ công thăng thiên cho nhân vật auto-play.
+	public void LearnAdvancedMartialArtsCore(Players player)
 	{
 		int 武功_等级 = 1;
 		if (CheDoOfflineAutoDanhQuai == 1)
@@ -79600,7 +79609,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public void 内挂吃药(Players player)
+	// Nghiệp vụ: sử dụng thuốc tự động cho nhân vật auto-play.
+	public void ApplyAutoPlayMedicineCore(Players player)
 	{
 		if (player.GetInventoryItemPosition(1008000533) != -1)
 		{
@@ -79720,7 +79730,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public void 内挂穿戴装备(Players player)
+	// Nghiệp vụ: tự động mặc trang bị cho nhân vật auto-play.
+	public void EquipAutoPlayEquipmentCore(Players player)
 	{
 		try
 		{
@@ -79783,7 +79794,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public void 自动穿戴装备(Players player, int 背包位置, int 装备位置, int pid)
+	// Nghiệp vụ: tự động đặt trang bị từ ô túi vào vị trí thiết bị.
+	public void EquipAutoPlayEquipmentCore(Players player, int 背包位置, int 装备位置, int pid)
 	{
 		try
 		{
@@ -79797,7 +79809,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public void 内挂加气动点(Players player)
+	// Nghiệp vụ: bổ sung điểm khí động cho nhân vật auto-play.
+	public void RestoreAutoPlayEnergyCore(Players player)
 	{
 		if (player.Player_Qigong_point <= 0)
 		{
@@ -82012,7 +82025,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public void 内挂学习升天气功(Players player)
+	// Nghiệp vụ: học khí công thăng thiên cho nhân vật auto-play.
+	public void LearnAdvancedQiGongCore(Players player)
 	{
 		switch (player.Player_Job_leve)
 		{
@@ -83029,7 +83043,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public void 内挂地图读取(Players player, int 几转)
+	// Nghiệp vụ: đọc dữ liệu bản đồ cho nhân vật auto-play theo bậc chuyển chức.
+	public void ReadAutoPlayMapCore(Players player, int 几转)
 	{
 		NpcClass npcClass = null;
 		switch (几转)
@@ -83124,7 +83139,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public void 内挂出售(Players playe)
+	// Nghiệp vụ: bán vật phẩm theo chế độ auto-play.
+	public void SellAutoPlayItemsCore(Players playe)
 	{
 		try
 		{
@@ -83239,7 +83255,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		player.PickupItem(array, array.Length);
 	}
 
-	public void 内挂移动包(Players player, float x, float y, float jl)
+	// Nghiệp vụ: gửi gói di chuyển cho nhân vật auto-play.
+	public void SendAutoPlayMovementPacketCore(Players player, float x, float y, float jl)
 	{
 		x = x + (float)xNG.Next(5, 15) - 5f;
 		y = y + (float)xNG.Next(1, 10) - 5f;
@@ -83471,7 +83488,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public void 内挂自动吃药(Players player)
+	// Nghiệp vụ: tự động chọn và sử dụng thuốc cho nhân vật.
+	public void RunAutoPlayMedicineCore(Players player)
 	{
 		if (!player.DanhSachTrangThaiThem.ContainsKey(1007000007) && !player.DanhSachTrangThaiThem.ContainsKey(1007000005) && player.GetInventoryItemPosition(1008000055) != -1)
 		{
@@ -83551,7 +83569,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		}
 	}
 
-	public int 内挂自动攻击NPC目标(Players player, float float_0, float float_1)
+	// Nghiệp vụ: chọn mục tiêu NPC gần nhất cho auto-attack.
+	public int SelectAutoAttackNpcTargetCore(Players player, float float_0, float float_1)
 	{
 		int result = 0;
 		if (player.NpcList != null)
@@ -83591,7 +83610,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		return result;
 	}
 
-	public bool 内挂自动攻击范围Npc(Players player, int int_75, NpcClass npcClass_0, float float_0, float float_1)
+	// Nghiệp vụ: thử tấn công NPC trong phạm vi auto-play.
+	public bool TryAutoAttackNpcCore(Players player, int int_75, NpcClass npcClass_0, float float_0, float float_1)
 	{
 		if (npcClass_0.xxjh_Map != player.NhanVatToaDo_BanDo)
 		{
@@ -83607,7 +83627,8 @@ MoveCharacter(1022f, -695f, 15f, 30100);
 		return num3 <= (float)int_75;
 	}
 
-	public void 内挂喊话(Players player, string 内容)
+	// Nghiệp vụ: gửi lời thoại auto-play tới kênh nhân vật.
+	public void SendAutoPlayChatCore(Players player, string 内容)
 	{
 		try
 		{
@@ -84729,19 +84750,19 @@ MoveCharacter(1022f, -695f, 15f, 30100);
     public bool IsInOfflineDoubleExperienceArea(Players player) => 检查玩家是否在挂机双倍区域(player);
 
     // Nghiệp vụ: cập nhật trạng thái di chuyển của nhân vật bằng packet trạng thái hiện hữu.
-    public void UpdateCharacterMovementState(byte[] packetData, int stateId) => 行走状态(packetData, stateId);
+    public void UpdateCharacterMovementState(byte[] packetData, int stateId) => UpdateCharacterMovementStateCore(packetData, stateId);
 
     // Nghiệp vụ: cập nhật trạng thái di chuyển của linh thú theo mã trạng thái hiện hữu.
-    public void UpdatePetMovementState(byte[] petId, int stateId) => 行走状态人物灵兽(petId, stateId);
+    public void UpdatePetMovementState(byte[] petId, int stateId) => UpdatePetMovementStateCore(petId, stateId);
 
     // Nghiệp vụ: áp dụng hiệu ứng sử dụng thuốc hồi phục cho nhân vật.
     public void ApplyCharacterPotionEffect(int itemId) => 吃药效果(itemId);
 
     // Nghiệp vụ: gửi packet di chuyển của hệ thống nội quải theo tọa độ và khoảng cách.
-    public void SendAutoPlayMovementPacket(Players player, float x, float y, float distance) => 内挂移动包(player, x, y, distance);
+    public void SendAutoPlayMovementPacket(Players player, float x, float y, float distance) => SendAutoPlayMovementPacketCore(player, x, y, distance);
 
     // Nghiệp vụ: tự động dùng các thuốc và vật phẩm hỗ trợ trong chế độ nội quải.
-    public void ApplyAutoPlayMedicine(Players player) => 内挂吃药(player);
+    public void ApplyAutoPlayMedicine(Players player) => ApplyAutoPlayMedicineCore(player);
 
     // Nghiệp vụ: tìm vật phẩm mặt đất phù hợp để hệ thống tự động nhặt.
     public long FindAutoPickupItem(Players player) => 内挂获取自动拾取物品(player);
@@ -84801,10 +84822,10 @@ MoveCharacter(1022f, -695f, 15f, 30100);
     public void SendAutoAttackPacket(Players player) => 内挂攻击包(player);
 
     // Nghiệp vụ: đọc bản đồ nội quải theo bậc chuyển chức của nhân vật.
-    public void ReadAutoPlayMap(Players player, int jobLevel) => 内挂地图读取(player, jobLevel);
+    public void ReadAutoPlayMap(Players player, int jobLevel) => ReadAutoPlayMapCore(player, jobLevel);
 
     // Nghiệp vụ: tự động học võ công thăng thiên cho nhân vật.
-    public void LearnAdvancedMartialArts(Players player) => 内挂学习升天武功(player);
+    public void LearnAdvancedMartialArts(Players player) => LearnAdvancedMartialArtsCore(player);
 
     // Nghiệp vụ: tự động học khí công thăng thiên cho nhân vật.
     public void LearnAdvancedQiGong(Players player) => 内挂学习升天气功(player);
@@ -84984,6 +85005,49 @@ MoveCharacter(1022f, -695f, 15f, 30100);
     public void 系统倒计时(int id, int id2) => SendSystemCountdownCore(id, id2);
     // wrapper tương thích cho API điểm chiến tranh bang hội legacy.
     public void 帮战更新分数(int zfs, int kfs) => UpdateGuildWarScoreCore(zfs, kfs);
+
+    // wrapper tương thích cho API Chinese cập nhật trạng thái linh thú.
+    public void 行走状态人物灵兽(byte[] wg_id, int 状态ID) => UpdatePetMovementStateCore(wg_id, 状态ID);
+    // wrapper tương thích cho API Chinese cập nhật trạng thái nhân vật.
+    public void 行走状态(byte[] packetData, int 状态ID) => UpdateCharacterMovementStateCore(packetData, 状态ID);
+    // wrapper tương thích cho API Chinese áp dụng hiệu ứng linh thú.
+    public void 状态效果人物灵兽(byte[] wg_id, int 开关int, int sj) => ApplyPetStatusEffectCore(wg_id, 开关int, sj);
+    // wrapper tương thích cho API Chinese rời bản đồ hiện tại.
+    public void 移动离开当前地图(int tomap) => LeaveCurrentMapCore(tomap);
+    // wrapper tương thích cho API Chinese làm mới người chơi xung quanh.
+    public void 获取复查范围玩家() => RefreshNearbyPlayersCore();
+    // wrapper tương thích cho API Chinese làm mới NPC xung quanh.
+    public void 获取复查范围Npc() => RefreshNearbyNpcsCore();
+    // wrapper tương thích cho API Chinese làm mới vật phẩm mặt đất.
+    public void 获取复查范围地面物品() => RefreshNearbyGroundItemsCore();
+    // wrapper tương thích cho API Chinese xóa trạng thái trợ thủ.
+    public void 清空辅助状态() => ClearAssistStatusCore();
+    // wrapper tương thích cho API Chinese học võ công thăng thiên auto-play.
+    public void 内挂学习升天武功(Players player) => LearnAdvancedMartialArtsCore(player);
+    // wrapper tương thích cho API Chinese dùng thuốc auto-play.
+    public void 内挂吃药(Players player) => ApplyAutoPlayMedicineCore(player);
+    // wrapper tương thích cho API Chinese mặc trang bị auto-play.
+    public void 内挂穿戴装备(Players player) => EquipAutoPlayEquipmentCore(player);
+    // wrapper tương thích cho API Chinese mặc trang bị theo vị trí.
+    public void 自动穿戴装备(Players player, int 背包位置, int 装备位置, int pid) => EquipAutoPlayEquipmentCore(player, 背包位置, 装备位置, pid);
+    // wrapper tương thích cho API Chinese khôi phục năng lượng auto-play.
+    public void 内挂加气动点(Players player) => RestoreAutoPlayEnergyCore(player);
+    // wrapper tương thích cho API Chinese học khí công thăng thiên auto-play.
+    public void 内挂学习升天气功(Players player) => LearnAdvancedQiGongCore(player);
+    // wrapper tương thích cho API Chinese đọc bản đồ auto-play.
+    public void 内挂地图读取(Players player, int 几转) => ReadAutoPlayMapCore(player, 几转);
+    // wrapper tương thích cho API Chinese bán vật phẩm auto-play.
+    public void 内挂出售(Players playe) => SellAutoPlayItemsCore(playe);
+    // wrapper tương thích cho API Chinese gửi packet di chuyển auto-play.
+    public void 内挂移动包(Players player, float x, float y, float jl) => SendAutoPlayMovementPacketCore(player, x, y, jl);
+    // wrapper tương thích cho API Chinese tự động dùng thuốc.
+    public void 内挂自动吃药(Players player) => RunAutoPlayMedicineCore(player);
+    // wrapper tương thích cho API Chinese chọn mục tiêu NPC auto-attack.
+    public int 内挂自动攻击NPC目标(Players player, float float_0, float float_1) => SelectAutoAttackNpcTargetCore(player, float_0, float_1);
+    // wrapper tương thích cho API Chinese tấn công NPC trong phạm vi.
+    public bool 内挂自动攻击范围Npc(Players player, int int_75, NpcClass npcClass_0, float float_0, float float_1) => TryAutoAttackNpcCore(player, int_75, npcClass_0, float_0, float_1);
+    // wrapper tương thích cho API Chinese gửi chat auto-play.
+    public void 内挂喊话(Players player, string 内容) => SendAutoPlayChatCore(player, 内容);
 
     private void LearnSkillIf(int group, int id, bool condition = true)
     {

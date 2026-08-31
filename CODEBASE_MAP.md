@@ -201,3 +201,9 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - English public loaders now call English cores; legacy Chinese/mixed names delegate one way to the English public loaders.
 - Audited 24 methods, caller compatibility, overloads, and collision paths; no SQL, schema, packet, or event payload changed.
 - Follow-up 2026-08-31: six package/inventory aliases now call English inventory canonical methods directly; packet-facing and combat helpers remain protected.
+
+# Batch 2026-08-31: Players auto-play and movement helpers
+
+- Converted 20 Chinese implementations in `Players.cs` to English `Core` methods covering movement state, nearby refresh, auto-play equipment/medicine, map reading, NPC targeting, and auto-play chat.
+- Added 20 one-way Chinese compatibility wrappers; English facades remain the canonical internal path.
+- Preserved packet parameters, combat behavior, SQL, schema, and protocol payloads.
