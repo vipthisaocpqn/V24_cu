@@ -7580,6 +7580,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Chuẩn hóa private timer/session/server-switch backing fields trong `playerS.cs`.
 - Audit property, caller, wrapper một chiều và mapping hand-off; build GS + LoginServer `Debug|x86` pass.
 
+## Batch 2026-08-31: LoginServer GS command parser locals
+
+- Chuẩn hóa locals parser frame và dispatcher command trong `SockClient.cs`.
+- Audit length/header/offset/payload và wrapper; GS + LoginServer `Debug|x86` đều pass.
+
 ## Batch 2026-08-31: LoginServer message model backing fields
 
 - Chuẩn hóa các private backing fields của `LionRoarEntry` và `TxtClass` sang English.

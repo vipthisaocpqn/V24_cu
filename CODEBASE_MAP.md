@@ -925,3 +925,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed private `playerS` session, timer and server-switch backing fields to English.
 - Preserved public property names, Chinese wrappers, command strings and hand-off payload mapping.
+
+# Batch 2026-08-31: LoginServer GS command parser locals
+
+- Normalized frame parser and command dispatcher locals in `SockClient.cs`.
+- Preserved CC99 framing, length checks, byte offsets, command literals and payload field order.

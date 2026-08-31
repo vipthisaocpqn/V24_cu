@@ -175,37 +175,37 @@ namespace loginServer
 		// Nghiệp vụ: tách frame nhận từ GS theo length hiện hữu trước khi dispatch.
 		public byte[] ProcessReceivedFrames(byte[] packetData, int packetLength)
 		{
-			byte[] data = packetData; int length = packetLength;
+			byte[] frameData = packetData; int receivedLength = packetLength;
 			try
 			{
 				int frameOffset = 0;
-				if (204 == data[0] && 153 == data[1])
+				if (204 == frameData[0] && 153 == frameData[1])
 				{
 					byte[] lengthBytes = new byte[4];
-					Buffer.BlockCopy(data, 2, lengthBytes, 0, 4);
+					Buffer.BlockCopy(frameData, 2, lengthBytes, 0, 4);
 					int frameLength = BitConverter.ToInt32(lengthBytes, 0);
-					if (length < frameLength + 6)
+					if (receivedLength < frameLength + 6)
 					{
 						return null;
 					}
 					while (true)
 					{
 						byte[] framePayload = new byte[frameLength];
-						Buffer.BlockCopy(data, frameOffset + 6, framePayload, 0, frameLength);
+						Buffer.BlockCopy(frameData, frameOffset + 6, framePayload, 0, frameLength);
 						frameOffset += frameLength + 6;
 						DispatchReceivedCommand(framePayload, frameLength);
-						if (frameOffset >= length || data[frameOffset] != 204 || data[frameOffset + 1] != 153)
+						if (frameOffset >= receivedLength || frameData[frameOffset] != 204 || frameData[frameOffset + 1] != 153)
 						{
 							break;
 						}
-						Buffer.BlockCopy(data, frameOffset + 2, lengthBytes, 0, 4);
+						Buffer.BlockCopy(frameData, frameOffset + 2, lengthBytes, 0, 4);
 						frameLength = BitConverter.ToInt16(lengthBytes, 0);
 					}
 				}
 				else if (World.TicketRedTextEnabled == 1)
 				{
-					string @string = Encoding.Default.GetString(data);
-					Form1.WriteLine(1, "帐号验证服务器错包：" + data[0] + "      " + data[1] + "|" + @string);
+					string decodedText = Encoding.Default.GetString(frameData);
+					Form1.WriteLine(1, "帐号验证服务器错包：" + frameData[0] + "      " + frameData[1] + "|" + decodedText);
 				}
 				return null;
 			}
@@ -223,11 +223,11 @@ namespace loginServer
 		// Nghiệp vụ: phân phối command đã đọc tới handler LoginServer tương ứng.
 		public byte[] DispatchReceivedCommand(byte[] packetData, int packetLength)
 		{
-			byte[] data = packetData; int length = packetLength;
+			byte[] commandPacket = packetData; int receivedLength = packetLength;
 			int commandCode = 0;
 			try
 			{
-				string encryptedText = Encoding.Default.GetString(data);
+				string encryptedText = Encoding.Default.GetString(commandPacket);
 				string commandText = new Class21().Decrypt(encryptedText);
 				string[] array = commandText.Split('|');
 				switch (array[0])
