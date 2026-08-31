@@ -3663,6 +3663,7 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: migrated GS `StringToHexBytes` output local to `hexBytes`; parsing boundaries, byte values, packet lengths and callers unchanged, paired builds passed.
 2026-08-31: aligned GS socket receive/send locals with LoginServer; CC99 header, length, payload offset, async socket calls and routing unchanged, paired builds passed.
 2026-08-31: migrated LoginServer `IsFromGameServer` address/line locals to English roles; IP checks, server-list matching and connection validation unchanged, paired builds passed.
+2026-08-31: migrated LoginServer hand-off fallback registry lock reference to `playerRegistryLock`; collection identity, Monitor semantics and protocol behavior unchanged, paired builds passed.
 2026-08-31: migrated LoginServer invalid-frame diagnostic local to `invalidFrameText`; raw-byte logging, parser behavior and protocol surfaces unchanged, paired builds passed.
 2026-08-31: migrated GS duplicate-login callback session local to `duplicateSession`; LoginServer callback signature, command strings, kick flow and wrappers unchanged, paired builds passed.
 2026-08-31: migrated GS broadcast/global-announcement recipient locals to `connectedPlayer`; notice payload text, type IDs, wrappers and caller routing unchanged, paired builds passed.

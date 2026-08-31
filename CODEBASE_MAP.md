@@ -625,6 +625,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed address-part and line-server locals in `IsFromGameServer`.
 - Preserved loopback/private-IP checks, server-list matching and connection validation behavior; paired builds passed.
 
+# Batch 2026-08-31: LoginServer hand-off registry lock local
+
+- Renamed the generated registry lock reference to `playerRegistryLock` in the hand-off fallback path.
+- Preserved `Players`/`PlayersTemp` collection identity, Monitor enter/exit semantics and protocol behavior; paired builds passed.
+
 # Batch 2026-08-31: LoginServer invalid-frame log local
 
 - Renamed the invalid-frame diagnostic text local to `invalidFrameText`.

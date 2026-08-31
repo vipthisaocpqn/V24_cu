@@ -7289,6 +7289,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Normalize address and line-server references in connection-source validation.
 - Audit IP checks, server-list matching and connection identity behavior.
 
+## Batch 2026-08-31: LoginServer hand-off registry lock local
+
+- Normalize the hand-off fallback registry lock reference.
+- Audit collection identity, Monitor semantics, caller scope and protocol behavior.
+
 ## Batch 2026-08-31: LoginServer invalid-frame log local
 
 - Normalize invalid-frame diagnostic naming.

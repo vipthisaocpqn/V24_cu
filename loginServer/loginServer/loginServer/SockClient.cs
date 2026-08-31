@@ -591,10 +591,10 @@ namespace loginServer
 							newPlayer.UserName = "NULL";
 							newPlayer.PlayerIp = array[5];
 							bool lockTaken = false;
-							Dictionary<string, playerS> obj = new Dictionary<string, playerS>();
+							Dictionary<string, playerS> playerRegistryLock = new Dictionary<string, playerS>();
 							try
 							{
-								Monitor.Enter(obj = World.Players, ref lockTaken);
+								Monitor.Enter(playerRegistryLock = World.Players, ref lockTaken);
 								if (World.QueryPlayer(array[1]) == null)
 								{
 									World.Players.Add(array[1], newPlayer);
@@ -604,13 +604,13 @@ namespace loginServer
 							{
 								if (lockTaken)
 								{
-									Monitor.Exit(obj);
+									Monitor.Exit(playerRegistryLock);
 								}
 							}
 							bool lockTaken2 = false;
 							try
 							{
-								Monitor.Enter(obj = World.PlayersTemp, ref lockTaken2);
+								Monitor.Enter(playerRegistryLock = World.PlayersTemp, ref lockTaken2);
 								if (World.QueryAccountPlayer(array[1]) == null)
 								{
 								World.PlayersTemp.Add(array[1], newPlayer);
@@ -620,7 +620,7 @@ namespace loginServer
 							{
 								if (lockTaken2)
 								{
-									Monitor.Exit(obj);
+									Monitor.Exit(playerRegistryLock);
 								}
 							}
 							return null;
