@@ -6906,3 +6906,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Retained all Chinese property names as explicitly marked `wrapper tương thích` with one-way delegation; no backing field, byte layout, packet, SQL/schema, Lua or reflection surface changed.
 - LoginServer was checked and has no corresponding composition-item contract; no artificial LS change was made.
 - Verification: full delegation/collision/protected-surface audit passed and both `Debug|x86` projects built successfully.
+
+## Follow-up 2026-08-31: personal-mail wrapper documentation
+
+- Documented all six Chinese personal-mail properties as one-way `wrapper tương thích` accessors over English canonical properties.
+- Preserved existing mail data types and DB/packet behavior; paired GS/LS builds passed.

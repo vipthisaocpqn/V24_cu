@@ -29,6 +29,7 @@ public class LoaiThuCaNhan
 	// Nghiệp vụ: đánh dấu thư được gửi bởi NPC.
 	public int IsNpc { get => _isNpc; set => _isNpc = value; }
 
+	// wrapper tương thích cho API legacy đọc/ghi ID thư.
 	public int 传书ID
 	{
 		get
@@ -41,6 +42,7 @@ public class LoaiThuCaNhan
 		}
 	}
 
+	// wrapper tương thích cho API legacy đọc/ghi người gửi thư.
 	public string 传书发送人
 	{
 		get
@@ -53,6 +55,7 @@ public class LoaiThuCaNhan
 		}
 	}
 
+	// wrapper tương thích cho API legacy đọc/ghi nội dung thư.
 	public string 传书内容
 	{
 		get
@@ -65,6 +68,7 @@ public class LoaiThuCaNhan
 		}
 	}
 
+	// wrapper tương thích cho API legacy đọc/ghi thời điểm thư.
 	public DateTime 传书时间
 	{
 		get
@@ -77,6 +81,7 @@ public class LoaiThuCaNhan
 		}
 	}
 
+	// wrapper tương thích cho API legacy đọc/ghi trạng thái đã đọc.
 	public int 是否已读
 	{
 		get
@@ -89,6 +94,7 @@ public class LoaiThuCaNhan
 		}
 	}
 
+	// wrapper tương thích cho API legacy đọc/ghi cờ thư NPC.
 	public int 是否NPC
 	{
 		get
