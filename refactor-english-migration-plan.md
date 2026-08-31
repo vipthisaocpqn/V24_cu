@@ -7038,3 +7038,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Promote four `LoaiVatPham` attribute slots to English canonical aliases; defer `HPHCreateItem` readers until their legacy surface is explicitly mapped.
 - Audit type binding before caller replacement; preserve all Chinese wrappers and protected serialization surfaces.
+
+## Batch 2026-08-31: HcItimes attribute calculation callers
+
+- Canonicalize the internal attribute-string calculation callers after confirming `HcItimesClass` and `Itimesx` types.
+- Verify output-equivalent expressions and preserve all serialization offsets and legacy accessors.
