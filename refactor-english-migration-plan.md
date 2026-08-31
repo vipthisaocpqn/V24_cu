@@ -7329,6 +7329,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Normalize private connection-state backing fields.
 - Audit public property bridges, server identity and lifecycle semantics.
 
+## Batch 2026-08-31: LoginServer PVP callback locals
+
+- Normalize PVP fields, score lookup and ranking entry names.
+- Audit ordering, 20-entry limit, parsing and outgoing command behavior.
+
 ## Batch 2026-08-31: LoginServer command context local
 
 - Normalize decrypted command context naming in dispatch.

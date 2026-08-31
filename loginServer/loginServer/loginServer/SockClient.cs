@@ -246,13 +246,13 @@ namespace loginServer
 					{
 						try
 						{
-							string[] array8 = array[l].Split(';');
-							int pvpScore = 0;
-							if (World.PVPList.TryGetValue(array8[0], out pvpScore))
+							string[] pvpFields = array[l].Split(';');
+							int existingScore = 0;
+							if (World.PVPList.TryGetValue(pvpFields[0], out existingScore))
 							{
-								World.PVPList.Remove(array8[0]);
+								World.PVPList.Remove(pvpFields[0]);
 							}
-							World.PVPList.Add(array8[0], int.Parse(array8[1]));
+							World.PVPList.Add(pvpFields[0], int.Parse(pvpFields[1]));
 						}
 						catch
 						{
@@ -264,11 +264,11 @@ namespace loginServer
 					}
 					int pvpEntryCount = 0;
 					string pvpEntries = string.Empty;
-					foreach (KeyValuePair<string, int> item in World.PVPList.OrderByDescending((KeyValuePair<string, int> pair) => pair.Value))
+					foreach (KeyValuePair<string, int> rankingEntry in World.PVPList.OrderByDescending((KeyValuePair<string, int> pair) => pair.Value))
 					{
 						if (pvpEntryCount < 20)
 						{
-							pvpEntries = pvpEntries + "|" + item.Key;
+							pvpEntries = pvpEntries + "|" + rankingEntry.Key;
 							pvpEntryCount++;
 							continue;
 						}
