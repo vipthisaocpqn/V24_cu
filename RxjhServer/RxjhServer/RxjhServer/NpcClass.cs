@@ -2460,35 +2460,35 @@ public class NpcClass : IDisposable
 				case 15491:
 				{
 					int num7 = (int)(num * (double)World.DiemNhanDuocKhiTieuDietQuaiLonTrongTLC);
-					value.玩家杀怪分数 += num7;
+					value.MonsterKillScore += num7;
 					World.势力战邪分数 += num7;
 					return;
 				}
 				case 15492:
 				{
 					int num4 = (int)(num * (double)World.DiemNhanDuocKhiTieuDietQuaiNhoTrongTLC);
-					value.玩家杀怪分数 += num4;
+					value.MonsterKillScore += num4;
 					World.势力战邪分数 += num4;
 					return;
 				}
 				case 15493:
 				{
 					int num9 = (int)(num * (double)World.DiemNhanDuocKhiTieuDietQuaiLonTrongTLC);
-					value.玩家杀怪分数 += num9;
+					value.MonsterKillScore += num9;
 					World.势力战正分数 += num9;
 					return;
 				}
 				case 15494:
 				{
 					int num8 = (int)(num * (double)World.DiemNhanDuocKhiTieuDietQuaiNhoTrongTLC);
-					value.玩家杀怪分数 += num8;
+					value.MonsterKillScore += num8;
 					World.势力战正分数 += num8;
 					return;
 				}
 				case 15450:
 				{
 					int num6 = (int)(num * (double)World.DiemNhanDuocKhiTieuDietQuaiLonTrongTLC);
-					value.玩家杀怪分数 += num6;
+					value.MonsterKillScore += num6;
 					World.势力战邪分数 += num6;
 					if (World.势力战类型 == 1)
 					{
@@ -2500,14 +2500,14 @@ public class NpcClass : IDisposable
 				case 15451:
 				{
 					int num5 = (int)(num * (double)World.DiemNhanDuocKhiTieuDietQuaiNhoTrongTLC);
-					value.玩家杀怪分数 += num5;
+					value.MonsterKillScore += num5;
 					World.势力战邪分数 += num5;
 					return;
 				}
 				case 15452:
 				{
 					int num3 = (int)(num * (double)World.DiemNhanDuocKhiTieuDietQuaiLonTrongTLC);
-					value.玩家杀怪分数 += num3;
+					value.MonsterKillScore += num3;
 					World.势力战正分数 += num3;
 					if (World.势力战类型 == 1)
 					{
@@ -2519,7 +2519,7 @@ public class NpcClass : IDisposable
 				case 15453:
 				{
 					int num2 = (int)(num * (double)World.DiemNhanDuocKhiTieuDietQuaiNhoTrongTLC);
-					value.玩家杀怪分数 += num2;
+					value.MonsterKillScore += num2;
 					World.势力战正分数 += num2;
 					return;
 				}

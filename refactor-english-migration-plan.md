@@ -7013,3 +7013,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Canonicalized two `LoaiVoCong` state properties and migrated their internal callers.
 - Preserved skill values, byte serialization, wrappers and protected surfaces; paired GS/LS builds passed.
+
+## Batch 2026-08-31: GS event ranking caller migration
+
+- Migrated traced faction/PvP/event score calculations to `MonsterKillScore` and `PlayerKillScore`.
+- Preserved ranking values, packet/SQL surfaces and Chinese wrappers; paired GS/LS builds passed.

@@ -372,11 +372,11 @@ public class EventClass : IDisposable
 					if (dataTable != null)
 					{
 						int num = (int)dataTable.Rows[0]["FLD_xY"];
-						xxjhClass.UpdateFactionPowerHonor(value2.UserName, value2.TenBangHoi, value2.Player_Zx, value2.Player_Level, value2.Player_Job, value2.Player_Job_leve, num + value.玩家杀怪分数 + value.玩家杀人分数, value2.ID_KhuVucNhanVat);
+						xxjhClass.UpdateFactionPowerHonor(value2.UserName, value2.TenBangHoi, value2.Player_Zx, value2.Player_Level, value2.Player_Job, value2.Player_Job_leve, num + value.MonsterKillScore + value.PlayerKillScore, value2.ID_KhuVucNhanVat);
 					}
 					else
 					{
-						xxjhClass.CreateFactionPowerHonor(value2.UserName, value2.TenBangHoi, value2.Player_Zx, value2.Player_Level, value2.Player_Job, value2.Player_Job_leve, value.玩家杀怪分数 + value.玩家杀人分数, value2.ID_KhuVucNhanVat);
+						xxjhClass.CreateFactionPowerHonor(value2.UserName, value2.TenBangHoi, value2.Player_Zx, value2.Player_Level, value2.Player_Job, value2.Player_Job_leve, value.MonsterKillScore + value.PlayerKillScore, value2.ID_KhuVucNhanVat);
 					}
 					value2.SendSystemMessage("恭喜你获得100点势力荣誉点请再接再厉！", 50, "");
 						value2.GrantEventReward(7);
@@ -387,11 +387,11 @@ public class EventClass : IDisposable
 					if (dataTable2 != null)
 					{
 						int num2 = (int)dataTable2.Rows[0]["FLD_xY"];
-						xxjhClass.UpdateFactionPowerHonor(value2.UserName, value2.TenBangHoi, value2.Player_Zx, value2.Player_Level, value2.Player_Job, value2.Player_Job_leve, num2 + value.玩家杀怪分数 + value.玩家杀人分数, value2.ID_KhuVucNhanVat);
+						xxjhClass.UpdateFactionPowerHonor(value2.UserName, value2.TenBangHoi, value2.Player_Zx, value2.Player_Level, value2.Player_Job, value2.Player_Job_leve, num2 + value.MonsterKillScore + value.PlayerKillScore, value2.ID_KhuVucNhanVat);
 					}
 					else
 					{
-						xxjhClass.CreateFactionPowerHonor(value2.UserName, value2.TenBangHoi, value2.Player_Zx, value2.Player_Level, value2.Player_Job, value2.Player_Job_leve, value.玩家杀怪分数 + value.玩家杀人分数, value2.ID_KhuVucNhanVat);
+						xxjhClass.CreateFactionPowerHonor(value2.UserName, value2.TenBangHoi, value2.Player_Zx, value2.Player_Level, value2.Player_Job, value2.Player_Job_leve, value.MonsterKillScore + value.PlayerKillScore, value2.ID_KhuVucNhanVat);
 					}
 						value2.GrantEventReward(8);
 					value2.SendSystemMessage("恭喜你获得50点势力荣誉点请再接再厉！");
@@ -525,7 +525,7 @@ public class EventClass : IDisposable
 		{
 			foreach (Players value2 in World.allConnectedChars.Values)
 			{
-				if (value2.NhanVatToaDo_BanDo == 801 && World.EventTop.TryGetValue(value2.UserName, out var value) && value.玩家杀人分数 + value.玩家杀怪分数 < minimumScore)
+				if (value2.NhanVatToaDo_BanDo == 801 && World.EventTop.TryGetValue(value2.UserName, out var value) && value.PlayerKillScore + value.MonsterKillScore < minimumScore)
 				{
 					if (value2.HP_NhanVat <= 0 || value2.PlayerDeath)
 					{

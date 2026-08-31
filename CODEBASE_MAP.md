@@ -348,3 +348,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Added English canonical `SkillLevel` and `SkillIdBytes` to `LoaiVoCong` with Vietnamese business comments.
 - Chinese properties remain one-way `wrapper tương thích`; two internal skill initialization callers use English APIs.
 - Skill byte serialization and state behavior unchanged; paired builds passed.
+
+# Batch 2026-08-31: GS event ranking caller migration
+
+- Migrated traced event scoring callers in `EventClass` and `NpcClass` to English canonical score properties.
+- Preserved packet/SQL surfaces and compatibility wrappers; paired builds passed.
