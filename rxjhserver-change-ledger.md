@@ -3681,3 +3681,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: renamed LoginServer private `SevConn`/`ServerInfo` fields to `connectionSession`/`serverInfo`; public bridges, native identity, queueing and disposal behavior unchanged, paired builds passed.
 2026-08-31: migrated LoginServer private `InList` lookup locals to `nativeConnectionId` and `registeredClient`; registry identity, callers and socket compatibility unchanged, paired builds passed.
 2026-08-31: normalized LoginServer private connection backing fields to `isDisposed`, `serverId`, `maxOnlinePlayers`, `isRunning`; public properties, wrappers, identity and lifecycle unchanged, paired builds passed.
+2026-08-31: migrated LoginServer dispatch decrypted command context from `text` to `commandText`; field array, commands, status codes, callback mapping and compatibility unchanged, paired builds passed.

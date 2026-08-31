@@ -664,3 +664,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Normalized private backing fields to `isDisposed`, `serverId`, `maxOnlinePlayers` and `isRunning`.
 - Preserved public properties, wrappers, server identity and lifecycle semantics; paired builds passed.
+
+# Batch 2026-08-31: LoginServer command context local
+
+- Renamed decrypted command context `text` to `commandText` across dispatch logs and callbacks.
+- Preserved field array, command literals, status codes, callback mapping and compatibility behavior; paired builds passed.

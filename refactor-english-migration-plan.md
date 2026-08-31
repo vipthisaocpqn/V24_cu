@@ -7328,3 +7328,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize private connection-state backing fields.
 - Audit public property bridges, server identity and lifecycle semantics.
+
+## Batch 2026-08-31: LoginServer command context local
+
+- Normalize decrypted command context naming in dispatch.
+- Audit field array, command literals, status codes and callback mapping.

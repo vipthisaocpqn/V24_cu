@@ -228,8 +228,8 @@ namespace loginServer
 			try
 			{
 				string @string = Encoding.Default.GetString(data);
-				string text = new Class21().Decrypt(@string);
-				string[] array = text.Split('|');
+				string commandText = new Class21().Decrypt(@string);
+				string[] array = commandText.Split('|');
 				switch (array[0])
 				{
 				case "KILLID":
@@ -506,11 +506,11 @@ namespace loginServer
 						{
 							SendText("踢出玩家失败   ID：   " + array[1] + "   不在线");
 						}
-						Form1.WriteLine(3, "帐号验证收到：" + text);
+						Form1.WriteLine(3, "帐号验证收到：" + commandText);
 					}
 					catch
 					{
-						Form1.WriteLine(3, "踢出玩家用户   出错：" + text);
+						Form1.WriteLine(3, "踢出玩家用户   出错：" + commandText);
 					}
 					break;
 				case "踢出玩家ID":
@@ -525,11 +525,11 @@ namespace loginServer
 						{
 							SendText("踢出玩家失败   ID：   " + array[1]);
 						}
-						Form1.WriteLine(3, "帐号验证收到：" + text);
+						Form1.WriteLine(3, "帐号验证收到：" + commandText);
 					}
 					catch
 					{
-						Form1.WriteLine(3, "踢出玩家ID   出错：" + text);
+						Form1.WriteLine(3, "踢出玩家ID   出错：" + commandText);
 					}
 					break;
 				case "用户换线通知":
@@ -708,20 +708,20 @@ namespace loginServer
 						}
 						World.Connect.Enqueue(connectionSession);
 					}
-					Form1.WriteLine(3, "帐号验证收到：" + text);
+					Form1.WriteLine(3, "帐号验证收到：" + commandText);
 					break;
 				case "用户登出":
 					num = 23;
-					HandleUserLogout(array[1], text);
+					HandleUserLogout(array[1], commandText);
 					break;
 				case "更新服务器配置":
 					num = 24;
 					MaxOnlinePlayers = int.Parse(array[2]);
-					Form1.WriteLine(3, "帐号验证收到：" + text);
+					Form1.WriteLine(3, "帐号验证收到：" + commandText);
 					break;
 				case "服务器连接登陆":
 					num = 25;
-					HandleServerConnectionLogin(array[1], array[2], text);
+					HandleServerConnectionLogin(array[1], array[2], commandText);
 					break;
 				case "狮子吼":
 					num = 30;
