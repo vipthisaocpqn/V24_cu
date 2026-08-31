@@ -619,3 +619,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Aligned GS socket callback locals with LoginServer: `receivedLength`, `messageBytes`, `framedPacket`.
 - Preserved CC99 header, length field, payload offset, async socket calls and callback routing; paired builds passed.
+
+# Batch 2026-08-31: LoginServer connection-source locals
+
+- Renamed address-part and line-server locals in `IsFromGameServer`.
+- Preserved loopback/private-IP checks, server-list matching and connection validation behavior; paired builds passed.

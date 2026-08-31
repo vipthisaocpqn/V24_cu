@@ -7283,3 +7283,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Align receive length, message bytes and framed packet names with LoginServer.
 - Audit CC99 framing, async socket calls, length and payload offset.
+
+## Batch 2026-08-31: LoginServer connection-source locals
+
+- Normalize address and line-server references in connection-source validation.
+- Audit IP checks, server-list matching and connection identity behavior.

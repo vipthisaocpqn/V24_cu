@@ -149,16 +149,16 @@ namespace loginServer
 		{
 			try
 			{
-				string[] array = ipAddress.Split(':');
-				if (RxjhClass.IsEquals(array[0], "127.0.0.1") || array[0].Contains("192.168."))
+				string[] addressParts = ipAddress.Split(':');
+				if (RxjhClass.IsEquals(addressParts[0], "127.0.0.1") || addressParts[0].Contains("192.168."))
 				{
 					return true;
 				}
 				foreach (ServerClass server in World.ServerList)
 				{
-					foreach (ServerXlClass server2 in server.ServerList)
+					foreach (ServerXlClass lineServer in server.ServerList)
 					{
-						if (RxjhClass.IsEquals(server2.SERVER_IP, array[0]))
+						if (RxjhClass.IsEquals(lineServer.SERVER_IP, addressParts[0]))
 						{
 							return true;
 						}
