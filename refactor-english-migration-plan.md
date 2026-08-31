@@ -7413,3 +7413,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Complete private connection-state normalization after cross-checking GS `NetState`.
 - Leave GS public/protocol-facing fields protected; audit callers, compatibility bridge and build evidence.
+
+## Batch 2026-08-31: GS NetState world lookup helper
+
+- Normalize the private world-registration lookup helper parameters.
+- Audit dictionary keying, callers, public compatibility members and cross-server surfaces.

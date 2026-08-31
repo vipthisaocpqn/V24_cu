@@ -249,10 +249,11 @@ public class NetState : IDisposable
 	}
 
 	// Nghiệp vụ: kiểm tra mã kết nối đã nằm trong danh sách quản lý hay chưa.
-	private bool InList(int key)
+	// Nghiệp vụ: kiểm tra world đã có trạng thái mạng đăng ký hay chưa.
+	private bool InList(int worldId)
 	{
-		NetState value;
-		return World.list.TryGetValue(key, out value);
+		NetState registeredState;
+		return World.list.TryGetValue(worldId, out registeredState);
 	}
 
 	// Nghiệp vụ: tự động đóng kết nối client khi quá thời gian xác thực phiên bản.

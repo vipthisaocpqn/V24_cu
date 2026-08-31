@@ -749,3 +749,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Canonicalized connection state fields to English while retaining the direct `Ljtime` compatibility bridge used by `Listener.cs`.
 - GS comparison confirmed its protocol-facing fields remain protected; no cross-server contract was changed.
+
+# Batch 2026-08-31: GS NetState world lookup helper
+
+- Renamed private lookup parameters from `key`/`value` to `worldId`/`registeredState`.
+- Preserved world dictionary keying and all GS/LoginServer protocol-facing members.
