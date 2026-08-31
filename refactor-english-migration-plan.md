@@ -7464,6 +7464,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Normalize input packet and copy-index locals in the normal/fallback send paths.
 - Audit framing formulas, offsets, markers, callers and native send behavior.
 
+## Batch 2026-08-31: GS disconnect collection locals
+
+- Normalize dictionary temporary names in offline and socket logout flows.
+- Audit world keys, remove operations, cleanup ordering and LoginServer interoperability.
+
 ## Batch 2026-08-31: GS packet API parameter alignment
 
 - Normalize packet API parameter names across multi/single send paths.

@@ -800,6 +800,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed `NetState.Send` input buffer/index locals to `inputPacket`, `copyIndex` and `fallbackIndex`.
 - Preserved normal/fallback framing formulas, offsets, marker values and native send behavior.
 
+# Batch 2026-08-31: GS disconnect collection locals
+
+- Renamed dictionary temporary variables in offline/socket logout flows to `connectedCharacter` and `registeredState`.
+- Preserved world keys, remove operations, cleanup ordering and LoginServer logout interoperability.
+
 # Batch 2026-08-31: GS packet API parameter alignment
 
 - Aligned packet API parameters to `packetTemplate`, `packetBytes`, `payloadLength` and `encryptionMode` across send paths.

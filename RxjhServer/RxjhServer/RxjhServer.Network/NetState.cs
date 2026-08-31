@@ -662,16 +662,16 @@ public class NetState : IDisposable
 				disposeStep = 12;
 			}
 			disposeStep = 13;
-			if (World.allConnectedChars.TryGetValue(CInfo.WorldId, out var value))
+			if (World.allConnectedChars.TryGetValue(CInfo.WorldId, out var connectedCharacter))
 			{
 				disposeStep = 14;
-				World.allConnectedChars.TryRemove(CInfo.WorldId, out value);
+				World.allConnectedChars.TryRemove(CInfo.WorldId, out connectedCharacter);
 				disposeStep = 15;
 			}
 			Player = null;
 			disposeStep = 16;
 			disposeStep = 17;
-			if (World.list.TryGetValue(CInfo.WorldId, out var value2))
+			if (World.list.TryGetValue(CInfo.WorldId, out var registeredState))
 			{
 				disposeStep = 18;
 				World.list[CInfo.WorldId] = null;
@@ -679,7 +679,7 @@ public class NetState : IDisposable
 			disposeStep = 19;
 			RemoveWorldRegistration();
 			disposeStep = 20;
-			value2 = null;
+			registeredState = null;
 			Form1.WriteLine(3, "退出挂机连接ID[" + connectionNumber + "]人物全服ID[" + worldId + "] IP地址[" + connectionText + "] ExceStep:" + disposeStep);
 		}
 		catch (Exception ex)
@@ -706,7 +706,7 @@ public class NetState : IDisposable
 		try
 		{
 			int disconnectStep = 1;
-			if (!World.list.TryGetValue(CInfo.WorldId, out var value))
+			if (!World.list.TryGetValue(CInfo.WorldId, out var registeredState))
 			{
 				return;
 			}
@@ -758,10 +758,10 @@ public class NetState : IDisposable
 				disconnectStep = 13;
 			}
 			disconnectStep = 14;
-			if (World.allConnectedChars.TryGetValue(CInfo.WorldId, out var value2))
+			if (World.allConnectedChars.TryGetValue(CInfo.WorldId, out var connectedCharacter))
 			{
 				disconnectStep = 15;
-				World.allConnectedChars.TryRemove(CInfo.WorldId, out value2);
+				World.allConnectedChars.TryRemove(CInfo.WorldId, out connectedCharacter);
 				disconnectStep = 16;
 			}
 			disconnectStep = 17;
@@ -769,7 +769,7 @@ public class NetState : IDisposable
 			World.list[CInfo.WorldId] = null;
 			RemoveWorldRegistration();
 			disconnectStep = 18;
-			value = null;
+			registeredState = null;
 			disconnectStep = 19;
 			Form1.WriteLine(3, "退出 连接ID[" + connectionNumber + "]人物全服ID[" + worldId + "] IP地址[" + connectionText + "] ExceStep:" + disconnectStep);
 		}
