@@ -4055,6 +4055,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 2026-08-31: renamed 20+ local player references in LoginServer switch/reconnect and hand-off fallback branches; compiler, scope and protected protocol audits passed, paired GS/LS Debug|x86 builds passed.
 2026-08-31: renamed 20+ LoginServer local references in login, line-switch and StartTV branches; command/index/payload and GS mapping preserved, paired GS/LS Debug|x86 builds passed.
 2026-08-31: translated the LoginServer UI and the main GS/tool UI batch to Vietnamese; preserved Chinese identifiers, logs, SQL/schema, protocol and Lua surfaces. Both canonical Debug builds passed; the replacement audit was corrected to operate only on quoted `.Text` values after detecting and reverting an unsafe first script attempt.
+2026-08-31: completed a second literal-only UI sweep across remaining GS tools and dialogs; translated additional GM, item, NPC, network, movement and event UI text while excluding SQL/data/protocol expressions. Canonical builds remained green.
 
 - Đối chiếu 22 entry point Chinese trong `Player`, `playerS` và `ATPlayerHandler`.
 - Xác nhận toàn bộ là wrapper/delegate tương thích gọi vào implementation English; không còn implementation Chinese độc lập trong phạm vi này.

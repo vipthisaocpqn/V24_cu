@@ -8127,3 +8127,4 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Translated visible Vietnamese UI labels in LoginServer and GS administration/tool forms, including account administration, IP lists, announcements, item tools, CDK, parties, rename and merge tools.
 - Changed only quoted UI text assignments; Chinese identifiers, compatibility APIs, logs, SQL/schema names, protocol commands, packet payload/opcodes and Lua exports were not changed.
 - Build verification: LoginServer and GS `Debug|AnyCPU` succeeded at the canonical `bin\Debug\net461` outputs. The translation pass uses value-only replacements and an explicit `R/r -> x` audit.
+- Follow-up UI sweep: translated additional literal UI and dialog strings across GM, item, NPC, network, movement, event, CDK and LoginServer tool forms; data and protocol expressions were excluded.
