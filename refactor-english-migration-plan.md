@@ -7023,3 +7023,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Migrated traced faction/PvP/event score calculations to `MonsterKillScore` and `PlayerKillScore`.
 - Preserved ranking values, packet/SQL surfaces and Chinese wrappers; paired GS/LS builds passed.
+
+## Batch 2026-08-31: GS counter-skill caller migration
+
+- Migrated safe counter-skill calculation and state callers to English canonical properties.
+- Kept packet serialization and unrelated legacy types unchanged; paired builds passed.

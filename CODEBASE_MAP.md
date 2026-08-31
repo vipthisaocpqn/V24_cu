@@ -358,3 +358,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Migrated traced event scoring callers in `EventClass` and `NpcClass` to English canonical score properties.
 - Preserved packet/SQL surfaces and compatibility wrappers; paired builds passed.
+
+# Batch 2026-08-31: GS counter-skill caller migration
+
+- Migrated traced `CounterSkillRecipe` state callers to `CounterSkillId` and `CounterSkillAmount`.
+- Preserved packet writers and the separate legacy `反制气功总类` type; paired GS/LS builds passed.

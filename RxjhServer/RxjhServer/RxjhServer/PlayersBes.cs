@@ -8963,11 +8963,11 @@ public class PlayersBes : 气功属性
 				}
 				foreach (LoaiKhiCongPhanChe value2 in KhiCongPhanChe.Values)
 				{
-					if (value2.反制气功量 > 0)
+					if (value2.CounterSkillAmount > 0)
 					{
-						double num13 = value2.反制气功量;
-						double num14 = GetCounterQiGongBonus(value2.反制气功ID);
-						switch (value2.反制气功ID)
+						double num13 = value2.CounterSkillAmount;
+						double num14 = GetCounterQiGongBonus(value2.CounterSkillId);
+						switch (value2.CounterSkillId)
 						{
 						case 2001:
 							base.反剑攻_无坚不摧 = num13 * num14;
@@ -9352,10 +9352,10 @@ public class PlayersBes : 气功属性
 							}
 							Buffer.BlockCopy(array, num7 * 4, array2, 0, 4);
 							LoaiKhiCongPhanChe 反制气功类2 = new LoaiKhiCongPhanChe(array2);
-							if (World.反制气功List.TryGetValue(反制气功类2.反制气功ID, out var _) && !GetFZQG(反制气功类2.反制气功ID))
+							if (World.反制气功List.TryGetValue(反制气功类2.CounterSkillId, out var _) && !GetFZQG(反制气功类2.CounterSkillId))
 							{
-								KhiCongPhanChe.Add(反制气功类2.反制气功ID, 反制气功类2);
-								num6 += 反制气功类2.反制气功量;
+								KhiCongPhanChe.Add(反制气功类2.CounterSkillId, 反制气功类2);
+								num6 += 反制气功类2.CounterSkillAmount;
 							}
 							continue;
 						}
