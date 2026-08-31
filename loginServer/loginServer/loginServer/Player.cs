@@ -408,9 +408,9 @@ namespace loginServer
 		// Nghiệp vụ: kiểm tra phiên bản client trước khi cho phép đăng nhập.
 		public void HandleVersionVerification(byte[] packetData, int packetLength)
 		{
-			byte[] data = packetData; int length = packetLength;
-			byte[] array = Converter.hexStringToByte("0B8128004C4F47494E5F5345525645525F3030000159424F6E6C696E652D2D31323535363334313137005546");
-			Client.Send(array, array.Length);
+			byte[] versionPacketData = packetData; int versionPacketLength = packetLength;
+			byte[] versionResponsePacket = Converter.hexStringToByte("0B8128004C4F47494E5F5345525645525F3030000159424F6E6C696E652D2D31323535363334313137005546");
+			Client.Send(versionResponsePacket, versionResponsePacket.Length);
 		}
 
 		// Nghiệp vụ: xử lý lựa chọn server hoặc line của người chơi.

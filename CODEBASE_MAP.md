@@ -505,6 +505,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed local selection buffers, server identifiers, status messages and selected-player references in `HandleServerSelection` to English business names.
 - Preserved selection opcode/offsets/lengths, error messages, hand-off properties and Chinese compatibility entry point; paired builds passed.
 
+# Follow-up 2026-08-31: LoginServer version-entry locals
+
+- Renamed unused input locals and the fixed version response buffer in `HandleVersionVerification` to English role names.
+- Preserved the response hex payload and client send behavior exactly; paired builds passed.
+
 # Batch 2026-08-31: LoginServer registry lookup/disconnect locals
 
 - Renamed local player/session and server registry variables in `World.cs` lookup, kick, online-count and disconnect flows to English business names.
