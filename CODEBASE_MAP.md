@@ -210,3 +210,4 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - 2026-08-31: `Players.cs` movement/mentor extension converted 10 implementations to English core and added 10 one-way Chinese wrappers; packet/SQL/schema preserved.
 - 2026-08-31: `Players.cs` auto-play packet/event extension moved seven implementations to English core with seven one-way Chinese wrappers; packet signatures and payloads unchanged.
 - 2026-08-31: Players English facades for auto-play/nearby/mentor now call existing English cores directly; Chinese wrappers remain compatibility-only.
+- 2026-08-31: `组队Class.cs` party helpers now expose English core methods with seven one-way Chinese compatibility wrappers; party state and data behavior unchanged.

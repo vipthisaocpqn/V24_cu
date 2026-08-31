@@ -6879,3 +6879,4 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - `Players.cs` movement/mentor extension: 10 English core implementations plus 10 Chinese compatibility wrappers, paired build passed.
 - Auto-play extension completed: pickup/attack packet, movement speed, command movement, death movement, siege timer, and event reward now use English core with Chinese compatibility wrappers.
 - Cleanup tiếp theo: nối 10 English facade Players trực tiếp vào English core, không thay đổi contract.
+- Party batch started: seven `组队Class` implementations moved to English core with preserved Chinese compatibility wrappers; expand with matching event helpers before batch close.

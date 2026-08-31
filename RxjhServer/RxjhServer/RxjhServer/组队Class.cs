@@ -304,7 +304,8 @@ public class 组队Class : IDisposable
 		}
 	}
 
-	public void 委任队长(Players 本人, Players 队长类)
+	// Nghiệp vụ: chuyển quyền trưởng party và đồng bộ thành viên.
+	public void TransferPartyLeaderCore(Players 本人, Players 队长类)
 	{
 		try
 		{
@@ -322,7 +323,8 @@ public class 组队Class : IDisposable
 		}
 	}
 
-	public void 加入队员提示(Players 队员)
+	// Nghiệp vụ: gửi thông báo và cập nhật hiệu ứng khi thêm thành viên party.
+	public void AddPartyMemberPromptCore(Players 队员)
 	{
 		try
 		{
@@ -365,7 +367,8 @@ public class 组队Class : IDisposable
 		}
 	}
 
-	public void 计算方天灵盾组队加成()
+	// Nghiệp vụ: tính bonus party từ kỹ năng Phương Thiên Linh Thuẫn.
+	public void CalculateFangtianPartyBonusCore()
 	{
 		foreach (Players value in 组队列表.Values)
 		{
@@ -401,7 +404,8 @@ public class 组队Class : IDisposable
 		}
 	}
 
-	public void 计算太极神丹组队加成()
+	// Nghiệp vụ: tính bonus party từ Thái Cực Thần Đan.
+	public void CalculateTaijiPartyBonusCore()
 	{
 		foreach (Players value in 组队列表.Values)
 		{
@@ -437,7 +441,8 @@ public class 组队Class : IDisposable
 		}
 	}
 
-	public void 计算囧组队加成()
+	// Nghiệp vụ: tính bonus party từ hiệu ứng đặc biệt của nhóm.
+	public void CalculateSpecialPartyBonusCore()
 	{
 		foreach (Players value in 组队列表.Values)
 		{
@@ -473,7 +478,8 @@ public class 组队Class : IDisposable
 		}
 	}
 
-	public void 退出(Players 队员, int 退出ID)
+	// Nghiệp vụ: xử lý thành viên rời party và dọn trạng thái liên quan.
+	public void RemovePartyMemberCore(Players 队员, int 退出ID)
 	{
 		try
 		{
@@ -559,7 +565,8 @@ public class 组队Class : IDisposable
 		}
 	}
 
-	public Players 得到对应队员(int key)
+	// Nghiệp vụ: tra cứu thành viên party theo khóa định danh.
+	public Players GetPartyMemberCore(int key)
 	{
 		try
 		{
@@ -581,11 +588,26 @@ public class 组队Class : IDisposable
 	}
 
 	// Nghiệp vụ: xử lý thông báo và cập nhật hiệu ứng khi thêm thành viên vào party.
-	public void AddPartyMemberPrompt(Players member) => 加入队员提示(member);
+	public void AddPartyMemberPrompt(Players member) => AddPartyMemberPromptCore(member);
 
 	// Nghiệp vụ: dọn hiệu ứng và trạng thái khi thành viên rời party.
-	public void RemovePartyMember(Players member, int leaveId) => 退出(member, leaveId);
+	public void RemovePartyMember(Players member, int leaveId) => RemovePartyMemberCore(member, leaveId);
 
 	// Nghiệp vụ: chuyển quyền trưởng party và đồng bộ hiển thị thành viên.
-	public void TransferPartyLeader(Players member, Players newLeader) => 委任队长(member, newLeader);
+	public void TransferPartyLeader(Players member, Players newLeader) => TransferPartyLeaderCore(member, newLeader);
+
+	// wrapper tương thích cho API Chinese chuyển quyền trưởng party.
+	public void 委任队长(Players 本人, Players 队长类) => TransferPartyLeaderCore(本人, 队长类);
+	// wrapper tương thích cho API Chinese thêm thành viên party.
+	public void 加入队员提示(Players 队员) => AddPartyMemberPromptCore(队员);
+	// wrapper tương thích cho API Chinese tính bonus Phương Thiên.
+	public void 计算方天灵盾组队加成() => CalculateFangtianPartyBonusCore();
+	// wrapper tương thích cho API Chinese tính bonus Thái Cực.
+	public void 计算太极神丹组队加成() => CalculateTaijiPartyBonusCore();
+	// wrapper tương thích cho API Chinese tính bonus đặc biệt party.
+	public void 计算囧组队加成() => CalculateSpecialPartyBonusCore();
+	// wrapper tương thích cho API Chinese thành viên rời party.
+	public void 退出(Players 队员, int 退出ID) => RemovePartyMemberCore(队员, 退出ID);
+	// wrapper tương thích cho API Chinese tra cứu thành viên party.
+	public Players 得到对应队员(int key) => GetPartyMemberCore(key);
 }
