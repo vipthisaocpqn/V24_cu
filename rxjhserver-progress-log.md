@@ -3504,6 +3504,7 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 2026-08-31: added 20 commented English accessors over GS abnormal-status state fields in four models; timer/status behavior preserved, paired builds passed.
 2026-08-31: migrated 20+ guild-war applicant collection callers to `ApplicantCharacters` across GS guild-war processors; GS/LS Debug|x86 passed.
 2026-08-31: migrated mapped guild-war identity and score callers to `AppliedGuildName`, `AppliedGuildId` and `CurrentScore`; paired builds passed.
+2026-08-31: migrated remaining guild-war result-processing state reads to English canonical members; GS/LS Debug|x86 passed and protected SQL/log text was preserved.
 
 - Đối chiếu 22 entry point Chinese trong `Player`, `playerS` và `ATPlayerHandler`.
 - Xác nhận toàn bộ là wrapper/delegate tương thích gọi vào implementation English; không còn implementation Chinese độc lập trong phạm vi này.

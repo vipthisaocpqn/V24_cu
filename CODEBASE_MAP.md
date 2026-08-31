@@ -398,3 +398,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Migrated additional mapped guild-war callers to `AppliedGuildName`, `AppliedGuildId` and `CurrentScore` in `帮派战_门战.cs`.
 - Preserved SQL/log strings, wrapper surfaces, packet behavior and guild-war state semantics; paired builds passed.
+
+# Batch 2026-08-31: guild-war result processing callers
+
+- Migrated remaining mapped guild-war result-processing reads to `GuildLeaderName`, `AppliedGuildName`, `AppliedGuildId`, `ApplicantCharacters` and `CurrentScore`.
+- Kept SQL identifiers and log text unchanged; wrapper direction, collection semantics and paired builds verified.

@@ -7063,3 +7063,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Continue the mapped `GuildWarEntry` caller migration for guild identity and score state.
 - Keep SQL/log literals and packet-facing ranking code unchanged; verify overload and wrapper direction.
+
+## Batch 2026-08-31: guild-war result processing callers
+
+- Finish the mapped guild-war result state migration on `帮派战_门战.cs` using the `GuildWarEntry` English canonical members.
+- Preserve SQL identifiers, logging text, packet surfaces and legacy Chinese compatibility accessors.

@@ -354,7 +354,7 @@ public class 帮派战_门战
 						if (value6.AppliedGuildId == num2)
 						{
 							DBA.ExeSqlCommand($"UPDATE TBL_XWWL_Guild SET 门派武勋=门派武勋+5000,名声=名声+3,胜=胜+1 WHExE ID='{value6.申请帮派ID}'");
-							Players players = World.检查玩家name(value6.帮派门主);
+							Players players = World.检查玩家name(value6.GuildLeaderName);
 							if (players != null)
 							{
 								if (players.NhanVatToaDo_BanDo == 7301)
@@ -364,22 +364,22 @@ public class 帮派战_门战
 										int player_Job = players.Player_Job;
 										int player_Zx = players.Player_Zx;
 										players.UpdateGuildLevel(players.UserName);
-										xxjhClass.Set帮派荣誉数据(value6.申请帮派名称, value6.帮派门主, value6.等级, player_Job, player_Zx, value6.当前分数, World.MaPhanKhu);
-										World.胜利帮派ID = value6.申请帮派ID;
-										text = value6.申请帮派名称;
+										xxjhClass.Set帮派荣誉数据(value6.AppliedGuildName, value6.GuildLeaderName, value6.Level, player_Job, player_Zx, value6.CurrentScore, World.MaPhanKhu);
+										World.胜利帮派ID = value6.AppliedGuildId;
+										text = value6.AppliedGuildName;
 										DBA.ExeSqlCommand("DELETE FxOM 门战胜利门派 where 分区信息= '" + World.MaPhanKhu + "'");
 										Form1.WriteLine(55, "活动删除门战胜利门派");
 										DBA.ExeSqlCommand($"INSExT  INTO  门战胜利门派  (门主名字,门派名字,帮派ID,分区信息)values('{value6.帮派门主}','{value6.申请帮派名称}',{value6.申请帮派ID},'{World.MaPhanKhu}')");
 										UpdateGuildWarVictoryInfo();
 						players.LoadGuildBattleDataForPlayer();
-										foreach (Players value7 in value6.申请人物列表.Values)
+										foreach (Players value7 in value6.ApplicantCharacters.Values)
 										{
 											if (value7.NhanVatToaDo_BanDo == 7301)
 											{
 												GrantGuildWarxeward(value7, sl: true);
 											}
 										}
-										World.BroadcastSystemNotice("[" + value6.申请帮派名称 + "]取得帮战胜利，门派全部成员得到属性奖励时间为7天！！", 6, "公告");
+										World.BroadcastSystemNotice("[" + value6.AppliedGuildName + "]取得帮战胜利，门派全部成员得到属性奖励时间为7天！！", 6, "公告");
 									}
 									catch (Exception ex)
 									{
@@ -388,46 +388,46 @@ public class 帮派战_门战
 									}
 									continue;
 								}
-								foreach (Players value8 in value6.申请人物列表.Values)
+								foreach (Players value8 in value6.ApplicantCharacters.Values)
 								{
 									if (value8.NhanVatToaDo_BanDo == 7301)
 									{
 										value8.SendSystemMessage("帮战结束,因帮主离开帮战地图,取消奖励。", 6, "帮战提示");
 									}
 								}
-								if (World.帮战Namelist != null && World.帮战Namelist.Count > 0 && World.帮战Namelist.ContainsKey(value6.申请帮派ID))
+								if (World.帮战Namelist != null && World.帮战Namelist.Count > 0 && World.帮战Namelist.ContainsKey(value6.AppliedGuildId))
 								{
-									World.帮战Namelist.TryRemove(value6.申请帮派ID, out value);
+									World.帮战Namelist.TryRemove(value6.AppliedGuildId, out value);
 								}
 								World.胜利帮派ID = 0;
 								continue;
 							}
-							foreach (Players value9 in value6.申请人物列表.Values)
+							foreach (Players value9 in value6.ApplicantCharacters.Values)
 							{
 								if (value9.NhanVatToaDo_BanDo == 7301)
 								{
 									value9.SendSystemMessage("帮战结束,因帮主退出游戏,取消奖励。", 6, "帮战提示");
 								}
 							}
-							if (World.帮战Namelist != null && World.帮战Namelist.Count > 0 && World.帮战Namelist.ContainsKey(value6.申请帮派ID))
+							if (World.帮战Namelist != null && World.帮战Namelist.Count > 0 && World.帮战Namelist.ContainsKey(value6.AppliedGuildId))
 							{
-								World.帮战Namelist.TryRemove(value6.申请帮派ID, out value);
+								World.帮战Namelist.TryRemove(value6.AppliedGuildId, out value);
 							}
 							World.胜利帮派ID = 0;
 							continue;
 						}
-						text2 = value6.申请帮派名称;
+						text2 = value6.AppliedGuildName;
 						DBA.ExeSqlCommand($"UPDATE TBL_XWWL_Guild SET 门派武勋=门派武勋+500,败=败+1 WHExE ID='{value6.申请帮派ID}'");
-						foreach (Players value10 in value6.申请人物列表.Values)
+						foreach (Players value10 in value6.ApplicantCharacters.Values)
 						{
 							if (value10.NhanVatToaDo_BanDo == 7301)
 							{
 								GrantGuildWarxeward(value10, sl: false);
 							}
 						}
-						if (World.帮战Namelist != null && World.帮战Namelist.Count > 0 && World.帮战Namelist.ContainsKey(value6.申请帮派ID))
+						if (World.帮战Namelist != null && World.帮战Namelist.Count > 0 && World.帮战Namelist.ContainsKey(value6.AppliedGuildId))
 						{
-							World.帮战Namelist.TryRemove(value6.申请帮派ID, out value);
+							World.帮战Namelist.TryRemove(value6.AppliedGuildId, out value);
 						}
 					}
 					DBA.ExeSqlCommand("INSExT  INTO  门战记录  (战胜门派,战败门派,分区)values('" + text + "','" + text2 + "','" + World.MaPhanKhu + "')", "GameLog");
