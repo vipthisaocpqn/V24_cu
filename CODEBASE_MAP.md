@@ -674,3 +674,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed decrypted command context `text` to `commandText` across dispatch logs and callbacks.
 - Preserved field array, command literals, status codes, callback mapping and compatibility behavior; paired builds passed.
+
+# Batch 2026-08-31: LoginServer character-query local
+
+- Renamed the registered-player iteration local to `registeredPlayer` in the `查人物` branch.
+- Preserved name matching, semicolon delimiter, command and response payload behavior; paired builds passed.

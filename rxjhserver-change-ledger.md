@@ -3683,3 +3683,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: normalized LoginServer private connection backing fields to `isDisposed`, `serverId`, `maxOnlinePlayers`, `isRunning`; public properties, wrappers, identity and lifecycle unchanged, paired builds passed.
 2026-08-31: migrated LoginServer PVP callback locals to `pvpFields`, `existingScore`, `rankingEntry`; ordering, 20-entry cap, score parsing and `PVP` command unchanged, paired builds passed.
 2026-08-31: migrated LoginServer dispatch decrypted command context from `text` to `commandText`; field array, commands, status codes, callback mapping and compatibility unchanged, paired builds passed.
+2026-08-31: migrated LoginServer `查人物` iteration local from `item2` to `registeredPlayer`; matching, delimiter, command and response payload unchanged, paired builds passed.

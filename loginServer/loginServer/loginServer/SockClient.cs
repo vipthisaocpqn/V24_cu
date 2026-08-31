@@ -803,13 +803,13 @@ namespace loginServer
 							continue;
 						}
 						num = 40;
-						foreach (playerS item2 in (IEnumerable<playerS>)World.Players.Values)
+						foreach (playerS registeredPlayer in (IEnumerable<playerS>)World.Players.Values)
 						{
 							num = 41;
-							if (string.Compare(characterName, item2.UserName) == 0)
+							if (string.Compare(characterName, registeredPlayer.UserName) == 0)
 							{
 								num = 42;
-								matchedNames = matchedNames + item2.UserName + ";";
+								matchedNames = matchedNames + registeredPlayer.UserName + ";";
 							}
 						}
 					}
