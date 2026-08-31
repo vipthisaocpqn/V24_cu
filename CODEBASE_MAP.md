@@ -485,6 +485,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed local matching-player and server-client variables in `CountMultiLoginUsers`, `ProcessServerShoutQueue` and related message broadcasters.
 - Preserved wrapper direction, multi-login counting, queue behavior, command strings and forwarded payloads; paired builds passed.
 
+# Batch 2026-08-31: LoginServer line-packet locals
+
+- Renamed `BuildLinePacket` locals to English role names for line name bytes, ID bytes, status bytes and packet buffer.
+- Preserved packet offsets, lengths, status values and the Chinese compatibility wrapper; paired builds passed.
+
 # Batch 2026-08-31: LoginServer registry lookup/disconnect locals
 
 - Renamed local player/session and server registry variables in `World.cs` lookup, kick, online-count and disconnect flows to English business names.

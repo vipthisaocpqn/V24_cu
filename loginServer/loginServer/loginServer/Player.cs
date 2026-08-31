@@ -595,20 +595,20 @@ namespace loginServer
 			{
 				num4 = 101.0;
 			}
-			byte[] bytes = Encoding.Default.GetBytes(lineName);
-			byte[] bytes2 = BitConverter.GetBytes(id + 1);
-			byte[] array;
+			byte[] lineNameBytes = Encoding.Default.GetBytes(lineName);
+			byte[] lineIdBytes = BitConverter.GetBytes(id + 1);
+			byte[] statusBytes;
 			if (World.RealLineSwitchEnabled != 0)
 			{
-				array = BitConverter.GetBytes((int)num4);
+				statusBytes = BitConverter.GetBytes((int)num4);
 			}
 			else
 			{
-				bool flag = false;
+				bool statusFallbackUsed = false;
 				if (1 == 0)
 				{
 				}
-				byte[] array2 = regionLineStatus switch
+				byte[] fallbackStatusBytes = regionLineStatus switch
 				{
 					1 => BitConverter.GetBytes(-1), 
 					2 => BitConverter.GetBytes(92), 
@@ -619,29 +619,29 @@ namespace loginServer
 				if (1 == 0)
 				{
 				}
-				byte[] array3 = array2;
-				bool flag2 = false;
-				array = array3;
+				byte[] selectedStatusBytes = fallbackStatusBytes;
+				bool selectedStatusFallbackUsed = false;
+				statusBytes = selectedStatusBytes;
 			}
-			byte[] bytes3 = BitConverter.GetBytes(bytes.Length);
-			byte[] array4;
+			byte[] lineNameLengthBytes = BitConverter.GetBytes(lineNameBytes.Length);
+			byte[] linePacket;
 			if (World.ver == 0)
 			{
-				array4 = new byte[6 + bytes.Length];
-				array4[0] = bytes2[0];
-				array4[2] = bytes3[0];
-				array4[array4.Length - 2] = array[0];
+				linePacket = new byte[6 + lineNameBytes.Length];
+				linePacket[0] = lineIdBytes[0];
+				linePacket[2] = lineNameLengthBytes[0];
+				linePacket[linePacket.Length - 2] = statusBytes[0];
 			}
 			else
 			{
-				array4 = new byte[8 + bytes.Length];
-				array4[0] = bytes2[0];
-				array4[2] = bytes3[0];
-				array4[array4.Length - 4] = array[0];
-				array4[array4.Length - 2] = 3;
+				linePacket = new byte[8 + lineNameBytes.Length];
+				linePacket[0] = lineIdBytes[0];
+				linePacket[2] = lineNameLengthBytes[0];
+				linePacket[linePacket.Length - 4] = statusBytes[0];
+				linePacket[linePacket.Length - 2] = 3;
 			}
-			Buffer.BlockCopy(bytes, 0, array4, 4, bytes.Length);
-			return array4;
+			Buffer.BlockCopy(lineNameBytes, 0, linePacket, 4, lineNameBytes.Length);
+			return linePacket;
 		}
 
 		// Nghiệp vụ: tạo packet thông tin khu vực server cho danh sách đăng nhập.

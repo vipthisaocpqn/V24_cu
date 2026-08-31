@@ -7149,6 +7149,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Normalize local player matching and server-client iteration variables in multi-login and broadcast methods.
 - Keep wrappers, queue behavior, command strings and payloads unchanged.
 
+## Batch 2026-08-31: LoginServer line-packet locals
+
+- Normalize local variables in `BuildLinePacket` without changing its wire layout.
+- Preserve offsets, lengths, status values and legacy wrapper behavior.
+
 ## Batch 2026-08-31: LoginServer registry lookup/disconnect locals
 
 - Normalize local state in player lookup, kick, online-count and server disconnect flows.
