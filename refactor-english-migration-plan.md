@@ -7937,3 +7937,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Keep the English implementation as the execution path and retain the Chinese compatibility wrapper.
 - Audit wrapper direction and paired builds before continuing.
+
+## Batch 2026-08-31: GS wedding ceremony state
+
+- Rename private ceremony state and timer backing fields with exact caller mapping.
+- Preserve venue literals, public accessors and event timing; paired build passed.

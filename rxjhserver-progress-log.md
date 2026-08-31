@@ -3391,6 +3391,8 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 
 2026-08-31: migrated the wedding movement helper to English implementation with a one-way Chinese compatibility wrapper; GS and LoginServer Debug|x86 builds passed.
 
+2026-08-31: renamed three private Wedding ceremony state identifiers and updated all internal callers; preserved venue literals, timer behavior and public property compatibility; paired builds passed.
+
 ## Batch 2026-08-31: LoginServer socket/session state
 
 - Chuẩn hóa identifier nội bộ của `NetState`, `WGSockClient`, `SockClient`.

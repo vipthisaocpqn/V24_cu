@@ -1267,6 +1267,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - English implementation `ClearWalkingState` now owns wedding movement cleanup.
 - Chinese `清空行走状态` remains a one-way compatibility wrapper.
 
+# Batch 2026-08-31: GS wedding ceremony state
+
+- Renamed private wedding venue, ceremony-end and bride-entrance timer state to English.
+- Preserved Chinese venue values, timer behavior and public property compatibility.
+
 # Batch 2026-08-31: GS drop API parameter normalization
 
 - Normalized abbreviated internal parameters in `DropClass` methods to English semantic names.

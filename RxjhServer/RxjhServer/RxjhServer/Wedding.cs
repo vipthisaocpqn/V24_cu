@@ -6,7 +6,7 @@ namespace xxjhServer;
 
 public class Wedding : IDisposable
 {
-	private readonly string 婚宴厅名 = string.Empty;
+	private readonly string weddingVenueName = string.Empty;
 
 	private readonly Players _groom;
 
@@ -16,12 +16,12 @@ public class Wedding : IDisposable
 
 	private DateTime kssjgj;
 
-	private readonly DateTime 整场结束时间;
+	private readonly DateTime ceremonyEndTime;
 
 	private int kssjint;
 
 	// Nghiệp vụ: tên địa điểm lễ cưới dùng cho log và thông báo vận hành.
-	private string VenueName => 婚宴厅名;
+	private string VenueName => weddingVenueName;
 	// Nghiệp vụ: thời điểm bắt đầu phiên cưới để tính thời lượng chuẩn bị.
 	private DateTime CeremonyStartTime { get => kssj; }
 	// Nghiệp vụ: thời điểm kết thúc giai đoạn chuẩn bị nghi lễ.
@@ -29,7 +29,7 @@ public class Wedding : IDisposable
 	// Nghiệp vụ: lưu giá trị đếm ngược hiện tại của giai đoạn chuẩn bị.
 	private int PreparationStageValue { get => kssjint; set => kssjint = value; }
 	// Nghiệp vụ: thời điểm kết thúc toàn bộ phiên cưới.
-	private DateTime CeremonyEndTime { get => 整场结束时间; }
+	private DateTime CeremonyEndTime { get => ceremonyEndTime; }
 
 	public int FLD_MAP;
 
@@ -48,7 +48,7 @@ public class Wedding : IDisposable
 	// Nghiệp vụ: định thời điểm bắt đầu nghi lễ cưới.
 	private System.Timers.Timer _ceremonyStartTimer;
 
-	private System.Timers.Timer _bride入场计时器;
+	private System.Timers.Timer brideEntranceTimer;
 
 	// Nghiệp vụ: điều phối phần phát biểu trong nghi lễ.
 	private System.Timers.Timer _speechTimer;
@@ -85,7 +85,7 @@ public class Wedding : IDisposable
 	// Nghiệp vụ: timer bắt đầu nghi lễ cưới.
 	public System.Timers.Timer StartCeremonyTimer { get => _ceremonyStartTimer; set => _ceremonyStartTimer = value; }
 	// Nghiệp vụ: timer điều phối cô dâu tiến vào lễ đường.
-	public System.Timers.Timer BrideEntranceTimer { get => _bride入场计时器; set => _bride入场计时器 = value; }
+	public System.Timers.Timer BrideEntranceTimer { get => brideEntranceTimer; set => brideEntranceTimer = value; }
 	// Nghiệp vụ: timer điều phối phần phát biểu trong nghi lễ.
 	public System.Timers.Timer SpeechTimer { get => _speechTimer; set => _speechTimer = value; }
 	// Nghiệp vụ: timer đặt câu hỏi cho cô dâu.
@@ -117,13 +117,13 @@ public class Wedding : IDisposable
 		switch (mapId)
 		{
 		case 9001:
-			婚宴厅名 = "华婚殿";
+			weddingVenueName = "华婚殿";
 			break;
 		case 9101:
-			婚宴厅名 = "龙赡殿";
+			weddingVenueName = "龙赡殿";
 			break;
 		case 9201:
-			婚宴厅名 = "圣礼殿";
+			weddingVenueName = "圣礼殿";
 			break;
 		}
 		kssj = DateTime.Now.AddMinutes(10.0);
@@ -132,7 +132,7 @@ public class Wedding : IDisposable
 		_preparationTimer.Enabled = true;
 		_preparationTimer.AutoReset = true;
 		HandlePreparationTimeout(null, null);
-		整场结束时间 = DateTime.Now.AddMinutes(30.0);
+		ceremonyEndTime = DateTime.Now.AddMinutes(30.0);
 		_fullCeremonyTimer = new System.Timers.Timer(60000.0);
 		FullCeremonyTimer.Elapsed += EndWedding;
 		FullCeremonyTimer.Enabled = true;
@@ -156,7 +156,7 @@ public class Wedding : IDisposable
 	// Nghiệp vụ: kết thúc phiên lễ cưới khi hết thời gian và giải phóng trạng thái.
 	public void EndWedding(object source, ElapsedEventArgs e)
 	{
-		if ((int)整场结束时间.Subtract(DateTime.Now).TotalSeconds > 0)
+		if ((int)ceremonyEndTime.Subtract(DateTime.Now).TotalSeconds > 0)
 		{
 			return;
 		}
