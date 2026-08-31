@@ -39,9 +39,9 @@ public class LoaiTrangThaiBatThuong : IDisposable
 	// Nghiệp vụ: mã nhân vật gây hiệu ứng độc.
 	public int EffectSourcePlayerId { get => 下毒人物; set => 下毒人物 = value; }
 
-	private int _FLD_PID;
+	private int statusOwnerIdValue;
 
-	private double _FLD_NUM;
+	private double statusAmountValue;
 
 	public int 下毒人物;
 
@@ -49,11 +49,11 @@ public class LoaiTrangThaiBatThuong : IDisposable
 	{
 		get
 		{
-			return _FLD_PID;
+			return statusOwnerIdValue;
 		}
 		set
 		{
-			_FLD_PID = value;
+			statusOwnerIdValue = value;
 		}
 	}
 
@@ -61,11 +61,11 @@ public class LoaiTrangThaiBatThuong : IDisposable
 	{
 		get
 		{
-			return _FLD_NUM;
+			return statusAmountValue;
 		}
 		set
 		{
-			_FLD_NUM = value;
+			statusAmountValue = value;
 		}
 	}
 

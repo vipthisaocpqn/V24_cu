@@ -7867,6 +7867,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Refactored 22 private backing identifiers in item sale and attribute models.
 - Residue/caller/type audit and paired GS/LoginServer builds passed; DB/protocol surfaces unchanged.
 
+## Batch 2026-08-31: GS item/status backing state
+
+- Refactored 20 private backing identifiers across item attribute and status models.
+- Verified property callers, wrapper direction, packet shape and paired builds.
+
 ## Batch 2026-08-31: GS PVP and boss-siege lifecycle state
 
 - Refactored 20 private timer/player/event-state identifiers.

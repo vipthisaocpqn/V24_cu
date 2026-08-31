@@ -1212,6 +1212,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Renamed 22 private backing fields in `ItemSellClass` and `Itimesx`.
 - Preserved public item/DB properties, SQL mapping and item attribute semantics.
 
+# Batch 2026-08-31: GS item/status backing state
+
+- Renamed 20 private backing identifiers in `HcItimesClass`, `LoaiTrangThaiThemMoi` and `LoaiTrangThaiBatThuong`.
+- Preserved public item/status methods, Chinese wrappers, packet data shape and timer contracts.
+
 # Batch 2026-08-31: GS PVP and boss-siege lifecycle state
 
 - Renamed 20 private timer/player/event-state identifiers in `EvePVPClass` and `boss攻城`.

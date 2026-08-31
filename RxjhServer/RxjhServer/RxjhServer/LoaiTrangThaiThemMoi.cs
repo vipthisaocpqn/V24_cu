@@ -11,11 +11,11 @@ public class LoaiTrangThaiThemMoi : IDisposable
 
 	public Players Play;
 
-	private int _FLD_PID;
+	private int statusOwnerIdValue;
 
-	private int _quantity;
+	private int statusQuantityValue;
 
-	private int _quantityType;
+	private int statusQuantityValueType;
 
 	// Nghiệp vụ: timer kết thúc trạng thái cộng thêm mới.
 	public System.Timers.Timer NewAdditionalStatusTimer { get => npcyd; set => npcyd = value; }
@@ -26,11 +26,11 @@ public class LoaiTrangThaiThemMoi : IDisposable
 	{
 		get
 		{
-			return _FLD_PID;
+			return statusOwnerIdValue;
 		}
 		set
 		{
-			_FLD_PID = value;
+			statusOwnerIdValue = value;
 		}
 	}
 
@@ -38,11 +38,11 @@ public class LoaiTrangThaiThemMoi : IDisposable
 	{
 		get
 		{
-			return _quantity;
+			return statusQuantityValue;
 		}
 		set
 		{
-			_quantity = value;
+			statusQuantityValue = value;
 		}
 	}
 
@@ -50,11 +50,11 @@ public class LoaiTrangThaiThemMoi : IDisposable
 	{
 		get
 		{
-			return _quantityType;
+			return statusQuantityValueType;
 		}
 		set
 		{
-			_quantityType = value;
+			statusQuantityValueType = value;
 		}
 	}
 

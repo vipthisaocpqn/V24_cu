@@ -3391,6 +3391,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Giữ nguyên public item/DB properties và semantics thuộc tính vật phẩm.
 - Audit và build GS/LoginServer `Debug|x86` thành công.
 
+## Batch 2026-08-31: GS item/status backing state
+
+- Chuẩn hóa 20 private backing identifiers trong các model item/status.
+- Giữ nguyên public API, Chinese wrapper, packet shape và timer contract.
+- Audit và build GS/LoginServer thành công.
+
 ## Batch 2026-08-31: GS PVP and boss-siege lifecycle state
 
 - Chuẩn hóa 20 private timer/player/event state trong `EvePVPClass` và `boss攻城`.
