@@ -11,9 +11,9 @@ namespace loginServer
 
 		private RemoveWGClientDelegate removeFromTheServerList;
 
-		private byte[] dataReceive;
+		private byte[] receiveBuffer;
 
-		private bool disposed;
+		private bool isDisposed;
 
 		public IPAddress IP
 		{
@@ -21,7 +21,7 @@ namespace loginServer
 			{
 				try
 				{
-					return disposed ? null : ((IPEndPoint)clientSocket.RemoteEndPoint).Address;
+					return isDisposed ? null : ((IPEndPoint)clientSocket.RemoteEndPoint).Address;
 				}
 				catch
 				{
@@ -33,8 +33,8 @@ namespace loginServer
 
 		public WGSockClient(Socket from, RemoveWGClientDelegate rftsl)
 		{
-			dataReceive = new byte[102400];
-			disposed = false;
+			receiveBuffer = new byte[102400];
+			isDisposed = false;
 			removeFromTheServerList = rftsl;
 			clientSocket = from;
 		}
@@ -44,9 +44,9 @@ namespace loginServer
 	// Nghiệp vụ: giải phóng socket và trạng thái phiên GameServer.
 	public void Dispose()
 		{
-			if (!disposed)
+			if (!isDisposed)
 			{
-				disposed = true;
+				isDisposed = true;
 				if (clientSocket != null)
 				{
 					clientSocket.Close();
@@ -66,7 +66,7 @@ namespace loginServer
 		{
 			try
 			{
-				if (disposed)
+				if (isDisposed)
 				{
 					return;
 				}
@@ -76,14 +76,14 @@ namespace loginServer
 					Dispose();
 					return;
 				}
-				byte[] array = ProcessDataReceived(dataReceive, num);
+				byte[] array = ProcessDataReceived(receiveBuffer, num);
 				if (array != null)
 				{
 					clientSocket.BeginSend(array, 0, array.Length, SocketFlags.None, OnSended, this);
 				}
 				else
 				{
-					clientSocket.BeginReceive(dataReceive, 0, dataReceive.Length, SocketFlags.None, OnReceiveData, this);
+					clientSocket.BeginReceive(receiveBuffer, 0, receiveBuffer.Length, SocketFlags.None, OnReceiveData, this);
 				}
 			}
 			catch (Exception ex)
@@ -100,10 +100,10 @@ namespace loginServer
 		{
 			try
 			{
-				if (!disposed)
+				if (!isDisposed)
 				{
 					clientSocket.EndSend(ar);
-					clientSocket.BeginReceive((ar.AsyncState as WGSockClient).dataReceive, 0, (ar.AsyncState as WGSockClient).dataReceive.Length, SocketFlags.None, OnReceiveData, ar.AsyncState);
+					clientSocket.BeginReceive((ar.AsyncState as WGSockClient).receiveBuffer, 0, (ar.AsyncState as WGSockClient).receiveBuffer.Length, SocketFlags.None, OnReceiveData, ar.AsyncState);
 				}
 			}
 			catch
@@ -118,7 +118,7 @@ namespace loginServer
 		{
 			try
 			{
-				if (!disposed)
+				if (!isDisposed)
 				{
 					clientSocket.EndSend(ar);
 				}
@@ -188,7 +188,7 @@ namespace loginServer
 		{
 			try
 			{
-				if (!disposed)
+				if (!isDisposed)
 				{
 					byte[] array = new byte[len];
 					Buffer.BlockCopy(toSendBuff, 0, array, 0, len);
@@ -206,7 +206,7 @@ namespace loginServer
 		{
 			try
 			{
-				if (!disposed)
+				if (!isDisposed)
 				{
 					byte[] array = new byte[len];
 					Buffer.BlockCopy(toSendBuff, 0, array, 0, len);
@@ -224,11 +224,11 @@ namespace loginServer
 		{
 			try
 			{
-				if (!disposed)
+				if (!isDisposed)
 				{
 					byte[] array = new byte[len];
 					Buffer.BlockCopy(toSendBuff, offset, array, 0, len);
-					if (!disposed)
+					if (!isDisposed)
 					{
 						clientSocket.BeginSend(array, 0, len, SocketFlags.None, OnSended2, this);
 					}
@@ -243,7 +243,7 @@ namespace loginServer
 	// Nghiệp vụ: khởi động nhận dữ liệu trên kết nối GameServer.
 	public void Start()
 		{
-			clientSocket.BeginReceive(dataReceive, 0, dataReceive.Length, SocketFlags.None, OnReceiveData, this);
+			clientSocket.BeginReceive(receiveBuffer, 0, receiveBuffer.Length, SocketFlags.None, OnReceiveData, this);
 		}
 	}
 }

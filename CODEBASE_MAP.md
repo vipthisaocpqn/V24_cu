@@ -709,3 +709,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Renamed all `DispatchReceivedCommand` status-code locals from `num` to `commandCode`.
 - Preserved numeric status mapping 1-46, command strings, packet fields, callbacks and GS compatibility.
+
+# Batch 2026-08-31: LoginServer gateway receive state
+
+- Renamed private `WGSockClient` receive/disposal state to `receiveBuffer` and `isDisposed`.
+- Preserved socket callbacks, public APIs, framing markers, lengths and gateway behavior.

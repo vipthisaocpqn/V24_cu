@@ -7373,3 +7373,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize all `DispatchReceivedCommand` status-code locals to `commandCode`.
 - Audit numeric mapping, command strings, packet fields, callbacks, wrappers and GS callers.
+
+## Batch 2026-08-31: LoginServer gateway receive state
+
+- Normalize private gateway receive buffer and disposal-state names.
+- Audit callbacks, public APIs, framing markers, lengths, wrappers and lifecycle behavior.
