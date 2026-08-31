@@ -2515,6 +2515,13 @@ Purpose: line-level audit trail for every meaningful planning, environment, and 
 - Safety: preserved SQL identifiers, schema, parameters and query semantics; no protocol or API changes.
 - Verification: canonical `Debug|AnyCPU` rebuild passed and `bin\Debug\net461\RxjhServer.exe` stayed alive during startup smoke test.
 
+### REF-234
+
+- Scope: GS corrupted SQL identifier restoration.
+- Change: restored verified malformed identifier variants (`FLD_NUMBEx`, `FLD_PxICE`, `FLD_xETUxN`, `FLD_xESIDE`, `FLD_xXPIONT`, drop/insert/reload variants) against the clean reference source.
+- Safety: database schema and query intent preserved; no packet or API contract changed.
+- Verification: GS `Debug|AnyCPU` rebuilt with 0 errors and canonical executable stayed running for eight seconds.
+
 - Date: 2026-08-29
 - Scope: GS expedition-team and dungeon lifecycle classes
 - Change type: English API migration

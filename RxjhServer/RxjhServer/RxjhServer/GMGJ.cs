@@ -362,7 +362,7 @@ public class GMGJ : Form
 	/// <summary>
 	/// 【comboBox11_SelectedIndexChanged】— Chọn loại trang bị/vật phẩm → nạp danh sách item theo loại.
 	/// Chức năng: map tên loại tiếng Trung (武器/衣服/护手/鞋子/内甲/项链/耳环/戒指/披风/门派战甲/召唤符/灵宠/石头/幸运符/盒子/气功书/技能书/礼包/宠物甲盔环/其他)
-	/// sang mã FLD_xESIDE2, SELECT TBL_XWWL_ITEM theo mã → nạp tên vào mb và PID vào comboBox12.
+	/// sang mã FLD_RESIDE2, SELECT TBL_XWWL_ITEM theo mã → nạp tên vào mb và PID vào comboBox12.
 	/// Liên quan: listBox3_SelectedIndexChanged, DBA.GetDBToDataTable, button1_Click.
 	/// </summary>
 	private void comboBox11_SelectedIndexChanged(object sender, EventArgs e)
@@ -442,7 +442,7 @@ public class GMGJ : Form
 		}
 		mb.Items.Clear();
 		comboBox12.Items.Clear();
-		string sqlCommand = "select * from TBL_XWWL_ITEM where FLD_xESIDE2='" + text + "'";
+		string sqlCommand = "select * from TBL_XWWL_ITEM where FLD_RESIDE2='" + text + "'";
 		DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "PublicDb");
 		for (int i = 0; i < dBToDataTable.Rows.Count; i++)
 		{
@@ -1475,7 +1475,7 @@ public class GMGJ : Form
 	}
 
 	/// <summary>
-	/// 【button33_Click】— Cộng钻石 (FLD_xXPIONTX += num) + LuuDuLieuCash + thông báo.
+	/// 【button33_Click】— Cộng钻石 (FLD_RXPIONTX += num) + LuuDuLieuCash + thông báo.
 	/// Liên quan: button34_Click (trừ钻石), Players.LuuDuLieuCash.
 	/// </summary>
 	private void button33_Click(object sender, EventArgs e)
@@ -1484,7 +1484,7 @@ public class GMGJ : Form
 			Players players = World.FindPlayerByName(textBox1.Text);
 		if (players != null)
 		{
-			players.FLD_xXPIONTX += num;
+			players.FLD_RXPIONTX += num;
 			players.LuuDuLieuCash();
 			players.SendSystemMessage("获得" + num + "钻石", 50, "");
 			tishi.Text = "玩家后台刷取增加钻石成功";
@@ -1496,7 +1496,7 @@ public class GMGJ : Form
 	}
 
 	/// <summary>
-	/// 【button34_Click】— Trừ钻石 (FLD_xXPIONTX -= num) + LuuDuLieuCash + thông báo.
+	/// 【button34_Click】— Trừ钻石 (FLD_RXPIONTX -= num) + LuuDuLieuCash + thông báo.
 	/// Liên quan: button33_Click (cộng钻石).
 	/// </summary>
 	private void button34_Click(object sender, EventArgs e)
@@ -1505,7 +1505,7 @@ public class GMGJ : Form
 			Players players = World.FindPlayerByName(textBox1.Text);
 		if (players != null)
 		{
-			players.FLD_xXPIONTX -= num;
+			players.FLD_RXPIONTX -= num;
 			players.LuuDuLieuCash();
 			players.SendSystemMessage("被系统扣除" + num + "钻石", 50, "");
 			tishi.Text = "玩家后台刷取减少钻石成功";
@@ -3166,8 +3166,8 @@ public class GMGJ : Form
 	}
 
 	/// <summary>
-	/// 【button4_Click】— Tra ngân (FLD_xXPIONT) của tài khoản theo textBox3 từ TBL_ACCOUNT (rxjhaccount).
-	/// Chức năng: SELECT FLD_xXPIONT WHERE FLD_ID = account; hiển thị số ngân hoặc báo "账号错误".
+	/// 【button4_Click】— Tra ngân (FLD_RXPIONT) của tài khoản theo textBox3 từ TBL_ACCOUNT (rxjhaccount).
+	/// Chức năng: SELECT FLD_RXPIONT WHERE FLD_ID = account; hiển thị số ngân hoặc báo "账号错误".
 	/// Liên quan: button35_Click (tra积分), button_1_Click (đổi trạng thái tài khoản).
 	/// </summary>
 	private void button4_Click(object sender, EventArgs e)
@@ -3177,11 +3177,11 @@ public class GMGJ : Form
 			tishi.Text = "请输入玩家账号";
 			return;
 		}
-		string sqlCommand = "select FLD_xXPIONT FROM [TBL_ACCOUNT] where FLD_ID = '" + textBox3.Text + "'";
+		string sqlCommand = "select FLD_RXPIONT FROM [TBL_ACCOUNT] where FLD_ID = '" + textBox3.Text + "'";
 		DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "rxjhaccount");
 		if (dBToDataTable.Rows.Count >= 1)
 		{
-			tishi.Text = "当前玩家元宝数量为:" + dBToDataTable.Rows[0]["FLD_xXPIONT"].ToString();
+			tishi.Text = "当前玩家元宝数量为:" + dBToDataTable.Rows[0]["FLD_RXPIONT"].ToString();
 		}
 		else
 		{
@@ -3348,7 +3348,7 @@ public class GMGJ : Form
 
 	/// <summary>
 	/// 【button41_Click】— Gửi item loại "召唤书/碎片" hoặc "门派战甲" theo loại chọn ở comboBox11.
-	/// Chức năng: map loại sang mã FLD_xESIDE2 (13/14...) rồi thêm item tương tự button1.
+	/// Chức năng: map loại sang mã FLD_RESIDE2 (13/14...) rồi thêm item tương tự button1.
 	/// Liên quan: button1_Click, comboBox11_SelectedIndexChanged.
 	/// </summary>
 	private void button41_Click(object sender, EventArgs e)
@@ -3482,7 +3482,7 @@ public class GMGJ : Form
 		mb.Items.Clear();
 		comboBox12.Items.Clear();
 		textBox16.Clear();
-		string sqlCommand = ((!(text3 == "")) ? ("select * from TBL_XWWL_ITEM  WHERE FLD_NAME LIKE'%" + text3 + "%' or FLD_PID LIKE'%" + text3 + "%'") : ((text2 == "全部") ? "select * from TBL_XWWL_ITEM " : ((!(text2 == "宝珠装备")) ? ("select * from TBL_XWWL_ITEM where FLD_xESIDE2='" + text + "'") : "select * from TBL_XWWL_ITEM where FLD_xESIDE2 >= 32 and  FLD_xESIDE2  <= 36")));
+		string sqlCommand = ((!(text3 == "")) ? ("select * from TBL_XWWL_ITEM  WHERE FLD_NAME LIKE'%" + text3 + "%' or FLD_PID LIKE'%" + text3 + "%'") : ((text2 == "全部") ? "select * from TBL_XWWL_ITEM " : ((!(text2 == "宝珠装备")) ? ("select * from TBL_XWWL_ITEM where FLD_RESIDE2='" + text + "'") : "select * from TBL_XWWL_ITEM where FLD_RESIDE2 >= 32 and  FLD_RESIDE2  <= 36")));
 		DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "PublicDb");
 		for (int i = 0; i < dBToDataTable.Rows.Count; i++)
 		{

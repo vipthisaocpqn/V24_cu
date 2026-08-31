@@ -4416,7 +4416,7 @@ public class World
             }
             if (DateTime.Now.Hour == 0 && DateTime.Now.Minute == 0 && DateTime.Now.Second == 30)
             {
-                DBA.ExeSqlCommand("UPDATE  TBL_XWWL_DxOP  SET  当前数量=0 WHERE 最大数量>0", "PublicDb");
+                DBA.ExeSqlCommand("UPDATE  TBL_XWWL_DROP  SET  当前数量=0 WHERE 最大数量>0", "PublicDb");
                 SetDrop();
                 BroadcastSystemNotice("每日凌晨准时自动重置掉落限制....", 6, "系统提示");
                 Form1.WriteLine(66, "自动重置掉落成功");
@@ -6606,7 +6606,7 @@ public class World
                 };
                 地图安全区.TryAdd(安全区Class2.地图编号, 安全区Class2);
             }
-            Form1.WriteLine(2, "xeload cơ sở dữ liệu [ TBL_安全区 ] hoàn tất : " + dBToDataTable.Rows.Count);
+            Form1.WriteLine(2, "Reload cơ sở dữ liệu [ TBL_安全区 ] hoàn tất : " + dBToDataTable.Rows.Count);
         }
         dBToDataTable.Dispose();
     }
@@ -6638,7 +6638,7 @@ public class World
                 };
                 物品回收数据.TryAdd(i, value);
             }
-            Form1.WriteLine(2, "xeload cơ sở dữ liệu [ 物品回收 ] hoàn tất : " + dBToDataTable.Rows.Count);
+            Form1.WriteLine(2, "Reload cơ sở dữ liệu [ 物品回收 ] hoàn tất : " + dBToDataTable.Rows.Count);
         }
         dBToDataTable.Dispose();
     }
@@ -6707,7 +6707,7 @@ public class World
                 };
                 装备洗髓系统.TryAdd(i, value);
             }
-            Form1.WriteLine(2, "xeload cơ sở dữ liệu [ TBL_装备洗髓 ] hoàn tất : " + dBToDataTable.Rows.Count);
+            Form1.WriteLine(2, "Reload cơ sở dữ liệu [ TBL_装备洗髓 ] hoàn tất : " + dBToDataTable.Rows.Count);
         }
         dBToDataTable.Dispose();
     }
@@ -6742,7 +6742,7 @@ public class World
                 };
                 装备首爆.TryAdd(i, value);
             }
-            Form1.WriteLine(2, "xeload cơ sở dữ liệu [ 装备首爆 ] hoàn tất : " + dBToDataTable.Rows.Count);
+            Form1.WriteLine(2, "Reload cơ sở dữ liệu [ 装备首爆 ] hoàn tất : " + dBToDataTable.Rows.Count);
         }
         dBToDataTable.Dispose();
     }
@@ -6773,14 +6773,14 @@ public class World
                 };
                 英雄职业武器系统.TryAdd(i, value);
             }
-            Form1.WriteLine(2, "xeload cơ sở dữ liệu [ TBL_英雄职业武器 ] hoàn tất : " + dBToDataTable.Rows.Count);
+            Form1.WriteLine(2, "Reload cơ sở dữ liệu [ TBL_英雄职业武器 ] hoàn tất : " + dBToDataTable.Rows.Count);
         }
         dBToDataTable.Dispose();
     }
 
     /// <summary>
     /// 【SetLjcz】(cài累充 - nạp tích lũy) — Nạp hệ thống thưởng nạp tích lũy (累充系统) từ DB.
-    /// Chức năng: SELECT * FROM 累充系统 (BBG); nạp vào list 累充数据: FLD_累充金额, PID, NAME, NUMBEx, MAGIC0-4,
+    /// Chức năng: SELECT * FROM 累充系统 (BBG); nạp vào list 累充数据: FLD_累充金额, PID, NAME, NUMBER, MAGIC0-4,
     /// 是否绑定, 是否披风, DES, 使用天数 — quy định mốc nạp và phần thưởng tương ứng.
     /// Liên quan: World.累充数据, class 累充系统, 加载累计充值称号 (thưởng称号 theo nạp), DBA (database "BBG").
     /// </summary>
@@ -6807,7 +6807,7 @@ public class World
                     FLD_累充金额 = (int)dBToDataTable.Rows[i]["FLD_累充金额"],
                     FLD_PID = (int)dBToDataTable.Rows[i]["FLD_PID"],
                     FLD_NAME = dBToDataTable.Rows[i]["FLD_NAME"].ToString(),
-                    FLD_NUMBEx = (int)dBToDataTable.Rows[i]["FLD_NUMBEx"],
+                    FLD_NUMBER = (int)dBToDataTable.Rows[i]["FLD_NUMBER"],
                     FLD_MAGIC0 = (int)dBToDataTable.Rows[i]["FLD_MAGIC0"],
                     FLD_MAGIC1 = (int)dBToDataTable.Rows[i]["FLD_MAGIC1"],
                     FLD_MAGIC2 = (int)dBToDataTable.Rows[i]["FLD_MAGIC2"],
@@ -6820,7 +6820,7 @@ public class World
                 };
                 累充数据.Add(item);
             }
-            Form1.WriteLine(2, "xeload cơ sở dữ liệu [ 累充系统 ] hoàn tất : " + dBToDataTable.Rows.Count);
+            Form1.WriteLine(2, "Reload cơ sở dữ liệu [ 累充系统 ] hoàn tất : " + dBToDataTable.Rows.Count);
         }
         dBToDataTable.Dispose();
     }
@@ -6858,7 +6858,7 @@ public class World
                 };
                 累计充值称号.TryAdd(i, value);
             }
-            Form1.WriteLine(2, "xeload cơ sở dữ liệu [ 累计充值称号 ] hoàn tất : " + dBToDataTable.Rows.Count);
+            Form1.WriteLine(2, "Reload cơ sở dữ liệu [ 累计充值称号 ] hoàn tất : " + dBToDataTable.Rows.Count);
         }
         dBToDataTable.Dispose();
     }
@@ -6886,7 +6886,7 @@ public class World
                     }
                 }
             }
-            Form1.WriteLine(2, "xeload cơ sở dữ liệu [ Vượt Ải ] hoàn tất : ");
+            Form1.WriteLine(2, "Reload cơ sở dữ liệu [ Vượt Ải ] hoàn tất : ");
         }
         catch (Exception ex)
         {
@@ -6920,7 +6920,7 @@ public class World
                         FLD_每点加成比率值2 = (double)dBToDataTable.Rows[i]["FLD_每点加成比率值2"]
                     });
                 }
-                Form1.WriteLine(2, "xeload cơ sở dữ liệu [ TBL_XWWL_SKILL ] hoàn tất : " + dBToDataTable.Rows.Count);
+                Form1.WriteLine(2, "Reload cơ sở dữ liệu [ TBL_XWWL_SKILL ] hoàn tất : " + dBToDataTable.Rows.Count);
             }
             dBToDataTable.Dispose();
         }
@@ -6964,7 +6964,7 @@ public class World
                     Sffh = (int)dBToDataTable.Rows[i]["sffh"]
                 });
             }
-            Form1.WriteLine(2, "xeload cơ sở dữ liệu [ XWWL_kill ] hoàn tất : " + dBToDataTable.Rows.Count);
+            Form1.WriteLine(2, "Reload cơ sở dữ liệu [ XWWL_kill ] hoàn tất : " + dBToDataTable.Rows.Count);
         }
         dBToDataTable.Dispose();
     }
@@ -7127,7 +7127,7 @@ public class World
                 石头属性调整类2.加减 = (int)dBToDataTable.Rows[i]["FLD_增减"];
                 石头属性调整.TryAdd(i, 石头属性调整类2);
             }
-            Form1.WriteLine(2, "xeload cơ sở dữ liệu [ TBL_XWWL_STONE ] hoàn tất : " + dBToDataTable.Rows.Count);
+            Form1.WriteLine(2, "Reload cơ sở dữ liệu [ TBL_XWWL_STONE ] hoàn tất : " + dBToDataTable.Rows.Count);
         }
         dBToDataTable.Dispose();
     }
@@ -7161,7 +7161,7 @@ public class World
                 };
                 职业系数数据.TryAdd(i, value);
             }
-            Form1.WriteLine(2, "xeload cơ sở dữ liệu [ TBL_XWWL_职业参数 ] hoàn tất : " + dBToDataTable.Rows.Count);
+            Form1.WriteLine(2, "Reload cơ sở dữ liệu [ TBL_XWWL_职业参数 ] hoàn tất : " + dBToDataTable.Rows.Count);
         }
         dBToDataTable.Dispose();
     }
@@ -7195,7 +7195,7 @@ public class World
                     所有可组合道具.Add(itemCombinationxule.ItemId, itemCombinationxule);
                 }
             }
-            Form1.WriteLine(2, "xeload cơ sở dữ liệu [ 道具组合 ] hoàn tất : " + dBToDataTable.Rows.Count);
+            Form1.WriteLine(2, "Reload cơ sở dữ liệu [ 道具组合 ] hoàn tất : " + dBToDataTable.Rows.Count);
         }
         catch (Exception ex)
         {
@@ -7221,7 +7221,7 @@ public class World
             {
                 强化概率((int)dBToDataTable.Rows[i]["FLD_强化数"], (double)dBToDataTable.Rows[i]["FLD_首饰加工"], (double)dBToDataTable.Rows[i]["FLD_属性阶段"], (double)dBToDataTable.Rows[i]["FLD_水晶属性阶段"], (double)dBToDataTable.Rows[i]["FLD_NPC强化"], (double)dBToDataTable.Rows[i]["FLD_至尊符强化"], (double)dBToDataTable.Rows[i]["FLD_灵宠强化"], (double)dBToDataTable.Rows[i]["FLD_披风强化"]);
             }
-            Form1.WriteLine(2, "xeload cơ sở dữ liệu [ TBL_XWWL_强化参数 ] hoàn tất : " + dBToDataTable.Rows.Count);
+            Form1.WriteLine(2, "Reload cơ sở dữ liệu [ TBL_XWWL_强化参数 ] hoàn tất : " + dBToDataTable.Rows.Count);
         }
         dBToDataTable.Dispose();
     }
@@ -7414,7 +7414,7 @@ public class World
                     系统公告 = dBToDataTable.Rows[i]["系统公告"].ToString()
                 });
             }
-            Form1.WriteLine(2, "xeload cơ sở dữ liệu [ 物品兑换 ] hoàn tất : " + dBToDataTable.Rows.Count);
+            Form1.WriteLine(2, "Reload cơ sở dữ liệu [ 物品兑换 ] hoàn tất : " + dBToDataTable.Rows.Count);
         }
         dBToDataTable.Dispose();
     }
@@ -7451,7 +7451,7 @@ public class World
                     需要充值点 = (int)dBToDataTable.Rows[i]["需要充值点"]
                 });
             }
-            Form1.WriteLine(2, "xeload cơ sở dữ liệu [ 神器兑换 ] hoàn tất : " + dBToDataTable.Rows.Count);
+            Form1.WriteLine(2, "Reload cơ sở dữ liệu [ 神器兑换 ] hoàn tất : " + dBToDataTable.Rows.Count);
         }
         dBToDataTable.Dispose();
     }
@@ -7578,7 +7578,7 @@ public class World
                     任务类2.StageCount = 任务类2.Stages.Count;
                     任务list.TryAdd(任务类2.QuestId, 任务类2);
                 }
-                Form1.WriteLine(2, "xeload cơ sở dữ liệu [ TBL_XWWL_MISSION ] hoàn tất : " + dBToDataTable.Rows.Count);
+                Form1.WriteLine(2, "Reload cơ sở dữ liệu [ TBL_XWWL_MISSION ] hoàn tất : " + dBToDataTable.Rows.Count);
             }
             dBToDataTable.Dispose();
         }
@@ -7622,7 +7622,7 @@ public class World
                 Form1.WriteLine(1, "加载制药物品 错误" + alchemyItemxecipe.ItemId + "  " + ex.Message);
             }
         }
-        Form1.WriteLine(2, "xeload cơ sở dữ liệu [ 制药物品列表 ] hoàn tất : " + dBToDataTable.Rows.Count);
+        Form1.WriteLine(2, "Reload cơ sở dữ liệu [ 制药物品列表 ] hoàn tất : " + dBToDataTable.Rows.Count);
     }
 
     // Nạp cấu hình di chuyển giữa các bản đồ.
@@ -7653,7 +7653,7 @@ public class World
                         暴率 = (int)dBToDataTable.Rows[i]["暴率"]
                     });
                 }
-                Form1.WriteLine(2, "xeload cơ sở dữ liệu [ TBL_XWWL_MAP ] hoàn tất : " + dBToDataTable.Rows.Count);
+                Form1.WriteLine(2, "Reload cơ sở dữ liệu [ TBL_XWWL_MAP ] hoàn tất : " + dBToDataTable.Rows.Count);
             }
             dBToDataTable.Dispose();
         }
@@ -8022,11 +8022,11 @@ public class World
                 {
                     PID = (int)dBToDataTable.Rows[i]["FLD_PID"],
                     NAME = dBToDataTable.Rows[i]["FLD_NAME"].ToString(),
-                    PxICE = int.Parse(dBToDataTable.Rows[i]["FLD_PxICE"].ToString()),
+                    PRICE = int.Parse(dBToDataTable.Rows[i]["FLD_PRICE"].ToString()),
                     DESC = dBToDataTable.Rows[i]["FLD_DESC"].ToString(),
                     TYPE = (int)dBToDataTable.Rows[i]["FLD_TYPE"],
-                    xETUxN = (int)dBToDataTable.Rows[i]["FLD_xETUxN"],
-                    NUMBEx = (int)dBToDataTable.Rows[i]["FLD_NUMBEx"],
+                    RETURN = (int)dBToDataTable.Rows[i]["FLD_RETURN"],
+                    NUMBER = (int)dBToDataTable.Rows[i]["FLD_NUMBER"],
                     MAGIC0 = (int)dBToDataTable.Rows[i]["FLD_MAGIC0"],
                     MAGIC1 = (int)dBToDataTable.Rows[i]["FLD_MAGIC1"],
                     MAGIC2 = (int)dBToDataTable.Rows[i]["FLD_MAGIC2"],
@@ -8050,7 +8050,7 @@ public class World
         }
         else
         {
-            百宝阁服务.xeloadSaleItemAndCustomMenu();
+            百宝阁服务.ReloadSaleItemAndCustomMenu();
         }
     }
 
@@ -8088,8 +8088,8 @@ public class World
                         itmeClass.FLD_AT = (int)dBToDataTable.Rows[i]["FLD_AT1"];
                         itmeClass.FLD_AT_Max = (int)dBToDataTable.Rows[i]["FLD_AT2"];
                         itmeClass.FLD_DF = (int)dBToDataTable.Rows[i]["FLD_DF"];
-                        itmeClass.FLD_xESIDE1 = (int)dBToDataTable.Rows[i]["FLD_xESIDE1"];
-                        itmeClass.FLD_xESIDE2 = (int)dBToDataTable.Rows[i]["FLD_xESIDE2"];
+                        itmeClass.FLD_RESIDE1 = (int)dBToDataTable.Rows[i]["FLD_RESIDE1"];
+                        itmeClass.FLD_RESIDE2 = (int)dBToDataTable.Rows[i]["FLD_RESIDE2"];
                         itmeClass.FLD_JOB_LEVEL = (int)dBToDataTable.Rows[i]["FLD_JOB_LEVEL"];
                         itmeClass.FLD_LEVEL = (int)dBToDataTable.Rows[i]["FLD_LEVEL"];
                         itmeClass.FLD_xECYCLE_MONEY = (int)dBToDataTable.Rows[i]["FLD_xECYCLE_MONEY"];
@@ -8136,7 +8136,7 @@ public class World
                             PVP类 pVP类 = new PVP类
                             {
                                 物品ID = int.Parse(dBToDataTable.Rows[i]["FLD_PID"].ToString()),
-                                物品类型 = (int)dBToDataTable.Rows[i]["FLD_xESIDE2"],
+                                物品类型 = (int)dBToDataTable.Rows[i]["FLD_RESIDE2"],
                                 物品等级 = (int)dBToDataTable.Rows[i]["FLD_LEVEL"]
                             };
                             PVP装备.TryAdd(pVP类.物品ID, pVP类);
@@ -8367,7 +8367,7 @@ public class World
 
     /// <summary>
     /// 【SetDrop】(cài rơi đồ thường) — Nạp bảng rơi đồ của quái thường từ DB.
-    /// Chức năng: SELECT * FROM TBL_XWWL_DxOP ORDER BY FLD_LEVEL1, FLD_LEVEL2 (PublicDb); nạp Drop (DropClass):
+    /// Chức năng: SELECT * FROM TBL_XWWL_DROP ORDER BY FLD_LEVEL1, FLD_LEVEL2 (PublicDb); nạp Drop (DropClass):
     /// mức level quái, PID + MAGIC0-4 + 附魂/绑定, tỷ lệ FLD_PP, 是否开启公告, 会员掉落, MAPID/NPCPID, 数量控制...
     /// mỗi dòng lỗi thì skip và log tên vật phẩm.
     /// Liên quan: World.Drop, DropClass, Set_GSDrop/SetBossDrop (nhóm rơi đồ), khâu quái chết rơi item.
@@ -8377,7 +8377,7 @@ public class World
     {
         try
         {
-            DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_DxOP  ORDER  BY  FLD_LEVEL1,  FLD_LEVEL2", "PublicDb");
+            DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_DROP  ORDER  BY  FLD_LEVEL1,  FLD_LEVEL2", "PublicDb");
             if (dBToDataTable == null)
             {
                 return;
@@ -8450,7 +8450,7 @@ public class World
     // Nạp cấu hình rơi vật phẩm riêng của game server.
     public void InitializeGameServerDropData()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_DxOP_GS  ORDER  BY  FLD_LEVEL1,  FLD_LEVEL2", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_DROP_GS  ORDER  BY  FLD_LEVEL1,  FLD_LEVEL2", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -8509,14 +8509,14 @@ public class World
 
     /// <summary>
     /// 【SetBossDrop】(cài rơi đồ BOSS) — Nạp bảng rơi đồ BOSS từ DB.
-    /// Chức năng: SELECT * FROM TBL_XWWL_BossDxOP ORDER BY FLD_LEVEL1, FLD_LEVEL2 (PublicDb); nạp BossDrop (DropClass)
+    /// Chức năng: SELECT * FROM TBL_XWWL_BossDROP ORDER BY FLD_LEVEL1, FLD_LEVEL2 (PublicDb); nạp BossDrop (DropClass)
     /// với thêm cờ 是否必掉 (rơi bắt buộc); rỗng thì clear list + log "没有物品数据".
     /// Liên quan: World.BossDrop, SetDrop/Set_GSDrop, khâu boss chết rơi item + 是否开启公告 (thông báo server).
     /// </summary>
     // Nạp cấu hình rơi vật phẩm của boss.
     public void InitializeBossDropData()
     {
-        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_BossDxOP  ORDER  BY  FLD_LEVEL1,  FLD_LEVEL2", "PublicDb");
+        DataTable dBToDataTable = DBA.GetDBToDataTable("SELECT  *  FROM  TBL_XWWL_BossDROP  ORDER  BY  FLD_LEVEL1,  FLD_LEVEL2", "PublicDb");
         if (dBToDataTable == null)
         {
             return;
@@ -8600,7 +8600,7 @@ public class World
                 {
                     FLD_PID = (int)dBToDataTable.Rows[i]["FLD_PID"],
                     FLD_PIDX = (int)dBToDataTable.Rows[i]["FLD_PIDX"],
-                    FLD_NUMBEx = (int)dBToDataTable.Rows[i]["FLD_NUMBEx"],
+                    FLD_NUMBER = (int)dBToDataTable.Rows[i]["FLD_NUMBER"],
                     FLD_MAGIC1 = (int)dBToDataTable.Rows[i]["FLD_MAGIC1"],
                     FLD_MAGIC2 = (int)dBToDataTable.Rows[i]["FLD_MAGIC2"],
                     FLD_MAGIC3 = (int)dBToDataTable.Rows[i]["FLD_MAGIC3"],
@@ -8857,7 +8857,7 @@ public class World
                     Form1.WriteLine(1, "加载攻城BOSS数据  出错：" + ex);
                 }
             }
-            Form1.WriteLine(2, "xeload cơ sở dữ liệu [ TBL_XWWL_攻城BOSS ] hoàn tất : " + dBToDataTable.Rows.Count);
+            Form1.WriteLine(2, "Reload cơ sở dữ liệu [ TBL_XWWL_攻城BOSS ] hoàn tất : " + dBToDataTable.Rows.Count);
         }
         dBToDataTable.Dispose();
     }
@@ -8988,7 +8988,7 @@ public class World
                     Form1.WriteLine(1, "加载伏魔洞数据  出错：" + ex);
                 }
             }
-            Form1.WriteLine(2, "xeload cơ sở dữ liệu [ TBL_XWWL_伏魔洞 ] hoàn tất : " + dBToDataTable.Rows.Count);
+            Form1.WriteLine(2, "Reload cơ sở dữ liệu [ TBL_XWWL_伏魔洞 ] hoàn tất : " + dBToDataTable.Rows.Count);
         }
         dBToDataTable.Dispose();
     }
@@ -9031,7 +9031,7 @@ public class World
                     Form1.WriteLine(1, "加载冰宫内城数据  出错：" + ex);
                 }
             }
-            Form1.WriteLine(2, "xeload cơ sở dữ liệu [ TBL_XWWL_冰宫内城 ] hoàn tất : " + dBToDataTable.Rows.Count);
+            Form1.WriteLine(2, "Reload cơ sở dữ liệu [ TBL_XWWL_冰宫内城 ] hoàn tất : " + dBToDataTable.Rows.Count);
         }
         dBToDataTable.Dispose();
     }
@@ -9075,7 +9075,7 @@ public class World
                     Form1.WriteLine(1, "加载活动副本数据  出错：" + ex);
                 }
             }
-            Form1.WriteLine(2, "xeload cơ sở dữ liệu [ TBL_XWWL_活动副本 ] hoàn tất : " + dBToDataTable.Rows.Count);
+            Form1.WriteLine(2, "Reload cơ sở dữ liệu [ TBL_XWWL_活动副本 ] hoàn tất : " + dBToDataTable.Rows.Count);
         }
         dBToDataTable.Dispose();
     }
@@ -9101,7 +9101,7 @@ public class World
                 {
                     ID = (int)dBToDataTable.Rows[i]["ID"],
                     Type = (int)dBToDataTable.Rows[i]["FLD_TYPE"],
-                    xeside = (int)dBToDataTable.Rows[i]["FLD_xESIDE"],
+                    xeside = (int)dBToDataTable.Rows[i]["FLD_RESIDE"],
                     name = dBToDataTable.Rows[i]["FLD_NAME"].ToString(),
                     sql = dBToDataTable.Rows[i]["FLD_SQL"].ToString(),
                     Magic0 = (int)dBToDataTable.Rows[i]["FLD_MAGIC0"],
@@ -9149,7 +9149,7 @@ public class World
                 };
                 反制气功List.TryAdd(反制气功总类2.反制气功ID, 反制气功总类2);
             }
-            Form1.WriteLine(2, "xeload cơ sở dữ liệu [ TBL_XWWL_FZQG ] hoàn tất : " + dBToDataTable.Rows.Count);
+            Form1.WriteLine(2, "Reload cơ sở dữ liệu [ TBL_XWWL_FZQG ] hoàn tất : " + dBToDataTable.Rows.Count);
         }
         dBToDataTable.Dispose();
     }
@@ -9193,7 +9193,7 @@ public class World
                 };
                 升天气功List.TryAdd(升天气功总类2.气功ID, 升天气功总类2);
             }
-            Form1.WriteLine(2, "xeload cơ sở dữ liệu [ 升天气功 ] hoàn tất : " + dBToDataTable.Rows.Count);
+            Form1.WriteLine(2, "Reload cơ sở dữ liệu [ 升天气功 ] hoàn tất : " + dBToDataTable.Rows.Count);
         }
         dBToDataTable.Dispose();
     }
@@ -9234,7 +9234,7 @@ public class World
                 假人出售物品 item = 假人出售物品;
                 假人出售物品列表.Add(item);
             }
-            Form1.WriteLine(2, "xeload cơ sở dữ liệu [ TBL_假人出售物品 ] hoàn tất : " + dBToDataTable.Rows.Count);
+            Form1.WriteLine(2, "Reload cơ sở dữ liệu [ TBL_假人出售物品 ] hoàn tất : " + dBToDataTable.Rows.Count);
         }
         dBToDataTable.Dispose();
     }
@@ -9793,9 +9793,9 @@ public class World
 
     /// <summary>
     /// 【SerNpc】(lưu NPC) — Sinh NPC vào map VÀ ghi vào bảng TBL_XWWL_NPC để lưu vĩnh viễn.
-    /// Chức năng: tạo NpcClass từ MonSter template (FLD_SFYJ=0), thêm vào MapClass, broadcast spawn, rồi INSExT INTO
+    /// Chức năng: tạo NpcClass từ MonSter template (FLD_SFYJ=0), thêm vào MapClass, broadcast spawn, rồi INSERT INTO
     /// TBL_XWWL_NPC (PID, tọa độ, HP, AT, DF, NEWTIME, level, exp...) vào PublicDb — NPC tồn tại qua lần restart sau.
-    /// Liên quan: MonSter, MapClass, DBA.ExeSqlCommand (INSExT TBL_XWWL_NPC — SQL không đổi), AddNpc (bản không lưu DB).
+    /// Liên quan: MonSter, MapClass, DBA.ExeSqlCommand (INSERT TBL_XWWL_NPC — SQL không đổi), AddNpc (bản không lưu DB).
     /// </summary>
     public static void SerNpc(int monsterId, float x, float y, int mapId)
     {
@@ -9843,7 +9843,7 @@ public class World
                     Map.TryAdd(mapClass.MapID, mapClass);
                 }
                 npcClass.SendSpawnDataToNearbyPlayers();
-                DBA.ExeSqlCommand($"INSExT INTO TBL_XWWL_NPC(FLD_PID,FLD_X,FLD_Y,FLD_Z,FLD_FACE0,FLD_FACE,FLD_MID,FLD_NAME,FLD_HP,FLD_AT,FLD_DF,FLD_NPC,FLD_NEWTIME,FLD_LEVEL,FLD_EXP,FLD_SFYJ,FLD_备注)VALUES ({npcClass.FLD_PID},{x},{y},{15},{0},{0},{npcClass.xxjh_Map},'{npcClass.Name}',{npcClass.Max_xxjh_HP},{npcClass.FLD_AT},{npcClass.FLD_DF},{0},{10},{npcClass.Level},{npcClass.xxjh_Exp},{0},'{text}')", "PublicDb");
+                DBA.ExeSqlCommand($"INSERT INTO TBL_XWWL_NPC(FLD_PID,FLD_X,FLD_Y,FLD_Z,FLD_FACE0,FLD_FACE,FLD_MID,FLD_NAME,FLD_HP,FLD_AT,FLD_DF,FLD_NPC,FLD_NEWTIME,FLD_LEVEL,FLD_EXP,FLD_SFYJ,FLD_备注)VALUES ({npcClass.FLD_PID},{x},{y},{15},{0},{0},{npcClass.xxjh_Map},'{npcClass.Name}',{npcClass.Max_xxjh_HP},{npcClass.FLD_AT},{npcClass.FLD_DF},{0},{10},{npcClass.Level},{npcClass.xxjh_Exp},{0},'{text}')", "PublicDb");
             }
         }
         catch (Exception ex)
@@ -9899,7 +9899,7 @@ public class World
                     Map.TryAdd(mapClass.MapID, mapClass);
                 }
                 npcClass.SendSpawnDataToNearbyPlayers();
-                DBA.ExeSqlCommand($"INSExT INTO TBL_XWWL_NPC(FLD_PID,FLD_X,FLD_Y,FLD_Z,FLD_FACE0,FLD_FACE,FLD_MID,FLD_NAME,FLD_HP,FLD_AT,FLD_DF,FLD_NPC,FLD_NEWTIME,FLD_LEVEL,FLD_EXP,FLD_SFYJ,FLD_备注)VALUES ({npcClass.FLD_PID},{x},{y},{15},{0},{0},{npcClass.xxjh_Map},'{npcClass.Name}',{npcClass.Max_xxjh_HP},{npcClass.FLD_AT},{npcClass.FLD_DF},{0},{10},{npcClass.Level},{npcClass.xxjh_Exp},{0},'{text}')", "PublicDb");
+                DBA.ExeSqlCommand($"INSERT INTO TBL_XWWL_NPC(FLD_PID,FLD_X,FLD_Y,FLD_Z,FLD_FACE0,FLD_FACE,FLD_MID,FLD_NAME,FLD_HP,FLD_AT,FLD_DF,FLD_NPC,FLD_NEWTIME,FLD_LEVEL,FLD_EXP,FLD_SFYJ,FLD_备注)VALUES ({npcClass.FLD_PID},{x},{y},{15},{0},{0},{npcClass.xxjh_Map},'{npcClass.Name}',{npcClass.Max_xxjh_HP},{npcClass.FLD_AT},{npcClass.FLD_DF},{0},{10},{npcClass.Level},{npcClass.xxjh_Exp},{0},'{text}')", "PublicDb");
             }
         }
         catch (Exception ex)
@@ -10840,14 +10840,14 @@ public class World
                     int Cash = 0;
                     if (listAddCash.TryGetValue(players.Userid.ToLower(), out Cash))
                     {
-                        var oldCash = players.FLD_xXPIONT;
+                        var oldCash = players.FLD_RXPIONT;
                         DBA.ExeSqlCommand(string.Format("DELETE TBL_ADDCASH WHERE account='{0}'", players.Userid), "rxjhaccount");
-                        players.SendSystemMessage("Cash hiêòn taòi: " + player.FLD_xXPIONT + " @CASH", 7, "" + DateTime.Now.Hour + ":" + DateTime.Now.Minute + "");
+                        players.SendSystemMessage("Cash hiêòn taòi: " + player.FLD_RXPIONT + " @CASH", 7, "" + DateTime.Now.Hour + ":" + DateTime.Now.Minute + "");
                         players.AuditGoldData(Cash, 1, "充值");
                         //player.Check_cash_co_bug_khong += cash;
                         players.SendSystemMessage("Baòn výÌa nhâòn ðýõòc " + Cash + " @CASH týÌ Naòp theÒ", 7, "" + DateTime.Now.Hour + ":" + DateTime.Now.Minute + "");
-                        players.SendSystemMessage("Baòn ðang sõÒ hýÞu: " + players.FLD_xXPIONT + " @CASH", 7, "" + DateTime.Now.Hour + ":" + DateTime.Now.Minute + "");
-                        logo.logaddcash("1 SUCCESS! TK: " + players.Userid + " Nap " + Cash + " @CASH (" + oldCash + " + " + Cash + " = " + players.FLD_xXPIONT + ")");
+                        players.SendSystemMessage("Baòn ðang sõÒ hýÞu: " + players.FLD_RXPIONT + " @CASH", 7, "" + DateTime.Now.Hour + ":" + DateTime.Now.Minute + "");
+                        logo.logaddcash("1 SUCCESS! TK: " + players.Userid + " Nap " + Cash + " @CASH (" + oldCash + " + " + Cash + " = " + players.FLD_RXPIONT + ")");
                         players.LuuDuLieuCash();
                         players.LuuDuLieuNhanVat();
                         Form1.WriteLine(44, "Tài khoản " + players.Userid + " nhận được " + Cash + "Cash Thành công!");

@@ -8,15 +8,15 @@ public class 百宝阁类
 
 	public string NAME;
 
-	public int PxICE;
+	public int PRICE;
 
 	public string DESC;
 
 	public int TYPE;
 
-	public int xETUxN;
+	public int RETURN;
 
-	public int NUMBEx;
+	public int NUMBER;
 
 	public int MAGIC0;
 

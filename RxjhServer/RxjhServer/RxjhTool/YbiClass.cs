@@ -16,9 +16,9 @@ public class YbiClass
 
 	private int _FLD_NJ;
 
-	private int _FLD_xESIDE1;
+	private int _FLD_RESIDE1;
 
-	private int _FLD_xESIDE2;
+	private int _FLD_RESIDE2;
 
 	private int _FLD_SEX;
 
@@ -152,27 +152,27 @@ public class YbiClass
 		}
 	}
 
-	public int FLD_xESIDE1
+	public int FLD_RESIDE1
 	{
 		get
 		{
-			return _FLD_xESIDE1;
+			return _FLD_RESIDE1;
 		}
 		set
 		{
-			_FLD_xESIDE1 = value;
+			_FLD_RESIDE1 = value;
 		}
 	}
 
-	public int FLD_xESIDE2
+	public int FLD_RESIDE2
 	{
 		get
 		{
-			return _FLD_xESIDE2;
+			return _FLD_RESIDE2;
 		}
 		set
 		{
-			_FLD_xESIDE2 = value;
+			_FLD_RESIDE2 = value;
 		}
 	}
 

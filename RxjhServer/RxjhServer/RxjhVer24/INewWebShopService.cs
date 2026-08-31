@@ -2,7 +2,7 @@ namespace xxjhVer23;
 
 public interface INewWebShopService
 {
-	void xeloadSaleItemAndCustomMenu();
+	void ReloadSaleItemAndCustomMenu();
 
 	void OnProcessFullPacket(INewWebShopUser user, byte[] fullPacket);
 

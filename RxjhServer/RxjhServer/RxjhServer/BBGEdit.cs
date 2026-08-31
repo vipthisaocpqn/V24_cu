@@ -177,10 +177,10 @@ public class BBGEdit : Form
 			{
 				textBox1.Text = dBToDataTable.Rows[0]["FLD_PID"].ToString();
 				textBox3.Text = dBToDataTable.Rows[0]["FLD_NAME"].ToString();
-				textBox4.Text = dBToDataTable.Rows[0]["FLD_PxICE"].ToString();
+				textBox4.Text = dBToDataTable.Rows[0]["FLD_PRICE"].ToString();
 				textBox5.Text = dBToDataTable.Rows[0]["FLD_TYPE"].ToString();
-				textBox6.Text = dBToDataTable.Rows[0]["FLD_xETUxN"].ToString();
-				textBox7.Text = dBToDataTable.Rows[0]["FLD_NUMBEx"].ToString();
+				textBox6.Text = dBToDataTable.Rows[0]["FLD_RETURN"].ToString();
+				textBox7.Text = dBToDataTable.Rows[0]["FLD_NUMBER"].ToString();
 				textBox8.Text = dBToDataTable.Rows[0]["FLD_MAGIC0"].ToString();
 				textBox9.Text = dBToDataTable.Rows[0]["FLD_MAGIC1"].ToString();
 				textBox10.Text = dBToDataTable.Rows[0]["FLD_MAGIC2"].ToString();
@@ -217,7 +217,7 @@ public class BBGEdit : Form
 	{
 		string text = ((ItemDef.MyItem)comboBox11.SelectedItem).Value.ToString();
 		listBox3.Items.Clear();
-		string sqlCommand = "select * from TBL_XWWL_ITEM where FLD_xESIDE2='" + text + "'";
+		string sqlCommand = "select * from TBL_XWWL_ITEM where FLD_RESIDE2='" + text + "'";
 		DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "PublicDb");
 		for (int i = 0; i < dBToDataTable.Rows.Count; i++)
 		{
@@ -324,11 +324,11 @@ public class BBGEdit : Form
 				百宝阁类 百宝阁类2 = new 百宝阁类();
 				百宝阁类2.PID = (int)dBToDataTable.Rows[i]["FLD_PID"];
 				百宝阁类2.NAME = dBToDataTable.Rows[i]["FLD_NAME"].ToString();
-				百宝阁类2.PxICE = int.Parse(dBToDataTable.Rows[i]["FLD_PxICE"].ToString());
+				百宝阁类2.PRICE = int.Parse(dBToDataTable.Rows[i]["FLD_PRICE"].ToString());
 				百宝阁类2.DESC = dBToDataTable.Rows[i]["FLD_DESC"].ToString();
 				百宝阁类2.TYPE = (int)dBToDataTable.Rows[i]["FLD_TYPE"];
-				百宝阁类2.xETUxN = (int)dBToDataTable.Rows[i]["FLD_xETUxN"];
-				百宝阁类2.NUMBEx = (int)dBToDataTable.Rows[i]["FLD_NUMBEx"];
+				百宝阁类2.RETURN = (int)dBToDataTable.Rows[i]["FLD_RETURN"];
+				百宝阁类2.NUMBER = (int)dBToDataTable.Rows[i]["FLD_NUMBER"];
 				百宝阁类2.MAGIC0 = (int)dBToDataTable.Rows[i]["FLD_MAGIC0"];
 				百宝阁类2.MAGIC1 = (int)dBToDataTable.Rows[i]["FLD_MAGIC1"];
 				百宝阁类2.MAGIC2 = (int)dBToDataTable.Rows[i]["FLD_MAGIC2"];
@@ -373,7 +373,7 @@ public class BBGEdit : Form
 		}
 		try
 		{
-			string sqlCommand = string.Format("UPDATE ITEMSELL  SET FLD_NAME='{1}',FLD_PxICE={2}, FLD_TYPE={3},FLD_xETUxN={4},FLD_NUMBEx={5},FLD_MAGIC0={6},FLD_MAGIC1={7},FLD_MAGIC2={8},FLD_MAGIC3={9},FLD_MAGIC4={10},FLD_DESC='{11}',FLD_初级附魂={12},FLD_中级附魂={13},FLD_进化={14},FLD_绑定={15},FLD_DAYS={16},FLD_披风={17},FLD_JF={18},FLD_TIME='{19}' WHERE FLD_PID={0}", int.Parse(textBox1.Text), textBox3.Text, int.Parse(textBox4.Text), int.Parse(textBox5.Text), int.Parse(textBox6.Text), int.Parse(textBox7.Text), int.Parse(textBox8.Text), int.Parse(textBox9.Text), int.Parse(textBox10.Text), int.Parse(textBox11.Text), int.Parse(textBox12.Text), textBox14.Text, int.Parse(textBox2.Text), int.Parse(textBox13.Text), int.Parse(textBox16.Text), int.Parse(textBox17.Text), int.Parse(textBox18.Text), int.Parse(textBox19.Text), int.Parse(textBox20.Text), DateTime.Now.AddHours(int.Parse(textBox21.Text)));
+			string sqlCommand = string.Format("UPDATE ITEMSELL  SET FLD_NAME='{1}',FLD_PRICE={2}, FLD_TYPE={3},FLD_RETURN={4},FLD_NUMBER={5},FLD_MAGIC0={6},FLD_MAGIC1={7},FLD_MAGIC2={8},FLD_MAGIC3={9},FLD_MAGIC4={10},FLD_DESC='{11}',FLD_初级附魂={12},FLD_中级附魂={13},FLD_进化={14},FLD_绑定={15},FLD_DAYS={16},FLD_披风={17},FLD_JF={18},FLD_TIME='{19}' WHERE FLD_PID={0}", int.Parse(textBox1.Text), textBox3.Text, int.Parse(textBox4.Text), int.Parse(textBox5.Text), int.Parse(textBox6.Text), int.Parse(textBox7.Text), int.Parse(textBox8.Text), int.Parse(textBox9.Text), int.Parse(textBox10.Text), int.Parse(textBox11.Text), int.Parse(textBox12.Text), textBox14.Text, int.Parse(textBox2.Text), int.Parse(textBox13.Text), int.Parse(textBox16.Text), int.Parse(textBox17.Text), int.Parse(textBox18.Text), int.Parse(textBox19.Text), int.Parse(textBox20.Text), DateTime.Now.AddHours(int.Parse(textBox21.Text)));
 			DBA.ExeSqlCommand(sqlCommand, "BBG");
 			MessageBox.Show("修改成功!");
 			加载百宝阁();
@@ -416,7 +416,7 @@ public class BBGEdit : Form
 					return;
 				}
 			}
-			string sqlCommand = $"insert INTO ITEMSELL ( FLD_PID,FLD_NAME, FLD_PxICE,FLD_TYPE,FLD_xETUxN,FLD_NUMBEx,FLD_MAGIC0,FLD_MAGIC1,FLD_MAGIC2,FLD_MAGIC3,FLD_MAGIC4,FLD_DESC,FLD_初级附魂,FLD_中级附魂,FLD_进化,FLD_绑定,FLD_DAYS,FLD_披风,FLD_JF,FLD_TIME)VALUES({int.Parse(textBox1.Text)},'{textBox3.Text}',{int.Parse(textBox4.Text)},{int.Parse(textBox5.Text)},{int.Parse(textBox6.Text)},{int.Parse(textBox7.Text)},{int.Parse(textBox8.Text)},{int.Parse(textBox9.Text)},{int.Parse(textBox10.Text)},{int.Parse(textBox11.Text)},{int.Parse(textBox12.Text)},'{textBox14.Text}',{int.Parse(textBox2.Text)},{int.Parse(textBox13.Text)},{int.Parse(textBox16.Text)},{int.Parse(textBox17.Text)},{int.Parse(textBox18.Text)},{int.Parse(textBox19.Text)},{int.Parse(textBox20.Text)},'{DateTime.Now.AddHours(int.Parse(textBox21.Text))}')";
+			string sqlCommand = $"insert INTO ITEMSELL ( FLD_PID,FLD_NAME, FLD_PRICE,FLD_TYPE,FLD_RETURN,FLD_NUMBER,FLD_MAGIC0,FLD_MAGIC1,FLD_MAGIC2,FLD_MAGIC3,FLD_MAGIC4,FLD_DESC,FLD_初级附魂,FLD_中级附魂,FLD_进化,FLD_绑定,FLD_DAYS,FLD_披风,FLD_JF,FLD_TIME)VALUES({int.Parse(textBox1.Text)},'{textBox3.Text}',{int.Parse(textBox4.Text)},{int.Parse(textBox5.Text)},{int.Parse(textBox6.Text)},{int.Parse(textBox7.Text)},{int.Parse(textBox8.Text)},{int.Parse(textBox9.Text)},{int.Parse(textBox10.Text)},{int.Parse(textBox11.Text)},{int.Parse(textBox12.Text)},'{textBox14.Text}',{int.Parse(textBox2.Text)},{int.Parse(textBox13.Text)},{int.Parse(textBox16.Text)},{int.Parse(textBox17.Text)},{int.Parse(textBox18.Text)},{int.Parse(textBox19.Text)},{int.Parse(textBox20.Text)},'{DateTime.Now.AddHours(int.Parse(textBox21.Text))}')";
 			DBA.ExeSqlCommand(sqlCommand, "BBG");
 			MessageBox.Show("添加成功!");
 			加载百宝阁();
@@ -955,7 +955,7 @@ public class BBGEdit : Form
             this.label13.Name = "label13";
             this.label13.Size = new System.Drawing.Size(65, 12);
             this.label13.TabIndex = 12;
-            this.label13.Text = "FLD_PxICE:";
+            this.label13.Text = "FLD_PRICE:";
             // 
             // label12
             // 
@@ -991,7 +991,7 @@ public class BBGEdit : Form
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(71, 12);
             this.label8.TabIndex = 7;
-            this.label8.Text = "FLD_xETUxN:";
+            this.label8.Text = "FLD_RETURN:";
             // 
             // label7
             // 
@@ -1000,7 +1000,7 @@ public class BBGEdit : Form
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(71, 12);
             this.label7.TabIndex = 6;
-            this.label7.Text = "FLD_NUMBEx:";
+            this.label7.Text = "FLD_NUMBER:";
             // 
             // label6
             // 

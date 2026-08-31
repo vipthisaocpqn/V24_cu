@@ -515,7 +515,7 @@ public class xWSXB : Form
 		{
 			textBoxWorldID.Text = players.ID_ToanServerCuaNhanVat.ToString();
 			textBoxUserID.Text = players.Userid;
-			textBoxxXPIONT.Text = players.FLD_xXPIONT.ToString();
+			textBoxxXPIONT.Text = players.FLD_RXPIONT.ToString();
 			textBoxName.Text = players.UserName;
 			textBoxPlayerLevel.Text = players.Player_Level.ToString();
 			textBoxPlayerJob.Text = players.Player_Job.ToString();
@@ -542,7 +542,7 @@ public class xWSXB : Form
 			textBox13.Text = players.SoTienTrongKhoLuuChung.ToString();
 			textBox16.Text = players.TitlePoints.ToString();
 			textBox17.Text = players.玫瑰称号积分.ToString();
-			textBox18.Text = players.FLD_xXPIONTX.ToString();
+			textBox18.Text = players.FLD_RXPIONTX.ToString();
 			textBox19.Text = players.FixedDamage.ToString();
 			textBox20.Text = players.GMTool_XacSuat_CuongHoa_HopThanh.ToString();
 			textBox21.Text = players.NapTichLuy.ToString();
@@ -554,7 +554,7 @@ public class xWSXB : Form
 
 	/// <summary>
 	/// 【comboBoxITEMTYPE_SelectedIndexChanged】— Chọn loại vật phẩm → nạp danh sách item theo loại.
-	/// Chức năng: xóa listBoxALLITEM rồi SELECT TBL_XWWL_ITEM WHERE FLD_xESIDE2 = loại đã chọn (PublicDb),
+	/// Chức năng: xóa listBoxALLITEM rồi SELECT TBL_XWWL_ITEM WHERE FLD_RESIDE2 = loại đã chọn (PublicDb),
 	/// thêm cặp (PID, tên) vào danh sách.
 	/// Liên quan: listBoxALLITEM_SelectedIndexChanged (chọn item cụ thể), DBA.GetDBToDataTable.
 	/// </summary>
@@ -562,7 +562,7 @@ public class xWSXB : Form
 	{
 		string text = ((ItemDef.MyItem)comboBoxITEMTYPE.SelectedItem).Value.ToString();
 		listBoxALLITEM.Items.Clear();
-		string sqlCommand = "select * from TBL_XWWL_ITEM where FLD_xESIDE2='" + text + "'";
+		string sqlCommand = "select * from TBL_XWWL_ITEM where FLD_RESIDE2='" + text + "'";
 		DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "PublicDb");
 		for (int i = 0; i < dBToDataTable.Rows.Count; i++)
 		{
@@ -594,7 +594,7 @@ public class xWSXB : Form
 	/// 【buttonSendItem_Click】— Nút "gửi vật phẩm": add item có thuộc tính vào túi nhân vật.
 	/// Chức năng: kiểm tra tên + PID; lấy template ItmeClass.GetItmeID (không tồn tại → báo lỗi); số lượng = textBoxNUM
 	/// (item FLD_SIDE=0 xếp chồng) hoặc 1; mỗi món: tìm ô trống qua GetInventoryEmptySlot (hết chỗ → dừng) rồi gọi
-	/// AddItemWithAttributes — nhánh FLD_xESIDE2=99 dùng bộ tham số đơn, nhánh thường dùng đủ mã thuộc tính
+	/// AddItemWithAttributes — nhánh FLD_RESIDE2=99 dùng bộ tham số đơn, nhánh thường dùng đủ mã thuộc tính
 	/// (SXDM1-4, CHH, ZHH, JH, 绑定 checkBoxBD, TS). Báo lỗi nếu người chơi offline.
 	/// Liên quan: ItmeClass.GetItmeID, Players.GetInventoryEmptySlot, Players.AddItemWithAttributes, World.检查玩家name.
 	/// </summary>
@@ -628,7 +628,7 @@ public class xWSXB : Form
 						MessageBox.Show("没有空位");
 						break;
 					}
-					if (itmeID.FLD_xESIDE2 == 99)
+					if (itmeID.FLD_RESIDE2 == 99)
 					{
 						players.AddItemWithAttributes(int.Parse(textBoxPID.Text), num2, int.Parse(textBoxNUM.Text), int.Parse(textBoxSTDM.Text), 0, 0, 0, 0, 0, 0, 0, checkBoxBD.Checked ? 1 : 0, 0);
 					}
@@ -1164,7 +1164,7 @@ public class xWSXB : Form
 	/// <summary>
 	/// 【comboBoxST_SelectedIndexChanged】— Chọn loại thuộc tính đặc biệt (ST) → tính mã tương ứng.
 	/// Chức năng: tính mã cho textBoxSTDM theo loại ST chọn; lỗi parse bỏ qua.
-	/// Liên quan: textBoxSTSX_TextChanged, buttonSendItem_Click (nhánh FLD_xESIDE2=99 dùng STDM).
+	/// Liên quan: textBoxSTSX_TextChanged, buttonSendItem_Click (nhánh FLD_RESIDE2=99 dùng STDM).
 	/// </summary>
 	private void comboBoxST_SelectedIndexChanged(object sender, EventArgs e)
 	{
@@ -1669,8 +1669,8 @@ public class xWSXB : Form
 			if (players != null)
 			{
 				players.QueryCashShopCurrency();
-				players.FLD_xXPIONT = int.Parse(textBoxxXPIONT.Text);
-				players.FLD_xXPIONTX = int.Parse(textBox18.Text);
+				players.FLD_RXPIONT = int.Parse(textBoxxXPIONT.Text);
+				players.FLD_RXPIONTX = int.Parse(textBox18.Text);
 				players.LuuDuLieuCash();
 				players.Player_Level = int.Parse(textBoxPlayerLevel.Text);
 				players.Player_Job_leve = int.Parse(textBoxPlayerJobLevel.Text);

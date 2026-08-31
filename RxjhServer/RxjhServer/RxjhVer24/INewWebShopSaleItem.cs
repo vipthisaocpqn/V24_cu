@@ -10,9 +10,9 @@ public interface INewWebShopSaleItem
 
 	string FLD_ITEM_DESC { get; set; }
 
-	int FLD_SALE_PxICE { get; set; }
+	int FLD_SALE_PRICE { get; set; }
 
-	int FLD_SALE_PxICE_TYPE { get; set; }
+	int FLD_SALE_PRICE_TYPE { get; set; }
 
 	int FLD_SALE_TYPE1 { get; set; }
 

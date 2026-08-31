@@ -950,234 +950,234 @@ public class Form1 : Form
             this.menuItem109,
             this.menuItem112,
             this.menuItem127});
-            this.menuItem6.Text = "xeload Cơ Sở Dữ Liệu";
+            this.menuItem6.Text = "Reload Cơ Sở Dữ Liệu";
             // 
             // menuItem7
             // 
             this.menuItem7.Index = 0;
-            this.menuItem7.Text = "xeload toàn bộ cấu hình";
+            this.menuItem7.Text = "Reload toàn bộ cấu hình";
             this.menuItem7.Click += new System.EventHandler(this.menuItem7_Click);
             // 
             // menuItem30
             // 
             this.menuItem30.Index = 1;
-            this.menuItem30.Text = "xeload TBL_XWWL_KONGFU";
+            this.menuItem30.Text = "Reload TBL_XWWL_KONGFU";
             this.menuItem30.Click += new System.EventHandler(this.menuItem30_Click);
             // 
             // menuItem28
             // 
             this.menuItem28.Index = 2;
-            this.menuItem28.Text = "xeload XWWL_kill";
+            this.menuItem28.Text = "Reload XWWL_kill";
             this.menuItem28.Click += new System.EventHandler(this.menuItem28_Click);
             // 
             // menuItem8
             // 
             this.menuItem8.Index = 3;
-            this.menuItem8.Text = "xeload TBL_XWWL_NPC";
+            this.menuItem8.Text = "Reload TBL_XWWL_NPC";
             this.menuItem8.Click += new System.EventHandler(this.menuItem8_Click);
             // 
             // menuItem22
             // 
             this.menuItem22.Index = 4;
-            this.menuItem22.Text = "xeload TBL_XWWL_MONSTEx";
+            this.menuItem22.Text = "Reload TBL_XWWL_MONSTEx";
             this.menuItem22.Click += new System.EventHandler(this.menuItem22_Click);
             // 
             // menuItem23
             // 
             this.menuItem23.Index = 5;
-            this.menuItem23.Text = "xeload TBL_XWWL_BossDxOP";
+            this.menuItem23.Text = "Reload TBL_XWWL_BossDROP";
             this.menuItem23.Click += new System.EventHandler(this.menuItem23_Click);
             // 
             // menuItem9
             // 
             this.menuItem9.Index = 6;
-            this.menuItem9.Text = "xeload TBL_XWWL_DxOP";
+            this.menuItem9.Text = "Reload TBL_XWWL_DROP";
             this.menuItem9.Click += new System.EventHandler(this.menuItem9_Click);
             // 
             // menuItem25
             // 
             this.menuItem25.Index = 7;
-            this.menuItem25.Text = "xeload TBL_XWWL_DxOP_GS";
+            this.menuItem25.Text = "Reload TBL_XWWL_DROP_GS";
             this.menuItem25.Click += new System.EventHandler(this.menuItem25_Click);
             // 
             // menuItem10
             // 
             this.menuItem10.Index = 8;
-            this.menuItem10.Text = "xeload TBL_XWWL_OPEN";
+            this.menuItem10.Text = "Reload TBL_XWWL_OPEN";
             this.menuItem10.Click += new System.EventHandler(this.menuItem10_Click);
             // 
             // menuItem11
             // 
             this.menuItem11.Index = 9;
-            this.menuItem11.Text = "xeload TBL_XWWL_ITEM";
+            this.menuItem11.Text = "Reload TBL_XWWL_ITEM";
             this.menuItem11.Click += new System.EventHandler(this.menuItem11_Click);
             // 
             // menuItem12
             // 
             this.menuItem12.Index = 10;
-            this.menuItem12.Text = "xeload TBL_XWWL_SELL";
+            this.menuItem12.Text = "Reload TBL_XWWL_SELL";
             this.menuItem12.Click += new System.EventHandler(this.menuItem12_Click);
             // 
             // menuItem13
             // 
             this.menuItem13.Index = 11;
-            this.menuItem13.Text = "xeload TBL_XWWL_VOME";
+            this.menuItem13.Text = "Reload TBL_XWWL_VOME";
             this.menuItem13.Click += new System.EventHandler(this.menuItem13_Click);
             // 
             // menuItem50
             // 
             this.menuItem50.Index = 12;
-            this.menuItem50.Text = "xeload TBL_XWWL_MAP";
+            this.menuItem50.Text = "Reload TBL_XWWL_MAP";
             this.menuItem50.Click += new System.EventHandler(this.menuItem50_Click);
             // 
             // menuItem14
             // 
             this.menuItem14.Index = 13;
-            this.menuItem14.Text = "xeload TBL_XWWL_Gg";
+            this.menuItem14.Text = "Reload TBL_XWWL_Gg";
             this.menuItem14.Click += new System.EventHandler(this.menuItem14_Click);
             // 
             // menuItem16
             // 
             this.menuItem16.Index = 14;
-            this.menuItem16.Text = "xeload config.ini";
+            this.menuItem16.Text = "Reload config.ini";
             this.menuItem16.Click += new System.EventHandler(this.menuItem16_Click);
             // 
             // menuItem39
             // 
             this.menuItem39.Index = 15;
-            this.menuItem39.Text = "xeload Script";
+            this.menuItem39.Text = "Reload Script";
             this.menuItem39.Click += new System.EventHandler(this.menuItem39_Click);
             // 
             // menuItem42
             // 
             this.menuItem42.Index = 16;
-            this.menuItem42.Text = "xeload 制作物品列表";
+            this.menuItem42.Text = "Reload 制作物品列表";
             this.menuItem42.Click += new System.EventHandler(this.menuItem42_Click);
             // 
             // menuItem43
             // 
             this.menuItem43.Index = 17;
-            this.menuItem43.Text = "xeload ITEMSELL";
+            this.menuItem43.Text = "Reload ITEMSELL";
             this.menuItem43.Click += new System.EventHandler(this.menuItem43_Click);
             // 
             // menuItem44
             // 
             this.menuItem44.Index = 18;
-            this.menuItem44.Text = "xeload ITMECLSS";
+            this.menuItem44.Text = "Reload ITMECLSS";
             this.menuItem44.Click += new System.EventHandler(this.menuItem44_Click);
             // 
             // menuItem45
             // 
             this.menuItem45.Index = 19;
-            this.menuItem45.Text = "xeload 等级奖励";
+            this.menuItem45.Text = "Reload 等级奖励";
             this.menuItem45.Click += new System.EventHandler(this.menuItem45_Click);
             // 
             // menuItem24
             // 
             this.menuItem24.Index = 20;
-            this.menuItem24.Text = "xeload 物品兑换";
+            this.menuItem24.Text = "Reload 物品兑换";
             this.menuItem24.Click += new System.EventHandler(this.menuItem24_Click);
             // 
             // menuItem52
             // 
             this.menuItem52.Index = 21;
-            this.menuItem52.Text = "xeload TBL_XWWL_MISSION";
+            this.menuItem52.Text = "Reload TBL_XWWL_MISSION";
             this.menuItem52.Click += new System.EventHandler(this.menuItem52_Click);
             // 
             // menuItem46
             // 
             this.menuItem46.Index = 22;
-            this.menuItem46.Text = "xeload TBL_XWWL_SKILL";
+            this.menuItem46.Text = "Reload TBL_XWWL_SKILL";
             this.menuItem46.Click += new System.EventHandler(this.menuItem46_Click);
             // 
             // menuItem53
             // 
             this.menuItem53.Index = 23;
-            this.menuItem53.Text = "xeload TBL_XWWL_STONE";
+            this.menuItem53.Text = "Reload TBL_XWWL_STONE";
             this.menuItem53.Click += new System.EventHandler(this.menuItem53_Click);
             // 
             // menuItem41
             // 
             this.menuItem41.Index = 24;
-            this.menuItem41.Text = "xeload TBL_装备洗髓";
+            this.menuItem41.Text = "Reload TBL_装备洗髓";
             this.menuItem41.Click += new System.EventHandler(this.menuItem41_Click_1);
             // 
             // menuItem68
             // 
             this.menuItem68.Index = 25;
-            this.menuItem68.Text = "xeload TBL_英雄职业武器";
+            this.menuItem68.Text = "Reload TBL_英雄职业武器";
             this.menuItem68.Click += new System.EventHandler(this.menuItem68_Click);
             // 
             // menuItem80
             // 
             this.menuItem80.Index = 26;
-            this.menuItem80.Text = "xeload TBL_XWWL_攻城BOSS";
+            this.menuItem80.Text = "Reload TBL_XWWL_攻城BOSS";
             this.menuItem80.Click += new System.EventHandler(this.menuItem80_Click);
             // 
             // menuItem82
             // 
             this.menuItem82.Index = 27;
-            this.menuItem82.Text = "xeload quái vật trong phụ bản hoạt động";
+            this.menuItem82.Text = "Reload quái vật trong phụ bản hoạt động";
             this.menuItem82.Click += new System.EventHandler(this.menuItem82_Click);
             // 
             // menuItem83
             // 
             this.menuItem83.Index = 28;
-            this.menuItem83.Text = "xeload 物品回收";
+            this.menuItem83.Text = "Reload 物品回收";
             this.menuItem83.Click += new System.EventHandler(this.menuItem83_Click);
             // 
             // menuItem89
             // 
             this.menuItem89.Index = 29;
-            this.menuItem89.Text = "xeload nạp tích lũy";
+            this.menuItem89.Text = "Reload nạp tích lũy";
             this.menuItem89.Click += new System.EventHandler(this.menuItem89_Click);
             // 
             // menuItem90
             // 
             this.menuItem90.Index = 30;
-            this.menuItem90.Text = "xeload 假人等级奖励";
+            this.menuItem90.Text = "Reload 假人等级奖励";
             this.menuItem90.Click += new System.EventHandler(this.menuItem90_Click);
             // 
             // menuItem92
             // 
             this.menuItem92.Index = 31;
-            this.menuItem92.Text = "xeload bản đồ vượt ải";
+            this.menuItem92.Text = "Reload bản đồ vượt ải";
             this.menuItem92.Click += new System.EventHandler(this.menuItem92_Click);
             // 
             // menuItem33
             // 
             this.menuItem33.Index = 32;
-            this.menuItem33.Text = "xeload phần thưởng tích điểm";
+            this.menuItem33.Text = "Reload phần thưởng tích điểm";
             this.menuItem33.Click += new System.EventHandler(this.menuItem33_Click);
             // 
             // menuItem35
             // 
             this.menuItem35.Index = 33;
-            this.menuItem35.Text = "xeload TBL_XWWL_职业参数";
+            this.menuItem35.Text = "Reload TBL_XWWL_职业参数";
             this.menuItem35.Click += new System.EventHandler(this.menuItem35_Click);
             // 
             // menuItem36
             // 
             this.menuItem36.Index = 34;
-            this.menuItem36.Text = "xeload TBL_XWWL_强化参数";
+            this.menuItem36.Text = "Reload TBL_XWWL_强化参数";
             this.menuItem36.Click += new System.EventHandler(this.menuItem36_Click_1);
             // 
             // menuItem109
             // 
             this.menuItem109.Index = 35;
-            this.menuItem109.Text = "xeload phần thưởng đại loạn đấu";
+            this.menuItem109.Text = "Reload phần thưởng đại loạn đấu";
             this.menuItem109.Click += new System.EventHandler(this.menuItem109_Click);
             // 
             // menuItem112
             // 
             this.menuItem112.Index = 36;
-            this.menuItem112.Text = "xeload TBL_假人出售物品";
+            this.menuItem112.Text = "Reload TBL_假人出售物品";
             this.menuItem112.Click += new System.EventHandler(this.menuItem112_Click);
             // 
             // menuItem127
             // 
             this.menuItem127.Index = 37;
-            this.menuItem127.Text = "xeload tổ hợp đạo cụ";
+            this.menuItem127.Text = "Reload tổ hợp đạo cụ";
             this.menuItem127.Click += new System.EventHandler(this.menuItem127_Click);
             // 
             // menuItem40

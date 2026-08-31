@@ -73,7 +73,7 @@ public class 游戏公告 : Form
 			MessageBox.Show("公告内容不可以为空");
 			return;
 		}
-		string sqlCommand = "INSExT into TBL_XWWL_Gg(ID,txt,type)values(" + textBox1.Text + ",'" + textBox_1.Text + "'," + textBox_0.Text + ")";
+		string sqlCommand = "INSERT into TBL_XWWL_Gg(ID,txt,type)values(" + textBox1.Text + ",'" + textBox_1.Text + "'," + textBox_0.Text + ")";
 		DBA.ExeSqlCommand(sqlCommand, "PublicDb");
 		method_0();
 	}

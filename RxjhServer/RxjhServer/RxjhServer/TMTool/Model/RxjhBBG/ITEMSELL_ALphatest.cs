@@ -15,16 +15,16 @@
 //        [StringLength(50)]
 //        public string FLD_NAME { get; set; }
 
-//        public int? FLD_PxICE { get; set; }
+//        public int? FLD_PRICE { get; set; }
 
 //        [StringLength(1000)]
 //        public string FLD_DESC { get; set; }
 
 //        public int? FLD_TYPE { get; set; }
 
-//        public int? FLD_xETUxN { get; set; }
+//        public int? FLD_RETURN { get; set; }
 
-//        public int? FLD_NUMBEx { get; set; }
+//        public int? FLD_NUMBER { get; set; }
 
 //        public int? FLD_MAGIC1 { get; set; }
 

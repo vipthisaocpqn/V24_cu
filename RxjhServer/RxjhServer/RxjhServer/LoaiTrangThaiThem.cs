@@ -15,7 +15,7 @@ public class LoaiTrangThaiThem : IDisposable
 
 	private int _FLD_PID;
 
-	private int _FLD_xESIDE1;
+	private int _FLD_RESIDE1;
 
 	// Nghiệp vụ: timer kết thúc trạng thái cộng thêm.
 	public System.Timers.Timer AdditionalStatusTimer { get => npcyd; set => npcyd = value; }
@@ -28,7 +28,7 @@ public class LoaiTrangThaiThem : IDisposable
 	// Nghiệp vụ: mã vật phẩm hoặc hiệu ứng tạo trạng thái.
 	public int AdditionalStatusId { get => FLD_PID; set => FLD_PID = value; }
 	// Nghiệp vụ: vị trí trang bị liên quan tới trạng thái.
-	public int EquipmentSlot { get => FLD_xESIDE1; set => FLD_xESIDE1 = value; }
+	public int EquipmentSlot { get => FLD_RESIDE1; set => FLD_RESIDE1 = value; }
 
 	private double vale
 	{
@@ -54,15 +54,15 @@ public class LoaiTrangThaiThem : IDisposable
 		}
 	}
 
-	public int FLD_xESIDE1
+	public int FLD_RESIDE1
 	{
 		get
 		{
-			return _FLD_xESIDE1;
+			return _FLD_RESIDE1;
 		}
 		set
 		{
-			_FLD_xESIDE1 = value;
+			_FLD_RESIDE1 = value;
 		}
 	}
 
@@ -87,7 +87,7 @@ public class LoaiTrangThaiThem : IDisposable
 	public LoaiTrangThaiThem(Players player, int duration, int itemId, int equipmentSlot)
 	{
 		FLD_PID = itemId;
-		FLD_xESIDE1 = equipmentSlot;
+		FLD_RESIDE1 = equipmentSlot;
 		time = DateTime.Now;
 		time = time.AddMilliseconds(duration);
 		Play = player;
@@ -104,7 +104,7 @@ public class LoaiTrangThaiThem : IDisposable
 	public LoaiTrangThaiThem(Players player, double duration, double itemId, double equipmentSlot)
 	{
 		FLD_PID = (int)itemId;
-		FLD_xESIDE1 = (int)equipmentSlot;
+		FLD_RESIDE1 = (int)equipmentSlot;
 		time = DateTime.Now;
 		time = time.AddMilliseconds(duration);
 		Play = player;
@@ -120,7 +120,7 @@ public class LoaiTrangThaiThem : IDisposable
 	public LoaiTrangThaiThem(Players player, int duration, int itemId, int equipmentSlot, double value)
 	{
 		FLD_PID = itemId;
-		this.FLD_xESIDE1 = equipmentSlot;
+		this.FLD_RESIDE1 = equipmentSlot;
 		vale = value;
 		time = DateTime.Now;
 		time = time.AddMilliseconds(duration);

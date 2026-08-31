@@ -518,7 +518,7 @@ public class YbiForm : Form
 		this.label8.Name = "label8";
 		this.label8.Size = new System.Drawing.Size(77, 12);
 		this.label8.TabIndex = 7;
-		this.label8.Text = "FLD_xESIDE2:";
+		this.label8.Text = "FLD_RESIDE2:";
 		this.label7.AutoSize = true;
 		this.label7.Location = new System.Drawing.Point(12, 191);
 		this.label7.Name = "label7";
@@ -542,7 +542,7 @@ public class YbiForm : Form
 		this.label4.Name = "label4";
 		this.label4.Size = new System.Drawing.Size(77, 12);
 		this.label4.TabIndex = 3;
-		this.label4.Text = "FLD_xESIDE1:";
+		this.label4.Text = "FLD_RESIDE1:";
 		this.label3.AutoSize = true;
 		this.label3.Location = new System.Drawing.Point(12, 353);
 		this.label3.Name = "label3";
@@ -752,7 +752,7 @@ public class YbiForm : Form
 			ybiClass.FLD_Name = text;
 			ybiClass.FLD_说明 = text2;
 			ybiClass.FLD_ZX = array[73];
-			ybiClass.FLD_xESIDE1 = array[74];
+			ybiClass.FLD_RESIDE1 = array[74];
 			ybiClass.FLD_LEVEL = BitConverter.ToInt16(array, 76);
 			ybiClass.FLD_JOB_LEVEL = array[78];
 			ybiClass.FLD_SEX = array[79];
@@ -765,82 +765,82 @@ public class YbiForm : Form
 			ybiClass.FLD_EL = BitConverter.ToInt16(array, 113);
 			ybiClass.FLD_MM1 = BitConverter.ToInt32(array, 108);
 			ybiClass.FLD_MM2 = BitConverter.ToInt32(array, 100);
-			switch (ybiClass.FLD_xESIDE1)
+			switch (ybiClass.FLD_RESIDE1)
 			{
 			case 11:
-				ybiClass.FLD_xESIDE1 = 6;
+				ybiClass.FLD_RESIDE1 = 6;
 				break;
 			case 12:
-				ybiClass.FLD_xESIDE1 = 7;
+				ybiClass.FLD_RESIDE1 = 7;
 				break;
 			case 13:
-				ybiClass.FLD_xESIDE1 = 8;
+				ybiClass.FLD_RESIDE1 = 8;
 				break;
 			case 14:
-				ybiClass.FLD_xESIDE1 = 9;
+				ybiClass.FLD_RESIDE1 = 9;
 				break;
 			case 15:
-				ybiClass.FLD_xESIDE1 = 10;
+				ybiClass.FLD_RESIDE1 = 10;
 				break;
 			case 16:
-				ybiClass.FLD_xESIDE1 = 10;
+				ybiClass.FLD_RESIDE1 = 10;
 				break;
 			case 17:
-				ybiClass.FLD_xESIDE1 = 11;
+				ybiClass.FLD_RESIDE1 = 11;
 				break;
 			case 18:
-				ybiClass.FLD_xESIDE1 = 12;
+				ybiClass.FLD_RESIDE1 = 12;
 				break;
 			case 19:
-				ybiClass.FLD_xESIDE1 = 13;
+				ybiClass.FLD_RESIDE1 = 13;
 				break;
 			}
 			switch (num2)
 			{
 			case 1:
-				ybiClass.FLD_xESIDE2 = 1;
+				ybiClass.FLD_RESIDE2 = 1;
 				break;
 			case 2:
-				ybiClass.FLD_xESIDE2 = 2;
+				ybiClass.FLD_RESIDE2 = 2;
 				break;
 			case 3:
-				ybiClass.FLD_xESIDE2 = 4;
+				ybiClass.FLD_RESIDE2 = 4;
 				break;
 			case 4:
-				ybiClass.FLD_xESIDE2 = 5;
+				ybiClass.FLD_RESIDE2 = 5;
 				break;
 			case 5:
-				ybiClass.FLD_xESIDE2 = 6;
+				ybiClass.FLD_RESIDE2 = 6;
 				break;
 			case 6:
-				ybiClass.FLD_xESIDE2 = 7;
+				ybiClass.FLD_RESIDE2 = 7;
 				break;
 			case 7:
-				ybiClass.FLD_xESIDE2 = 8;
+				ybiClass.FLD_RESIDE2 = 8;
 				break;
 			case 8:
-				ybiClass.FLD_xESIDE2 = 10;
+				ybiClass.FLD_RESIDE2 = 10;
 				break;
 			case 9:
-				ybiClass.FLD_xESIDE2 = 12;
+				ybiClass.FLD_RESIDE2 = 12;
 				break;
 			case 10:
-				ybiClass.FLD_xESIDE2 = 16;
+				ybiClass.FLD_RESIDE2 = 16;
 				break;
 			case 11:
-				ybiClass.FLD_xESIDE2 = 18;
+				ybiClass.FLD_RESIDE2 = 18;
 				break;
 			case 12:
-				ybiClass.FLD_xESIDE2 = 16;
+				ybiClass.FLD_RESIDE2 = 16;
 				break;
 			case 19:
-				ybiClass.FLD_xESIDE2 = 19;
+				ybiClass.FLD_RESIDE2 = 19;
 				break;
 			case 21:
-				ybiClass.FLD_xESIDE2 = 14;
+				ybiClass.FLD_RESIDE2 = 14;
 				break;
 			case 22:
-				ybiClass.FLD_xESIDE2 = 15;
+				ybiClass.FLD_RESIDE2 = 15;
 				break;
 			}
 			ybiClass.FLD_WX = BitConverter.ToInt32(array, 412);
@@ -875,29 +875,29 @@ public class YbiForm : Form
 			}
 			if (ybiClass.FLD_Name.Contains("升天一式 ") || ybiClass.FLD_Name.Contains("升天二式 ") || ybiClass.FLD_Name.Contains("升天三式 ") || ybiClass.FLD_Name.Contains("升天四式 "))
 			{
-				ybiClass.FLD_xESIDE2 = 19;
+				ybiClass.FLD_RESIDE2 = 19;
 			}
 			if (ybiClass.FLD_Name.Contains("气功"))
 			{
-				ybiClass.FLD_xESIDE2 = 19;
+				ybiClass.FLD_RESIDE2 = 19;
 				ybiClass.FLD_MAGIC1 = 0;
 				ybiClass.FLD_WXJD = 0;
 			}
 			if (ybiClass.FLD_Name.Contains("灵宠 "))
 			{
-				ybiClass.FLD_xESIDE2 = 16;
+				ybiClass.FLD_RESIDE2 = 16;
 			}
 			if (ybiClass.FLD_Name.Contains("灵宠月兔") || ybiClass.FLD_Name.Contains(" 灵宠龙猫"))
 			{
-				ybiClass.FLD_xESIDE2 = 16;
+				ybiClass.FLD_RESIDE2 = 16;
 			}
 			if (ybiClass.FLD_Name.Contains("灵宠小白熊") || ybiClass.FLD_Name.Contains("灵宠龙猫") || ybiClass.FLD_Name.Contains("灵宠小白熊"))
 			{
-				ybiClass.FLD_xESIDE2 = 16;
+				ybiClass.FLD_RESIDE2 = 16;
 			}
 			if (ybiClass.FLD_Name.Contains("箱"))
 			{
-				ybiClass.FLD_xESIDE2 = 17;
+				ybiClass.FLD_RESIDE2 = 17;
 			}
 			if (ybiClass.FLD_Name.Contains("真-"))
 			{
@@ -1017,10 +1017,10 @@ public class YbiForm : Form
 					Buffer.BlockCopy(BitConverter.GetBytes(value.FLD_PID), 0, fLD_byte, 0, 4);
 					Buffer.BlockCopy(BitConverter.GetBytes(value.FLD_JOB_LEVEL), 0, fLD_byte, 78, 1);
 					Buffer.BlockCopy(BitConverter.GetBytes(value.FLD_ZX), 0, fLD_byte, 73, 1);
-					Buffer.BlockCopy(BitConverter.GetBytes(value.FLD_xESIDE1), 0, fLD_byte, 74, 1);
+					Buffer.BlockCopy(BitConverter.GetBytes(value.FLD_RESIDE1), 0, fLD_byte, 74, 1);
 					Buffer.BlockCopy(BitConverter.GetBytes(value.FLD_LEVEL), 0, fLD_byte, 76, 2);
 					Buffer.BlockCopy(BitConverter.GetBytes(value.FLD_SEX), 0, fLD_byte, 79, 1);
-					Buffer.BlockCopy(BitConverter.GetBytes(value.FLD_xESIDE2), 0, fLD_byte, 80, 2);
+					Buffer.BlockCopy(BitConverter.GetBytes(value.FLD_RESIDE2), 0, fLD_byte, 80, 2);
 					Buffer.BlockCopy(BitConverter.GetBytes(value.FLD_WEIGHT), 0, fLD_byte, 82, 2);
 					Buffer.BlockCopy(BitConverter.GetBytes(value.FLD_AT1), 0, fLD_byte, 84, 2);
 					Buffer.BlockCopy(BitConverter.GetBytes(value.FLD_AT2), 0, fLD_byte, 86, 2);
@@ -1143,8 +1143,8 @@ public class YbiForm : Form
 			textBox2.Text = ybiClass.FLD_QUESTITEM.ToString();
 			textBox3.Text = ybiClass.FLD_Name;
 			textBox4.Text = ybiClass.FLD_NJ.ToString();
-			textBox5.Text = ybiClass.FLD_xESIDE1.ToString();
-			textBox6.Text = ybiClass.FLD_xESIDE2.ToString();
+			textBox5.Text = ybiClass.FLD_RESIDE1.ToString();
+			textBox6.Text = ybiClass.FLD_RESIDE2.ToString();
 			textBox7.Text = ybiClass.FLD_SEX.ToString();
 			textBox8.Text = ybiClass.FLD_DF.ToString();
 			textBox9.Text = ybiClass.FLD_AT1.ToString();
@@ -1190,8 +1190,8 @@ public class YbiForm : Form
 			ybiClass.FLD_QUESTITEM = int.Parse(textBox2.Text);
 			ybiClass.FLD_Name = textBox3.Text;
 			ybiClass.FLD_NJ = int.Parse(textBox4.Text);
-			ybiClass.FLD_xESIDE1 = int.Parse(textBox5.Text);
-			ybiClass.FLD_xESIDE2 = int.Parse(textBox6.Text);
+			ybiClass.FLD_RESIDE1 = int.Parse(textBox5.Text);
+			ybiClass.FLD_RESIDE2 = int.Parse(textBox6.Text);
 			ybiClass.FLD_SEX = int.Parse(textBox7.Text);
 			ybiClass.FLD_DF = int.Parse(textBox8.Text);
 			ybiClass.FLD_AT1 = int.Parse(textBox9.Text);
@@ -1255,7 +1255,7 @@ public class YbiForm : Form
 				}
 				if (value.FLD_Name.Contains("灵兽宝珠"))
 				{
-					value.FLD_xESIDE2 = 17;
+					value.FLD_RESIDE2 = 17;
 					value.FLD_TYPE = 0;
 				}
 				if (value.FLD_Name.Contains("强化"))
@@ -1270,11 +1270,11 @@ public class YbiForm : Form
 				}
 				if (value.FLD_Name.Contains("箭"))
 				{
-					value.FLD_xESIDE2 = 13;
+					value.FLD_RESIDE2 = 13;
 				}
 				if (value.FLD_Name.Contains("鞍"))
 				{
-					value.FLD_xESIDE2 = 5;
+					value.FLD_RESIDE2 = 5;
 				}
 				if (value.FLD_Name.Contains("璀璨耀石"))
 				{
@@ -1298,7 +1298,7 @@ public class YbiForm : Form
 				}
 				if (value.FLD_PID > 1000000312 && value.FLD_PID < 1000000321)
 				{
-					value.FLD_xESIDE2 = 1792;
+					value.FLD_RESIDE2 = 1792;
 				}
 				if (value.FLD_Name.Contains("药") || value.FLD_Name.Contains("玫瑰") || value.FLD_Name.Contains("参") || value.FLD_Name.Contains("丹"))
 				{
@@ -1306,60 +1306,60 @@ public class YbiForm : Form
 				}
 				if (value.FLD_Name.Contains("盒") || value.FLD_Name.Contains("箱"))
 				{
-					value.FLD_xESIDE2 = 17;
+					value.FLD_RESIDE2 = 17;
 				}
 				if (value.FLD_Name.Contains("武功秘传"))
 				{
-					value.FLD_xESIDE2 = 1792;
+					value.FLD_RESIDE2 = 1792;
 					value.FLD_MAGIC1 = 0;
 					value.FLD_WXJD = 0;
 					value.FLD_WX = 0;
 				}
 				if (value.FLD_Name.Contains("武功秘籍"))
 				{
-					value.FLD_xESIDE2 = 1792;
+					value.FLD_RESIDE2 = 1792;
 					value.FLD_MAGIC1 = 0;
 					value.FLD_WXJD = 0;
 					value.FLD_WX = 0;
 				}
 				if (value.FLD_Name.Contains("武功秘传"))
 				{
-					value.FLD_xESIDE2 = 1792;
+					value.FLD_RESIDE2 = 1792;
 					value.FLD_MAGIC1 = 0;
 					value.FLD_WXJD = 0;
 					value.FLD_WX = 0;
 				}
 				if (value.FLD_Name.Contains("失传的秘籍("))
 				{
-					value.FLD_xESIDE2 = 1792;
+					value.FLD_RESIDE2 = 1792;
 					value.FLD_MAGIC1 = 0;
 					value.FLD_WXJD = 0;
 					value.FLD_WX = 0;
 				}
 				if (value.FLD_Name.Contains("武功秘笈"))
 				{
-					value.FLD_xESIDE2 = 1792;
+					value.FLD_RESIDE2 = 1792;
 					value.FLD_MAGIC1 = 0;
 					value.FLD_WXJD = 0;
 					value.FLD_WX = 0;
 				}
-				if (value.FLD_LEVEL >= 130 && value.FLD_xESIDE2 == 4)
+				if (value.FLD_LEVEL >= 130 && value.FLD_RESIDE2 == 4)
 				{
 					value.FLD_TZ = 1;
 				}
-				if (value.FLD_LEVEL >= 130 && value.FLD_xESIDE2 == 1)
+				if (value.FLD_LEVEL >= 130 && value.FLD_RESIDE2 == 1)
 				{
 					value.FLD_TZ = 1;
 				}
-				if (value.FLD_LEVEL >= 130 && value.FLD_xESIDE2 == 5)
+				if (value.FLD_LEVEL >= 130 && value.FLD_RESIDE2 == 5)
 				{
 					value.FLD_TZ = 1;
 				}
-				if (value.FLD_LEVEL >= 130 && value.FLD_xESIDE2 == 2)
+				if (value.FLD_LEVEL >= 130 && value.FLD_RESIDE2 == 2)
 				{
 					value.FLD_TZ = 1;
 				}
-				if (value.FLD_LEVEL >= 130 && value.FLD_xESIDE2 == 6)
+				if (value.FLD_LEVEL >= 130 && value.FLD_RESIDE2 == 6)
 				{
 					value.FLD_TZ = 1;
 				}
@@ -1378,7 +1378,7 @@ public class YbiForm : Form
 				{
 					if (dBToDataTable.Rows.Count == 0)
 					{
-						DBA.ExeSqlCommand(string.Format("INSExT INTO TBL_XWWL_ITEM (FLD_PID,FLD_NAME,FLD_xESIDE1,FLD_xESIDE2,FLD_SEX,FLD_DF,FLD_AT1,FLD_AT2,FLD_LEVEL,FLD_JOB_LEVEL,FLD_ZX,FLD_MONEY,FLD_WEIGHT,FLD_DES,FLD_WX,FLD_WXJD,FLD_EL,FLD_QUESTITEM,FLD_NJ,FLD_TYPE,FLD_MAGIC1,FLD_MAGIC2,FLD_MAGIC3,FLD_MAGIC4,FLD_MAGIC5,FLD_SIDE,FLD_NEED_FIGHTEXP,FLD_xECYCLE_MONEY,FLD_SALE_MONEY,FLD_UP_LEVEL,FLD_SExIES,FLD_LOCK,FLD_INTEGxATION,FLD_NEED_MONEY,FLD_ZBSJ,FLD_YCDF,FLD_YCAT,FLD_YCHP,FLD_YCJY,FLD_ZBHS,FLD_YCQG,FLD_DFBFB,FLD_ATBFB)  VALUES  ({0},  '{1}',  {2},  {3},{4},  {5},  {6},  {7},  {8},  {9},  {10},  {11},  {12},'{13}',{14},{15},{16},{17},{18},{19},{20},{21},{22},{23},{24},{25},{26},{27},{28},{29},{30},{31},{32},{33},'{34}',{35},{36},{37},{38},'{39}',{40},{41},{42})", value.FLD_PID, value.FLD_Name, value.FLD_xESIDE1, value.FLD_xESIDE2, value.FLD_SEX, value.FLD_DF, value.FLD_AT1, value.FLD_AT2, value.FLD_LEVEL, value.FLD_JOB_LEVEL, value.FLD_ZX, value.FLD_MONEY, value.FLD_WEIGHT, value.FLD_说明, value.FLD_WX, value.FLD_WXJD, value.FLD_EL, value.FLD_QUESTITEM, value.FLD_NJ, value.FLD_TYPE, value.FLD_MAGIC1, 0, 0, 0, 0, value.FLD_SIDE, value.FLD_QGSLL, value.FLD_MM1, value.FLD_MM2, value.FLD_TZ, num2, num3, num4, num5, "YBI新增", 0, 0, 0, 0, "不可回收", 0, 0, 0), "PublicDb");
+						DBA.ExeSqlCommand(string.Format("INSERT INTO TBL_XWWL_ITEM (FLD_PID,FLD_NAME,FLD_RESIDE1,FLD_RESIDE2,FLD_SEX,FLD_DF,FLD_AT1,FLD_AT2,FLD_LEVEL,FLD_JOB_LEVEL,FLD_ZX,FLD_MONEY,FLD_WEIGHT,FLD_DES,FLD_WX,FLD_WXJD,FLD_EL,FLD_QUESTITEM,FLD_NJ,FLD_TYPE,FLD_MAGIC1,FLD_MAGIC2,FLD_MAGIC3,FLD_MAGIC4,FLD_MAGIC5,FLD_SIDE,FLD_NEED_FIGHTEXP,FLD_xECYCLE_MONEY,FLD_SALE_MONEY,FLD_UP_LEVEL,FLD_SExIES,FLD_LOCK,FLD_INTEGxATION,FLD_NEED_MONEY,FLD_ZBSJ,FLD_YCDF,FLD_YCAT,FLD_YCHP,FLD_YCJY,FLD_ZBHS,FLD_YCQG,FLD_DFBFB,FLD_ATBFB)  VALUES  ({0},  '{1}',  {2},  {3},{4},  {5},  {6},  {7},  {8},  {9},  {10},  {11},  {12},'{13}',{14},{15},{16},{17},{18},{19},{20},{21},{22},{23},{24},{25},{26},{27},{28},{29},{30},{31},{32},{33},'{34}',{35},{36},{37},{38},'{39}',{40},{41},{42})", value.FLD_PID, value.FLD_Name, value.FLD_RESIDE1, value.FLD_RESIDE2, value.FLD_SEX, value.FLD_DF, value.FLD_AT1, value.FLD_AT2, value.FLD_LEVEL, value.FLD_JOB_LEVEL, value.FLD_ZX, value.FLD_MONEY, value.FLD_WEIGHT, value.FLD_说明, value.FLD_WX, value.FLD_WXJD, value.FLD_EL, value.FLD_QUESTITEM, value.FLD_NJ, value.FLD_TYPE, value.FLD_MAGIC1, 0, 0, 0, 0, value.FLD_SIDE, value.FLD_QGSLL, value.FLD_MM1, value.FLD_MM2, value.FLD_TZ, num2, num3, num4, num5, "YBI新增", 0, 0, 0, 0, "不可回收", 0, 0, 0), "PublicDb");
 						num++;
 					}
 					dBToDataTable.Clear();
@@ -1416,8 +1416,8 @@ public class YbiForm : Form
 					textBox2.Text = ybiClass.FLD_QUESTITEM.ToString();
 					textBox3.Text = ybiClass.FLD_Name;
 					textBox4.Text = ybiClass.FLD_NJ.ToString();
-					textBox5.Text = ybiClass.FLD_xESIDE1.ToString();
-					textBox6.Text = ybiClass.FLD_xESIDE2.ToString();
+					textBox5.Text = ybiClass.FLD_RESIDE1.ToString();
+					textBox6.Text = ybiClass.FLD_RESIDE2.ToString();
 					textBox7.Text = ybiClass.FLD_SEX.ToString();
 					textBox8.Text = ybiClass.FLD_DF.ToString();
 					textBox9.Text = ybiClass.FLD_AT1.ToString();
@@ -1464,8 +1464,8 @@ public class YbiForm : Form
 					textBox2.Text = ybiClass2.FLD_QUESTITEM.ToString();
 					textBox3.Text = ybiClass2.FLD_Name;
 					textBox4.Text = ybiClass2.FLD_NJ.ToString();
-					textBox5.Text = ybiClass2.FLD_xESIDE1.ToString();
-					textBox6.Text = ybiClass2.FLD_xESIDE2.ToString();
+					textBox5.Text = ybiClass2.FLD_RESIDE1.ToString();
+					textBox6.Text = ybiClass2.FLD_RESIDE2.ToString();
 					textBox7.Text = ybiClass2.FLD_SEX.ToString();
 					textBox8.Text = ybiClass2.FLD_DF.ToString();
 					textBox9.Text = ybiClass2.FLD_AT1.ToString();
@@ -1542,7 +1542,7 @@ public class YbiForm : Form
 		case 1:
 			foreach (YbiClass value2 in ybidate.Values)
 			{
-				if (value2.FLD_xESIDE2 == num2)
+				if (value2.FLD_RESIDE2 == num2)
 				{
 					listBox1.Items.Add(value2.FLD_Name);
 				}
@@ -1551,7 +1551,7 @@ public class YbiForm : Form
 		case 2:
 			foreach (YbiClass value3 in ybidate.Values)
 			{
-				if (value3.FLD_xESIDE2 == num2)
+				if (value3.FLD_RESIDE2 == num2)
 				{
 					listBox1.Items.Add(value3.FLD_Name);
 				}
@@ -1560,7 +1560,7 @@ public class YbiForm : Form
 		case 4:
 			foreach (YbiClass value4 in ybidate.Values)
 			{
-				if (value4.FLD_xESIDE2 == num2)
+				if (value4.FLD_RESIDE2 == num2)
 				{
 					listBox1.Items.Add(value4.FLD_Name);
 				}
@@ -1569,7 +1569,7 @@ public class YbiForm : Form
 		case 5:
 			foreach (YbiClass value5 in ybidate.Values)
 			{
-				if (value5.FLD_xESIDE2 == num2)
+				if (value5.FLD_RESIDE2 == num2)
 				{
 					listBox1.Items.Add(value5.FLD_Name);
 				}
@@ -1578,7 +1578,7 @@ public class YbiForm : Form
 		case 6:
 			foreach (YbiClass value6 in ybidate.Values)
 			{
-				if (value6.FLD_xESIDE2 == num2)
+				if (value6.FLD_RESIDE2 == num2)
 				{
 					listBox1.Items.Add(value6.FLD_Name);
 				}
@@ -1587,7 +1587,7 @@ public class YbiForm : Form
 		case 7:
 			foreach (YbiClass value7 in ybidate.Values)
 			{
-				if (value7.FLD_xESIDE2 == num2)
+				if (value7.FLD_RESIDE2 == num2)
 				{
 					listBox1.Items.Add(value7.FLD_Name);
 				}
@@ -1596,7 +1596,7 @@ public class YbiForm : Form
 		case 8:
 			foreach (YbiClass value8 in ybidate.Values)
 			{
-				if (value8.FLD_xESIDE2 == num2)
+				if (value8.FLD_RESIDE2 == num2)
 				{
 					listBox1.Items.Add(value8.FLD_Name);
 				}
@@ -1605,7 +1605,7 @@ public class YbiForm : Form
 		case 10:
 			foreach (YbiClass value9 in ybidate.Values)
 			{
-				if (value9.FLD_xESIDE2 == num2)
+				if (value9.FLD_RESIDE2 == num2)
 				{
 					listBox1.Items.Add(value9.FLD_Name);
 				}
@@ -1614,7 +1614,7 @@ public class YbiForm : Form
 		case 12:
 			foreach (YbiClass value10 in ybidate.Values)
 			{
-				if (value10.FLD_xESIDE2 == num2)
+				if (value10.FLD_RESIDE2 == num2)
 				{
 					listBox1.Items.Add(value10.FLD_Name);
 				}
@@ -1623,7 +1623,7 @@ public class YbiForm : Form
 		case 15:
 			foreach (YbiClass value11 in ybidate.Values)
 			{
-				if (value11.FLD_xESIDE2 == num2)
+				if (value11.FLD_RESIDE2 == num2)
 				{
 					listBox1.Items.Add(value11.FLD_Name);
 				}
@@ -1632,7 +1632,7 @@ public class YbiForm : Form
 		case 16:
 			foreach (YbiClass value12 in ybidate.Values)
 			{
-				if (value12.FLD_xESIDE2 == num2)
+				if (value12.FLD_RESIDE2 == num2)
 				{
 					listBox1.Items.Add(value12.FLD_Name);
 				}
@@ -1650,7 +1650,7 @@ public class YbiForm : Form
 		case 18:
 			foreach (YbiClass value14 in ybidate.Values)
 			{
-				if (value14.FLD_xESIDE2 == num2)
+				if (value14.FLD_RESIDE2 == num2)
 				{
 					listBox1.Items.Add(value14.FLD_Name);
 				}
@@ -1659,7 +1659,7 @@ public class YbiForm : Form
 		default:
 			foreach (YbiClass value15 in ybidate.Values)
 			{
-				if (value15.FLD_xESIDE2 != 1 && value15.FLD_xESIDE2 != 2 && value15.FLD_xESIDE2 != 4 && value15.FLD_xESIDE2 != 5 && value15.FLD_xESIDE2 != 6 && value15.FLD_xESIDE2 != 7 && value15.FLD_xESIDE2 != 8 && value15.FLD_xESIDE2 != 10 && value15.FLD_xESIDE2 != 12 && value15.FLD_xESIDE2 != 15 && value15.FLD_xESIDE2 != 16 && value15.FLD_xESIDE2 != 17 && value15.FLD_xESIDE2 != 18 && value15.FLD_PID != 1000000001 && value15.FLD_PID != 1000000251 && value15.FLD_PID != 1000000250 && value15.FLD_PID != 1000000071 && value15.FLD_PID != 1000000006 && value15.FLD_PID != 1000000005 && value15.FLD_PID != 1000000026 && value15.FLD_PID != 1000000023 && value15.FLD_PID != 1000000008 && value15.FLD_PID != 1000000003 && value15.FLD_PID != 1000000002 && (value15.FLD_PID <= 900000001 || value15.FLD_PID >= 1000000000) && value15.FLD_TYPE != 6)
+				if (value15.FLD_RESIDE2 != 1 && value15.FLD_RESIDE2 != 2 && value15.FLD_RESIDE2 != 4 && value15.FLD_RESIDE2 != 5 && value15.FLD_RESIDE2 != 6 && value15.FLD_RESIDE2 != 7 && value15.FLD_RESIDE2 != 8 && value15.FLD_RESIDE2 != 10 && value15.FLD_RESIDE2 != 12 && value15.FLD_RESIDE2 != 15 && value15.FLD_RESIDE2 != 16 && value15.FLD_RESIDE2 != 17 && value15.FLD_RESIDE2 != 18 && value15.FLD_PID != 1000000001 && value15.FLD_PID != 1000000251 && value15.FLD_PID != 1000000250 && value15.FLD_PID != 1000000071 && value15.FLD_PID != 1000000006 && value15.FLD_PID != 1000000005 && value15.FLD_PID != 1000000026 && value15.FLD_PID != 1000000023 && value15.FLD_PID != 1000000008 && value15.FLD_PID != 1000000003 && value15.FLD_PID != 1000000002 && (value15.FLD_PID <= 900000001 || value15.FLD_PID >= 1000000000) && value15.FLD_TYPE != 6)
 				{
 					listBox1.Items.Add(value15.FLD_Name);
 				}

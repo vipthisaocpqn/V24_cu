@@ -37,7 +37,7 @@ public class xxjhClass
 
 	public static void AddBinIp(string Binip)
 	{
-		DBA.ExeSqlCommand("INSExT INTO 封IP表 (FLD_BANEDIP) VALUES ('" + Binip + "')", "rxjhaccount");
+		DBA.ExeSqlCommand("INSERT INTO 封IP表 (FLD_BANEDIP) VALUES ('" + Binip + "')", "rxjhaccount");
 	}
 
 	// Cập nhật đồng bộ trạng thái online của tài khoản và nhân vật trong hai cơ sở dữ liệu.
@@ -143,7 +143,7 @@ public class xxjhClass
 		{
 			return DBA.ExeSqlCommand($"UPDATE 天魔神宫信息 SET 占领者='{occupyingGuild}',占领日期='{occupationDate}',城门强化等级={gateStrengthLevel},更新时间='{DateTime.Now.AddHours(World.ThoiGianChiemGiuThangLoiTrongCongThanhChien)}' WHERE 分区='{regionId}'");
 		}
-		return DBA.ExeSqlCommand($"INSExT INTO 天魔神宫信息 (占领日期,占领者,城门强化等级,更新时间,分区) VALUES ({occupationDate},'{occupyingGuild}',{gateStrengthLevel},'{DateTime.Now.AddHours(World.ThoiGianChiemGiuThangLoiTrongCongThanhChien)}','{regionId}')");
+		return DBA.ExeSqlCommand($"INSERT INTO 天魔神宫信息 (占领日期,占领者,城门强化等级,更新时间,分区) VALUES ({occupationDate},'{occupyingGuild}',{gateStrengthLevel},'{DateTime.Now.AddHours(World.ThoiGianChiemGiuThangLoiTrongCongThanhChien)}','{regionId}')");
 	}
 
 	// wrapper tương thích cho API Chinese cập nhật thông tin chiếm giữ công thành.
@@ -201,7 +201,7 @@ public class xxjhClass
 		int dropItemId = itemId, magicValue0 = magic0, magicValue1 = magic1, magicValue2 = magic2, magicValue3 = magic3, magicValue4 = magic4, dropMapId = mapId;
 		if (World.LichSuxoiDo == 1)
 		{
-			string sql = "INSExT  INTO  掉落记录  (FLD_ID,FLD_NAME,FLD_QJID,FLD_PID,FLD_INAME,FLD_MAGIC0,FLD_MAGIC1,FLD_MAGIC2,FLD_MAGIC3,FLD_MAGIC4,FLD_MAP,FLD_X,FLD_Y,FLD_TYPE, 分区) VALUES (@UserId,@UserName,@qjid,@pid,@iname,@magic0,@magic1,@magic2,@magic3,@magic4,@map,@x,@y,@type, @fq)";
+			string sql = "INSERT  INTO  掉落记录  (FLD_ID,FLD_NAME,FLD_QJID,FLD_PID,FLD_INAME,FLD_MAGIC0,FLD_MAGIC1,FLD_MAGIC2,FLD_MAGIC3,FLD_MAGIC4,FLD_MAP,FLD_X,FLD_Y,FLD_TYPE, 分区) VALUES (@UserId,@UserName,@qjid,@pid,@iname,@magic0,@magic1,@magic2,@magic3,@magic4,@map,@x,@y,@type, @fq)";
 			SqlParameter[] prams = new SqlParameter[15]
 			{
 				SqlDBA.MakeInParam("@UserId", SqlDbType.VarChar, 30, dropUserId),
@@ -268,7 +268,7 @@ public class xxjhClass
 		int dropItemId = itemId, magicValue0 = magic0, magicValue1 = magic1, magicValue2 = magic2, magicValue3 = magic3, magicValue4 = magic4, dropMapId = mapId;
 		if (World.LanDauTieuDiet == 1)
 		{
-			string sql = "INSExT  INTO  首爆记录  (FLD_ID,FLD_NAME,FLD_QJID,FLD_PID,FLD_INAME,FLD_MAGIC0,FLD_MAGIC1,FLD_MAGIC2,FLD_MAGIC3,FLD_MAGIC4,FLD_MAP,FLD_X,FLD_Y,FLD_TYPE, 分区) VALUES (@UserId,@UserName,@qjid,@pid,@iname,@magic0,@magic1,@magic2,@magic3,@magic4,@map,@x,@y,@type, @fq)";
+			string sql = "INSERT  INTO  首爆记录  (FLD_ID,FLD_NAME,FLD_QJID,FLD_PID,FLD_INAME,FLD_MAGIC0,FLD_MAGIC1,FLD_MAGIC2,FLD_MAGIC3,FLD_MAGIC4,FLD_MAP,FLD_X,FLD_Y,FLD_TYPE, 分区) VALUES (@UserId,@UserName,@qjid,@pid,@iname,@magic0,@magic1,@magic2,@magic3,@magic4,@map,@x,@y,@type, @fq)";
 			SqlParameter[] prams = new SqlParameter[15]
 			{
 				SqlDBA.MakeInParam("@UserId", SqlDbType.VarChar, 30, dropUserId),
@@ -309,7 +309,7 @@ public class xxjhClass
 		int dropItemId = itemId, magicValue0 = magic0, magicValue1 = magic1, magicValue2 = magic2, magicValue3 = magic3, magicValue4 = magic4, dropMapId = mapId;
 		if (World.LichSuMoHop == 1)
 		{
-			string sql = "INSExT  INTO  开盒记录  (FLD_ID,FLD_NAME,FLD_QJID,FLD_PID,FLD_INAME,FLD_MAGIC0,FLD_MAGIC1,FLD_MAGIC2,FLD_MAGIC3,FLD_MAGIC4,FLD_MAP,FLD_X,FLD_Y,FLD_TYPE,分区) VALUES (@UserId,@UserName,@qjid,@pid,@iname,@magic0,@magic1,@magic2,@magic3,@magic4,@map,@x,@y,@type,@fq)";
+			string sql = "INSERT  INTO  开盒记录  (FLD_ID,FLD_NAME,FLD_QJID,FLD_PID,FLD_INAME,FLD_MAGIC0,FLD_MAGIC1,FLD_MAGIC2,FLD_MAGIC3,FLD_MAGIC4,FLD_MAP,FLD_X,FLD_Y,FLD_TYPE,分区) VALUES (@UserId,@UserName,@qjid,@pid,@iname,@magic0,@magic1,@magic2,@magic3,@magic4,@map,@x,@y,@type,@fq)";
 			SqlParameter[] prams = new SqlParameter[15]
 			{
 				SqlDBA.MakeInParam("@UserId", SqlDbType.VarChar, 30, dropUserId),
@@ -438,7 +438,7 @@ public class xxjhClass
 	{
 		if (World.LichSuCuaHang == 1)
 		{
-			string sql = "INSExT  INTO  商店记录  (FLD_ID,FLD_NAME,FLD_PID,FLD_INAME,FLD_TYPE,FLD_NUM,FLD_PxICE,FLD_MAGIC0,FLD_MAGIC1,FLD_MAGIC2,FLD_MAGIC3,FLD_MAGIC4,FLD_QJID,分区)      VALUES      (@UserId,@UserName,@pid,@iname,@type,@number,@price,@magic0,@magic1,@magic2,@magic3,@magic4,@qjid,@fq)";
+			string sql = "INSERT  INTO  商店记录  (FLD_ID,FLD_NAME,FLD_PID,FLD_INAME,FLD_TYPE,FLD_NUM,FLD_PRICE,FLD_MAGIC0,FLD_MAGIC1,FLD_MAGIC2,FLD_MAGIC3,FLD_MAGIC4,FLD_QJID,分区)      VALUES      (@UserId,@UserName,@pid,@iname,@type,@number,@price,@magic0,@magic1,@magic2,@magic3,@magic4,@qjid,@fq)";
 			SqlParameter[] prams = new SqlParameter[14]
 			{
 				SqlDBA.MakeInParam("@UserId", SqlDbType.VarChar, 30, userId),
@@ -474,7 +474,7 @@ public class xxjhClass
 	{
 		if (World.LichSuKho == 1)
 		{
-			string sql = "INSExT  INTO  仓库记录  (FLD_ID,FLD_NAME,FLD_PID,FLD_INAME,FLD_TYPE,FLD_NUM,FLD_PxICE,FLD_MAGIC0,FLD_MAGIC1,FLD_MAGIC2,FLD_MAGIC3,FLD_MAGIC4,FLD_QJID,分区)      VALUES      (@UserId,@UserName,@pid,@iname,@type,@number,@price,@magic0,@magic1,@magic2,@magic3,@magic4,@qjid,@fq)";
+			string sql = "INSERT  INTO  仓库记录  (FLD_ID,FLD_NAME,FLD_PID,FLD_INAME,FLD_TYPE,FLD_NUM,FLD_PRICE,FLD_MAGIC0,FLD_MAGIC1,FLD_MAGIC2,FLD_MAGIC3,FLD_MAGIC4,FLD_QJID,分区)      VALUES      (@UserId,@UserName,@pid,@iname,@type,@number,@price,@magic0,@magic1,@magic2,@magic3,@magic4,@qjid,@fq)";
 			SqlParameter[] prams = new SqlParameter[14]
 			{
 				SqlDBA.MakeInParam("@UserId", SqlDbType.VarChar, 30, userId),
@@ -510,7 +510,7 @@ public class xxjhClass
 	{
 		if (World.LichSuDungThuoc == 1)
 		{
-			string sql = "INSExT  INTO  药品记录  (FLD_ID,FLD_NAME,FLD_PID,FLD_INAME,FLD_NUM,分区)  VALUES  (@UserId,@UserName,@pid,@iname,@number,@fq)";
+			string sql = "INSERT  INTO  药品记录  (FLD_ID,FLD_NAME,FLD_PID,FLD_INAME,FLD_NUM,分区)  VALUES  (@UserId,@UserName,@pid,@iname,@number,@fq)";
 			SqlParameter[] prams = new SqlParameter[6]
 			{
 				SqlDBA.MakeInParam("@UserId", SqlDbType.VarChar, 30, userId),
@@ -541,7 +541,7 @@ public class xxjhClass
 	{
 		if (World.LichSuHopThanh == 1)
 		{
-			string sql = "INSExT  INTO  合成记录  (FLD_ID,FLD_NAME,FLD_QJID,FLD_PID,FLD_INAME,FLD_MAGIC0,FLD_MAGIC1,FLD_MAGIC2,FLD_MAGIC3,FLD_MAGIC4,FLD_TYPE,FLD_CZID,FLD_SUCCESS,FLD_QHJD,分区)      VALUES      (@UserId,@UserName,@qjid,@pid,@iname,@magic0,@magic1,@magic2,@magic3,@magic4,@type,@czid,@success,@qhjd,@fq)";
+			string sql = "INSERT  INTO  合成记录  (FLD_ID,FLD_NAME,FLD_QJID,FLD_PID,FLD_INAME,FLD_MAGIC0,FLD_MAGIC1,FLD_MAGIC2,FLD_MAGIC3,FLD_MAGIC4,FLD_TYPE,FLD_CZID,FLD_SUCCESS,FLD_QHJD,分区)      VALUES      (@UserId,@UserName,@qjid,@pid,@iname,@magic0,@magic1,@magic2,@magic3,@magic4,@type,@czid,@success,@qhjd,@fq)";
 			SqlParameter[] prams = new SqlParameter[15]
 			{
 				SqlDBA.MakeInParam("@UserId", SqlDbType.VarChar, 30, userId),
@@ -575,7 +575,7 @@ public class xxjhClass
 	{
 		if (World.LichSuTienHoa == 1)
 		{
-			string sql = "INSExT  INTO  进化记录  (FLD_ID,FLD_NAME,FLD_PID,FLD_ML,FLD_HCPID,FLD_QJID,物品名称,分区)  VALUES  (@UserId,@UserName,@pid,@iname,@number,@qjid,@wpmc,@fq)";
+			string sql = "INSERT  INTO  进化记录  (FLD_ID,FLD_NAME,FLD_PID,FLD_ML,FLD_HCPID,FLD_QJID,物品名称,分区)  VALUES  (@UserId,@UserName,@pid,@iname,@number,@qjid,@wpmc,@fq)";
 			SqlParameter[] prams = new SqlParameter[8]
 			{
 				SqlDBA.MakeInParam("@UserId", SqlDbType.VarChar, 30, userId),
@@ -600,7 +600,7 @@ public class xxjhClass
 	// Ghi nhận lịch sử sao chép vật phẩm và thuộc tính của vật phẩm vào GameLog.
 	public static void RecordItemDuplication(string userId, string userName, int itemId, string itemName, int quantity, int globalId, string displayName, string itemAttributes, string regionId)
 	{
-		string sql = "INSExT  INTO  复制记录  (FLD_ID,FLD_NAME,FLD_PID,FLD_ML,FLD_HCPID,FLD_QJID,物品名称,物品属性,分区)  VALUES  (@UserId,@UserName,@pid,@iname,@number,@qjid,@wpmc,@wpsx,@fq)";
+		string sql = "INSERT  INTO  复制记录  (FLD_ID,FLD_NAME,FLD_PID,FLD_ML,FLD_HCPID,FLD_QJID,物品名称,物品属性,分区)  VALUES  (@UserId,@UserName,@pid,@iname,@number,@qjid,@wpmc,@wpsx,@fq)";
 		SqlParameter[] prams = new SqlParameter[9]
 		{
 			SqlDBA.MakeInParam("@UserId", SqlDbType.VarChar, 30, userId),
@@ -627,7 +627,7 @@ public class xxjhClass
 	{
 		if (World.LichSuThe == 1)
 		{
-			string sql = "INSExT  INTO  卡号记录  (FLD_ID,FLD_NAME,FLD_ML,FLD_职业,分区)  VALUES  (@UserId,@UserName,@iname,@number,@fq)";
+			string sql = "INSERT  INTO  卡号记录  (FLD_ID,FLD_NAME,FLD_ML,FLD_职业,分区)  VALUES  (@UserId,@UserName,@iname,@number,@fq)";
 			SqlParameter[] prams = new SqlParameter[5]
 			{
 				SqlDBA.MakeInParam("@UserId", SqlDbType.VarChar, 30, userId),
@@ -651,7 +651,7 @@ public class xxjhClass
 	{
 		if (World.LichSuBachBaoCac == 1)
 		{
-			DBA.ExeSqlCommand($"INSExT  INTO  百宝记录  (UserId,UserName,物品ID,类型,物品数量,元宝数,分区)  VALUES  ('{userId}','{userName}','{itemId}','{transactionType}',{itemQuantity},{goldAmount},'{regionId}')", "GameLog");
+			DBA.ExeSqlCommand($"INSERT  INTO  百宝记录  (UserId,UserName,物品ID,类型,物品数量,元宝数,分区)  VALUES  ('{userId}','{userName}','{itemId}','{transactionType}',{itemQuantity},{goldAmount},'{regionId}')", "GameLog");
 		}
 	}
 
@@ -690,7 +690,7 @@ public class xxjhClass
 	{
 		if (World.LichSuCash == 1)
 		{
-			DBA.ExeSqlCommand($"INSExT  INTO  元宝记录  (账号,名字,类型,来源,币种,数量,分区)  VALUES  ('{accountId}','{characterName}','{transactionType}','{source}','{currencyType}',{amount},'{regionId}')", "GameLog");
+			DBA.ExeSqlCommand($"INSERT  INTO  元宝记录  (账号,名字,类型,来源,币种,数量,分区)  VALUES  ('{accountId}','{characterName}','{transactionType}','{source}','{currencyType}',{amount},'{regionId}')", "GameLog");
 		}
 	}
 
@@ -699,7 +699,7 @@ public class xxjhClass
 	{
 		if (World.LichSuVoCong == 1)
 		{
-			DBA.ExeSqlCommand($"INSExT  INTO  武勋记录  (账号,名字,类型,来源,币种,数量,分区)  VALUES  ('{accountId}','{characterName}','{transactionType}','{source}','{currencyType}',{amount},'{regionId}')", "GameLog");
+			DBA.ExeSqlCommand($"INSERT  INTO  武勋记录  (账号,名字,类型,来源,币种,数量,分区)  VALUES  ('{accountId}','{characterName}','{transactionType}','{source}','{currencyType}',{amount},'{regionId}')", "GameLog");
 		}
 	}
 
@@ -711,7 +711,7 @@ public class xxjhClass
 	// Ghi vị trí xếp hạng nạp và phần thưởng vị trí vào dữ liệu GameLog.
 	public static void WriteRechargeRanking(int id, string accountId, string characterName, string ranking, int mapId, int coordinateX, int coordinateY, int amount, string regionId)
 	{
-		DBA.ExeSqlCommand($"INSExT  INTO  充值排名  (全局id,账号,排名,名称,地图,坐标X,坐标Y,额度,分区信息)  VALUES  ({id},'{accountId}','{ranking}','{characterName}',{mapId},{coordinateX},{coordinateY},{amount},'{regionId}')");
+		DBA.ExeSqlCommand($"INSERT  INTO  充值排名  (全局id,账号,排名,名称,地图,坐标X,坐标Y,额度,分区信息)  VALUES  ({id},'{accountId}','{ranking}','{characterName}',{mapId},{coordinateX},{coordinateY},{amount},'{regionId}')");
 	}
 
 	// Cập nhật người chơi và số điểm nạp trong vị trí xếp hạng hiện có.
@@ -730,7 +730,7 @@ public class xxjhClass
 	{
 		if (World.LichSuDangNhap == 1)
 		{
-			string sql = "INSExT  INTO  登陆记录  (UserId,UserName,UserIp,类型,分区)  VALUES  (@UserId,@UserName,@UserIp,@类型,@分区)";
+			string sql = "INSERT  INTO  登陆记录  (UserId,UserName,UserIp,类型,分区)  VALUES  (@UserId,@UserName,@UserIp,@类型,@分区)";
 			SqlParameter[] prams = new SqlParameter[5]
 			{
 				SqlDBA.MakeInParam("@UserId", SqlDbType.VarChar, 30, userId),
@@ -757,7 +757,7 @@ public class xxjhClass
 	{
 		if (World.LichSuVatPham == 1)
 		{
-			string sql = "INSExT  INTO  物品记录  (UserId,UserName,ToUserId,ToUserName,全局ID,物品ID,物品名,物品数量,物品属性,钱数,类型,分区)      VALUES      (@UserId,@UserName,@ToUserId,@ToUserName,@全局ID,@物品ID,@物品名,@物品数量,@物品属性,@钱数,@类型,@fq)";
+			string sql = "INSERT  INTO  物品记录  (UserId,UserName,ToUserId,ToUserName,全局ID,物品ID,物品名,物品数量,物品属性,钱数,类型,分区)      VALUES      (@UserId,@UserName,@ToUserId,@ToUserName,@全局ID,@物品ID,@物品名,@物品数量,@物品属性,@钱数,@类型,@fq)";
 			SqlParameter[] prams = new SqlParameter[12]
 			{
 				SqlDBA.MakeInParam("@UserId", SqlDbType.VarChar, 30, userId),
@@ -791,7 +791,7 @@ public class xxjhClass
 	{
 		if (World.LichSuKhoa == 1)
 		{
-			string sql = "INSExT  INTO  锁定记录  (UserId,UserName,ToUserId,ToUserName,全局ID,物品ID,物品名,物品数量,物品属性,秘钥,类型,分区)      VALUES      (@UserId,@UserName,@ToUserId,@ToUserName,@全局ID,@物品ID,@物品名,@物品数量,@物品属性,@秘钥,@类型,@fq)";
+			string sql = "INSERT  INTO  锁定记录  (UserId,UserName,ToUserId,ToUserName,全局ID,物品ID,物品名,物品数量,物品属性,秘钥,类型,分区)      VALUES      (@UserId,@UserName,@ToUserId,@ToUserName,@全局ID,@物品ID,@物品名,@物品数量,@物品属性,@秘钥,@类型,@fq)";
 			SqlParameter[] prams = new SqlParameter[12]
 			{
 				SqlDBA.MakeInParam("@UserId", SqlDbType.VarChar, 30, userId),
@@ -823,7 +823,7 @@ public class xxjhClass
 	// Ghi nhận khoản đặt cược của bang hội trong trận bang chiến.
 	public static void RecordGuildWarBet(string userId, string userName, int guildId, int currencyAmount, string regionId)
 	{
-		DBA.ExeSqlCommand($"INSExT  INTO  帮战记录  (UserId,UserName,帮派ID,元宝数,分区)  VALUES  ('{userId}','{userName}',{guildId},{currencyAmount},'{regionId}')", "GameLog");
+		DBA.ExeSqlCommand($"INSERT  INTO  帮战记录  (UserId,UserName,帮派ID,元宝数,分区)  VALUES  ('{userId}','{userName}',{guildId},{currencyAmount},'{regionId}')", "GameLog");
 	}
 
 	// wrapper tương thích cho API Chinese ghi đặt cược bang chiến.
@@ -1235,7 +1235,7 @@ public class xxjhClass
 	// Nghiệp vụ: ghi nhận nhân vật hoàn thành một nhiệm vụ ngày.
 	public static int AddPlayerDailyTaskCompletion(string userId, string userName, int taskId, string regionId)
 	{
-		return DBA.ExeSqlCommand($"INSExT INTO [每日任务]([FLD_Userid],[FLD_UserName],[FLD_TaskID],[FLD_LastTime],[分区])VALUES('{userId}','{userName}',{taskId},'{DateTime.Now}','{regionId}')");
+		return DBA.ExeSqlCommand($"INSERT INTO [每日任务]([FLD_Userid],[FLD_UserName],[FLD_TaskID],[FLD_LastTime],[分区])VALUES('{userId}','{userName}',{taskId},'{DateTime.Now}','{regionId}')");
 	}
 
 	// wrapper tương thích cho API Chinese ghi nhận hoàn thành nhiệm vụ ngày.
@@ -2035,7 +2035,7 @@ public class xxjhClass
 	public static int ConsignDiamonds(string userId, int diamondAmount)
 	{
 		StringBuilder stringBuilder = new StringBuilder();
-		stringBuilder.AppendFormat("UPDATE [TBL_ACCOUNT] SET FLD_xXPIONTX = FLD_xXPIONTX + {1} WHERE FLD_ID = '{0}'", userId, diamondAmount);
+		stringBuilder.AppendFormat("UPDATE [TBL_ACCOUNT] SET FLD_RXPIONTX = FLD_RXPIONTX + {1} WHERE FLD_ID = '{0}'", userId, diamondAmount);
 		return DBA.ExeSqlCommand(stringBuilder.ToString(), "rxjhaccount");
 	}
 
@@ -2043,7 +2043,7 @@ public class xxjhClass
 	public static int ConsignItem(寄存物品类 item)
 	{
 		StringBuilder stringBuilder = new StringBuilder();
-		stringBuilder.AppendFormat("INSExT INTO PLAYITEM (FLD_PID,FLD_NAME,FLD_PxICE,FLD_DESC,FLD_TYPE,FLD_MAGIC0,FLD_MAGIC1,FLD_MAGIC2,FLD_MAGIC3,FLD_MAGIC4,初级附魂,中级附魂,进化,FLD_绑定,FLD_PlayID,FLD_PlayName,ID,FLD_FQ) VALUES ({0},'{1}',{2},'{3}',{4},{5},{6},{7},{8},{9},{10},{11},{12},{13},'{14}','{15}',{16},'{17}')", item.PID, item.NAME, item.PxICE, item.DESC, item.TYPE, item.MAGIC0, item.MAGIC1, item.MAGIC2, item.MAGIC3, item.MAGIC4, item.初级附魂, item.中级附魂, item.进化, item.绑定, item.PlayID, item.PlayName, item.ID, item.分区);
+		stringBuilder.AppendFormat("INSERT INTO PLAYITEM (FLD_PID,FLD_NAME,FLD_PRICE,FLD_DESC,FLD_TYPE,FLD_MAGIC0,FLD_MAGIC1,FLD_MAGIC2,FLD_MAGIC3,FLD_MAGIC4,初级附魂,中级附魂,进化,FLD_绑定,FLD_PlayID,FLD_PlayName,ID,FLD_FQ) VALUES ({0},'{1}',{2},'{3}',{4},{5},{6},{7},{8},{9},{10},{11},{12},{13},'{14}','{15}',{16},'{17}')", item.PID, item.NAME, item.PRICE, item.DESC, item.TYPE, item.MAGIC0, item.MAGIC1, item.MAGIC2, item.MAGIC3, item.MAGIC4, item.初级附魂, item.中级附魂, item.进化, item.绑定, item.PlayID, item.PlayName, item.ID, item.分区);
 		return DBA.ExeSqlCommand(stringBuilder.ToString(), "BBG");
 	}
 
@@ -2100,7 +2100,7 @@ public class xxjhClass
 							ID = (long)dBToDataTable.Rows[0]["ID"],
 							PID = (int)dBToDataTable.Rows[0]["FLD_PID"],
 							NAME = dBToDataTable.Rows[0]["FLD_NAME"].ToString(),
-							PxICE = (int)dBToDataTable.Rows[0]["FLD_PxICE"],
+							PRICE = (int)dBToDataTable.Rows[0]["FLD_PRICE"],
 							DESC = dBToDataTable.Rows[0]["FLD_DESC"].ToString(),
 							TYPE = (int)dBToDataTable.Rows[0]["FLD_TYPE"],
 							MAGIC0 = (int)dBToDataTable.Rows[0]["FLD_MAGIC0"],
@@ -2213,6 +2213,6 @@ public class xxjhClass
 
 	public static void BachBaoCacxecord(string string_0, string string_1, double double_0, string string_2, int int_0, int int_1)
     {
-        DBA.ExeSqlCommand(string.Format("INSExT  INTO  BachBaoCacxecord (UserId,UserName,VatPham_ID,VatPhamTen,VatPhamSoLuong, NguyenBaoSoLuong)  VALUES  ('{0}','{1}','{2}','{3}',{4},{5})", string_0, string_1, double_0, string_2, int_0, int_1));
+        DBA.ExeSqlCommand(string.Format("INSERT  INTO  BachBaoCacxecord (UserId,UserName,VatPham_ID,VatPhamTen,VatPhamSoLuong, NguyenBaoSoLuong)  VALUES  ('{0}','{1}','{2}','{3}',{4},{5})", string_0, string_1, double_0, string_2, int_0, int_1));
     }
 }

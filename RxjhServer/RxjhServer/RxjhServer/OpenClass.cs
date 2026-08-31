@@ -12,7 +12,7 @@ public class OpenClass
 
 	private string _FLD_NAMEX;
 
-	private int _FLD_NUMBEx;
+	private int _FLD_NUMBER;
 
 	private int _FLD_PP;
 
@@ -94,15 +94,15 @@ public class OpenClass
 		}
 	}
 
-	public int FLD_NUMBEx
+	public int FLD_NUMBER
 	{
 		get
 		{
-			return _FLD_NUMBEx;
+			return _FLD_NUMBER;
 		}
 		set
 		{
-			_FLD_NUMBEx = value;
+			_FLD_NUMBER = value;
 		}
 	}
 
@@ -315,7 +315,7 @@ public class OpenClass
 		{
 			foreach (ItmeClass value in World.Itme.Values)
 			{
-				if (value.FLD_xESIDE2 == 1792 && (value.FLD_xESIDE1 == job || value.FLD_xESIDE1 == 0) && (value.FLD_LEVEL == 10 || value.FLD_LEVEL == 60 || value.FLD_LEVEL == 80))
+				if (value.FLD_RESIDE2 == 1792 && (value.FLD_RESIDE1 == job || value.FLD_RESIDE1 == 0) && (value.FLD_LEVEL == 10 || value.FLD_LEVEL == 60 || value.FLD_LEVEL == 80))
 				{
 					arrayList.Add(new OpenClass
 					{
@@ -347,7 +347,7 @@ public class OpenClass
 		{
 			foreach (ItmeClass value3 in World.Itme.Values)
 			{
-				if (value3.FLD_xESIDE2 == 12 && value3.FLD_SEX == SEX && value3.FLD_LEVEL == 1 && !value3.ItmeDES.Contains("激活斗战披风"))
+				if (value3.FLD_RESIDE2 == 12 && value3.FLD_SEX == SEX && value3.FLD_LEVEL == 1 && !value3.ItmeDES.Contains("激活斗战披风"))
 				{
 					arrayList.Add(new OpenClass
 					{
@@ -363,7 +363,7 @@ public class OpenClass
 		{
 			foreach (ItmeClass value4 in World.Itme.Values)
 			{
-				if (value4.FLD_xESIDE2 == 12 && value4.FLD_SEX == SEX && value4.FLD_LEVEL == 1 && value4.ItmeDES.Contains("激活斗战披风"))
+				if (value4.FLD_RESIDE2 == 12 && value4.FLD_SEX == SEX && value4.FLD_LEVEL == 1 && value4.ItmeDES.Contains("激活斗战披风"))
 				{
 					arrayList.Add(new OpenClass
 					{
@@ -379,7 +379,7 @@ public class OpenClass
 		{
 			foreach (ItmeClass value5 in World.Itme.Values)
 			{
-				if (value5.FLD_xESIDE2 == 14 && value5.FLD_ZX == ZX && value5.FLD_SEX == SEX && value5.FLD_LEVEL == 35)
+				if (value5.FLD_RESIDE2 == 14 && value5.FLD_ZX == ZX && value5.FLD_SEX == SEX && value5.FLD_LEVEL == 35)
 				{
 					arrayList.Add(new OpenClass
 					{

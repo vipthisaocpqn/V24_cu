@@ -10,9 +10,9 @@ internal class NewWebShopAccount : INewWebShopAccount
 
 	public int UdefineFunds { get; private set; }
 
-	public int xxPiont => NewWebShopUser.FLD_xXPIONT;
+	public int xxPiont => NewWebShopUser.FLD_RXPIONT;
 
-	public int GiftedxxPiont => NewWebShopUser.FLD_xXPIONTX;
+	public int GiftedxxPiont => NewWebShopUser.FLD_RXPIONTX;
 
 	public List<INewWebShopSaleItem> PurchasedItemList { get; private set; }
 

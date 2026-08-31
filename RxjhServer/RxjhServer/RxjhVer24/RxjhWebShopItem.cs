@@ -15,9 +15,9 @@ internal class xxjhWebShopItem : INewWebShopSaleItem
 	public string FLD_ITEM_DESC { get; set; } = "";
 
 
-	public int FLD_SALE_PxICE { get; set; }
+	public int FLD_SALE_PRICE { get; set; }
 
-	public int FLD_SALE_PxICE_TYPE { get; set; }
+	public int FLD_SALE_PRICE_TYPE { get; set; }
 
 	public int FLD_SALE_TYPE1 { get; set; }
 
@@ -61,8 +61,8 @@ internal class xxjhWebShopItem : INewWebShopSaleItem
 				FLD_ITEM_ID = (int)sqlDataxeader["FLD_ITEM_ID"],
 				FLD_ITEM_NAME = (string)sqlDataxeader["FLD_ITEM_NAME"],
 				FLD_ITEM_DESC = (string)sqlDataxeader["FLD_ITEM_DESC"],
-				FLD_SALE_PxICE = (int)sqlDataxeader["FLD_SALE_PxICE"],
-				FLD_SALE_PxICE_TYPE = (int)sqlDataxeader["FLD_SALE_PxICE_TYPE"],
+				FLD_SALE_PRICE = (int)sqlDataxeader["FLD_SALE_PRICE"],
+				FLD_SALE_PRICE_TYPE = (int)sqlDataxeader["FLD_SALE_PRICE_TYPE"],
 				FLD_SALE_TYPE1 = (int)sqlDataxeader["FLD_SALE_TYPE1"],
 				FLD_SALE_TYPE2 = (int)sqlDataxeader["FLD_SALE_TYPE2"],
 				FLD_ITEM_MAGIC = (int)sqlDataxeader["FLD_ITEM_MAGIC"],

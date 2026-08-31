@@ -426,7 +426,7 @@ public class ScriptClass
 	}
 
 	/// <summary>
-	/// 【GetWorldItme_xeside1】(Lua: GetWorldItme_xeside1) — Đọc FLD_xESIDE1 (loại đeo/trang bị) của item theo ID.
+	/// 【GetWorldItme_xeside1】(Lua: GetWorldItme_xeside1) — Đọc FLD_RESIDE1 (loại đeo/trang bị) của item theo ID.
 	/// Pattern: 物品ID == 0 → ghi tên vào _GetWorldItme_xeside1, trả 0.
 	/// Liên quan: World.Itme, 注册脚本API.
 	/// </summary>
@@ -448,7 +448,7 @@ public class ScriptClass
 			return 0;
 		}
 		ItmeClass value;
-		return World.Itme.TryGetValue(itemId, out value) ? value.FLD_xESIDE1 : 0;
+		return World.Itme.TryGetValue(itemId, out value) ? value.FLD_RESIDE1 : 0;
 	}
 
 	/// <summary>

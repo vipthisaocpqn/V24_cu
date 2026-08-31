@@ -1443,3 +1443,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Restored 367 corrupted SQL keyword tokens across 28 GS source files: `FxOM` -> `FROM`, `WHExE` -> `WHERE`, `OxDEx` -> `ORDER`.
 - Preserved all SQL identifiers, table/column names, predicates, parameters and database behavior; no schema or C# API rename was introduced.
 - The correction removed the `Form1_Load` data-layer syntax failure observed while loading drop, open-box, item-set and shop data.
+
+# Runtime audit 2026-08-31: GS SQL identifier restoration
+
+- Cross-checked malformed identifier variants against the clean GS reference and restored price, return, number, reside, point and drop table names.
+- This correction addresses `Column 'FLD_NUMBEx' does not belong to table`; schema, database objects and query intent were preserved.

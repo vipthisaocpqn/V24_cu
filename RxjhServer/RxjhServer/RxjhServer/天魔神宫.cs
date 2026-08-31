@@ -449,7 +449,7 @@ public class 天魔神宫
 			if (dBToDataTable == null || dBToDataTable.Rows.Count == 0)
 			{
 				World.天魔神宫占领者 = players.TenBangHoi;
-				DBA.ExeSqlCommand(string.Format("INSExT INTO 天魔神宫信息 (占领者,占领日期,城门强化等级,分区) VALUES ('{0}',{1},{2},'{3}')", players.TenBangHoi, Converter.DateTimeToString(DateTime.Now), "0", World.MaPhanKhu));
+				DBA.ExeSqlCommand(string.Format("INSERT INTO 天魔神宫信息 (占领者,占领日期,城门强化等级,分区) VALUES ('{0}',{1},{2},'{3}')", players.TenBangHoi, Converter.DateTimeToString(DateTime.Now), "0", World.MaPhanKhu));
 			}
 			dBToDataTable.Dispose();
 			if (players.BangChuLienMinhMonPhai != "")

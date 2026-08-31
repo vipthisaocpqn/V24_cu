@@ -10,7 +10,7 @@ public class 寄存物品类
 
 	public string NAME;
 
-	public int PxICE;
+	public int PRICE;
 
 	public string DESC;
 

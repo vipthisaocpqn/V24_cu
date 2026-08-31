@@ -179,7 +179,7 @@ public class FormCreateCdk : Form
 					DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "GameLog");
 					if (dBToDataTable != null && dBToDataTable.Rows.Count == 0)
 					{
-						sqlCommand = "INSExT [兑换记录] (FLD_CDK,玩家名字,称号,物品编号,元宝,IP地址,是否使用,时间,说明,分区) VALUES ('" + text + "','" + string.Empty + "'," + int.Parse(txtFQ.Text) + "," + int.Parse(textBox3.Text) + " ," + int.Parse(textBox1.Text) + ",'" + string.Empty + "',0 ,'" + DateTime.Now.ToString() + "','" + textBox2.Text + "','" + regionCode + "')";
+						sqlCommand = "INSERT [兑换记录] (FLD_CDK,玩家名字,称号,物品编号,元宝,IP地址,是否使用,时间,说明,分区) VALUES ('" + text + "','" + string.Empty + "'," + int.Parse(txtFQ.Text) + "," + int.Parse(textBox3.Text) + " ," + int.Parse(textBox1.Text) + ",'" + string.Empty + "',0 ,'" + DateTime.Now.ToString() + "','" + textBox2.Text + "','" + regionCode + "')";
 						if (DBA.ExeSqlCommand(sqlCommand, "GameLog") > 0)
 						{
 							regScueessQty++;

@@ -8,9 +8,9 @@ public interface INewWebShopUser
 
 	string Userid { get; }
 
-	int FLD_xXPIONT { get; }
+	int FLD_RXPIONT { get; }
 
-	int FLD_xXPIONTX { get; }
+	int FLD_RXPIONTX { get; }
 
 	// Nghiệp vụ: truy vấn số nguyên bảo hiện có để xử lý giao dịch web shop.
 	void QueryCashShopCurrency();

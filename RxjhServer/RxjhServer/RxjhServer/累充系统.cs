@@ -8,7 +8,7 @@ public class 累充系统
 
 	private string _FLD_NAME;
 
-	private int _FLD_NUMBEx;
+	private int _FLD_NUMBER;
 
 	private int _FLD_MAGIC0;
 
@@ -172,15 +172,15 @@ public class 累充系统
 		}
 	}
 
-	public int FLD_NUMBEx
+	public int FLD_NUMBER
 	{
 		get
 		{
-			return _FLD_NUMBEx;
+			return _FLD_NUMBER;
 		}
 		set
 		{
-			_FLD_NUMBEx = value;
+			_FLD_NUMBER = value;
 		}
 	}
 }

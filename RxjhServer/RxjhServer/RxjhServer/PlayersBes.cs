@@ -715,9 +715,9 @@ public class PlayersBes : 气功属性
 
 	private long _SoTienTrongKhoLuuChung;
 
-	private int _FLD_xXPIONT;
+	private int _FLD_RXPIONT;
 
-	private int _FLD_xXPIONTX;
+	private int _FLD_RXPIONTX;
 
 	private int _FLD_Coin;
 
@@ -3195,27 +3195,27 @@ public class PlayersBes : 气功属性
 		}
 	}
 
-	public int FLD_xXPIONT
+	public int FLD_RXPIONT
 	{
 		get
 		{
-			return _FLD_xXPIONT;
+			return _FLD_RXPIONT;
 		}
 		set
 		{
-			_FLD_xXPIONT = value;
+			_FLD_RXPIONT = value;
 		}
 	}
 
-	public int FLD_xXPIONTX
+	public int FLD_RXPIONTX
 	{
 		get
 		{
-			return _FLD_xXPIONTX;
+			return _FLD_RXPIONTX;
 		}
 		set
 		{
-			_FLD_xXPIONTX = value;
+			_FLD_RXPIONTX = value;
 		}
 	}
 
@@ -7650,7 +7650,7 @@ public class PlayersBes : 气功属性
 			return;
 		}
 		item.CalculateItemAttributes(0, 0);
-		if (!World.装备检测list.TryGetValue(item.FLD_xESIDE2, out var value2) || !ValidateItemSystem(item, value2))
+		if (!World.装备检测list.TryGetValue(item.FLD_RESIDE2, out var value2) || !ValidateItemSystem(item, value2))
 		{
 			return;
 		}
@@ -10706,8 +10706,8 @@ public class PlayersBes : 气功属性
 	// Tính các thuộc tính cộng thêm của trang bị ngọc theo ô và cấp cường hóa.
 	public void CalculateOrbAdditionalAttributes(int equipmentSide, int itemPosition, int enhancementLevel)
 	{
-		int FLD_xESIDE2 = equipmentSide; int 位置 = itemPosition; int 强化等级 = enhancementLevel;
-		switch (FLD_xESIDE2)
+		int FLD_RESIDE2 = equipmentSide; int 位置 = itemPosition; int 强化等级 = enhancementLevel;
+		switch (FLD_RESIDE2)
 		{
 		case 1:
 			if (TrangBiONgoc[位置].ItemId != 0)
@@ -11445,7 +11445,7 @@ public class PlayersBes : 气功属性
 				continue;
 			}
 			num = TrangBiDaMacTrongO[i].FLD_强化数量;
-			switch (物品类2.FLD_xESIDE2)
+			switch (物品类2.FLD_RESIDE2)
 			{
 			case 32:
 				if (物品类2.ItemId != 0L && 物品类3.ItemId != 0)
@@ -11577,7 +11577,7 @@ public class PlayersBes : 气功属性
 				break;
 			}
 			}
-			Buffer.BlockCopy(BitConverter.GetBytes(物品类2.FLD_xESIDE2), 0, array, 12 + i * 36, 2);
+			Buffer.BlockCopy(BitConverter.GetBytes(物品类2.FLD_RESIDE2), 0, array, 12 + i * 36, 2);
 			Buffer.BlockCopy(BitConverter.GetBytes(num), 0, array, 18 + i * 36, 2);
 			Buffer.BlockCopy(BitConverter.GetBytes(value3), 0, array, 22 + i * 36, 2);
 			Buffer.BlockCopy(BitConverter.GetBytes(value), 0, array, 30 + i * 36, 2);
@@ -14877,13 +14877,13 @@ public class PlayersBes : 气功属性
 				{
 					goto IL_1102;
 				}
-				if ((value.FLD_xESIDE2 == 14 && !检查门甲条件((int)TrangBiDaMacTrongO[i].ItemId)) || Player_Level < value.FLD_LEVEL || Player_Job_leve < value.FLD_JOB_LEVEL)
+				if ((value.FLD_RESIDE2 == 14 && !检查门甲条件((int)TrangBiDaMacTrongO[i].ItemId)) || Player_Level < value.FLD_LEVEL || Player_Job_leve < value.FLD_JOB_LEVEL)
 				{
 					continue;
 				}
-				if (value.FLD_xESIDE1 != 0)
+				if (value.FLD_RESIDE1 != 0)
 				{
-					if (value.FLD_xESIDE2 == 13)
+					if (value.FLD_RESIDE2 == 13)
 					{
 						if (Player_Job == 11)
 						{
@@ -14897,7 +14897,7 @@ public class PlayersBes : 气功属性
 							continue;
 						}
 					}
-					else if (value.FLD_xESIDE1 != Player_Job)
+					else if (value.FLD_RESIDE1 != Player_Job)
 					{
 						continue;
 					}
@@ -14907,7 +14907,7 @@ public class PlayersBes : 气功属性
 					continue;
 				}
 				FLD_TrangBi_Them_ThucTinh = 0;
-				CalculateOrbAdditionalAttributes(TrangBiDaMacTrongO[i].FLD_xESIDE2, i, TrangBiDaMacTrongO[i].FLD_强化数量);
+				CalculateOrbAdditionalAttributes(TrangBiDaMacTrongO[i].FLD_RESIDE2, i, TrangBiDaMacTrongO[i].FLD_强化数量);
 				switch (i)
 				{
 				case 0:
@@ -14972,11 +14972,11 @@ public class PlayersBes : 气功属性
 				FLD_TrangBi_Them_SucTaiVoCong += (int)((double)TongSucTaiCuaNhanVat * ((double)TrangBiDaMacTrongO[i].AddedWeight * 0.01));
 				DaTongSatThuongLenQuaiVat += TrangBiDaMacTrongO[i].MonsterDamage;
 				FLD_TrangBi_ThemPhanTram_ChienLuc += TrangBiDaMacTrongO[i].PlayerCombatPowerPercent;
-				if (value.FLD_xESIDE2 == 16)
+				if (value.FLD_RESIDE2 == 16)
 				{
 					CalculatePetAdditionalAttributes(TrangBiDaMacTrongO[i]);
 				}
-				if (TrangBiDaMacTrongO[i].FLD_xESIDE2 == 1)
+				if (TrangBiDaMacTrongO[i].FLD_RESIDE2 == 1)
 				{
 					if (TrangBiDaMacTrongO[i].EnhancementLevel >= 15)
 					{
@@ -14987,7 +14987,7 @@ public class PlayersBes : 气功属性
 				{
 					goto IL_176d;
 				}
-				if (TrangBiDaMacTrongO[i].FLD_xESIDE2 == 1)
+				if (TrangBiDaMacTrongO[i].FLD_RESIDE2 == 1)
 				{
 					if (TrangBiDaMacTrongO[i].EnhancementLevel >= 14)
 					{
@@ -15124,13 +15124,13 @@ public class PlayersBes : 气功属性
 				FLD_TrangBi_Them_PhongThu += FLD_TrangBi_Them_Khi;
 				goto IL_1b95;
 				IL_1db6:
-				if (TrangBiDaMacTrongO[i].FLD_xESIDE2 == 12)
+				if (TrangBiDaMacTrongO[i].FLD_RESIDE2 == 12)
 				{
 					HasFiveElementsCloakCharm();
 					FLD_TrangBi_Them_ChinhXacTheoPhanTram += TrangBiDaMacTrongO[i].AttributeAccuracyPercent;
 					FLD_TrangBi_Them_NeTranh += TrangBiDaMacTrongO[i].AttributeEvasionBonus;
 				}
-				if (TrangBiDaMacTrongO[i].FLD_xESIDE2 == 1 || TrangBiDaMacTrongO[i].FLD_xESIDE2 == 2 || TrangBiDaMacTrongO[i].FLD_xESIDE2 == 4 || TrangBiDaMacTrongO[i].FLD_xESIDE2 == 5 || (TrangBiDaMacTrongO[i].FLD_xESIDE2 == 6 && TrangBiDaMacTrongO[i].FLD_LEVEL >= 170))
+				if (TrangBiDaMacTrongO[i].FLD_RESIDE2 == 1 || TrangBiDaMacTrongO[i].FLD_RESIDE2 == 2 || TrangBiDaMacTrongO[i].FLD_RESIDE2 == 4 || TrangBiDaMacTrongO[i].FLD_RESIDE2 == 5 || (TrangBiDaMacTrongO[i].FLD_RESIDE2 == 6 && TrangBiDaMacTrongO[i].FLD_LEVEL >= 170))
 				{
 					switch (TrangBiDaMacTrongO[i].EnhancementLevel)
 					{
@@ -15160,7 +15160,7 @@ public class PlayersBes : 气功属性
 						break;
 					}
 				}
-				if (TrangBiDaMacTrongO[i].FLD_xESIDE2 == 7 || TrangBiDaMacTrongO[i].FLD_xESIDE2 == 8 || (TrangBiDaMacTrongO[i].FLD_xESIDE2 == 10 && TrangBiDaMacTrongO[i].FLD_LEVEL >= 170))
+				if (TrangBiDaMacTrongO[i].FLD_RESIDE2 == 7 || TrangBiDaMacTrongO[i].FLD_RESIDE2 == 8 || (TrangBiDaMacTrongO[i].FLD_RESIDE2 == 10 && TrangBiDaMacTrongO[i].FLD_LEVEL >= 170))
 				{
 					switch (TrangBiDaMacTrongO[i].EnhancementLevel)
 					{
@@ -15185,27 +15185,27 @@ public class PlayersBes : 气功属性
 						break;
 					}
 				}
-				if (TrangBiDaMacTrongO[i].FLD_xESIDE2 == 4 && TrangBiDaMacTrongO[i].EnhancementLevel == 15)
+				if (TrangBiDaMacTrongO[i].FLD_RESIDE2 == 4 && TrangBiDaMacTrongO[i].EnhancementLevel == 15)
 				{
 					FLD_TrangBi_Them_TanCong += World.武器十五阶段添加攻击;
 				}
-				if (TrangBiDaMacTrongO[i].FLD_xESIDE2 == 4 && TrangBiDaMacTrongO[i].EnhancementLevel == 16)
+				if (TrangBiDaMacTrongO[i].FLD_RESIDE2 == 4 && TrangBiDaMacTrongO[i].EnhancementLevel == 16)
 				{
 					FLD_TrangBi_Them_TanCong += World.武器十六阶段添加攻击;
 				}
-				if (TrangBiDaMacTrongO[i].FLD_xESIDE2 == 4 && TrangBiDaMacTrongO[i].EnhancementLevel == 17)
+				if (TrangBiDaMacTrongO[i].FLD_RESIDE2 == 4 && TrangBiDaMacTrongO[i].EnhancementLevel == 17)
 				{
 					FLD_TrangBi_Them_TanCong += World.武器十七阶段添加攻击;
 				}
-				if (TrangBiDaMacTrongO[i].FLD_xESIDE2 == 4 && TrangBiDaMacTrongO[i].EnhancementLevel == 18)
+				if (TrangBiDaMacTrongO[i].FLD_RESIDE2 == 4 && TrangBiDaMacTrongO[i].EnhancementLevel == 18)
 				{
 					FLD_TrangBi_Them_TanCong += World.武器十八阶段添加攻击;
 				}
-				if (TrangBiDaMacTrongO[i].FLD_xESIDE2 == 4 && TrangBiDaMacTrongO[i].EnhancementLevel == 19)
+				if (TrangBiDaMacTrongO[i].FLD_RESIDE2 == 4 && TrangBiDaMacTrongO[i].EnhancementLevel == 19)
 				{
 					FLD_TrangBi_Them_TanCong += World.武器十九阶段添加攻击;
 				}
-				if (TrangBiDaMacTrongO[i].FLD_xESIDE2 == 4 && TrangBiDaMacTrongO[i].EnhancementLevel == 20)
+				if (TrangBiDaMacTrongO[i].FLD_RESIDE2 == 4 && TrangBiDaMacTrongO[i].EnhancementLevel == 20)
 				{
 					FLD_TrangBi_Them_TanCong += World.武器二十阶段添加攻击;
 				}
@@ -15243,7 +15243,7 @@ public class PlayersBes : 气功属性
 					FLD_TrangBi_Them_TanCong += 15;
 					FLD_TrangBi_Them_PhongThu += 10;
 				}
-				switch (value.FLD_xESIDE2)
+				switch (value.FLD_RESIDE2)
 				{
 				case 1:
 					if (FLD_TrangBi_Them_ThucTinh > 0)
@@ -15252,25 +15252,25 @@ public class PlayersBes : 气功属性
 						FLD_TrangBi_Them_PhongThu += num10;
 						LucPhongThuCuaTrangPhuc += num10;
 					}
-					if (IsStarEquipment(TrangBiDaMacTrongO[i].ItemId, TrangBiDaMacTrongO[i].FLD_xESIDE2))
+					if (IsStarEquipment(TrangBiDaMacTrongO[i].ItemId, TrangBiDaMacTrongO[i].FLD_RESIDE2))
 					{
 						num2++;
 					}
 					break;
 				case 2:
-					if (IsStarEquipment(TrangBiDaMacTrongO[i].ItemId, TrangBiDaMacTrongO[i].FLD_xESIDE2))
+					if (IsStarEquipment(TrangBiDaMacTrongO[i].ItemId, TrangBiDaMacTrongO[i].FLD_RESIDE2))
 					{
 						num2++;
 					}
 					break;
 				case 5:
-					if (IsStarEquipment(TrangBiDaMacTrongO[i].ItemId, TrangBiDaMacTrongO[i].FLD_xESIDE2))
+					if (IsStarEquipment(TrangBiDaMacTrongO[i].ItemId, TrangBiDaMacTrongO[i].FLD_RESIDE2))
 					{
 						num2++;
 					}
 					break;
 				case 6:
-					if (IsStarEquipment(TrangBiDaMacTrongO[i].ItemId, TrangBiDaMacTrongO[i].FLD_xESIDE2))
+					if (IsStarEquipment(TrangBiDaMacTrongO[i].ItemId, TrangBiDaMacTrongO[i].FLD_RESIDE2))
 					{
 						num2++;
 					}
@@ -19608,10 +19608,10 @@ public class PlayersBes : 气功属性
 						break;
 					}
 				}
-				if (FLD_xXPIONT >= World.帐号总元宝上限)
+				if (FLD_RXPIONT >= World.帐号总元宝上限)
 				{
 					string[] array = new string[9] { "玩家元宝总数超出系统允许上限[", Userid, "]-[", UserName, "][元宝总数：", null, null, null, null };
-					array[5] = FLD_xXPIONT.ToString();
+					array[5] = FLD_RXPIONT.ToString();
 					array[6] = "]      [系统允许上限数量：";
 					array[7] = World.帐号总元宝上限.ToString();
 					array[8] = "]";
@@ -19619,7 +19619,7 @@ public class PlayersBes : 气功属性
 					switch (World.元宝检测操作)
 					{
 					case 1:
-						FLD_xXPIONT = 0;
+						FLD_RXPIONT = 0;
 						LuuDuLieuCash();
 						return;
 					case 2:
@@ -19630,10 +19630,10 @@ public class PlayersBes : 气功属性
 			}
 			if (type == 0)
 			{
-				FLD_xXPIONT -= gold;
-				if (FLD_xXPIONT < 0)
+				FLD_RXPIONT -= gold;
+				if (FLD_RXPIONT < 0)
 				{
-					FLD_xXPIONT = 0;
+					FLD_RXPIONT = 0;
 					BanAccount(720, Userid, "元宝为负数");
 				}
 				SendSystemMessage("ÐaÞ duÌng " + gold + " @Cash [" + DateTime.Now.ToString() + "].", 22, source ?? "");
@@ -19642,7 +19642,7 @@ public class PlayersBes : 气功属性
 			}
 			else
 			{
-				FLD_xXPIONT += gold;
+				FLD_RXPIONT += gold;
 				SendSystemMessage("Nhâòn ðýõòc " + gold + " @Cash [" + DateTime.Now.ToString() + "].", 22, source ?? "");
 				xxjhClass.RecordCurrencyChange(Userid, UserName, "增加", source, "元宝", gold, World.MaPhanKhu);
 			}
@@ -19655,7 +19655,7 @@ public class PlayersBes : 气功属性
 	{
 		if (bonusGold > 0)
 		{
-			FLD_xXPIONT += bonusGold;
+			FLD_RXPIONT += bonusGold;
 			SendSystemMessage("推广返利,您获得" + bonusGold + "个元宝 [" + DateTime.Now.ToString() + "]。", 22, source ?? "");
 				xxjhClass.RecordCurrencyChange(Userid, UserName, "增加", source, "元宝", bonusGold, World.MaPhanKhu);
 		}
@@ -19752,12 +19752,12 @@ public class PlayersBes : 气功属性
 			{
 				num = (int)((double)nPrice * num6);
 			}
-			int num7 = (int)dataTable.Rows[0]["FLD_xXPIONT"];
+			int num7 = (int)dataTable.Rows[0]["FLD_RXPIONT"];
 			if (num >= 1)
 			{
 				num7 += num;
 			}
-			int rxpiontx = (int)dataTable.Rows[0]["FLD_xXPIONTX"];
+			int rxpiontx = (int)dataTable.Rows[0]["FLD_RXPIONTX"];
 			xxjhClass.SaveAccountCurrencyData(userid, num7, rxpiontx, num4, num5, players.UserName);
 		}
 		dataTable.Dispose();
@@ -19772,10 +19772,10 @@ public class PlayersBes : 气功属性
 		}
 		if (type == 0)
 		{
-			FLD_xXPIONTX -= diamond;
-			if (FLD_xXPIONTX < 0)
+			FLD_RXPIONTX -= diamond;
+			if (FLD_RXPIONTX < 0)
 			{
-				FLD_xXPIONTX = 0;
+				FLD_RXPIONTX = 0;
 			BanAccount(720, Userid, "钻石为负数");
 			}
 			钻石消费存档(diamond, 1);
@@ -19784,7 +19784,7 @@ public class PlayersBes : 气功属性
 		}
 		else
 		{
-			FLD_xXPIONTX += diamond;
+			FLD_RXPIONTX += diamond;
 			SendSystemMessage("获得" + diamond + "个钻石 [" + DateTime.Now.ToString() + "]。", 22, source ?? "");
 				xxjhClass.RecordCurrencyChange(Userid, UserName, "增加", source, "钻石", diamond, World.MaPhanKhu);
 		}
@@ -19871,8 +19871,8 @@ public class PlayersBes : 气功属性
 			SqlParameter[] prams = new SqlParameter[13]
 			{
 				SqlDBA.MakeInParam("@id", SqlDbType.VarChar, 20, Userid),
-				SqlDBA.MakeInParam("@rxpiont", SqlDbType.Int, 0, FLD_xXPIONT),
-				SqlDBA.MakeInParam("@rxpiontx", SqlDbType.Int, 0, FLD_xXPIONTX),
+				SqlDBA.MakeInParam("@rxpiont", SqlDbType.Int, 0, FLD_RXPIONT),
+				SqlDBA.MakeInParam("@rxpiontx", SqlDbType.Int, 0, FLD_RXPIONTX),
 				SqlDBA.MakeInParam("@coin", SqlDbType.Int, 0, FLD_Coin),
 				SqlDBA.MakeInParam("@ybxf", SqlDbType.Int, 0, TieuHaoCash),
 				SqlDBA.MakeInParam("@zsxf", SqlDbType.Int, 0, TieuHaoBonus),
@@ -20115,7 +20115,7 @@ public class PlayersBes : 气功属性
 			}
 			foreach (LoaiTrangThaiThem value in DanhSachTrangThaiThem.Values)
 			{
-				if (value.FLD_xESIDE1 == 1)
+				if (value.FLD_RESIDE1 == 1)
 				{
 					if (num > 39)
 					{
@@ -24253,7 +24253,7 @@ public class PlayersBes : 气功属性
 			}
 			else
 			{
-				DBA.ExeSqlCommand($"INSExT INTO 岳父玫瑰排行 (FLD_NAME,FLD_SEX,FLD_ZX,FLD_INNUM,FLD_OUTNUM,FLD_FQ) VALUES  ('{players_0.UserName}',{players_0.Player_Sex},{players_0.Player_Zx},{0},{int_109},'{World.MaPhanKhu}')");
+				DBA.ExeSqlCommand($"INSERT INTO 岳父玫瑰排行 (FLD_NAME,FLD_SEX,FLD_ZX,FLD_INNUM,FLD_OUTNUM,FLD_FQ) VALUES  ('{players_0.UserName}',{players_0.Player_Sex},{players_0.Player_Zx},{0},{int_109},'{World.MaPhanKhu}')");
 			}
 			DataTable dBToDataTable2 = DBA.GetDBToDataTable("SELECT * FROM 岳父玫瑰排行 WHERE FLD_NAME= '" + players_1.UserName + "'");
 			if (dBToDataTable2 != null && dBToDataTable2.Rows.Count > 0)
@@ -24262,7 +24262,7 @@ public class PlayersBes : 气功属性
 			}
 			else
 			{
-				DBA.ExeSqlCommand($"INSExT INTO 岳父玫瑰排行 (FLD_NAME,FLD_SEX,FLD_ZX,FLD_INNUM,FLD_OUTNUM,FLD_FQ) VALUES ('{players_1.UserName}',{players_1.Player_Sex},{players_1.Player_Zx},{int_109},{0},'{World.MaPhanKhu}')");
+				DBA.ExeSqlCommand($"INSERT INTO 岳父玫瑰排行 (FLD_NAME,FLD_SEX,FLD_ZX,FLD_INNUM,FLD_OUTNUM,FLD_FQ) VALUES ('{players_1.UserName}',{players_1.Player_Sex},{players_1.Player_Zx},{int_109},{0},'{World.MaPhanKhu}')");
 			}
 			dBToDataTable2?.Dispose();
 		}

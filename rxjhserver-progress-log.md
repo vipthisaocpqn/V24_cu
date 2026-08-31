@@ -419,6 +419,11 @@ Primary scope: `D:\V24 cu\RxjhServer\RxjhServer\RxjhServer`
 - Runtime logs showed `Incorrect syntax near 'FxOM'` during `Form1_Load`; source audit found 367 malformed keyword tokens across 28 GS files.
 - Restored `FxOM`/`WHExE`/`OxDEx` to `FROM`/`WHERE`/`ORDER` without changing schema or query identifiers.
 - Canonical `bin\Debug\net461` rebuild passed and the executable remained alive during startup smoke test.
+
+## 2026-08-31 - GS SQL identifier restoration
+
+- Follow-up runtime error `Column 'FLD_NUMBEx' does not belong to table` exposed a second corruption layer in legacy SQL identifiers.
+- Restored affected identifiers against the clean GS reference and verified GS `bin\Debug\net461` rebuild plus eight-second process startup.
 - Summary: continued immediately into the next login/session batch by moving relog, exit, and LS kick dispatch onto English entry points while preserving the original Chinese implementations and packet bytes.
 - Evidence:
   - routed opcode `3` packet dispatch through `HandleExitGame(...)`

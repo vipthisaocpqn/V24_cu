@@ -52,9 +52,9 @@ internal class NewWebShopSaleItem : INewWebShopSaleItem
 
 	string INewWebShopSaleItem.FLD_ITEM_DESC { get; set; }
 
-	int INewWebShopSaleItem.FLD_SALE_PxICE { get; set; }
+	int INewWebShopSaleItem.FLD_SALE_PRICE { get; set; }
 
-	int INewWebShopSaleItem.FLD_SALE_PxICE_TYPE { get; set; }
+	int INewWebShopSaleItem.FLD_SALE_PRICE_TYPE { get; set; }
 
 	int INewWebShopSaleItem.FLD_SALE_TYPE1 { get; set; }
 
@@ -92,9 +92,9 @@ internal class NewWebShopSaleItem : INewWebShopSaleItem
 		ItemId = saleItem.FLD_ITEM_ID;
 		ItemName = saleItem.FLD_ITEM_NAME;
 		ItemDesc = saleItem.FLD_ITEM_DESC;
-		SalePriceType = (PurchaseSettlementTypeEnum)saleItem.FLD_SALE_PxICE_TYPE;
-		CalePrice = saleItem.FLD_SALE_PxICE;
-		DiscountedPrice = saleItem.FLD_SALE_PxICE;
+		SalePriceType = (PurchaseSettlementTypeEnum)saleItem.FLD_SALE_PRICE_TYPE;
+		CalePrice = saleItem.FLD_SALE_PRICE;
+		DiscountedPrice = saleItem.FLD_SALE_PRICE;
 		MainMenuId = saleItem.FLD_SALE_TYPE1;
 		SubMenuId = saleItem.FLD_SALE_TYPE2;
 		ItemMagic = saleItem.FLD_ITEM_MAGIC;
@@ -112,8 +112,8 @@ internal class NewWebShopSaleItem : INewWebShopSaleItem
 		((INewWebShopSaleItem)this).FLD_ITEM_ID = saleItem.FLD_ITEM_ID;
 		((INewWebShopSaleItem)this).FLD_ITEM_NAME = saleItem.FLD_ITEM_NAME;
 		((INewWebShopSaleItem)this).FLD_ITEM_DESC = saleItem.FLD_ITEM_DESC;
-		((INewWebShopSaleItem)this).FLD_SALE_PxICE_TYPE = saleItem.FLD_SALE_PxICE_TYPE;
-		((INewWebShopSaleItem)this).FLD_SALE_PxICE = saleItem.FLD_SALE_PxICE;
+		((INewWebShopSaleItem)this).FLD_SALE_PRICE_TYPE = saleItem.FLD_SALE_PRICE_TYPE;
+		((INewWebShopSaleItem)this).FLD_SALE_PRICE = saleItem.FLD_SALE_PRICE;
 		((INewWebShopSaleItem)this).FLD_SALE_TYPE1 = saleItem.FLD_SALE_TYPE1;
 		((INewWebShopSaleItem)this).FLD_SALE_TYPE2 = saleItem.FLD_SALE_TYPE2;
 		((INewWebShopSaleItem)this).FLD_ITEM_MAGIC = saleItem.FLD_ITEM_MAGIC;

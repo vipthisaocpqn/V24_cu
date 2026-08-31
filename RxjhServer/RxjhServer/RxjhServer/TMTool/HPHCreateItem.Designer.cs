@@ -117,7 +117,7 @@ namespace ToolGM
             this.tbCuongHoa = new System.Windows.Forms.TextBox();
             this.tbOption2 = new System.Windows.Forms.TextBox();
             this.tbThuocTinh = new System.Windows.Forms.TextBox();
-            this.xeload = new System.Windows.Forms.Timer(this.components);
+            this.Reload = new System.Windows.Forms.Timer(this.components);
             this.tbIDItem = new System.Windows.Forms.TextBox();
             this.cboJewelry = new System.Windows.Forms.ComboBox();
             this.groupBox_Chuyen_Class = new System.Windows.Forms.GroupBox();
@@ -320,7 +320,7 @@ namespace ToolGM
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(79, 23);
             this.button1.TabIndex = 92;
-            this.button1.Text = "xeload";
+            this.button1.Text = "Reload";
             this.button1.UseVisualStyleBackColor = false;
             // 
             // button2
@@ -1148,11 +1148,11 @@ namespace ToolGM
             this.tbThuocTinh.TabIndex = 15;
             this.tbThuocTinh.Text = "0";
             // 
-            // xeload
+            // Reload
             // 
-            this.xeload.Enabled = true;
-            this.xeload.Interval = 3000;
-            this.xeload.Tick += new System.EventHandler(this.xeload_Tick_item);
+            this.Reload.Enabled = true;
+            this.Reload.Interval = 3000;
+            this.Reload.Tick += new System.EventHandler(this.Reload_Tick_item);
             // 
             // tbIDItem
             // 
@@ -2521,7 +2521,7 @@ namespace ToolGM
         private System.Windows.Forms.TextBox tbCuongHoa;
         private System.Windows.Forms.TextBox tbOption2;
         private System.Windows.Forms.TextBox tbThuocTinh;
-        private System.Windows.Forms.Timer xeload;
+        private System.Windows.Forms.Timer Reload;
         private System.Windows.Forms.TextBox tbIDItem;
         private System.Windows.Forms.ComboBox cboJewelry;
         private System.Windows.Forms.GroupBox groupBox_Chuyen_Class;

@@ -420,7 +420,7 @@ public class Form2 : Form
 		DBA.ExeSqlCommand(sqlCommand20, "GameServer");
 		DBA.ExeSqlCommand(sqlCommand21, "GameServer");
 		DBA.ExeSqlCommand("TxUNCATE TABLE XWWL_GameServerInfo");
-		DBA.ExeSqlCommand("INSExT INTO [XWWL_GameServerInfo]([serverid],[ItemCount]) VALUES (1 ,1)");
+		DBA.ExeSqlCommand("INSERT INTO [XWWL_GameServerInfo]([serverid],[ItemCount]) VALUES (1 ,1)");
 		Thread.Sleep(10);
 		Form1.WriteLine(55, "所有分区数据库初始化删除完成");
 	}

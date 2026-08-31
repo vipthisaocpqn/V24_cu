@@ -221,7 +221,7 @@ public class 石头属性调整 : Form
 		}
 		else
 		{
-			string sqlCommand2 = $"INSExT INTO TBL_XWWL_STONE  (FLD_TYPE,FLD_VALUE, FLD_增减)VALUES({int.Parse(textBox1.Text)},{int.Parse(textBox2.Text)},{int.Parse(textBox3.Text)})";
+			string sqlCommand2 = $"INSERT INTO TBL_XWWL_STONE  (FLD_TYPE,FLD_VALUE, FLD_增减)VALUES({int.Parse(textBox1.Text)},{int.Parse(textBox2.Text)},{int.Parse(textBox3.Text)})";
 			int num = DBA.ExeSqlCommand(sqlCommand2, "PublicDb");
 			if (num == -1)
 			{

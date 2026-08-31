@@ -92,7 +92,7 @@ public class ItemSel : Form
 						return;
 					}
 					int num4 = Convert.ToInt32(textBox15.Text);
-					text = $"select * from TBL_XWWL_ITEM where FLD_xESIDE2={num4}";
+					text = $"select * from TBL_XWWL_ITEM where FLD_RESIDE2={num4}";
 					break;
 				}
 				case 3:
@@ -108,7 +108,7 @@ public class ItemSel : Form
 						return;
 					}
 					int num2 = Convert.ToInt32(textBox15.Text);
-					text = $"select * from TBL_XWWL_ITEM where FLD_xESIDE1={num2}";
+					text = $"select * from TBL_XWWL_ITEM where FLD_RESIDE1={num2}";
 					break;
 				}
 				case 4:

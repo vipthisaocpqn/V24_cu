@@ -75,7 +75,7 @@ internal class NewWebShop : INewWebShopService
 	}
 
 	// Nghiệp vụ: nạp danh sách vật phẩm bán và menu tùy chỉnh của web shop.
-	public void xeloadSaleItemAndCustomMenu()
+	public void ReloadSaleItemAndCustomMenu()
 	{
 		lock (_opLock)
 		{

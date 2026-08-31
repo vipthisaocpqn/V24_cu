@@ -116,8 +116,8 @@ public static class ItemDef
 	}
 
 	// wrapper tương thích cho caller legacy kiểm tra nghề trang bị linh thú.
-	public static bool 灵兽装备职业是否相符(int CWJob, int xESIDE1)
+	public static bool 灵兽装备职业是否相符(int CWJob, int RESIDE1)
 	{
-		return IsPetEquipmentJobCompatible(CWJob, xESIDE1);
+		return IsPetEquipmentJobCompatible(CWJob, RESIDE1);
 	}
 }

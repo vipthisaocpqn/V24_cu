@@ -565,7 +565,7 @@ public class UserList : Form
 	{
 		if (listView1.SelectedItems.Count > 0)
 		{
-			DBA.ExeSqlCommand("INSExT INTO 封IP表 (FLD_BANEDIP) VALUES ('" + listView1.SelectedItems[0].SubItems[5].Text + "')", "rxjhaccount");
+			DBA.ExeSqlCommand("INSERT INTO 封IP表 (FLD_BANEDIP) VALUES ('" + listView1.SelectedItems[0].SubItems[5].Text + "')", "rxjhaccount");
 		}
 		string userid = listView1.SelectedItems[0].SubItems[1].Text;
 		Players players = World.FindPlayerByUserId(userid);

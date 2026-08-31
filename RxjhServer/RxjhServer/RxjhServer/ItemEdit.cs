@@ -194,7 +194,7 @@ public class ItemEdit : Form
 	}
 
 	/// <summary>
-	/// 【listBox1_SelectedValueChanged】— Chọn item trong danh sách → tải toàn bộ trường (PID/Name/xESIDE1-2/SEX/DF/AT1-2/
+	/// 【listBox1_SelectedValueChanged】— Chọn item trong danh sách → tải toàn bộ trường (PID/Name/RESIDE1-2/SEX/DF/AT1-2/
 	/// LEVEL/JOB_LEVEL/ZX/WEIGHT/MONEY/EL/WXJD/WX/ZBSJ/YCDF-YCJY/ZBHS/YCQG/DFBFB/ATBFB...) lên các textbox để sửa.
 	/// Liên quan: button1_Click (ghi lại xuống DB).
 	/// </summary>
@@ -211,8 +211,8 @@ public class ItemEdit : Form
 			textBox2.Text = dBToDataTable.Rows[0]["FLD_QUESTITEM"].ToString();
 			textBox3.Text = dBToDataTable.Rows[0]["FLD_Name"].ToString();
 			textBox4.Text = dBToDataTable.Rows[0]["FLD_NJ"].ToString();
-			textBox5.Text = dBToDataTable.Rows[0]["FLD_xESIDE1"].ToString();
-			textBox6.Text = dBToDataTable.Rows[0]["FLD_xESIDE2"].ToString();
+			textBox5.Text = dBToDataTable.Rows[0]["FLD_RESIDE1"].ToString();
+			textBox6.Text = dBToDataTable.Rows[0]["FLD_RESIDE2"].ToString();
 			textBox7.Text = dBToDataTable.Rows[0]["FLD_SEX"].ToString();
 			textBox8.Text = dBToDataTable.Rows[0]["FLD_DF"].ToString();
 			textBox9.Text = dBToDataTable.Rows[0]["FLD_AT1"].ToString();
@@ -866,7 +866,7 @@ public class ItemEdit : Form
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(77, 12);
             this.label8.TabIndex = 7;
-            this.label8.Text = "FLD_xESIDE2:";
+            this.label8.Text = "FLD_RESIDE2:";
             // 
             // label7
             // 
@@ -902,7 +902,7 @@ public class ItemEdit : Form
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(77, 12);
             this.label4.TabIndex = 3;
-            this.label4.Text = "FLD_xESIDE1:";
+            this.label4.Text = "FLD_RESIDE1:";
             // 
             // label3
             // 
@@ -1083,7 +1083,7 @@ public class ItemEdit : Form
 
 	/// <summary>
 	/// 【button1_Click】— Lưu thay đổi item vào DB: kiểm tra độ dài (说明 ≤120, tên ≤15, 介绍/回收 ≤15) rồi
-	/// UPDATE TBL_XWWL_ITEM (Name/xESIDE1-2/SEX/DF/AT1-2/LEVEL/JOB_LEVEL/ZX/WEIGHT/MONEY/WXJD/WX/ZBSJ/YCDF-YCJY/ZBHS/YCQG/DFBFB/ATBFB WHERE FLD_PID).
+	/// UPDATE TBL_XWWL_ITEM (Name/RESIDE1-2/SEX/DF/AT1-2/LEVEL/JOB_LEVEL/ZX/WEIGHT/MONEY/WXJD/WX/ZBSJ/YCDF-YCJY/ZBHS/YCQG/DFBFB/ATBFB WHERE FLD_PID).
 	/// Cảnh báo: sửa trực tiếp bảng item gốc toàn server (World.Itme cần reload để có hiệu lực).
 	/// Liên quan: listBox1_SelectedValueChanged (nguồn dữ liệu), DBA.ExeSqlCommand (PublicDb — SQL giữ nguyên).
 	/// </summary>
@@ -1121,7 +1121,7 @@ public class ItemEdit : Form
 		}
 		try
 		{
-			string sqlCommand = string.Format("UPDATE TBL_XWWL_ITEM  SET FLD_Name='{1}',FLD_xESIDE1={2}, FLD_xESIDE2={3},FLD_SEX={4},FLD_DF={5},FLD_AT1={6},FLD_AT2={7},FLD_LEVEL={8},FLD_JOB_LEVEL={9},FLD_ZX={10},FLD_WEIGHT={11},FLD_MONEY={12},FLD_WXJD={13},FLD_WX={14},FLD_ZBSJ='{15}',FLD_YCDF={16},FLD_YCAT={17},FLD_YCHP={18},FLD_YCJY={19},FLD_ZBHS='{20}',FLD_YCQG={21},FLD_DFBFB={22},FLD_ATBFB={23} WHERE FLD_PID={0}", int.Parse(textBox1.Text), textBox3.Text, int.Parse(textBox5.Text), int.Parse(textBox6.Text), int.Parse(textBox7.Text), int.Parse(textBox8.Text), int.Parse(textBox9.Text), int.Parse(textBox10.Text), int.Parse(textBox11.Text), int.Parse(textBox12.Text), int.Parse(textBox13.Text), int.Parse(textBox22.Text), int.Parse(textBox23.Text), int.Parse(textBox25.Text), int.Parse(textBox26.Text), textBox16.Text, int.Parse(textBox17.Text), int.Parse(textBox18.Text), int.Parse(textBox19.Text), int.Parse(textBox20.Text), textBox27.Text, int.Parse(textBox28.Text), int.Parse(textBox29.Text), int.Parse(textBox30.Text));
+			string sqlCommand = string.Format("UPDATE TBL_XWWL_ITEM  SET FLD_Name='{1}',FLD_RESIDE1={2}, FLD_RESIDE2={3},FLD_SEX={4},FLD_DF={5},FLD_AT1={6},FLD_AT2={7},FLD_LEVEL={8},FLD_JOB_LEVEL={9},FLD_ZX={10},FLD_WEIGHT={11},FLD_MONEY={12},FLD_WXJD={13},FLD_WX={14},FLD_ZBSJ='{15}',FLD_YCDF={16},FLD_YCAT={17},FLD_YCHP={18},FLD_YCJY={19},FLD_ZBHS='{20}',FLD_YCQG={21},FLD_DFBFB={22},FLD_ATBFB={23} WHERE FLD_PID={0}", int.Parse(textBox1.Text), textBox3.Text, int.Parse(textBox5.Text), int.Parse(textBox6.Text), int.Parse(textBox7.Text), int.Parse(textBox8.Text), int.Parse(textBox9.Text), int.Parse(textBox10.Text), int.Parse(textBox11.Text), int.Parse(textBox12.Text), int.Parse(textBox13.Text), int.Parse(textBox22.Text), int.Parse(textBox23.Text), int.Parse(textBox25.Text), int.Parse(textBox26.Text), textBox16.Text, int.Parse(textBox17.Text), int.Parse(textBox18.Text), int.Parse(textBox19.Text), int.Parse(textBox20.Text), textBox27.Text, int.Parse(textBox28.Text), int.Parse(textBox29.Text), int.Parse(textBox30.Text));
 			DBA.ExeSqlCommand(sqlCommand, "PublicDb");
 			MessageBox.Show("修改成功!");
 		}
@@ -1142,7 +1142,7 @@ public class ItemEdit : Form
 
 	/// <summary>
 	/// 【button4_Click】— Tìm kiếm item theo loại chọn ở comboBox1: 0 = theo PID (số dương), 1 = theo tên (LIKE),
-	/// 2 = theo FLD_xESIDE2, 3 = theo FLD_JOB_LEVEL...; kết quả nạp listBox1 + đếm label28; không thấy báo "无此物品".
+	/// 2 = theo FLD_RESIDE2, 3 = theo FLD_JOB_LEVEL...; kết quả nạp listBox1 + đếm label28; không thấy báo "无此物品".
 	/// Liên quan: 刷新, listBox1_SelectedValueChanged.
 	/// </summary>
 	private void button4_Click(object sender, EventArgs e)
@@ -1193,7 +1193,7 @@ public class ItemEdit : Form
 						return;
 					}
 					int num4 = Convert.ToInt32(textBox15.Text);
-					text = $"select * from TBL_XWWL_ITEM where FLD_xESIDE2={num4}";
+					text = $"select * from TBL_XWWL_ITEM where FLD_RESIDE2={num4}";
 					break;
 				}
 				case 3:
@@ -1209,7 +1209,7 @@ public class ItemEdit : Form
 						return;
 					}
 					int num2 = Convert.ToInt32(textBox15.Text);
-					text = $"select * from TBL_XWWL_ITEM where FLD_xESIDE1={num2}";
+					text = $"select * from TBL_XWWL_ITEM where FLD_RESIDE1={num2}";
 					break;
 				}
 				case 4:
@@ -1275,14 +1275,14 @@ public class ItemEdit : Form
 	}
 
 	/// <summary>
-	/// 【comboBoxITEMTYPE_SelectedIndexChanged】— Chọn loại item (ItemDef.MyItem) → nạp item theo FLD_xESIDE2 vào listBox1.
+	/// 【comboBoxITEMTYPE_SelectedIndexChanged】— Chọn loại item (ItemDef.MyItem) → nạp item theo FLD_RESIDE2 vào listBox1.
 	/// Liên quan: ItemDef.AddComBoxItemxeside2, listBox1_SelectedValueChanged.
 	/// </summary>
 	private void comboBoxITEMTYPE_SelectedIndexChanged(object sender, EventArgs e)
 	{
 		string text = ((ItemDef.MyItem)comboBoxITEMTYPE.SelectedItem).Value.ToString();
 		listBox1.Items.Clear();
-		string sqlCommand = "select * from TBL_XWWL_ITEM where FLD_xESIDE2='" + text + "'";
+		string sqlCommand = "select * from TBL_XWWL_ITEM where FLD_RESIDE2='" + text + "'";
 		DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "PublicDb");
 		for (int i = 0; i < dBToDataTable.Rows.Count; i++)
 		{

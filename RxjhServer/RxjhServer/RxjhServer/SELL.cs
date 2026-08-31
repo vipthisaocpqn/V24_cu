@@ -307,7 +307,7 @@ public class SELL : Form
 	{
 		string text = ((ItemDef.MyItem)comboBox11.SelectedItem).Value.ToString();
 		listBox3.Items.Clear();
-		string sqlCommand = "select * from TBL_XWWL_ITEM where FLD_xESIDE2='" + text + "'";
+		string sqlCommand = "select * from TBL_XWWL_ITEM where FLD_RESIDE2='" + text + "'";
 		DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "PublicDb");
 		for (int i = 0; i < dBToDataTable.Rows.Count; i++)
 		{
@@ -371,7 +371,7 @@ public class SELL : Form
 	private void button2_Click(object sender, EventArgs e)
 	{
 		string text = textBoxPAGE.Text;
-		string sqlCommand = $"INSExT INTO tbl_xwwl_sell  (FLD_NPCNAME,FLD_NID, FLD_INDEX,FLD_PID,FLD_MONEY,FLD_MAGIC0,FLD_MAGIC1,FLD_MAGIC2,FLD_MAGIC3,FLD_MAGIC4,FLD_武皇币,FLD_冰魄水玉,FLD_累计充值)VALUES('{textBox1.Text}',{int.Parse(textBox2.Text)},{int.Parse(textBox3.Text)},{int.Parse(textBox4.Text)},{int.Parse(textBox5.Text)},{int.Parse(textBox6.Text)},{int.Parse(textBox7.Text)},{int.Parse(textBox8.Text)},{int.Parse(textBox9.Text)},{int.Parse(textBox10.Text)},{int.Parse(textBox11.Text)},{text},{int.Parse(textBox14.Text)})";
+		string sqlCommand = $"INSERT INTO tbl_xwwl_sell  (FLD_NPCNAME,FLD_NID, FLD_INDEX,FLD_PID,FLD_MONEY,FLD_MAGIC0,FLD_MAGIC1,FLD_MAGIC2,FLD_MAGIC3,FLD_MAGIC4,FLD_武皇币,FLD_冰魄水玉,FLD_累计充值)VALUES('{textBox1.Text}',{int.Parse(textBox2.Text)},{int.Parse(textBox3.Text)},{int.Parse(textBox4.Text)},{int.Parse(textBox5.Text)},{int.Parse(textBox6.Text)},{int.Parse(textBox7.Text)},{int.Parse(textBox8.Text)},{int.Parse(textBox9.Text)},{int.Parse(textBox10.Text)},{int.Parse(textBox11.Text)},{text},{int.Parse(textBox14.Text)})";
 		DBA.ExeSqlCommand(sqlCommand, "PublicDb");
 		SetShop();
 		加载指定NPC商店物品(((KeyValuePair<int, string>)comboBox1.SelectedItem).Key);

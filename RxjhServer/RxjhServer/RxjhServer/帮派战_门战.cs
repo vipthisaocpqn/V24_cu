@@ -369,7 +369,7 @@ public class 帮派战_门战
 										text = value6.AppliedGuildName;
 										DBA.ExeSqlCommand("DELETE FROM 门战胜利门派 where 分区信息= '" + World.MaPhanKhu + "'");
 										Form1.WriteLine(55, "活动删除门战胜利门派");
-										DBA.ExeSqlCommand($"INSExT  INTO  门战胜利门派  (门主名字,门派名字,帮派ID,分区信息)values('{value6.GuildLeaderName}','{value6.AppliedGuildName}',{value6.AppliedGuildId},'{World.MaPhanKhu}')");
+										DBA.ExeSqlCommand($"INSERT  INTO  门战胜利门派  (门主名字,门派名字,帮派ID,分区信息)values('{value6.GuildLeaderName}','{value6.AppliedGuildName}',{value6.AppliedGuildId},'{World.MaPhanKhu}')");
 										UpdateGuildWarVictoryInfo();
 						players.LoadGuildBattleDataForPlayer();
 										foreach (Players value7 in value6.ApplicantCharacters.Values)
@@ -430,7 +430,7 @@ public class 帮派战_门战
 							World.帮战Namelist.TryRemove(value6.AppliedGuildId, out value);
 						}
 					}
-					DBA.ExeSqlCommand("INSExT  INTO  门战记录  (战胜门派,战败门派,分区)values('" + text + "','" + text2 + "','" + World.MaPhanKhu + "')", "GameLog");
+					DBA.ExeSqlCommand("INSERT  INTO  门战记录  (战胜门派,战败门派,分区)values('" + text + "','" + text2 + "','" + World.MaPhanKhu + "')", "GameLog");
 				}
 				else
 				{

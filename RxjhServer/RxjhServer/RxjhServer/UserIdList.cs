@@ -44,8 +44,8 @@ public class UserIdList : Form
 			}
 			additmes("帐号", value.Userid);
 			additmes("名字", value.UserName);
-			additmes("元宝", value.FLD_xXPIONT);
-			additmes("钻石", value.FLD_xXPIONTX);
+			additmes("元宝", value.FLD_RXPIONT);
+			additmes("钻石", value.FLD_RXPIONTX);
 			additmes("人物职业", value.Player_Job);
 			additmes("人物职业等级", value.Player_Job_leve);
 			additmes("人物PK模式", value.CheDoPKCuaNhanVat);

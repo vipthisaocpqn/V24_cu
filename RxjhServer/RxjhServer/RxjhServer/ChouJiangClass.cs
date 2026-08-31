@@ -159,7 +159,7 @@ public class ChouJiangClass
 	// wrapper tương thích cho số ngày sử dụng legacy.
 	public int 使用天数 { get => UsageDays; set => UsageDays = value; }
 
-	public int FLD_NUMBEx
+	public int FLD_NUMBER
 	{
 		get
 		{

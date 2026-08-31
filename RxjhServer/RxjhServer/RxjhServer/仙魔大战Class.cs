@@ -225,7 +225,7 @@ public class 仙魔大战Class : IDisposable
 			{
 				try
 				{
-					DBA.ExeSqlCommand($"INSExT INTO 荣誉仙魔排行 (人物名,帮派,势力,等级,杀人数,死亡数,分区信息)values('{value.人物名}','{value.帮派}','{value.势力}',{value.等级},{value.杀人数},{value.死亡数},'{World.MaPhanKhu}')");
+					DBA.ExeSqlCommand($"INSERT INTO 荣誉仙魔排行 (人物名,帮派,势力,等级,杀人数,死亡数,分区信息)values('{value.人物名}','{value.帮派}','{value.势力}',{value.等级},{value.杀人数},{value.死亡数},'{World.MaPhanKhu}')");
 				}
 				catch (Exception ex)
 				{

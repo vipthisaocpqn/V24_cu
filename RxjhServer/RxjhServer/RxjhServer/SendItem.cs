@@ -324,7 +324,7 @@ public class SendItem : Form
 	}
 
 	/// <summary>
-	/// 【comboBox11_SelectedIndexChanged】— Chọn loại item (武器/衣服/.../灵宠) → nạp danh sách tên item theo FLD_xESIDE2.
+	/// 【comboBox11_SelectedIndexChanged】— Chọn loại item (武器/衣服/.../灵宠) → nạp danh sách tên item theo FLD_RESIDE2.
 	/// Liên quan: listBox3_SelectedIndexChanged, DBA (PublicDb, TBL_XWWL_ITEM).
 	/// </summary>
 	private void comboBox11_SelectedIndexChanged(object sender, EventArgs e)
@@ -379,7 +379,7 @@ public class SendItem : Form
 			break;
 		}
 		listBox3.Items.Clear();
-		string sqlCommand = "select * from TBL_XWWL_ITEM where FLD_xESIDE2='" + text + "'";
+		string sqlCommand = "select * from TBL_XWWL_ITEM where FLD_RESIDE2='" + text + "'";
 		DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "PublicDb");
 		for (int i = 0; i < dBToDataTable.Rows.Count; i++)
 		{
@@ -580,7 +580,7 @@ public class SendItem : Form
 			if (Player != null)
 			{
 				Player.AuditGoldData(int.Parse(textBox12.Text), 1, "GM工具");
-				MessageBox.Show("发送成功，当前元宝:" + Player.FLD_xXPIONT + " 增加元宝: " + int.Parse(textBox12.Text));
+				MessageBox.Show("发送成功，当前元宝:" + Player.FLD_RXPIONT + " 增加元宝: " + int.Parse(textBox12.Text));
 			}
 			else
 			{

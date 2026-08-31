@@ -127,7 +127,7 @@ public class LoaiVatPham : IDisposable
 
 	private int _itemAttributeExperienceGainIncrease;
 
-	private int _FLD_xESIDE2;
+	private int _FLD_RESIDE2;
 
 	private int _FLD_DEAL_LOCK;
 
@@ -954,15 +954,15 @@ public class LoaiVatPham : IDisposable
 		}
 	}
 
-	public int FLD_xESIDE2
+	public int FLD_RESIDE2
 	{
 		get
 		{
-			return _FLD_xESIDE2;
+			return _FLD_RESIDE2;
 		}
 		set
 		{
-			_FLD_xESIDE2 = value;
+			_FLD_RESIDE2 = value;
 		}
 	}
 
@@ -1464,7 +1464,7 @@ public class LoaiVatPham : IDisposable
 	// Nghiệp vụ: đọc cấp độ item từ dữ liệu vật phẩm.
 	public int ItemLevel { get => FLD_LEVEL; set => FLD_LEVEL = value; }
 	// Nghiệp vụ: đọc nhóm vị trí sử dụng của item.
-	public int ItemxesidenceType { get => FLD_xESIDE2; set => FLD_xESIDE2 = value; }
+	public int ItemxesidenceType { get => FLD_RESIDE2; set => FLD_RESIDE2 = value; }
 	// Nghiệp vụ: đọc trạng thái khóa giao dịch của item.
 	public int DealLockState { get => FLD_DEAL_LOCK; set => FLD_DEAL_LOCK = value; }
 	// Nghiệp vụ: đọc thuộc tính ma thuật cơ bản thứ nhất.
@@ -1769,7 +1769,7 @@ public class LoaiVatPham : IDisposable
 	{
 		byte[] value = GetItemId();
 		ItmeClass value2;
-		return World.Itme.TryGetValue(BitConverter.ToInt32(value, 0), out value2) ? value2.FLD_xESIDE2 : 0;
+		return World.Itme.TryGetValue(BitConverter.ToInt32(value, 0), out value2) ? value2.FLD_RESIDE2 : 0;
 	}
 
 	// Lấy tên hiển thị của item từ bảng dữ liệu server.
@@ -1819,7 +1819,7 @@ public class LoaiVatPham : IDisposable
 		物品属性_死亡损失经验减少 = 0;
 		物品属性_经验获得增加 = 0;
 		物品_中级附魂_追加_觉醒 = 0;
-		FLD_xESIDE2 = 0;
+		FLD_RESIDE2 = 0;
 		FLD_LEVEL = 0;
 		物品属性_追加强化 = 0.0;
 		物品对怪防御力 = 0;
@@ -1889,7 +1889,7 @@ public class LoaiVatPham : IDisposable
 			}
 			物品属性强类型 = int.Parse(enhancementLevel.Substring(enhancementLevel.Length - 9, 2));
 			物品属性强 = int.Parse(enhancementLevel) - int.Parse(enhancementLevel.Substring(0, 2)) * 10000000;
-			if (物品属性强类型 != 19 || FLD_xESIDE2 != 16 || !World.Itme.TryGetValue(BitConverter.ToInt32(物品ID, 0), out value))
+			if (物品属性强类型 != 19 || FLD_RESIDE2 != 16 || !World.Itme.TryGetValue(BitConverter.ToInt32(物品ID, 0), out value))
 			{
 				return;
 			}
@@ -2087,10 +2087,10 @@ public class LoaiVatPham : IDisposable
 				return;
 			}
 			ItmeClass itmeClass = World.Itme[BitConverter.ToInt32(物品ID, 0)];
-			FLD_xESIDE2 = itmeClass.FLD_xESIDE2;
+			FLD_RESIDE2 = itmeClass.FLD_RESIDE2;
 			FLD_DEAL_LOCK = itmeClass.FLD_DEAL_LOCK;
 			FLD_LEVEL = itmeClass.FLD_LEVEL;
-			switch (FLD_xESIDE2)
+			switch (FLD_RESIDE2)
 			{
 			case 1:
 			case 2:
@@ -2555,7 +2555,7 @@ public class LoaiVatPham : IDisposable
 	private int GetItemBarrierPower(ItmeClass item, int enhancementStage)
 	{
 		ItmeClass Itme = item; int 强化阶段 = enhancementStage;
-		switch (FLD_xESIDE2)
+		switch (FLD_RESIDE2)
 		{
 		case 1:
 		{
@@ -4141,7 +4141,7 @@ public class LoaiVatPham : IDisposable
 				switch (物品属性强类型)
 				{
 				case 1:
-					if (FLD_xESIDE2 == 10)
+					if (FLD_RESIDE2 == 10)
 					{
 						物品武功命中 += 物品属性强;
 						if (value.FLD_LEVEL >= 160)
@@ -4156,7 +4156,7 @@ public class LoaiVatPham : IDisposable
 								SucTanCongCuaVatPhamTruoc += 39 + (物品属性强 - 3) * 28;
 								SucTanCongCuaVatPhamSau += 39 + (物品属性强 - 3) * 28;
 							}
-							if (value.FLD_xESIDE1 == 11)
+							if (value.FLD_RESIDE1 == 11)
 							{
 								物品属性_障力恢复量增加 += GetAccessoryEnhancementBarrierRecovery(160, 物品属性强);
 							}
@@ -4177,7 +4177,7 @@ public class LoaiVatPham : IDisposable
 								SucTanCongCuaVatPhamTruoc += 30 + (物品属性强 - 3) * 25;
 								SucTanCongCuaVatPhamSau += 30 + (物品属性强 - 3) * 25;
 							}
-							if (value.FLD_xESIDE1 == 11)
+							if (value.FLD_RESIDE1 == 11)
 							{
 								物品属性_障力恢复量增加 += GetAccessoryEnhancementBarrierRecovery(150, 物品属性强);
 							}
@@ -4198,7 +4198,7 @@ public class LoaiVatPham : IDisposable
 								SucTanCongCuaVatPhamTruoc += 28 + (物品属性强 - 3) * 21;
 								SucTanCongCuaVatPhamSau += 28 + (物品属性强 - 3) * 21;
 							}
-							if (value.FLD_xESIDE1 == 11)
+							if (value.FLD_RESIDE1 == 11)
 							{
 								物品属性_障力恢复量增加 += GetAccessoryEnhancementBarrierRecovery(140, 物品属性强);
 							}
@@ -4219,7 +4219,7 @@ public class LoaiVatPham : IDisposable
 								SucTanCongCuaVatPhamTruoc += 26 + (物品属性强 - 3) * 17;
 								SucTanCongCuaVatPhamSau += 26 + (物品属性强 - 3) * 17;
 							}
-							if (value.FLD_xESIDE1 == 11)
+							if (value.FLD_RESIDE1 == 11)
 							{
 								物品属性_障力恢复量增加 += GetAccessoryEnhancementBarrierRecovery(130, 物品属性强);
 							}
@@ -4240,7 +4240,7 @@ public class LoaiVatPham : IDisposable
 								SucTanCongCuaVatPhamTruoc += 20 + (物品属性强 - 3) * 15;
 								SucTanCongCuaVatPhamSau += 20 + (物品属性强 - 3) * 15;
 							}
-							if (value.FLD_xESIDE1 == 11)
+							if (value.FLD_RESIDE1 == 11)
 							{
 								物品属性_障力恢复量增加 += GetAccessoryEnhancementBarrierRecovery(120, 物品属性强);
 							}
@@ -4261,7 +4261,7 @@ public class LoaiVatPham : IDisposable
 								SucTanCongCuaVatPhamTruoc += 15 + (物品属性强 - 3) * 9;
 								SucTanCongCuaVatPhamSau += 15 + (物品属性强 - 3) * 9;
 							}
-							if (value.FLD_xESIDE1 == 11)
+							if (value.FLD_RESIDE1 == 11)
 							{
 								物品属性_障力恢复量增加 += GetAccessoryEnhancementBarrierRecovery(115, 物品属性强);
 							}
@@ -4282,7 +4282,7 @@ public class LoaiVatPham : IDisposable
 								SucTanCongCuaVatPhamTruoc += 11 + (物品属性强 - 3) * 7;
 								SucTanCongCuaVatPhamSau += 11 + (物品属性强 - 3) * 7;
 							}
-							if (value.FLD_xESIDE1 == 11)
+							if (value.FLD_RESIDE1 == 11)
 							{
 								物品属性_障力恢复量增加 += 得到首饰强化增加障力恢复量(100, 物品属性强);
 							}
@@ -4303,7 +4303,7 @@ public class LoaiVatPham : IDisposable
 								SucTanCongCuaVatPhamTruoc += 9 + (物品属性强 - 3) * 5;
 								SucTanCongCuaVatPhamSau += 9 + (物品属性强 - 3) * 5;
 							}
-							if (value.FLD_xESIDE1 == 11)
+							if (value.FLD_RESIDE1 == 11)
 							{
 								物品属性_障力恢复量增加 += 得到首饰强化增加障力恢复量(80, 物品属性强);
 							}
@@ -4324,7 +4324,7 @@ public class LoaiVatPham : IDisposable
 								SucTanCongCuaVatPhamTruoc += 6 + (物品属性强 - 3) * 3;
 								SucTanCongCuaVatPhamSau += 6 + (物品属性强 - 3) * 3;
 							}
-							if (value.FLD_xESIDE1 == 11)
+							if (value.FLD_RESIDE1 == 11)
 							{
 								物品属性_障力恢复量增加 += 得到首饰强化增加障力恢复量(60, 物品属性强);
 							}
@@ -4340,7 +4340,7 @@ public class LoaiVatPham : IDisposable
 					}
 					break;
 				case 2:
-					switch (FLD_xESIDE2)
+					switch (FLD_RESIDE2)
 					{
 					case 1:
 						CalculateArmorAttributes(value);
@@ -5432,7 +5432,7 @@ public class LoaiVatPham : IDisposable
 							{
 								物品防御力 += 39 + (物品属性强 - 3) * 28;
 							}
-							if (value.FLD_xESIDE1 == 11)
+							if (value.FLD_RESIDE1 == 11)
 							{
 								物品属性_障力恢复量增加 += 得到首饰强化增加障力恢复量(160, 物品属性强);
 							}
@@ -5451,7 +5451,7 @@ public class LoaiVatPham : IDisposable
 							{
 								物品防御力 += 30 + (物品属性强 - 3) * 25;
 							}
-							if (value.FLD_xESIDE1 == 11)
+							if (value.FLD_RESIDE1 == 11)
 							{
 								物品属性_障力恢复量增加 += 得到首饰强化增加障力恢复量(150, 物品属性强);
 							}
@@ -5470,7 +5470,7 @@ public class LoaiVatPham : IDisposable
 							{
 								物品防御力 += 28 + (物品属性强 - 3) * 21;
 							}
-							if (value.FLD_xESIDE1 == 11)
+							if (value.FLD_RESIDE1 == 11)
 							{
 								物品属性_障力恢复量增加 += GetAccessoryEnhancementBarrierRecovery(140, 物品属性强);
 							}
@@ -5489,7 +5489,7 @@ public class LoaiVatPham : IDisposable
 							{
 								物品防御力 += 26 + (EnhancementLevel - 3) * 17;
 							}
-							if (value.FLD_xESIDE1 == 11)
+							if (value.FLD_RESIDE1 == 11)
 							{
 								物品属性_障力恢复量增加 += GetAccessoryEnhancementBarrierRecovery(130, EnhancementLevel);
 							}
@@ -5508,7 +5508,7 @@ public class LoaiVatPham : IDisposable
 							{
 								物品防御力 += 20 + (EnhancementLevel - 3) * 15;
 							}
-							if (value.FLD_xESIDE1 == 11)
+							if (value.FLD_RESIDE1 == 11)
 							{
 								物品属性_障力恢复量增加 += GetAccessoryEnhancementBarrierRecovery(120, EnhancementLevel);
 							}
@@ -5527,7 +5527,7 @@ public class LoaiVatPham : IDisposable
 							{
 								物品防御力 += 15 + (EnhancementLevel - 3) * 9;
 							}
-							if (value.FLD_xESIDE1 == 11)
+							if (value.FLD_RESIDE1 == 11)
 							{
 								物品属性_障力恢复量增加 += GetAccessoryEnhancementBarrierRecovery(115, EnhancementLevel);
 							}
@@ -5546,7 +5546,7 @@ public class LoaiVatPham : IDisposable
 							{
 								物品防御力 += 11 + (EnhancementLevel - 4) * 7;
 							}
-							if (value.FLD_xESIDE1 == 11)
+							if (value.FLD_RESIDE1 == 11)
 							{
 								物品属性_障力恢复量增加 += GetAccessoryEnhancementBarrierRecovery(100, 物品属性强);
 							}
@@ -5565,7 +5565,7 @@ public class LoaiVatPham : IDisposable
 							{
 								物品防御力 += 9 + (EnhancementLevel - 3) * 5;
 							}
-							if (value.FLD_xESIDE1 == 11)
+							if (value.FLD_RESIDE1 == 11)
 							{
 								物品属性_障力恢复量增加 += GetAccessoryEnhancementBarrierRecovery(80, 物品属性强);
 							}
@@ -5584,7 +5584,7 @@ public class LoaiVatPham : IDisposable
 							{
 								物品防御力 += 6 + (物品属性强 - 3) * 3;
 							}
-							if (value.FLD_xESIDE1 == 11)
+							if (value.FLD_RESIDE1 == 11)
 							{
 								物品属性_障力恢复量增加 += 得到首饰强化增加障力恢复量(60, 物品属性强);
 							}
@@ -5797,14 +5797,14 @@ public class LoaiVatPham : IDisposable
 					}
 					break;
 				case 3:
-					if (FLD_xESIDE2 != 8)
+					if (FLD_RESIDE2 != 8)
 					{
 						break;
 					}
 					if (value.FLD_LEVEL >= 160)
 					{
 						物品属性_生命力增加 += 物品属性强 * 160;
-						if (value.FLD_xESIDE1 == 11)
+						if (value.FLD_RESIDE1 == 11)
 						{
 							物品属性_障力恢复量增加 += 得到首饰强化增加障力恢复量(160, 物品属性强);
 						}
@@ -5816,7 +5816,7 @@ public class LoaiVatPham : IDisposable
 					else if (value.FLD_LEVEL >= 150)
 					{
 						物品属性_生命力增加 += 物品属性强 * 130;
-						if (value.FLD_xESIDE1 == 11)
+						if (value.FLD_RESIDE1 == 11)
 						{
 							物品属性_障力恢复量增加 += 得到首饰强化增加障力恢复量(150, 物品属性强);
 						}
@@ -5828,7 +5828,7 @@ public class LoaiVatPham : IDisposable
 					else if (value.FLD_LEVEL >= 140)
 					{
 						物品属性_生命力增加 += 物品属性强 * 100;
-						if (value.FLD_xESIDE1 == 11)
+						if (value.FLD_RESIDE1 == 11)
 						{
 							物品属性_障力恢复量增加 += 得到首饰强化增加障力恢复量(140, 物品属性强);
 						}
@@ -5840,7 +5840,7 @@ public class LoaiVatPham : IDisposable
 					else if (value.FLD_LEVEL >= 130)
 					{
 						物品属性_生命力增加 += 物品属性强 * 80;
-						if (value.FLD_xESIDE1 == 11)
+						if (value.FLD_RESIDE1 == 11)
 						{
 							物品属性_障力恢复量增加 += 得到首饰强化增加障力恢复量(130, 物品属性强);
 						}
@@ -5852,7 +5852,7 @@ public class LoaiVatPham : IDisposable
 					else if (value.FLD_LEVEL >= 120)
 					{
 						物品属性_生命力增加 += 物品属性强 * 70;
-						if (value.FLD_xESIDE1 == 11)
+						if (value.FLD_RESIDE1 == 11)
 						{
 							物品属性_障力恢复量增加 += 得到首饰强化增加障力恢复量(120, 物品属性强);
 						}
@@ -5864,7 +5864,7 @@ public class LoaiVatPham : IDisposable
 					else if (value.FLD_LEVEL >= 115)
 					{
 						物品属性_生命力增加 += 物品属性强 * 50;
-						if (value.FLD_xESIDE1 == 11)
+						if (value.FLD_RESIDE1 == 11)
 						{
 							物品属性_障力恢复量增加 += 得到首饰强化增加障力恢复量(115, 物品属性强);
 						}
@@ -5876,7 +5876,7 @@ public class LoaiVatPham : IDisposable
 					else if (value.FLD_LEVEL >= 100)
 					{
 						物品属性_生命力增加 += 物品属性强 * 40;
-						if (value.FLD_xESIDE1 == 11)
+						if (value.FLD_RESIDE1 == 11)
 						{
 							物品属性_障力恢复量增加 += 得到首饰强化增加障力恢复量(100, 物品属性强);
 						}
@@ -5888,7 +5888,7 @@ public class LoaiVatPham : IDisposable
 					else if (value.FLD_LEVEL >= 80)
 					{
 						物品属性_生命力增加 += 物品属性强 * 15;
-						if (value.FLD_xESIDE1 == 11)
+						if (value.FLD_RESIDE1 == 11)
 						{
 							物品属性_障力恢复量增加 += 得到首饰强化增加障力恢复量(80, 物品属性强);
 						}
@@ -5900,7 +5900,7 @@ public class LoaiVatPham : IDisposable
 					else if (value.FLD_LEVEL >= 60)
 					{
 						物品属性_生命力增加 += 物品属性强 * 5;
-						if (value.FLD_xESIDE1 == 11)
+						if (value.FLD_RESIDE1 == 11)
 						{
 							物品属性_障力恢复量增加 += 得到首饰强化增加障力恢复量(60, 物品属性强);
 						}
@@ -6020,7 +6020,7 @@ public class LoaiVatPham : IDisposable
 				物品属性强 = int.Parse(ysqh.Substring(ysqh.Length - 2, 2)) + (int)物品属性_追加强化;
 				if (EnhancementAttributeType == 1)
 				{
-					if (value.FLD_xESIDE2 != 4)
+					if (value.FLD_RESIDE2 != 4)
 					{
 						break;
 					}
@@ -6064,7 +6064,7 @@ public class LoaiVatPham : IDisposable
 				}
 				else
 				{
-					if (EnhancementAttributeType != 2 || value.FLD_xESIDE2 != 1)
+					if (EnhancementAttributeType != 2 || value.FLD_RESIDE2 != 1)
 					{
 						break;
 					}

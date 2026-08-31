@@ -110,7 +110,7 @@ public class 大乱斗系统 : IDisposable
 			{
 				string text = "正";
 				text = ((value2.势力 != 1) ? "邪" : "正");
-				DBA.ExeSqlCommand($"INSExT INTO 荣誉乱斗排行 (人物名,帮派,势力,等级,杀人数,分区信息)values('{value2.人物名}','{value2.帮派}','{text}',{value2.等级},{value2.杀人数},'{World.MaPhanKhu}')");
+				DBA.ExeSqlCommand($"INSERT INTO 荣誉乱斗排行 (人物名,帮派,势力,等级,杀人数,分区信息)values('{value2.人物名}','{value2.帮派}','{text}',{value2.等级},{value2.杀人数},'{World.MaPhanKhu}')");
 			}
 			string sqlCommand = string.Format("Select TOP 10 * from 荣誉乱斗排行 where 分区信息='" + World.MaPhanKhu + "'  Order By 杀人数 Desc");
 			DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "GameServer");

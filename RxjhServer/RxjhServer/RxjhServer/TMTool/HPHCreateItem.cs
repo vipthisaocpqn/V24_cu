@@ -16,7 +16,7 @@ namespace ToolGM
 {
     public partial class HPHaddITEM : Form
     {
-        private bool Mo_khoa_xeload;
+        private bool Mo_khoa_Reload;
 
         private int Mo_Trang_bi_SO = 0;
 
@@ -434,7 +434,7 @@ namespace ToolGM
         /// <summary>
         /// 【CbNameNpc_SelectedIndexChanged】— Chọn NPC/người chơi trong danh sách → nạp thông tin.
         /// Chức năng: theo mục chọn ở cbNameNpc, nạp dữ liệu người chơi tương ứng vào form (LoadUserInfo/reload kho túi).
-        /// Liên quan: xeload_Gui, HKplayer (người chơi đang thao tác).
+        /// Liên quan: Reload_Gui, HKplayer (người chơi đang thao tác).
         /// </summary>
         private void CbNameNpc_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -1376,7 +1376,7 @@ namespace ToolGM
                         HKplayer.初始化凝神珠包裹();
                         HKplayer.UpdateMoneyAndWeightCore();
                         ClearAttribute();
-                        xeload_Gui();
+                        Reload_Gui();
                     }
                     catch /*(Exception ex)*/
                     {
@@ -1416,7 +1416,7 @@ namespace ToolGM
         /// <summary>
         /// 【LoadGrid】— Tải/làm mới lưới (grid) hiển thị dữ liệu trên form.
         /// Chức năng: nạp lại dữ liệu vào DataGridView/danh sách hiển thị của tool.
-        /// Liên quan: xeload_Gui, các HamTao*/Get*Item.
+        /// Liên quan: Reload_Gui, các HamTao*/Get*Item.
         /// </summary>
         private void LoadGrid()
         {
@@ -1486,7 +1486,7 @@ namespace ToolGM
 
         //private void FormInventory_Load(object sender, EventArgs e)
         //{
-        //    xeload.Stop();
+        //    Reload.Stop();
         //}
 
         private void BtnSubmit_Click(object sender, EventArgs e)
@@ -1518,7 +1518,7 @@ namespace ToolGM
 
                             LoadUserInfo();
                             LoadCharInfo();
-                            xeload.Start();
+                            Reload.Start();
 
                             HamTaoClick();
                             if (Mo_Trang_bi_SO == 6)
@@ -1539,7 +1539,7 @@ namespace ToolGM
                                 //HamTaoDanhSachPill();//
                             }
                             tbIDItem.Enabled = true;
-                            Mo_khoa_xeload = true;
+                            Mo_khoa_Reload = true;
                             groupBox_Chuyen_Class.Enabled = true;
                         }
                         else
@@ -1552,20 +1552,20 @@ namespace ToolGM
             else if (btnSubmit.Text == "Mở khóa")
             {
                 btnSubmit.Text = "Mở";
-                xeload.Stop();
+                Reload.Stop();
                 KhoaHet();
 
             }
         }
 
         /// <summary>
-        /// 【xeload_Tick_item】— Tick timer reload: làm mới dữ liệu hiển thị định kỳ.
-        /// Chức năng: sự kiện timer xeload — gọi xeload_Gui để đồng bộ trạng thái người chơi (túi/kho) theo chu kỳ.
-        /// Liên quan: xeload_Gui, KhoaHet (dừng timer).
+        /// 【Reload_Tick_item】— Tick timer reload: làm mới dữ liệu hiển thị định kỳ.
+        /// Chức năng: sự kiện timer Reload — gọi Reload_Gui để đồng bộ trạng thái người chơi (túi/kho) theo chu kỳ.
+        /// Liên quan: Reload_Gui, KhoaHet (dừng timer).
         /// </summary>
-        private void xeload_Tick_item(object sender, EventArgs e)
+        private void Reload_Tick_item(object sender, EventArgs e)
         {
-            if (Mo_khoa_xeload)
+            if (Mo_khoa_Reload)
             {
                 int checknum = 1;
                 try
@@ -1609,9 +1609,9 @@ namespace ToolGM
                     else
                     {
                         checknum = 18;
-                        Mo_khoa_xeload = false;
+                        Mo_khoa_Reload = false;
                         checknum = 19;
-                        xeload.Stop();
+                        Reload.Stop();
                         KhoaHet();
                         checknum = 20;
                         //MessageBox.Show("Nhân vật đã thoát game rồi!");
@@ -1621,22 +1621,22 @@ namespace ToolGM
                 }
                 catch
                 {
-                    Mo_khoa_xeload = false;
-                    xeload.Stop();
-                    Form1.WriteLine(1, "xeload_Tick_item Erro checknum: " + checknum);
+                    Mo_khoa_Reload = false;
+                    Reload.Stop();
+                    Form1.WriteLine(1, "Reload_Tick_item Erro checknum: " + checknum);
                 }
             }
         }
 
         /// <summary>
-        /// 【xeload_Gui】— Làm mới toàn bộ giao diện theo trạng thái người chơi hiện tại.
-        /// Chức năng: nếu Mo_khoa_xeload: LoadUserInfo; theo Mo_Trang_bi_SO == 6 (túi thân/nhiệm vụ) gọi bộ
+        /// 【Reload_Gui】— Làm mới toàn bộ giao diện theo trạng thái người chơi hiện tại.
+        /// Chức năng: nếu Mo_khoa_Reload: LoadUserInfo; theo Mo_Trang_bi_SO == 6 (túi thân/nhiệm vụ) gọi bộ
         /// GetTuiDoChinhItem/GetTuiDoItemNhiemVu, GetTuiDoPhuItem, GetKhoxiengItem, GetKhoChungItem, GetKhoHeavenItem.
-        /// Liên quan: LoadUserInfo, các Get*Item, xeload_Tick_item.
+        /// Liên quan: LoadUserInfo, các Get*Item, Reload_Tick_item.
         /// </summary>
-        private void xeload_Gui()
+        private void Reload_Gui()
         {
-            if (Mo_khoa_xeload)
+            if (Mo_khoa_Reload)
             {
                 LoadUserInfo();
                 if (Mo_Trang_bi_SO != 6)
@@ -1682,13 +1682,13 @@ namespace ToolGM
 
         /// <summary>
         /// 【KhoaHet】— Khóa toàn bộ form khi đăng xuất/thoát phiên.
-        /// Chức năng: dừng timer xeload, mở cbNameNpc, xóa các ô thông tin (ID/PASS/Mail/Trade/IP/Level/Hệ phái/Thể lực/JobLv...).
-        /// Liên quan: xeload_Tick_item, các HienThiInfo*.
+        /// Chức năng: dừng timer Reload, mở cbNameNpc, xóa các ô thông tin (ID/PASS/Mail/Trade/IP/Level/Hệ phái/Thể lực/JobLv...).
+        /// Liên quan: Reload_Tick_item, các HienThiInfo*.
         /// </summary>
         private void KhoaHet()
         {
-            xeload.Stop();
-            xeload.Enabled = false;
+            Reload.Stop();
+            Reload.Enabled = false;
             cbNameNpc.Enabled = true;
             textID.Clear();
             textPASS.Clear();
@@ -1807,7 +1807,7 @@ namespace ToolGM
                     ViTri.Visible = false;
                 }
             }
-            Mo_khoa_xeload = false;
+            Mo_khoa_Reload = false;
         }
 
         /// <summary>
@@ -2828,7 +2828,7 @@ namespace ToolGM
             }
             else
             {
-                if (HKplayer.TuiOTrangBi[index].FLD_xESIDE2 == 16)
+                if (HKplayer.TuiOTrangBi[index].FLD_RESIDE2 == 16)
                 {
                     return HKplayer.TuiOTrangBi[index].FLD_MAGIC0;
 
@@ -3800,8 +3800,8 @@ namespace ToolGM
             //txtLevel.Text = HKplayer.Player_Level.ToString();
             textBoxAddLevel.Text = HKplayer.Player_Level.ToString();
             //textBoxAddDonate.Text = HKplayer.Player_Diem_Donate.ToString();
-            textBox_addCash.Text = HKplayer.FLD_xXPIONT.ToString();
-            textBox_addCashX.Text = HKplayer.FLD_xXPIONTX.ToString();
+            textBox_addCash.Text = HKplayer.FLD_RXPIONT.ToString();
+            textBox_addCashX.Text = HKplayer.FLD_RXPIONTX.ToString();
             textBox_addCoin.Text = HKplayer.FLD_Coin.ToString();
             //textBox_add_ATK.Text = HKplayer.Cong_kick_trung_sinh.ToString();
             //textBox_add_DEF.Text = HKplayer.Phong_thu_trung_sinh.ToString();
@@ -3812,7 +3812,7 @@ namespace ToolGM
             txtJobLv.Text = "TC: " + HKplayer.Player_Job_leve.ToString() + "";
             txtMoney.Text = HKplayer.Player_Money.ToString("n0");//D3//N3
             txtVoHuan.Text = HKplayer.Player_WuXun.ToString("n0");//D3//N3
-            //txtCash.Text = HKplayer.FLD_xXPIONT.ToString();
+            //txtCash.Text = HKplayer.FLD_RXPIONT.ToString();
             //txtMoney_kho_rieng.Text = HKplayer.KhoLuuxiengMoney.ToString("n0");// kho rieng N3
             //txtMoney_kho_chung.Text = HKplayer.ComprehensiveWarehouseMoney.ToString("n0"); // kho chung
             LoadInventor();
@@ -4189,7 +4189,7 @@ namespace ToolGM
         {
             int ItemID = GetItemID(index, type);
             string sub = "";
-            //MessageBox.Show("Bạn phải nhập "+ HKplayer.TuiOTrangBi[index].FLD_xESIDE2 + "", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            //MessageBox.Show("Bạn phải nhập "+ HKplayer.TuiOTrangBi[index].FLD_RESIDE2 + "", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             if (ItemID >= 1000001170 && ItemID <= 1000001175)
             {
                 if (HKplayer.TrangBiDaMacTrongO[index].FLD_MAGIC1 == 220000000 || HKplayer.TuiOTrangBi[index].FLD_MAGIC1 == 220000000)
@@ -4216,9 +4216,9 @@ namespace ToolGM
             return null;
         }
 
-        private void xeload_Tick()
+        private void Reload_Tick()
         {
-            if (Mo_khoa_xeload)
+            if (Mo_khoa_Reload)
             {
                 LoadUserInfo();
                 if (Mo_Trang_bi_SO == 6)
@@ -4251,8 +4251,8 @@ namespace ToolGM
 
         private void Button1_Click_1(object sender, EventArgs e)
         {
-            this.xeload_Tick();
-            this.xeload_Tick_kho();
+            this.Reload_Tick();
+            this.Reload_Tick_kho();
         }
 
         private void CboSoulTrung_SelectedIndexChanged(object sender, EventArgs e)
@@ -4341,7 +4341,7 @@ namespace ToolGM
                 MessageBox.Show("Bạn phải nhập tên nhân vật!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
-        private void xeload_Tick_kho()
+        private void Reload_Tick_kho()
         {
             LoadUserInfo();
             GetKhoxiengItem();
@@ -4520,18 +4520,18 @@ namespace ToolGM
 
         private void CheckBox_Dung_Loading_CheckedChanged(object sender, EventArgs e)
         {
-            if (this.xeload.Enabled == true)
+            if (this.Reload.Enabled == true)
             {
                 groupAddLevel.Enabled = true;
-                xeload.Stop();
-                this.xeload.Enabled = false;
+                Reload.Stop();
+                this.Reload.Enabled = false;
                 //MessageBox.Show("Dừng loading nhân vật!");
             }
             else
             {
                 groupAddLevel.Enabled = false;
-                xeload.Start();
-                this.xeload.Enabled = true;
+                Reload.Start();
+                this.Reload.Enabled = true;
                 //MessageBox.Show("Mở loading nhân vật!");
             }
         }
@@ -4545,21 +4545,21 @@ namespace ToolGM
         {
             //picInventor.BackgroundImage = Resources.window_inventory_bag;
             Mo_Trang_bi_SO = 0;
-            xeload_Tick();
+            Reload_Tick();
         }
 
         private void TrangBiPhu_Click(object sender, EventArgs e)
         {
             //picInventor.BackgroundImage = Resources.window_inventory_bag02;
             Mo_Trang_bi_SO = 1;
-            xeload_Tick();
+            Reload_Tick();
         }
 
         private void TrangBiDoThan_Click(object sender, EventArgs e)
         {
             //picInventor.BackgroundImage = Resources.window_inventory_bag03;
             Mo_Trang_bi_SO = 2;
-            xeload_Tick();
+            Reload_Tick();
         }
 
         private void Button_NhiemVu_Click(object sender, EventArgs e)
@@ -4574,7 +4574,7 @@ namespace ToolGM
             }
             Mo_Trang_bi_SO = 6;
             HamTaoTuiDoNhiemVu();
-            xeload_Tick();
+            Reload_Tick();
 
         }
 
@@ -4583,7 +4583,7 @@ namespace ToolGM
             Mo_Trang_bi_SO = 0;
             HamTaoTuiDoChinh();
             HamTaoTuiDoPhu();
-            xeload_Tick();
+            Reload_Tick();
         }
 
         private void xdbAllChinh_CheckedChanged(object sender, EventArgs e)
@@ -4657,10 +4657,10 @@ namespace ToolGM
             Players players = World.FindPlayerByName(HKplayer.UserName);
             if (players != null)
             {
-                players.FLD_xXPIONT = int.Parse(textBox_addCash.Text);
+                players.FLD_RXPIONT = int.Parse(textBox_addCash.Text);
                 //players.KiemSoatCash_SoLuong(int.Parse(textBox_addCash.Text), 1);
                 players.LuuDuLieuCash();
-                players.ThongBaoHeThong("bạn đang sở hữu: " + players.FLD_xXPIONT + " @CASH", 7, DateTime.Now.ToString("HH:mm"));
+                players.ThongBaoHeThong("bạn đang sở hữu: " + players.FLD_RXPIONT + " @CASH", 7, DateTime.Now.ToString("HH:mm"));
                 MessageBox.Show("SET tài khoản " + players.Userid + " số cash :[" + int.Parse(textBox_addCash.Text.Trim()) + "]@ thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 players.InitializeEquipmentBag();
                 players.UpdatePlayerData(players);
@@ -4831,10 +4831,10 @@ namespace ToolGM
             Players players = World.FindPlayerByName(HKplayer.UserName);
             if (players != null)
             {
-                players.FLD_xXPIONTX = int.Parse(textBox_addCashX.Text);
+                players.FLD_RXPIONTX = int.Parse(textBox_addCashX.Text);
                 //players.KiemSoatCash_SoLuongX(int.Parse(textBox_addCashX.Text), 1);
                 players.LuuDuLieuCash();
-                players.ThongBaoHeThong("bạn đang sở hữu: " + players.FLD_xXPIONTX + " @CASHX", 7, DateTime.Now.ToString("HH:mm"));
+                players.ThongBaoHeThong("bạn đang sở hữu: " + players.FLD_RXPIONTX + " @CASHX", 7, DateTime.Now.ToString("HH:mm"));
                 MessageBox.Show("SET tài khoản " + players.Userid + " số cashX :[" + int.Parse(textBox_addCashX.Text.Trim()) + "]@X thành công!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 players.InitializeEquipmentBag();
                 players.UpdatePlayerData(players);

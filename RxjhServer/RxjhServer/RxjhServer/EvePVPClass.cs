@@ -176,7 +176,7 @@ public class EvePVPClass : IDisposable
 						value.SendSystemMessage("很遗憾！由于双方中场退出,比赛结束!", 7, "PVP战报");
 					}
 				}
-				DBA.ExeSqlCommand(string.Format("INSExT INTO 血战记录 (场地代号,A玩家,B玩家,A杀人数,B杀人数,A逃跑次数,B逃跑次数,A获得元宝,B获得元宝,比赛结果,分区)values({0},'{1}','{2}',{3},{4},{5},{6},{7},{8},'{9}','{10}')", 90, firstPlayer.UserName, secondPlayer.UserName, firstPlayer.PVPScore, secondPlayer.PVPScore, firstPlayer.SoLanChayTronTrongPVP, secondPlayer.SoLanChayTronTrongPVP, 0, 0, "双方弃权", World.MaPhanKhu), "GameLog");
+				DBA.ExeSqlCommand(string.Format("INSERT INTO 血战记录 (场地代号,A玩家,B玩家,A杀人数,B杀人数,A逃跑次数,B逃跑次数,A获得元宝,B获得元宝,比赛结果,分区)values({0},'{1}','{2}',{3},{4},{5},{6},{7},{8},'{9}','{10}')", 90, firstPlayer.UserName, secondPlayer.UserName, firstPlayer.PVPScore, secondPlayer.PVPScore, firstPlayer.SoLanChayTronTrongPVP, secondPlayer.SoLanChayTronTrongPVP, 0, 0, "双方弃权", World.MaPhanKhu), "GameLog");
 			}
 			else if (!firstPlayer.Client.xunning)
 			{
@@ -189,7 +189,7 @@ public class EvePVPClass : IDisposable
 						value2.SendSystemMessage("很遗憾！由于<" + firstPlayer.UserName + ">中场退出,[" + secondPlayer.UserName + "]获胜,高级竞技比赛结束!", 2, "PVP战报");
 					}
 				}
-				DBA.ExeSqlCommand(string.Format("INSExT INTO 血战记录 (场地代号,A玩家,B玩家,A杀人数,B杀人数,A逃跑次数,B逃跑次数,A获得元宝,B获得元宝,比赛结果,分区)values({0},'{1}','{2}',{3},{4},{5},{6},{7},{8},'{9}','{10}')", 90, firstPlayer.UserName, secondPlayer.UserName, firstPlayer.PVPScore, secondPlayer.PVPScore, firstPlayer.SoLanChayTronTrongPVP, secondPlayer.SoLanChayTronTrongPVP, 0, num, firstPlayer.UserName + " 退出比赛", World.MaPhanKhu), "GameLog");
+				DBA.ExeSqlCommand(string.Format("INSERT INTO 血战记录 (场地代号,A玩家,B玩家,A杀人数,B杀人数,A逃跑次数,B逃跑次数,A获得元宝,B获得元宝,比赛结果,分区)values({0},'{1}','{2}',{3},{4},{5},{6},{7},{8},'{9}','{10}')", 90, firstPlayer.UserName, secondPlayer.UserName, firstPlayer.PVPScore, secondPlayer.PVPScore, firstPlayer.SoLanChayTronTrongPVP, secondPlayer.SoLanChayTronTrongPVP, 0, num, firstPlayer.UserName + " 退出比赛", World.MaPhanKhu), "GameLog");
 				xxjhClass.Set个人荣誉数据(4, secondPlayer.UserName, secondPlayer.Player_Job, secondPlayer.Player_Level, secondPlayer.Player_Zx, secondPlayer.TenBangHoi, string.Empty, secondPlayer.PVPScore, secondPlayer.ID_KhuVucNhanVat);
 			}
 			else if (!secondPlayer.Client.xunning)
@@ -203,7 +203,7 @@ public class EvePVPClass : IDisposable
 						value3.SendSystemMessage("很遗憾！由于<" + secondPlayer.UserName + ">中场退出,[" + firstPlayer.UserName + "]获胜,高级竞技比赛结束!", 2, "PVP战报");
 					}
 				}
-				DBA.ExeSqlCommand(string.Format("INSExT INTO 血战记录 (场地代号,A玩家,B玩家,A杀人数,B杀人数,A逃跑次数,B逃跑次数,A获得元宝,B获得元宝,比赛结果,分区)values({0},'{1}','{2}',{3},{4},{5},{6},{7},{8},'{9}','{10}')", 90, firstPlayer.UserName, secondPlayer.UserName, firstPlayer.PVPScore, secondPlayer.PVPScore, firstPlayer.SoLanChayTronTrongPVP, secondPlayer.SoLanChayTronTrongPVP, num, 0, secondPlayer.UserName + " 退出比赛", World.MaPhanKhu), "GameLog");
+				DBA.ExeSqlCommand(string.Format("INSERT INTO 血战记录 (场地代号,A玩家,B玩家,A杀人数,B杀人数,A逃跑次数,B逃跑次数,A获得元宝,B获得元宝,比赛结果,分区)values({0},'{1}','{2}',{3},{4},{5},{6},{7},{8},'{9}','{10}')", 90, firstPlayer.UserName, secondPlayer.UserName, firstPlayer.PVPScore, secondPlayer.PVPScore, firstPlayer.SoLanChayTronTrongPVP, secondPlayer.SoLanChayTronTrongPVP, num, 0, secondPlayer.UserName + " 退出比赛", World.MaPhanKhu), "GameLog");
 				xxjhClass.Set个人荣誉数据(4, firstPlayer.UserName, firstPlayer.Player_Job, firstPlayer.Player_Level, firstPlayer.Player_Zx, firstPlayer.TenBangHoi, string.Empty, firstPlayer.PVPScore, firstPlayer.ID_KhuVucNhanVat);
 			}
 			else if (firstPlayer.PVPScore > secondPlayer.PVPScore)
@@ -218,7 +218,7 @@ public class EvePVPClass : IDisposable
 					}
 				}
 				firstPlayer.FLD_PVP_Piont++;
-				DBA.ExeSqlCommand(string.Format("INSExT INTO 血战记录 (场地代号,A玩家,B玩家,A杀人数,B杀人数,A逃跑次数,B逃跑次数,A获得元宝,B获得元宝,比赛结果,分区)values({0},'{1}','{2}',{3},{4},{5},{6},{7},{8},'{9}','{10}')", 90, firstPlayer.UserName, secondPlayer.UserName, firstPlayer.PVPScore, secondPlayer.PVPScore, firstPlayer.SoLanChayTronTrongPVP, secondPlayer.SoLanChayTronTrongPVP, num, 0, firstPlayer.UserName + " 获胜", World.MaPhanKhu), "GameLog");
+				DBA.ExeSqlCommand(string.Format("INSERT INTO 血战记录 (场地代号,A玩家,B玩家,A杀人数,B杀人数,A逃跑次数,B逃跑次数,A获得元宝,B获得元宝,比赛结果,分区)values({0},'{1}','{2}',{3},{4},{5},{6},{7},{8},'{9}','{10}')", 90, firstPlayer.UserName, secondPlayer.UserName, firstPlayer.PVPScore, secondPlayer.PVPScore, firstPlayer.SoLanChayTronTrongPVP, secondPlayer.SoLanChayTronTrongPVP, num, 0, firstPlayer.UserName + " 获胜", World.MaPhanKhu), "GameLog");
 				xxjhClass.Set个人荣誉数据(4, firstPlayer.UserName, firstPlayer.Player_Job, firstPlayer.Player_Level, firstPlayer.Player_Zx, firstPlayer.TenBangHoi, string.Empty, firstPlayer.PVPScore, firstPlayer.ID_KhuVucNhanVat);
 			}
 			else if (firstPlayer.PVPScore == secondPlayer.PVPScore)
@@ -235,7 +235,7 @@ public class EvePVPClass : IDisposable
 						}
 					}
 					secondPlayer.FLD_PVP_Piont++;
-					DBA.ExeSqlCommand(string.Format("INSExT INTO 血战记录 (场地代号,A玩家,B玩家,A杀人数,B杀人数,A逃跑次数,B逃跑次数,A获得元宝,B获得元宝,比赛结果,分区)values({0},'{1}','{2}',{3},{4},{5},{6},{7},{8},'{9}','{10}')", 90, firstPlayer.UserName, secondPlayer.UserName, firstPlayer.PVPScore, secondPlayer.PVPScore, firstPlayer.SoLanChayTronTrongPVP, secondPlayer.SoLanChayTronTrongPVP, 0, num, "分数相同," + secondPlayer.UserName + " 获胜", World.MaPhanKhu), "GameLog");
+					DBA.ExeSqlCommand(string.Format("INSERT INTO 血战记录 (场地代号,A玩家,B玩家,A杀人数,B杀人数,A逃跑次数,B逃跑次数,A获得元宝,B获得元宝,比赛结果,分区)values({0},'{1}','{2}',{3},{4},{5},{6},{7},{8},'{9}','{10}')", 90, firstPlayer.UserName, secondPlayer.UserName, firstPlayer.PVPScore, secondPlayer.PVPScore, firstPlayer.SoLanChayTronTrongPVP, secondPlayer.SoLanChayTronTrongPVP, 0, num, "分数相同," + secondPlayer.UserName + " 获胜", World.MaPhanKhu), "GameLog");
 					xxjhClass.Set个人荣誉数据(4, secondPlayer.UserName, secondPlayer.Player_Job, secondPlayer.Player_Level, secondPlayer.Player_Zx, secondPlayer.TenBangHoi, string.Empty, secondPlayer.PVPScore, secondPlayer.ID_KhuVucNhanVat);
 				}
 				else if (firstPlayer.SoLanChayTronTrongPVP == secondPlayer.SoLanChayTronTrongPVP)
@@ -251,7 +251,7 @@ public class EvePVPClass : IDisposable
 							value6.SendSystemMessage("高级竞技比赛结束，双方打成平局。下次再较量过吧！", 2, "PVP战报");
 						}
 					}
-					DBA.ExeSqlCommand(string.Format("INSExT INTO 血战记录 (场地代号,A玩家,B玩家,A杀人数,B杀人数,A逃跑次数,B逃跑次数,A获得元宝,B获得元宝,比赛结果,分区)values({0},'{1}','{2}',{3},{4},{5},{6},{7},{8},'{9}','{10}')", 90, firstPlayer.UserName, secondPlayer.UserName, firstPlayer.PVPScore, secondPlayer.PVPScore, firstPlayer.SoLanChayTronTrongPVP, secondPlayer.SoLanChayTronTrongPVP, (int)((double)World.PhiToiThieuDeVaoTran * (1.0 - World.TyLeHoaHongCuaSan)), (int)((double)World.PhiToiThieuDeVaoTran * (1.0 - World.TyLeHoaHongCuaSan)), "平局", World.MaPhanKhu), "GameLog");
+					DBA.ExeSqlCommand(string.Format("INSERT INTO 血战记录 (场地代号,A玩家,B玩家,A杀人数,B杀人数,A逃跑次数,B逃跑次数,A获得元宝,B获得元宝,比赛结果,分区)values({0},'{1}','{2}',{3},{4},{5},{6},{7},{8},'{9}','{10}')", 90, firstPlayer.UserName, secondPlayer.UserName, firstPlayer.PVPScore, secondPlayer.PVPScore, firstPlayer.SoLanChayTronTrongPVP, secondPlayer.SoLanChayTronTrongPVP, (int)((double)World.PhiToiThieuDeVaoTran * (1.0 - World.TyLeHoaHongCuaSan)), (int)((double)World.PhiToiThieuDeVaoTran * (1.0 - World.TyLeHoaHongCuaSan)), "平局", World.MaPhanKhu), "GameLog");
 					xxjhClass.Set个人荣誉数据(4, firstPlayer.UserName, firstPlayer.Player_Job, firstPlayer.Player_Level, firstPlayer.Player_Zx, firstPlayer.TenBangHoi, string.Empty, firstPlayer.PVPScore, firstPlayer.ID_KhuVucNhanVat);
 					xxjhClass.Set个人荣誉数据(4, secondPlayer.UserName, secondPlayer.Player_Job, secondPlayer.Player_Level, secondPlayer.Player_Zx, secondPlayer.TenBangHoi, string.Empty, secondPlayer.PVPScore, secondPlayer.ID_KhuVucNhanVat);
 				}
@@ -267,7 +267,7 @@ public class EvePVPClass : IDisposable
 						}
 					}
 					firstPlayer.FLD_PVP_Piont++;
-					DBA.ExeSqlCommand(string.Format("INSExT INTO 血战记录 (场地代号,A玩家,B玩家,A杀人数,B杀人数,A逃跑次数,B逃跑次数,A获得元宝,B获得元宝,比赛结果,分区)values({0},'{1}','{2}',{3},{4},{5},{6},{7},{8},'{9}','{10}')", 90, firstPlayer.UserName, secondPlayer.UserName, firstPlayer.PVPScore, secondPlayer.PVPScore, firstPlayer.SoLanChayTronTrongPVP, secondPlayer.SoLanChayTronTrongPVP, num, 0, "分数相同," + firstPlayer.UserName + " 获胜", World.MaPhanKhu), "GameLog");
+					DBA.ExeSqlCommand(string.Format("INSERT INTO 血战记录 (场地代号,A玩家,B玩家,A杀人数,B杀人数,A逃跑次数,B逃跑次数,A获得元宝,B获得元宝,比赛结果,分区)values({0},'{1}','{2}',{3},{4},{5},{6},{7},{8},'{9}','{10}')", 90, firstPlayer.UserName, secondPlayer.UserName, firstPlayer.PVPScore, secondPlayer.PVPScore, firstPlayer.SoLanChayTronTrongPVP, secondPlayer.SoLanChayTronTrongPVP, num, 0, "分数相同," + firstPlayer.UserName + " 获胜", World.MaPhanKhu), "GameLog");
 					xxjhClass.Set个人荣誉数据(4, firstPlayer.UserName, firstPlayer.Player_Job, firstPlayer.Player_Level, firstPlayer.Player_Zx, firstPlayer.TenBangHoi, string.Empty, firstPlayer.PVPScore, firstPlayer.ID_KhuVucNhanVat);
 				}
 			}
@@ -283,7 +283,7 @@ public class EvePVPClass : IDisposable
 					}
 				}
 				secondPlayer.FLD_PVP_Piont++;
-				DBA.ExeSqlCommand(string.Format("INSExT INTO 血战记录 (场地代号,A玩家,B玩家,A杀人数,B杀人数,A逃跑次数,B逃跑次数,A获得元宝,B获得元宝,比赛结果,分区)values({0},'{1}','{2}',{3},{4},{5},{6},{7},{8},'{9}','{10}')", 90, firstPlayer.UserName, secondPlayer.UserName, firstPlayer.PVPScore, secondPlayer.PVPScore, firstPlayer.SoLanChayTronTrongPVP, secondPlayer.SoLanChayTronTrongPVP, 0, num, secondPlayer.UserName + " 获胜", World.MaPhanKhu), "GameLog");
+				DBA.ExeSqlCommand(string.Format("INSERT INTO 血战记录 (场地代号,A玩家,B玩家,A杀人数,B杀人数,A逃跑次数,B逃跑次数,A获得元宝,B获得元宝,比赛结果,分区)values({0},'{1}','{2}',{3},{4},{5},{6},{7},{8},'{9}','{10}')", 90, firstPlayer.UserName, secondPlayer.UserName, firstPlayer.PVPScore, secondPlayer.PVPScore, firstPlayer.SoLanChayTronTrongPVP, secondPlayer.SoLanChayTronTrongPVP, 0, num, secondPlayer.UserName + " 获胜", World.MaPhanKhu), "GameLog");
 				xxjhClass.Set个人荣誉数据(4, secondPlayer.UserName, secondPlayer.Player_Job, secondPlayer.Player_Level, secondPlayer.Player_Zx, secondPlayer.TenBangHoi, string.Empty, secondPlayer.PVPScore, secondPlayer.ID_KhuVucNhanVat);
 			}
 			int num2 = World.CalculatePlayerBetResult(firstPlayer.PVPScore, secondPlayer.PVPScore, 90);
@@ -383,7 +383,7 @@ public class EvePVPClass : IDisposable
 					}
 					else if (firstPlayer.PVPScore == 0)
 					{
-						if (firstPlayer.FLD_xXPIONT >= World.SauKhiTruHetDiemSeTruCash)
+						if (firstPlayer.FLD_RXPIONT >= World.SauKhiTruHetDiemSeTruCash)
 						{
 							firstPlayer.AuditGoldData(World.SauKhiTruHetDiemSeTruCash, 0, "个人赛");
 							xxjhClass.RecordTreasureShopTransaction(firstPlayer.Userid, firstPlayer.UserName, 0.0, "擂台赛逃跑扣除", 1, World.SauKhiTruHetDiemSeTruCash, World.MaPhanKhu);
@@ -422,7 +422,7 @@ public class EvePVPClass : IDisposable
 					}
 					else if (secondPlayer.PVPScore == 0)
 					{
-						if (secondPlayer.FLD_xXPIONT >= World.SauKhiTruHetDiemSeTruCash)
+						if (secondPlayer.FLD_RXPIONT >= World.SauKhiTruHetDiemSeTruCash)
 						{
 							secondPlayer.AuditGoldData(World.SauKhiTruHetDiemSeTruCash, 0, "个人赛");
 							xxjhClass.RecordTreasureShopTransaction(secondPlayer.Userid, secondPlayer.UserName, 0.0, "擂台赛逃跑扣除", 1, World.SauKhiTruHetDiemSeTruCash, World.MaPhanKhu);

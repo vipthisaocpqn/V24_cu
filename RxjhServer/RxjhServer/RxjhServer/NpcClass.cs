@@ -3672,7 +3672,7 @@ public class NpcClass : IDisposable
 					Buffer.BlockCopy(array2, 0, array, 16, 20);
 					Buffer.BlockCopy(BitConverter.GetBytes(drop.FLD_PID), 0, array, 8, 4);
 					Buffer.BlockCopy(BitConverter.GetBytes(1), 0, array, 12, 4);
-					if (value.FLD_NJ > 0 && (value.FLD_xESIDE2 == 1 || value.FLD_xESIDE2 == 2 || value.FLD_xESIDE2 == 5 || value.FLD_xESIDE2 == 4 || value.FLD_xESIDE2 == 6))
+					if (value.FLD_NJ > 0 && (value.FLD_RESIDE2 == 1 || value.FLD_RESIDE2 == 2 || value.FLD_RESIDE2 == 5 || value.FLD_RESIDE2 == 4 || value.FLD_RESIDE2 == 6))
 					{
 						Buffer.BlockCopy(BitConverter.GetBytes(1000), 0, array, 60, 2);
 					}
@@ -4007,7 +4007,7 @@ public class NpcClass : IDisposable
 				case 800000071:
 					if (item.FLD_MAGIC0 == 10)
 					{
-						switch (itmeClass.FLD_xESIDE2)
+						switch (itmeClass.FLD_RESIDE2)
 						{
 						case 1:
 						case 2:
@@ -4070,7 +4070,7 @@ public class NpcClass : IDisposable
 				default:
 					if (item.FLD_MAGIC0 == 10)
 					{
-						switch (itmeClass.FLD_xESIDE2)
+						switch (itmeClass.FLD_RESIDE2)
 						{
 						case 1:
 						case 2:
@@ -4208,7 +4208,7 @@ public class NpcClass : IDisposable
 				case 800000071:
 					if (item.FLD_MAGIC0 == 10)
 					{
-						switch (itmeClass.FLD_xESIDE2)
+						switch (itmeClass.FLD_RESIDE2)
 						{
 						case 1:
 						case 2:
@@ -4267,7 +4267,7 @@ public class NpcClass : IDisposable
 				default:
 					if (item.FLD_MAGIC0 == 10)
 					{
-						switch (itmeClass.FLD_xESIDE2)
+						switch (itmeClass.FLD_RESIDE2)
 						{
 						case 1:
 						case 2:
@@ -4436,7 +4436,7 @@ public class NpcClass : IDisposable
 			case 800000071:
 				if (drop.FLD_MAGIC0 == 10)
 				{
-					switch (itmeClass.FLD_xESIDE2)
+					switch (itmeClass.FLD_RESIDE2)
 					{
 					case 1:
 					case 2:
@@ -4499,7 +4499,7 @@ public class NpcClass : IDisposable
 			default:
 				if (drop.FLD_MAGIC0 == 10)
 				{
-					switch (itmeClass.FLD_xESIDE2)
+					switch (itmeClass.FLD_RESIDE2)
 					{
 					case 1:
 					case 2:

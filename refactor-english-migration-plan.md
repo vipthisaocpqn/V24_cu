@@ -8105,3 +8105,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Restored malformed SQL keywords across the GS source (`FxOM`, `WHExE`, `OxDEx`) to `FROM`, `WHERE`, `ORDER` respectively.
 - This is a syntax restoration required for runtime startup; SQL/schema identifiers and query semantics were not redesigned.
 - Rebuilt the canonical `Debug|AnyCPU` output and confirmed the GS process remained alive for eight seconds.
+
+## Runtime fix 2026-08-31: corrupted SQL identifier restoration
+
+- Restored malformed legacy SQL identifiers by comparison with the clean GS reference source; no new names were invented and no schema was changed.
+- Verified the canonical GS executable rebuilt and stayed alive after startup.

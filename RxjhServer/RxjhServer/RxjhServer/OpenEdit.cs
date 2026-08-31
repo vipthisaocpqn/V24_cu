@@ -182,7 +182,7 @@ public class OpenEdit : Form
 		string text6 = textBoxPP.Text;
 		string text7 = (checkBox1.Checked ? "1" : "0");
 		string text8 = (checkBox2.Checked ? "1" : "0");
-		string sqlCommand = ((!flag) ? string.Format("UPDATE TBL_XWWL_OPEN SET FLD_pid={1},FLD_NAME='{2}', FLD_pidx={3},FLD_namex='{4}',FLD_number={5},FLD_pp={6},是否开启公告={7},FLD_MAGIC1={8},FLD_MAGIC2={9},FLD_MAGIC3={10},FLD_MAGIC4={11},FLD_MAGIC5={12},FLD_SUNX={13},FLD_SUND={14},装备等级={15},是否随机属性={16} WHERE FLD_index={0}", s_id, text, text2, text3, text4, text5, text6, text7, textBoxM1.Text, textBoxM2.Text, textBoxM3.Text, textBoxM4.Text, textBoxM5.Text, textBox1.Text, textBox2.Text, textBox3.Text, text7) : ("INSExT INTO tbl_xwwl_open  (FLD_pid,FLD_NAME, FLD_pidx,FLD_namex,FLD_number,FLD_pp,是否开启公告,FLD_MAGIC1,FLD_MAGIC2,FLD_MAGIC3,FLD_MAGIC4,FLD_MAGIC5,FLD_SUNX,FLD_SUND,装备等级,是否随机属性)VALUES(" + text + ",'" + text2 + "'," + text3 + ",'" + text4 + "'," + text5 + "," + text6 + "," + text7 + "," + textBoxM1.Text + "," + textBoxM2.Text + "," + textBoxM3.Text + "," + textBoxM4.Text + "," + textBoxM5.Text + "," + textBox1.Text + "," + textBox2.Text + "," + textBox3.Text + "," + text8 + ")"));
+		string sqlCommand = ((!flag) ? string.Format("UPDATE TBL_XWWL_OPEN SET FLD_pid={1},FLD_NAME='{2}', FLD_pidx={3},FLD_namex='{4}',FLD_number={5},FLD_pp={6},是否开启公告={7},FLD_MAGIC1={8},FLD_MAGIC2={9},FLD_MAGIC3={10},FLD_MAGIC4={11},FLD_MAGIC5={12},FLD_SUNX={13},FLD_SUND={14},装备等级={15},是否随机属性={16} WHERE FLD_index={0}", s_id, text, text2, text3, text4, text5, text6, text7, textBoxM1.Text, textBoxM2.Text, textBoxM3.Text, textBoxM4.Text, textBoxM5.Text, textBox1.Text, textBox2.Text, textBox3.Text, text7) : ("INSERT INTO tbl_xwwl_open  (FLD_pid,FLD_NAME, FLD_pidx,FLD_namex,FLD_number,FLD_pp,是否开启公告,FLD_MAGIC1,FLD_MAGIC2,FLD_MAGIC3,FLD_MAGIC4,FLD_MAGIC5,FLD_SUNX,FLD_SUND,装备等级,是否随机属性)VALUES(" + text + ",'" + text2 + "'," + text3 + ",'" + text4 + "'," + text5 + "," + text6 + "," + text7 + "," + textBoxM1.Text + "," + textBoxM2.Text + "," + textBoxM3.Text + "," + textBoxM4.Text + "," + textBoxM5.Text + "," + textBox1.Text + "," + textBox2.Text + "," + textBox3.Text + "," + text8 + ")"));
 		if (DBA.ExeSqlCommand(sqlCommand, "PublicDb") == -1)
 		{
 			MessageBox.Show("添加或修改失败");
@@ -295,7 +295,7 @@ public class OpenEdit : Form
 	{
 		string text = ((ItemDef.MyItem)comboBox11.SelectedItem).Value.ToString();
 		listBox3.Items.Clear();
-		string sqlCommand = "select * from TBL_XWWL_ITEM where FLD_xESIDE2='" + text + "'";
+		string sqlCommand = "select * from TBL_XWWL_ITEM where FLD_RESIDE2='" + text + "'";
 		DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "PublicDb");
 		for (int i = 0; i < dBToDataTable.Rows.Count; i++)
 		{
@@ -324,7 +324,7 @@ public class OpenEdit : Form
 		string text6 = textBoxPP.Text;
 		string text7 = (checkBox1.Checked ? "1" : "0");
 		string text8 = (checkBox2.Checked ? "1" : "0");
-		string sqlCommand = "INSExT INTO TBL_XWWL_OPEN  (FLD_pid,FLD_NAME, FLD_pidx,FLD_namex,FLD_number,FLD_pp,是否开启公告,FLD_MAGIC1,FLD_MAGIC2,FLD_MAGIC3,FLD_MAGIC4,FLD_MAGIC5,FLD_SUNX,FLD_SUND,装备等级,是否随机属性)VALUES(" + text + ",'" + text2 + "'," + text3 + ",'" + text4 + "'," + text5 + "," + text6 + "," + text7 + "," + textBoxM1.Text + "," + textBoxM2.Text + "," + textBoxM3.Text + "," + textBoxM4.Text + "," + textBoxM5.Text + "," + textBox1.Text + "," + textBox2.Text + "," + textBox3.Text + "," + text8 + ")";
+		string sqlCommand = "INSERT INTO TBL_XWWL_OPEN  (FLD_pid,FLD_NAME, FLD_pidx,FLD_namex,FLD_number,FLD_pp,是否开启公告,FLD_MAGIC1,FLD_MAGIC2,FLD_MAGIC3,FLD_MAGIC4,FLD_MAGIC5,FLD_SUNX,FLD_SUND,装备等级,是否随机属性)VALUES(" + text + ",'" + text2 + "'," + text3 + ",'" + text4 + "'," + text5 + "," + text6 + "," + text7 + "," + textBoxM1.Text + "," + textBoxM2.Text + "," + textBoxM3.Text + "," + textBoxM4.Text + "," + textBoxM5.Text + "," + textBox1.Text + "," + textBox2.Text + "," + textBox3.Text + "," + text8 + ")";
 		DBA.ExeSqlCommand(sqlCommand, "PublicDb");
 		MessageBox.Show("增加完成");
 		Thread.Sleep(1000);
@@ -1020,7 +1020,7 @@ public class OpenEdit : Form
 	private void Form3_Load(object sender, EventArgs e)
 	{
 		comboBox1.Items.Clear();
-		string sqlCommand = "select * from TBL_XWWL_ITEM where FLD_xESIDE2=" + 17;
+		string sqlCommand = "select * from TBL_XWWL_ITEM where FLD_RESIDE2=" + 17;
 		DataTable dBToDataTable = DBA.GetDBToDataTable(sqlCommand, "PublicDb");
 		for (int i = 0; i < dBToDataTable.Rows.Count; i++)
 		{
