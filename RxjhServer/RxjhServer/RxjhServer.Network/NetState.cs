@@ -401,35 +401,35 @@ public class NetState : IDisposable
 		}
 		try
 		{
-			ushort num = BitConverter.ToUInt16(packetData, 8);
-			ushort num2 = (ushort)(num + 6);
-			byte[] array = new byte[num2 + 6];
-			for (int i = 0; 4 + i < packetData.Length && i < num2; i++)
+			ushort payloadLength = BitConverter.ToUInt16(packetData, 8);
+			ushort framedPayloadLength = (ushort)(payloadLength + 6);
+			byte[] framedPacket = new byte[framedPayloadLength + 6];
+			for (int i = 0; 4 + i < packetData.Length && i < framedPayloadLength; i++)
 			{
-				array[4 + i] = packetData[4 + i];
+				framedPacket[4 + i] = packetData[4 + i];
 			}
-			Buffer.BlockCopy(BitConverter.GetBytes((ushort)21930), 0, array, 0, 2);
-			Buffer.BlockCopy(BitConverter.GetBytes(num2), 0, array, 2, 2);
-			Buffer.BlockCopy(BitConverter.GetBytes(num), 0, array, 8, 2);
-			Buffer.BlockCopy(BitConverter.GetBytes((ushort)43605), 0, array, array.Length - 2, 2);
-			SendFullPakct(CInfo.ConnId, array, array.Length);
+			Buffer.BlockCopy(BitConverter.GetBytes((ushort)21930), 0, framedPacket, 0, 2);
+			Buffer.BlockCopy(BitConverter.GetBytes(framedPayloadLength), 0, framedPacket, 2, 2);
+			Buffer.BlockCopy(BitConverter.GetBytes(payloadLength), 0, framedPacket, 8, 2);
+			Buffer.BlockCopy(BitConverter.GetBytes((ushort)43605), 0, framedPacket, framedPacket.Length - 2, 2);
+			SendFullPakct(CInfo.ConnId, framedPacket, framedPacket.Length);
 		}
 		catch (Exception)
 		{
 			try
 			{
-				ushort num3 = (ushort)(packetData.Length - 12);
-				ushort num4 = (ushort)(num3 + 6);
-				byte[] array2 = new byte[num4 + 6];
-				for (int j = 0; 4 + j < packetData.Length && j < num4; j++)
+				ushort fallbackPayloadLength = (ushort)(packetData.Length - 12);
+				ushort fallbackFramedLength = (ushort)(fallbackPayloadLength + 6);
+				byte[] fallbackPacket = new byte[fallbackFramedLength + 6];
+				for (int j = 0; 4 + j < packetData.Length && j < fallbackFramedLength; j++)
 				{
-					array2[4 + j] = packetData[4 + j];
+					fallbackPacket[4 + j] = packetData[4 + j];
 				}
-				Buffer.BlockCopy(BitConverter.GetBytes((ushort)21930), 0, array2, 0, 2);
-				Buffer.BlockCopy(BitConverter.GetBytes(num4), 0, array2, 2, 2);
-				Buffer.BlockCopy(BitConverter.GetBytes(num3), 0, array2, 8, 2);
-				Buffer.BlockCopy(BitConverter.GetBytes((ushort)43605), 0, array2, array2.Length - 2, 2);
-				SendFullPakct(CInfo.ConnId, array2, array2.Length);
+				Buffer.BlockCopy(BitConverter.GetBytes((ushort)21930), 0, fallbackPacket, 0, 2);
+				Buffer.BlockCopy(BitConverter.GetBytes(fallbackFramedLength), 0, fallbackPacket, 2, 2);
+				Buffer.BlockCopy(BitConverter.GetBytes(fallbackPayloadLength), 0, fallbackPacket, 8, 2);
+				Buffer.BlockCopy(BitConverter.GetBytes((ushort)43605), 0, fallbackPacket, fallbackPacket.Length - 2, 2);
+				SendFullPakct(CInfo.ConnId, fallbackPacket, fallbackPacket.Length);
 			}
 			catch (Exception ex)
 			{
@@ -439,17 +439,17 @@ public class NetState : IDisposable
 		}
 	}
 
-	private void SendFullPakct(IntPtr conneId, byte[] fullPacket, int length)
+	private void SendFullPakct(IntPtr connectionId, byte[] fullPacket, int packetLength)
 	{
 		try
 		{
-			byte[] array = new byte[fullPacket.Length + 2];
-			Buffer.BlockCopy(fullPacket, 0, array, 0, 6);
-			Buffer.BlockCopy(fullPacket, 6, array, 8, fullPacket.Length - 6);
-			Buffer.BlockCopy(BitConverter.GetBytes(array.Length - 6), 0, array, 2, 2);
-			fullPacket = array;
-			length += 2;
-			CInfo.Server.Send(conneId, fullPacket, length);
+			byte[] expandedPacket = new byte[fullPacket.Length + 2];
+			Buffer.BlockCopy(fullPacket, 0, expandedPacket, 0, 6);
+			Buffer.BlockCopy(fullPacket, 6, expandedPacket, 8, fullPacket.Length - 6);
+			Buffer.BlockCopy(BitConverter.GetBytes(expandedPacket.Length - 6), 0, expandedPacket, 2, 2);
+			fullPacket = expandedPacket;
+			packetLength += 2;
+			CInfo.Server.Send(connectionId, fullPacket, packetLength);
 		}
 		catch (Exception ex)
 		{

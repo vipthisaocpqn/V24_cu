@@ -3701,3 +3701,4 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: renamed GS `NetState.InList` private lookup parameters to `worldId`/`registeredState`; dictionary keying, callers and protected cross-server surfaces unchanged; paired builds passed.
 2026-08-31: normalized GS `NetState` receive-frame parser locals; marker bytes, offsets, lengths, encryption, logging and dispatch unchanged; paired builds passed.
 2026-08-31: normalized GS `NetState` packet-send locals across multi/single framing; marker bytes, offsets, lengths, encryption mode and send order unchanged; paired builds passed.
+2026-08-31: normalized GS full-packet framing locals and `SendFullPakct` parameters; special offsets, marker values, fallback lengths, native send and packet order unchanged; paired builds passed.

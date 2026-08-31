@@ -764,3 +764,8 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 
 - Normalized locals across multi/single packet framing to `payloadLength`, `payloadPacket` and `framedPacket`.
 - Preserved marker bytes, payload offsets, encoded lengths, encryption mode and send order.
+
+# Batch 2026-08-31: GS full packet framing locals
+
+- Normalized GS `NetState.Send` and `SendFullPakct` framing locals and parameters to English business names.
+- Preserved special offsets, marker values, fallback lengths, native send and packet order.

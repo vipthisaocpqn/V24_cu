@@ -7428,3 +7428,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Normalize packet construction locals across multi/single send paths.
 - Audit marker bytes, offsets, encoded lengths, encryption mode, overloads and send order.
+
+## Batch 2026-08-31: GS full packet framing locals
+
+- Normalize full-packet framing locals across normal and fallback send paths.
+- Audit special offsets, marker values, lengths, native send, overloads and packet order.
