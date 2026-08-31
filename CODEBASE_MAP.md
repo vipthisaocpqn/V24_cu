@@ -1307,6 +1307,11 @@ The following are protected in every batch: SQL/schema/table/column/procedure na
 - Added English canonical backing fields for offline-member tracking and validation count.
 - Retained Chinese names as one-way compatibility accessors; behavior and party APIs unchanged.
 
+# Batch 2026-08-31: GS party lifecycle caller migration
+
+- Migrated party disposal and automatic offline-member validation callers to English backing state and locals.
+- Preserved packet hex payloads, offsets, Chinese notification APIs and party transitions.
+
 # Batch 2026-08-31: GS drop API parameter normalization
 
 - Normalized abbreviated internal parameters in `DropClass` methods to English semantic names.

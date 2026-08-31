@@ -61,7 +61,7 @@ public class 组队Class : IDisposable
 		队伍级别 = 队长_.Player_Level;
 		组队列表 = new ConcurrentDictionary<int, Players>();
 		组队列表.TryAdd(队长_.ID_ToanServerCuaNhanVat, 队长_);
-		离线队员列表 = new ConcurrentDictionary<string, 离线队员>();
+		offlineMemberList = new ConcurrentDictionary<string, 离线队员>();
 		离线队长 = 队长_;
 	}
 
@@ -70,9 +70,9 @@ public class 组队Class : IDisposable
 		组队Class value;
 		try
 		{
-			if (离线队员列表 != null)
+			if (offlineMemberList != null)
 			{
-				离线队员列表.Clear();
+				offlineMemberList.Clear();
 			}
 			if (World.W组队.ContainsKey(组队id))
 			{
@@ -80,16 +80,16 @@ public class 组队Class : IDisposable
 			}
 			if (组队列表 != null)
 			{
-				foreach (Players value2 in 组队列表.Values)
+			foreach (Players partyMember in 组队列表.Values)
 				{
-					value2.解散组队提示();
-					value2.组队id = 0;
-					value2.GiaiDoanToDoi = 0;
-					value2.DangLapToDoiVoChong = false;
-					value2.FLD_PhuongThienLinhThuTangTheoPhanTram = 0.0;
-					value2.FLD_PhanTramThemToDoiCuaThaiCucThanDan = 0.0;
-					value2.FLD_PhanTramThemBuffToDoi = 0.0;
-					value2.UpdateSkillsAndStatus();
+					partyMember.解散组队提示();
+					partyMember.组队id = 0;
+					partyMember.GiaiDoanToDoi = 0;
+					partyMember.DangLapToDoiVoChong = false;
+					partyMember.FLD_PhuongThienLinhThuTangTheoPhanTram = 0.0;
+					partyMember.FLD_PhanTramThemToDoiCuaThaiCucThanDan = 0.0;
+					partyMember.FLD_PhanTramThemBuffToDoi = 0.0;
+					partyMember.UpdateSkillsAndStatus();
 				}
 				组队列表.Clear();
 			}
@@ -121,10 +121,10 @@ public class 组队Class : IDisposable
 				组队列表.Clear();
 				组队列表 = null;
 			}
-			if (离线队员列表 != null)
+			if (offlineMemberList != null)
 			{
-				离线队员列表.Clear();
-				离线队员列表 = null;
+				offlineMemberList.Clear();
+				offlineMemberList = null;
 			}
 			if (World.W组队.ContainsKey(组队id))
 			{
@@ -158,21 +158,21 @@ public class 组队Class : IDisposable
 				Dispose();
 				return;
 			}
-			计数++;
-			if (计数 >= 10)
+			validationCounter++;
+			if (validationCounter >= 10)
 			{
-				计数 = 0;
-				if (离线队员列表 != null && 离线队员列表.Count > 0)
+				validationCounter = 0;
+				if (offlineMemberList != null && offlineMemberList.Count > 0)
 				{
 					List<string> list = new List<string>();
-					foreach (离线队员 value4 in 离线队员列表.Values)
+					foreach (离线队员 offlineMember in offlineMemberList.Values)
 					{
-						Players players = World.检查玩家name(value4.UserName);
+						Players players = World.检查玩家name(offlineMember.UserName);
 						if (players == null)
 						{
 							continue;
 						}
-						if (value4.组队id == 组队id)
+						if (offlineMember.组队id == 组队id)
 						{
 							if (离线队长.IsPlayerWithinRange(1000, players))
 							{
@@ -205,9 +205,9 @@ public class 组队Class : IDisposable
 					{
 						foreach (string item in list)
 						{
-							if (离线队员列表.ContainsKey(item))
+							if (offlineMemberList.ContainsKey(item))
 							{
-								离线队员列表.TryRemove(item, out var _);
+								offlineMemberList.TryRemove(item, out var _);
 							}
 						}
 					}

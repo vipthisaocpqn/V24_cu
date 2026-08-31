@@ -3820,4 +3820,6 @@ Hand-off sender branch audit: mapped LoginServer `SockClient.cs` normal/fallback
 2026-08-31: LoginServer session audit classified remaining Chinese symbols as compatibility or packet-bound; no protocol surface changed.
 
 2026-08-31: added English canonical GS party backing fields with Chinese compatibility accessors; party behavior and protocol surfaces unchanged; paired builds passed.
+
+2026-08-31: migrated GS party lifecycle callers to English backing state and locals; preserved packet payloads, offsets, notification APIs and behavior; paired builds passed.
 2026-08-31: normalized GS DropClass internal method parameters; preserved overloads, wrappers, FLD mapping and drop behavior; paired build passed.

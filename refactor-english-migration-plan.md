@@ -7977,3 +7977,8 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 
 - Make offline-member and validation-counter English fields canonical while retaining Chinese compatibility accessors.
 - Verify accessor direction and paired builds before migrating remaining party callers.
+
+## Batch 2026-08-31: GS party lifecycle caller migration
+
+- Migrate disposal and automatic offline-member validation callers to canonical English state.
+- Audit packet constants/offsets, Chinese notification calls and paired builds.

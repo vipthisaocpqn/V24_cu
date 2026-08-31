@@ -3407,6 +3407,8 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 
 2026-08-31: added English canonical backing fields for GS party offline-member tracking and validation count; Chinese accessors preserved; paired builds passed.
 
+2026-08-31: migrated party disposal and offline-member validation callers to English state/locals; packet constants and offsets preserved; GS and LoginServer Debug|x86 builds passed.
+
 ## Batch 2026-08-31: LoginServer socket/session state
 
 - Chuẩn hóa identifier nội bộ của `NetState`, `WGSockClient`, `SockClient`.
