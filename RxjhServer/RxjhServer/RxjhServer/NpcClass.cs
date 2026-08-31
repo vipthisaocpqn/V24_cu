@@ -2636,20 +2636,20 @@ public class NpcClass : IDisposable
 
 	// Xử lý rơi vật phẩm nhiệm vụ khi NPC chết.
 	// Nghiệp vụ: xử lý rơi vật phẩm nhiệm vụ khi NPC bị hạ.
-	public void DropQuestItemOnDeath(Players yxqplayer)
+	public void DropQuestItemOnDeath(Players player)
 	{
 		try
 		{
-			if (yxqplayer.PartyId == 0 || yxqplayer.GiaiDoanToDoi != 2 || !World.W组队.TryGetValue(yxqplayer.PartyId, out var value))
+			if (player.PartyId == 0 || player.GiaiDoanToDoi != 2 || !World.W组队.TryGetValue(player.PartyId, out var value))
 			{
-				DistributeDeathDrop(yxqplayer, isParty: false);
+				DistributeDeathDrop(player, isParty: false);
 				return;
 			}
 				foreach (Players value2 in value.PartyMembers.Values)
 			{
 				if (IsPlayerWithinRange(1000, value2) && value2.HP_NhanVat > 0 && !value2.PlayerDeath)
 				{
-					DistributeDeathDrop(value2, (value2.ID_ToanServerCuaNhanVat != yxqplayer.ID_ToanServerCuaNhanVat) ? true : false);
+					DistributeDeathDrop(value2, (value2.ID_ToanServerCuaNhanVat != player.ID_ToanServerCuaNhanVat) ? true : false);
 				}
 			}
 		}
@@ -2671,8 +2671,8 @@ public class NpcClass : IDisposable
 				{
 					continue;
 				}
-				QuestDefinition rW = QuestDefinition.GetByQuestId(value.ActiveQuestId);
-				if (rW == null)
+				QuestDefinition questDefinition = QuestDefinition.GetByQuestId(value.ActiveQuestId);
+				if (questDefinition == null)
 				{
 					continue;
 				}
@@ -2684,8 +2684,8 @@ public class NpcClass : IDisposable
 				{
 					play.SetQuestItem(900000101, 1);
 				}
-				QuestStage rWJD = rW.GetStageById(value.ActiveStageId);
-				if (rWJD == null)
+				QuestStage questStage = questDefinition.GetStageById(value.ActiveStageId);
+				if (questStage == null)
 				{
 					continue;
 				}
@@ -2699,7 +2699,7 @@ public class NpcClass : IDisposable
 					}
 					continue;
 				}
-				foreach (QuestxequiredItem item in rWJD.RequiredItems)
+				foreach (QuestxequiredItem item in questStage.RequiredItems)
 				{
 					if (item.NpcPid != 0 || item.NpcPid == 0 || item.NpcPid == FLD_PID)
 					{
@@ -2721,7 +2721,7 @@ public class NpcClass : IDisposable
 	// Gửi dữ liệu NPC chết cho nhân vật theo world ID.
 	// Nghiệp vụ: gửi dữ liệu tử vong của NPC tới người chơi liên quan.
 	// Nghiệp vụ: gửi dữ liệu NPC tử vong tới người chơi liên quan.
-	public void SendDeathData(int UserWorldId)
+	public void SendDeathData(int playerWorldId)
 	{
 		if (IsNpc == 1 || NPC死亡)
 		{
@@ -2729,7 +2729,7 @@ public class NpcClass : IDisposable
 		}
 		NPC死亡 = true;
 		int num = 0;
-		if (!playerAttackers.TryGetValue(UserWorldId, out var value))
+		if (!playerAttackers.TryGetValue(playerWorldId, out var value))
 		{
 			return;
 		}
@@ -2937,8 +2937,8 @@ public class NpcClass : IDisposable
 			{
 				num *= World.HeSoKinhNghiemKhiThuongGapDoi;
 			}
-			double maxiDouble = num / 10.0 / 3.0;
-			return num + NextDouble(0.0, maxiDouble);
+			double maximumValue = num / 10.0 / 3.0;
+			return num + NextDouble(0.0, maximumValue);
 		}
 		catch (Exception ex)
 		{
@@ -2952,10 +2952,10 @@ public class NpcClass : IDisposable
 
 	// Nghiệp vụ: tạo giá trị ngẫu nhiên trong khoảng dùng cho phần thưởng combat.
 	// Nghiệp vụ: sinh giá trị ngẫu nhiên cho tính toán drop và phần thưởng.
-	public double NextDouble(double miniDouble, double maxiDouble)
+	public double NextDouble(double minimumValue, double maximumValue)
 	{
 		Random random = new Random(DateTime.Now.Millisecond);
-		return (random != null) ? (random.NextDouble() * (maxiDouble - miniDouble) + miniDouble) : 0.0;
+		return (random != null) ? (random.NextDouble() * (maximumValue - minimumValue) + minimumValue) : 0.0;
 	}
 
 	// Nghiệp vụ: tính lượng tiền người chơi nhận khi hạ NPC.

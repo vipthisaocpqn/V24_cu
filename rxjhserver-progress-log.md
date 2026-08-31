@@ -3385,6 +3385,12 @@ GS trade partner alias canonicalization I: added `TradePartner` and migrated con
 - Audit hướng gọi: English public -> English core; Chinese wrapper -> English public; không recursion.
 - GS và LoginServer `Debug|x86` build thành công.
 
+## Batch 2026-08-31: GS NPC death-reward locals
+
+- Chuẩn hóa tên tham số/biến trung gian trong luồng quest drop, death và reward.
+- Giữ nguyên public methods, wrapper Chinese, overload, packet path và tính toán nghiệp vụ.
+- Audit và build GS/LoginServer thành công.
+
 ## Batch 2026-08-31: GS drop model and LoginServer BBD listener state
 
 - Chuẩn hóa 25 private identifiers ở `DropClass` và `BbdServer`.

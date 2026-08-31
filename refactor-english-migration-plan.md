@@ -7852,6 +7852,11 @@ Batch `Players.cs` auto-play/movement đã triển khai 20 implementation Englis
 - Renamed 19 private `NpcClass` identifiers; retained public `templayer` after compiler protected-surface audit.
 - GS/LoginServer paired builds passed; packet, DB and wrapper surfaces unchanged.
 
+## Batch 2026-08-31: GS NPC death-reward locals
+
+- Refactored internal names in quest drop, death notification and reward calculation methods.
+- Caller/overload audit and paired builds passed; protected surfaces unchanged.
+
 ## Batch 2026-08-31: GS drop API parameter normalization
 
 - Normalized `leve`, `play`, `MID`, `NID` internal parameters across drop methods.
