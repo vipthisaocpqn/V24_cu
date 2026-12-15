@@ -33,3 +33,9 @@ This is a solo-maintained preservation project. The public community is still ea
 ## Contributing
 
 Issues and pull requests are welcome, especially around documentation, identifier translation, and regression checklists for core gameplay systems (combat, items, guilds, trade, events). Please read the refactor rules before proposing renames — compatibility with packets, database, Lua, and config comes first.
+
+## License
+
+The code and documentation in this repository that are owned by the maintainer are licensed under the [MIT License](LICENSE).
+
+Third-party code, libraries, game data, names, and other assets that may be referenced by or included in this project remain the property of their respective owners and are not covered by the MIT License above. YulGang and related names belong to their respective owners; this is an unofficial, community preservation project and is not affiliated with or endorsed by the original game publisher.
